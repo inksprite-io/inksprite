@@ -6,9 +6,9 @@ import starlightImageZoom from 'starlight-image-zoom';
 // Every page the old guide had sends its readers somewhere rather than to a
 // 404, since the app and old posts still link to some of them: each to the
 // page that covers it now, and what none covers to the About page (privacy,
-// terms, credits).
+// terms, credits). The guide's own front page is sent to Getting Started by
+// worker.js, since `/` is inksprite.io's landing page (src/pages/).
 const MOVED = {
-	'/': '/getting-started',
 	'/welcome': '/getting-started',
 	'/getting_started': '/getting-started',
 	'/ai/overview': '/getting-started',
@@ -41,6 +41,16 @@ export default defineConfig({
 			customCss: ['./src/styles/media.css'],
 			sidebar: [
 				{ label: 'Getting Started', link: '/getting-started' },
+				{
+					label: 'Features',
+					items: [
+						{ label: 'All Features', link: '/features/' },
+						{ label: 'Creative Writing', link: '/features/creative-writing/' },
+						{ label: 'Research', link: '/features/research/' },
+						{ label: 'Roleplay and Solo Games', link: '/features/roleplay-and-games/' },
+						{ label: 'Coding Agents', link: '/features/coding-agents/' },
+					],
+				},
 				{
 					label: 'Guides',
 					items: [

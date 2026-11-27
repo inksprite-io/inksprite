@@ -1,0 +1,21 @@
+---
+// A list of the guide's pages, each a card with its title and the line under
+// its title (its `description`), so a page's line is written once, on the page.
+import { LinkCard } from '@astrojs/starlight/components';
+import { getEntry } from 'astro:content';
+
+interface Props {
+	/** The pages, by their path in the guide: `editor`, `connected-apps`. */
+	pages: string[];
+}
+
+const entries = await Promise.all(
+	Astro.props.pages.map(async (page) => {
+		const entry = await getEntry('docs', page);
+		if (!entry) throw new Error(`No page of the guide called ${page}`);
+		return { href: `/${page}/`, title: entry.data.title, description: entry.data.description };
+	})
+);
+---
+
+{entries.map((entry) => <LinkCard {...entry} />)}

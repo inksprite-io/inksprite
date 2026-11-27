@@ -98,15 +98,15 @@ describe("the app's Worker", () => {
 })
 
 describe("the docs site's Worker", () => {
-  it("sends inksprite.io's front page to the app, for now", async () => {
+  it("serves inksprite.io's front page from the built site: the landing page", async () => {
     const response = await docs(new Request('https://inksprite.io/'), files())
-    expect(response.status).toBe(307)
-    expect(response.headers.get('location')).toBe('https://app.inksprite.io/')
+    expect(await response.text()).toBe('file /')
   })
 
-  it("leaves the docs' own front page to the built site", async () => {
+  it("sends the guide's own front page to Getting Started", async () => {
     const response = await docs(new Request('https://docs.inksprite.io/'), files())
-    expect(await response.text()).toBe('file /')
+    expect(response.status).toBe(302)
+    expect(response.headers.get('location')).toBe('https://docs.inksprite.io/getting-started/')
   })
 
   it('serves the install script as plain text, read again on every visit', async () => {

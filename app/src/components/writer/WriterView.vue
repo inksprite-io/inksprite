@@ -443,11 +443,15 @@ watch(currentStoryId, (storyId, previous) => {
 })
 
 // The window is titled with its project, so that the windows can be told
-// apart: in the Window menu and the Dock, and as a browser's tabs.
+// apart: in the Window menu and the Dock, and as a browser's tabs. An
+// Untitled project not saved yet leaves it inksprite, which is what a first
+// visit sees, a search engine's among them.
 watchEffect(() => {
-  document.title = currentStoryId.value
-    ? `${projects.nameOf(currentStoryId.value)} — inksprite`
-    : 'inksprite'
+  const storyId = currentStoryId.value
+  document.title =
+    storyId && !storiesStore.isFresh(storyId)
+      ? `${projects.nameOf(storyId)} — inksprite`
+      : 'inksprite'
 })
 
 // Another window asking to see the project this one has: this one comes

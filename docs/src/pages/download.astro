@@ -1,0 +1,288 @@
+---
+// inksprite.io/download: the desktop app's builds, laid out as VS Code's
+// downloads are. A button names the visitor's system and gives its most
+// common build, with the rest as small links under it; every build is listed
+// below, and the one-line install is at the foot, for people who use a
+// terminal. Without scripts, the list alone shows.
+import Layout from '../components/site/Layout.astro';
+import { APP, DOCS, GITHUB } from '../components/site/links.js';
+import { BUILDS, SYSTEMS, linkTo } from '../downloads.js';
+
+const INSTALL = 'curl -fsSL https://inksprite.io/install | sh';
+
+/** Every system's builds, Linux's in two kinds. */
+const columns = [
+	{ name: SYSTEMS.mac, groups: [{ kind: '', builds: BUILDS.filter((build) => build.system === 'mac') }] },
+	{ name: SYSTEMS.windows, groups: [{ kind: '', builds: BUILDS.filter((build) => build.system === 'windows') }] },
+	{
+		name: SYSTEMS.linux,
+		groups: [
+			{ kind: '.deb: Debian, Ubuntu, Chromebooks', builds: BUILDS.filter((build) => build.kind === 'deb') },
+			{ kind: 'AppImage: other distributions', builds: BUILDS.filter((build) => build.kind === 'AppImage') },
+		],
+	},
+];
+---
+
+<Layout title="Download inksprite" description="The inksprite desktop app for macOS, Windows and Linux." path="/download/">
+	<section class="top">
+		<div class="page">
+			<h1>Download inksprite</h1>
+			<div class="pick" hidden>
+				<a class="button primary large" href=""></a>
+				<p class="others"></p>
+			</div>
+			<div class="no-pick" hidden>
+				<p>The desktop app is for Mac, Windows and Linux.</p>
+				<a class="button primary large" href={APP}>Open in your browser</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="all">
+		<div class="page">
+			<h2>All downloads</h2>
+			<div class="columns">
+				{
+					columns.map(({ name, groups }) => (
+						<div class="column">
+							<h3>{name}</h3>
+							{groups.map(({ kind, builds }) => (
+								<>
+									{kind && <p class="kind">{kind}</p>}
+									<ul>
+										{builds.map((build) => (
+											<li>
+												<a href={linkTo(build)}>
+													{build.label}
+													<span>.{build.kind}</span>
+												</a>
+											</li>
+										))}
+									</ul>
+								</>
+							))}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="terminal">
+		<div class="page">
+			<h2>Install from a terminal</h2>
+			<p>On a Mac or Linux, this installs the right build for your computer, and updates it when run again.</p>
+			<div class="command">
+				<code>{INSTALL}</code>
+				<button type="button" class="copy" data-copy={INSTALL}>Copy</button>
+			</div>
+			<p class="small">
+				Read <a href="/install">the script</a> first, if you like. <code>--uninstall</code> removes the app and leaves your projects.
+			</p>
+			<p class="small">
+				<a href={`${DOCS}/desktop/#install-it`}>Help with installing</a> · <a href={`${GITHUB}/releases`}>Every release</a>
+			</p>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	import { BUILDS, SYSTEMS, detect, linkTo, pick } from '../downloads.js';
+
+	type Hints = { platform?: string; architecture?: string };
+	type Agent = { getHighEntropyValues: (keys: string[]) => Promise<Hints> };
+
+	/** The processor, where the browser says it: Chrome and Edge. */
+	async function hints(): Promise<Hints> {
+		const agent = (navigator as Navigator & { userAgentData?: Agent }).userAgentData;
+		if (!agent) return {};
+		try {
+			return await agent.getHighEntropyValues(['platform', 'architecture']);
+		} catch {
+			return {};
+		}
+	}
+
+	/** Fill in the button for the visitor's computer, or offer the app in the browser on a phone. */
+	async function offer() {
+		const computer = detect({ userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints, hints: await hints() });
+		const build = pick(computer);
+		if (!build) {
+			document.querySelector<HTMLElement>('.no-pick')!.hidden = false;
+			return;
+		}
+		const pickBox = document.querySelector<HTMLElement>('.pick')!;
+		const button = pickBox.querySelector('a')!;
+		button.href = linkTo(build);
+		button.textContent = `Download for ${SYSTEMS[build.system]}`;
+		// The others of its system, under the button: "Apple silicon · Intel Mac?"
+		const others = pickBox.querySelector('.others')!;
+		const label = (other: (typeof BUILDS)[number]) =>
+			build.system === 'linux'
+				? `${other.kind === 'deb' ? '.deb' : other.kind} ${other.label}`
+				: build.system === 'mac'
+					? `${other.label} Mac`
+					: other.label;
+		const own = document.createElement('span');
+		own.textContent = label(build);
+		others.append(own);
+		for (const other of BUILDS.filter((each) => each.system === build.system && each !== build)) {
+			const link = document.createElement('a');
+			link.href = linkTo(other);
+			link.textContent = build.system === 'mac' ? `${label(other)}?` : label(other);
+			others.append(' · ', link);
+		}
+		pickBox.hidden = false;
+	}
+
+	offer();
+
+	for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
+		button.addEventListener('click', async () => {
+			await navigator.clipboard.writeText(button.dataset.copy ?? '');
+			button.textContent = 'Copied';
+			setTimeout(() => (button.textContent = 'Copy'), 1500);
+		});
+	}
+</script>
+
+<style>
+	.top {
+		padding-top: clamp(3rem, 8vw, 5rem);
+		padding-bottom: 3rem;
+		text-align: center;
+	}
+
+	h1 {
+		margin: 0 0 2rem;
+		font-size: clamp(2rem, 5vw, 3rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.pick,
+	.no-pick {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.pick[hidden],
+	.no-pick[hidden] {
+		display: none;
+	}
+
+	.others,
+	.no-pick p {
+		margin: 0;
+		color: var(--text-soft);
+		font-size: 0.9375rem;
+	}
+
+	.all {
+		padding-top: 2rem;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		align-items: start;
+		gap: 1rem;
+	}
+
+	.column {
+		padding: 1.25rem 1.375rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--panel);
+	}
+
+	.column h3 {
+		margin: 0 0 0.75rem;
+		font-size: 1.125rem;
+	}
+
+	.kind {
+		margin: 0.75rem 0 0.25rem;
+		color: var(--text-soft);
+		font-size: 0.8125rem;
+	}
+
+	.column ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.column a {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.375rem;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid var(--line);
+		border-radius: 0.5rem;
+		background: var(--bg);
+		color: var(--text);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.column a:hover {
+		border-color: var(--accent);
+	}
+
+	.column a span {
+		color: var(--text-soft);
+		font-size: 0.8125rem;
+		font-weight: 400;
+	}
+
+	.terminal p {
+		max-width: 44rem;
+		color: var(--text-soft);
+	}
+
+	.command {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		max-width: 44rem;
+		margin-block: 1rem;
+		padding: 0.75rem 0.75rem 0.75rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: 0.625rem;
+		background: var(--panel);
+	}
+
+	.command code {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.copy {
+		flex: none;
+		padding: 0.375rem 0.875rem;
+		border: 1px solid var(--line);
+		border-radius: 0.5rem;
+		background: var(--bg);
+		color: var(--text);
+		font: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+
+	.copy:hover {
+		border-color: var(--accent);
+	}
+
+	.small {
+		font-size: 0.9375rem;
+		margin: 0.5rem 0;
+	}
+</style>

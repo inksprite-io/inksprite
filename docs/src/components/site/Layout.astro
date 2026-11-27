@@ -1,0 +1,129 @@
+---
+// A page of inksprite.io itself, outside the guide: its head (with what a
+// link shared anywhere shows), the header with its Features menu, and the
+// footer. The guide is on docs.inksprite.io, and the app on app.inksprite.io.
+import '@fontsource-variable/inter';
+import '../../styles/site.css';
+import { getImage } from 'astro:assets';
+import screenshot from '../../../readme/home-preschool.webp';
+import { APP, DOCS, FEATURES, FEEDBACK, GITHUB, HELP, SITE } from './links.js';
+
+interface Props {
+	/** The page's title, after which "inksprite" isn't added. */
+	title: string;
+	/** A line on what the page is, for search results and shared links. */
+	description: string;
+	/** The page's path on inksprite.io, for its one address. */
+	path: string;
+}
+
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, SITE).href;
+const preview = await getImage({ src: screenshot, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 });
+const image = new URL(preview.src, SITE).href;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="inksprite" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="page">
+				<a class="brand" href="/">
+					<img src="/favicon.svg" alt="" width="28" height="28" />
+					inksprite
+				</a>
+				<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+					<span class="visually-hidden">Menu</span>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16"></path>
+					</svg>
+				</button>
+				<nav class="site-nav" id="site-nav" aria-label="Site">
+					<details class="dropdown">
+						<summary>Features</summary>
+						<ul>
+							{
+								FEATURES.map(({ label, href }) => (
+									<li>
+										<a href={href}>{label}</a>
+									</li>
+								))
+							}
+							<li class="all"><a href={`${DOCS}/features/`}>All features</a></li>
+						</ul>
+					</details>
+					<a href={`${DOCS}/about/#privacy`}>Privacy</a>
+					<a href="/download/">Download</a>
+					<a href={`${DOCS}/getting-started/`}>Guide</a>
+					<a href={HELP}>Help</a>
+					<a class="github" href={GITHUB}>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"
+							></path>
+						</svg>
+						<span class="visually-hidden">GitHub</span>
+					</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="page">
+				<nav aria-label="More">
+					<a href={APP}>Open inksprite</a>
+					<a href={`${DOCS}/about/#privacy`}>Privacy</a>
+					<a href={`${DOCS}/about/#terms-of-service`}>Terms</a>
+					<a href={`${GITHUB}/blob/main/CHANGELOG.md`}>Changelog</a>
+					<a href={`${GITHUB}/releases`}>Releases</a>
+					<a href={`mailto:${FEEDBACK}`}>{FEEDBACK}</a>
+				</nav>
+				<p>
+					inksprite is licensed under the <a href={`${GITHUB}/blob/main/LICENSE`}>GNU General Public License, version 3 or later</a>. All
+					rights to the inksprite name and logo are reserved.
+				</p>
+			</div>
+		</footer>
+
+		<script>
+			// The menu on a narrow screen, and the Features menu shut by a click
+			// anywhere else or Escape.
+			const header = document.querySelector('.site-header');
+			const button = header?.querySelector('.menu-button');
+			button?.addEventListener('click', () => {
+				const open = header?.classList.toggle('open') ?? false;
+				button.setAttribute('aria-expanded', String(open));
+			});
+			const dropdowns = [...document.querySelectorAll('details.dropdown')];
+			document.addEventListener('click', (event) => {
+				for (const dropdown of dropdowns) {
+					if (event.target instanceof Node && !dropdown.contains(event.target)) dropdown.removeAttribute('open');
+				}
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') for (const dropdown of dropdowns) dropdown.removeAttribute('open');
+			});
+		</script>
+	</body>
+</html>

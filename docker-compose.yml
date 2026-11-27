@@ -31,6 +31,8 @@ services:
     stdin_open: true
     tty: true
 
+  # The guide, and inksprite.io's own pages: the landing page at / and the
+  # download page at /download/ (docs/src/pages/).
   docs:
     image: node:24-alpine
     working_dir: /docs

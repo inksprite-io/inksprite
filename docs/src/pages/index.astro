@@ -1,0 +1,243 @@
+---
+// inksprite.io: the landing page. Everything it says is in WORDS below, the
+// writer's to write; what's in brackets is a slot still to be written.
+import { Image } from 'astro:assets';
+import Layout from '../components/site/Layout.astro';
+import { APP, DOCS, FEATURES, GITHUB, HELP } from '../components/site/links.js';
+import screenshot from '../../readme/home-preschool.webp';
+
+const WORDS = {
+	title: 'inksprite',
+	pitch: '[The pitch, in a line]',
+	more: '[A sentence or two on what only inksprite combines: free; your own AI provider, or a model on your own computer; your work kept on your device; a chat that edits your work, with suggestions you accept or reject.]',
+	open: 'Open in your browser',
+	openNote: 'No account, nothing to install',
+	download: 'Download the desktop app',
+	screenshot: 'inksprite with a project’s outline, a document, and a chat beside it',
+	points: [
+		{ heading: '[Free]', text: '[A sentence backing up the pitch.]' },
+		{ heading: '[Your own AI, or a local model]', text: '[A sentence backing up the pitch.]' },
+		{ heading: '[Your work on your device]', text: '[A sentence backing up the pitch.]' },
+		{ heading: '[A chat that edits with you]', text: '[A sentence backing up the pitch.]' },
+		{ heading: '[Open source]', text: '[A sentence backing up the pitch.]' },
+		{ heading: '[In a browser or on the desktop]', text: '[A sentence backing up the pitch.]' },
+	],
+	usesHeading: 'What people use it for',
+	uses: {
+		'Creative Writing': '[A line for writers.]',
+		Research: '[A line for research.]',
+		'Roleplay and Solo Games': '[A line for roleplay and solo games.]',
+		'Coding Agents': '[A line for working with a coding agent.]',
+	},
+	moreHeading: 'Find out more',
+	links: [
+		{ label: 'All features', href: `${DOCS}/features/` },
+		{ label: 'Getting started', href: `${DOCS}/getting-started/` },
+		{ label: 'The desktop app', href: '/download/' },
+		{ label: 'Get help', href: HELP },
+		{ label: 'GitHub', href: GITHUB },
+	],
+};
+---
+
+<Layout title={WORDS.title} description={WORDS.more} path="/">
+	<section class="hero">
+		<div class="page">
+			<h1>{WORDS.pitch}</h1>
+			<p class="more">{WORDS.more}</p>
+			<div class="actions">
+				<div class="open">
+					<a class="button primary large" href={APP}>{WORDS.open}</a>
+					<span>{WORDS.openNote}</span>
+				</div>
+				<a class="button secondary" href="/download/">{WORDS.download}</a>
+			</div>
+		</div>
+		<div class="page shot">
+			<Image src={screenshot} alt={WORDS.screenshot} widths={[800, 1200, 2000]} sizes="(max-width: 72rem) 100vw, 72rem" loading="eager" />
+		</div>
+	</section>
+
+	<section class="points">
+		<div class="page">
+			<ul>
+				{
+					WORDS.points.map(({ heading, text }) => (
+						<li>
+							<h3>{heading}</h3>
+							<p>{text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="uses">
+		<div class="page">
+			<h2>{WORDS.usesHeading}</h2>
+			<ul>
+				{
+					FEATURES.map(({ label, href }) => (
+						<li>
+							<a href={href}>
+								<h3>{label}</h3>
+								<p>{WORDS.uses[label as keyof typeof WORDS.uses]}</p>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="links">
+		<div class="page">
+			<h2>{WORDS.moreHeading}</h2>
+			<ul>
+				{
+					WORDS.links.map(({ label, href }) => (
+						<li>
+							<a href={href}>{label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		padding-top: clamp(3rem, 8vw, 6rem);
+		padding-bottom: 0;
+		text-align: center;
+	}
+
+	h1 {
+		max-width: 48rem;
+		margin: 0 auto 1.25rem;
+		font-size: clamp(2.25rem, 6vw, 3.75rem);
+		line-height: 1.08;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.more {
+		max-width: 40rem;
+		margin: 0 auto 2.25rem;
+		color: var(--text-soft);
+		font-size: clamp(1.0625rem, 2vw, 1.25rem);
+		text-wrap: pretty;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+
+	.open {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.open span {
+		color: var(--text-soft);
+		font-size: 0.875rem;
+	}
+
+	.actions .secondary {
+		margin-top: 0.125rem;
+	}
+
+	.shot {
+		margin-top: clamp(2.5rem, 6vw, 4rem);
+	}
+
+	.shot img {
+		display: block;
+		width: 100%;
+		border-radius: var(--radius);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow);
+	}
+
+	.points ul,
+	.uses ul,
+	.links ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.points ul {
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 2rem 2.5rem;
+	}
+
+	.points h3,
+	.uses h3 {
+		margin: 0 0 0.375rem;
+		font-size: 1.0625rem;
+		line-height: 1.35;
+	}
+
+	.points p,
+	.uses p {
+		margin: 0;
+		color: var(--text-soft);
+	}
+
+	.uses ul {
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	}
+
+	.uses a {
+		display: block;
+		height: 100%;
+		padding: 1.25rem 1.375rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--panel);
+		color: inherit;
+		text-decoration: none;
+		transition: border-color 0.15s;
+	}
+
+	.uses a:hover {
+		border-color: var(--accent);
+	}
+
+	.uses h3::after {
+		content: '\00a0→';
+		color: var(--link);
+	}
+
+	.links ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.links a {
+		display: block;
+		padding: 0.625rem 1.125rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		color: var(--text);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		border-color: var(--accent);
+		color: var(--link);
+	}
+</style>

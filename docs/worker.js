@@ -1,18 +1,17 @@
 /* global Headers, Request, Response */
 /**
  * The docs site on Cloudflare (`wrangler.jsonc`), which also answers for
- * inksprite.io. Cloudflare serves the built site in `dist` itself; this runs
- * only for `/` and `/install`:
+ * inksprite.io: the same build serves both. Cloudflare serves the built site
+ * in `dist` itself; this runs only for `/` and `/install`:
  *
- * - inksprite.io's `/` goes to the app, until the landing page takes its
- *   place. The docs' own `/` is the built site's, which goes to Getting
- *   Started.
+ * - `/` is the landing page (`src/pages/index.astro`), but on the guide's own
+ *   address, where it goes to Getting Started.
  * - `/install`, the install script, is served as plain text, so a browser
  *   shows it to be read rather than downloading it.
  */
 
-/** The address the bare domain sends its visitors to, for now. */
-const APP = 'https://app.inksprite.io/';
+/** Where the guide's front page sends its readers. */
+const GUIDE = '/getting-started/';
 
 /**
  * Answer a request that reached the Worker.
@@ -23,9 +22,9 @@ const APP = 'https://app.inksprite.io/';
  */
 export async function handle(request, assets) {
 	const url = new URL(request.url);
-	if (url.pathname === '/' && url.hostname === 'inksprite.io') {
-		// Temporary, so that browsers ask again once the landing page is there.
-		return Response.redirect(APP, 307);
+	if (url.pathname === '/' && url.hostname.startsWith('docs.')) {
+		// Temporary, so that browsers ask again if the guide gets a front page.
+		return Response.redirect(new URL(GUIDE, url).href, 302);
 	}
 	const response = await assets.fetch(request);
 	if (url.pathname !== '/install' || !response.ok) return response;
