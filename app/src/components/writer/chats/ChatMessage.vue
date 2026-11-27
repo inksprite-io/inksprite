@@ -614,7 +614,7 @@
 </template>
 
 <script setup>
-import { computed, ref, nextTick, toRaw } from 'vue'
+import { computed, ref, nextTick, toRaw, watch } from 'vue'
 import Button from 'primevue/button'
 import Menu from 'primevue/menu'
 import Textarea from 'primevue/textarea'
@@ -739,6 +739,13 @@ const cancelEdit = () => {
   isEditing.value = false
   editContent.value = ''
 }
+
+// A turn that starts writing into the message replaces what the editor holds:
+// asked again from the turn's button, or by sending the turn before it again.
+watch(
+  () => Boolean(props.activity),
+  writing => writing && cancelEdit()
+)
 
 // Opening the editor is this message's own business, and the one thing the
 // turn's buttons reach into it for.

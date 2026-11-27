@@ -161,6 +161,17 @@ describe('ChatMessage while its turn runs', () => {
     expect(wrapper.findAll('.typing-dot')).toHaveLength(3)
   })
 
+  it('closes its editor when a turn starts writing into it', async () => {
+    const wrapper = show()
+    wrapper.vm.startEditing()
+    await nextTick()
+    expect(wrapper.find('textarea').exists()).toBe(true)
+
+    await wrapper.setProps({ activity: { messageId: 'm1', phase: 'waiting', since: Date.now() } })
+
+    expect(wrapper.find('textarea').exists()).toBe(false)
+  })
+
   it('shows nothing waiting on an empty message no turn is writing into', () => {
     // A page reloaded mid-turn has no turn running, and nothing left over
     // should say it has.
