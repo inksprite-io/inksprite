@@ -175,11 +175,11 @@
          it — the command, and the answer written under it, which is what makes
          the text lossless enough to edit. See formatSegment. -->
     <div v-if="isEditing" class="mb-2 flex flex-col gap-2">
-      <Textarea
+      <MessageEditField
         ref="editTextarea"
         v-model="editValue"
+        :story-id="storyId"
         rows="3"
-        auto-resize
         class="w-full"
         :placeholder="command ? 'Edit command…' : 'Edit text…'"
         @keydown="handleEditKeydown"
@@ -227,7 +227,7 @@
 <script setup>
 import { computed, ref, nextTick } from 'vue'
 import Button from 'primevue/button'
-import Textarea from 'primevue/textarea'
+import MessageEditField from './MessageEditField.vue'
 import { useScreenSize } from '@/composables/useScreenSize'
 import { holdTurnWhile, useTurnState } from '@/composables/useNearTurns.js'
 import { renderMarkdown } from '@/utils/markdown'
@@ -248,6 +248,8 @@ import { formatThinkingTime } from '@/utils/formatters'
 const props = defineProps({
   /** @type {import('vue').PropType<import('@/types/models.js').MessageSegment>} */
   segment: { type: Object, required: true },
+  /** The project, whose documents a link in the piece goes to. */
+  storyId: { type: String, required: true },
   /**
    * Whether this piece is the whole of its turn. Words alone in a turn show
    * no buttons of their own, since the turn's ask their questions for them; a
@@ -269,7 +271,7 @@ const { isMobile } = useScreenSize()
 
 const isEditing = ref(false)
 const editValue = ref('')
-const editTextarea = ref()
+const editTextarea = ref(/** @type {{ focus: () => void }|null} */ (null))
 holdTurnWhile(isEditing)
 
 /** The record, when this piece of the turn is a tool the writer ran. */
@@ -342,7 +344,7 @@ const startEditing = async () => {
   editValue.value = formatSegment(props.segment)
   isEditing.value = true
   await nextTick()
-  editTextarea.value?.$el?.focus()
+  editTextarea.value?.focus()
 }
 
 const cancelEdit = () => {

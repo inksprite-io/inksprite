@@ -1,7 +1,18 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
-import { linkAtCaret, useLinkMenu } from '../../src/composables/useLinkMenu.js'
+import { linkAtCaret, useLinkMenu, useMessageLinks } from '../../src/composables/useLinkMenu.js'
+
+vi.mock('../../src/composables/useDocumentLinks.js', () => ({
+  useDocumentLinks: () => ({
+    suggest: (query, _from, { words } = {}) =>
+      DOCUMENTS.filter(entry => entry.title.toLowerCase().includes(query.toLowerCase())).map(
+        entry => (words ? { ...entry, words: 120 } : entry)
+      ),
+    chatLink: (href, words) => `[${words}](<${decodeURI(href).replace(/\.md$/, '')}>)`,
+    chatPath: href => decodeURI(href).replace(/\.md$/, ''),
+  }),
+}))
 
 /** @type {import('@vue/test-utils').VueWrapper[]} */
 const mounted = []
@@ -15,8 +26,14 @@ const DOCUMENTS = [
   { key: 'plan', title: 'Plan', detail: '', href: 'Plan.md' },
 ]
 
-/** A field in a row as the chat lays it out, its keys heard on the way down. */
-const setup = async () => {
+/**
+ * A field in a row as the chat lays it out, its keys heard on the way down.
+ *
+ * @param {Object} [options]
+ * @param {{attach?: boolean}} [options.message] - The chat's own menu,
+ *   with these options, in place of one given its suggestions here
+ */
+const setup = async ({ message } = {}) => {
   const sent = vi.fn()
   const suggest = vi.fn(query =>
     DOCUMENTS.filter(entry => entry.title.toLowerCase().includes(query.toLowerCase()))
@@ -30,7 +47,9 @@ const setup = async () => {
     setup() {
       const field = ref(null)
       const draft = ref('')
-      menu = useLinkMenu(field, draft, { suggest, textFor })
+      menu = message
+        ? useMessageLinks('story', field, draft, message)
+        : useLinkMenu(field, draft, { suggest, textFor })
       return { field, draft }
     },
     render() {
@@ -78,6 +97,7 @@ const setup = async () => {
     draft: () => wrapper.vm.draft,
     open: () => menu.open.value,
     titles: () => menu.entries.value.map(entry => entry.title),
+    words: () => menu.entries.value.map(entry => entry.words),
     active: () => menu.entries.value[menu.active.value]?.title,
   }
 }
@@ -165,5 +185,35 @@ describe('useLinkMenu', () => {
     expect(chat.open()).toBe(false)
     await chat.press('Enter')
     expect(chat.sent).toHaveBeenCalled()
+  })
+})
+
+describe('useMessageLinks', () => {
+  it('links what `[[` picks, and attaches what `@` picks with its length', async () => {
+    const chat = await setup({ message: {} })
+    await chat.type('Read [[pl')
+    await chat.press('Enter')
+    expect(chat.draft()).toBe('Read [Plan](</Plan>)')
+    await chat.type('Read @ca')
+    expect(chat.words()).toEqual([120])
+    await chat.press('Enter')
+    expect(chat.draft()).toBe('Read @[Cast list](</Notes/Cast list>)')
+  })
+
+  it('puts in the path after a command, and attaches nothing there', async () => {
+    const chat = await setup({ message: {} })
+    await chat.type('/explore [[ca')
+    await chat.press('Enter')
+    expect(chat.draft()).toBe('/explore Notes/Cast list')
+    await chat.type('/explore @ca')
+    expect(chat.open()).toBe(false)
+  })
+
+  it('links, and offers nothing to attach, where nothing is attached', async () => {
+    const chat = await setup({ message: { attach: false } })
+    await chat.type('As @ca')
+    expect(chat.open()).toBe(false)
+    await chat.type('As [[ca')
+    expect(chat.titles()).toEqual(['Cast list'])
   })
 })

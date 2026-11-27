@@ -309,7 +309,7 @@ import { BUILT_IN_PROVIDERS, creditsPage } from '@/ai/providers.js'
 import { useConnections } from '@/composables/useConnections.js'
 import { useMessageField } from '@/composables/useMessageField.js'
 import { useCommandMenu, commandOptionId } from '@/composables/useCommandMenu.js'
-import { useLinkMenu } from '@/composables/useLinkMenu.js'
+import { useMessageLinks } from '@/composables/useLinkMenu.js'
 import { keepPlace, placeIn } from '@/composables/useChatPlaces.js'
 import {
   COMPACT_COMMAND,
@@ -468,32 +468,15 @@ const activeCommandId = computed(() => {
   return entry ? commandOptionId(menuId.value, entry.name) : undefined
 })
 
-// `[[` opens the documents and folders a link could go to, put in as a
-// pasted link is, or as the path alone after a command. `@` opens the
-// documents alone, and the one picked is attached: its link with the `@`
-// before it. Not in a command, which takes a path. See useLinkMenu.
-/** @param {string} before */
-const commanding = before => /^\s*\//.test(before)
+// `[[` opens the documents a link could go to, and `@` those to attach.
+// See useMessageLinks.
 const {
   open: linkMenuOpen,
   entries: linkEntries,
   active: linkActive,
   pick: pickLink,
   onKeydown: onLinkKeydown,
-} = useLinkMenu(fieldElement, userInput, {
-  suggest: (query, attach) => {
-    if (!attach) return documentLinks.suggest(query, '', { folders: true })
-    // With how long each is, since the whole of it goes to the model.
-    return query.includes('#') || commanding(userInput.value)
-      ? []
-      : documentLinks.suggest(query, '', { words: true })
-  },
-  textFor: (entry, before, attach) => {
-    if (commanding(before)) return documentLinks.chatPath(`/${entry.href}`)?.slice(1) ?? null
-    const link = documentLinks.chatLink(`/${entry.href}`, entry.title)
-    return link && attach ? `@${link}` : link
-  },
-})
+} = useMessageLinks(props.storyId, fieldElement, userInput)
 const linkMenuId = computed(() => `chat-links-${props.chatId}`)
 
 /**

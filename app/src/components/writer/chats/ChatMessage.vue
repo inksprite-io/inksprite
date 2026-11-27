@@ -491,11 +491,12 @@
          that is the thing the writer wrote; what is stored is the answer it
          got. See formatCommand. -->
     <div v-if="isEditing" class="mb-2 flex flex-col gap-2">
-      <Textarea
+      <MessageEditField
         ref="editTextarea"
         v-model="editContent"
+        :story-id="storyId"
+        :attach="message?.role === 'user'"
         rows="4"
-        auto-resize
         class="w-full"
         :placeholder="command ? 'Edit command…' : 'Edit message…'"
         @keydown="handleEditKeydown"
@@ -543,6 +544,7 @@
         v-for="(segment, index) in segments"
         :key="index"
         :segment="segment"
+        :story-id="storyId"
         :state-key="`${messageId}:${index}`"
         :alone="alone && segments.length === 1"
         :busy="busy"
@@ -617,8 +619,8 @@
 import { computed, ref, nextTick, toRaw, watch } from 'vue'
 import Button from 'primevue/button'
 import Menu from 'primevue/menu'
-import Textarea from 'primevue/textarea'
 import ChatSegment from './ChatSegment.vue'
+import MessageEditField from './MessageEditField.vue'
 import ChatStatus from './ChatStatus.vue'
 import ChatConsultation from './ChatConsultation.vue'
 import ChatShown from './ChatShown.vue'
@@ -685,7 +687,7 @@ const wording = computed(() => ({
 // away does not lose what was typed. See useNearTurns.
 const isEditing = ref(false)
 const editContent = ref('')
-const editTextarea = ref()
+const editTextarea = ref(/** @type {{ focus: () => void }|null} */ (null))
 holdTurnWhile(isEditing)
 
 // What the writer has opened in the message is kept by the chat rather than by
@@ -706,7 +708,7 @@ const startEditing = async () => {
       : message.value?.content || ''
   isEditing.value = true
   await nextTick()
-  editTextarea.value?.$el?.focus()
+  editTextarea.value?.focus()
 }
 
 const saveEdit = () => {

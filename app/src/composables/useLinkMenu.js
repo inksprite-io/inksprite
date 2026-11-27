@@ -1,9 +1,11 @@
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
+import { useDocumentLinks } from './useDocumentLinks.js'
 
 /**
  * @module composables/useLinkMenu
- * @description The documents `[[` opens a list of in the message field, and
- * `@`, which attaches the one picked (ai/context/attachments.js).
+ * @description The documents `[[` opens a list of in a message field, the
+ * chat's box or a message being edited, and `@`, which attaches the one
+ * picked (ai/context/attachments.js).
  *
  * As in a document (`editor/linkPicker`): typing `[[` lists the project's
  * documents, which narrow as a name is typed after it, and a `#` goes on to
@@ -170,4 +172,40 @@ export function useLinkMenu(field, draft, { suggest, textFor }) {
   }
 
   return { open, entries, active, pick, onKeydown }
+}
+
+/** @param {string} before - A message, or as much of it as comes before something */
+const commanding = before => /^\s*\//.test(before)
+
+/**
+ * The menu for a field a chat's message is written in: the box, or a message
+ * being edited. `[[` opens the documents and folders a link could go to, put
+ * in as a pasted link is, or as the path alone after a command. `@` opens the
+ * documents alone, and the one picked is attached: its link with the `@`
+ * before it. Not in a command, which takes a path, nor where nothing is
+ * attached, as in what the model said.
+ *
+ * @param {string} storyId
+ * @param {import('vue').Ref<HTMLTextAreaElement|null>} field - The textarea
+ * @param {import('vue').Ref<string>} draft - What it holds
+ * @param {Object} [options]
+ * @param {boolean} [options.attach] - Whether `@` attaches here
+ * @returns {ReturnType<typeof useLinkMenu>}
+ */
+export function useMessageLinks(storyId, field, draft, { attach: attaches = true } = {}) {
+  const documentLinks = useDocumentLinks(storyId)
+  return useLinkMenu(field, draft, {
+    suggest: (query, attach) => {
+      if (!attach) return documentLinks.suggest(query, '', { folders: true })
+      // With how long each is, since the whole of it goes to the model.
+      return !attaches || query.includes('#') || commanding(draft.value)
+        ? []
+        : documentLinks.suggest(query, '', { words: true })
+    },
+    textFor: (entry, before, attach) => {
+      if (commanding(before)) return documentLinks.chatPath(`/${entry.href}`)?.slice(1) ?? null
+      const link = documentLinks.chatLink(`/${entry.href}`, entry.title)
+      return link && attach ? `@${link}` : link
+    },
+  })
 }
