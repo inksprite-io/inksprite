@@ -10,8 +10,8 @@
  * too. So the release workflow signs each update with a key the release
  * environment alone holds (`scripts/sign-updates.js`), and the app checks
  * each update it downloads against the keys it was built with (`updates.js`):
- * one that none of them answers for is refused, once the check itself has
- * been seen to work (`UPDATE_CHECK` in `updateKeys.js`).
+ * one that none of them answers for is refused (`UPDATE_CHECK` in
+ * `updateKeys.js`).
  *
  * What is signed is which update it is, its version and its file's name, and
  * the hash of the file. The version is in it so that an old update, signed

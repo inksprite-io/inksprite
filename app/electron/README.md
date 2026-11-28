@@ -218,6 +218,5 @@ built with (`publisherName` under `azureSignOptions` in
 certificate). The Linux builds carry no signature the system checks, nor did
 Windows's before, so a release signs each update with a key
 of our own, and the app checks an update against the keys built into it
-(`src/updateKeys.js`). For now a failed check is only written to the app's
-log (`inksprite.log`), and the update is offered all the same
-(`UPDATE_CHECK` is `warn`).
+(`src/updateKeys.js`). An update that fails the check is never offered, and
+the app's log (`inksprite.log`) says why (`UPDATE_CHECK` is `refuse`).

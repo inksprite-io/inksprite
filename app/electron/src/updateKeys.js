@@ -34,11 +34,11 @@ qfRM/POHKFpkL+IdhfKhsjRdUwEP+dCv4LPyv5LrUbgyd2KhR/GRQ/yuEA==
  * all the same, and the app's log says what was wrong with it. `refuse`: it
  * is never offered, so never installed.
  *
- * `warn` for the first releases that check, so that a mistake in the check,
- * on a system it was never run on, costs nobody their updates. To be made
- * `refuse` once an update has been seen to pass on Windows and on Linux: the
- * log says `signed as ours` when one does.
+ * `warn` for the first releases that checked, so that a mistake in the
+ * check, on a system it was never run on, cost nobody their updates; `refuse`
+ * since an update was seen to pass on Linux and on Windows (the user's runs
+ * of v0.1.0-dev.33, 27 Nov 2026: the log said `signed as ours`).
  *
  * @type {'warn'|'refuse'}
  */
-export const UPDATE_CHECK = 'warn'
+export const UPDATE_CHECK = 'refuse'

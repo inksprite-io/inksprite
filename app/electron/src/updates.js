@@ -10,9 +10,8 @@
  * On Windows and Linux the app checks the download against a signature of
  * its own too, made as the release was built (`updateSignature.js`), since
  * Linux has no other and Windows had none before, and says in its log how
- * that went. An update no key the app was built with answers for is refused,
- * once the check has been seen to work; until then it is offered all the
- * same (`UPDATE_CHECK` in `updateKeys.js`). The page asks for the download
+ * that went. An update no key the app was built with answers for is refused
+ * (`UPDATE_CHECK` in `updateKeys.js`). The page asks for the download
  * and says when to install it (`src/composables/useUpdates.js`); nothing is
  * installed unasked, not even on quitting. An app run from the checkout
  * never looks.
