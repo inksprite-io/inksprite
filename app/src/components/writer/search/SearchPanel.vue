@@ -58,7 +58,7 @@
     </p>
 
     <ScrollPanel class="flex-1 min-h-0 overflow-auto">
-      <div class="flex flex-col pb-16">
+      <div class="flex flex-col pb-[calc(4rem+var(--outline-spare,0px))]">
         <section
           v-for="group in groups"
           :key="group.id"

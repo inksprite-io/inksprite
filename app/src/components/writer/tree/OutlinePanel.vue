@@ -1,6 +1,9 @@
 <template>
   <div class="h-full w-full flex flex-col">
-    <div class="flex-1 min-h-0">
+    <!-- Whichever shows keeps this much more room under its last row
+         (`--outline-spare`), so that the contents folding, which makes it
+         taller, leaves it where it was scrolled to. -->
+    <div class="flex-1 min-h-0" :style="{ '--outline-spare': `${spare}px` }">
       <!-- Hidden rather than taken down while the search shows, so it comes
            back as it was left: where it was scrolled to, what is being
            imported into it. -->
@@ -25,11 +28,13 @@
       :story-id="storyId"
       :document-id="documentId"
       @open-document="$emit('open-document', $event)"
+      @spare="spare = $event"
     />
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import DocumentContents from './DocumentContents.vue'
 import DocumentTree from './DocumentTree.vue'
 import SearchPanel from '../search/SearchPanel.vue'
@@ -56,4 +61,7 @@ const props = defineProps({
 defineEmits(['open-document', 'select-chat'])
 
 const searching = searchShowing(props.storyId)
+
+/** The height the contents gave up by folding, in pixels: none while they are open. */
+const spare = ref(0)
 </script>

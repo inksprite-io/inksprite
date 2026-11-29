@@ -14,9 +14,6 @@
  * @property {number} depth - How far in it is drawn: 0 at the top
  */
 
-/** How few entries are no contents: a title alone is nowhere to go. */
-export const FEWEST = 2
-
 /**
  * A list of headings, or of bookmarks, as the contents draw it.
  *

@@ -1,19 +1,19 @@
 <template>
-  <!-- Not there for a document with nowhere to go: no headings, or a title alone. -->
+  <!-- Always there, at the size it was given, whatever is open: a panel that
+       came and went, or grew and shrank, with each document moved the
+       outline about over it. Its divider is the colour of the one between
+       the panels, at half the width. -->
   <nav
-    v-if="entries.length >= FEWEST"
     ref="section"
-    class="relative flex-none min-h-0 flex flex-col border-t border-surface-200 dark:border-surface-700"
-    :style="folded ? undefined : { maxHeight: `${share}%` }"
+    class="relative flex-none flex flex-col border-t-2 border-(color:--p-content-border-color)"
     aria-label="Contents"
     data-contents
   >
-    <!-- The edge shared with the outline, dragged to give the contents more
-         of the panel or less. They take what they need up to that, so a
-         short list leaves the rest to the outline. -->
+    <!-- The edge shared with the outline, dragged to give the list more of
+         the panel or less. -->
     <div
       v-if="!folded"
-      class="absolute inset-x-0 -top-1 h-2 cursor-row-resize touch-none"
+      class="absolute inset-x-0 -top-[5px] h-2 cursor-row-resize touch-none"
       data-contents-edge
       @pointerdown="startDrag"
     />
@@ -39,8 +39,16 @@
     <div
       v-if="!folded"
       ref="list"
-      class="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 pb-2"
+      class="relative flex-none overflow-y-auto overflow-x-hidden px-2 pb-2"
+      :style="{ height: `${listHeight}px` }"
     >
+      <p
+        v-if="notice"
+        class="pl-6 pr-2 py-1 text-sm text-surface-500 dark:text-surface-400"
+        data-notice="no-contents"
+      >
+        {{ notice }}
+      </p>
       <button
         v-for="(entry, index) in entries"
         :key="index"
@@ -63,10 +71,9 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { goToEntry, useContents } from '@/composables/useContents.js'
-import { FEWEST } from '@/utils/contents.js'
 
 /**
  * The contents of the document showing in the editor, under the outline: its
@@ -74,9 +81,14 @@ import { FEWEST } from '@/utils/contents.js'
  * with the one the writer is in tinted. A click goes to one
  * (`useContents`).
  *
- * It folds to its heading, and takes as much of the panel as its list needs
- * up to a share the writer sets by dragging its top edge. Both are kept on
- * the device, for every project.
+ * Its list is a share of the panel's height, the same whatever is open, set
+ * by dragging the panel's top edge; it folds to its heading. Both are kept
+ * on the device, for every project.
+ *
+ * Folded, it gives its list's height to the outline above, whose rows would
+ * move if the outline was scrolled near its end: there is suddenly less to
+ * scroll. So the panel says how much it gave up (`spare`), and the outline
+ * keeps that much more room under its last row, and stays where it was.
  *
  * @typedef {Object} Props
  * @property {string} storyId
@@ -87,12 +99,16 @@ const props = defineProps({
   documentId: { type: String, default: '' },
 })
 
-/** `open-document`: an entry was gone to, and its document is to show. */
-const emit = defineEmits(['open-document'])
+/**
+ * `open-document`: an entry was gone to, and its document is to show.
+ * `spare`: how much room the outline is to keep under its rows, in pixels:
+ * the list's height while the contents are folded, and none otherwise.
+ */
+const emit = defineEmits(['open-document', 'spare'])
 
-/** The least and the most of the panel the contents can be given, in percent. */
+/** The least and the most of the panel the list can be given, in percent. */
 const SHARES = [15, 80]
-/** What they are given until the writer says. */
+/** What it is given until the writer says. */
 const SHARE = 40
 
 const contents = useContents(props.storyId)
@@ -100,6 +116,18 @@ const { getState, setState } = useApplicationState()
 
 const entries = computed(() => (props.documentId ? contents.entriesOf(props.documentId) : []))
 const place = computed(() => (props.documentId ? contents.placeOf(props.documentId) : -1))
+
+/**
+ * What is said in an empty list: that the document has nothing to list.
+ * Nothing for what never has: a picture, a script, no document at all.
+ */
+const notice = computed(() => {
+  if (entries.value.length > 0 || !props.documentId) return ''
+  const lists = contents.listsOf(props.documentId)
+  if (lists === 'headings') return 'No headings in this document.'
+  if (lists === 'bookmarks') return 'No bookmarks in this PDF.'
+  return ''
+})
 
 const folded = computed(() => getState('ui.contentsFolded') === true)
 
@@ -112,7 +140,7 @@ const section = ref(null)
 const list = ref(null)
 
 /**
- * A share of the panel within what the contents can be given.
+ * A share of the panel within what the list can be given.
  *
  * @param {unknown} value
  * @returns {number}
@@ -122,24 +150,54 @@ const shareWithin = value =>
     ? Math.min(SHARES[1], Math.max(SHARES[0], value))
     : SHARE
 
-/** How much of the panel the contents may take, in percent. */
+/** How much of the panel's height the list takes, in percent. */
 const share = ref(shareWithin(getState('ui.contentsShare')))
 
+/** The height of the panel the contents are in, in pixels. */
+const panelHeight = ref(0)
+/** @type {ResizeObserver|null} */
+let sizer = null
+
+onMounted(() => {
+  const panel = section.value?.parentElement
+  if (!panel) return
+  panelHeight.value = panel.clientHeight
+  if (typeof ResizeObserver === 'undefined') return
+  sizer = new ResizeObserver(() => {
+    panelHeight.value = panel.clientHeight
+  })
+  sizer.observe(panel)
+})
+onBeforeUnmount(() => sizer?.disconnect())
+
+/** The list's height, in pixels: its share of the panel. */
+const listHeight = computed(() => Math.round((share.value / 100) * panelHeight.value))
+
+watch([folded, listHeight], () => emit('spare', folded.value ? listHeight.value : 0), {
+  immediate: true,
+})
+
 /**
- * Drag the top edge: the contents may take the panel from there down.
+ * Drag the top edge: the list takes the panel from under its heading down.
  *
  * @param {PointerEvent} event
  */
 const startDrag = event => {
   const panel = section.value?.parentElement
   const edge = /** @type {HTMLElement} */ (event.currentTarget)
-  if (!panel) return
+  if (!panel || !section.value || !list.value) return
   event.preventDefault()
   edge.setPointerCapture(event.pointerId)
+  // What is between the edge and the list: the divider and the heading.
+  const above = section.value.offsetHeight - list.value.offsetHeight
+  // Where on the edge it was taken hold of, so that holding it moves nothing.
+  const held = event.clientY - section.value.getBoundingClientRect().top
   /** @param {PointerEvent} moved */
   const drag = moved => {
     const box = panel.getBoundingClientRect()
-    if (box.height > 0) share.value = shareWithin(((box.bottom - moved.clientY) / box.height) * 100)
+    if (box.height <= 0) return
+    const top = moved.clientY - held
+    share.value = shareWithin(((box.bottom - top - above) / box.height) * 100)
   }
   const drop = () => {
     edge.removeEventListener('pointermove', drag)

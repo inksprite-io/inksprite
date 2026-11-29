@@ -39,7 +39,14 @@
     </PanelHeader>
 
     <ScrollPanel class="flex-1 min-h-0 overflow-auto overflow-x-hidden">
-      <div class="p-2 pb-[10rem]" role="tree" aria-label="Documents" @contextmenu="openRootMenu">
+      <!-- Room under the last row, and as much again as the panel asks for
+           (`--outline-spare`, see OutlinePanel). -->
+      <div
+        class="p-2 pb-[calc(10rem+var(--outline-spare,0px))]"
+        role="tree"
+        aria-label="Documents"
+        @contextmenu="openRootMenu"
+      >
         <DocumentNode
           v-if="root"
           ref="rootNode"

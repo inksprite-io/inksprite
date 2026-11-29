@@ -104,6 +104,7 @@ export const clearContents = () => {
  * @param {string} storyId
  * @returns {{
  *   entriesOf: (documentId: string) => ContentsEntry[],
+ *   listsOf: (documentId: string) => 'headings'|'bookmarks'|null,
  *   placeOf: (documentId: string) => number,
  * }}
  */
@@ -158,6 +159,21 @@ export function useContents(storyId) {
   }
 
   /**
+   * What a document's contents are made of, for saying it has none: a laid
+   * out text's headings, or a PDF's bookmarks once its view has read them.
+   * Null for what lists nothing, and for a PDF not read yet.
+   *
+   * @param {string} documentId
+   * @returns {'headings'|'bookmarks'|null}
+   */
+  const listsOf = documentId => {
+    const document = api.get(documentId)
+    if (!document) return null
+    if (document.type === 'file') return bookmarks.has(documentId) ? 'bookmarks' : null
+    return document.type === 'text' && !api.isPlain(documentId) ? 'headings' : null
+  }
+
+  /**
    * Which of a document's entries its view is in.
    *
    * @param {string} documentId
@@ -165,5 +181,5 @@ export function useContents(storyId) {
    */
   const placeOf = documentId => places.get(documentId) ?? -1
 
-  return { entriesOf, placeOf }
+  return { entriesOf, listsOf, placeOf }
 }
