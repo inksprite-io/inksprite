@@ -1,3 +1,4 @@
+/* global Blob, HTMLCanvasElement, queueMicrotask */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { nextTick, watchEffect } from 'vue'
 
@@ -242,5 +243,94 @@ describe('a drawing as markup', () => {
     ).toBe(
       '<img class="diagram" src="data:image/svg+xml;charset=utf-8,%3Csvg%3E" width="12" height="8" alt="Diagram">'
     )
+  })
+})
+
+describe('a diagram as a picture to copy', () => {
+  /** What was drawn on the canvas: its size, what filled it and the image put on it. */
+  let canvas
+  /** @type {Array<{mockRestore: () => void}>} */
+  let spies
+
+  beforeEach(() => {
+    canvas = { size: null, fills: [], images: [] }
+    // An image that loads whatever it is given, as soon as it is given it.
+    vi.stubGlobal(
+      'Image',
+      class {
+        set src(address) {
+          this.address = address
+          queueMicrotask(() => this.onload?.())
+        }
+      }
+    )
+    const context = {
+      fillStyle: '',
+      fillRect: (...box) => canvas.fills.push([context.fillStyle, ...box]),
+      drawImage: (image, ...box) => canvas.images.push([image.address, ...box]),
+    }
+    spies = [
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context),
+      vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(function (done, type) {
+        canvas.size = [this.width, this.height]
+        done(new Blob(['picture'], { type }))
+      }),
+    ]
+  })
+
+  afterEach(() => {
+    for (const spy of spies) spy.mockRestore()
+    vi.unstubAllGlobals()
+    document.documentElement.classList.remove('dark')
+  })
+
+  it('is a PNG at twice its size, on white, in the light theme’s colours', async () => {
+    const { mermaid, diagramPng } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg(300, 200) })
+    document.documentElement.classList.add('dark')
+
+    const blob = await diagramPng('flowchart LR\n  A --> B')
+
+    expect(blob.type).toBe('image/png')
+    expect(mermaid.initialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ theme: 'neutral' })
+    )
+    expect(canvas.size).toEqual([600, 400])
+    expect(canvas.fills).toEqual([['#fff', 0, 0, 600, 400]])
+    expect(canvas.images).toHaveLength(1)
+    expect(canvas.images[0].slice(1)).toEqual([0, 0, 600, 400])
+  })
+
+  it('gives the image a size of its own to be drawn at', async () => {
+    const { mermaid, diagramPng } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg(300, 200) })
+
+    await diagramPng('flowchart LR\n  A --> B')
+
+    const [address] = canvas.images[0]
+    const drawn = decodeURIComponent(address.slice(address.indexOf(',') + 1))
+    expect(drawn).toMatch(/^<svg[^>]* width="300"/)
+    expect(drawn).toMatch(/^<svg[^>]* height="200"/)
+    expect(drawn).not.toMatch(/^<svg[^>]* width="100%"/)
+  })
+
+  it('is no larger than a canvas takes, for a diagram that is very large', async () => {
+    const { mermaid, diagramPng } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg(4000, 3000) })
+
+    await diagramPng('flowchart LR\n  A --> B')
+
+    const [width, height] = canvas.size
+    expect(width * height).toBeLessThanOrEqual(16_000_000 * 1.001)
+    expect(width / height).toBeCloseTo(4 / 3, 2)
+    expect(width).toBeGreaterThan(4000)
+  })
+
+  it('is refused for text that can’t be drawn', async () => {
+    const { mermaid, diagramPng } = await fresh()
+    mermaid.render.mockRejectedValue(new Error('Parse error on line 1:'))
+
+    await expect(diagramPng('nope')).rejects.toThrow()
+    expect(canvas.images).toEqual([])
   })
 })

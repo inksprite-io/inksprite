@@ -5,8 +5,12 @@ import { EditorView } from 'prosemirror-view'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
 import { createEditorState } from '../../src/editor/state.js'
 import {
+  deleteDiagram,
+  diagramAt,
   diagramBeside,
   diagramKey,
+  diagramUnder,
+  editDiagram,
   insertDiagram,
   isDiagramNode,
   openDiagram,
@@ -365,5 +369,117 @@ describe('a diagram in the editor', () => {
     vi.advanceTimersByTime(1000)
 
     expect(draws).not.toHaveBeenCalled()
+  })
+
+  it('is selected by Backspace from the line after it, and Delete from the line before', async () => {
+    const editorView = viewOf(DOC)
+    await settled()
+    const { pos } = blockOf(editorView.state, isDiagramNode)
+    const put = at =>
+      editorView.dispatch(
+        editorView.state.tr.setSelection(TextSelection.create(editorView.state.doc, at))
+      )
+
+    put(endOf(editorView.state, 'After.') - 'After.'.length)
+    expect(press(editorView, 'Backspace')).toBe(true)
+    expect(editorView.state.selection).toBeInstanceOf(NodeSelection)
+    expect(editorView.state.selection.from).toBe(pos)
+
+    put(endOf(editorView.state, 'Before.'))
+    expect(press(editorView, 'Delete')).toBe(true)
+    expect(editorView.state.selection.from).toBe(pos)
+    // Nothing went into its text.
+    expect(serializeMarkdown(editorView.state.doc)).toBe(DOC)
+  })
+
+  it('leaves Backspace and Delete alone inside a line, and beside anything else', async () => {
+    const editorView = viewOf(`${DOC}\n\nLast.`)
+    await settled()
+    const put = at =>
+      editorView.dispatch(
+        editorView.state.tr.setSelection(TextSelection.create(editorView.state.doc, at))
+      )
+
+    // What the diagrams' own handler makes of a key: the editor's others delete as ever.
+    const ours = key =>
+      diagramKey
+        .get(editorView.state)
+        .props.handleKeyDown(
+          editorView,
+          new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+        )
+
+    put(endOf(editorView.state, 'After.'))
+    expect(ours('Backspace')).toBe(false)
+    expect(ours('Delete')).toBe(false)
+    put(endOf(editorView.state, 'Before.') - 2)
+    expect(ours('Delete')).toBe(false)
+    expect(serializeMarkdown(editorView.state.doc)).toBe(`${DOC}\n\nLast.`)
+  })
+
+  it('is found from its picture, and not from its text', async () => {
+    const editorView = viewOf(DOC)
+    await settled()
+    const { pos } = blockOf(editorView.state, isDiagramNode)
+
+    expect(diagramUnder(editorView, block(editorView).querySelector('img'))).toBe(pos)
+    expect(diagramUnder(editorView, block(editorView))).toBe(pos)
+    expect(diagramUnder(editorView, block(editorView).querySelector('code'))).toBeNull()
+    expect(diagramUnder(editorView, editorView.dom.querySelector('p'))).toBeNull()
+    expect(diagramUnder(editorView, null)).toBeNull()
+  })
+})
+
+describe('the diagram a menu is for', () => {
+  const state = createEditorState(DOC)
+  const { pos, node } = blockOf(state, isDiagramNode)
+  const selected = state.apply(state.tr.setSelection(NodeSelection.create(state.doc, pos)))
+
+  /** Run a command, and hand back the state after it. */
+  const run = (from, command) => {
+    let next = null
+    const ran = command(from, tr => (next = from.apply(tr)))
+    return { ran, next }
+  }
+
+  it('is the one selected, or the one the caret is in', () => {
+    expect(diagramAt(selected)).toEqual({ pos, node, open: false })
+    expect(diagramAt(caretAt(state, pos + 3))).toEqual({ pos, node, open: true })
+  })
+
+  it('is none anywhere else, a rule selected among them', () => {
+    expect(diagramAt(caretAt(state, 2))).toBeNull()
+    const ruled = createEditorState('One.\n\n---\n\nTwo.')
+    const rule = blockOf(ruled, each => each.type.name === 'horizontal_rule')
+    const onRule = ruled.apply(ruled.tr.setSelection(NodeSelection.create(ruled.doc, rule.pos)))
+    expect(diagramAt(onRule)).toBeNull()
+  })
+
+  it('is opened from where it is selected, the caret at the end of its text', () => {
+    const { ran, next } = run(selected, editDiagram)
+    expect(ran).toBe(true)
+    expect(next.selection.head).toBe(pos + 1 + node.content.size)
+    expect(openDiagram(next)).not.toBeNull()
+  })
+
+  it('is not opened where it is open, or where there is none', () => {
+    expect(editDiagram(caretAt(state, pos + 3))).toBe(false)
+    expect(editDiagram(caretAt(state, 2))).toBe(false)
+  })
+
+  it('is deleted whole, selected or with the caret in it', () => {
+    for (const from of [selected, caretAt(state, pos + 3)]) {
+      const { ran, next } = run(from, deleteDiagram)
+      expect(ran).toBe(true)
+      expect(serializeMarkdown(next.doc)).toBe('Before.\n\nAfter.')
+    }
+    expect(deleteDiagram(caretAt(state, 2))).toBe(false)
+  })
+
+  it('leaves an empty line where it was all there was', () => {
+    const alone = createEditorState(`\`\`\`mermaid\n${FLOW}\n\`\`\``)
+    const { next } = run(alone, deleteDiagram)
+    expect(serializeMarkdown(next.doc)).toBe('')
+    expect(next.doc.firstChild.type.name).toBe('paragraph')
   })
 })

@@ -15,12 +15,18 @@
  * arrow key from the line beside it, and Enter on one that is selected.
  * Escape shuts it and leaves it selected, and so does moving out of it.
  *
+ * Backspace from the line after a diagram, or Delete from the line before,
+ * selects it, and the same key again deletes it: joined as two blocks of
+ * text are, the line would go into text that is out of sight. The editor's
+ * menu, opened on a diagram, is for that diagram (`diagramUnder`,
+ * `diagramAt`): its text opened, its picture copied, the diagram deleted.
+ *
  * A diagram with nothing drawn yet, or whose text Mermaid can't read, shows
  * its text whether or not it is open, with what is wrong under it; the last
  * picture that could be drawn stays above, faded.
  */
 
-/* global Node */
+/* global Element, Node */
 import { NodeSelection, Plugin, PluginKey, TextSelection } from 'prosemirror-state'
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { Fragment } from 'prosemirror-model'
@@ -68,6 +74,41 @@ export function openDiagram(state) {
 }
 
 /**
+ * The diagram a menu is for: the one selected, or the one the caret is in.
+ *
+ * @param {EditorState} state
+ * @returns {{pos: number, node: ProseNode, open: boolean}|null}
+ */
+export function diagramAt(state) {
+  const { selection } = state
+  if (selection instanceof NodeSelection) {
+    if (!isDiagramNode(selection.node)) return null
+    return { pos: selection.from, node: selection.node, open: false }
+  }
+  const open = openDiagram(state)
+  return open ? { pos: open.from, node: selection.$from.parent, open: true } : null
+}
+
+/**
+ * The diagram something in the page belongs to, where it is not the
+ * diagram's text: its picture, or the room around it. A click in its text is
+ * a click in text.
+ *
+ * @param {EditorView} view
+ * @param {EventTarget|null} target - What was clicked
+ * @returns {number|null} Where the diagram's node is
+ */
+export function diagramUnder(view, target) {
+  if (!(target instanceof Element)) return null
+  const block = target.closest('.diagram-block')
+  if (!block || !view.dom.contains(block)) return null
+  const text = block.querySelector('pre > code')
+  if (!text || text.parentElement?.contains(target)) return null
+  const pos = view.posAtDOM(text, 0) - 1
+  return pos >= 0 && isDiagramNode(view.state.doc.nodeAt(pos)) ? pos : null
+}
+
+/**
  * The diagram that is the block before or after the one the caret is in.
  *
  * @param {EditorState} state
@@ -107,6 +148,35 @@ export const insertDiagram = (state, dispatch) => {
     const tr = state.tr.replaceWith(place.from, place.to, block)
     tr.setSelection(TextSelection.create(tr.doc, place.from + 1 + STARTER.length))
     dispatch(tr.scrollIntoView())
+  }
+  return true
+}
+
+/**
+ * Open the diagram that is selected: the caret at the end of its text.
+ *
+ * @type {Command}
+ */
+export const editDiagram = (state, dispatch) => {
+  const found = diagramAt(state)
+  if (!found || found.open) return false
+  if (dispatch) {
+    dispatch(state.tr.setSelection(caretIn(state, found.pos, found.node, 'end')).scrollIntoView())
+  }
+  return true
+}
+
+/**
+ * Delete the diagram that is selected, or that the caret is in.
+ *
+ * @type {Command}
+ */
+export const deleteDiagram = (state, dispatch) => {
+  const found = diagramAt(state)
+  if (!found) return false
+  if (dispatch) {
+    const tr = state.tr.setSelection(NodeSelection.create(state.doc, found.pos))
+    dispatch(tr.deleteSelection().scrollIntoView())
   }
   return true
 }
@@ -274,9 +344,19 @@ const ARROWS = /** @type {const} */ ({
  * @param {KeyboardEvent} event
  */
 function keyed(view, event) {
-  if (event.shiftKey || event.altKey || event.metaKey || event.ctrlKey) return null
   const { state } = view
   const { selection } = state
+
+  // With a modifier or without: each deletes more, and would join as much.
+  if (event.key === 'Backspace' || event.key === 'Delete') {
+    const direction = event.key === 'Delete' ? 1 : -1
+    const { $head, empty } = selection
+    const edge = direction > 0 ? $head.parent.content.size : 0
+    if (!empty || $head.parentOffset !== edge) return null
+    const beside = diagramBeside(state, direction)
+    return beside ? state.tr.setSelection(NodeSelection.create(state.doc, beside.pos)) : null
+  }
+  if (event.shiftKey || event.altKey || event.metaKey || event.ctrlKey) return null
 
   if (event.key === 'Escape') {
     const open = openDiagram(state)

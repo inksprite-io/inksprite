@@ -22,7 +22,7 @@
  * each time it is opened.
  */
 
-/* global DOMParser, MutationObserver */
+/* global DOMParser, Image, MutationObserver, XMLSerializer */
 import { shallowRef } from 'vue'
 
 /** @typedef {typeof import('mermaid').default} Mermaid */
@@ -58,6 +58,15 @@ const SECURE = [
   'htmlLabels',
   'fontFamily',
 ]
+
+/** What a drawing's address starts with, ahead of its SVG. */
+const SVG_ADDRESS = 'data:image/svg+xml;charset=utf-8,'
+
+/**
+ * The most pixels a picture copied out may have: what a canvas takes in
+ * every browser.
+ */
+const MOST_PIXELS = 16_000_000
 
 /** How many drawings to remember before starting again. */
 const REMEMBER = 100
@@ -220,9 +229,7 @@ async function drawWith(mermaid, source, inDark) {
     const { svg } = await mermaid.render(id, source)
     const size = sizeOf(svg)
     if (!size) return { error: 'This diagram can’t be shown.' }
-    return {
-      drawing: { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, ...size },
-    }
+    return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), ...size } }
   } catch (error) {
     return { error: reasonOf(error, source) }
   } finally {
@@ -288,6 +295,59 @@ export function diagramOf(source) {
   if (had) return had
   drawDiagram(source, { dark: inDark })
   return null
+}
+
+/**
+ * A drawing's SVG with its size written on it, as an address an image loads
+ * from. Mermaid's is as wide as it is given, and an image drawn onto a
+ * canvas is given nothing: some browsers draw nothing then.
+ *
+ * @param {Drawing} drawing
+ * @returns {string}
+ */
+function sizedAddress({ src, width, height }) {
+  const parsed = new DOMParser().parseFromString(
+    decodeURIComponent(src.slice(SVG_ADDRESS.length)),
+    'image/svg+xml'
+  )
+  parsed.documentElement.setAttribute('width', String(width))
+  parsed.documentElement.setAttribute('height', String(height))
+  return SVG_ADDRESS + encodeURIComponent(new XMLSerializer().serializeToString(parsed))
+}
+
+/**
+ * A diagram as a PNG, to go where its text would mean nothing: another app,
+ * by the clipboard. In the light theme's colours on white, whatever the
+ * page's theme, since nobody knows what it will be pasted onto; and at twice
+ * its size, so that it is sharp there.
+ *
+ * @param {string} source - The diagram as written, without its fence
+ * @returns {Promise<Blob>} Rejected where the diagram can't be drawn
+ */
+export async function diagramPng(source) {
+  const { drawing } = await drawDiagram(source, { dark: false })
+  if (!drawing) throw new Error('The diagram could not be drawn')
+  const image = new Image()
+  await new Promise((resolve, reject) => {
+    image.onload = resolve
+    image.onerror = () => reject(new Error('The drawing could not be loaded'))
+    image.src = sizedAddress(drawing)
+  })
+  const scale = Math.min(2, Math.sqrt(MOST_PIXELS / (drawing.width * drawing.height)))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(drawing.width * scale)
+  canvas.height = Math.round(drawing.height * scale)
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('No canvas to draw on')
+  context.fillStyle = '#fff'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.drawImage(image, 0, 0, canvas.width, canvas.height)
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      blob => (blob ? resolve(blob) : reject(new Error('The canvas gave no picture'))),
+      'image/png'
+    )
+  })
 }
 
 /**

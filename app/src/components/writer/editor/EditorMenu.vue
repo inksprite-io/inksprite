@@ -12,13 +12,21 @@
 </template>
 
 <script setup>
+/* global ClipboardItem */
 import { ref, shallowRef } from 'vue'
 import ContextMenu from 'primevue/contextmenu'
 import { NodeSelection, TextSelection } from 'prosemirror-state'
 import { cellAround, deleteColumn, deleteRow, deleteTable } from 'prosemirror-tables'
 import { alignColumn, alignmentAt, insertColumn, insertRow } from '@/editor/tables.js'
 import { insertCodeBlock, insertRule, insertTable } from '@/editor/insert.js'
-import { insertDiagram } from '@/editor/diagrams.js'
+import {
+  deleteDiagram,
+  diagramAt,
+  diagramUnder,
+  editDiagram,
+  insertDiagram,
+} from '@/editor/diagrams.js'
+import { diagramOf, diagramPng } from '@/utils/diagrams.js'
 import { insertFormula } from '@/editor/formulas.js'
 import { forgetWord, lintAt, replaceWith, spellingKey } from '@/editor/spelling.js'
 import { pasteMarkdown, readClipboard, selectionMarkdown } from '@/editor/clipboard.js'
@@ -31,9 +39,10 @@ import { useToast } from '@/composables/useToast'
 
 /**
  * The editor's right-click menu: on a flagged word, the spelling checker's
- * suggestions and dictionaries first, and on a picture its alt text, a look
- * at its own size and a copy saved; then the clipboard, with Markdown both
- * ways and a paste without formatting; links and comments; a picture, a
+ * suggestions and dictionaries first, on a picture its alt text, a look
+ * at its own size and a copy saved, and on a diagram its text opened and the
+ * diagram deleted; then the clipboard, with Markdown both ways, a diagram
+ * as a picture and a paste without formatting; links and comments; a picture, a
  * table, a rule or a code block to insert; and in a table, the table's own
  * items, the only way to add a row or a column.
  *
@@ -176,6 +185,67 @@ function pictureItems(view, onPicture) {
 }
 
 /**
+ * What the menu offers on a diagram, selected or with the caret in it: its
+ * text opened, and the diagram deleted.
+ *
+ * @param {EditorView} view
+ * @returns {MenuItem[]}
+ */
+function diagramItems(view) {
+  const found = diagramAt(view.state)
+  if (!found) return []
+  return [
+    ...(found.open ? [] : [commandItem(view, 'Edit diagram', editDiagram)]),
+    commandItem(view, 'Delete diagram', deleteDiagram),
+  ]
+}
+
+/**
+ * Whether a picture can be put on the clipboard here. Not every browser has
+ * the clipboard's own items, which a picture needs.
+ */
+const copiesPictures = () =>
+  typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function'
+
+/**
+ * A diagram's picture onto the clipboard, and a word to say so, since a
+ * clipboard shows nothing. Written at once with the picture still to come:
+ * a browser takes a write only while the click is being answered.
+ *
+ * @param {string} source - The diagram as written
+ */
+const copyDiagram = async source => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': diagramPng(source) })])
+    toast.success('Copied', { duration: 2000 })
+  } catch (error) {
+    console.error('Failed to copy a diagram as a picture:', error)
+    toast.error('Could not copy the diagram. The browser did not allow it here.')
+  }
+}
+
+/**
+ * A diagram copied as a picture, for somewhere its text would mean nothing:
+ * offered on a diagram, and greyed for one that can't be drawn.
+ *
+ * @param {EditorView} view
+ * @returns {MenuItem[]}
+ */
+function copyPictureItems(view) {
+  const found = diagramAt(view.state)
+  if (!found || !copiesPictures()) return []
+  const source = found.node.textContent
+  const drawn = diagramOf(source)
+  return [
+    {
+      label: 'Copy as picture',
+      disabled: !!drawn && !drawn.drawing,
+      command: then(view, () => copyDiagram(source)),
+    },
+  ]
+}
+
+/**
  * Cut, copy and paste, and Markdown both ways.
  *
  * @param {EditorView} view
@@ -213,6 +283,7 @@ function clipboardItems(view) {
       disabled: empty,
       command: then(view, () => navigator.clipboard.writeText(selectionMarkdown(view.state))),
     },
+    ...copyPictureItems(view),
     {
       label: 'Paste',
       shortcut: keyLabel('Mod-v'),
@@ -384,14 +455,24 @@ const open = (view, event) => {
   const pointer = event.button === 2 || event.ctrlKey
   if (pointer && event.shiftKey) return false
 
-  const at = pointer ? view.posAtCoords({ left: event.clientX, top: event.clientY }) : null
-  if (pointer && !at) return false
+  // On a diagram's picture, the menu is for the diagram.
+  const diagram = pointer ? diagramUnder(view, event.target) : null
+  const at =
+    pointer && diagram === null
+      ? view.posAtCoords({ left: event.clientX, top: event.clientY })
+      : null
+  if (pointer && diagram === null && !at) return false
   // On a picture, the menu is for it, selected.
   const picture =
     at && at.inside >= 0 && view.state.doc.nodeAt(at.inside)?.type.name === 'image'
       ? at.inside
       : null
-  if (picture !== null) {
+  if (diagram !== null) {
+    // Selected, unless the caret is in it: one that is open stays open.
+    if (diagramAt(view.state)?.pos !== diagram) {
+      view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, diagram)))
+    }
+  } else if (picture !== null) {
     view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, picture)))
   } else if (at) {
     const { selection } = view.state
@@ -407,6 +488,7 @@ const open = (view, event) => {
 
   const sections = [
     pictureItems(view, onPicture),
+    diagramItems(view),
     spellingItems(view, at ? at.pos : view.state.selection.head),
     clipboardItems(view),
     markItems(view),
