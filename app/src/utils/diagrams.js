@@ -44,6 +44,66 @@ import { shallowRef } from 'vue'
 const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
 
 /**
+ * A diagram's colours on the dark page: the app's own greys, each thing a
+ * step lighter than what it lies on, the page, a group on it, a box in the
+ * group. Mermaid's dark theme is black boxes on grey-green groups, with a
+ * pale shadow that reads as a glow where the page is darker than the box.
+ */
+const PAGE = '#172033'
+const GROUP = '#1e293b'
+const BETWEEN = '#293548'
+const BOX = '#334155'
+const GROUP_EDGE = '#475569'
+const BOX_EDGE = '#64748b'
+const LINE = '#94a3b8'
+const WORDS = '#cbd5e1'
+const BOX_WORDS = '#e2e8f0'
+
+/**
+ * Those colours as Mermaid's dark theme takes them. Laid over that theme and
+ * not its plain one, to keep the colours it tells a chart's parts apart by,
+ * a pie's slices and a mind map's branches. It works most colours out from a
+ * few, and some of those before it looks here, so the ones it would get
+ * wrong are named too.
+ *
+ * @type {Record<string, string|boolean>}
+ */
+const DARK = {
+  useGradient: false,
+  dropShadow: 'none',
+  background: PAGE,
+  // Boxes: a flowchart's, a sequence diagram's actors, a state, a class, a table's rows.
+  mainBkg: BOX,
+  border1: BOX_EDGE,
+  primaryTextColor: BOX_WORDS,
+  nodeTextColor: BOX_WORDS,
+  rowOdd: BOX,
+  rowEven: BETWEEN,
+  personBkg: BOX,
+  personBorder: BOX_EDGE,
+  // Groups, and what is drawn as one: a note, a state that holds others.
+  clusterBkg: GROUP,
+  border2: GROUP_EDGE,
+  noteBkgColor: GROUP,
+  noteBorderColor: GROUP_EDGE,
+  noteTextColor: WORDS,
+  compositeBackground: GROUP,
+  altBackground: GROUP,
+  activationBkgColor: GROUP_EDGE,
+  // Words, and the lines between things, which are quieter than the words.
+  mainContrastColor: WORDS,
+  textColor: WORDS,
+  titleColor: BOX_WORDS,
+  lineColor: LINE,
+  arrowheadColor: LINE,
+  defaultLinkColor: LINE,
+  signalColor: LINE,
+  transitionColor: LINE,
+  // Behind the words on a line, which lie on the page or on a group: between the two.
+  edgeLabelBackground: '#1a2537',
+}
+
+/**
  * What a diagram's own text may not set for itself, in a directive: what
  * Mermaid keeps from one by default, and what an image couldn't show, labels
  * as HTML and fonts it hasn't got.
@@ -159,6 +219,10 @@ const settings = inDark => ({
   htmlLabels: false,
   suppressErrorRendering: true,
   theme: inDark ? 'dark' : 'neutral',
+  // Its plain look on the dark page: the newer one, which is what it draws
+  // in otherwise, puts a shadow under a sequence diagram's boxes whatever
+  // the theme says.
+  ...(inDark ? { themeVariables: DARK, look: 'classic' } : {}),
   fontFamily: FONT,
   maxTextSize: LONGEST,
   // A label's lines are the ones it was written with, up to about a line of

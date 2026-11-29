@@ -109,6 +109,36 @@ describe('drawing a diagram', () => {
     expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark' }))
   })
 
+  it('draws on the dark page in the app’s own greys, with no shadows', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+
+    await drawDiagram('flowchart LR\n  A --> B', { dark: true })
+
+    const [asked] = mermaid.initialize.mock.calls[0]
+    // The plain look: the newer one shadows a sequence diagram's boxes whatever the theme says.
+    expect(asked.look).toBe('classic')
+    expect(asked.themeVariables).toMatchObject({ dropShadow: 'none', useGradient: false })
+    // Each a step lighter than what it lies on: the page, a group, a box.
+    const { background, clusterBkg, mainBkg } = asked.themeVariables
+    const light = colour => parseInt(colour.slice(1, 3), 16)
+    expect(light(background)).toBeLessThan(light(clusterBkg))
+    expect(light(clusterBkg)).toBeLessThan(light(mainBkg))
+  })
+
+  it('leaves the light page to Mermaid’s own theme and look', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+
+    await drawDiagram('flowchart LR\n  A --> B', { dark: true })
+    await drawDiagram('flowchart LR\n  A --> B', { dark: false })
+
+    const [asked] = mermaid.initialize.mock.calls[1]
+    expect(asked.theme).toBe('neutral')
+    expect(asked).not.toHaveProperty('themeVariables')
+    expect(asked).not.toHaveProperty('look')
+  })
+
   it('draws the same text once, asked together or again', async () => {
     const { mermaid, drawDiagram } = await fresh()
     mermaid.render.mockResolvedValue({ svg: svg() })
