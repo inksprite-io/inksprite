@@ -12,6 +12,8 @@
  *   a picture is a figure, as in the editor.
  * - A formula is typeset, KaTeX loaded for it if it isn't yet; one KaTeX
  *   can't read is its TeX as written.
+ * - A diagram is drawn, in the light theme's colours; one Mermaid can't read
+ *   is its text as written, as a code block.
  *
  * - Where each page's text can bring its own room above and below, the page's
  *   margins there are zero, which keeps Chrome from printing its own header
@@ -26,6 +28,7 @@ import { parseMarkdown } from '@/editor/markdown.js'
 import { schema } from '@/editor/schema.js'
 import { textAsItStands } from '@/editor/suggestionText.js'
 import { isDocumentHref } from '@/utils/documentLinks.js'
+import { diagramHtml, drawDiagram, isDiagram } from '@/utils/diagrams.js'
 import { loadMath, typesetMath } from '@/utils/math.js'
 
 /**
@@ -76,6 +79,16 @@ export async function printPage(content, picture) {
   for (const formula of formulas) {
     const html = typesetMath(formula.getAttribute('data-tex') || '', formula.tagName === 'DIV')
     if (html !== null) formula.innerHTML = html
+  }
+  for (const block of page.querySelectorAll('pre[data-params]')) {
+    if (!isDiagram(block.getAttribute('data-params'))) continue
+    // In the light theme's colours, whatever the app is in: paper is white.
+    const { drawing } = await drawDiagram(block.textContent ?? '', { dark: false })
+    if (!drawing) continue
+    const figure = inert.createElement('p')
+    figure.className = 'figure'
+    figure.innerHTML = diagramHtml(drawing)
+    block.replaceWith(figure)
   }
   for (const paragraph of page.querySelectorAll('p')) {
     const [only] = paragraph.childNodes

@@ -66,7 +66,7 @@ describe('answerRequest', () => {
     expect(reads).toContain("`model` is inksprite's own assistant")
     expect(reads).toContain('export_document gives a document, or a folder, as files')
     expect(reads).not.toMatch(
-      /edit_document|add_comment|suggest|change the document|import_document/
+      /edit_document|add_comment|suggest|change the document|import_document|mermaid/
     )
 
     const writes = instructionsFor({ ...APP, readOnly: false })
@@ -76,6 +76,7 @@ describe('answerRequest', () => {
     expect(writes).toContain('import_document copies a file from your side into a project')
     expect(writes).toContain('add_comment')
     expect(writes).toContain("carries this connection's name")
+    expect(writes).toContain('a fenced code block whose language is `mermaid` as a diagram')
     // Whether to suggest is the app's own assistant's to be told, call by call.
     expect(writes).toContain(
       'When the user asks for suggestions and not edits, give those three `suggest`'

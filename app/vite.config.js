@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { copyFile } from 'node:fs/promises'
 import { fileURLToPath, URL } from 'node:url'
+import { onlyForDiagrams } from './src/platform/diagramChunks.js'
 import { PRICES_PATH, priceListResponse } from './src/ai/prices.js'
 
 /**
@@ -49,7 +50,9 @@ let removeServiceWorker = false
  * load; not the pictures and the manifest under static/, which only the
  * browser itself asks for, and not oauth/, which only authorization servers
  * read. Harper's WebAssembly (16 MB) is kept when the spelling checker first
- * loads it, not up front. A new build waits until the page reloads into it
+ * loads it, not up front, and so are the scripts only a diagram needs
+ * (`onlyForDiagrams`), megabytes that most writers never ask for. A new build
+ * waits until the page reloads into it
  * (`platform/serviceWorker.js`). The desktop app and the dev server have none.
  *
  * Built with VITE_REMOVE_SERVICE_WORKER=true, `sw.js` is `sw-remove.js`
@@ -62,7 +65,7 @@ const serviceWorker = {
   configResolved(config) {
     removeServiceWorker = config.env.VITE_REMOVE_SERVICE_WORKER === 'true'
   },
-  async writeBundle({ dir }) {
+  async writeBundle({ dir }, bundle) {
     if (!dir) return
     if (removeServiceWorker) {
       await copyFile(new URL('./sw-remove.js', import.meta.url), `${dir}/sw.js`)
@@ -73,6 +76,7 @@ const serviceWorker = {
     const { warnings } = await generateSW({
       globDirectory: dir,
       globPatterns: ['index.html', 'assets/**/*.{js,mjs,css,woff2}'],
+      globIgnores: onlyForDiagrams(bundle),
       // The app's main chunk is near 3 MB, over Workbox's 2 MB default.
       maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       // Their names change with their contents.
@@ -85,6 +89,14 @@ const serviceWorker = {
           urlPattern: /\/assets\/[^/]+\.wasm$/,
           handler: 'CacheFirst',
           options: { cacheName: 'webassembly', expiration: { maxEntries: 4 } },
+        },
+        {
+          // A script that isn't kept up front, which only a diagram's are:
+          // kept once it has been asked for, so a diagram drawn once is
+          // drawn offline too. One that is kept up front never gets here.
+          urlPattern: /\/assets\/[^/]+\.m?js$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'diagrams', expiration: { maxEntries: 200 } },
         },
       ],
       cleanupOutdatedCaches: true,

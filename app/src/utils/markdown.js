@@ -26,6 +26,11 @@
  * here is shown where it was typed — a chat message, a model's reply, a
  * document — and a writer who ended a line meant it to end there.
  *
+ * A fenced block whose language is `mermaid` is a diagram, drawn by
+ * `utils/diagrams.js` once its fence is shut: one still being written has no
+ * end to draw to. Until it is drawn, and where Mermaid can't read it, it
+ * stays the code block it was written as.
+ *
  * Math is TeX, as models write it: `$$…$$` or `\[…\]` for a formula set on
  * its own, `$…$` or `\(…\)` for one in a sentence, found as a document finds
  * them (`utils/tex.js`) and typeset by `utils/math.js`. Where a formula has
@@ -34,6 +39,7 @@
 
 import { Marked } from 'marked'
 import he from 'he'
+import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
 
@@ -119,6 +125,23 @@ const math = [
 ]
 
 /**
+ * Whether a fenced block has its closing fence: a line of the characters it
+ * opened with, at least as many. One without is still being written.
+ *
+ * @param {string} raw - The block as it was written, fences and all
+ * @returns {boolean}
+ */
+export function fenceShut(raw) {
+  const opened = /^ {0,3}(`{3,}|~{3,})/.exec(raw)
+  if (!opened) return false
+  const [, fence] = opened
+  const lines = raw.trimEnd().split('\n')
+  if (lines.length < 2) return false
+  const last = lines[lines.length - 1].trim()
+  return last.length >= fence.length && [...last].every(char => char === fence[0])
+}
+
+/**
  * The one reader everything goes through.
  *
  * A renderer that returns `false` is saying it has nothing special to do, and
@@ -130,6 +153,14 @@ const reader = new Marked({
   extensions: math,
   renderer: {
     html: ({ text }) => escapeHtml(text),
+
+    // A diagram, once it is all there and has been drawn. Nothing of its
+    // text goes into the page: only the picture's address and its size.
+    code(token) {
+      if (!isDiagram(token.lang) || !fenceShut(token.raw)) return false
+      const drawn = diagramOf(token.text)
+      return drawn?.drawing ? `<p>${diagramHtml(drawn.drawing)}</p>\n` : false
+    },
 
     link(token) {
       if (isSafeUrl(token.href)) return false

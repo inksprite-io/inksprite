@@ -47,6 +47,7 @@ import { spellingPlugin } from './spelling.js'
 import { commentDraftPlugin } from './commentDraft.js'
 import { figuresPlugin } from './pictures.js'
 import { streamingPlugin } from './streaming.js'
+import { diagramsPlugin, isDiagramNode } from './diagrams.js'
 import { formulaRules, formulasPlugin, insertFormula } from './formulas.js'
 import { toggleList, toggleQuote } from './format.js'
 import { diffSequences } from '@/utils/diff.js'
@@ -228,6 +229,7 @@ export const rules = [
 export function plugins() {
   return [
     formulasPlugin(),
+    diagramsPlugin(),
     inputRules({ rules }),
     cellPaste(),
     keymap(wholeTableKeys),
@@ -260,13 +262,20 @@ export function createEditorState(markdown) {
 
 /**
  * The caret at the end of a document's text: in its last text, and not on a
- * rule or a formula that ends it, which the first key typed would replace.
+ * rule or a formula that ends it, which the first key typed would replace,
+ * nor in a diagram that ends it, which the caret would open. A document that
+ * is all diagrams has nowhere else for it.
  *
  * @param {Node} doc
  * @returns {Selection}
  */
 function endOf(doc) {
-  return Selection.findFrom(doc.resolve(doc.content.size), -1, true) ?? Selection.atEnd(doc)
+  const last = Selection.findFrom(doc.resolve(doc.content.size), -1, true)
+  let found = last
+  while (found && isDiagramNode(found.$from.parent)) {
+    found = Selection.findFrom(doc.resolve(found.$from.before()), -1, true)
+  }
+  return found ?? last ?? Selection.atEnd(doc)
 }
 
 /**

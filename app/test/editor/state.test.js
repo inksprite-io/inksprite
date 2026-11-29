@@ -46,6 +46,23 @@ describe('createEditorState', () => {
     expect(state.selection.from).toBe(state.doc.content.size - 1)
   })
 
+  it('puts the caret in the text before a diagram that ends the document, which stays shut', () => {
+    const state = createEditorState(
+      'One.\n\n> Two.\n\n```mermaid\nflowchart LR\n  A --> B\n```\n\n```mermaid\npie\n  "a": 1\n```'
+    )
+    expect(state.selection.$from.parent.textContent).toBe('Two.')
+    expect(state.selection.$from.parentOffset).toBe('Two.'.length)
+
+    const code = createEditorState('One.\n\n```js\nconst a = 1\n```')
+    expect(code.selection.$from.parent.type.name).toBe('code_block')
+  })
+
+  it('puts it in a diagram that is all there is', () => {
+    const state = createEditorState('```mermaid\nflowchart LR\n  A --> B\n```')
+    expect(state.selection.$from.parent.type.name).toBe('code_block')
+    expect(state.selection.from).toBe(state.doc.content.size - 1)
+  })
+
   it('reads nothing as one empty paragraph', () => {
     const state = createEditorState('')
     expect(isEmptyDocument(state.doc)).toBe(true)
@@ -62,6 +79,15 @@ describe('replaceContent', () => {
     expect(serializeMarkdown(replaced.doc)).toBe('# New\n\nText.')
     expect(replaced.selection.from).toBe(replaced.doc.content.size - 1)
     expect(serializeMarkdown(undone(replaced).doc)).toBe('Old.')
+  })
+
+  it('leaves a diagram that ends what arrived shut, the caret in the text before it', () => {
+    const state = createEditorState('Old.')
+    const replaced = state.apply(
+      replaceContent(state, 'New.\n\n```mermaid\nflowchart LR\n  A --> B\n```')
+    )
+
+    expect(replaced.selection.$from.parent.textContent).toBe('New.')
   })
 
   it('is its own undo step, apart from typing just before it', () => {

@@ -1,5 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { PAGE_CLASS, printPage } from '@/files/printPage.js'
+import { drawDiagram } from '@/utils/diagrams.js'
+
+// Mermaid needs a browser's layout to draw: what it would have drawn is
+// handed over here instead.
+vi.mock('@/utils/diagrams.js', async original => ({
+  ...(await original()),
+  drawDiagram: vi.fn(),
+}))
 
 /** A picture's address, for one the test has bytes for. */
 const shown = async (/** @type {string} */ src) => (src.includes('map') ? 'blob:map' : null)
@@ -29,6 +37,32 @@ describe('printPage', () => {
     expect(page.querySelectorAll('p .katex')).toHaveLength(1)
     expect(page.querySelector('div[data-tex] .katex-display')).not.toBeNull()
     expect(page.textContent).toContain('$\\nope{$')
+  })
+
+  it('draws a diagram in the light theme’s colours, and leaves other code as it is', async () => {
+    vi.mocked(drawDiagram).mockResolvedValue({
+      drawing: { src: 'data:image/svg+xml;charset=utf-8,%3Csvg%3E', width: 240, height: 120 },
+    })
+
+    const page = await printPage(
+      'So:\n\n```mermaid\nflowchart LR\n  A --> B\n```\n\n```js\nconst a = 1\n```',
+      shown
+    )
+
+    expect(drawDiagram).toHaveBeenCalledWith('flowchart LR\n  A --> B', { dark: false })
+    expect(page.innerHTML).toBe(
+      '<p>So:</p>' +
+        '<p class="figure"><img class="diagram" src="data:image/svg+xml;charset=utf-8,%3Csvg%3E" width="240" height="120" alt="Diagram"></p>' +
+        '<pre data-params="js"><code>const a = 1</code></pre>'
+    )
+  })
+
+  it('leaves a diagram Mermaid cannot read as its text', async () => {
+    vi.mocked(drawDiagram).mockResolvedValue({ error: 'Line 1 can’t be read as a diagram.' })
+
+    const page = await printPage('```mermaid\nnope\n```', shown)
+
+    expect(page.innerHTML).toBe('<pre data-params="mermaid"><code>nope</code></pre>')
   })
 
   it('keeps a link to a site, and a link to a document as its words', async () => {

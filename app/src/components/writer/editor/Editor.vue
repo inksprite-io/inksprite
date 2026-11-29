@@ -1685,6 +1685,54 @@ onBeforeUnmount(() => {
 .ProseMirror .figure {
   text-align: center;
 }
+/* A code block keeps its lines as written and scrolls sideways past the
+   column, where ProseMirror's own style would wrap them: wrapped, code is
+   hard to read and anything drawn in characters falls apart. Said of the
+   `div` so that it outweighs that style, whichever comes first. */
+div.ProseMirror pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+/* A diagram (see editor/diagrams): its picture, in the middle of the column
+   and no wider than it. Its text is out of sight until it is open, or while
+   there is nothing drawn of it, or Mermaid can't read it, when what is wrong
+   is said under the text and the last picture drawn is faded. */
+.ProseMirror .diagram-block {
+  margin: 1.25em 0;
+  border-radius: 0.25rem;
+}
+.ProseMirror .diagram-shown {
+  cursor: pointer;
+}
+.ProseMirror .diagram-shown img {
+  margin: 0 auto;
+}
+.ProseMirror .diagram-block > pre {
+  display: none;
+  margin: 0;
+}
+.ProseMirror .diagram-block:is(.diagram-open, .diagram-waiting, .diagram-error) > pre {
+  display: block;
+}
+.ProseMirror .diagram-shown:not(:empty) + pre {
+  margin-top: 0.75em;
+}
+.ProseMirror .diagram-error > .diagram-shown {
+  opacity: 0.4;
+}
+.ProseMirror .diagram-note {
+  display: none;
+  margin-top: 0.4em;
+  font-size: 0.875em;
+  color: rgb(220 38 38);
+}
+.ProseMirror .diagram-error > .diagram-note:not(:empty) {
+  display: block;
+}
+.ProseMirror .diagram-block.ProseMirror-selectednode {
+  outline: 2px solid var(--p-primary-color);
+  outline-offset: 2px;
+}
 /* A formula (see editor/formulas): typeset, outlined when selected, and its
    TeX in a field in its place while it is open, the formula typeset under
    it. One in a sentence shows that under the line, over the text below; one

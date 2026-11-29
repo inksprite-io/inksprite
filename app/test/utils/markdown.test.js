@@ -1,6 +1,19 @@
-import { describe, it, expect, beforeAll } from 'vitest'
-import { renderMarkdown, stripMarkdown } from '../../src/utils/markdown'
+import { describe, it, expect, beforeAll, vi } from 'vitest'
+import { fenceShut, renderMarkdown, stripMarkdown } from '../../src/utils/markdown'
 import { loadMath } from '../../src/utils/math'
+import { drawDiagram } from '../../src/utils/diagrams'
+
+// Mermaid needs a browser's layout to draw: here it draws a box for anything
+// that names a kind of diagram, and reads nothing else.
+vi.mock('mermaid', () => ({
+  default: {
+    initialize: () => {},
+    render: async (_id, text) => {
+      if (!/^(flowchart|sequenceDiagram)/.test(text)) throw new Error('Parse error on line 1:')
+      return { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120"><g/></svg>' }
+    },
+  },
+}))
 
 /**
  * The formulas typeset in some HTML, as the TeX each came from, with `$$` round
@@ -228,5 +241,63 @@ describe('renderMarkdown', () => {
 
       expect(rendered).not.toMatch(/<a |<img |href=|id="boom"/)
     })
+  })
+})
+
+describe('a fenced block’s closing fence', () => {
+  it('is there once a line of the same characters ends it', () => {
+    expect(fenceShut('```mermaid\nflowchart LR\n```')).toBe(true)
+    expect(fenceShut('~~~~mermaid\nflowchart LR\n~~~~\n')).toBe(true)
+    expect(fenceShut('```mermaid\nflowchart LR\n`````')).toBe(true)
+  })
+
+  it('is not there while the block is still being written', () => {
+    expect(fenceShut('```mermaid')).toBe(false)
+    expect(fenceShut('```mermaid\nflowchart LR\n  A --> B')).toBe(false)
+    expect(fenceShut('````mermaid\nflowchart LR\n```')).toBe(false)
+    expect(fenceShut('```mermaid\nflowchart LR\n~~~')).toBe(false)
+  })
+})
+
+describe('a diagram in a message', () => {
+  const FLOW = 'flowchart LR\n  A[Laptop] --> B[Server]'
+  const fenced = text => `Like this:\n\n\`\`\`mermaid\n${text}\n\`\`\`\n\nDone.`
+
+  it('is the code block it was written as until it is drawn, then its picture', async () => {
+    const before = renderMarkdown(fenced(FLOW))
+    expect(before).toContain('<pre><code class="language-mermaid">')
+    expect(before).not.toContain('<img')
+
+    await drawDiagram(FLOW)
+
+    const after = renderMarkdown(fenced(FLOW))
+    expect(after).toMatch(
+      /^<p>Like this:<\/p>\n<p><img class="diagram" src="data:image\/svg\+xml;charset=utf-8,[^"\s<>]+" width="240" height="120" alt="Diagram"><\/p>\n<p>Done\.<\/p>\n$/
+    )
+    expect(after).not.toContain('Laptop')
+  })
+
+  it('stays a code block while its fence is open, as a reply being written has it', async () => {
+    const open = 'sequenceDiagram\n  Laptop->>Server: push'
+    await drawDiagram(open)
+
+    const html = renderMarkdown(`\`\`\`mermaid\n${open}`)
+
+    expect(html).toContain('<pre><code class="language-mermaid">')
+    expect(html).not.toContain('<img')
+  })
+
+  it('stays a code block where Mermaid can’t read it', async () => {
+    await drawDiagram('not a diagram')
+
+    const html = renderMarkdown('```mermaid\nnot a diagram\n```')
+
+    expect(html).toBe('<pre><code class="language-mermaid">not a diagram\n</code></pre>\n')
+  })
+
+  it('leaves every other code block alone', () => {
+    expect(renderMarkdown('```js\nflowchart LR\n```')).toBe(
+      '<pre><code class="language-js">flowchart LR\n</code></pre>\n'
+    )
   })
 })

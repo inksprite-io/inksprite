@@ -225,6 +225,16 @@
   padding: 0.25em 0;
 }
 
+/* A diagram drawn from a code block (see utils/diagrams), in the editor, the
+   chat and a printed page: in the middle of its column, at the size it was
+   drawn or as wide as the column, whichever is less. */
+img.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
 /* A document being printed (see composables/usePrint): its page takes the
    app's place, which a print would otherwise show as it is on screen. Never
    on the screen itself. It is the editor's text set closer for paper: smaller,
@@ -347,6 +357,16 @@
   .print-page pre {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+    /* Paper can't scroll: a line longer than the page wraps. */
+    white-space: pre-wrap;
+  }
+
+  /* One taller than most of the page is made smaller, in its own shape. */
+  .print-page img.diagram {
+    display: block;
+    margin-inline: auto;
+    border-radius: 0;
+    object-fit: contain;
   }
 }
 

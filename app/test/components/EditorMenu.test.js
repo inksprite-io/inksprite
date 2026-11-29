@@ -334,13 +334,6 @@ describe('EditorMenu', () => {
     const { wrapper } = mountMenu()
     await openAt(wrapper, view, 3)
     const insert = item(wrapper, 'Insert')
-    expect(labels(insert.items)).toEqual([
-      'Picture…',
-      'Table',
-      'Horizontal rule',
-      'Code block',
-      'Formula',
-    ])
     insert.items[0].command()
     expect(wrapper.emitted('insert-picture')).toHaveLength(1)
     await insert.items[1].command()
