@@ -1,18 +1,27 @@
 <template>
-  <div class="h-full w-full">
-    <!-- Hidden rather than taken down while the search shows, so it comes
-         back as it was left: where it was scrolled to, what is being
-         imported into it. -->
-    <DocumentTree
-      v-show="!searching"
-      :story-id="storyId"
-      :document-id="documentId"
-      :chat-id="chatId"
-      @open="$emit('open-document', $event)"
-      @select-chat="$emit('select-chat', $event)"
-    />
-    <SearchPanel
-      v-if="searching"
+  <div class="h-full w-full flex flex-col">
+    <div class="flex-1 min-h-0">
+      <!-- Hidden rather than taken down while the search shows, so it comes
+           back as it was left: where it was scrolled to, what is being
+           imported into it. -->
+      <DocumentTree
+        v-show="!searching"
+        :story-id="storyId"
+        :document-id="documentId"
+        :chat-id="chatId"
+        @open="$emit('open-document', $event)"
+        @select-chat="$emit('select-chat', $event)"
+      />
+      <SearchPanel
+        v-if="searching"
+        :story-id="storyId"
+        :document-id="documentId"
+        @open-document="$emit('open-document', $event)"
+      />
+    </div>
+    <!-- Under either: where to go in the document open, which a match found
+         may be deep in. -->
+    <DocumentContents
       :story-id="storyId"
       :document-id="documentId"
       @open-document="$emit('open-document', $event)"
@@ -21,6 +30,7 @@
 </template>
 
 <script setup>
+import DocumentContents from './DocumentContents.vue'
 import DocumentTree from './DocumentTree.vue'
 import SearchPanel from '../search/SearchPanel.vue'
 import { searchShowing } from '@/composables/useProjectSearch.js'
@@ -29,7 +39,8 @@ import { searchShowing } from '@/composables/useProjectSearch.js'
  * The outline as the sidebar shows it, and a phone's outline view: the
  * project's documents, or in their place, while the writer searches the
  * project, what the search finds (`useProjectSearch`). The outline's header
- * opens the search and the search's closes it.
+ * opens the search and the search's closes it. Under them, the contents of
+ * the document open in the editor (`DocumentContents`).
  *
  * @typedef {Object} Props
  * @property {string} storyId

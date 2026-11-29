@@ -8,6 +8,7 @@ const DocumentTree = {
   emits: ['open'],
   template: "<div data-tree @click=\"$emit('open', 'doc_2')\" />",
 }
+const DocumentContents = { props: ['storyId', 'documentId'], template: '<div data-contents />' }
 const ChatHistory = {
   props: ['storyId'],
   emits: ['select-chat'],
@@ -30,7 +31,7 @@ const mountSidebar = props =>
     props: { storyId: 'story_1', documentId: 'doc_1', tab: 'outline', ...props },
     global: {
       plugins: [PrimeVue],
-      stubs: { DocumentTree, ChatHistory, NarrationPanel, CommentsPanel },
+      stubs: { DocumentTree, DocumentContents, ChatHistory, NarrationPanel, CommentsPanel },
     },
   })
 

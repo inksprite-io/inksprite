@@ -14,6 +14,7 @@
  */
 
 import { openUrl } from '@/platform/open.js'
+import { headingsIn } from '@/editor/headings.js'
 import { normalizeHref } from '@/editor/links.js'
 import { parseMarkdown } from '@/editor/markdown.js'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'
@@ -200,13 +201,7 @@ export function useDocumentLinks(storyId) {
       doc = read?.content === content ? read.doc : parseMarkdown(content)
       headingsRead.set(documentId, { content, doc })
     }
-    /** @type {string[]} */
-    const out = []
-    doc.descendants(node => {
-      if (node.type.name === 'heading' && node.textContent.trim()) out.push(node.textContent.trim())
-      return !node.isTextblock
-    })
-    return out
+    return headingsIn(doc).map(heading => heading.title)
   }
 
   /**

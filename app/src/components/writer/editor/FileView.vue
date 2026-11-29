@@ -26,6 +26,8 @@
       :blob="blob"
       data-file-pdf
       class="flex-1 min-h-0"
+      @outline="keepBookmarks(documentId, $event)"
+      @place="keepPlace(documentId, $event)"
     />
 
     <!-- A book, chapter after chapter, a Word file, or a web page's article,
@@ -127,6 +129,7 @@ import {
 } from '@/files/inspect.js'
 import { renderMarkdown } from '@/utils/markdown.js'
 import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
+import { entryAsked, keepBookmarks, keepPlace, takeEntry } from '@/composables/useContents.js'
 import { pageAt } from '@/ai/tools/slices.js'
 
 /**
@@ -301,7 +304,12 @@ const download = () => {
  */
 const codeView = ref(null)
 
-/** @type {import('vue').Ref<{ showPage: (number: number) => void }|null>} */
+/**
+ * @type {import('vue').Ref<{
+ *   showPage: (number: number) => void,
+ *   showBookmark: (index: number) => void,
+ * }|null>}
+ */
 const pdfView = ref(null)
 
 // A match the project's search picked in this file, once there is a view to
@@ -315,6 +323,18 @@ watch(
     if (!match) return
     if (kind.value === 'code') codeView.value?.showMatch(match.query, match.options, match.index)
     else pdfView.value?.showPage(pageAt(document.value?.content || '', match.at ?? 0) ?? 1)
+  },
+  { flush: 'post' }
+)
+
+// A bookmark the contents went to in this PDF, once there is a view to show
+// it, which waits for the file to be read if it has to.
+watch(
+  [pdfView, entryAsked],
+  () => {
+    if (!pdfView.value) return
+    const index = takeEntry(props.documentId)
+    if (index !== null) pdfView.value.showBookmark(index)
   },
   { flush: 'post' }
 )

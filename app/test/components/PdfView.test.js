@@ -20,8 +20,10 @@ class FakeRenderTask {
   }
 }
 
-/** A page of a given size: a viewport by scale, a render task, a text stream. */
+/** A page of a given size: its box, a viewport by scale, a render task, a text stream. */
 const fakePage = (width, height) => ({
+  view: [0, 0, width, height],
+  rotate: 0,
   getViewport: ({ scale }) => ({ width: width * scale, height: height * scale, scale }),
   render: options => {
     calls.rendered.push(options)
@@ -37,6 +39,8 @@ let openFails = false
 let slow = false
 
 vi.mock('@/files/pdf.js', () => ({
+  // No bookmarks: what the view does with them is not what these look at.
+  outlineOf: async () => [],
   openPdf: async () => {
     if (openFails) throw new Error('not a PDF')
     return {

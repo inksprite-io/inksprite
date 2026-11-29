@@ -1,0 +1,169 @@
+/**
+ * @module composables/useContents
+ * @description The contents of the document showing in the editor, listed
+ * under the outline: a text document's headings, or a PDF's bookmarks, with
+ * the one the writer is in, and going to one.
+ *
+ * A text document's are read from the document itself, as the editor has it
+ * or as it was saved. A PDF's are in the file, which only its view opens, so
+ * the view hands them over here once it has read them, and they are kept
+ * while the app is open.
+ *
+ * Where the writer is comes from the view too, as it scrolls. Going to an
+ * entry is asked here and taken up by the view that shows its document, as
+ * a search's match is (`useProjectSearch`): on a phone the list and the
+ * document are different views, and the document's is made by the going.
+ */
+
+import { reactive, readonly, ref, shallowReactive } from 'vue'
+import { useDocuments } from './useDocuments.js'
+import { useEditor } from './useEditor.js'
+import { headingsIn } from '@/editor/headings.js'
+import { parseMarkdown } from '@/editor/markdown.js'
+import { contentsOf, sameContents } from '@/utils/contents.js'
+
+/**
+ * @typedef {import('@/utils/contents.js').ContentsEntry} ContentsEntry
+ *
+ * An entry gone to: the nth of its document's. `seq` counts the goings, so
+ * going to the same one again is asked again: the writer has scrolled since.
+ * @typedef {{ documentId: string, index: number, seq: number }} EntryAsked
+ */
+
+/** The bookmarks of each PDF a view has opened. @type {Map<string, ContentsEntry[]>} */
+const bookmarks = shallowReactive(new Map())
+
+/** The entry each document's view is in, by its index; -1 above the first. @type {Map<string, number>} */
+const places = reactive(new Map())
+
+/** @type {import('vue').Ref<EntryAsked|null>} */
+const asked = ref(null)
+let asks = 0
+/** The going a view has taken up: each is taken once. */
+let taken = 0
+
+/** The entry gone to last, for the views to watch. */
+export const entryAsked = readonly(asked)
+
+/**
+ * Keep a PDF's bookmarks, as its view read them from the file.
+ *
+ * @param {string} documentId
+ * @param {Array<{title: string, level: number}>} found - In the outline's order
+ */
+export const keepBookmarks = (documentId, found) => {
+  bookmarks.set(documentId, contentsOf(found))
+}
+
+/**
+ * Keep which entry a document's view is in, as it scrolls.
+ *
+ * @param {string} documentId
+ * @param {number} index - The entry's, or -1 above the first
+ */
+export const keepPlace = (documentId, index) => {
+  if (places.get(documentId) !== index) places.set(documentId, index)
+}
+
+/**
+ * Go to an entry: the view that shows its document takes it up. The list
+ * shows the writer there at once, since the view may not be made yet.
+ *
+ * @param {string} documentId
+ * @param {number} index
+ */
+export const goToEntry = (documentId, index) => {
+  asked.value = { documentId, index, seq: ++asks }
+  keepPlace(documentId, index)
+}
+
+/**
+ * The entry gone to, if it was in this document and no view has taken it up
+ * yet. Asked by a view when the going changes and when it is made.
+ *
+ * @param {string} documentId
+ * @returns {number|null} Its index
+ */
+export const takeEntry = documentId => {
+  const now = asked.value
+  if (!now || now.documentId !== documentId || now.seq === taken) return null
+  taken = now.seq
+  return now.index
+}
+
+/** Forget every document's contents and where the writer was. For tests. */
+export const clearContents = () => {
+  bookmarks.clear()
+  places.clear()
+  asked.value = null
+}
+
+/**
+ * The contents of a project's documents.
+ *
+ * @param {string} storyId
+ * @returns {{
+ *   entriesOf: (documentId: string) => ContentsEntry[],
+ *   placeOf: (documentId: string) => number,
+ * }}
+ */
+export function useContents(storyId) {
+  const api = useDocuments(storyId)
+  const editor = useEditor()
+
+  /**
+   * The headings last read from each document's saved text, and the list
+   * last made for each, which is handed out again while it reads the same.
+   */
+  /** @type {Map<string, { content: string, doc: import('prosemirror-model').Node }>} */
+  const parsed = new Map()
+  /** @type {Map<string, ContentsEntry[]>} */
+  const listed = new Map()
+
+  /**
+   * A text document's headings: as the editor has it, if it is open, or as
+   * it was last saved.
+   *
+   * @param {string} documentId
+   * @returns {ContentsEntry[]}
+   */
+  const headingsOf = documentId => {
+    let doc = editor.stateOf(documentId)?.doc
+    if (!doc) {
+      const content = api.currentContent(documentId)
+      const kept = parsed.get(documentId)
+      doc = kept?.content === content ? kept.doc : parseMarkdown(content)
+      parsed.set(documentId, { content, doc })
+    }
+    const entries = contentsOf(headingsIn(doc))
+    const before = listed.get(documentId)
+    if (before && sameContents(before, entries)) return before
+    listed.set(documentId, entries)
+    return entries
+  }
+
+  /**
+   * A document's contents: a laid out text's headings, a PDF's bookmarks
+   * once its view has read them, and nothing for anything else.
+   *
+   * @param {string} documentId
+   * @returns {ContentsEntry[]}
+   */
+  const entriesOf = documentId => {
+    const document = api.get(documentId)
+    if (!document) return []
+    if (document.type === 'file') return bookmarks.get(documentId) ?? []
+    if (document.type !== 'text' || api.isPlain(documentId)) return []
+    return headingsOf(documentId)
+  }
+
+  /**
+   * Which of a document's entries its view is in.
+   *
+   * @param {string} documentId
+   * @returns {number} Its index, or -1 for none
+   */
+  const placeOf = documentId => places.get(documentId) ?? -1
+
+  return { entriesOf, placeOf }
+}

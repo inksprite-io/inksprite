@@ -21,10 +21,18 @@ const SearchPanel = {
   template: '<div data-search />',
 }
 
+// The contents under them are their own component, and read the documents.
+const DocumentContents = {
+  name: 'DocumentContents',
+  props: ['storyId', 'documentId'],
+  emits: ['open-document'],
+  template: '<div data-contents />',
+}
+
 const mountPanel = () =>
   mount(OutlinePanel, {
     props: { storyId: 'story_1', documentId: 'doc_1', chatId: 'chat_1' },
-    global: { stubs: { DocumentTree, SearchPanel } },
+    global: { stubs: { DocumentTree, SearchPanel, DocumentContents } },
   })
 
 /** Whether the outline is hidden where it stands, as `v-show` hides. */
