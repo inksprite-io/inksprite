@@ -86,26 +86,6 @@ describe('useContents', () => {
     })
   })
 
-  describe('listsOf', () => {
-    it('says a laid out text lists headings, whether it has any', () => {
-      expect(useContents('s').listsOf('chapter')).toBe('headings')
-    })
-
-    it('says a PDF lists bookmarks once its view has read them, even if it has none', () => {
-      const contents = useContents('s')
-      expect(contents.listsOf('paper')).toBeNull()
-      keepBookmarks('paper', [])
-      expect(contents.listsOf('paper')).toBe('bookmarks')
-    })
-
-    it('says nothing of a plain document, a folder, or no document', () => {
-      const contents = useContents('s')
-      expect(contents.listsOf('script')).toBeNull()
-      expect(contents.listsOf('drafts')).toBeNull()
-      expect(contents.listsOf('gone')).toBeNull()
-    })
-  })
-
   describe('where the writer is', () => {
     it('is nowhere until a view says', () => {
       expect(useContents('s').placeOf('chapter')).toBe(-1)

@@ -1,8 +1,9 @@
 <template>
   <!-- Always there, at the size it was given, whatever is open: a panel that
        came and went, or grew and shrank, with each document moved the
-       outline about over it. Its divider is the colour of the one between
-       the panels, at half the width. -->
+       outline about over it. With nothing to list it is empty, and says
+       nothing. Its divider is the colour of the one between the panels, at
+       half the width. -->
   <nav
     ref="section"
     class="relative flex-none flex flex-col border-t-2 border-(color:--p-content-border-color)"
@@ -42,13 +43,6 @@
       class="relative flex-none overflow-y-auto overflow-x-hidden px-2 pb-2"
       :style="{ height: `${listHeight}px` }"
     >
-      <p
-        v-if="notice"
-        class="pl-6 pr-2 py-1 text-sm text-surface-500 dark:text-surface-400"
-        data-notice="no-contents"
-      >
-        {{ notice }}
-      </p>
       <button
         v-for="(entry, index) in entries"
         :key="index"
@@ -116,18 +110,6 @@ const { getState, setState } = useApplicationState()
 
 const entries = computed(() => (props.documentId ? contents.entriesOf(props.documentId) : []))
 const place = computed(() => (props.documentId ? contents.placeOf(props.documentId) : -1))
-
-/**
- * What is said in an empty list: that the document has nothing to list.
- * Nothing for what never has: a picture, a script, no document at all.
- */
-const notice = computed(() => {
-  if (entries.value.length > 0 || !props.documentId) return ''
-  const lists = contents.listsOf(props.documentId)
-  if (lists === 'headings') return 'No headings in this document.'
-  if (lists === 'bookmarks') return 'No bookmarks in this PDF.'
-  return ''
-})
 
 const folded = computed(() => getState('ui.contentsFolded') === true)
 
