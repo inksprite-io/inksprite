@@ -14,11 +14,9 @@
  * A key is taken out only once no app still in use was built before its
  * replacement went in: an app can only check with the keys it has.
  *
- * The first is on the site too (`docs/public/signing-key.pem`), for whoever
- * checks a download by hand as inksprite.io/download says: a release signed
- * with another key needs that file changed with it. And the install script
- * (`docs/public/install`) carries both, to check a Linux build before it
- * installs it: a key added or taken out here is added or taken out there.
+ * The install script (`docs/public/install`) carries both too, to check a
+ * Linux build before it installs it: a key added or taken out here is added
+ * or taken out there.
  *
  * @type {string[]}
  */

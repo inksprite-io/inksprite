@@ -3,31 +3,21 @@
 // downloads are. A button names the visitor's system and gives its build,
 // with the other they may need as a question under it; Linux, which no
 // browser tells apart, has a button for each kind. On a Mac and on Linux
-// the one-line install comes next, with its source and how a build's
-// signature is checked by hand. Every build is on its system's card below:
-// the one most people want as the card's button, the rest as small links.
-// Without scripts, the install line and the cards show.
+// the one-line install comes next, with a link to its source: the script
+// checks that what it installs is signed as ours, so the page has no check
+// of its own. Every build is on its system's card below: the one most people
+// want as the card's button, the rest as small links. Without scripts, the
+// install line and the cards show.
 import Layout from '../components/site/Layout.astro';
 import { APP } from '../components/site/links.js';
-import { BUILDS, CARDS, INSTALL, SYSTEMS, VERIFYING_ON_MAC, linkTo, verifying } from '../downloads.js';
-
-/** The Linux builds whose check the visitor can choose between, the AppImage first. */
-const signed = BUILDS.filter((build) => build.system === 'linux').sort((a, b) => a.kind.localeCompare(b.kind));
-const shown = signed[0];
-/** A build as the chooser names it: "AppImage x64", ".deb ARM64". */
-const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.deb' : build.kind} ${build.label}`;
+import { CARDS, INSTALL, SYSTEMS, linkTo } from '../downloads.js';
 ---
 
 <Layout title="Download inksprite" description="The inksprite desktop app for macOS, Windows and Linux." path="/download/">
 	<noscript>
 		<style is:inline>
-			.pick,
-			.reveal,
-			.builds {
+			.pick {
 				display: none !important;
-			}
-			.verify[hidden] {
-				display: block !important;
 			}
 		</style>
 	</noscript>
@@ -66,31 +56,7 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 						<svg class="icon copied-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"></path></svg>
 					</button>
 				</div>
-				<p class="under">
-					<a href="/install">View source</a>
-					<button type="button" class="reveal" aria-expanded="false" aria-controls="verify">Verify signature</button>
-				</p>
-
-				<div class="verify" id="verify" hidden>
-					<div class="builds" role="group" aria-label="Build">
-						{
-							signed.map((build) => (
-								<button type="button" class="build" data-file={build.file} aria-pressed={build === shown ? 'true' : 'false'}>
-									{named(build)}
-								</button>
-							))
-						}
-					</div>
-					<div class="lines">
-						<code data-mac={VERIFYING_ON_MAC}>{verifying(shown).map((line) => <span>{line}</span>)}</code>
-						<button type="button" class="copy" aria-label="Copy" title="Copy">
-							<svg class="icon copy-icon" viewBox="0 0 20 20" aria-hidden="true"
-								><rect x="7" y="7" width="9.5" height="9.5" rx="2"></rect><path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"></path></svg
-							>
-							<svg class="icon copied-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"></path></svg>
-						</button>
-					</div>
-				</div>
+				<p class="under"><a href="/install">View source</a></p>
 			</div>
 		</div>
 	</section>
@@ -128,16 +94,12 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 </Layout>
 
 <script>
-	import { BUILDS, detect, linkTo, offered, verifying } from '../downloads.js';
+	import { detect, linkTo, offered } from '../downloads.js';
 
 	type Hints = { platform?: string; architecture?: string };
 	type Agent = { getHighEntropyValues: (keys: string[]) => Promise<Hints> };
-	type Build = (typeof BUILDS)[number];
 
 	const browser = { userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
-	const terminal = document.querySelector<HTMLElement>('.terminal')!;
-	const lines = document.querySelector<HTMLElement>('.verify code')!;
-	const builds = [...document.querySelectorAll<HTMLButtonElement>('.verify .build')];
 
 	/** The processor, where the browser says it: Chrome and Edge. */
 	async function hints(): Promise<Hints> {
@@ -150,33 +112,11 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 		}
 	}
 
-	/** Write the commands of a check, a line each. */
-	function write(commands: string[]) {
-		lines.replaceChildren(
-			...commands.map((command) => {
-				// A copy of a line the page came with, which carries the page's styles.
-				const line = lines.firstElementChild!.cloneNode() as HTMLElement;
-				line.textContent = command;
-				return line;
-			}),
-		);
-	}
-
-	/** Show the check of one Linux build's signature, and mark it as the one chosen. */
-	function check(build: Build) {
-		write(verifying(build));
-		for (const button of builds) button.setAttribute('aria-pressed', String(button.dataset.file === build.file));
-	}
-
 	// The one-line install is a Mac's and Linux's, which the browser says at
 	// once: settled before the first paint where it can be, so it isn't seen
-	// to go. A Mac's check is its own, with nothing to choose.
+	// to go.
 	const { system } = detect(browser);
-	if (system !== 'mac' && system !== 'linux') terminal.hidden = true;
-	if (system === 'mac') {
-		write([lines.dataset.mac ?? '']);
-		document.querySelector<HTMLElement>('.verify .builds')!.hidden = true;
-	}
+	if (system !== 'mac' && system !== 'linux') document.querySelector<HTMLElement>('.terminal')!.hidden = true;
 
 	// Linux gets two buttons, and their room is kept from the start too.
 	const box = document.querySelector<HTMLElement>('.pick')!;
@@ -184,8 +124,7 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 
 	/** Fill in the buttons for the visitor's computer, or offer the app in the browser on a phone. */
 	async function offer() {
-		const computer = detect({ ...browser, hints: await hints() });
-		const top = offered(computer);
+		const top = offered(detect({ ...browser, hints: await hints() }));
 		if (!top) {
 			box.hidden = true;
 			document.querySelector<HTMLElement>('.no-pick')!.hidden = false;
@@ -204,44 +143,25 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 			question.textContent = top.question.label;
 			question.hidden = false;
 		}
-		if (computer.system === 'linux') check(top.buttons[0].build);
 	}
 
 	offer();
 
-	for (const button of builds) {
-		button.addEventListener('click', () => {
-			const build = BUILDS.find((each) => each.file === button.dataset.file);
-			if (build) check(build);
-		});
-	}
-
-	const reveal = document.querySelector<HTMLButtonElement>('.reveal')!;
-	reveal.addEventListener('click', () => {
-		const open = reveal.getAttribute('aria-expanded') !== 'true';
-		reveal.setAttribute('aria-expanded', String(open));
-		document.querySelector<HTMLElement>('#verify')!.hidden = !open;
+	const copy = document.querySelector<HTMLButtonElement>('button.copy')!;
+	copy.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(copy.parentElement!.querySelector('code')!.textContent ?? '');
+		} catch {
+			// A page that may not write to the clipboard: nothing is copied, and nothing says it was.
+			return;
+		}
+		copy.classList.add('copied');
+		setTimeout(() => copy.classList.remove('copied'), 1500);
 	});
-
-	for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
-		button.addEventListener('click', async () => {
-			const code = button.parentElement!.querySelector('code')!;
-			// The check's commands are an element each: a line each, copied.
-			const text = code.children.length > 0 ? [...code.children].map((line) => line.textContent).join('\n') : code.textContent;
-			try {
-				await navigator.clipboard.writeText(text ?? '');
-			} catch {
-				// A page that may not write to the clipboard: nothing is copied, and nothing says it was.
-				return;
-			}
-			button.classList.add('copied');
-			setTimeout(() => button.classList.remove('copied'), 1500);
-		});
-	}
 </script>
 
 <style>
-	/* One column for the whole page, so the command, the check and the cards share their edges. */
+	/* One column for the whole page, so the command and the cards share their edges. */
 	.page {
 		max-width: 50rem;
 	}
@@ -325,46 +245,23 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 		margin-top: 3rem;
 	}
 
-	/* The line to copy and the check under it: the same box, as wide as the cards together. */
-	.command,
-	.verify {
+	/* The line to copy: a box as the cards are, as wide as the three together. */
+	.command {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.625rem 0.625rem 0.625rem 1.125rem;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 		background: var(--panel);
 		text-align: left;
 	}
 
-	.command,
-	.lines {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.625rem 0.625rem 0.625rem 1.125rem;
-	}
-
-	.command code,
-	.lines code {
+	.command code {
 		flex: 1;
 		min-width: 0;
 		overflow-wrap: anywhere;
 		font-size: 0.875rem;
-	}
-
-	/* A command a line, and one too long for its line carried on under itself, set in. */
-	.lines {
-		align-items: flex-start;
-	}
-
-	.lines code {
-		display: flex;
-		flex-direction: column;
-		gap: 0.375rem;
-		padding-block: 0.4375rem;
-	}
-
-	.lines code span {
-		padding-left: 1.5em;
-		text-indent: -1.5em;
 	}
 
 	.copy {
@@ -393,60 +290,17 @@ const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.de
 	}
 
 	.under {
-		display: flex;
-		justify-content: center;
-		gap: 1.5rem;
 		margin: 0.75rem 0 0;
 		font-size: 0.9375rem;
 	}
 
-	.under a,
-	.reveal {
-		padding: 0;
-		border: 0;
-		background: none;
+	.under a {
 		color: var(--link);
-		font: inherit;
 		text-decoration: none;
-		cursor: pointer;
 	}
 
-	.under a:hover,
-	.reveal:hover {
+	.under a:hover {
 		text-decoration: underline;
-	}
-
-	.verify {
-		margin-top: 0.75rem;
-	}
-
-	/* Which build's check: the one chosen on the page's own ground, as a tab is. */
-	.builds {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem;
-		padding: 0.625rem 0.625rem 0;
-	}
-
-	.build {
-		padding: 0.25rem 0.75rem;
-		border: 1px solid transparent;
-		border-radius: 999px;
-		background: none;
-		color: var(--text-soft);
-		font: inherit;
-		font-size: 0.875rem;
-		cursor: pointer;
-	}
-
-	.build:hover {
-		color: var(--text);
-	}
-
-	.build[aria-pressed='true'] {
-		border-color: var(--line);
-		background: var(--bg);
-		color: var(--text);
 	}
 
 	.platforms {

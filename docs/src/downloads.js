@@ -1,8 +1,8 @@
 /**
  * The desktop app's builds as the download page offers them: which one suits
- * the visitor's computer, each system's card, and how a build's signature is
- * checked by hand. Each links to the latest release's copy without a version
- * in its name, so a link stays the same from one release to the next.
+ * the visitor's computer, and each system's card. Each links to the latest
+ * release's copy without a version in its name, so a link stays the same from
+ * one release to the next.
  */
 
 /** Where the latest release's files are. */
@@ -10,13 +10,6 @@ export const RELEASES = 'https://github.com/inksprite-io/inksprite/releases/late
 
 /** The one line that installs the app from a terminal, on a Mac or on Linux. */
 export const INSTALL = 'curl -fsSL https://inksprite.io/install | sh';
-
-/**
- * The public half of the key the Linux builds are signed with, as openssl
- * reads it (`docs/public/signing-key.pem`, the first of the app's own in
- * `app/electron/src/updateKeys.js`).
- */
-export const SIGNING_KEY = 'https://inksprite.io/signing-key.pem';
 
 /**
  * @typedef {'mac' | 'windows' | 'linux'} System
@@ -205,28 +198,3 @@ export const CARDS = [
 		],
 	},
 ];
-
-/**
- * The commands that check a Linux build's signature by hand: the build and
- * its signature from the release (curl takes the braces as both names), our
- * key from the site, and openssl's check of one against the other, which
- * answers "Verified OK". The release workflow makes the signature
- * (`signFile` in `app/electron/src/updateSignature.js`).
- *
- * @param {Build} build
- * @returns {string[]}
- */
-export function verifying(build) {
-	return [
-		`curl -fsSLO "${linkTo(build)}{,.signature}"`,
-		`curl -fsSLO ${SIGNING_KEY}`,
-		`openssl dgst -sha256 -verify signing-key.pem -signature ${build.file}.signature ${build.file}`,
-	];
-}
-
-/**
- * The check a Mac makes of the app as it is installed: that it is signed by
- * its developer and notarized by Apple. The release workflow runs the same on
- * each build.
- */
-export const VERIFYING_ON_MAC = 'spctl --assess --type execute --verbose=2 /Applications/inksprite.app';

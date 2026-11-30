@@ -3,12 +3,10 @@ import {
   BUILDS,
   CARDS,
   INSTALL,
-  SIGNING_KEY,
   detect,
   linkTo,
   offered,
   pick,
-  verifying,
 } from '../../../docs/src/downloads.js'
 
 const SAFARI_MAC =
@@ -27,7 +25,6 @@ const IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 
 const fileFor = browser => pick(detect(browser))?.file ?? null
-const build = file => BUILDS.find(each => each.file === file)
 
 describe('the download page', () => {
   it("gives a Mac Apple silicon's build when the browser can't tell", () => {
@@ -143,16 +140,6 @@ describe('the download page', () => {
       ['Apple silicon', 'inksprite-mac-arm64.dmg'],
       ['AppImage', 'inksprite-linux-x86_64.AppImage'],
     ])
-  })
-
-  it('checks a build against the signature beside it in the release, with our key', () => {
-    expect(verifying(build('inksprite-linux-arm64.deb'))).toEqual([
-      'curl -fsSLO "https://github.com/inksprite-io/inksprite/releases/latest/download/inksprite-linux-arm64.deb{,.signature}"',
-      'curl -fsSLO https://inksprite.io/signing-key.pem',
-      'openssl dgst -sha256 -verify signing-key.pem -signature inksprite-linux-arm64.deb.signature inksprite-linux-arm64.deb',
-    ])
-    // The key's file is named by its address, as curl saves it.
-    expect(SIGNING_KEY.split('/').pop()).toBe('signing-key.pem')
   })
 
   it('installs from the script the site serves', () => {

@@ -20,24 +20,10 @@
  * The signature goes beside the update in its release, as `<file>.sig`: the
  * three things signed, and the signature over them. `latest*.yml` is left as
  * the updater wrote it, for the apps from before that read it too.
- *
- * Beside it goes `<file>.signature`, the same key's signature of the file
- * itself, which a person can check with openssl (`signFile`). The app takes
- * nothing on that one.
  */
 
-import {
-  createHash,
-  createPrivateKey,
-  createPublicKey,
-  createSign,
-  createVerify,
-  sign,
-  verify,
-} from 'node:crypto'
+import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto'
 import { createReadStream } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { pipeline } from 'node:stream/promises'
 
 /**
  * An update as it is signed.
@@ -133,54 +119,4 @@ export function signatureProblem(written, { version, file, sha512, keys }) {
     }
   })
   return ours ? null : 'no key the app has made it'
-}
-
-/**
- * A file's own signature, for someone checking a download by hand: the
- * download page says how. An elliptic curve key's is what
- * `openssl dgst -sha256 -verify` checks, which is every system's to run.
- *
- * It says only that the file is ours, never which of ours it is, so the app
- * takes no update on it: an old build, signed in its day, would pass. What
- * the app checks is `signUpdate`'s, which names the version and the file.
- *
- * @param {string} path
- * @param {string} privateKey - In PEM
- * @returns {Promise<Buffer>}
- */
-export async function signFile(path, privateKey) {
-  const key = createPrivateKey(privateKey)
-  const digest = digestFor(key)
-  // An Ed25519 key signs what it is given whole, and has no way to be fed it.
-  if (!digest) return sign(null, await readFile(path), key)
-  const signer = createSign(digest)
-  await pipeline(createReadStream(path), signer)
-  return signer.sign(key)
-}
-
-/**
- * Whether a file's own signature is one of these keys'.
- *
- * @param {string} path
- * @param {Buffer} signature
- * @param {string[]} keys - Public keys, in PEM
- * @returns {Promise<boolean>}
- */
-export async function fileSignedBy(path, signature, keys) {
-  for (const pem of keys) {
-    try {
-      const key = createPublicKey(pem)
-      const digest = digestFor(key)
-      if (!digest) {
-        if (verify(null, await readFile(path), key, signature)) return true
-        continue
-      }
-      const verifier = createVerify(digest)
-      await pipeline(createReadStream(path), verifier)
-      if (verifier.verify(key, signature)) return true
-    } catch {
-      // No key, or a signature of another kind: not this one's.
-    }
-  }
-  return false
 }

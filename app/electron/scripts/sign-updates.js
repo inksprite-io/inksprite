@@ -9,8 +9,6 @@
  * it. Every signature is checked as the app will check it, with the public
  * keys the app is built with, so a key that doesn't belong to one of them
  * stops the release here rather than leaving every app unable to update.
- * Each also gets a `<file>.signature`, of the file itself, which the download
- * page shows how to check with openssl.
  *
  * With no key given and none in `src/updateKeys.js`, nothing is signed and
  * nothing is wrong: the app doesn't look for a signature yet.
@@ -20,13 +18,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { UPDATE_KEYS } from '../src/updateKeys.js'
-import {
-  fileSignedBy,
-  hashOf,
-  signFile,
-  signUpdate,
-  signatureProblem,
-} from '../src/updateSignature.js'
+import { hashOf, signUpdate, signatureProblem } from '../src/updateSignature.js'
 
 /** The files the updater installs: the Windows installer, the AppImage and the .deb. */
 const UPDATES = /\.(exe|AppImage|deb)$/
@@ -65,13 +57,7 @@ export async function signUpdates(folder, { key, keys, version }) {
         `The app would not take ${file}: ${problem}. UPDATE_SIGNING_KEY has to be the private half of a key in src/updateKeys.js.`
       )
     }
-    // And the file's own signature, for whoever checks a download by hand.
-    const own = await signFile(join(folder, file), key)
-    if (!(await fileSignedBy(join(folder, file), own, keys))) {
-      throw new Error(`The signature made of ${file} is not one of the keys in src/updateKeys.js.`)
-    }
     await writeFile(join(folder, `${file}.sig`), written)
-    await writeFile(join(folder, `${file}.signature`), own)
   }
   return files
 }
