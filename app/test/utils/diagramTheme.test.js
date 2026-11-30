@@ -1,5 +1,6 @@
+/* global DOMParser */
 import { describe, it, expect } from 'vitest'
-import { diagramTheme, mix } from '../../src/utils/diagramTheme.js'
+import { diagramTheme, finished, mix } from '../../src/utils/diagramTheme.js'
 
 /** How light a colour is: its three parts added up. */
 const lightness = colour =>
@@ -71,5 +72,96 @@ describe('the two pages', () => {
     expect(lightness(dark.background)).toBeLessThan(lightness(dark.mainBkg))
     expect(lightness(light.background)).toBeGreaterThan(lightness(light.mainBkg))
     expect(dark.pie1).not.toBe(light.pie1)
+  })
+})
+
+describe.each([
+  ['light', false],
+  ['dark', true],
+])('the words on a line, on the %s page', (_name, inDark) => {
+  const { background: ground, clusterBkg: group } = diagramTheme(inDark).themeVariables
+
+  /** The words on a line, as Mermaid draws them: a patch behind them, at a place. */
+  const words = (x, y, text, width = 40) =>
+    `<g class="edgeLabel" transform="translate(${x}, ${y})"><g class="label" transform="translate(0, -9)"><g>` +
+    `<rect class="background" style="" x="${-width / 2}" y="-1" width="${width}" height="20"/><text>${text}</text></g></g></g>`
+
+  /** A drawing as Mermaid makes one, in a theme whose page is `page`. */
+  const drawn = (inside, page = ground) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">` +
+    `<style>#d .edgeLabel rect{opacity:0.5;background-color:${page};fill:${page};}</style>` +
+    `<g><g class="root">${inside}</g></g></svg>`
+
+  /** A group's box, with its title, which has a patch of no size. */
+  const groupAt = (x, y, width, height) =>
+    `<g class="cluster"><rect style="" x="${x}" y="${y}" width="${width}" height="${height}"/>` +
+    `<g class="cluster-label" transform="translate(${x + 20}, ${y})"><g><rect class="background" style="stroke: none"/><text>Group</text></g></g></g>`
+
+  /** Each patch behind a line's words in a drawing, by its words. */
+  const patches = svg => {
+    const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    return Object.fromEntries(
+      [...parsed.querySelectorAll('.edgeLabel')].map(label => {
+        const patch = label.querySelector('rect')
+        return [
+          label.textContent,
+          ['style', 'x', 'width', 'rx'].map(name => patch.getAttribute(name)),
+        ]
+      })
+    )
+  }
+
+  it('have a patch the colour of what they lie on, a group or the page, and whole', () => {
+    const svg = finished(
+      drawn(
+        `<g class="clusters">${groupAt(10, 10, 200, 120)}</g>` +
+          `<g class="edgeLabels">${words(100, 60, 'in')}${words(300, 200, 'out', 30)}</g>`
+      ),
+      inDark
+    )
+
+    expect(patches(svg)).toEqual({
+      in: [`fill: ${group}; opacity: 1`, '-24', '48', '4'],
+      out: [`fill: ${ground}; opacity: 1`, '-19', '38', '4'],
+    })
+  })
+
+  it('are placed by every move of what they are in', () => {
+    // A group drawn in a part of the drawing that is itself moved, and words in and out of it.
+    const svg = finished(
+      drawn(
+        `<g class="nodes"><g class="root" transform="translate(100, 50)">` +
+          `<g class="clusters">${groupAt(0, 0, 100, 100)}</g>` +
+          `<g class="edgeLabels">${words(50, 50, 'within')}</g></g></g>` +
+          `<g class="edgeLabels">${words(150, 100, 'over')}${words(50, 50, 'beside')}</g>`
+      ),
+      inDark
+    )
+
+    const found = patches(svg)
+    expect(found.within[0]).toBe(`fill: ${group}; opacity: 1`)
+    expect(found.over[0]).toBe(`fill: ${group}; opacity: 1`)
+    expect(found.beside[0]).toBe(`fill: ${ground}; opacity: 1`)
+  })
+
+  it('leave a line with no words, and a group’s title, as they were', () => {
+    const bare =
+      '<g class="edgeLabel"><g class="label" transform="translate(0, 0)"><g><rect class="background" style=""/><text></text></g></g></g>'
+    const before = drawn(
+      `<g class="clusters">${groupAt(10, 10, 200, 120)}</g><g class="edgeLabels">${bare}</g>`
+    )
+
+    expect(finished(before, inDark)).toBe(before)
+  })
+
+  it('are left as Mermaid drew them in a diagram that asks for a theme of its own', () => {
+    const before = drawn(`<g class="edgeLabels">${words(100, 60, 'in')}</g>`, '#e8e8e8')
+
+    expect(finished(before, inDark)).toBe(before)
+  })
+
+  it('are left alone in what is no drawing', () => {
+    const broken = `<svg><style>.edgeLabel rect{fill:${ground};}</style><g>`
+    expect(finished(broken, inDark)).toBe(broken)
   })
 })

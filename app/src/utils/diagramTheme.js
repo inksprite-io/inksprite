@@ -19,6 +19,8 @@
  * page's: it is written into the drawing as it is made.
  */
 
+/* global DOMParser, XMLSerializer */
+
 /**
  * The two colours a diagram is drawn from, in each theme: the editor's page
  * and its text (`style.css`, and the surface the editor is on).
@@ -155,6 +157,8 @@ function variables(of, inDark) {
     noteTextColor: quiet,
     activationBkgColor: faint,
     activationBorderColor: boxEdge,
+    // A state that holds others is a group.
+    compositeBackground: group,
     // A table's rows, in an entity diagram.
     rowOdd: box,
     rowEven: group,
@@ -231,4 +235,86 @@ export function diagramTheme(inDark) {
     themeVariables: variables(of, inDark),
     themeCSS: STYLES,
   }
+}
+
+/** How far past its words, on each side, the patch behind a line's words reaches. */
+const ROOM = 4
+
+/**
+ * Where something is in its drawing: how far it has been moved, and what it
+ * is in, each by a `translate`, added up. Mermaid places a group's box and
+ * a line's words this way and no other.
+ *
+ * @param {Element|null} element
+ * @returns {{x: number, y: number}}
+ */
+function placeOf(element) {
+  let x = 0
+  let y = 0
+  for (
+    let at = element;
+    at && at.nodeType === 1;
+    at = /** @type {Element|null} */ (at.parentNode)
+  ) {
+    const moved = /translate\(\s*(-?[\d.e+-]+)(?:[\s,]+(-?[\d.e+-]+))?\s*\)/.exec(
+      at.getAttribute('transform') ?? ''
+    )
+    if (!moved) continue
+    x += Number(moved[1])
+    y += Number(moved[2] ?? 0)
+  }
+  return { x, y }
+}
+
+/**
+ * A drawing as Mermaid made it, with the words on its lines finished.
+ *
+ * The words on a line have a patch behind them, to part the line where it
+ * would run through them. Mermaid draws it half seen through, in one colour
+ * wherever it lies, so the line shows through it as a box of its own. Here
+ * each patch is whole, and the colour of what its words lie on: a group,
+ * where they are inside one, and the page otherwise. Then all it does is
+ * part the line.
+ *
+ * A diagram whose own text asks for another theme is left as Mermaid drew
+ * it: its colours are not these.
+ *
+ * @param {string} svg
+ * @param {boolean} inDark - The theme it was drawn in
+ * @returns {string}
+ */
+export function finished(svg, inDark) {
+  const { ground, group } = palette(inDark)
+  if (!svg.includes(`fill:${ground}`)) return svg
+  const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
+  if (drawing.querySelector('parsererror')) return svg
+
+  const number = /** @param {Element} of @param {string} name */ (of, name) =>
+    Number(of.getAttribute(name) ?? 0)
+  // A group's box, or a state's that holds others: where each is, and how large.
+  const groups = [...drawing.querySelectorAll('.clusters > g > rect')]
+    .filter(box => number(box, 'width') > 0 && number(box, 'height') > 0)
+    .map(box => {
+      const at = placeOf(box.parentElement)
+      const left = at.x + number(box, 'x')
+      const top = at.y + number(box, 'y')
+      return { left, top, right: left + number(box, 'width'), bottom: top + number(box, 'height') }
+    })
+
+  let changed = false
+  for (const label of drawing.querySelectorAll('.edgeLabel')) {
+    const patch = label.querySelector('rect')
+    // A line with no words has a patch of no size.
+    if (!patch || !(number(patch, 'width') > 0)) continue
+    const { x, y } = placeOf(label)
+    const inGroup = groups.some(
+      box => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+    )
+    patch.setAttribute('style', `fill: ${inGroup ? group : ground}; opacity: 1`)
+    patch.setAttribute('x', String(number(patch, 'x') - ROOM))
+    patch.setAttribute('width', String(number(patch, 'width') + ROOM * 2))
+    patch.setAttribute('rx', '4')
+    changed = true
+  }
+  return changed ? new XMLSerializer().serializeToString(drawing) : svg
 }

@@ -24,7 +24,7 @@
 
 /* global DOMParser, Image, MutationObserver, XMLSerializer */
 import { shallowRef } from 'vue'
-import { diagramTheme } from './diagramTheme.js'
+import { diagramTheme, finished } from './diagramTheme.js'
 
 /** @typedef {typeof import('mermaid').default} Mermaid */
 
@@ -164,7 +164,8 @@ const settings = inDark => ({
   maxTextSize: LONGEST,
   // A label's lines are the ones it was written with, up to about a line of
   // the editor's column: Mermaid's own width breaks short ones in two.
-  flowchart: { wrappingWidth: 320 },
+  // And room over a group's title, which Mermaid sets against the group's edge.
+  flowchart: { wrappingWidth: 320, subGraphTitleMargin: { top: 8, bottom: 2 } },
   secure: SECURE,
 })
 
@@ -227,7 +228,7 @@ async function drawWith(mermaid, source, inDark) {
   const id = `diagram-${++count}`
   try {
     mermaid.initialize(settings(inDark))
-    const { svg } = await mermaid.render(id, source)
+    const svg = finished((await mermaid.render(id, source)).svg, inDark)
     const size = sizeOf(svg)
     if (!size) return { error: 'This diagram can’t be shown.' }
     return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), ...size } }

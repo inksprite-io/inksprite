@@ -92,7 +92,9 @@ describe('drawing a diagram', () => {
       })
     )
     // And a diagram's own text can't ask for otherwise.
-    const [{ secure }] = mermaid.initialize.mock.calls[0]
+    const [{ secure, flowchart }] = mermaid.initialize.mock.calls[0]
+    // Room over a group's title, which is against the group's edge otherwise.
+    expect(flowchart.subGraphTitleMargin.top).toBeGreaterThan(0)
     expect(secure).toEqual(
       expect.arrayContaining(['securityLevel', 'htmlLabels', 'fontFamily', 'maxTextSize'])
     )
