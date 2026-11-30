@@ -132,8 +132,13 @@ const list = ref(null)
 /** What scrolls in the list's panel. @returns {HTMLElement|null} */
 const scroller = () => list.value?.$el?.querySelector('.p-scrollpanel-content') ?? null
 
-/** The entry the Tab key comes to: the one the writer is in, or the first. */
-const stop = computed(() => (place.value >= 0 ? place.value : 0))
+/**
+ * The entry the Tab key comes to: the one the writer is in, or the first. A
+ * place is told a moment after the list it is in, and may be past its end.
+ */
+const stop = computed(() =>
+  place.value >= 0 && place.value < entries.value.length ? place.value : 0
+)
 
 /**
  * From entry to entry with the arrow keys, and to the first and the last.
@@ -242,7 +247,8 @@ const startDrag = event => {
  * @param {number} index
  */
 const goTo = index => {
-  clicked = index
+  // The one the writer is in already won't be come to, to be forgotten then.
+  if (index !== place.value) clicked = index
   goToEntry(props.documentId, index)
   emit('open-document', props.documentId)
 }

@@ -290,6 +290,28 @@ describe('DocumentContents', () => {
     goToEntry.mockReset()
   })
 
+  it('follows another document to its place after a click on the entry the writer was in', async () => {
+    const scenes = Array.from({ length: 30 }, (_, at) => ({ title: `Scene ${at}`, depth: 0 }))
+    contents.entries = { doc_1: scenes, doc_2: scenes }
+    contents.places = { doc_1: 2, doc_2: 2 }
+    const wrapper = mountContents()
+    await nextTick()
+    await nextTick()
+    const scroller = scrolling(wrapper)
+
+    // Nothing comes of going to where the writer is: no place changes, so
+    // the click is not one to remember.
+    await rows(wrapper)[2].trigger('click')
+    await nextTick()
+    // The list scrolled on by hand, and then another document, at the same entry.
+    scroller.scrollTop = 400
+    await wrapper.setProps({ documentId: 'doc_2' })
+    await nextTick()
+    await nextTick()
+
+    expect(scroller.scrollTop).toBe(0)
+  })
+
   it('is one stop for the Tab key: the entry the writer is in, or the first', async () => {
     const wrapper = mountContents()
     const stops = () => rows(wrapper).map(row => row.attributes('tabindex'))
@@ -298,6 +320,12 @@ describe('DocumentContents', () => {
     contents.places = { doc_1: 3 }
     await nextTick()
     expect(stops()).toEqual(['-1', '-1', '-1', '0', '-1'])
+
+    // A place past the end of the list, as one is while its headings are
+    // being taken out: still a stop, the first.
+    contents.places = { doc_1: 9 }
+    await nextTick()
+    expect(stops()).toEqual(['0', '-1', '-1', '-1', '-1'])
   })
 
   it('goes from entry to entry with the arrow keys, and to the first and the last', async () => {
