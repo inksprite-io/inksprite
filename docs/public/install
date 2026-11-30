@@ -30,15 +30,15 @@
 # download arrived whole. A signature shows that it's ours:
 #
 # - On Linux, the one beside each build in its release, made when the release
-#   was built, with a key only that build holds. openssl checks it against
-#   the public keys below, which are the ones the app checks its updates
-#   against.
+#   was built, with a key that only our release builds are given. openssl
+#   checks it against the public keys below, which are the ones the app
+#   checks its updates against.
 # - On a Mac, the app's own, which codesign checks is whole and was made
 #   with a certificate Apple issued to our developer team.
 #
-# A signature says a build is ours, and which of ours it says it is. It
-# doesn't say that it's the newest: an older release of ours, served whole
-# in the latest one's place, would be installed.
+# A signature shows that a build is ours and, on Linux, which version and
+# file it is. It doesn't show that it's the newest: an older release of ours,
+# served whole in the latest one's place, would be installed.
 #
 # Everything is in main, which runs on the last line, so a download cut off
 # partway runs nothing.
@@ -130,7 +130,7 @@ fetch() { # name
   # underscores, as every build of ours is named, and nothing else.
   case "$1" in
     '' | .* | *[!A-Za-z0-9._-]*)
-      fail "The release names a build in a way no build of ours is named, so nothing was installed."
+      fail "The release lists a build under a name that isn't one of ours, so nothing was installed."
       ;;
   esac
   say "Downloading $1..."
@@ -182,9 +182,10 @@ signed() { # name
 # all, and was made with a certificate Apple issued to our team. A file curl
 # fetched is never checked by the Mac itself when it's first opened, as one
 # from a browser is, so this is the only check it gets. An app is a folder: a
-# link in its place could lead to an app that is ours, and isn't the download.
+# link in its place, or where its contents should be, could lead to an app
+# that is ours, and isn't the download.
 ours_on_a_mac() { # app
-  [ -d "$1" ] && [ ! -L "$1" ] || return 1
+  [ -d "$1" ] && [ ! -L "$1" ] && [ ! -L "$1/Contents" ] || return 1
   codesign --verify --deep --strict \
     -R="anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$1" >/dev/null 2>&1
 }

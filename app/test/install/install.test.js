@@ -337,7 +337,7 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
 
         expect(code, name).toBe(1)
         expect(stderr, name).toContain(
-          'The release names a build in a way no build of ours is named, so nothing was installed.'
+          "The release lists a build under a name that isn't one of ours, so nothing was installed."
         )
         // Not the name itself, which could say anything to a terminal.
         expect(stdout + stderr, name).not.toContain('planted')
@@ -475,6 +475,30 @@ describe.runIf(process.platform === 'linux')('the install script, on a Mac, and 
     // codesign was never asked about it, and the app that was there still is.
     expect(await exists(join(root, 'mac/asked'))).toBe(false)
     expect(await readFile(join(installed, 'version'), 'utf8')).toBe('old\n')
+  })
+
+  it('takes no link for the app’s contents either', async () => {
+    files.set(ZIP, Buffer.from('a zip'))
+    files.set('latest-mac.yml', updateFile(ZIP, Buffer.from('a zip')))
+    const installed = join(home, 'Applications/inksprite.app')
+    await mkdir(join(installed, 'Contents'), { recursive: true })
+    await writeFile(join(installed, 'Contents/version'), 'old\n')
+    // A zip that unpacks to an app that is a folder, whose contents are the
+    // installed app's own.
+    await macTools(
+      join(root, 'mac'),
+      0,
+      `mkdir -p "$4/inksprite.app" && ln -s "${installed}/Contents" "$4/inksprite.app/Contents"`
+    )
+
+    const { code, stderr } = await install([], {
+      PATH: `${join(root, 'mac')}:${process.env.PATH}`,
+    })
+
+    expect(code).toBe(1)
+    expect(stderr).toContain(`${ZIP} isn't signed as ours, so nothing was installed.`)
+    expect(await exists(join(root, 'mac/asked'))).toBe(false)
+    expect(await readFile(join(installed, 'Contents/version'), 'utf8')).toBe('old\n')
   })
 })
 
