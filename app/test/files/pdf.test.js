@@ -332,6 +332,93 @@ describe('bookmarksOf', () => {
     }
   })
 
+  /** Every document's way of finding a bookmark's page, stood in for. */
+  const pagesThat = async answer => {
+    const opened = await openPdf(nestedOutlinePdf(1))
+    const spy = vi.spyOn(Object.getPrototypeOf(opened.document), 'getPageIndex')
+    spy.mockImplementation(answer)
+    await opened.close()
+    return spy
+  }
+
+  // Placing is a question to the worker for each bookmark: slow on a slow
+  // computer, and never more than slow.
+  it('gives the bookmarks longer to be placed than the outline has to be read', async () => {
+    const slow = await pagesThat(() => new Promise(done => setTimeout(() => done(0), 150)))
+    try {
+      // Two bookmarks, 300 ms to place: past the 60 the outline had.
+      expect(await bookmarksOf(nestedOutlinePdf(2), { wait: 60, placing: 5000 })).toEqual([
+        { title: 'Level 1', level: 1, page: 1, top: null },
+        { title: 'Level 2', level: 2, page: 1, top: null },
+      ])
+    } finally {
+      slow.mockRestore()
+    }
+  })
+
+  it('has none when placing them takes too long as well, and ends the worker', async () => {
+    const never = await pagesThat(() => new Promise(() => {}))
+    const ended = await workers()
+    const started = Date.now()
+    try {
+      expect(await bookmarksOf(nestedOutlinePdf(2), { wait: 5000, placing: 60 })).toEqual([])
+      expect(never).toHaveBeenCalled()
+      expect(Date.now() - started).toBeLessThan(2000)
+      expect(ended).toHaveBeenCalledTimes(1)
+    } finally {
+      never.mockRestore()
+      ended.mockRestore()
+    }
+  })
+
+  it('still stops while placing, when whoever asked is gone', async () => {
+    const never = await pagesThat(() => new Promise(() => {}))
+    const leaving = new AbortController()
+    const started = Date.now()
+    try {
+      const reading = bookmarksOf(nestedOutlinePdf(2), { signal: leaving.signal })
+      setTimeout(() => leaving.abort(), 200)
+
+      expect(await reading).toEqual([])
+      expect(never).toHaveBeenCalled()
+      expect(Date.now() - started).toBeLessThan(2000)
+    } finally {
+      never.mockRestore()
+    }
+  })
+
+  it('sets nothing going for an outline that arrives after it has answered', async () => {
+    const late = await outlineThat(() => new Promise(done => setTimeout(() => done([]), 120)))
+    const timers = vi.spyOn(globalThis, 'setTimeout')
+    try {
+      expect(await bookmarksOf(nestedOutlinePdf(2), { wait: 40, placing: 54_321 })).toEqual([])
+      await new Promise(done => setTimeout(done, 200))
+
+      expect(late).toHaveBeenCalled()
+      expect(timers.mock.calls.filter(([, ms]) => ms === 54_321)).toEqual([])
+    } finally {
+      timers.mockRestore()
+      late.mockRestore()
+    }
+  })
+
+  // Where a browser has workers and starts none for pdf.js, pdf.js reads in
+  // the page itself, where a reading can't be ended or timed.
+  it('reads nothing where pdf.js has no worker of the browser’s', async () => {
+    const read = await outlineThat(() => Promise.resolve([]))
+    const ended = await workers()
+    vi.stubGlobal('Worker', class {})
+    try {
+      expect(await bookmarksOf(nestedOutlinePdf(2))).toEqual([])
+      expect(read).not.toHaveBeenCalled()
+      expect(ended).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+      read.mockRestore()
+      ended.mockRestore()
+    }
+  })
+
   it('has none for a file that is no PDF, or whose outline can’t be read', async () => {
     expect(await bookmarksOf(new TextEncoder().encode('not a PDF at all'))).toEqual([])
 

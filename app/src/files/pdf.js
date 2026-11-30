@@ -21,6 +21,7 @@
  * out as no text at all, so the import can say so.
  */
 
+/* global Worker */
 import { isWebKit } from '@/utils/webkit.js'
 
 /** The library, loaded on first use and then kept. @type {Promise<typeof import('pdfjs-dist')>|null} */
@@ -310,6 +311,14 @@ const MOST_TITLE = 200
 const OUTLINE_WAIT = 3000
 
 /**
+ * How long placing an outline's bookmarks on their pages is waited for, once
+ * the outline is read, in milliseconds. Each is a question to the worker, and
+ * a long outline on a slow computer takes a while over them; but there are
+ * only so many (`MOST_LOOKED_AT`), and nothing a file says makes one large.
+ */
+const PLACING_WAIT = 10_000
+
+/**
  * A bookmark's title as it is kept: on one line, and no longer than a title
  * is, cut between characters and not through one.
  *
@@ -346,7 +355,17 @@ function titleOf(title) {
  * @returns {Promise<Bookmark[]>}
  */
 export async function outlineOf(pdf) {
-  const outline = await pdf.getOutline().catch(() => null)
+  return placedOf(pdf, await pdf.getOutline().catch(() => null))
+}
+
+/**
+ * An outline's bookmarks, each placed on its page, as `outlineOf` has them.
+ *
+ * @param {import('pdfjs-dist').PDFDocumentProxy} pdf
+ * @param {unknown} outline - As pdf.js read it
+ * @returns {Promise<Bookmark[]>}
+ */
+async function placedOf(pdf, outline) {
   /** @type {Bookmark[]} */
   const placed = []
   /** What is still to read, the next on top. @type {Array<{ item: any, level: number }>} */
@@ -390,8 +409,12 @@ export async function outlineOf(pdf) {
 
 /**
  * A PDF's bookmarks, read apart from whatever else is reading the file: by
- * a worker of their own, which is ended once they are read, when `wait` is
- * up, or when whoever asked is gone. With no answer in time there are none.
+ * a worker of their own, which is ended once they are read, when time is up,
+ * or when whoever asked is gone. With no answer in time there are none.
+ *
+ * There are two times. `wait` is for the outline to be read, which is where
+ * a file can ask for anything; `placing`, longer, is for its bookmarks to be
+ * found on their pages after that, which is only slow.
  *
  * Apart, because pdf.js reads an outline whole before any of it can be
  * bounded here (`outlineOf`). A megabyte of a file can say a title that
@@ -400,44 +423,75 @@ export async function outlineOf(pdf) {
  * worker. A worker asked to stop in the middle of one doesn't hear it, so
  * this one is ended, not asked.
  *
+ * Where the browser will start no worker, pdf.js does a worker's reading in
+ * the page, which can be neither ended nor timed. Nothing is read there.
+ *
  * @param {ArrayBuffer|Uint8Array} data - The file. pdf.js takes it: it is no
  *   good to the caller after
  * @param {object} [options]
- * @param {number} [options.wait] - How long to wait, in milliseconds
+ * @param {number} [options.wait] - How long to wait for the outline, in milliseconds
+ * @param {number} [options.placing] - How long to wait for its bookmarks to be placed
  * @param {AbortSignal} [options.signal] - Aborted when nobody wants them any more
  * @returns {Promise<Bookmark[]>}
  */
-export async function bookmarksOf(data, { wait = OUTLINE_WAIT, signal } = {}) {
+export async function bookmarksOf(
+  data,
+  { wait = OUTLINE_WAIT, placing = PLACING_WAIT, signal } = {}
+) {
   const lib = await loadPdfjs()
   if (signal?.aborted) return []
   const worker = new lib.PDFWorker()
-  const task = lib.getDocument({
-    data: data instanceof Uint8Array ? data : new Uint8Array(data),
-    worker,
-    disableFontFace: true,
-    isImageDecoderSupported: imageDecoderAllowed(),
-    verbosity: lib.VerbosityLevel.ERRORS,
-  })
+  // Opened by the reading below, where the type checker doesn't follow it.
+  let task = /** @type {import('pdfjs-dist').PDFDocumentLoadingTask|null} */ (null)
+  /**
+   * Give what is being waited for so long from now.
+   *
+   * @type {(ms: number) => void}
+   */
+  let within = () => {}
   /** @type {() => void} */
   let settle = () => {}
   /** @type {Promise<Bookmark[]>} */
   const over = new Promise(resolve => {
     const none = () => resolve([])
-    const timer = setTimeout(none, wait)
+    /** @type {ReturnType<typeof setTimeout>|undefined} */
+    let timer
+    let settled = false
+    within = ms => {
+      clearTimeout(timer)
+      if (!settled) timer = setTimeout(none, ms)
+    }
     signal?.addEventListener('abort', none, { once: true })
     settle = () => {
+      settled = true
       clearTimeout(timer)
       signal?.removeEventListener('abort', none)
     }
   })
+  within(wait)
   // A file that can't be opened has no bookmarks; whoever shows it says so.
-  const read = task.promise.then(outlineOf).catch(() => [])
+  const read = (async () => {
+    await worker.promise
+    // Not a worker the browser started: pdf.js's own stand-in for one, in the page.
+    if (typeof Worker !== 'undefined' && !(worker.port instanceof Worker)) return []
+    task = lib.getDocument({
+      data: data instanceof Uint8Array ? data : new Uint8Array(data),
+      worker,
+      disableFontFace: true,
+      isImageDecoderSupported: imageDecoderAllowed(),
+      verbosity: lib.VerbosityLevel.ERRORS,
+    })
+    const pdf = await task.promise
+    const outline = await pdf.getOutline()
+    within(placing)
+    return placedOf(pdf, outline)
+  })().catch(() => [])
   try {
     return await Promise.race([read, over])
   } finally {
     settle()
     worker.destroy()
-    task.destroy().catch(() => {})
+    task?.destroy().catch(() => {})
   }
 }
 
