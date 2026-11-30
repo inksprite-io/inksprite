@@ -75,93 +75,91 @@ describe('the two pages', () => {
   })
 })
 
-describe.each([
-  ['light', false],
-  ['dark', true],
-])('the words on a line, on the %s page', (_name, inDark) => {
-  const { background: ground, clusterBkg: group } = diagramTheme(inDark).themeVariables
-
+describe('a line under the words on it', () => {
   /** The words on a line, as Mermaid draws them: a patch behind them, at a place. */
   const words = (x, y, text, width = 40) =>
     `<g class="edgeLabel" transform="translate(${x}, ${y})"><g class="label" transform="translate(0, -9)"><g>` +
     `<rect class="background" style="" x="${-width / 2}" y="-1" width="${width}" height="20"/><text>${text}</text></g></g></g>`
 
-  /** A drawing as Mermaid makes one, in a theme whose page is `page`. */
-  const drawn = (inside, page = ground) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">` +
-    `<style>#d .edgeLabel rect{opacity:0.5;background-color:${page};fill:${page};}</style>` +
+  /** A line with no words: Mermaid gives it a patch of no size. */
+  const bare =
+    '<g class="edgeLabel"><g class="label" transform="translate(0, 0)"><g><rect class="background" style=""/><text></text></g></g></g>'
+
+  /** A part of a drawing: its lines, and the words on them beside the lines. */
+  const part = (labels, lines = '<g class="edgePaths"><path d="M0,0L100,100"/></g>') =>
+    `<g class="clusters"/>${lines}<g class="edgeLabels">${labels}</g><g class="nodes"/>`
+
+  /** A drawing as Mermaid makes one. */
+  const drawn = inside =>
+    `<svg xmlns="http://www.w3.org/2000/svg" id="d7" viewBox="0 0 400 300"><style>#d7 .edgeLabel rect{opacity:0.5;fill:#eee;}</style>` +
     `<g><g class="root">${inside}</g></g></svg>`
 
-  /** A group's box, with its title, which has a patch of no size. */
-  const groupAt = (x, y, width, height) =>
-    `<g class="cluster"><rect style="" x="${x}" y="${y}" width="${width}" height="${height}"/>` +
-    `<g class="cluster-label" transform="translate(${x + 20}, ${y})"><g><rect class="background" style="stroke: none"/><text>Group</text></g></g></g>`
+  const parsed = svg => new DOMParser().parseFromString(svg, 'image/svg+xml')
 
-  /** Each patch behind a line's words in a drawing, by its words. */
-  const patches = svg => {
-    const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml')
-    return Object.fromEntries(
-      [...parsed.querySelectorAll('.edgeLabel')].map(label => {
-        const patch = label.querySelector('rect')
-        return [
-          label.textContent,
-          ['style', 'x', 'width', 'rx'].map(name => patch.getAttribute(name)),
-        ]
+  /** What a mask lets through and what it takes out, as each rect's place and fill. */
+  const cuts = mask =>
+    [...mask.querySelectorAll('rect')].map(rect =>
+      ['x', 'y', 'width', 'height', 'fill'].map(name => rect.getAttribute(name)).join(' ')
+    )
+
+  it('is cut where the words are, with a little room, and nothing is painted over it', () => {
+    const drawing = parsed(finished(drawn(part(words(100, 60, 'in') + words(300, 200, 'out', 30)))))
+
+    const lines = drawing.querySelector('.edgePaths')
+    const mask = drawing.querySelector('mask')
+    expect(lines.getAttribute('mask')).toBe(`url(#${mask.getAttribute('id')})`)
+    expect(mask.getAttribute('maskUnits')).toBe('userSpaceOnUse')
+    expect(cuts(mask)).toEqual([
+      '-100000 -100000 200000 200000 #fff',
+      // Where the words were moved to, their patch's own place in that, and room each side.
+      '76 50 48 20 #000',
+      '281 190 38 20 #000',
+    ])
+    for (const patch of drawing.querySelectorAll('.edgeLabel rect')) {
+      expect(patch.getAttribute('style')).toBe('fill: none')
+    }
+  })
+
+  it('is cut in each part of a drawing by that part’s own words, placed as that part is', () => {
+    // A group drawn as a drawing of its own, moved as a whole, inside the first.
+    const inner = `<g class="root" transform="translate(100, 50)">${part(words(50, 50, 'within'))}</g>`
+    const drawing = parsed(
+      finished(
+        drawn(
+          `<g class="clusters"/><g class="edgePaths"/><g class="edgeLabels">${words(20, 30, 'outer')}</g><g class="nodes">${inner}</g>`
+        )
+      )
+    )
+
+    const masks = [...drawing.querySelectorAll('mask')]
+    expect(masks).toHaveLength(2)
+    expect(new Set(masks.map(mask => mask.getAttribute('id'))).size).toBe(2)
+    const byLines = Object.fromEntries(
+      [...drawing.querySelectorAll('.edgePaths')].map(lines => {
+        const mask = lines.previousElementSibling
+        expect(lines.getAttribute('mask')).toBe(`url(#${mask.getAttribute('id')})`)
+        return [lines.parentElement.getAttribute('transform') ?? 'outer', cuts(mask)[1]]
       })
     )
-  }
-
-  it('have a patch the colour of what they lie on, a group or the page, and whole', () => {
-    const svg = finished(
-      drawn(
-        `<g class="clusters">${groupAt(10, 10, 200, 120)}</g>` +
-          `<g class="edgeLabels">${words(100, 60, 'in')}${words(300, 200, 'out', 30)}</g>`
-      ),
-      inDark
-    )
-
-    expect(patches(svg)).toEqual({
-      in: [`fill: ${group}; opacity: 1`, '-24', '48', '4'],
-      out: [`fill: ${ground}; opacity: 1`, '-19', '38', '4'],
+    expect(byLines).toEqual({
+      outer: '-4 20 48 20 #000',
+      // Not moved again by the part's own move: its lines are moved with it.
+      'translate(100, 50)': '26 40 48 20 #000',
     })
   })
 
-  it('are placed by every move of what they are in', () => {
-    // A group drawn in a part of the drawing that is itself moved, and words in and out of it.
-    const svg = finished(
-      drawn(
-        `<g class="nodes"><g class="root" transform="translate(100, 50)">` +
-          `<g class="clusters">${groupAt(0, 0, 100, 100)}</g>` +
-          `<g class="edgeLabels">${words(50, 50, 'within')}</g></g></g>` +
-          `<g class="edgeLabels">${words(150, 100, 'over')}${words(50, 50, 'beside')}</g>`
-      ),
-      inDark
-    )
-
-    const found = patches(svg)
-    expect(found.within[0]).toBe(`fill: ${group}; opacity: 1`)
-    expect(found.over[0]).toBe(`fill: ${group}; opacity: 1`)
-    expect(found.beside[0]).toBe(`fill: ${ground}; opacity: 1`)
+  it('is left whole where it has no words', () => {
+    const before = drawn(part(bare))
+    expect(finished(before)).toBe(before)
   })
 
-  it('leave a line with no words, and a group’s title, as they were', () => {
-    const bare =
-      '<g class="edgeLabel"><g class="label" transform="translate(0, 0)"><g><rect class="background" style=""/><text></text></g></g></g>'
-    const before = drawn(
-      `<g class="clusters">${groupAt(10, 10, 200, 120)}</g><g class="edgeLabels">${bare}</g>`
-    )
-
-    expect(finished(before, inDark)).toBe(before)
+  it('is left as Mermaid drew it where the words have no lines beside them', () => {
+    const before = drawn(part(words(100, 60, 'in'), ''))
+    expect(finished(before)).toBe(before)
   })
 
-  it('are left as Mermaid drew them in a diagram that asks for a theme of its own', () => {
-    const before = drawn(`<g class="edgeLabels">${words(100, 60, 'in')}</g>`, '#e8e8e8')
-
-    expect(finished(before, inDark)).toBe(before)
-  })
-
-  it('are left alone in what is no drawing', () => {
-    const broken = `<svg><style>.edgeLabel rect{fill:${ground};}</style><g>`
-    expect(finished(broken, inDark)).toBe(broken)
+  it('is left alone in what is no drawing', () => {
+    const broken = '<svg><g class="edgeLabels"><g>'
+    expect(finished(broken)).toBe(broken)
   })
 })

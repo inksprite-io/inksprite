@@ -228,7 +228,7 @@ async function drawWith(mermaid, source, inDark) {
   const id = `diagram-${++count}`
   try {
     mermaid.initialize(settings(inDark))
-    const svg = finished((await mermaid.render(id, source)).svg, inDark)
+    const svg = finished((await mermaid.render(id, source)).svg)
     const size = sizeOf(svg)
     if (!size) return { error: 'This diagram can’t be shown.' }
     return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), ...size } }

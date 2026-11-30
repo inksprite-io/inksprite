@@ -237,25 +237,24 @@ export function diagramTheme(inDark) {
   }
 }
 
-/** How far past its words, on each side, the patch behind a line's words reaches. */
+/** How far past its words, on each side, a line is parted. */
 const ROOM = 4
 
+const SVG = 'http://www.w3.org/2000/svg'
+
 /**
- * Where something is in its drawing: how far it has been moved, and what it
- * is in, each by a `translate`, added up. Mermaid places a group's box and
- * a line's words this way and no other.
+ * Where something is within what holds it: how far it has been moved, and
+ * what it is in up to there, each by a `translate`, added up. Mermaid
+ * places a line's words this way and no other.
  *
  * @param {Element|null} element
+ * @param {Element} within - Where to stop: its own move is not counted
  * @returns {{x: number, y: number}}
  */
-function placeOf(element) {
+function placeIn(element, within) {
   let x = 0
   let y = 0
-  for (
-    let at = element;
-    at && at.nodeType === 1;
-    at = /** @type {Element|null} */ (at.parentNode)
-  ) {
+  for (let at = element; at && at !== within; at = at.parentElement) {
     const moved = /translate\(\s*(-?[\d.e+-]+)(?:[\s,]+(-?[\d.e+-]+))?\s*\)/.exec(
       at.getAttribute('transform') ?? ''
     )
@@ -267,54 +266,68 @@ function placeOf(element) {
 }
 
 /**
- * A drawing as Mermaid made it, with the words on its lines finished.
+ * A drawing as Mermaid made it, with its lines parted under their words.
  *
- * The words on a line have a patch behind them, to part the line where it
- * would run through them. Mermaid draws it half seen through, in one colour
- * wherever it lies, so the line shows through it as a box of its own. Here
- * each patch is whole, and the colour of what its words lie on: a group,
- * where they are inside one, and the page otherwise. Then all it does is
- * part the line.
+ * Where a line would run through the words on it, Mermaid paints a patch
+ * over the line, half seen through, so the line shows through it as a box.
+ * A patch that is whole, and the colour of what it lies on, still shows:
+ * its rim does, faintly, once the drawing is scaled to the page. So nothing
+ * is painted. The lines are cut where the words are, by a mask, and whatever
+ * the words lie on, a group or the page, is simply there.
  *
- * A diagram whose own text asks for another theme is left as Mermaid drew
- * it: its colours are not these.
+ * Each part of a drawing has its lines and their words side by side, placed
+ * alike, so each has a mask of its own.
  *
  * @param {string} svg
- * @param {boolean} inDark - The theme it was drawn in
  * @returns {string}
  */
-export function finished(svg, inDark) {
-  const { ground, group } = palette(inDark)
-  if (!svg.includes(`fill:${ground}`)) return svg
+export function finished(svg) {
   const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
   if (drawing.querySelector('parsererror')) return svg
-
   const number = /** @param {Element} of @param {string} name */ (of, name) =>
     Number(of.getAttribute(name) ?? 0)
-  // A group's box, or a state's that holds others: where each is, and how large.
-  const groups = [...drawing.querySelectorAll('.clusters > g > rect')]
-    .filter(box => number(box, 'width') > 0 && number(box, 'height') > 0)
-    .map(box => {
-      const at = placeOf(box.parentElement)
-      const left = at.x + number(box, 'x')
-      const top = at.y + number(box, 'y')
-      return { left, top, right: left + number(box, 'width'), bottom: top + number(box, 'height') }
-    })
-
-  let changed = false
-  for (const label of drawing.querySelectorAll('.edgeLabel')) {
-    const patch = label.querySelector('rect')
-    // A line with no words has a patch of no size.
-    if (!patch || !(number(patch, 'width') > 0)) continue
-    const { x, y } = placeOf(label)
-    const inGroup = groups.some(
-      box => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-    )
-    patch.setAttribute('style', `fill: ${inGroup ? group : ground}; opacity: 1`)
-    patch.setAttribute('x', String(number(patch, 'x') - ROOM))
-    patch.setAttribute('width', String(number(patch, 'width') + ROOM * 2))
-    patch.setAttribute('rx', '4')
-    changed = true
+  const made = /** @param {string} name @param {Record<string, string|number>} given */ (
+    name,
+    given
+  ) => {
+    const element = drawing.createElementNS(SVG, name)
+    for (const [key, value] of Object.entries(given)) element.setAttribute(key, String(value))
+    return element
   }
-  return changed ? new XMLSerializer().serializeToString(drawing) : svg
+
+  let masks = 0
+  for (const words of drawing.querySelectorAll('.edgeLabels')) {
+    const lines = [...(words.parentElement?.children ?? [])].find(beside =>
+      (beside.getAttribute('class') ?? '').split(/\s+/).includes('edgePaths')
+    )
+    if (!lines) continue
+    // A line with no words has a patch of no size.
+    const patches = [...words.querySelectorAll('.edgeLabel rect')].filter(
+      patch => number(patch, 'width') > 0 && number(patch, 'height') > 0
+    )
+    if (patches.length === 0) continue
+
+    // Everything shows through a mask where it is white, and nothing where it is black.
+    const everywhere = { x: -100000, y: -100000, width: 200000, height: 200000 }
+    const id = `${drawing.documentElement.getAttribute('id') || 'diagram'}-words-${++masks}`
+    const mask = made('mask', { id, maskUnits: 'userSpaceOnUse', ...everywhere })
+    mask.append(made('rect', { ...everywhere, fill: '#fff' }))
+    for (const patch of patches) {
+      const at = placeIn(patch.parentElement, words)
+      mask.append(
+        made('rect', {
+          x: at.x + number(patch, 'x') - ROOM,
+          y: at.y + number(patch, 'y'),
+          width: number(patch, 'width') + ROOM * 2,
+          height: number(patch, 'height'),
+          rx: 4,
+          fill: '#000',
+        })
+      )
+      patch.setAttribute('style', 'fill: none')
+    }
+    lines.before(mask)
+    lines.setAttribute('mask', `url(#${id})`)
+  }
+  return masks > 0 ? new XMLSerializer().serializeToString(drawing) : svg
 }
