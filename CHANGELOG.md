@@ -6,6 +6,42 @@ published, not with each change. The release workflow puts the section
 for its tag at the top of the release's notes.
 -->
 
+## v0.1.0-dev.34
+
+Diagrams in documents and chats, a document's contents under the outline,
+and a download page with an install script.
+
+- A code block whose language is `mermaid` is drawn as a diagram: in the
+  editor, in a chat, and when a document is printed. Click a diagram to
+  change its text, which shows under it. **Insert › Diagram** puts one in,
+  and a right-click on one opens it, deletes it or copies it as a picture.
+  The chat's model and a connected app are told to write diagrams this way.
+- **Contents**, under the outline, lists the headings of the document
+  you're in, or a PDF's bookmarks. Click one to go to it. The list follows
+  where you are, and folds away when you click **Contents**.
+- `[[` offers documents in a message you're editing, and `@` in one of
+  your own, as they do in the message box.
+- A code block too wide for the page scrolls sideways in the editor. It
+  used to wrap.
+- Asking for a reply again closes the reply's editor if it was open.
+- [inksprite.io/download](https://inksprite.io/download) has the desktop
+  app for each system. On a Mac or Linux it can be installed from a
+  terminal too, with `curl -fsSL https://inksprite.io/install | sh`.
+
+Security:
+
+- On Windows and Linux, the desktop app installs an update only if it is
+  signed by us. Until now a failed check was only written to the app's
+  log.
+- The install script checks that what it downloaded is ours before it
+  installs it: our signature on Linux, the app's code signature on a Mac.
+- HTML that followed an inline tag such as `<code>` or `<kbd>` in a chat
+  message reached the page as HTML. It is shown as text now, as the rest
+  of a message's HTML is.
+- inksprite loads fonts and stylesheets only from itself.
+- A diagram is shown as an image, which runs nothing and loads nothing,
+  whoever wrote its text.
+
 ## v0.1.0-dev.33
 
 The Windows app and its installers are signed, so Windows shows who they're
