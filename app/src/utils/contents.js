@@ -2,8 +2,10 @@
  * @module utils/contents
  * @description A document's contents as a list: its headings, or a PDF's
  * bookmarks, each set in under the one that holds it, and which of them the
- * writer is in.
+ * writer is in, followed as a view of the document scrolls.
  */
+
+/* global cancelAnimationFrame */
 
 /**
  * A place in a document the writer can go to: a heading, or a PDF's bookmark.
@@ -15,6 +17,16 @@
  */
 
 /**
+ * The most entries a list is made of, the most of a title that is kept, and
+ * the deepest an entry is set in. A PDF is somebody else's file, and can say
+ * it has a million bookmarks, each a page long and each inside the last: the
+ * list is drawn whole, so it is only ever this much.
+ */
+export const MOST_ENTRIES = 5000
+export const MOST_TITLE = 200
+export const DEEPEST = 8
+
+/**
  * A list of headings, or of bookmarks, as the contents draw it.
  *
  * An entry is set in by what holds it rather than by its own level, so a
@@ -22,18 +34,35 @@
  * a third-level heading straight under a first-level one is one step in, not
  * two.
  *
+ * The list is the first of them, up to `MOST_ENTRIES`, so an entry keeps its
+ * place in it: the nth entry is the nth item.
+ *
  * @param {Array<{title: string, level: number}>} items - In the document's order
  * @returns {ContentsEntry[]}
  */
 export function contentsOf(items) {
   /** The levels of the entries the next one could be under, outermost first. @type {number[]} */
   const holding = []
-  return items.map(({ title, level }) => {
+  return items.slice(0, MOST_ENTRIES).map(({ title, level }) => {
     while (holding.length > 0 && holding[holding.length - 1] >= level) holding.pop()
-    const depth = holding.length
+    const depth = Math.min(holding.length, DEEPEST)
     holding.push(level)
-    return { title, depth }
+    return { title: shortened(title), depth }
   })
+}
+
+/**
+ * A title no longer than the list keeps, cut between characters and not
+ * through one, with a mark that it goes on.
+ *
+ * @param {string} title
+ * @returns {string}
+ */
+function shortened(title) {
+  if (title.length <= MOST_TITLE) return title
+  const last = title.charCodeAt(MOST_TITLE - 1)
+  const whole = last >= 0xd800 && last <= 0xdbff ? MOST_TITLE - 1 : MOST_TITLE
+  return `${title.slice(0, whole)}…`
 }
 
 /**
@@ -112,4 +141,65 @@ export function placeAmong(count, placeOf, at) {
     }
   }
   return found
+}
+
+/** How far under the top of what shows an entry gone to comes to rest, in pixels. */
+export const REST = 16
+
+/**
+ * How far under the top of what shows an entry has come to be the one the
+ * reader is under, in pixels: a little past where one gone to rests.
+ */
+const PLACE_LINE = 24
+
+/**
+ * Follows a view of a document as it scrolls, for the contents: says which
+ * entry the reader is under, at most once a frame, however often the view
+ * says it moved.
+ *
+ * An entry gone to is the one the reader is in until they scroll away,
+ * whatever the scrolling alone would say: one near the end can't come up to
+ * the top, and the one before it would be named.
+ *
+ * @param {object} view
+ * @param {() => HTMLElement|null|undefined} view.scroller - What scrolls, if it is there
+ * @param {(line: number) => number|null} view.under - The entry at or above
+ *   a line across the window, by its index, -1 above the first; null while
+ *   the view has nothing to go by
+ * @param {(index: number) => void} view.tell - Told which entry it is
+ * @returns {{ moved: () => void, restAt: (index: number) => void, stop: () => void }}
+ *   `moved`: the view scrolled or changed. `restAt`: an entry was gone to,
+ *   and the view is where that left it. `stop`: the view is going.
+ */
+export function placeFollower({ scroller, under, tell }) {
+  /** The entry gone to, and where that left the view. @type {{ scrollTop: number }|null} */
+  let rested = null
+  /** The frame the reader's place is next said in, or 0. */
+  let frame = 0
+
+  const say = () => {
+    frame = 0
+    const element = scroller()
+    if (!element) return
+    if (rested && Math.abs(element.scrollTop - rested.scrollTop) < 2) return
+    const index = under(element.getBoundingClientRect().top + readingLine(element, PLACE_LINE))
+    if (index === null) return
+    rested = null
+    tell(index)
+  }
+
+  return {
+    moved() {
+      if (!frame) frame = requestAnimationFrame(say)
+    },
+    restAt(index) {
+      const element = scroller()
+      if (element) rested = { scrollTop: element.scrollTop }
+      tell(index)
+    },
+    stop() {
+      if (frame) cancelAnimationFrame(frame)
+      frame = 0
+    },
+  }
 }

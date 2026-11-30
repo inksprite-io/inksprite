@@ -47,6 +47,22 @@ const CHAPTER_1 = [
   '“Take it back,” he said. “Tonight.”',
 ]
 
+/** Notes with a heading for each part, for the contents under the outline to list. */
+const WATCH = [
+  '# The Watch',
+  'Four hundred men under arms, paid by the guilds and answering to the magistrate. Nobody in the Merchant’s Quarter calls them anything else.',
+  '## Wards',
+  'The city inside the walls is cut into nine wards, each with a watch house and a bell. A ward keeps its own gate shut from dusk.',
+  '## Ranks',
+  'A watchman carries a lantern and a staff. A sergeant has ten of them and a key to the ward’s gate.',
+  '### Captains',
+  'One to a ward, and all nine have bought the place. They answer for what goes missing in it.',
+  '## What they carry',
+  'A staff, a lantern, a whistle of bone. Only the sergeants have steel.',
+  '## Who pays them',
+  'The guilds, by the quarter, and anyone who wants a door watched more closely than the one beside it.',
+]
+
 /** A list: the first line starts it, and Enter makes each next item. */
 const OUTLINE = [
   '- Prologue: a thief robs a pawnshop in the Merchant’s Quarter. One of the coins isn’t a coin.',
@@ -336,6 +352,8 @@ export async function features(ui, { standIn, context }) {
     await placeholder(inside('Places'), name)
   await folder(top, 'World')
   await placeholder(inside('World'), 'Crime and Punishment')
+  await write(inside('World'), 'The Watch', WATCH)
+  await ui.click(button('Close The Watch'))
   await folder(top, 'Notes')
   await write(inside('Notes'), 'Plot Outline', OUTLINE)
 
@@ -358,6 +376,15 @@ export async function features(ui, { standIn, context }) {
   await ui.shot('projects-switcher', { of: switcher, pad: 0 })
   await ui.press('Escape')
   await switcher.waitFor({ state: 'hidden' })
+
+  // The contents of the document open, under the outline, gone to at a heading
+  await ui.click(row('The Watch'))
+  const contents = page.getByRole('navigation', { name: 'Contents' })
+  await ui.click(contents.getByRole('button', { name: 'Ranks' }))
+  await contents.locator('[aria-current="location"]').waitFor()
+  await quiet()
+  await ui.shot('editor-contents')
+  await ui.click(button('Close The Watch'))
 
   // Find and replace
   await ui.click(row('Prologue'))

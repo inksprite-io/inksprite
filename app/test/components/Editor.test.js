@@ -22,6 +22,7 @@ import { commentRanges } from '@/editor/comments.js'
 import { parseFilters } from '@/tts/filters.js'
 import { TextSelection } from 'prosemirror-state'
 import { useEditorRequest } from '@/composables/useEditorRequest.js'
+import { clearContents, goToEntry, useContents } from '@/composables/useContents.js'
 
 const { mockUpdateDocument, mockGetDocument, mockApi, mockDocuments, resetComments } = vi.hoisted(
   () => {
@@ -426,6 +427,143 @@ describe('Editor', () => {
       const wrapper = await mountLinked()
       const { selection, doc } = useEditor().stateOf('doc_link')
       expect(doc.resolve(selection.from).parent.textContent).toBe('The crew')
+      wrapper.unmount()
+    })
+  })
+
+  describe('the contents', () => {
+    /** The page as it scrolls: what the editor asks for where it is. */
+    const Page = { template: '<div><div class="p-scrollpanel-content"><slot /></div></div>' }
+
+    const mountPage = async () => {
+      const wrapper = mount(Editor, {
+        props: { storyId: 'story_1', documentId: 'doc_c' },
+        attachTo: document.body,
+        global: { plugins: [PrimeVue], stubs: { ScrollPanel: Page } },
+      })
+      await flushPromises()
+      return wrapper
+    }
+
+    /** Let the frame the editor answers in go by. */
+    const frame = async () => {
+      await flushPromises()
+      await new Promise(resolve => setTimeout(resolve, 40))
+      await flushPromises()
+    }
+
+    /** Put each heading where a test says it is in the window, which happy-dom has no say on. */
+    const place = (wrapper, tops) => {
+      wrapper.findAll('h1, h2').forEach((heading, at) => {
+        heading.element.getBoundingClientRect = () => ({ top: tops[at] })
+      })
+    }
+
+    const page = wrapper => wrapper.find('.p-scrollpanel-content')
+    const placeNow = () => useContents('story_1').placeOf('doc_c')
+
+    beforeEach(() => {
+      clearContents()
+      mockDocuments.set('doc_c', {
+        id: 'doc_c',
+        title: 'The job',
+        type: 'text',
+        content:
+          '# Plan\n\nCase the vault.\n\n## Getting in\n\nBy the roof.\n\n# Aftermath\n\nGone.',
+      })
+    })
+
+    afterEach(() => mockDocuments.delete('doc_c'))
+
+    it('goes to the entry asked for: the caret at its start, the heading near the top of the page', async () => {
+      const wrapper = await mountPage()
+      place(wrapper, [40, 340, 640])
+
+      goToEntry('doc_c', 1)
+      await frame()
+
+      const { selection, doc } = useEditor().stateOf('doc_c')
+      expect(doc.resolve(selection.from).parent.textContent).toBe('Getting in')
+      expect(selection.empty).toBe(true)
+      expect(selection.$from.parentOffset).toBe(0)
+      // Its top brought up to a little under the page's.
+      expect(page(wrapper).element.scrollTop).toBe(340 - 16)
+      expect(placeNow()).toBe(1)
+      wrapper.unmount()
+    })
+
+    it('goes to one asked for before the document showed', async () => {
+      goToEntry('doc_c', 2)
+      const wrapper = await mountPage()
+      await frame()
+
+      const { selection, doc } = useEditor().stateOf('doc_c')
+      expect(doc.resolve(selection.from).parent.textContent).toBe('Aftermath')
+      expect(placeNow()).toBe(2)
+      wrapper.unmount()
+    })
+
+    it('leaves another document’s entry alone, and one the document doesn’t have', async () => {
+      const wrapper = await mountPage()
+      const before = useEditor().stateOf('doc_c').selection.from
+
+      goToEntry('doc_1', 0)
+      await frame()
+      goToEntry('doc_c', 9)
+      await frame()
+
+      expect(useEditor().stateOf('doc_c').selection.from).toBe(before)
+      wrapper.unmount()
+    })
+
+    it('says which heading the writer is under as the page scrolls', async () => {
+      const wrapper = await mountPage()
+      const scrolled = async tops => {
+        place(wrapper, tops)
+        await page(wrapper).trigger('scroll')
+        await frame()
+        return placeNow()
+      }
+
+      // The last heading to have come up to a line a little under the top.
+      expect(await scrolled([10, 310, 610])).toBe(0)
+      expect(await scrolled([-290, 20, 320])).toBe(1)
+      expect(await scrolled([-590, -280, 30])).toBe(1)
+      expect(await scrolled([-600, -290, 20])).toBe(2)
+      // Above the first of them, none.
+      expect(await scrolled([100, 400, 700])).toBe(-1)
+      wrapper.unmount()
+    })
+
+    it('holds the heading gone to until the writer scrolls away', async () => {
+      const wrapper = await mountPage()
+      // The last heading can't come up to the top: the one before it is still above the line.
+      place(wrapper, [-400, 16, 200])
+      goToEntry('doc_c', 2)
+      await frame()
+      expect(placeNow()).toBe(2)
+
+      await page(wrapper).trigger('scroll')
+      await frame()
+      expect(placeNow()).toBe(2)
+
+      page(wrapper).element.scrollTop -= 50
+      await page(wrapper).trigger('scroll')
+      await frame()
+      expect(placeNow()).toBe(1)
+      wrapper.unmount()
+    })
+
+    it('says it again when a heading is made', async () => {
+      const wrapper = await mountPage()
+      await frame()
+      // With nothing placed every heading is at the top: under the last of three.
+      expect(placeNow()).toBe(2)
+
+      useEditor().appendContent('doc_c', '## Loose ends')
+      await frame()
+
+      expect(placeNow()).toBe(3)
       wrapper.unmount()
     })
   })

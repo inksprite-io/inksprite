@@ -291,9 +291,48 @@ export function pageLines(items, bold = new Set()) {
 }
 
 /**
+ * How much of an outline is read. A PDF is somebody else's file, and can say
+ * it has a million bookmarks, each a page long: no more than these are
+ * placed, no more than a few times as many looked at (one that points nowhere
+ * is looked at and left out), and a title is its first so many characters.
+ */
+export const MOST_BOOKMARKS = 5000
+const MOST_LOOKED_AT = 4 * MOST_BOOKMARKS
+const MOST_TITLE = 200
+
+/**
+ * How long a conversion waits for a PDF's outline, in milliseconds. pdf.js
+ * never answers for one nested past what it can hand over, neither with the
+ * outline nor with an error.
+ */
+const OUTLINE_WAIT = 10_000
+
+/**
+ * A bookmark's title as it is kept: on one line, and no longer than a title
+ * is, cut between characters and not through one.
+ *
+ * @param {unknown} title
+ * @returns {string}
+ */
+function titleOf(title) {
+  const words = String(title || '')
+    .slice(0, 4 * MOST_TITLE)
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (words.length <= MOST_TITLE) return words
+  const high = words.charCodeAt(MOST_TITLE - 1)
+  return words.slice(0, high >= 0xd800 && high <= 0xdbff ? MOST_TITLE - 1 : MOST_TITLE)
+}
+
+/**
  * The PDF's outline, each bookmark placed on its page. A bookmark that
- * points nowhere this file can find — a web link, a broken destination — is
- * left out, and its children keep their own levels.
+ * points nowhere this file can find — a web link, a broken destination, a
+ * page the file doesn't have — is left out, and its children keep their own
+ * levels. A height that isn't a number is no height.
+ *
+ * Read as far as `MOST_BOOKMARKS`, in the outline's order, by a list of what
+ * is still to read and not by going into each bookmark's children in turn:
+ * an outline can be nested deeper than a browser can call.
  *
  * @param {import('pdfjs-dist').PDFDocumentProxy} pdf
  * @returns {Promise<Bookmark[]>}
@@ -302,37 +341,61 @@ export async function outlineOf(pdf) {
   const outline = await pdf.getOutline().catch(() => null)
   /** @type {Bookmark[]} */
   const placed = []
-
+  /** What is still to read, the next on top. @type {Array<{ item: any, level: number }>} */
+  const waiting = []
   /**
-   * @param {any[]|undefined} items
+   * @param {unknown} items
    * @param {number} level
    */
-  const walk = async (items, level) => {
-    for (const item of items || []) {
-      let page = null
-      let top = null
-      try {
-        let dest = item.dest
-        if (typeof dest === 'string') dest = await pdf.getDestination(dest)
-        if (Array.isArray(dest) && dest[0] != null) {
-          page = typeof dest[0] === 'number' ? dest[0] + 1 : (await pdf.getPageIndex(dest[0])) + 1
-          const kind = dest[1]?.name
-          const height =
-            kind === 'XYZ' ? dest[3] : kind === 'FitH' || kind === 'FitBH' ? dest[2] : null
-          top = typeof height === 'number' ? height : null
-        }
-      } catch {
-        page = null
-      }
-      const title = String(item.title || '')
-        .replace(/\s+/g, ' ')
-        .trim()
-      if (title && page) placed.push({ title, level, page, top })
-      await walk(item.items, level + 1)
-    }
+  const wait = (items, level) => {
+    if (!Array.isArray(items)) return
+    for (let at = items.length - 1; at >= 0; at--) waiting.push({ item: items[at], level })
   }
-  await walk(outline || [], 1)
+  wait(outline, 1)
+
+  let looked = 0
+  while (waiting.length > 0 && placed.length < MOST_BOOKMARKS && looked < MOST_LOOKED_AT) {
+    const { item, level } = /** @type {{ item: any, level: number }} */ (waiting.pop())
+    looked++
+    let page = null
+    let top = null
+    try {
+      let dest = item?.dest
+      if (typeof dest === 'string') dest = await pdf.getDestination(dest)
+      if (Array.isArray(dest) && dest[0] != null) {
+        page = typeof dest[0] === 'number' ? dest[0] + 1 : (await pdf.getPageIndex(dest[0])) + 1
+        const kind = dest[1]?.name
+        const height =
+          kind === 'XYZ' ? dest[3] : kind === 'FitH' || kind === 'FitBH' ? dest[2] : null
+        top = Number.isFinite(height) ? height : null
+      }
+    } catch {
+      page = null
+    }
+    const title = titleOf(item?.title)
+    const onAPage = Number.isInteger(page) && page >= 1 && page <= pdf.numPages
+    if (title && onAPage) placed.push({ title, level, page: /** @type {number} */ (page), top })
+    wait(item?.items, level + 1)
+  }
   return placed
+}
+
+/**
+ * A promise's answer, or `instead` if it hasn't answered in time.
+ *
+ * @template T
+ * @param {Promise<T>} promise
+ * @param {number} wait - In milliseconds
+ * @param {T} instead
+ * @returns {Promise<T>}
+ */
+function within(promise, wait, instead) {
+  /** @type {ReturnType<typeof setTimeout>} */
+  let timer
+  const late = new Promise(resolve => {
+    timer = setTimeout(() => resolve(instead), wait)
+  })
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer))
 }
 
 /** A font's name that says it is a bold face. */
@@ -373,10 +436,12 @@ async function boldFonts(page, content) {
  * from; the importer's text is the same words without the layout.
  *
  * @param {ArrayBuffer|Uint8Array} data - The file
+ * @param {object} [options]
+ * @param {number} [options.outlineWait] - How long to wait for the outline, in milliseconds
  * @returns {Promise<PdfLayout>}
  * @throws {Error} When the file is not a PDF pdf.js can open
  */
-export async function readPdfLayout(data) {
+export async function readPdfLayout(data, { outlineWait = OUTLINE_WAIT } = {}) {
   const { document: pdf, close } = await openPdf(data)
   try {
     /** @type {PdfLayout['pages']} */
@@ -392,7 +457,9 @@ export async function readPdfLayout(data) {
       })
       page.cleanup()
     }
-    return { pages, outline: await outlineOf(pdf) }
+    // A conversion waits on this, so not for ever: with no answer the file
+    // is read as one with no bookmarks.
+    return { pages, outline: await within(outlineOf(pdf), outlineWait, []) }
   } finally {
     await close()
   }

@@ -21,11 +21,14 @@ vi.mock('@/composables/useEditor.js', () => ({ useEditor: () => mockEditor }))
 
 const { clearContents, entryAsked, goToEntry, keepBookmarks, keepPlace, takeEntry, useContents } =
   await import('@/composables/useContents.js')
+const { clearFileViews, useFileView } = await import('@/composables/useFileView.js')
+const markdown = await import('@/editor/markdown.js')
 
 describe('useContents', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     clearContents()
+    clearFileViews()
     mockApi.get.mockImplementation(id => docs[id] ?? null)
     mockApi.isPlain.mockImplementation(id => !!docs[id]?.plain)
     mockApi.currentContent.mockImplementation(id => docs[id]?.content ?? '')
@@ -65,6 +68,40 @@ describe('useContents', () => {
       expect(contents.entriesOf('chapter')).toBe(contents.entriesOf('chapter'))
     })
 
+    it('keeps the reading of one document, the one showing, and none the editor has', () => {
+      // The document as the editor has it, read before any reading is counted.
+      const open = createEditorState(docs.chapter.content)
+      const parse = vi.spyOn(markdown, 'parseMarkdown')
+      const contents = useContents('s')
+      docs.notes = { id: 'notes', type: 'text', content: '# Notes' }
+
+      contents.entriesOf('chapter')
+      contents.entriesOf('chapter')
+      expect(parse).toHaveBeenCalledTimes(1)
+      // Another document takes its place, and coming back reads it again.
+      contents.entriesOf('notes')
+      contents.entriesOf('chapter')
+      expect(parse).toHaveBeenCalledTimes(3)
+
+      // Once the editor has it, the editor's is the reading.
+      mockEditor.stateOf.mockReturnValue(open)
+      contents.entriesOf('chapter')
+      expect(parse).toHaveBeenCalledTimes(3)
+      mockEditor.stateOf.mockReturnValue(null)
+      contents.entriesOf('chapter')
+      expect(parse).toHaveBeenCalledTimes(4)
+
+      delete docs.notes
+      parse.mockRestore()
+    })
+
+    it('reads saved text again once it has changed', () => {
+      const contents = useContents('s')
+      expect(contents.entriesOf('chapter')).toHaveLength(3)
+      mockApi.currentContent.mockReturnValue('# Only this')
+      expect(contents.entriesOf('chapter')).toEqual([{ title: 'Only this', depth: 0 }])
+    })
+
     it('has none for a plain document, a folder, or no document', () => {
       const contents = useContents('s')
       expect(contents.entriesOf('script')).toEqual([])
@@ -83,6 +120,20 @@ describe('useContents', () => {
         { title: 'Method', depth: 0 },
         { title: 'Sampling', depth: 1 },
       ])
+    })
+  })
+
+  describe('a PDF showing as its text', () => {
+    it('lists nothing, since there are no pages to go to, and lists them again with the file', () => {
+      const contents = useContents('s')
+      keepBookmarks('paper', [{ title: 'Method', level: 1, page: 2, top: 700 }])
+      expect(contents.entriesOf('paper')).toHaveLength(1)
+
+      useFileView('s').setShowsText('paper', true)
+      expect(contents.entriesOf('paper')).toEqual([])
+
+      useFileView('s').setShowsText('paper', false)
+      expect(contents.entriesOf('paper')).toEqual([{ title: 'Method', depth: 0 }])
     })
   })
 

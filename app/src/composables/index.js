@@ -60,6 +60,7 @@
  * - **useCardLibraryPanel** - Opening the card library, to browse or to pick a card for a folder, from anywhere in the writer
  * - **useSidebarTab** - Showing a sidebar list, such as the narration, from anywhere in the writer
  * - **useEditorRequest** - Showing the editor, having opened a tab in it, from anywhere in the writer
+ * - **useContents** - The contents of the document open, under the outline: a text's headings or a PDF's bookmarks, the one the writer is in as its view says, and going to one
  * - **useChatRequest** - Showing a chat in the project it is in, once that project is open, from anywhere in the writer
  * - **useFocusMode** - Focus mode: the document alone, full screen, in and out on Option-Command-F
  * - **useTopmostEscape** - Escape closes the dialog on top, and only that one
@@ -143,6 +144,7 @@ export { watchWriterPanel, writerPanel } from './useWriterPanel.js'
 export { useCardLibraryPanel } from './useCardLibraryPanel.js'
 export { useSidebarTab } from './useSidebarTab.js'
 export { useEditorRequest } from './useEditorRequest.js'
+export { useContents } from './useContents.js'
 export { useChatRequest } from './useChatRequest.js'
 export { useFocusMode, useFocusModeKeys } from './useFocusMode.js'
 export { useLastOpened } from './useLastOpened.js'

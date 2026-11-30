@@ -110,6 +110,15 @@ describe('SearchPanel', () => {
     expect(first.find('[data-action="open-document"]').text()).toContain('Part One')
   })
 
+  it('keeps the room the panel asks for under its last result', async () => {
+    const wrapper = mountPanel()
+    await search(wrapper, 'gate')
+
+    // What the contents gave up by folding (`--outline-spare`, OutlinePanel's).
+    const results = wrapper.find('[data-search-document]').element.parentElement
+    expect(results.className).toContain('pb-[calc(4rem+var(--outline-spare,0px))]')
+  })
+
   it('says when nothing has it', async () => {
     const wrapper = mountPanel()
     await search(wrapper, 'portcullis')

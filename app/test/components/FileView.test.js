@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import FileView from '@/components/writer/editor/FileView.vue'
+import { clearContents, goToEntry, useContents } from '@/composables/useContents.js'
 import { minimalDocx, minimalEpub } from '../files/helpers.js'
 
 const documents = new Map()
@@ -335,6 +336,79 @@ describe('FileView', () => {
       await flushPromises()
       expect(wrapper.find('[data-file-image]').exists()).toBe(true)
       expect(wrapper.find('[data-code-stub]').exists()).toBe(false)
+    })
+  })
+
+  describe('a PDF’s bookmarks', () => {
+    // The pages stand in as what they hand up and what they are asked for.
+    const showBookmark = vi.fn()
+    const Pages = {
+      name: 'PdfView',
+      props: ['blob'],
+      emits: ['outline', 'place'],
+      setup(_, { expose }) {
+        expose({ showPage: vi.fn(), showBookmark })
+        return {}
+      },
+      template: '<div data-pdf-stub />',
+    }
+
+    const mountPdf = () =>
+      mount(FileView, {
+        props: { storyId: 'story_1', documentId: 'pdf' },
+        global: { plugins: [PrimeVue], stubs: { PdfView: Pages } },
+      })
+
+    beforeEach(() => clearContents())
+
+    it('hands them to the contents, with where the reader is among them', async () => {
+      const wrapper = mountPdf()
+      await flushPromises()
+      const contents = useContents('story_1')
+      expect(contents.entriesOf('pdf')).toEqual([])
+
+      const pages = wrapper.findComponent(Pages)
+      pages.vm.$emit('outline', [
+        { title: 'Opening', level: 1, page: 1, top: null },
+        { title: 'The middle', level: 2, page: 2, top: 400 },
+      ])
+      expect(contents.entriesOf('pdf')).toEqual([
+        { title: 'Opening', depth: 0 },
+        { title: 'The middle', depth: 1 },
+      ])
+
+      expect(contents.placeOf('pdf')).toBe(-1)
+      pages.vm.$emit('place', 1)
+      expect(contents.placeOf('pdf')).toBe(1)
+    })
+
+    it('goes to one the contents asked for, in its own file and once', async () => {
+      mountPdf()
+      await flushPromises()
+
+      goToEntry('pdf', 1)
+      await flushPromises()
+      expect(showBookmark).toHaveBeenCalledTimes(1)
+      expect(showBookmark).toHaveBeenCalledWith(1)
+
+      // Another document's is not this view's to go to.
+      goToEntry('docx', 0)
+      await flushPromises()
+      expect(showBookmark).toHaveBeenCalledTimes(1)
+
+      // The same one again is gone to again: the reader has scrolled since.
+      goToEntry('pdf', 1)
+      await flushPromises()
+      expect(showBookmark).toHaveBeenCalledTimes(2)
+    })
+
+    it('goes to one asked for before there were pages to show it', async () => {
+      goToEntry('pdf', 2)
+      mountPdf()
+      await flushPromises()
+
+      expect(showBookmark).toHaveBeenCalledTimes(1)
+      expect(showBookmark).toHaveBeenCalledWith(2)
     })
   })
 })

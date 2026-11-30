@@ -214,6 +214,16 @@ describe('DocumentTree importing', () => {
     })
   })
 
+  it('keeps the room the panel asks for under its last row', () => {
+    const wrapper = mountTree()
+
+    // What the contents gave up by folding (`--outline-spare`, OutlinePanel's).
+    expect(wrapper.find('[role="tree"]').element.className).toContain(
+      'pb-[calc(10rem+var(--outline-spare,0px))]'
+    )
+    wrapper.unmount()
+  })
+
   it('has one chooser for files together and one for a folder whole', () => {
     const wrapper = mountTree()
 

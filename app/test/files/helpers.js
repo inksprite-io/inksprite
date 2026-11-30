@@ -26,18 +26,58 @@ export const minimalPdf = pages => {
       'BT /F1 12 Tf 72 712 Td 14 TL ' + lines.map(line => `(${line}) Tj T*`).join(' ') + ' ET'
     add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)
   }
-  let out = '%PDF-1.4\n'
+  return pdfOf(objects)
+}
+
+/**
+ * A PDF from its objects' bodies, the first of them its catalog, with a
+ * correct cross-reference table.
+ *
+ * @param {string[]} objects
+ * @returns {Uint8Array}
+ */
+const pdfOf = objects => {
+  const parts = ['%PDF-1.4\n']
+  let length = parts[0].length
   /** @type {number[]} */
   const offsets = []
   objects.forEach((body, i) => {
-    offsets.push(out.length)
-    out += `${i + 1} 0 obj\n${body}\nendobj\n`
+    offsets.push(length)
+    parts.push(`${i + 1} 0 obj\n${body}\nendobj\n`)
+    length += parts[parts.length - 1].length
   })
-  const xref = out.length
-  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`
-  for (const offset of offsets) out += `${String(offset).padStart(10, '0')} 00000 n \n`
-  out += `trailer\n<< /Root 1 0 R /Size ${objects.length + 1} >>\nstartxref\n${xref}\n%%EOF\n`
-  return new TextEncoder().encode(out)
+  let table = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`
+  for (const offset of offsets) table += `${String(offset).padStart(10, '0')} 00000 n \n`
+  parts.push(table)
+  parts.push(
+    `trailer\n<< /Root 1 0 R /Size ${objects.length + 1} >>\nstartxref\n${length}\n%%EOF\n`
+  )
+  return new TextEncoder().encode(parts.join(''))
+}
+
+/**
+ * A one-page PDF whose bookmarks are each the only child of the last, this
+ * many deep, every one pointing at its page.
+ *
+ * @param {number} depth
+ * @returns {Uint8Array}
+ */
+export const nestedOutlinePdf = depth => {
+  const stream = 'BT /F1 12 Tf 72 712 Td (One page) Tj ET'
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R /Outlines 6 0 R >>',
+    '<< /Type /Pages /Kids [4 0 R] /Count 1 >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>',
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    '<< /Type /Outlines /First 7 0 R /Last 7 0 R /Count 1 >>',
+  ]
+  for (let level = 1; level <= depth; level++) {
+    const own = 6 + level
+    const child = level < depth ? ` /First ${own + 1} 0 R /Last ${own + 1} 0 R /Count 1` : ''
+    objects.push(`<< /Title (Level ${level}) /Parent ${own - 1} 0 R /Dest [4 0 R /Fit]${child} >>`)
+  }
+  return pdfOf(objects)
 }
 
 /** The eight bytes every PNG opens with. */

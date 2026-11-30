@@ -13,6 +13,7 @@
  * - **diagramTheme** - How a diagram looks: its colours worked out from the page's ground and its words, in either theme
  * - **diagramSvg** - A drawing as Mermaid makes it, finished to be shown: its lines cut under the words on them, its size written on it
  * - **diagramGuard** - A diagram that stopped the app noted, and not drawn again
+ * - **contents** - A document's contents as a list: headings or bookmarks set in under what holds them, no more of somebody else's file than is drawn, and which of them the reader is in as a view scrolls
  * - **partialJson** - The strings in JSON that has not finished arriving
  * - **plainCopy** - A deep copy of a row, as JSON would have it, without writing it out as JSON
  * - **wordCount** - Words in a document's markdown

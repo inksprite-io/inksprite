@@ -55,6 +55,8 @@
  * - **diagrams** - A code block in Mermaid drawn where it stands, its text
  *   under it while the caret is in it, and the keys and commands that open,
  *   select and delete one
+ * - **headings** - A document's headings in order, for its contents and
+ *   for a link to one
  * - **format** - What the formatting buttons over a selection offer: its
  *   marks, its blocks' style, quoted or listed, and the commands that change
  *   them

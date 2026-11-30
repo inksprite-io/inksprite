@@ -38,9 +38,15 @@ let openFails = false
 /** Text layers that never finish, for a view taken down mid-draw. */
 let slow = false
 
+/** The file's bookmarks, and a hold on reading them for a test to let go of. */
+let outline = []
+let reading = Promise.resolve()
+
 vi.mock('@/files/pdf.js', () => ({
-  // No bookmarks: what the view does with them is not what these look at.
-  outlineOf: async () => [],
+  outlineOf: async () => {
+    await reading
+    return outline
+  },
   openPdf: async () => {
     if (openFails) throw new Error('not a PDF')
     return {
@@ -91,6 +97,8 @@ describe('PdfView', () => {
     calls.cancelled = 0
     openFails = false
     slow = false
+    outline = []
+    reading = Promise.resolve()
     pages = [fakePage(600, 800), fakePage(600, 800), fakePage(800, 600)]
     HTMLCanvasElement.prototype.getContext = vi.fn(() => context)
     // happy-dom's observers never fire; without them every page is drawn.
@@ -170,5 +178,241 @@ describe('PdfView', () => {
     expect(wrapper.find('[data-pdf-error]').text()).toBe('This PDF could not be opened.')
     expect(wrapper.findAll('[data-pdf-page]')).toHaveLength(0)
     wrapper.unmount()
+  })
+})
+
+describe('PdfView, the file’s bookmarks', () => {
+  /** A bookmark on each page, the second halfway down its page. */
+  const BOOKMARKS = [
+    { title: 'Opening', level: 1, page: 1, top: null },
+    { title: 'The middle', level: 2, page: 2, top: 400 },
+    { title: 'Appendix', level: 1, page: 3, top: null },
+  ]
+
+  /** Where each sheet and the panel are in the window, which happy-dom has no say on. */
+  const place = (wrapper, tops, panelTop = 0) => {
+    wrapper.find('[data-pdf-view]').element.getBoundingClientRect = () => ({ top: panelTop })
+    wrapper.findAll('[data-pdf-page]').forEach((sheet, at) => {
+      sheet.element.getBoundingClientRect = () => ({ top: tops[at] })
+    })
+  }
+
+  /** The pages scrolled, and the frame the view answers in gone by. */
+  const scrolled = async wrapper => {
+    await wrapper.find('[data-pdf-view]').trigger('scroll')
+    await new Promise(resolve => setTimeout(resolve, 10))
+  }
+
+  beforeEach(() => {
+    calls.rendered = []
+    calls.textLayers = []
+    openFails = false
+    slow = false
+    outline = BOOKMARKS
+    reading = Promise.resolve()
+    pages = [fakePage(600, 800), fakePage(600, 800), fakePage(800, 600)]
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => context)
+    window.IntersectionObserver = undefined
+    window.ResizeObserver = undefined
+    window.requestAnimationFrame = callback => setTimeout(callback, 0)
+    window.cancelAnimationFrame = id => clearTimeout(id)
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+      configurable: true,
+      get() {
+        return 632
+      },
+    })
+  })
+
+  it('hands up the bookmarks once they are read, as the file has them', async () => {
+    const wrapper = mountView()
+    await settle()
+
+    expect(wrapper.emitted('outline')).toEqual([[BOOKMARKS]])
+    wrapper.unmount()
+  })
+
+  it('shows the pages without waiting for the bookmarks', async () => {
+    let finish
+    reading = new Promise(resolve => (finish = resolve))
+    const wrapper = mountView()
+    await settle()
+
+    expect(wrapper.findAll('[data-pdf-page]')).toHaveLength(3)
+    expect(wrapper.emitted('outline')).toBeUndefined()
+    finish()
+    await settle()
+    expect(wrapper.emitted('outline')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('goes to a bookmark: its page, as far down it as the bookmark is, and says the reader is there', async () => {
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [0, 816, 1632])
+    const panel = wrapper.find('[data-pdf-view]').element
+
+    wrapper.vm.showBookmark(1)
+    // The second page's top, half a page more, less the rest above it.
+    expect(panel.scrollTop).toBe(816 + 400 - 16)
+    expect(wrapper.emitted('place').at(-1)).toEqual([1])
+
+    // The reader is under it until they scroll away, though by what is on
+    // screen alone it would be the next one.
+    place(wrapper, [-1700, -884, -68])
+    await scrolled(wrapper)
+    expect(wrapper.emitted('place').at(-1)).toEqual([1])
+
+    panel.scrollTop = 1500
+    await scrolled(wrapper)
+    expect(wrapper.emitted('place').at(-1)).toEqual([2])
+    wrapper.unmount()
+  })
+
+  it('goes to a bookmark asked for before the file was read, once it is', async () => {
+    let finish
+    reading = new Promise(resolve => (finish = resolve))
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [0, 816, 1632])
+
+    wrapper.vm.showBookmark(2)
+    expect(wrapper.emitted('place')).toBeUndefined()
+    finish()
+    await settle()
+
+    expect(wrapper.find('[data-pdf-view]').element.scrollTop).toBe(1632 - 16)
+    expect(wrapper.emitted('place').at(-1)).toEqual([2])
+    wrapper.unmount()
+  })
+
+  it('says which bookmark the reader is under as the pages scroll', async () => {
+    const wrapper = mountView()
+    await settle()
+    const said = () => wrapper.emitted('place').at(-1)
+
+    // The first page at the top: under its bookmark.
+    place(wrapper, [0, 816, 1632])
+    await scrolled(wrapper)
+    expect(said()).toEqual([0])
+
+    // Into the second page, above its bookmark halfway down: still the first.
+    place(wrapper, [-1016, -200, 616])
+    await scrolled(wrapper)
+    expect(said()).toEqual([0])
+
+    // Past the middle of the second page.
+    place(wrapper, [-1316, -500, 316])
+    await scrolled(wrapper)
+    expect(said()).toEqual([1])
+
+    place(wrapper, [-1642, -826, -10])
+    await scrolled(wrapper)
+    expect(said()).toEqual([2])
+
+    // Above the first page, there is none.
+    place(wrapper, [100, 916, 1732])
+    await scrolled(wrapper)
+    expect(said()).toEqual([-1])
+    wrapper.unmount()
+  })
+
+  it('puts a bookmark at the top of a page turned on its side, whose heights run across', async () => {
+    pages = [{ ...fakePage(600, 800), rotate: 90 }, fakePage(600, 800)]
+    outline = [{ title: 'Sideways', level: 1, page: 2, top: 400 }]
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [0, 816])
+
+    wrapper.vm.showBookmark(0)
+    expect(wrapper.find('[data-pdf-view]').element.scrollTop).toBe(816 - 16)
+    wrapper.unmount()
+  })
+
+  it('keeps a bookmark that says it is off its page on the page', async () => {
+    outline = [
+      { title: 'Above', level: 1, page: 1, top: 5000 },
+      { title: 'Below', level: 1, page: 1, top: -5000 },
+    ]
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [100])
+    const panel = wrapper.find('[data-pdf-view]').element
+
+    wrapper.vm.showBookmark(0)
+    expect(panel.scrollTop).toBe(100 - 16)
+    panel.scrollTop = 0
+    wrapper.vm.showBookmark(1)
+    expect(panel.scrollTop).toBe(100 + 800 - 16)
+    wrapper.unmount()
+  })
+
+  it('puts a bookmark at the top of its page in a file whose numbers are no numbers', async () => {
+    outline = [
+      { title: 'Halfway down', level: 1, page: 2, top: 400 },
+      { title: 'At no height', level: 1, page: 2, top: Number.NaN },
+    ]
+    /** Where going to a bookmark leaves the panel, in a file with this first page. */
+    const goneTo = async (index, firstPage) => {
+      pages = [firstPage, fakePage(600, 800)]
+      const wrapper = mountView()
+      await settle()
+      place(wrapper, [0, 816])
+      wrapper.vm.showBookmark(index)
+      const left = wrapper.find('[data-pdf-view]').element.scrollTop
+      expect(wrapper.emitted('place').at(-1)).toEqual([index])
+      wrapper.unmount()
+      return left
+    }
+
+    // In a file as it should be, the first is halfway down its page.
+    expect(await goneTo(0, fakePage(600, 800))).toBe(816 + 400 - 16)
+    // A height that is no number.
+    expect(await goneTo(1, fakePage(600, 800))).toBe(816 - 16)
+    // A first page that says it starts infinitely far down: no height on any page is a number.
+    const bottomless = { ...fakePage(600, 800), view: [0, Number.NEGATIVE_INFINITY, 600, 800] }
+    expect(await goneTo(0, bottomless)).toBe(816 - 16)
+  })
+
+  it('says nothing of the reader’s place in a file with no bookmarks', async () => {
+    outline = []
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [0, 816, 1632])
+    await scrolled(wrapper)
+    expect(wrapper.emitted('place')).toBeUndefined()
+    // One asked for that the file doesn't have goes nowhere.
+    wrapper.vm.showBookmark(4)
+    expect(wrapper.find('[data-pdf-view]').element.scrollTop).toBe(0)
+    wrapper.unmount()
+  })
+
+  it('stops following the pages once the view has gone', async () => {
+    // Heard by a listener of the test's own, which outlasts the view.
+    const said = vi.fn()
+    const added = vi.spyOn(HTMLElement.prototype, 'addEventListener')
+    const wrapper = mount(PdfView, {
+      props: { blob: new Blob(['%PDF'], { type: 'application/pdf' }), onPlace: said },
+      attachTo: document.body,
+    })
+    await settle()
+    // The view's own listener: the one that never holds the scrolling up.
+    const following = added.mock.calls.find(
+      ([type, , options]) => type === 'scroll' && options?.passive
+    )?.[1]
+    added.mockRestore()
+    expect(following).toBeTypeOf('function')
+    place(wrapper, [0, 816, 1632])
+    await scrolled(wrapper)
+    expect(said).toHaveBeenLastCalledWith(0)
+    const before = said.mock.calls.length
+    const panel = wrapper.find('[data-pdf-view]').element
+    const dropped = vi.spyOn(panel, 'removeEventListener')
+
+    wrapper.unmount()
+    expect(dropped).toHaveBeenCalledWith('scroll', following)
+    panel.dispatchEvent(new window.Event('scroll'))
+    await new Promise(resolve => setTimeout(resolve, 10))
+    expect(said).toHaveBeenCalledTimes(before)
   })
 })

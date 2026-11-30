@@ -224,7 +224,7 @@ import { useCopyLink } from '@/composables/useCopyLink.js'
 import { headingAsked, takeHeading } from '@/composables/useEditorRequest.js'
 import { entryAsked, keepPlace, takeEntry } from '@/composables/useContents.js'
 import { headingsIn } from '@/editor/headings.js'
-import { placeAmong, readingLine } from '@/utils/contents.js'
+import { REST, placeAmong, placeFollower } from '@/utils/contents.js'
 import { headingOf, namesHeading } from '@/utils/documentLinks.js'
 import { formatCommand, formattingAt } from '@/editor/format.js'
 import { insertPictures, pictures } from '@/editor/pictures.js'
@@ -1345,24 +1345,6 @@ const goToHeading = () => {
 }
 watch(headingAsked, goToHeading)
 
-/** How far under the top of the page a heading gone to from the contents comes to rest, in pixels. */
-const HEADING_REST = 16
-
-/**
- * How far under the top of the page a heading has come to be the one the
- * writer is under, in pixels: a little past where one gone to rests.
- */
-const PLACE_LINE = 24
-
-/**
- * The entry of the contents the writer went to, and where that left the
- * page: they are in it until they scroll away. A heading near the end can't
- * come up to the top, and the scrolling alone would say the one before it.
- *
- * @type {{ index: number, scrollTop: number }|null}
- */
-let rested = null
-
 /**
  * Where a heading is on the screen.
  *
@@ -1375,31 +1357,19 @@ const topOf = heading => {
   return view?.coordsAtPos(heading.pos + 1).top ?? 0
 }
 
-/** The frame the contents are next told in, or 0. */
-let placing = 0
-
 /**
- * Tell the contents which heading the writer is under: the last one that
- * has come up to a line near the top of the page (`readingLine`).
+ * Tells the contents which heading the writer is under as the page scrolls:
+ * the last one that has come up to a line near the top of it.
  */
-const reportPlace = () => {
-  placing = 0
-  const element = scroller()
-  if (!view || !element) return
-  if (rested && Math.abs(element.scrollTop - rested.scrollTop) < 2) return
-  rested = null
-  const headings = headingsIn(view.state.doc)
-  const line = element.getBoundingClientRect().top + readingLine(element, PLACE_LINE)
-  keepPlace(
-    props.documentId,
-    placeAmong(headings.length, at => topOf(headings[at]), line)
-  )
-}
-
-/** Tell the contents where the writer is, once, after whatever is moving the page has. */
-const schedulePlace = () => {
-  if (!placing) placing = requestAnimationFrame(reportPlace)
-}
+const following = placeFollower({
+  scroller,
+  under: line => {
+    if (!view) return null
+    const headings = headingsIn(view.state.doc)
+    return placeAmong(headings.length, at => topOf(headings[at]), line)
+  },
+  tell: index => keepPlace(props.documentId, index),
+})
 
 /**
  * Go to the heading the contents asked for in this document, once it shows:
@@ -1417,9 +1387,8 @@ const goToEntry = () => {
     requestAnimationFrame(() => {
       const element = scroller()
       if (!view || !element) return
-      element.scrollTop += topOf(heading) - element.getBoundingClientRect().top - HEADING_REST
-      rested = { index, scrollTop: element.scrollTop }
-      keepPlace(props.documentId, index)
+      element.scrollTop += topOf(heading) - element.getBoundingClientRect().top - REST
+      following.restAt(index)
     })
   )
 }
@@ -1468,7 +1437,7 @@ onMounted(async () => {
             showComment(editorView, prevState)
             followCaret(editorView, prevState)
             // A heading made, or text above one, moves which the writer is under.
-            if (editorView.state.doc !== prevState.doc) schedulePlace()
+            if (editorView.state.doc !== prevState.doc) following.moved()
             // A new comment whose passage has been deleted has nothing to be on.
             if (commentDraft.value?.documentId === id && !draftRange(editorView.state)) dropDraft()
           },
@@ -1567,8 +1536,8 @@ onMounted(async () => {
   goToMatch()
   goToHeading()
   goToEntry()
-  element?.addEventListener('scroll', schedulePlace, { passive: true })
-  schedulePlace()
+  element?.addEventListener('scroll', following.moved, { passive: true })
+  following.moved()
 })
 
 onBeforeUnmount(() => {
@@ -1578,8 +1547,8 @@ onBeforeUnmount(() => {
   const id = props.documentId
   const element = scroller()
   if (element) editor.rememberScroll(id, element.scrollTop)
-  element?.removeEventListener('scroll', schedulePlace)
-  if (placing) window.cancelAnimationFrame(placing)
+  element?.removeEventListener('scroll', following.moved)
+  following.stop()
   editor.flush(id)
   // The search goes with the find, which is this view's: the document stays
   // open without it.

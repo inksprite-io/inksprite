@@ -21,10 +21,10 @@
 </template>
 
 <script setup>
-/* global Blob, IntersectionObserver, cancelAnimationFrame */
+/* global Blob, IntersectionObserver */
 import { markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { openPdf, outlineOf } from '@/files/pdf.js'
-import { placeAmong, placeIn, readingLine } from '@/utils/contents.js'
+import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
 
 /**
  * A PDF as its pages and nothing else: no toolbar, no side pane, no print
@@ -72,15 +72,6 @@ const emit = defineEmits(['outline', 'place'])
 
 /** How far off screen a page is drawn ahead of time: one screen either way. */
 const AHEAD = '100% 0px'
-
-/** How far under the top of the panel a place gone to comes to rest, in pixels. */
-const REST = 16
-
-/**
- * How far under the top of the panel a bookmark has come to be the one the
- * reader is under, in pixels: a little past where one gone to rests.
- */
-const PLACE_LINE = 24
 
 const scroller = ref(null)
 const stack = ref(null)
@@ -292,14 +283,6 @@ let markPlaces = /** @type {number[]} */ ([])
  */
 let wanted = null
 
-/**
- * The bookmark gone to, and where that left the panel: the reader is under
- * it until they scroll away, though the one after it may be on screen too.
- *
- * @type {{ index: number, scrollTop: number }|null}
- */
-let rested = null
-
 /** Bring the place asked for to the top of the panel, once there is one to. */
 const showWanted = () => {
   if (!wanted) return
@@ -313,9 +296,9 @@ const showWanted = () => {
     panel.getBoundingClientRect().top +
     down * page.height -
     REST
-  if (mark < 0) return
-  rested = { index: mark, scrollTop: panel.scrollTop }
-  emit('place', mark)
+  // The reader is under the bookmark gone to until they scroll away, though
+  // the one after it may be on screen too.
+  if (mark >= 0) following.restAt(mark)
 }
 
 /**
@@ -353,34 +336,26 @@ const showBookmark = index => {
 
 defineExpose({ showPage, showBookmark })
 
-/** The frame the bookmark the reader is under is next handed up in, or 0. */
-let placing = 0
-
 /**
- * Hand up which bookmark the reader is under: the last one above a line
- * near the top of the panel (`readingLine`).
+ * Hands up which bookmark the reader is under as the pages scroll: the last
+ * one above a line near the top of the panel.
  */
-const reportPlace = () => {
-  placing = 0
-  const panel = scroller.value
-  if (!panel || marks.length === 0) return
-  if (rested && Math.abs(panel.scrollTop - rested.scrollTop) < 2) return
-  rested = null
-  const line = panel.getBoundingClientRect().top + readingLine(panel, PLACE_LINE)
-  const sheets = pages.value
-  const topOf = (/** @type {number} */ at) =>
-    sheets[at].el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
-  const under = placeAmong(sheets.length, topOf, line)
-  if (under < 0) return void emit('place', -1)
-  const sheet = sheets[under]
-  const down = sheet.height > 0 ? Math.min(1, Math.max(0, (line - topOf(under)) / sheet.height)) : 0
-  emit('place', placeIn(markPlaces, sheet.number + down))
-}
-
-/** Hand up where the reader is, once, after whatever is moving the pages has. */
-const schedulePlace = () => {
-  if (!placing) placing = requestAnimationFrame(reportPlace)
-}
+const following = placeFollower({
+  scroller: () => scroller.value,
+  under: line => {
+    if (marks.length === 0) return null
+    const sheets = pages.value
+    const topOf = (/** @type {number} */ at) =>
+      sheets[at].el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+    const under = placeAmong(sheets.length, topOf, line)
+    if (under < 0) return -1
+    const sheet = sheets[under]
+    const down =
+      sheet.height > 0 ? Math.min(1, Math.max(0, (line - topOf(under)) / sheet.height)) : 0
+    return placeIn(markPlaces, sheet.number + down)
+  },
+  tell: index => emit('place', index),
+})
 
 /**
  * Read the file's bookmarks and hand them up, each placed on its page.
@@ -392,14 +367,16 @@ const readOutline = async () => {
   const outline = await outlineOf(pdf.document)
   if (gone) return
   const box = unit
-  marks = outline.map(({ page, top }) => ({
-    page,
-    down: top === null || !box ? 0 : Math.min(1, Math.max(0, 1 - (top - box.bottom) / box.height)),
-  }))
+  marks = outline.map(({ page, top }) => {
+    const down = top === null || !box ? 0 : 1 - (top - box.bottom) / box.height
+    // On its page whatever it says, and at the top of it where the file's
+    // numbers are no numbers: its own height, or its first page's.
+    return { page, down: Number.isFinite(down) ? Math.min(1, Math.max(0, down)) : 0 }
+  })
   markPlaces = marks.map(mark => mark.page + mark.down)
   emit('outline', outline)
   showWantedMark()
-  schedulePlace()
+  following.moved()
 }
 
 onMounted(async () => {
@@ -412,7 +389,7 @@ onMounted(async () => {
   }
   if (gone) return
   readOutline().catch(failure => console.error(failure))
-  scroller.value?.addEventListener('scroll', schedulePlace, { passive: true })
+  scroller.value?.addEventListener('scroll', following.moved, { passive: true })
   watchWidth()
   // The sheets are in the DOM once Vue has drawn the list.
   await new Promise(resolve => requestAnimationFrame(resolve))
@@ -423,8 +400,8 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   gone = true
-  scroller.value?.removeEventListener('scroll', schedulePlace)
-  if (placing) cancelAnimationFrame(placing)
+  scroller.value?.removeEventListener('scroll', following.moved)
+  following.stop()
   watcher?.disconnect()
   sizer?.disconnect()
   for (const page of pages.value) clear(page)

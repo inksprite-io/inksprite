@@ -18,6 +18,7 @@
 import { reactive, readonly, ref, shallowReactive } from 'vue'
 import { useDocuments } from './useDocuments.js'
 import { useEditor } from './useEditor.js'
+import { useFileView } from './useFileView.js'
 import { headingsIn } from '@/editor/headings.js'
 import { parseMarkdown } from '@/editor/markdown.js'
 import { contentsOf, sameContents } from '@/utils/contents.js'
@@ -110,15 +111,18 @@ export const clearContents = () => {
 export function useContents(storyId) {
   const api = useDocuments(storyId)
   const editor = useEditor()
+  const fileView = useFileView(storyId)
 
   /**
-   * The headings last read from each document's saved text, and the list
-   * last made for each, which is handed out again while it reads the same.
+   * The saved text last read, and the list last made, which is handed out
+   * again while a document reads the same. One of each, by what they say
+   * and not whose they are: a whole document read for every one opened would
+   * be kept for as long as the outline was.
    */
-  /** @type {Map<string, { content: string, doc: import('prosemirror-model').Node }>} */
-  const parsed = new Map()
-  /** @type {Map<string, ContentsEntry[]>} */
-  const listed = new Map()
+  /** @type {{ content: string, doc: import('prosemirror-model').Node }|null} */
+  let parsed = null
+  /** @type {ContentsEntry[]} */
+  let listed = []
 
   /**
    * A text document's headings: as the editor has it, if it is open, or as
@@ -129,22 +133,24 @@ export function useContents(storyId) {
    */
   const headingsOf = documentId => {
     let doc = editor.stateOf(documentId)?.doc
-    if (!doc) {
+    if (doc) {
+      // The editor has the document: there is no reading of ours to keep.
+      parsed = null
+    } else {
       const content = api.currentContent(documentId)
-      const kept = parsed.get(documentId)
-      doc = kept?.content === content ? kept.doc : parseMarkdown(content)
-      parsed.set(documentId, { content, doc })
+      if (parsed?.content !== content) parsed = { content, doc: parseMarkdown(content) }
+      doc = parsed.doc
     }
     const entries = contentsOf(headingsIn(doc))
-    const before = listed.get(documentId)
-    if (before && sameContents(before, entries)) return before
-    listed.set(documentId, entries)
-    return entries
+    if (!sameContents(listed, entries)) listed = entries
+    return listed
   }
 
   /**
    * A document's contents: a laid out text's headings, a PDF's bookmarks
-   * once its view has read them, and nothing for anything else.
+   * once its view has read them, and nothing for anything else. Nor for a
+   * PDF showing as its text: there are no pages there to go to, and an entry
+   * gone to would wait for them, and be gone to whenever they next showed.
    *
    * @param {string} documentId
    * @returns {ContentsEntry[]}
@@ -152,7 +158,9 @@ export function useContents(storyId) {
   const entriesOf = documentId => {
     const document = api.get(documentId)
     if (!document) return []
-    if (document.type === 'file') return bookmarks.get(documentId) ?? []
+    if (document.type === 'file') {
+      return fileView.showsText(documentId) ? [] : (bookmarks.get(documentId) ?? [])
+    }
     if (document.type !== 'text' || api.isPlain(documentId)) return []
     return headingsOf(documentId)
   }

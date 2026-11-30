@@ -25,7 +25,7 @@ const SearchPanel = {
 const DocumentContents = {
   name: 'DocumentContents',
   props: ['storyId', 'documentId'],
-  emits: ['open-document'],
+  emits: ['open-document', 'spare'],
   template: '<div data-contents />',
 }
 
@@ -103,5 +103,51 @@ describe('OutlinePanel', () => {
 
     expect(wrapper.emitted('open-document')).toEqual([['doc_2'], ['doc_3']])
     expect(wrapper.emitted('select-chat')).toEqual([['chat_2']])
+  })
+
+  it('puts the contents of the document open under the outline, and under the search', async () => {
+    const wrapper = mountPanel()
+
+    expect(wrapper.findComponent(DocumentContents).props()).toEqual({
+      storyId: 'story_1',
+      documentId: 'doc_1',
+    })
+    // After whichever shows, in the panel's own column.
+    const column = wrapper.element.children
+    expect(column).toHaveLength(2)
+    expect(column[0].querySelector('[data-tree]')).not.toBeNull()
+    expect(column[1].matches('[data-contents]')).toBe(true)
+
+    showSearch('story_1')
+    await nextTick()
+    expect(wrapper.find('[data-search]').exists()).toBe(true)
+    expect(wrapper.find('[data-contents]').exists()).toBe(true)
+  })
+
+  it('passes on an entry gone to in the contents, for its document to show', () => {
+    const wrapper = mountPanel()
+    wrapper.findComponent(DocumentContents).vm.$emit('open-document', 'doc_1')
+
+    expect(wrapper.emitted('open-document')).toEqual([['doc_1']])
+  })
+
+  it('keeps the room the contents gave up under whichever shows, so folding moves nothing', async () => {
+    const wrapper = mountPanel()
+    /** What the outline and the search each add under their last row. */
+    const spare = () => wrapper.element.children[0].style.getPropertyValue('--outline-spare')
+    expect(spare()).toBe('0px')
+
+    wrapper.findComponent(DocumentContents).vm.$emit('spare', 240)
+    await nextTick()
+    expect(spare()).toBe('240px')
+    // The search is in the same box, and takes the same.
+    showSearch('story_1')
+    await nextTick()
+    expect(wrapper.find('[data-search]').element.parentElement).toBe(wrapper.element.children[0])
+    expect(wrapper.find('[data-tree]').element.parentElement).toBe(wrapper.element.children[0])
+
+    wrapper.findComponent(DocumentContents).vm.$emit('spare', 0)
+    await nextTick()
+    expect(spare()).toBe('0px')
   })
 })
