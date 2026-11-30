@@ -88,7 +88,7 @@ describe('drawing a diagram', () => {
         securityLevel: 'strict',
         htmlLabels: false,
         suppressErrorRendering: true,
-        theme: 'neutral',
+        theme: 'base',
       })
     )
     // And a diagram's own text can't ask for otherwise.
@@ -106,37 +106,27 @@ describe('drawing a diagram', () => {
     await drawDiagram('flowchart LR\n  A --> B', { dark: true })
 
     expect(mermaid.render).toHaveBeenCalledTimes(2)
-    expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark' }))
+    expect(mermaid.initialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ themeVariables: expect.objectContaining({ darkMode: true }) })
+    )
   })
 
-  it('draws on the dark page in the app’s own greys, with no shadows', async () => {
+  it('draws in the page’s own colours, light or dark, with no shadows', async () => {
     const { mermaid, drawDiagram } = await fresh()
     mermaid.render.mockResolvedValue({ svg: svg() })
 
-    await drawDiagram('flowchart LR\n  A --> B', { dark: true })
-
-    const [asked] = mermaid.initialize.mock.calls[0]
-    // The plain look: the newer one shadows a sequence diagram's boxes whatever the theme says.
-    expect(asked.look).toBe('classic')
-    expect(asked.themeVariables).toMatchObject({ dropShadow: 'none', useGradient: false })
-    // Each a step lighter than what it lies on: the page, a group, a box.
-    const { background, clusterBkg, mainBkg } = asked.themeVariables
-    const light = colour => parseInt(colour.slice(1, 3), 16)
-    expect(light(background)).toBeLessThan(light(clusterBkg))
-    expect(light(clusterBkg)).toBeLessThan(light(mainBkg))
-  })
-
-  it('leaves the light page to Mermaid’s own theme and look', async () => {
-    const { mermaid, drawDiagram } = await fresh()
-    mermaid.render.mockResolvedValue({ svg: svg() })
-
-    await drawDiagram('flowchart LR\n  A --> B', { dark: true })
     await drawDiagram('flowchart LR\n  A --> B', { dark: false })
+    await drawDiagram('flowchart LR\n  A --> B', { dark: true })
 
-    const [asked] = mermaid.initialize.mock.calls[1]
-    expect(asked.theme).toBe('neutral')
-    expect(asked).not.toHaveProperty('themeVariables')
-    expect(asked).not.toHaveProperty('look')
+    const [[light], [dark]] = mermaid.initialize.mock.calls
+    for (const asked of [light, dark]) {
+      expect(asked).toMatchObject({ theme: 'base', look: 'neo' })
+      expect(asked.themeVariables).toMatchObject({ dropShadow: 'none', useGradient: false })
+      expect(asked.themeCSS).toContain('filter: none')
+    }
+    expect(light.themeVariables).toMatchObject({ darkMode: false, background: '#ffffff' })
+    expect(dark.themeVariables.darkMode).toBe(true)
+    expect(dark.themeVariables.background).not.toBe('#ffffff')
   })
 
   it('draws the same text once, asked together or again', async () => {
@@ -259,7 +249,9 @@ describe('a diagram asked for where nothing can wait', () => {
     await nextTick()
 
     await vi.waitFor(() => expect(mermaid.render).toHaveBeenCalledTimes(2))
-    expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark' }))
+    expect(mermaid.initialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ themeVariables: expect.objectContaining({ darkMode: true }) })
+    )
     stop()
   })
 })
@@ -323,7 +315,9 @@ describe('a diagram as a picture to copy', () => {
 
     expect(blob.type).toBe('image/png')
     expect(mermaid.initialize).toHaveBeenLastCalledWith(
-      expect.objectContaining({ theme: 'neutral' })
+      expect.objectContaining({
+        themeVariables: expect.objectContaining({ darkMode: false, background: '#ffffff' }),
+      })
     )
     expect(canvas.size).toEqual([600, 400])
     expect(canvas.fills).toEqual([['#fff', 0, 0, 600, 400]])
