@@ -2,16 +2,30 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick, ref } from 'vue'
-import { EditorState, TextSelection } from 'prosemirror-state'
+import { EditorState, NodeSelection, TextSelection } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 import { parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
 import { spellingPlugin } from '@/editor/spelling.js'
+import { createEditorState } from '@/editor/state.js'
 
 const touch = vi.hoisted(() => ({ on: false }))
 vi.mock('@/utils/touch.js', () => ({ hasTouchKeyboard: () => touch.on }))
 
 const toastError = vi.hoisted(() => vi.fn())
-vi.mock('@/composables/useToast', () => ({ useToast: () => ({ error: toastError }) }))
+const toastSuccess = vi.hoisted(() => vi.fn())
+vi.mock('@/composables/useToast', () => ({
+  useToast: () => ({ error: toastError, success: toastSuccess }),
+}))
+
+// Mermaid needs a browser's layout to draw: what it would have drawn is
+// handed over here instead.
+const diagrams = vi.hoisted(() => ({ draw: vi.fn(), of: vi.fn(), png: vi.fn() }))
+vi.mock('@/utils/diagrams.js', async original => ({
+  ...(await original()),
+  drawDiagram: diagrams.draw,
+  diagramOf: diagrams.of,
+  diagramPng: diagrams.png,
+}))
 
 import EditorMenu from '@/components/writer/editor/EditorMenu.vue'
 
@@ -155,18 +169,42 @@ const CLIPBOARD = [
   'Paste from Markdown',
 ]
 
-/** @type {{ read: import('vitest').Mock, writeText: import('vitest').Mock }} */
+/** A drawing, as a diagram that could be drawn has one. */
+const PICTURE = {
+  drawing: { src: 'data:image/svg+xml;charset=utf-8,%3Csvg%3E', width: 120, height: 80 },
+}
+
+/** @type {{ read: import('vitest').Mock, write: import('vitest').Mock, writeText: import('vitest').Mock }} */
 let clipboard
 
 beforeEach(() => {
   touch.on = false
   toastError.mockClear()
-  clipboard = { read: vi.fn(), writeText: vi.fn(async () => {}) }
+  toastSuccess.mockClear()
+  diagrams.draw.mockReset().mockResolvedValue(PICTURE)
+  diagrams.of.mockReset().mockReturnValue(PICTURE)
+  diagrams.png.mockReset().mockResolvedValue(new Blob(['picture'], { type: 'image/png' }))
+  clipboard = { read: vi.fn(), write: vi.fn(async () => {}), writeText: vi.fn(async () => {}) }
   Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true })
+  // What a browser puts a picture on the clipboard in.
+  vi.stubGlobal(
+    'ClipboardItem',
+    class {
+      constructor(parts) {
+        this.parts = parts
+      }
+    }
+  )
   document.execCommand = vi.fn(() => true)
 })
 
-afterEach(() => views.splice(0).forEach(view => view.destroy()))
+afterEach(() => {
+  views.splice(0).forEach(view => {
+    view.destroy()
+    view.dom.parentElement?.remove()
+  })
+  vi.unstubAllGlobals()
+})
 
 describe('EditorMenu', () => {
   it('offers the clipboard, a link and a comment anywhere in the text', async () => {
@@ -329,11 +367,19 @@ describe('EditorMenu', () => {
     })
   })
 
-  it('inserts a picture, a table, a rule, a code block or a formula', async () => {
+  it('inserts a picture, a table, a rule, a code block, a formula or a diagram', async () => {
     const view = viewOf('Nothing flagged here.', [])
     const { wrapper } = mountMenu()
     await openAt(wrapper, view, 3)
     const insert = item(wrapper, 'Insert')
+    expect(labels(insert.items)).toEqual([
+      'Picture…',
+      'Table',
+      'Horizontal rule',
+      'Code block',
+      'Formula',
+      'Diagram',
+    ])
     insert.items[0].command()
     expect(wrapper.emitted('insert-picture')).toHaveLength(1)
     await insert.items[1].command()
@@ -451,6 +497,161 @@ describe('EditorMenu', () => {
       expect(labels(items).slice(1, 4)).toEqual(['goes', 'Ignore', '—'])
       await item(wrapper, 'Ignore').command()
       expect(wrapper.emitted('ignore')).toEqual([['42']])
+    })
+  })
+
+  describe('on a diagram', () => {
+    const FLOW = 'flowchart LR\n  A --> B'
+    const DOC = `Before.\n\n\`\`\`mermaid\n${FLOW}\n\`\`\`\n\nAfter.`
+
+    /** A view with the editor's own plugins, in the page, its diagram drawn. */
+    const diagramView = async () => {
+      const place = document.createElement('div')
+      document.body.append(place)
+      const view = new EditorView(place, { state: createEditorState(DOC) })
+      views.push(view)
+      await vi.waitFor(() => {
+        if (!view.dom.querySelector('.diagram-block img')) throw new Error('Not drawn yet')
+      })
+      return view
+    }
+
+    /** Where the diagram's node is. */
+    const diagramAt = (/** @type {EditorView} */ view) => {
+      let found = -1
+      view.state.doc.forEach((node, pos) => {
+        if (node.type.name === 'code_block') found = pos
+      })
+      return found
+    }
+
+    /** Open the menu with the pointer on the diagram's picture. */
+    const openOnPicture = async (
+      /** @type {ReturnType<typeof mountMenu>['wrapper']} */ wrapper,
+      /** @type {EditorView} */ view
+    ) => {
+      const target = view.dom.querySelector('.diagram-block img')
+      const opened = /** @type {any} */ (wrapper.vm).open(view, click({ target }))
+      await nextTick()
+      return opened
+    }
+
+    it('selects one right-clicked on its picture, and is for it', async () => {
+      const view = await diagramView()
+      const { wrapper } = mountMenu()
+
+      expect(await openOnPicture(wrapper, view)).toBe(true)
+
+      expect(view.state.selection).toBeInstanceOf(NodeSelection)
+      expect(view.state.selection.from).toBe(diagramAt(view))
+      expect(labels(model(wrapper)).slice(0, 8)).toEqual([
+        'Edit diagram',
+        'Delete diagram',
+        '—',
+        'Cut',
+        'Copy',
+        'Copy as Markdown',
+        'Copy as picture',
+        'Paste',
+      ])
+      expect(item(wrapper, 'Copy').disabled).toBe(false)
+    })
+
+    it('leaves one the caret is in open, where there is nothing to open', async () => {
+      const view = await diagramView()
+      const inside = diagramAt(view) + 3
+      view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, inside)))
+      const { wrapper } = mountMenu()
+
+      await openOnPicture(wrapper, view)
+
+      expect(view.state.selection.head).toBe(inside)
+      expect(labels(model(wrapper)).slice(0, 2)).toEqual(['Delete diagram', '—'])
+      expect(labels(model(wrapper))).toContain('Copy as picture')
+    })
+
+    it('opens its text from Edit diagram, the caret at the end of it', async () => {
+      const view = await diagramView()
+      const { wrapper } = mountMenu()
+      await openOnPicture(wrapper, view)
+
+      await item(wrapper, 'Edit diagram').command()
+
+      expect(view.state.selection.$head.parent.type.name).toBe('code_block')
+      expect(view.state.selection.head).toBe(diagramAt(view) + 1 + FLOW.length)
+    })
+
+    it('deletes it', async () => {
+      const view = await diagramView()
+      const { wrapper } = mountMenu()
+      await openOnPicture(wrapper, view)
+
+      await item(wrapper, 'Delete diagram').command()
+
+      expect(serializeMarkdown(view.state.doc)).toBe('Before.\n\nAfter.')
+    })
+
+    it('copies it as a picture, and says so', async () => {
+      const view = await diagramView()
+      const { wrapper } = mountMenu()
+      await openOnPicture(wrapper, view)
+
+      await item(wrapper, 'Copy as picture').command()
+
+      expect(diagrams.png).toHaveBeenCalledWith(FLOW)
+      const [[written]] = clipboard.write.mock.calls
+      expect(Object.keys(written[0].parts)).toEqual(['image/png'])
+      expect((await written[0].parts['image/png']).type).toBe('image/png')
+      expect(toastSuccess).toHaveBeenCalledWith('Copied', { duration: 2000 })
+    })
+
+    it('says when the picture couldn’t be copied', async () => {
+      const view = await diagramView()
+      clipboard.write.mockRejectedValue(new Error('NotAllowedError'))
+      const { wrapper } = mountMenu()
+      await openOnPicture(wrapper, view)
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+      await item(wrapper, 'Copy as picture').command()
+
+      expect(toastError).toHaveBeenCalledWith(
+        'Could not copy the diagram. The browser did not allow it here.'
+      )
+      expect(toastSuccess).not.toHaveBeenCalled()
+      logged.mockRestore()
+    })
+
+    it('greys the picture of one that can’t be drawn', async () => {
+      const view = await diagramView()
+      diagrams.of.mockReturnValue({ error: 'Line 2 can’t be read as a diagram.' })
+      const { wrapper } = mountMenu()
+
+      await openOnPicture(wrapper, view)
+
+      expect(item(wrapper, 'Copy as picture').disabled).toBe(true)
+      expect(item(wrapper, 'Delete diagram').disabled).toBe(false)
+    })
+
+    it('offers no picture where a browser can’t put one on the clipboard', async () => {
+      const view = await diagramView()
+      vi.stubGlobal('ClipboardItem', undefined)
+      const { wrapper } = mountMenu()
+
+      await openOnPicture(wrapper, view)
+
+      expect(labels(model(wrapper))).not.toContain('Copy as picture')
+      expect(labels(model(wrapper))).toContain('Delete diagram')
+    })
+
+    it('offers nothing of a diagram’s anywhere else', async () => {
+      const view = await diagramView()
+      const { wrapper } = mountMenu()
+
+      await openAt(wrapper, view, 3)
+
+      const shown = labels(model(wrapper))
+      expect(shown).not.toContain('Delete diagram')
+      expect(shown).not.toContain('Copy as picture')
     })
   })
 })

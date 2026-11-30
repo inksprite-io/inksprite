@@ -19,15 +19,16 @@
  * page's: it is written into the drawing as it is made.
  */
 
-/* global DOMParser, XMLSerializer */
-
 /**
  * The two colours a diagram is drawn from, in each theme: the editor's page
- * and its text (`style.css`, and the surface the editor is on).
+ * and its text, as the browser paints them. The page is `surface-0`, and in
+ * the dark theme `surface-850` (`style.css`), which is a grey there and not
+ * the light theme's blue: the app's surfaces are slate in the light theme and
+ * zinc in the dark (`main.js`). The text is the prose's.
  */
 const PAGES = {
-  light: { ground: '#ffffff', words: '#374151' },
-  dark: { ground: '#172033', words: '#d1d5db' },
+  light: { ground: '#ffffff', words: '#364153' },
+  dark: { ground: '#1f1f22', words: '#d1d5dc' },
 }
 
 /**
@@ -224,7 +225,7 @@ const STYLES = [
  * How Mermaid is asked to make a diagram look, in one theme.
  *
  * @param {boolean} inDark
- * @returns {Pick<import('mermaid').MermaidConfig, 'theme'|'look'|'themeVariables'|'themeCSS'>}
+ * @returns {Pick<import('mermaid').MermaidConfig, 'theme'|'look'|'themeVariables'|'themeCSS'|'flowchart'>}
  */
 export function diagramTheme(inDark) {
   const of = palette(inDark)
@@ -234,147 +235,12 @@ export function diagramTheme(inDark) {
     look: 'neo',
     themeVariables: variables(of, inDark),
     themeCSS: STYLES,
+    flowchart: {
+      // A label's lines are the ones it was written with, up to about a line
+      // of the editor's column: Mermaid's own width breaks short ones in two.
+      wrappingWidth: 320,
+      // Room over a group's title, which Mermaid sets against the group's edge.
+      subGraphTitleMargin: { top: 8, bottom: 2 },
+    },
   }
-}
-
-/** How far past words, on each side, a line is parted. */
-const ROOM = 4
-
-const SVG = 'http://www.w3.org/2000/svg'
-
-/** @param {Element} of @param {string} name */
-const number = (of, name) => Number(of.getAttribute(name) ?? 0)
-
-/** @param {Element} of @param {string} name */
-const classed = (of, name) => (of.getAttribute('class') ?? '').split(/\s+/).includes(name)
-
-/**
- * Where something is within what holds it: how far it has been moved, and
- * what it is in up to there, each by a `translate`, added up. Mermaid
- * places a line's words and a group's title this way and no other.
- *
- * @param {Element|null} element
- * @param {Element} within - Where to stop: its own move is not counted
- * @returns {{x: number, y: number}}
- */
-function placeIn(element, within) {
-  let x = 0
-  let y = 0
-  for (let at = element; at && at !== within; at = at.parentElement) {
-    const moved = /translate\(\s*(-?[\d.e+-]+)(?:[\s,]+(-?[\d.e+-]+))?\s*\)/.exec(
-      at.getAttribute('transform') ?? ''
-    )
-    if (!moved) continue
-    x += Number(moved[1])
-    y += Number(moved[2] ?? 0)
-  }
-  return { x, y }
-}
-
-/**
- * Where the words on lines are: the patch Mermaid put behind each. A line
- * with no words has a patch of no size.
- *
- * @param {Element} words - The words on a part's lines
- * @returns {{x: number, y: number, width: number, height: number}[]}
- */
-function wordsOn(words) {
-  return [...words.querySelectorAll('.edgeLabel rect')]
-    .filter(patch => number(patch, 'width') > 0 && number(patch, 'height') > 0)
-    .map(patch => {
-      const at = placeIn(patch.parentElement, words)
-      // Nothing is painted behind the words: the line is cut there.
-      patch.setAttribute('style', 'fill: none')
-      return {
-        x: at.x + number(patch, 'x'),
-        y: at.y + number(patch, 'y'),
-        width: number(patch, 'width'),
-        height: number(patch, 'height'),
-      }
-    })
-}
-
-/**
- * Where the titles of groups are. A title has no size written on it, but it
- * is set in the middle of its group's box, so it is as wide as twice what
- * lies between where it starts and that middle, and as tall as its lines of
- * text.
- *
- * @param {Element} groups - A part's groups
- * @param {number} textSize - The drawing's, in pixels
- * @returns {{x: number, y: number, width: number, height: number}[]}
- */
-function titlesIn(groups, textSize) {
-  return [...groups.children].flatMap(group => {
-    const box = [...group.children].find(child => child.localName === 'rect')
-    const title = [...group.children].find(child => classed(child, 'cluster-label'))
-    if (!box || !title || !title.textContent?.trim()) return []
-    const at = placeIn(title, groups)
-    const width = 2 * (number(box, 'x') + number(box, 'width') / 2 - at.x)
-    if (!(width > 0)) return []
-    const rows = Math.max(1, title.querySelectorAll('tspan.row').length)
-    return [{ x: at.x, y: at.y, width, height: rows * textSize * 1.15 + 2 }]
-  })
-}
-
-/**
- * A drawing as Mermaid made it, with its lines parted under words.
- *
- * Where a line would run through the words on it, Mermaid paints a patch
- * over the line, half seen through, so the line shows through it as a box.
- * A patch that is whole, and the colour of what it lies on, still shows:
- * its rim does, faintly, once the drawing is scaled to the page. So nothing
- * is painted. The lines are cut where the words are, by a mask, and whatever
- * the words lie on, a group or the page, is simply there.
- *
- * A line that comes into a group from above runs through the group's title,
- * which Mermaid does nothing about. It is cut there the same way.
- *
- * Each part of a drawing has its lines, their words and its groups side by
- * side, placed alike, so each has a mask of its own.
- *
- * @param {string} svg
- * @returns {string}
- */
-export function finished(svg) {
-  const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
-  if (drawing.querySelector('parsererror')) return svg
-  const textSize = Number(/font-size:\s*([\d.]+)px/.exec(svg)?.[1] ?? 16)
-  const made = /** @param {string} name @param {Record<string, string|number>} given */ (
-    name,
-    given
-  ) => {
-    const element = drawing.createElementNS(SVG, name)
-    for (const [key, value] of Object.entries(given)) {
-      element.setAttribute(
-        key,
-        String(typeof value === 'number' ? Math.round(value * 100) / 100 : value)
-      )
-    }
-    return element
-  }
-
-  let masks = 0
-  for (const lines of drawing.querySelectorAll('.edgePaths')) {
-    const beside = /** @param {string} name */ name =>
-      [...(lines.parentElement?.children ?? [])].find(other => classed(other, name))
-    const words = beside('edgeLabels')
-    const groups = beside('clusters')
-    const cuts = [...(words ? wordsOn(words) : []), ...(groups ? titlesIn(groups, textSize) : [])]
-    if (cuts.length === 0) continue
-
-    // Everything shows through a mask where it is white, and nothing where it is black.
-    const everywhere = { x: -100000, y: -100000, width: 200000, height: 200000 }
-    const id = `${drawing.documentElement.getAttribute('id') || 'diagram'}-words-${++masks}`
-    const mask = made('mask', { id, maskUnits: 'userSpaceOnUse', ...everywhere })
-    mask.append(made('rect', { ...everywhere, fill: '#fff' }))
-    for (const { x, y, width, height } of cuts) {
-      mask.append(
-        made('rect', { x: x - ROOM, y, width: width + ROOM * 2, height, rx: 4, fill: '#000' })
-      )
-    }
-    lines.before(mask)
-    lines.setAttribute('mask', `url(#${id})`)
-  }
-  return masks > 0 ? new XMLSerializer().serializeToString(drawing) : svg
 }

@@ -1,5 +1,6 @@
 /* global KeyboardEvent, MouseEvent */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { NodeSelection, TextSelection } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
@@ -19,10 +20,18 @@ import { drawDiagram } from '../../src/utils/diagrams.js'
 
 // Mermaid needs a browser's layout to draw. What it would have drawn is
 // handed over here instead.
-vi.mock('../../src/utils/diagrams.js', async original => ({
-  ...(await original()),
-  drawDiagram: vi.fn(),
-}))
+/** Counts up each time Mermaid, which couldn't be loaded, may be asked for again. */
+const back = vi.hoisted(() => ({ ref: /** @type {any} */ (null) }))
+
+vi.mock('../../src/utils/diagrams.js', async original => {
+  const { shallowRef } = await import('vue')
+  back.ref = shallowRef(0)
+  return {
+    ...(await original()),
+    drawDiagram: vi.fn(),
+    diagramsBack: () => back.ref.value,
+  }
+})
 
 const draws = /** @type {import('vitest').Mock} */ (drawDiagram)
 
@@ -249,6 +258,25 @@ describe('a diagram in the editor', () => {
     vi.advanceTimersByTime(400)
     expect(draws).toHaveBeenCalledTimes(1)
     expect(draws).toHaveBeenCalledWith(`${FLOW}\n  B --> C`)
+  })
+
+  it('is drawn again when Mermaid, which couldn’t be loaded, may be asked for again', async () => {
+    draws.mockResolvedValue({ error: 'Diagrams couldn’t be loaded.' })
+    const editorView = viewOf(DOC)
+    await settled()
+    expect(block(editorView).querySelector('.diagram-note')?.textContent).toBe(
+      'Diagrams couldn’t be loaded.'
+    )
+    draws.mockClear()
+    draws.mockResolvedValue(picture())
+
+    back.ref.value++
+    await nextTick()
+    await settled()
+
+    expect(draws).toHaveBeenCalledWith(FLOW)
+    expect(block(editorView).querySelector('img.diagram')).not.toBeNull()
+    expect(block(editorView).classList.contains('diagram-error')).toBe(false)
   })
 
   it('never shows a drawing that comes back after a later one was asked for', async () => {

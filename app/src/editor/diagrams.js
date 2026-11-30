@@ -31,7 +31,7 @@ import { NodeSelection, Plugin, PluginKey, TextSelection } from 'prosemirror-sta
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { Fragment } from 'prosemirror-model'
 import { watch } from 'vue'
-import { darkTheme, drawDiagram, isDiagram } from '@/utils/diagrams.js'
+import { darkTheme, diagramsBack, drawDiagram, isDiagram } from '@/utils/diagrams.js'
 import { placeFor } from './insert.js'
 import { schema } from './schema.js'
 
@@ -238,8 +238,9 @@ class DiagramView {
     this.note.contentEditable = 'false'
 
     this.shown.addEventListener('mousedown', event => this.open(event))
-    // Drawn again in the other theme's colours.
-    this.unwatch = watch(darkTheme, () => this.draw(0))
+    // Drawn again in the other theme's colours, and when Mermaid, which
+    // couldn't be loaded, may be asked for again.
+    this.unwatch = watch([darkTheme, diagramsBack], () => this.draw(0))
     this.draw(0)
   }
 

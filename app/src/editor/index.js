@@ -52,6 +52,9 @@
  *   are shown on
  * - **formulas** - TeX typeset where it stands, opened as it is written in a
  *   field in its place, typed as `$x^2$` or `$$`, and put in from the menu
+ * - **diagrams** - A code block in Mermaid drawn where it stands, its text
+ *   under it while the caret is in it, and the keys and commands that open,
+ *   select and delete one
  * - **format** - What the formatting buttons over a selection offer: its
  *   marks, its blocks' style, quoted or listed, and the commands that change
  *   them

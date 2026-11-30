@@ -21,6 +21,9 @@
  * - **serviceWorker** - In a browser, the service worker that keeps the
  *   app's files, so that it opens offline, and the new builds it fetches,
  *   which the page reloads into
+ * - **diagramChunks** - For the build, not the app: which of its scripts
+ *   only a diagram needs, which the service worker leaves out of what it
+ *   keeps up front
  * - **open** - Links to other sites, opened in a new tab in a browser and in
  *   the system browser from the desktop window, never in the app's own place
  * - **library** - In the desktop app, the folder the projects are kept in, and

@@ -22,9 +22,11 @@
  * each time it is opened.
  */
 
-/* global DOMParser, Image, MutationObserver, XMLSerializer */
+/* global Image, MutationObserver */
 import { shallowRef } from 'vue'
-import { diagramTheme, finished } from './diagramTheme.js'
+import { guarded } from './diagramGuard.js'
+import { finishedDrawing } from './diagramSvg.js'
+import { diagramTheme } from './diagramTheme.js'
 
 /** @typedef {typeof import('mermaid').default} Mermaid */
 
@@ -46,8 +48,9 @@ const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
 
 /**
  * What a diagram's own text may not set for itself, in a directive: what
- * Mermaid keeps from one by default, and what an image couldn't show, labels
- * as HTML and fonts it hasn't got.
+ * Mermaid keeps from one by default; what an image couldn't show, labels as
+ * HTML and fonts it hasn't got; what its labels may hold; and the styles
+ * written into every drawing, which a diagram's own would take the place of.
  */
 const SECURE = [
   'secure',
@@ -58,7 +61,41 @@ const SECURE = [
   'maxEdges',
   'htmlLabels',
   'fontFamily',
+  'dompurifyConfig',
+  'themeCSS',
 ]
+
+/**
+ * What a label may not hold. A label with a formula in it (`$$…$$`) Mermaid
+ * makes as HTML whatever it is told, and puts into the page to measure and
+ * to draw: a moment in which a sound or a picture in it is fetched, from
+ * wherever its address says, with whatever the address carries. Mermaid's
+ * own cleaning lets those through. The page's policy refuses them too
+ * (`index.html`); this is so that they are never made.
+ */
+const LABELS = {
+  FORBID_TAGS: [
+    'style',
+    'audio',
+    'video',
+    'source',
+    'track',
+    'img',
+    'picture',
+    'image',
+    'a',
+    'area',
+    'map',
+    'form',
+    'input',
+    'button',
+    'select',
+    'textarea',
+    'details',
+    'dialog',
+  ],
+  FORBID_ATTR: ['src', 'srcset', 'href', 'xlink:href', 'poster', 'background', 'action', 'ping'],
+}
 
 /** What a drawing's address starts with, ahead of its SVG. */
 const SVG_ADDRESS = 'data:image/svg+xml;charset=utf-8,'
@@ -69,16 +106,27 @@ const SVG_ADDRESS = 'data:image/svg+xml;charset=utf-8,'
  */
 const MOST_PIXELS = 16_000_000
 
-/** How many drawings to remember before starting again. */
+/** How many drawings to keep before the ones nobody has asked for lately go. */
 const REMEMBER = 100
 
 /** The longest a diagram's text may be: Mermaid's own limit. */
 const LONGEST = 50_000
 
+/** How long after Mermaid couldn't be loaded it is asked for again. */
+const TRY_AGAIN_MS = 30_000
+
 /** @type {Promise<Mermaid|null>|null} */
 let loading = null
 
-/** What has been drawn, by theme and text. @type {Map<string, Drawn>} */
+/** Whether Mermaid couldn't be loaded, and isn't being asked for until later. */
+let unreachable = false
+
+/**
+ * What has been drawn, by theme and text, each with the count of drawings
+ * when it was last asked for.
+ *
+ * @type {Map<string, {drawn: Drawn, read: number}>}
+ */
 const remembered = new Map()
 
 /** What is being drawn, by theme and text. @type {Map<string, Promise<Drawn>>} */
@@ -91,10 +139,13 @@ let last = Promise.resolve()
 let count = 0
 
 /**
- * How many diagrams have been settled, drawn or not. Reactive: a computed
- * that asked for one that wasn't drawn yet is run again when it is.
+ * How many diagrams have been settled and kept, drawn or not. Reactive: a
+ * computed that asked for one that wasn't drawn yet is run again when it is.
  */
 const settled = shallowRef(0)
+
+/** How many times Mermaid has been let be asked for again. Reactive. */
+const back = shallowRef(0)
 
 /** Whether the page is in its dark theme. Reactive; kept up once anything asks. */
 const dark = shallowRef(false)
@@ -131,17 +182,42 @@ export function darkTheme() {
 }
 
 /**
+ * Changes each time diagrams that couldn't be loaded may be asked for again.
+ * Reactive: whoever shows one that wasn't drawn for that reads it, and asks
+ * again when it changes.
+ *
+ * @returns {number}
+ */
+export const diagramsBack = () => back.value
+
+/**
  * Load Mermaid. Once is enough; every later call has the same promise.
+ *
+ * Where it can't be loaded, offline before any diagram was drawn or over a
+ * new build, it is not asked for again at once: every diagram on the screen
+ * would ask, each time one was answered. It is asked for again when the
+ * network is back, or after a while.
  *
  * @returns {Promise<Mermaid|null>} Null where it could not be loaded
  */
 function load() {
+  if (unreachable) return Promise.resolve(null)
   loading ??= import('mermaid')
     .then(module => module.default)
     .catch(error => {
       console.error('Failed to load Mermaid:', error)
-      // Asked for again by the next diagram: the network may be back.
       loading = null
+      unreachable = true
+      const again = () => {
+        if (!unreachable) return
+        unreachable = false
+        clearTimeout(timer)
+        globalThis.removeEventListener?.('online', again)
+        back.value++
+        settled.value++
+      }
+      const timer = setTimeout(again, TRY_AGAIN_MS)
+      globalThis.addEventListener?.('online', again)
       return null
     })
   return loading
@@ -162,36 +238,9 @@ const settings = inDark => ({
   ...diagramTheme(inDark),
   fontFamily: FONT,
   maxTextSize: LONGEST,
-  // A label's lines are the ones it was written with, up to about a line of
-  // the editor's column: Mermaid's own width breaks short ones in two.
-  // And room over a group's title, which Mermaid sets against the group's edge.
-  flowchart: { wrappingWidth: 320, subGraphTitleMargin: { top: 8, bottom: 2 } },
+  dompurifyConfig: LABELS,
   secure: SECURE,
 })
-
-/**
- * An SVG's size as drawn, from its view box, or from its own width and
- * height where it has no box.
- *
- * @param {string} svg
- * @returns {{width: number, height: number}|null} Null for what is no SVG that can be shown
- */
-export function sizeOf(svg) {
-  const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml')
-  const root = parsed.documentElement
-  if (root.nodeName !== 'svg' || parsed.querySelector('parsererror')) return null
-  const box = (root.getAttribute('viewBox') ?? '')
-    .trim()
-    .split(/[\s,]+/)
-    .map(Number)
-  let [, , width, height] = box
-  if (!(width > 0 && height > 0)) {
-    width = parseFloat(root.getAttribute('width') ?? '')
-    height = parseFloat(root.getAttribute('height') ?? '')
-  }
-  if (!(width > 0 && height > 0)) return null
-  return { width: Math.ceil(width), height: Math.ceil(height) }
-}
 
 /**
  * What is wrong with a diagram Mermaid can't draw, in a line for the writer:
@@ -213,6 +262,8 @@ function reasonOf(error, source) {
   if (/no diagram type detected/i.test(said)) {
     return 'The first line doesn’t say what kind of diagram this is.'
   }
+  // Not the text's doing as far as can be told: the error itself is for whoever looks into it.
+  console.error('Failed to draw a diagram:', error)
   return 'This diagram can’t be drawn.'
 }
 
@@ -226,19 +277,55 @@ function reasonOf(error, source) {
  */
 async function drawWith(mermaid, source, inDark) {
   const id = `diagram-${++count}`
+  // Mermaid measures and draws in the page, and takes away what it put there.
+  const there = new Set(document.body.children)
   try {
     mermaid.initialize(settings(inDark))
-    const svg = finished((await mermaid.render(id, source)).svg)
-    const size = sizeOf(svg)
-    if (!size) return { error: 'This diagram can’t be shown.' }
-    return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), ...size } }
+    const made = finishedDrawing((await mermaid.render(id, source)).svg)
+    if (!made) return { error: 'This diagram can’t be shown.' }
+    const { svg, width, height } = made
+    return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), width, height } }
   } catch (error) {
     return { error: reasonOf(error, source) }
   } finally {
-    // What Mermaid drew in, which it leaves behind when it stops halfway.
-    document.getElementById(id)?.remove()
-    document.getElementById(`d${id}`)?.remove()
+    // Unless it stopped halfway: then what it was drawing in, and what it
+    // was measuring with, are still there.
+    for (const left of [...document.body.children]) {
+      if (there.has(left)) continue
+      if (left.localName === 'svg' || [id, `d${id}`, 'katex-temp'].includes(left.id)) left.remove()
+    }
   }
+}
+
+/**
+ * Keep what became of a diagram's text. Past so many, the ones nobody has
+ * asked for since the last was kept go, oldest first; never one that has
+ * been, which is on the screen somewhere, and would only be asked for again
+ * and drawn again, pushing out another.
+ *
+ * @param {string} key
+ * @param {Drawn} drawn
+ */
+function keep(key, drawn) {
+  const now = settled.value
+  for (const [other, { read }] of remembered) {
+    if (remembered.size < REMEMBER) break
+    if (read < now) remembered.delete(other)
+  }
+  // Read by whoever is told of it, as the count goes up.
+  remembered.set(key, { drawn, read: now + 1 })
+}
+
+/**
+ * What was kept of a diagram's text, if anything, marked as asked for.
+ *
+ * @param {string} key
+ * @returns {Drawn|undefined}
+ */
+function kept(key) {
+  const had = remembered.get(key)
+  if (had) had.read = settled.value
+  return had?.drawn
 }
 
 /**
@@ -250,7 +337,7 @@ async function drawWith(mermaid, source, inDark) {
  */
 export function drawDiagram(source, { dark: inDark = darkTheme() } = {}) {
   const key = `${inDark ? 'D' : 'L'}${source}`
-  const had = remembered.get(key)
+  const had = kept(key)
   if (had) return Promise.resolve(had)
   const going = underway.get(key)
   if (going) return going
@@ -262,21 +349,22 @@ export function drawDiagram(source, { dark: inDark = darkTheme() } = {}) {
     else if (source.length > LONGEST) drawn = { error: 'This diagram is too long to draw.' }
     else {
       const mermaid = await load()
-      drawn = mermaid
-        ? await drawWith(mermaid, source, inDark)
-        : { error: 'Diagrams couldn’t be loaded.' }
       // Not kept: it is tried again once Mermaid can be reached.
-      if (!mermaid) return drawn
+      if (!mermaid) return { kept: false, drawn: { error: 'Diagrams couldn’t be loaded.' } }
+      drawn = await guarded(source, () => drawWith(mermaid, source, inDark))
     }
-    if (remembered.size >= REMEMBER) remembered.clear()
-    remembered.set(key, drawn)
-    return drawn
+    keep(key, drawn)
+    return { kept: true, drawn }
   })
   last = turn.catch(() => {})
-  const asked = turn.finally(() => {
-    underway.delete(key)
-    settled.value++
-  })
+  const asked = turn
+    .then(result => {
+      // Only what was kept is news: told of one that wasn't, whoever asked
+      // would ask again, and be told again, without end.
+      if (result.kept) settled.value++
+      return result.drawn
+    })
+    .finally(() => underway.delete(key))
   underway.set(key, asked)
   return asked
 }
@@ -293,28 +381,10 @@ export function diagramOf(source) {
   // Read for whoever is watching, whatever is found.
   void settled.value
   const inDark = darkTheme()
-  const had = remembered.get(`${inDark ? 'D' : 'L'}${source}`)
+  const had = kept(`${inDark ? 'D' : 'L'}${source}`)
   if (had) return had
   drawDiagram(source, { dark: inDark })
   return null
-}
-
-/**
- * A drawing's SVG with its size written on it, as an address an image loads
- * from. Mermaid's is as wide as it is given, and an image drawn onto a
- * canvas is given nothing: some browsers draw nothing then.
- *
- * @param {Drawing} drawing
- * @returns {string}
- */
-function sizedAddress({ src, width, height }) {
-  const parsed = new DOMParser().parseFromString(
-    decodeURIComponent(src.slice(SVG_ADDRESS.length)),
-    'image/svg+xml'
-  )
-  parsed.documentElement.setAttribute('width', String(width))
-  parsed.documentElement.setAttribute('height', String(height))
-  return SVG_ADDRESS + encodeURIComponent(new XMLSerializer().serializeToString(parsed))
 }
 
 /**
@@ -333,7 +403,7 @@ export async function diagramPng(source) {
   await new Promise((resolve, reject) => {
     image.onload = resolve
     image.onerror = () => reject(new Error('The drawing could not be loaded'))
-    image.src = sizedAddress(drawing)
+    image.src = drawing.src
   })
   const scale = Math.min(2, Math.sqrt(MOST_PIXELS / (drawing.width * drawing.height)))
   const canvas = document.createElement('canvas')

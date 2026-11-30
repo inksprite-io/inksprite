@@ -475,6 +475,41 @@ export async function features(ui, { standIn, context }) {
   // Its tab closed again, so the tabs keep to the ones the guide shows.
   await ui.click(button("Close Merchant's Quarter"))
 
+  // A diagram: put in from the menu, the one it starts as written over, and
+  // left open, so that the picture has its text under it.
+  await ui.click(row('Crime and Punishment'))
+  await ui.click(editor)
+  await ui.type('What the Watch does with a thief it catches:')
+  await page.keyboard.press('Enter')
+  await ui.click(page.locator('.ProseMirror p').last(), { button: 'right' })
+  await ui.hover(page.getByRole('menuitem', { name: 'Insert', exact: true }))
+  await ui.pause(300)
+  await ui.click(menu('Diagram'))
+  const diagram = page.locator('.ProseMirror .diagram-block').first()
+  await diagram.locator('img').waitFor()
+  // From the end of its two lines to their start.
+  await page.keyboard.press('Shift+ArrowUp')
+  await page.keyboard.press('Shift+Home')
+  await ui.type(
+    [
+      'flowchart TD',
+      '  caught[Caught by the Watch] --> first{A first offence?}',
+      '  first -- yes --> fine[A fine, or a day in the stocks]',
+      '  first -- no --> court[The magistrate]',
+      '  court --> brand[Branded on the hand]',
+      '  court --> oar[Seven years at the oar]',
+    ].join('\n')
+  )
+  // Drawn again a moment after the typing stops.
+  await diagram.locator('img[height]').waitFor()
+  await ui.pause(1500)
+  await quiet()
+  await ui.shot('editor-diagram', {
+    of: [page.locator('.ProseMirror p').filter({ hasText: 'What the Watch does' }), diagram],
+  })
+  await ui.press('Escape')
+  await ui.click(button('Close Crime and Punishment'))
+
   // A table
   await write(inside('World'), 'Coinage and Trade', ['| Coin | Metal | Worth |'])
   await page.keyboard.press('Enter')

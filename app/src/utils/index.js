@@ -9,6 +9,10 @@
  * - **markdown** - Markdown parsing and rendering
  * - **math** - TeX in markdown typeset with KaTeX, loaded the first time a formula needs it
  * - **tex** - Where a formula is in markdown, by the delimiters the chat and a document read
+ * - **diagrams** - A code block in Mermaid drawn as a picture: Mermaid loaded the first time one is asked for, one drawing at a time, kept by its text and theme
+ * - **diagramTheme** - How a diagram looks: its colours worked out from the page's ground and its words, in either theme
+ * - **diagramSvg** - A drawing as Mermaid makes it, finished to be shown: its lines cut under the words on them, its size written on it
+ * - **diagramGuard** - A diagram that stopped the app noted, and not drawn again
  * - **partialJson** - The strings in JSON that has not finished arriving
  * - **plainCopy** - A deep copy of a row, as JSON would have it, without writing it out as JSON
  * - **wordCount** - Words in a document's markdown

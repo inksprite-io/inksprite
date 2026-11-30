@@ -1,10 +1,14 @@
-/* global Blob, HTMLCanvasElement, queueMicrotask */
+/* global Blob, Event, HTMLCanvasElement, crypto, queueMicrotask, TextEncoder */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { nextTick, watchEffect } from 'vue'
 
-vi.mock('mermaid', () => ({
-  default: { initialize: vi.fn(), render: vi.fn() },
-}))
+/** Mermaid, stood in for: it needs a browser's layout to draw. */
+const mermaidItself = () => ({ default: { initialize: vi.fn(), render: vi.fn() } })
+
+vi.mock('mermaid', () => mermaidItself())
+
+/** Whether Mermaid can be loaded, and how many times it has been asked for. */
+const loads = { fail: false, tries: 0 }
 
 /** An SVG as Mermaid writes one: as wide as it is given, with its size in its view box. */
 const svg = (width = 120, height = 80) =>
@@ -13,9 +17,23 @@ const svg = (width = 120, height = 80) =>
 /** The module, anew: it remembers what it drew. */
 async function fresh() {
   vi.resetModules()
+  vi.doMock('mermaid', () => mermaidItself())
   const mermaid = (await import('mermaid')).default
   const diagrams = await import('../../src/utils/diagrams.js')
   return { mermaid: /** @type {any} */ (mermaid), ...diagrams }
+}
+
+/** The module anew, where Mermaid can't be loaded until `loads.fail` is put right. */
+async function unreachable() {
+  vi.resetModules()
+  loads.fail = true
+  loads.tries = 0
+  vi.doMock('mermaid', () => {
+    loads.tries++
+    if (loads.fail) throw new Error('Failed to fetch dynamically imported module')
+    return mermaidItself()
+  })
+  return import('../../src/utils/diagrams.js')
 }
 
 describe('what counts as a diagram', () => {
@@ -32,27 +50,6 @@ describe('what counts as a diagram', () => {
     expect(isDiagram(null)).toBe(false)
     expect(isDiagram('js')).toBe(false)
     expect(isDiagram('mermaidish')).toBe(false)
-  })
-})
-
-describe('the size of what was drawn', () => {
-  it('is the view box’s, rounded up', async () => {
-    const { sizeOf } = await fresh()
-    expect(sizeOf(svg(120.4, 80))).toEqual({ width: 121, height: 80 })
-  })
-
-  it('is its own width and height where it has no view box', async () => {
-    const { sizeOf } = await fresh()
-    expect(sizeOf('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150"/>')).toEqual({
-      width: 300,
-      height: 150,
-    })
-  })
-
-  it('is nothing for what has no size, or is no SVG', async () => {
-    const { sizeOf } = await fresh()
-    expect(sizeOf('<svg xmlns="http://www.w3.org/2000/svg" width="100%"/>')).toBeNull()
-    expect(sizeOf('<div xmlns="http://www.w3.org/1999/xhtml"/>')).toBeNull()
   })
 })
 
@@ -358,5 +355,158 @@ describe('a diagram as a picture to copy', () => {
 
     await expect(diagramPng('nope')).rejects.toThrow()
     expect(canvas.images).toEqual([])
+  })
+})
+
+describe('what a label may hold', () => {
+  it('is no sound, video or picture, which would be fetched while Mermaid draws', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+
+    await drawDiagram('sequenceDiagram\n  A->>B: hi')
+
+    const [{ dompurifyConfig, secure }] = mermaid.initialize.mock.calls[0]
+    expect(dompurifyConfig.FORBID_TAGS).toEqual(
+      expect.arrayContaining(['audio', 'video', 'source', 'track', 'img', 'style', 'a', 'form'])
+    )
+    expect(dompurifyConfig.FORBID_ATTR).toEqual(expect.arrayContaining(['src', 'href', 'poster']))
+    // Nor may a diagram's own text say otherwise, or take the app's styles off itself.
+    expect(secure).toEqual(expect.arrayContaining(['dompurifyConfig', 'themeCSS']))
+  })
+})
+
+describe('what Mermaid leaves in the page', () => {
+  it('is taken away when it stops halfway, and nothing else is', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    const already = document.body.appendChild(document.createElement('svg'))
+    let toast = null
+    mermaid.render.mockImplementation(async () => {
+      // What it measures with, which it would have removed itself.
+      document.body.append(document.createElementNS('http://www.w3.org/2000/svg', 'svg'))
+      const formula = document.body.appendChild(document.createElement('div'))
+      formula.id = 'katex-temp'
+      // Something of the app's that came up meanwhile.
+      toast = document.body.appendChild(document.createElement('div'))
+      throw new Error('Cannot read properties of undefined')
+    })
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    await drawDiagram('sequenceDiagram\n  A->>B: hi')
+
+    expect(document.querySelector('#katex-temp')).toBeNull()
+    expect([...document.body.children].filter(child => child.localName === 'svg')).toEqual([
+      already,
+    ])
+    expect(toast.isConnected).toBe(true)
+    already.remove()
+    toast.remove()
+    logged.mockRestore()
+  })
+})
+
+describe('where Mermaid can’t be loaded', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    loads.fail = false
+  })
+
+  it('says so, and asks no more until the network is back', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { drawDiagram, diagramOf } = await unreachable()
+
+    expect(await drawDiagram('pie\n  "a": 1')).toEqual({ error: 'Diagrams couldn’t be loaded.' })
+    expect(loads.tries).toBe(1)
+
+    // Whoever shows a diagram asks whenever one is settled. Told of this
+    // one, it would ask again, and be told again, without end.
+    let asked = 0
+    const stop = watchEffect(() => {
+      asked++
+      diagramOf('pie\n  "a": 1')
+      diagramOf('pie\n  "b": 2')
+    })
+    await new Promise(resolve => setTimeout(resolve, 30))
+    expect(asked).toBe(1)
+    expect(loads.tries).toBe(1)
+
+    loads.fail = false
+    window.dispatchEvent(new Event('online'))
+    await vi.waitFor(() => expect(asked).toBeGreaterThan(1))
+    expect(loads.tries).toBe(2)
+    stop()
+    logged.mockRestore()
+  })
+
+  it('asks again after a while, the network having said nothing', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const { drawDiagram, diagramsBack } = await unreachable()
+    await drawDiagram('pie\n  "a": 1')
+    const before = diagramsBack()
+
+    await drawDiagram('pie\n  "a": 1')
+    expect(loads.tries).toBe(1)
+
+    vi.advanceTimersByTime(30_000)
+    expect(diagramsBack()).toBe(before + 1)
+    vi.useRealTimers()
+    await drawDiagram('pie\n  "a": 1')
+    expect(loads.tries).toBe(2)
+    logged.mockRestore()
+  })
+})
+
+describe('what is kept of what was drawn', () => {
+  it('is everything on the screen, however many, so that none is drawn twice', async () => {
+    const { mermaid, diagramOf } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+    const texts = Array.from({ length: 130 }, (_, i) => `pie\n  "slice": ${i + 1}`)
+    let drawn = 0
+    const stop = watchEffect(() => {
+      drawn = texts.filter(text => diagramOf(text)?.drawing).length
+    })
+
+    await vi.waitFor(() => expect(drawn).toBe(130), { timeout: 5000 })
+    // Each asked for again as each was settled: pushed out, one would be
+    // drawn again, and push out another.
+    await new Promise(resolve => setTimeout(resolve, 50))
+    expect(mermaid.render).toHaveBeenCalledTimes(130)
+    stop()
+  })
+
+  it('is not what nobody has asked for since, once there are a hundred', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+    for (let i = 0; i < 101; i++) await drawDiagram(`pie\n  "slice": ${i + 1}`)
+    expect(mermaid.render).toHaveBeenCalledTimes(101)
+
+    // The latest are still kept; the first went for them.
+    await drawDiagram('pie\n  "slice": 101')
+    expect(mermaid.render).toHaveBeenCalledTimes(101)
+    await drawDiagram('pie\n  "slice": 1')
+    expect(mermaid.render).toHaveBeenCalledTimes(102)
+  })
+})
+
+describe('a diagram that stopped the app', () => {
+  afterEach(() => localStorage.clear())
+
+  it('is not handed to Mermaid again', async () => {
+    const source = 'gantt\n  a : 2000-01-01, 90000000d'
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source))
+    const mark = [...new Uint8Array(digest).slice(0, 12)]
+      .map(byte => byte.toString(16).padStart(2, '0'))
+      .join('')
+    // What a window that died drawing it left behind.
+    localStorage.setItem('inksprite_diagram_drawing:a-dead-window', mark)
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+
+    expect(await drawDiagram(source)).toEqual({
+      error: 'This diagram isn’t drawn. Drawing it stopped the app before.',
+    })
+    expect(mermaid.render).not.toHaveBeenCalled()
+
+    expect((await drawDiagram('gantt\n  a : 2000-01-01, 9d')).drawing).toBeDefined()
   })
 })

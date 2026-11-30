@@ -1,6 +1,6 @@
 ---
 title: The Editor
-description: Write and format documents in inksprite's editor, with Markdown as you type, tables, links, pictures, formulas, find and replace, a search across the project, spelling and grammar, a plain text editor, and earlier versions to go back to.
+description: Write and format documents in inksprite's editor, with Markdown as you type, tables, links, pictures, formulas, diagrams, find and replace, a search across the project, spelling and grammar, a plain text editor, and earlier versions to go back to.
 ---
 
 import Screenshot from '../../components/Screenshot.astro';
@@ -201,6 +201,34 @@ A formula is TeX between dollars in the Markdown too, which other Markdown apps
 typeset, and in a [Google Doc](/google-docs/#sync-with-the-doc) the document is
 linked to.
 
+## Diagrams
+
+A diagram is written as text, in [Mermaid](https://mermaid.js.org/), and drawn
+where it stands: a flowchart, a sequence of messages, the states something
+goes through, a pie chart and more. Right-click and choose **Insert** ›
+**Diagram** for a small one to start from.
+
+<Screenshot name="editor-diagram" alt="A flowchart in a document, open, with the text it is drawn from under it" />
+
+Click a diagram to open it. Its text shows under the picture, and the picture
+is drawn again when you stop typing. Press <kbd>Esc</kbd> to close it, or click
+or arrow out of it. Text that can't be drawn stays open, with the line that's
+wrong named under it.
+
+- Right-click a diagram for **Edit diagram**, **Delete diagram** and **Copy as
+  picture**, which copies it as an image for another app. **Copy** copies the
+  diagram itself, to paste into another document.
+- <kbd>Backspace</kbd> on the line after a diagram selects it, and again
+  deletes it.
+- A diagram is drawn in the app's theme, light or dark. It prints, and goes
+  into a PDF, as its picture.
+- Ask the model for a diagram and it's drawn in the chat too, once the model
+  has finished writing it. The model reads a diagram as its text, so it can
+  change one you made.
+
+In the Markdown a diagram is a code block whose language is `mermaid`, which
+GitHub and other Markdown apps draw too.
+
 ## Find and replace
 
 With the caret in a document, press <kbd>⌘</kbd> <kbd>F</kbd>
@@ -252,14 +280,14 @@ Right-click in a document for:
   in one: see [Comments](/comments/).
 - **Insert**: a **Picture…** from your computer, at the caret; a **Table**,
   a **Horizontal rule** or a **Code block**, which take an empty line's place,
-  or go after the paragraph you're in; or a **Formula**: see
-  [Formulas](#formulas).
+  or go after the paragraph you're in; a **Formula**: see
+  [Formulas](#formulas); or a **Diagram**: see [Diagrams](#diagrams).
 - **Table**, in a table.
 
 On a misspelled word, its corrections come first: see
-[Spelling and grammar](#spelling-and-grammar). On a picture, its own items
-come first: see [Pictures](#pictures). The menu key opens the menu at
-the caret.
+[Spelling and grammar](#spelling-and-grammar). On a picture or a diagram, its
+own items come first: see [Pictures](#pictures) and [Diagrams](#diagrams). The
+menu key opens the menu at the caret.
 
 The first time you paste from the menu, your browser may ask to let inksprite
 see what you copied. Safari asks every time. Shift-right-click opens your
