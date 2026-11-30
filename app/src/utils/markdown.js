@@ -154,6 +154,18 @@ const reader = new Marked({
   renderer: {
     html: ({ text }) => escapeHtml(text),
 
+    // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
+    // takes itself to be inside the tag, and marks the text that follows as
+    // HTML already, to be written out as it stands. Here that tag was
+    // escaped like any other, so nothing is inside it; and a tag left
+    // unclosed after one, which is no tag to marked but only text, would go
+    // into the page live, the paragraph's own end closing it. No text a
+    // message holds is HTML already.
+    text(token) {
+      if ('escaped' in token) token.escaped = false
+      return false
+    },
+
     // A diagram, once it is all there and has been drawn. Nothing of its
     // text goes into the page: only the picture's address and its size.
     code(token) {

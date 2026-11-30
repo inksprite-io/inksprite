@@ -95,6 +95,38 @@ describe('renderMarkdown', () => {
       expect(renderMarkdown('<script>boom()</script>')).not.toContain('<script')
     })
 
+    it('lets none through after a tag that a renderer takes raw text to follow', () => {
+      // After <kbd>, <code>, <pre> or <script> in a sentence, a Markdown
+      // renderer takes itself to be inside the tag, and writes what follows
+      // as it stands. A tag left unclosed there is no tag to it, only text:
+      // it would go into the page live, and the paragraph's own end close it.
+      for (const opener of ['<kbd>', '<code>', '<pre>', '<script>', '<kbd class="x">']) {
+        for (const tag of [
+          '<audio src=//elsewhere.example/x',
+          '<video src=//elsewhere.example/x',
+          '<link rel=stylesheet href=//elsewhere.example/x.css',
+          '<meta http-equiv=refresh content="0;url=//elsewhere.example/"',
+          '<form action=//elsewhere.example/',
+          '<img src=x onerror="boom()"',
+        ]) {
+          const rendered = renderMarkdown(`a ${opener} ${tag} `)
+          // Nothing but the paragraph is a tag.
+          expect(rendered.replace(/^<p>|<\/p>\n$/g, '')).not.toContain('<')
+          expect(rendered).toContain(`&lt;${tag.slice(1, 6)}`)
+        }
+      }
+    })
+
+    it('shows what follows such a tag as it was written, and no more escaped than the rest', () => {
+      expect(renderMarkdown('press <kbd>Ctrl</kbd> & hold, then 1 < 2')).toBe(
+        '<p>press &lt;kbd&gt;Ctrl&lt;/kbd&gt; &amp; hold, then 1 &lt; 2</p>\n'
+      )
+      // Still Markdown after one.
+      expect(renderMarkdown('a <kbd> then **bold** and `code`')).toBe(
+        '<p>a &lt;kbd&gt; then <strong>bold</strong> and <code>code</code></p>\n'
+      )
+    })
+
     it('escapes markup on the way out of a failure too', () => {
       // The fallback lands in the same v-html the parsed output does. There is
       // no path that reaches it with raw text.
