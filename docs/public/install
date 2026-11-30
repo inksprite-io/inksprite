@@ -216,7 +216,7 @@ mac() {
   ours_on_a_mac "$work/app/inksprite.app" || fail "$name isn't signed as ours, so nothing was installed."
   rm -rf "$dest/inksprite.app"
   mv "$work/app/inksprite.app" "$dest/"
-  say "inksprite $version is in $dest. Open it from there, or from Spotlight."
+  say "Done. inksprite is now installed in $dest."
 }
 
 # Whether this Linux is Debian's or Ubuntu's family, by what it says of itself.
@@ -319,7 +319,7 @@ linux() {
     if grep -q '^Exec=.*\.AppImage' "$data/applications/inksprite.desktop" 2>/dev/null; then
       rm -f "$data/applications/inksprite.desktop" "$data"/icons/hicolor/*/apps/inksprite.png
     fi
-    say "inksprite $version is installed. Open it from your launcher."
+    say "Done. inksprite is now installed."
     return
   fi
 
@@ -332,7 +332,7 @@ linux() {
   chmod 755 "$work/$name"
   mv -f "$work/$name" "$file"
   settle_appimage
-  say "inksprite $version is in $file, and in your launcher."
+  say "Done. inksprite is now installed in $(dirname "$file")."
 }
 
 main() {
