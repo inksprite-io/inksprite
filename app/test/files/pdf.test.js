@@ -1,10 +1,12 @@
-/* global TextEncoder */
+/* global AbortController, TextEncoder */
 import { describe, it, expect, vi } from 'vitest'
 import {
   MOST_BOOKMARKS,
+  bookmarksOf,
   extractPdf,
   imageDecoderAllowed,
   joinPages,
+  loadPdfjs,
   openPdf,
   outlineOf,
   pageMarker,
@@ -262,6 +264,86 @@ describe('outlineOf', () => {
   })
 })
 
+describe('bookmarksOf', () => {
+  /** Every document pdf.js opens is of one kind: its way of reading an outline, stood in for. */
+  const outlineThat = async answer => {
+    const opened = await openPdf(nestedOutlinePdf(1))
+    const spy = vi.spyOn(Object.getPrototypeOf(opened.document), 'getOutline')
+    spy.mockImplementation(answer)
+    await opened.close()
+    return spy
+  }
+
+  /** The workers pdf.js is given, ended or not. */
+  const workers = async () => {
+    const { PDFWorker } = await loadPdfjs()
+    return vi.spyOn(PDFWorker.prototype, 'destroy')
+  }
+
+  it('reads a file’s bookmarks, by a worker of its own that is ended after', async () => {
+    const ended = await workers()
+
+    expect(await bookmarksOf(nestedOutlinePdf(2))).toEqual([
+      { title: 'Level 1', level: 1, page: 1, top: null },
+      { title: 'Level 2', level: 2, page: 1, top: null },
+    ])
+    expect(ended).toHaveBeenCalledTimes(1)
+    ended.mockRestore()
+  })
+
+  // pdf.js reads an outline whole before any of it can be bounded here, and
+  // a file can make that the work of minutes; one nested too deep it never
+  // answers for at all. This stands in for both.
+  it('has none for an outline that isn’t read in time, and ends the worker reading it', async () => {
+    const never = await outlineThat(() => new Promise(() => {}))
+    const ended = await workers()
+    const started = Date.now()
+    try {
+      expect(await bookmarksOf(nestedOutlinePdf(2), { wait: 60 })).toEqual([])
+      expect(never).toHaveBeenCalled()
+      expect(Date.now() - started).toBeLessThan(2000)
+      expect(ended).toHaveBeenCalledTimes(1)
+    } finally {
+      never.mockRestore()
+      ended.mockRestore()
+    }
+  })
+
+  it('stops, with none, when whoever asked is gone', async () => {
+    const never = await outlineThat(() => new Promise(() => {}))
+    const ended = await workers()
+    const leaving = new AbortController()
+    try {
+      const reading = bookmarksOf(nestedOutlinePdf(2), { wait: 60_000, signal: leaving.signal })
+      setTimeout(() => leaving.abort(), 40)
+
+      expect(await reading).toEqual([])
+      expect(ended).toHaveBeenCalledTimes(1)
+
+      // And reads nothing for someone gone before it began.
+      ended.mockClear()
+      never.mockClear()
+      expect(await bookmarksOf(nestedOutlinePdf(2), { signal: leaving.signal })).toEqual([])
+      expect(never).not.toHaveBeenCalled()
+      expect(ended).not.toHaveBeenCalled()
+    } finally {
+      never.mockRestore()
+      ended.mockRestore()
+    }
+  })
+
+  it('has none for a file that is no PDF, or whose outline can’t be read', async () => {
+    expect(await bookmarksOf(new TextEncoder().encode('not a PDF at all'))).toEqual([])
+
+    const broken = await outlineThat(() => Promise.reject(new Error('damaged')))
+    try {
+      expect(await bookmarksOf(nestedOutlinePdf(2))).toEqual([])
+    } finally {
+      broken.mockRestore()
+    }
+  })
+})
+
 describe('readPdfLayout', () => {
   it('reads a file’s bookmarks with its pages', async () => {
     const layout = await readPdfLayout(nestedOutlinePdf(3))
@@ -274,8 +356,6 @@ describe('readPdfLayout', () => {
     ])
   })
 
-  // pdf.js never answers for an outline nested past what it can hand over:
-  // neither the outline nor an error. This one stands in for that.
   it('doesn’t wait for ever on an outline pdf.js never answers for', async () => {
     // Every document pdf.js opens is of one kind, which is asked for its outline.
     const opened = await openPdf(nestedOutlinePdf(1))
@@ -293,5 +373,14 @@ describe('readPdfLayout', () => {
     } finally {
       outline.mockRestore()
     }
+  })
+
+  it('leaves the bytes it was given to pdf.js, and reads the outline from its own', async () => {
+    // pdf.js takes what it is handed. Read twice from one buffer, the second
+    // reading would have nothing: the outline has to come from a copy.
+    const layout = await readPdfLayout(nestedOutlinePdf(2).buffer)
+
+    expect(layout.pages).toHaveLength(1)
+    expect(layout.outline).toHaveLength(2)
   })
 })

@@ -40,10 +40,21 @@ const Panel = {
   </div>`,
 }
 
-const mountContents = (documentId = 'doc_1') =>
-  mount(Panel, { props: { documentId }, attachTo: document.body })
+/** The panel the list scrolls in, as far as the list's own business goes. */
+const ScrollPanel = {
+  template: '<div><div class="p-scrollpanel-content"><slot /></div></div>',
+}
 
-const list = wrapper => wrapper.find('[data-contents] > div:last-child')
+const mountContents = (documentId = 'doc_1') =>
+  mount(Panel, {
+    props: { documentId },
+    attachTo: document.body,
+    global: { stubs: { ScrollPanel } },
+  })
+
+const list = wrapper => wrapper.find('[data-contents-list]')
+/** What scrolls in it. */
+const scrolling = wrapper => list(wrapper).find('.p-scrollpanel-content').element
 const rows = wrapper => wrapper.findAll('[data-contents-entry]')
 const heightOf = wrapper => list(wrapper).element.style.height
 
@@ -67,7 +78,8 @@ describe('DocumentContents', () => {
       configurable: true,
       get() {
         if (this.hasAttribute('data-panel')) return 600
-        return Number.parseInt(this.style.height, 10) || 0
+        const sized = this.classList.contains('p-scrollpanel-content') ? this.parentElement : this
+        return Number.parseInt(sized.style.height, 10) || 0
       },
     })
     Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
@@ -233,7 +245,7 @@ describe('DocumentContents', () => {
     }
     const wrapper = mountContents()
     await nextTick()
-    const scroller = list(wrapper).element
+    const scroller = scrolling(wrapper)
 
     // Down past the foot of the list: brought up, with two entries showing after it.
     contents.places = { doc_1: 20 }
@@ -252,5 +264,89 @@ describe('DocumentContents', () => {
     await nextTick()
     await nextTick()
     expect(scroller.scrollTop).toBe(4 * 28 - 56)
+  })
+
+  it('stays where it is for an entry clicked in it, which was in sight to be clicked', async () => {
+    contents.entries = {
+      doc_1: Array.from({ length: 30 }, (_, at) => ({ title: `Scene ${at}`, depth: 0 })),
+    }
+    goToEntry.mockImplementation((id, index) => (contents.places = { [id]: index }))
+    const wrapper = mountContents()
+    await nextTick()
+    const scroller = scrolling(wrapper)
+
+    // The last row showing, clicked: following it would move it from under the pointer.
+    await rows(wrapper)[8].trigger('click')
+    await nextTick()
+    await nextTick()
+    expect(contents.places.doc_1).toBe(8)
+    expect(scroller.scrollTop).toBe(0)
+
+    // The document scrolled on from there is followed as before.
+    contents.places = { doc_1: 20 }
+    await nextTick()
+    await nextTick()
+    expect(scroller.scrollTop).toBe(20 * 28 + 28 + 56 - 240)
+    goToEntry.mockReset()
+  })
+
+  it('is one stop for the Tab key: the entry the writer is in, or the first', async () => {
+    const wrapper = mountContents()
+    const stops = () => rows(wrapper).map(row => row.attributes('tabindex'))
+    expect(stops()).toEqual(['0', '-1', '-1', '-1', '-1'])
+
+    contents.places = { doc_1: 3 }
+    await nextTick()
+    expect(stops()).toEqual(['-1', '-1', '-1', '0', '-1'])
+  })
+
+  it('goes from entry to entry with the arrow keys, and to the first and the last', async () => {
+    const wrapper = mountContents()
+    const focused = () => document.activeElement?.getAttribute('data-contents-entry')
+    rows(wrapper)[1].element.focus()
+
+    await rows(wrapper)[1].trigger('keydown', { key: 'ArrowDown' })
+    expect(focused()).toBe('2')
+    await rows(wrapper)[2].trigger('keydown', { key: 'ArrowUp' })
+    await rows(wrapper)[1].trigger('keydown', { key: 'ArrowUp' })
+    expect(focused()).toBe('0')
+    // No further than the ends.
+    await rows(wrapper)[0].trigger('keydown', { key: 'ArrowUp' })
+    expect(focused()).toBe('0')
+    await rows(wrapper)[0].trigger('keydown', { key: 'End' })
+    expect(focused()).toBe('4')
+    await rows(wrapper)[4].trigger('keydown', { key: 'ArrowDown' })
+    expect(focused()).toBe('4')
+    await rows(wrapper)[4].trigger('keydown', { key: 'Home' })
+    expect(focused()).toBe('0')
+
+    // Any other key is the button's own, or the page's.
+    const typed = await rows(wrapper)[0].trigger('keydown', { key: 'a' })
+    expect(typed).toBeUndefined()
+    expect(goToEntry).not.toHaveBeenCalled()
+  })
+
+  it('says the whole of a title cut short, on hovering over it, and nothing over one that fits', async () => {
+    const wrapper = mountContents()
+    const title = rows(wrapper)[1].find('span')
+    const widths = { scrollWidth: 300, clientWidth: 120 }
+    Object.defineProperty(title.element, 'scrollWidth', { get: () => widths.scrollWidth })
+    Object.defineProperty(title.element, 'clientWidth', { get: () => widths.clientWidth })
+
+    await title.trigger('mouseenter')
+    expect(title.attributes('title')).toBe('Getting in')
+
+    widths.scrollWidth = 100
+    await title.trigger('mouseenter')
+    expect(title.attributes('title')).toBeUndefined()
+  })
+
+  it('has rows the height of the outline’s: taller on a phone, where the outline’s are', () => {
+    const wrapper = mountContents()
+    // Looked at in a phone's width: the outline's rows are 40 pixels there,
+    // with a menu button each, and 28 beside the editor.
+    for (const row of rows(wrapper)) {
+      expect(row.classes()).toEqual(expect.arrayContaining(['py-1', 'max-md:py-2.5']))
+    }
   })
 })

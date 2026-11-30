@@ -243,9 +243,9 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
       expect(await exists(join(home, 'Applications'))).toBe(false)
     }
 
-    it('installs nothing the release has no signature for', async () => {
+    it('installs nothing whose signature it can’t get', async () => {
       files.delete(`${BUILD}.sig`)
-      await refused(`The release has no signature for ${BUILD}, so nothing was installed.`)
+      await refused(`The signature for ${BUILD} couldn't be downloaded, so nothing was installed.`)
     })
 
     it('installs nothing signed with a key that isn’t ours', async () => {
@@ -266,7 +266,7 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
       const changed = Buffer.from(`${APPIMAGE}# changed\n`)
       files.set(BUILD, changed)
       files.set(UPDATE, updateFile(BUILD, changed))
-      await refused(`${BUILD} isn't the file its signature is of, so nothing was installed.`)
+      await refused(`${BUILD} doesn't match its signature, so nothing was installed.`)
     })
 
     it('installs nothing from an old build of ours served as the new one', async () => {
@@ -274,14 +274,14 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
       files.set(BUILD, old)
       files.set(UPDATE, updateFile(BUILD, old))
       files.set(`${BUILD}.sig`, await signatureOf(BUILD, old, { version: '0.1.0' }))
-      await refused(`${BUILD}'s signature is of another build, so nothing was installed.`)
+      await refused(`${BUILD}'s signature is for another build, so nothing was installed.`)
     })
 
     it('installs nothing from another computer’s build served under this one’s name', async () => {
       const other = 'inksprite-0.2.0-linux-other.AppImage'
       const bytes = Buffer.from(APPIMAGE)
       files.set(`${BUILD}.sig`, await signatureOf(other, bytes))
-      await refused(`${BUILD}'s signature is of another build, so nothing was installed.`)
+      await refused(`${BUILD}'s signature is for another build, so nothing was installed.`)
     })
 
     it('installs nothing once what a signature says is changed', async () => {
@@ -307,6 +307,50 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
       const { code, stderr } = await install(['--appimage'], { INKSPRITE_KEYS: '' })
       expect(code).toBe(1)
       expect(stderr).toContain("isn't signed as ours")
+    })
+  })
+
+  describe('a build’s name, which is the release’s word', () => {
+    const ENDING = `-linux-${IMAGE}.AppImage`
+
+    it('is refused before anything is downloaded, where no build of ours is named so', async () => {
+      const planted = join(tmpdir(), `planted-${process.pid}${ENDING}`)
+      for (const name of [
+        // Out of the folder the script works in.
+        `../planted-${process.pid}${ENDING}`,
+        `/tmp/planted-${process.pid}${ENDING}`,
+        // Two addresses to curl, and a different one for the signature.
+        `inksprite-{a,b}${ENDING}`,
+        `inksprite#${ENDING}`,
+        `inksprite?x=${ENDING}`,
+        // Written to the terminal as it stands.
+        `inksprite\u001b[2J${ENDING}`,
+        `inksprite$(id)${ENDING}`,
+        `.hidden${ENDING}`,
+      ]) {
+        const bytes = Buffer.from(APPIMAGE)
+        files.clear()
+        files.set(UPDATE, updateFile(name, bytes))
+        files.set(name, bytes)
+        files.set(name.replace('../', ''), bytes)
+        const { code, stdout, stderr } = await install(['--appimage'])
+
+        expect(code, name).toBe(1)
+        expect(stderr, name).toContain(
+          'The release names a build in a way no build of ours is named, so nothing was installed.'
+        )
+        // Not the name itself, which could say anything to a terminal.
+        expect(stdout + stderr, name).not.toContain('planted')
+        expect(stdout, name).not.toContain('Downloading')
+        expect(await exists(planted), name).toBe(false)
+        expect(await exists(join(home, 'Applications')), name).toBe(false)
+      }
+    })
+
+    it('is taken as every build of ours is named', async () => {
+      const { code, stdout } = await install(['--appimage'])
+      expect(code).toBe(0)
+      expect(stdout).toContain(`Downloading ${BUILD}...`)
     })
   })
 
@@ -348,13 +392,19 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
  *
  * @param {string} folder
  * @param {number} codesign - codesign's exit status
+ * @param {string} [unpacked] - What ditto does with the folder it unpacks
+ *   into (`$4`): an app, unless a test says otherwise
  */
-async function macTools(folder, codesign) {
+async function macTools(
+  folder,
+  codesign,
+  unpacked = 'mkdir -p "$4/inksprite.app" && echo new > "$4/inksprite.app/version"'
+) {
   const tools = {
     uname: 'case "$1" in -s) echo Darwin ;; -m) echo arm64 ;; esac',
     sysctl: 'echo 0',
     pgrep: 'exit 1',
-    ditto: 'mkdir -p "$4/inksprite.app" && echo new > "$4/inksprite.app/version"',
+    ditto: unpacked,
     codesign: `printf '%s\\n' "$@" > "${folder}/asked"; exit ${codesign}`,
   }
   await mkdir(folder, { recursive: true })
@@ -400,6 +450,31 @@ describe.runIf(process.platform === 'linux')('the install script, on a Mac', () 
       expect(stderr).toContain(`${ZIP} isn't signed as ours, so nothing was installed.`)
       expect(await readFile(join(installed, 'version'), 'utf8')).toBe('old\n')
     }
+  })
+})
+
+describe.runIf(process.platform === 'linux')('the install script, on a Mac, and a link', () => {
+  const ZIP = 'inksprite-0.2.0-mac-arm64.zip'
+
+  it('takes no link for the app, though what it leads to is ours', async () => {
+    files.set(ZIP, Buffer.from('a zip'))
+    files.set('latest-mac.yml', updateFile(ZIP, Buffer.from('a zip')))
+    // The app that is installed, which is ours, and codesign would say so.
+    const installed = join(home, 'Applications/inksprite.app')
+    await mkdir(installed, { recursive: true })
+    await writeFile(join(installed, 'version'), 'old\n')
+    // A zip that unpacks to a link to it where the app should be.
+    await macTools(join(root, 'mac'), 0, `mkdir -p "$4" && ln -s "${installed}" "$4/inksprite.app"`)
+
+    const { code, stderr } = await install([], {
+      PATH: `${join(root, 'mac')}:${process.env.PATH}`,
+    })
+
+    expect(code).toBe(1)
+    expect(stderr).toContain(`${ZIP} isn't signed as ours, so nothing was installed.`)
+    // codesign was never asked about it, and the app that was there still is.
+    expect(await exists(join(root, 'mac/asked'))).toBe(false)
+    expect(await readFile(join(installed, 'version'), 'utf8')).toBe('old\n')
   })
 })
 

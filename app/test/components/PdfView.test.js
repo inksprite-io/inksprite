@@ -42,8 +42,16 @@ let slow = false
 let outline = []
 let reading = Promise.resolve()
 
+/** What the bookmarks were read from, and the signal the reading was given. */
+const asked = {
+  bytes: /** @type {ArrayBuffer|null} */ (null),
+  signal: /** @type {AbortSignal|null} */ (null),
+}
+
 vi.mock('@/files/pdf.js', () => ({
-  outlineOf: async () => {
+  bookmarksOf: async (bytes, { signal }) => {
+    asked.bytes = bytes
+    asked.signal = signal
     await reading
     return outline
   },
@@ -230,6 +238,21 @@ describe('PdfView, the file’s bookmarks', () => {
 
     expect(wrapper.emitted('outline')).toEqual([[BOOKMARKS]])
     wrapper.unmount()
+  })
+
+  it('has them read from the file’s own bytes, apart from the pages, and stopped as it goes', async () => {
+    let finish
+    reading = new Promise(resolve => (finish = resolve))
+    const wrapper = mountView()
+    await settle()
+
+    // Read apart: whatever a file says of its bookmarks holds up no page.
+    expect(new TextDecoder().decode(asked.bytes)).toBe('%PDF')
+    expect(asked.signal.aborted).toBe(false)
+
+    wrapper.unmount()
+    expect(asked.signal.aborted).toBe(true)
+    finish()
   })
 
   it('shows the pages without waiting for the bookmarks', async () => {

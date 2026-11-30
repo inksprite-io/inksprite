@@ -19,19 +19,18 @@ export const INSTALL = 'curl -fsSL https://inksprite.io/install | sh';
  * @property {System} system
  * @property {Processor} processor
  * @property {string} kind - The kind of file: dmg, exe, deb or AppImage
- * @property {string} label - What the page calls it, beside its system's name
  */
 
 /** @type {Build[]} */
 export const BUILDS = [
-	{ file: 'inksprite-mac-arm64.dmg', system: 'mac', processor: 'arm64', kind: 'dmg', label: 'Apple silicon' },
-	{ file: 'inksprite-mac-x64.dmg', system: 'mac', processor: 'x64', kind: 'dmg', label: 'Intel' },
-	{ file: 'inksprite-win-x64.exe', system: 'windows', processor: 'x64', kind: 'exe', label: 'x64' },
-	{ file: 'inksprite-win-arm64.exe', system: 'windows', processor: 'arm64', kind: 'exe', label: 'ARM64' },
-	{ file: 'inksprite-linux-amd64.deb', system: 'linux', processor: 'x64', kind: 'deb', label: 'x64' },
-	{ file: 'inksprite-linux-arm64.deb', system: 'linux', processor: 'arm64', kind: 'deb', label: 'ARM64' },
-	{ file: 'inksprite-linux-x86_64.AppImage', system: 'linux', processor: 'x64', kind: 'AppImage', label: 'x64' },
-	{ file: 'inksprite-linux-arm64.AppImage', system: 'linux', processor: 'arm64', kind: 'AppImage', label: 'ARM64' },
+	{ file: 'inksprite-mac-arm64.dmg', system: 'mac', processor: 'arm64', kind: 'dmg' },
+	{ file: 'inksprite-mac-x64.dmg', system: 'mac', processor: 'x64', kind: 'dmg' },
+	{ file: 'inksprite-win-x64.exe', system: 'windows', processor: 'x64', kind: 'exe' },
+	{ file: 'inksprite-win-arm64.exe', system: 'windows', processor: 'arm64', kind: 'exe' },
+	{ file: 'inksprite-linux-amd64.deb', system: 'linux', processor: 'x64', kind: 'deb' },
+	{ file: 'inksprite-linux-arm64.deb', system: 'linux', processor: 'arm64', kind: 'deb' },
+	{ file: 'inksprite-linux-x86_64.AppImage', system: 'linux', processor: 'x64', kind: 'AppImage' },
+	{ file: 'inksprite-linux-arm64.AppImage', system: 'linux', processor: 'arm64', kind: 'AppImage' },
 ];
 
 /** Each system's name on the page. */

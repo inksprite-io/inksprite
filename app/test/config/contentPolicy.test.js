@@ -28,6 +28,14 @@ describe('the page’s content security policy', () => {
     expect(policy()['media-src']).toEqual(["'self'", 'data:', 'blob:'])
   })
 
+  it('loads fonts and stylesheets only from the app', () => {
+    // What styles that got into the page would ask for: a font from anywhere
+    // is a request, and can be asked for a letter at a time.
+    expect(policy()['font-src']).toEqual(["'self'", 'data:', 'blob:'])
+    // Styles written in the page are how the app and its components work.
+    expect(policy()['style-src']).toEqual(["'self'", "'unsafe-inline'"])
+  })
+
   it('frames nothing but a terminal', () => {
     expect(policy()['frame-src']).toEqual(['terminal:'])
   })

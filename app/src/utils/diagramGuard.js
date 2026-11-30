@@ -34,7 +34,8 @@ const REFUSED = 'inksprite_diagrams_refused'
 const MOST = 50
 
 /** What is said of a diagram that is not drawn again. */
-export const STOPPED = 'This diagram isn’t drawn. Drawing it stopped the app before.'
+export const STOPPED =
+  'This diagram isn’t drawn, because drawing it stopped the app before. Change its text to try again.'
 
 /** This window's lock, once it is held. @type {string|null} */
 let mine = null

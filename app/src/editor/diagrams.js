@@ -13,7 +13,9 @@
  * caret in it, it is open: the picture, and its text under it, drawn again a
  * moment after the typing stops. A click on the picture opens it; so does an
  * arrow key from the line beside it, and Enter on one that is selected.
- * Escape shuts it and leaves it selected, and so does moving out of it.
+ * Escape shuts it with the caret in the text after it, as it leaves a
+ * formula: selected, the next letter typed would take the diagram's place.
+ * One with no text after it gets a paragraph there to go on in.
  *
  * Backspace from the line after a diagram, or Delete from the line before,
  * selects it, and the same key again deletes it: joined as two blocks of
@@ -27,7 +29,7 @@
  */
 
 /* global Element, Node */
-import { NodeSelection, Plugin, PluginKey, TextSelection } from 'prosemirror-state'
+import { NodeSelection, Plugin, PluginKey, Selection, TextSelection } from 'prosemirror-state'
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { Fragment } from 'prosemirror-model'
 import { watch } from 'vue'
@@ -338,6 +340,25 @@ const ARROWS = /** @type {const} */ ({
 })
 
 /**
+ * The caret in the text after a diagram, as a formula leaves it on Escape.
+ * With nothing after it, or another diagram, whose text is out of sight,
+ * there is a paragraph made to go on in.
+ *
+ * @param {EditorState} state
+ * @param {number} after - Where the diagram ends
+ * @returns {import('prosemirror-state').Transaction}
+ */
+function caretAfter(state, after) {
+  const tr = state.tr
+  const $after = state.doc.resolve(after)
+  const next = $after.nodeAfter
+  const found = next && !isDiagramNode(next) ? Selection.findFrom($after, 1, true) : null
+  if (found) return tr.setSelection(found)
+  tr.insert(after, schema.nodes.paragraph.create())
+  return tr.setSelection(TextSelection.create(tr.doc, after + 1))
+}
+
+/**
  * What a key does to a diagram, as a transaction, or null where it does
  * nothing to one.
  *
@@ -361,7 +382,7 @@ function keyed(view, event) {
 
   if (event.key === 'Escape') {
     const open = openDiagram(state)
-    return open ? state.tr.setSelection(NodeSelection.create(state.doc, open.from)) : null
+    return open ? caretAfter(state, open.to) : null
   }
   if (event.key === 'Enter') {
     if (!(selection instanceof NodeSelection) || !isDiagramNode(selection.node)) return null

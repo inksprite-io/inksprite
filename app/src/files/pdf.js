@@ -301,11 +301,13 @@ const MOST_LOOKED_AT = 4 * MOST_BOOKMARKS
 const MOST_TITLE = 200
 
 /**
- * How long a conversion waits for a PDF's outline, in milliseconds. pdf.js
- * never answers for one nested past what it can hand over, neither with the
- * outline nor with an error.
+ * How long a PDF's outline is waited for, in milliseconds: a few times what
+ * a long one takes. pdf.js reads the whole of it before any of it is ours to
+ * bound, and a file can make that the work of minutes and of gigabytes; and
+ * one nested past what pdf.js can hand over it never answers for at all,
+ * with the outline or with an error.
  */
-const OUTLINE_WAIT = 10_000
+const OUTLINE_WAIT = 3000
 
 /**
  * A bookmark's title as it is kept: on one line, and no longer than a title
@@ -319,9 +321,15 @@ function titleOf(title) {
     .slice(0, 4 * MOST_TITLE)
     .replace(/\s+/g, ' ')
     .trim()
-  if (words.length <= MOST_TITLE) return words
   const high = words.charCodeAt(MOST_TITLE - 1)
-  return words.slice(0, high >= 0xd800 && high <= 0xdbff ? MOST_TITLE - 1 : MOST_TITLE)
+  const cut =
+    words.length <= MOST_TITLE
+      ? words
+      : words.slice(0, high >= 0xd800 && high <= 0xdbff ? MOST_TITLE - 1 : MOST_TITLE)
+  // Written out again, character by character: a piece cut from a string
+  // keeps the whole of it, and a megabyte of title would be held for each
+  // two hundred characters kept.
+  return Array.from(cut).join('')
 }
 
 /**
@@ -381,21 +389,56 @@ export async function outlineOf(pdf) {
 }
 
 /**
- * A promise's answer, or `instead` if it hasn't answered in time.
+ * A PDF's bookmarks, read apart from whatever else is reading the file: by
+ * a worker of their own, which is ended once they are read, when `wait` is
+ * up, or when whoever asked is gone. With no answer in time there are none.
  *
- * @template T
- * @param {Promise<T>} promise
- * @param {number} wait - In milliseconds
- * @param {T} instead
- * @returns {Promise<T>}
+ * Apart, because pdf.js reads an outline whole before any of it can be
+ * bounded here (`outlineOf`). A megabyte of a file can say a title that
+ * long two thousand times over, which is two gigabytes made in the page's
+ * own process; and a slow outline holds up the pages drawn by the same
+ * worker. A worker asked to stop in the middle of one doesn't hear it, so
+ * this one is ended, not asked.
+ *
+ * @param {ArrayBuffer|Uint8Array} data - The file. pdf.js takes it: it is no
+ *   good to the caller after
+ * @param {object} [options]
+ * @param {number} [options.wait] - How long to wait, in milliseconds
+ * @param {AbortSignal} [options.signal] - Aborted when nobody wants them any more
+ * @returns {Promise<Bookmark[]>}
  */
-function within(promise, wait, instead) {
-  /** @type {ReturnType<typeof setTimeout>} */
-  let timer
-  const late = new Promise(resolve => {
-    timer = setTimeout(() => resolve(instead), wait)
+export async function bookmarksOf(data, { wait = OUTLINE_WAIT, signal } = {}) {
+  const lib = await loadPdfjs()
+  if (signal?.aborted) return []
+  const worker = new lib.PDFWorker()
+  const task = lib.getDocument({
+    data: data instanceof Uint8Array ? data : new Uint8Array(data),
+    worker,
+    disableFontFace: true,
+    isImageDecoderSupported: imageDecoderAllowed(),
+    verbosity: lib.VerbosityLevel.ERRORS,
   })
-  return Promise.race([promise, late]).finally(() => clearTimeout(timer))
+  /** @type {() => void} */
+  let settle = () => {}
+  /** @type {Promise<Bookmark[]>} */
+  const over = new Promise(resolve => {
+    const none = () => resolve([])
+    const timer = setTimeout(none, wait)
+    signal?.addEventListener('abort', none, { once: true })
+    settle = () => {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', none)
+    }
+  })
+  // A file that can't be opened has no bookmarks; whoever shows it says so.
+  const read = task.promise.then(outlineOf).catch(() => [])
+  try {
+    return await Promise.race([read, over])
+  } finally {
+    settle()
+    worker.destroy()
+    task.destroy().catch(() => {})
+  }
 }
 
 /** A font's name that says it is a bold face. */
@@ -442,10 +485,13 @@ async function boldFonts(page, content) {
  * @throws {Error} When the file is not a PDF pdf.js can open
  */
 export async function readPdfLayout(data, { outlineWait = OUTLINE_WAIT } = {}) {
-  const { document: pdf, close } = await openPdf(data)
+  const bytes = data instanceof Uint8Array ? data : new Uint8Array(data)
+  // pdf.js takes the bytes it is given: these are for the outline's own reading.
+  const again = bytes.slice()
+  /** @type {PdfLayout['pages']} */
+  const pages = []
+  const { document: pdf, close } = await openPdf(bytes)
   try {
-    /** @type {PdfLayout['pages']} */
-    const pages = []
     for (let number = 1; number <= pdf.numPages; number++) {
       const page = await pdf.getPage(number)
       const content = await page.getTextContent()
@@ -457,10 +503,10 @@ export async function readPdfLayout(data, { outlineWait = OUTLINE_WAIT } = {}) {
       })
       page.cleanup()
     }
-    // A conversion waits on this, so not for ever: with no answer the file
-    // is read as one with no bookmarks.
-    return { pages, outline: await within(outlineOf(pdf), outlineWait, []) }
   } finally {
     await close()
   }
+  // A conversion waits on this, so not for ever: with no answer in time the
+  // file is read as one with no bookmarks.
+  return { pages, outline: await bookmarksOf(again, { wait: outlineWait }) }
 }

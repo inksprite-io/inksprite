@@ -21,7 +21,7 @@
     <h2 class="flex-none">
       <button
         type="button"
-        class="w-full h-8 flex items-center gap-1 pl-3 pr-2 text-left select-none cursor-pointer"
+        class="w-full h-8 flex items-center gap-1 pl-3 pr-2 text-left select-none cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
         :aria-expanded="!folded"
         data-action="fold-contents"
         @click="fold(!folded)"
@@ -37,35 +37,43 @@
         <span class="flex-1 min-w-0 truncate text-sm font-semibold">Contents</span>
       </button>
     </h2>
-    <div
+    <!-- Scrolled as the outline over it is. One stop for the Tab key, as the
+         outline is, and the arrow keys from entry to entry: a long document
+         would otherwise be a stop a heading on the way to the editor. -->
+    <ScrollPanel
       v-if="!folded"
       ref="list"
-      class="relative flex-none overflow-y-auto overflow-x-hidden px-2 pb-2"
+      class="flex-none overflow-auto overflow-x-hidden"
       :style="{ height: `${listHeight}px` }"
+      data-contents-list
     >
-      <button
-        v-for="(entry, index) in entries"
-        :key="index"
-        type="button"
-        class="w-full flex items-center py-1 max-md:py-2.5 pr-1 rounded text-left text-sm cursor-pointer select-none hover:bg-surface-200 dark:hover:bg-surface-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
-        :class="
-          index === place
-            ? 'text-primary-600 dark:text-primary-400'
-            : 'text-surface-700 dark:text-surface-200'
-        "
-        :style="{ paddingLeft: `${entry.depth * 12 + 24}px` }"
-        :aria-current="index === place ? 'location' : undefined"
-        :data-contents-entry="index"
-        @click="goTo(index)"
-      >
-        <span class="min-w-0 truncate">{{ entry.title }}</span>
-      </button>
-    </div>
+      <div class="px-2 pb-2" @keydown="onKeys">
+        <button
+          v-for="(entry, index) in entries"
+          :key="index"
+          type="button"
+          class="w-full flex items-center py-1 max-md:py-2.5 pr-1 rounded text-left text-sm cursor-pointer select-none hover:bg-surface-200 dark:hover:bg-surface-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
+          :class="
+            index === place
+              ? 'text-primary-600 dark:text-primary-400'
+              : 'text-surface-700 dark:text-surface-200'
+          "
+          :style="{ paddingLeft: `${entry.depth * 12 + 24}px` }"
+          :tabindex="index === stop ? 0 : -1"
+          :aria-current="index === place ? 'location' : undefined"
+          :data-contents-entry="index"
+          @click="goTo(index)"
+        >
+          <span class="min-w-0 truncate" @mouseenter="hint">{{ entry.title }}</span>
+        </button>
+      </div>
+    </ScrollPanel>
   </nav>
 </template>
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ScrollPanel from 'primevue/scrollpanel'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { goToEntry, useContents } from '@/composables/useContents.js'
 
@@ -118,8 +126,43 @@ const fold = to => setState('ui.contentsFolded', to)
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const section = ref(null)
-/** @type {import('vue').Ref<HTMLElement|null>} */
+/** The list's panel. @type {import('vue').Ref<{ $el: HTMLElement }|null>} */
 const list = ref(null)
+
+/** What scrolls in the list's panel. @returns {HTMLElement|null} */
+const scroller = () => list.value?.$el?.querySelector('.p-scrollpanel-content') ?? null
+
+/** The entry the Tab key comes to: the one the writer is in, or the first. */
+const stop = computed(() => (place.value >= 0 ? place.value : 0))
+
+/**
+ * From entry to entry with the arrow keys, and to the first and the last.
+ *
+ * @param {KeyboardEvent} event
+ */
+const onKeys = event => {
+  const rows = /** @type {HTMLElement[]} */ ([
+    .../** @type {HTMLElement} */ (event.currentTarget).querySelectorAll('[data-contents-entry]'),
+  ])
+  const at = rows.indexOf(/** @type {HTMLElement} */ (event.target))
+  const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key]
+  if (at < 0 || to === undefined) return
+  event.preventDefault()
+  // Past either end there is no entry, and the one in hand keeps the focus.
+  rows[to]?.focus()
+}
+
+/**
+ * The whole of a title cut short, on hovering over it, as a row of the
+ * outline has it.
+ *
+ * @param {MouseEvent} event
+ */
+const hint = event => {
+  const title = /** @type {HTMLElement} */ (event.currentTarget)
+  if (title.scrollWidth > title.clientWidth) title.title = title.textContent ?? ''
+  else title.removeAttribute('title')
+}
 
 /**
  * A share of the panel within what the list can be given.
@@ -171,7 +214,7 @@ const startDrag = event => {
   event.preventDefault()
   edge.setPointerCapture(event.pointerId)
   // What is between the edge and the list: the divider and the heading.
-  const above = section.value.offsetHeight - list.value.offsetHeight
+  const above = section.value.offsetHeight - list.value.$el.offsetHeight
   // Where on the edge it was taken hold of, so that holding it moves nothing.
   const held = event.clientY - section.value.getBoundingClientRect().top
   /** @param {PointerEvent} moved */
@@ -199,25 +242,36 @@ const startDrag = event => {
  * @param {number} index
  */
 const goTo = index => {
+  clicked = index
   goToEntry(props.documentId, index)
   emit('open-document', props.documentId)
 }
 
+/**
+ * The entry just clicked, or -1. The list stays where it is for it: it was
+ * in sight to be clicked, and moving it would move the rows under the
+ * pointer.
+ */
+let clicked = -1
+
 // The entry the writer is in stays in sight as the document scrolls: a long
 // list follows it, keeping a couple of entries showing past it where it can.
 watch([place, folded, () => props.documentId], async () => {
+  const still = clicked === place.value
+  clicked = -1
+  if (still) return
   await nextTick()
-  const scroller = list.value
+  const panel = scroller()
   const row = /** @type {HTMLElement|null} */ (
-    scroller?.querySelector(`[data-contents-entry="${place.value}"]`)
+    panel?.querySelector(`[data-contents-entry="${place.value}"]`)
   )
-  if (!scroller || !row) return
-  const room = Math.min(row.offsetHeight * 2, (scroller.clientHeight - row.offsetHeight) / 2)
+  if (!panel || !row) return
+  const room = Math.min(row.offsetHeight * 2, (panel.clientHeight - row.offsetHeight) / 2)
   const top = row.offsetTop - room
   const bottom = row.offsetTop + row.offsetHeight + room
-  if (top < scroller.scrollTop) scroller.scrollTop = top
-  else if (bottom > scroller.scrollTop + scroller.clientHeight) {
-    scroller.scrollTop = bottom - scroller.clientHeight
+  if (top < panel.scrollTop) panel.scrollTop = top
+  else if (bottom > panel.scrollTop + panel.clientHeight) {
+    panel.scrollTop = bottom - panel.clientHeight
   }
 })
 </script>

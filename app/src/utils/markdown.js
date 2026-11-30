@@ -151,20 +151,26 @@ export function fenceShut(raw) {
 const reader = new Marked({
   breaks: true,
   extensions: math,
+
+  // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
+  // takes itself to be inside the tag, and marks the text that follows as
+  // HTML already, to be written out as it stands. Here that tag was
+  // escaped like any other, so nothing is inside it; and a tag left
+  // unclosed after one, which is no tag to marked but only text, would go
+  // into the page live, the paragraph's own end closing it. No text a
+  // message holds is HTML already.
+  //
+  // Said of the text as it was read, before anything is written. marked
+  // marks text of its own the same way as it writes: an item of a list
+  // whose items are parted by blank lines it makes into HTML and then hands
+  // to itself as text. That is HTML already, and unmarking it there showed
+  // the item's own tags as words.
+  walkTokens(token) {
+    if (token.type === 'text' && 'escaped' in token) token.escaped = false
+  },
+
   renderer: {
     html: ({ text }) => escapeHtml(text),
-
-    // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
-    // takes itself to be inside the tag, and marks the text that follows as
-    // HTML already, to be written out as it stands. Here that tag was
-    // escaped like any other, so nothing is inside it; and a tag left
-    // unclosed after one, which is no tag to marked but only text, would go
-    // into the page live, the paragraph's own end closing it. No text a
-    // message holds is HTML already.
-    text(token) {
-      if ('escaped' in token) token.escaped = false
-      return false
-    },
 
     // A diagram, once it is all there and has been drawn. Nothing of its
     // text goes into the page: only the picture's address and its size.

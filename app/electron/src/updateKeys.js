@@ -40,8 +40,8 @@ qfRM/POHKFpkL+IdhfKhsjRdUwEP+dCv4LPyv5LrUbgyd2KhR/GRQ/yuEA==
  *
  * `warn` for the first releases that checked, so that a mistake in the
  * check, on a system it was never run on, cost nobody their updates; `refuse`
- * since an update was seen to pass on Linux and on Windows (the user's runs
- * of v0.1.0-dev.33, 27 Nov 2026: the log said `signed as ours`).
+ * since an update was seen to pass on Linux and on Windows (our runs of
+ * v0.1.0-dev.33, 27 Nov 2026: the log said `signed as ours`).
  *
  * @type {'warn'|'refuse'}
  */

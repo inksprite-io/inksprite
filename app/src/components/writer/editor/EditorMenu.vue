@@ -220,7 +220,7 @@ const copyDiagram = async source => {
     toast.success('Copied', { duration: 2000 })
   } catch (error) {
     console.error('Failed to copy a diagram as a picture:', error)
-    toast.error('Could not copy the diagram. The browser did not allow it here.')
+    toast.error('The diagram couldn’t be copied.')
   }
 }
 

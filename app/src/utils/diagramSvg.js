@@ -170,6 +170,21 @@ function sizeOf(root) {
 }
 
 /**
+ * A drawing as XML reads it. Mermaid writes one for a page, which takes what
+ * XML doesn't: a link's address under a name it never says where to find
+ * (`xlink:href`, on a node made to be clicked), and a space by HTML's name
+ * for it. Read as it stands, a drawing with either is no drawing at all.
+ *
+ * @param {string} svg
+ * @returns {string}
+ */
+function asXml(svg) {
+  const spaced = svg.replaceAll('&nbsp;', '&#160;')
+  if (!spaced.includes('xlink:') || /<svg\b[^>]*\sxmlns:xlink=/.test(spaced)) return spaced
+  return spaced.replace(/<svg\b/, '<svg xmlns:xlink="http://www.w3.org/1999/xlink"')
+}
+
+/**
  * A drawing as Mermaid made it, finished to be shown as an image: its lines
  * parted under words, and its size written on it.
  *
@@ -178,7 +193,7 @@ function sizeOf(root) {
  *   what is no drawing, or has no size to be shown at
  */
 export function finishedDrawing(svg) {
-  const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
+  const drawing = new DOMParser().parseFromString(asXml(svg), 'image/svg+xml')
   const root = drawing.documentElement
   if (root.localName !== 'svg' || drawing.querySelector('parsererror')) return null
   const size = sizeOf(root)

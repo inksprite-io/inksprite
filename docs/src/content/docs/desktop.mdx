@@ -10,42 +10,67 @@ See [what only the desktop app does](#what-only-the-desktop-app-does).
 
 ## Install it
 
-Download it from the
-[latest release](https://github.com/inksprite-io/inksprite/releases/latest),
-under **Assets**.
+Get it from [inksprite.io/download](https://inksprite.io/download). The button
+there is for your computer, and every other build is under **Other
+platforms**.
 
 ### macOS
 
-Download the `.dmg` ending in `arm64` for a Mac with Apple silicon, or in `x64`
-for an Intel Mac. Open it and drag **inksprite** into **Applications**.
+Open the `.dmg` and drag **inksprite** into **Applications**. Opened from
+anywhere else, the app offers to move itself there.
+
+Safari and Firefox can't tell an Intel Mac from one with Apple silicon, so the
+button gives the Apple silicon build. For an Intel Mac, click **Intel Mac?**
+under it.
 
 ### Windows
 
-Download the `.exe` ending in `arm64` for an ARM PC, or in `x64` for any other,
-and run it. It installs for your account, without asking for an administrator.
+Run the installer. It installs for your account, without asking for an
+administrator.
 
 Windows may warn that it doesn't recognize the app. Click **More info**, then
 **Run anyway**.
 
+For an ARM PC, click **ARM PC?** under the button.
+
 ### Linux
 
-The AppImage and the `.deb` each come for most PCs (`x86_64` or `amd64` in the
-name) and for ARM computers (`arm64`).
+On Debian or Ubuntu, download the `.deb` and install it:
 
-Download the `.AppImage`, make it executable, and run it:
+```sh
+sudo apt install ./inksprite-*.deb
+```
+
+On any other distribution, download the AppImage, make it executable, and run
+it. It adds itself to your launcher the first time it starts.
 
 ```sh
 chmod +x inksprite-*.AppImage
 ./inksprite-*.AppImage
 ```
 
-Or, on Debian or Ubuntu, install the `.deb`:
+If the AppImage won't start on Ubuntu 24.04 or later, install the `.deb`.
+
+### From a terminal
+
+On a Mac or on Linux, one line installs inksprite, and updates it when you run
+it again:
 
 ```sh
-sudo apt install ./inksprite-*.deb
+curl -fsSL https://inksprite.io/install | sh
 ```
 
-If the AppImage won't start on Ubuntu 24.04 or later, install the `.deb`.
+It downloads the latest release, checks that it's signed by us, and puts the
+app in **Applications** on a Mac. On Debian and Ubuntu it installs the `.deb`
+with `apt`, which asks for your password. On any other Linux it puts the
+AppImage in `~/Applications` and adds it to your launcher. On Linux it needs
+`openssl`.
+
+To remove the app and keep your projects and settings:
+
+```sh
+curl -fsSL https://inksprite.io/install | sh -s -- --uninstall
+```
 
 ## Bring your work over
 

@@ -7,8 +7,8 @@
 # This file is the whole script, so it can be read before it's run. It
 # downloads the latest release from GitHub
 # (https://github.com/inksprite-io/inksprite/releases), checks each download
-# against the SHA-512 the release lists for it and that it's signed as ours,
-# and puts the app in place:
+# against the SHA-512 the release lists for it, checks that it's signed as
+# ours, and puts the app in place:
 #
 # - On a Mac, the app in /Applications, or in ~/Applications where
 #   /Applications can't be written to.
@@ -19,21 +19,26 @@
 #
 # The app updates itself from then on, and running this again updates it too.
 #
-# A release lists its own SHA-512s, so they say a download arrived whole and
-# not whose it is. What says it's ours is a signature nobody else can make:
-#
-# - On Linux, the one beside each build in its release, made as the release
-#   was built with a key kept there. openssl checks it against the public
-#   keys below, which are the ones the app checks its updates against.
-# - On a Mac, the app's own, which codesign checks is whole and was made
-#   with a certificate Apple gave our team.
-#
 #   --uninstall   removes the app, and leaves your projects and settings
 #   --appimage    on Linux, installs the AppImage even where apt is
 #
 # With curl, an option goes after "sh -s --":
 #
 #   curl -fsSL https://inksprite.io/install | sh -s -- --uninstall
+#
+# The SHA-512s come from the release itself, so they only show that a
+# download arrived whole. A signature shows that it's ours:
+#
+# - On Linux, the one beside each build in its release, made when the release
+#   was built, with a key only that build holds. openssl checks it against
+#   the public keys below, which are the ones the app checks its updates
+#   against.
+# - On a Mac, the app's own, which codesign checks is whole and was made
+#   with a certificate Apple issued to our developer team.
+#
+# A signature says a build is ours, and which of ours it says it is. It
+# doesn't say that it's the newest: an older release of ours, served whole
+# in the latest one's place, would be installed.
 #
 # Everything is in main, which runs on the last line, so a download cut off
 # partway runs nothing.
@@ -56,7 +61,7 @@ qfRM/POHKFpkL+IdhfKhsjRdUwEP+dCv4LPyv5LrUbgyd2KhR/GRQ/yuEA==
 # The script's tests sign a made-up release with a key of their own.
 KEYS=${INKSPRITE_KEYS:-$KEYS}
 
-# Our team at Apple, whose certificate the Mac app is signed with.
+# Our Apple developer team's ID. The Mac app is signed with its certificate.
 TEAM=Z4JPM6PR4W
 
 say() { printf '%s\n' "$*"; }
@@ -120,6 +125,14 @@ file_sha512() { # file
 # lists. Each side is read into a variable of its own and checked for
 # something there, so that two empty answers can never pass as a match.
 fetch() { # name
+  # The name is the release's word, and becomes a file's name here, an
+  # address, and words on the screen: letters, digits, dots, dashes and
+  # underscores, as every build of ours is named, and nothing else.
+  case "$1" in
+    '' | .* | *[!A-Za-z0-9._-]*)
+      fail "The release names a build in a way no build of ours is named, so nothing was installed."
+      ;;
+  esac
   say "Downloading $1..."
   download "$1" "$work/$1" --progress-bar || fail "$1 couldn't be downloaded."
   listed=$(listed_sha512 "$1")
@@ -139,10 +152,10 @@ said() { # name
 # in the release: which version and file it's of, the file's SHA-512, and one
 # of our keys' signature over those three. The version and the name are in it
 # so that another of our builds, an old one or another computer's, can't be
-# served in this one's place.
+# served under this one's name.
 signed() { # name
   download "$1.sig" "$work/signature.json" -sS 2>/dev/null ||
-    fail "The release has no signature for $1, so nothing was installed."
+    fail "The signature for $1 couldn't be downloaded, so nothing was installed."
   said_sha=$(said sha512)
   printf 'inksprite update\n%s\n%s\n%s' "$(said version)" "$(said file)" "$said_sha" >"$work/signed"
   said signature | base64 --decode >"$work/signature" 2>/dev/null || true
@@ -156,20 +169,22 @@ signed() { # name
   [ -n "$ours" ] || fail "$1 isn't signed as ours, so nothing was installed."
   # Signed, so what it says is ours to go by: is it of this build?
   if [ "$(said version)" != "$version" ] || [ "$(said file)" != "$1" ]; then
-    fail "$1's signature is of another build, so nothing was installed."
+    fail "$1's signature is for another build, so nothing was installed."
   fi
   said_hex=$(printf '%s' "$said_sha" | base64 --decode 2>/dev/null | od -An -v -tx1 | tr -d ' \n')
   got=$(file_sha512 "$work/$1")
   if [ -z "$said_hex" ] || [ "$got" != "$said_hex" ]; then
-    fail "$1 isn't the file its signature is of, so nothing was installed."
+    fail "$1 doesn't match its signature, so nothing was installed."
   fi
 }
 
 # Whether a Mac app is ours: its code signature is whole, nested code and
-# all, and was made with a certificate Apple gave our team. A file curl
+# all, and was made with a certificate Apple issued to our team. A file curl
 # fetched is never checked by the Mac itself when it's first opened, as one
-# from a browser is, so this is the only check it gets.
+# from a browser is, so this is the only check it gets. An app is a folder: a
+# link in its place could lead to an app that is ours, and isn't the download.
 ours_on_a_mac() { # app
+  [ -d "$1" ] && [ ! -L "$1" ] || return 1
   codesign --verify --deep --strict \
     -R="anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$1" >/dev/null 2>&1
 }

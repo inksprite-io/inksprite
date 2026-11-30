@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { hashOf, signUpdate, signatureProblem } from '../../electron/src/updateSignature.js'
 import { signUpdates } from '../../electron/scripts/sign-updates.js'
-import { UPDATE_KEYS } from '../../electron/src/updateKeys.js'
+import { UPDATE_CHECK, UPDATE_KEYS } from '../../electron/src/updateKeys.js'
 
 /** A key pair, in PEM, as openssl writes one. */
 const pair = (type, options = {}) => {
@@ -101,6 +101,12 @@ describe('the keys the app is built with', () => {
       expect(createPublicKey(pem).type).toBe('public')
       expect(pem).not.toMatch(/PRIVATE/)
     }
+  })
+
+  it('goes with refusing an update they don’t answer for, not only saying so', () => {
+    // The updater's own tests stand in for this file, so nothing else would
+    // notice the app going back to installing what it warned about.
+    expect(UPDATE_CHECK).toBe('refuse')
   })
 })
 

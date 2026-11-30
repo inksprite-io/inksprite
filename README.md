@@ -23,7 +23,7 @@ Some of the ways people use inksprite:
 
 **Web app:** No account or sign-in needed. Just go to [app.inksprite.io](https://app.inksprite.io) and start writing.
 
-**Desktop:** The desktop app has [a few extra features](https://docs.inksprite.io/desktop#what-only-the-desktop-app-does), and is available for Mac, Linux, and Windows. Grab the [latest release](https://github.com/inksprite-io/inksprite/releases/latest) for your platform.
+**Desktop:** The desktop app has [a few extra features](https://docs.inksprite.io/desktop#what-only-the-desktop-app-does), and is available for Mac, Linux, and Windows. Grab the [latest release](https://inksprite.io/download) for your platform.
 
 **Mobile:** We don’t ship a dedicated app for Android or iOS (yet), but you can [install it as a browser app](https://docs.inksprite.io/getting-started#install-it-from-your-browser).
 

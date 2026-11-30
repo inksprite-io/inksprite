@@ -39,6 +39,43 @@ describe('a drawing’s size', () => {
   })
 })
 
+describe('a drawing written for a page, read as XML', () => {
+  const XLINK = 'xmlns:xlink="http://www.w3.org/1999/xlink"'
+
+  it('is read with a link in it, which Mermaid writes without saying what xlink is', () => {
+    const made = finishedDrawing(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20"><a xlink:href="https://example.com/"><g class="node"/></a></svg>'
+    )
+
+    expect(made).toMatchObject({ width: 40, height: 20 })
+    // Said in what is shown too, which a browser reads as XML again.
+    expect(made.svg).toContain(XLINK)
+  })
+
+  it('says what xlink is once, where the drawing already did', () => {
+    const { svg } = finishedDrawing(
+      `<svg xmlns="http://www.w3.org/2000/svg" ${XLINK} viewBox="0 0 40 20"><a xlink:href="#a"><g/></a></svg>`
+    )
+
+    expect(svg.split('xmlns:xlink=')).toHaveLength(2)
+  })
+
+  it('is read with a space written by the name HTML has for it', () => {
+    const made = finishedDrawing(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20"><text>one&nbsp;two</text></svg>'
+    )
+
+    expect(made).toMatchObject({ width: 40, height: 20 })
+    // The space kept, however the page's own writer of XML spells it.
+    expect(made.svg).toMatch(/<text>one(\u00a0|&#160;|&nbsp;)two<\/text>/)
+  })
+
+  it('is left as it is where it has neither', () => {
+    const plain = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20"><g/></svg>'
+    expect(finishedDrawing(plain).svg).not.toContain('xlink')
+  })
+})
+
 describe('a line under the words on it', () => {
   /** The words on a line, as Mermaid draws them: a patch behind them, at a place. */
   const words = (x, y, text, width = 40) =>

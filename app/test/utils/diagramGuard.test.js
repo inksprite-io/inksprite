@@ -110,7 +110,9 @@ describe('a diagram a window died drawing', () => {
     expect(await guarded('gantt\n  a : 90000000d', draw)).toEqual({ error: STOPPED })
 
     expect(draw).not.toHaveBeenCalled()
-    expect(STOPPED).toBe('This diagram isn’t drawn. Drawing it stopped the app before.')
+    expect(STOPPED).toBe(
+      'This diagram isn’t drawn, because drawing it stopped the app before. Change its text to try again.'
+    )
     // The dead window's note is gone, and the diagram is remembered.
     expect(notes()).toEqual({})
     expect(JSON.parse(localStorage.getItem(REFUSED))).toEqual([

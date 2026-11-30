@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <!--
       The keys are in this page's database, so script that gets in runs with
-      them: only the app's own scripts run. Images, sound and video only
-      from here, since one from elsewhere is a request that carries whatever
-      its address says.
+      them: only the app's own scripts run. Images, sound, video, fonts and
+      stylesheets only from here, since one from elsewhere is a request that
+      carries whatever its address says: a font or a sheet is what styles
+      that got into the page would ask for. Styles written in the page are
+      the app's own way of working, and stay.
       No frame but a terminal's, which only the desktop app has anything to
       answer with (electron/src/terminals.js): the page sets no other.
       Requests aren't limited, because the writer's servers can be anywhere.
@@ -15,7 +17,7 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="script-src 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src terminal:"
+      content="script-src 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src terminal:"
     />
     <link rel="icon" type="image/svg+xml" href="/static/icons/inksprite_i.svg" />
     <link rel="shortcut icon" href="/static/icons/favicon.ico" />

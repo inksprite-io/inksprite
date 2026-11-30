@@ -21,9 +21,9 @@
 </template>
 
 <script setup>
-/* global Blob, IntersectionObserver */
+/* global AbortController, Blob, IntersectionObserver */
 import { markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { openPdf, outlineOf } from '@/files/pdf.js'
+import { bookmarksOf, openPdf } from '@/files/pdf.js'
 import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
 
 /**
@@ -88,6 +88,8 @@ let sizer = null
 /** The width pages are fit to now, so a resize to the same width draws nothing again. */
 let fitWidth = 0
 let gone = false
+/** Aborted as the view goes, for what is read apart from it to stop. */
+const leaving = new AbortController()
 
 /** @param {Sheet} page @param {any} el */
 const sheet = (page, el) => {
@@ -359,12 +361,11 @@ const following = placeFollower({
 
 /**
  * Read the file's bookmarks and hand them up, each placed on its page.
- * Apart from the opening, so the pages show without waiting for them.
+ * Apart from the pages and by a worker of their own (`bookmarksOf`), so the
+ * pages show without waiting for them, whatever the file says of them.
  */
 const readOutline = async () => {
-  const pdf = opened.value
-  if (!pdf) return
-  const outline = await outlineOf(pdf.document)
+  const outline = await bookmarksOf(await props.blob.arrayBuffer(), { signal: leaving.signal })
   if (gone) return
   const box = unit
   marks = outline.map(({ page, top }) => {
@@ -400,6 +401,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   gone = true
+  leaving.abort()
   scroller.value?.removeEventListener('scroll', following.moved)
   following.stop()
   watcher?.disconnect()

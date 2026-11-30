@@ -332,8 +332,29 @@ describe('a diagram in the editor', () => {
     expect(editorView.state.selection.eq(before)).toBe(true)
   })
 
-  it('shuts on Escape, selected, and opens again on Enter', async () => {
+  it('shuts on Escape, the caret in the text after it, as a formula’s goes', async () => {
     const editorView = viewOf(DOC)
+    await settled()
+    const { pos, node } = blockOf(editorView.state, isDiagramNode)
+    const whole = editorView.state.doc
+    editorView.dispatch(
+      editorView.state.tr.setSelection(TextSelection.create(editorView.state.doc, pos + 3))
+    )
+
+    expect(press(editorView, 'Escape')).toBe(true)
+    // Not selected: the next letter typed would take its place.
+    const { selection } = editorView.state
+    expect(selection).toBeInstanceOf(TextSelection)
+    expect(selection.empty).toBe(true)
+    expect(selection.from).toBe(pos + node.nodeSize + 1)
+    expect(selection.$from.parent.type.name).not.toBe('code_block')
+    expect(block(editorView).classList.contains('diagram-open')).toBe(false)
+    // Nothing was made: there was text after it to go to.
+    expect(editorView.state.doc.eq(whole)).toBe(true)
+  })
+
+  it('makes a paragraph to go on in, after one with nothing after it', async () => {
+    const editorView = viewOf('Before.\n\n```mermaid\nflowchart TD\n  A --> B\n```')
     await settled()
     const { pos, node } = blockOf(editorView.state, isDiagramNode)
     editorView.dispatch(
@@ -341,9 +362,40 @@ describe('a diagram in the editor', () => {
     )
 
     expect(press(editorView, 'Escape')).toBe(true)
-    expect(editorView.state.selection).toBeInstanceOf(NodeSelection)
-    expect(editorView.state.selection.from).toBe(pos)
-    expect(block(editorView).classList.contains('diagram-open')).toBe(false)
+    const { selection, doc } = editorView.state
+    expect(doc.lastChild.type.name).toBe('paragraph')
+    expect(doc.lastChild.content.size).toBe(0)
+    expect(selection.from).toBe(pos + node.nodeSize + 1)
+    expect(selection.$from.parent).toBe(doc.lastChild)
+    // The diagram is as it was.
+    expect(doc.nodeAt(pos).eq(node)).toBe(true)
+  })
+
+  it('makes one between two diagrams, and doesn’t open the second', async () => {
+    const two =
+      '```mermaid\nflowchart TD\n  A --> B\n```\n\n```mermaid\nflowchart TD\n  C --> D\n```'
+    const editorView = viewOf(two)
+    await settled()
+    const { pos, node } = blockOf(editorView.state, isDiagramNode)
+    editorView.dispatch(
+      editorView.state.tr.setSelection(TextSelection.create(editorView.state.doc, pos + 3))
+    )
+
+    expect(press(editorView, 'Escape')).toBe(true)
+    const { selection, doc } = editorView.state
+    expect(doc.childCount).toBe(3)
+    expect(doc.child(1).type.name).toBe('paragraph')
+    expect(selection.$from.parent).toBe(doc.child(1))
+    expect(selection.from).toBe(pos + node.nodeSize + 1)
+  })
+
+  it('opens on Enter when it is selected', async () => {
+    const editorView = viewOf(DOC)
+    await settled()
+    const { pos, node } = blockOf(editorView.state, isDiagramNode)
+    editorView.dispatch(
+      editorView.state.tr.setSelection(NodeSelection.create(editorView.state.doc, pos))
+    )
 
     expect(press(editorView, 'Enter')).toBe(true)
     expect(editorView.state.selection.head).toBe(pos + 1 + node.content.size)

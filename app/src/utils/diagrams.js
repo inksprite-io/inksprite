@@ -25,6 +25,7 @@
 /* global Image, MutationObserver */
 import { shallowRef } from 'vue'
 import { guarded } from './diagramGuard.js'
+import { stylesKept } from './diagramStyles.js'
 import { finishedDrawing } from './diagramSvg.js'
 import { diagramTheme } from './diagramTheme.js'
 
@@ -51,6 +52,11 @@ const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
  * Mermaid keeps from one by default; what an image couldn't show, labels as
  * HTML and fonts it hasn't got; what its labels may hold; and the styles
  * written into every drawing, which a diagram's own would take the place of.
+ *
+ * And its colours, which are the page's (`diagramTheme`). Mermaid writes a
+ * drawing's theme into a stylesheet it puts in the page while it draws, so
+ * a theme a diagram set for itself would be in the page's styles, and not
+ * only in its own.
  */
 const SECURE = [
   'secure',
@@ -63,6 +69,7 @@ const SECURE = [
   'fontFamily',
   'dompurifyConfig',
   'themeCSS',
+  'themeVariables',
 ]
 
 /**
@@ -279,15 +286,18 @@ async function drawWith(mermaid, source, inDark) {
   const id = `diagram-${++count}`
   // Mermaid measures and draws in the page, and takes away what it put there.
   const there = new Set(document.body.children)
+  // Its styles are the page's too while it does: kept to the drawing.
+  const release = stylesKept(id)
   try {
     mermaid.initialize(settings(inDark))
     const made = finishedDrawing((await mermaid.render(id, source)).svg)
-    if (!made) return { error: 'This diagram can’t be shown.' }
+    if (!made) return { error: 'This diagram can’t be drawn.' }
     const { svg, width, height } = made
     return { drawing: { src: SVG_ADDRESS + encodeURIComponent(svg), width, height } }
   } catch (error) {
     return { error: reasonOf(error, source) }
   } finally {
+    release()
     // Unless it stopped halfway: then what it was drawing in, and what it
     // was measuring with, are still there.
     for (const left of [...document.body.children]) {

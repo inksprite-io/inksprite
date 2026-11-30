@@ -196,7 +196,7 @@ describe('drawing a diagram', () => {
     mermaid.render.mockResolvedValueOnce({ svg: '<svg xmlns="http://www.w3.org/2000/svg"/>' })
 
     expect(await drawDiagram('pie\n  "a": 1')).toEqual({ error: 'This diagram can’t be drawn.' })
-    expect(await drawDiagram('pie\n  "b": 2')).toEqual({ error: 'This diagram can’t be shown.' })
+    expect(await drawDiagram('pie\n  "b": 2')).toEqual({ error: 'This diagram can’t be drawn.' })
   })
 
   it('never asks Mermaid about nothing, or about more than it takes', async () => {
@@ -373,6 +373,101 @@ describe('what a label may hold', () => {
     // Nor may a diagram's own text say otherwise, or take the app's styles off itself.
     expect(secure).toEqual(expect.arrayContaining(['dompurifyConfig', 'themeCSS']))
   })
+
+  it('takes no colours from a diagram’s own text, which Mermaid writes into the page’s styles', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    mermaid.render.mockResolvedValue({ svg: svg() })
+
+    await drawDiagram('flowchart TD\n  A --> B')
+
+    // Mermaid writes a drawing's theme into a stylesheet in the page: one a
+    // diagram set for itself would be in the page's styles.
+    const [{ secure, themeVariables }] = mermaid.initialize.mock.calls[0]
+    expect(secure).toContain('themeVariables')
+    // The app's own are still given, by the call a diagram can't make.
+    expect(Object.keys(themeVariables).length).toBeGreaterThan(0)
+  })
+})
+
+describe('a diagram’s styles, which are the page’s while Mermaid draws', () => {
+  /** A plain rule as a stylesheet has it. */
+  const rule = selectorText => ({ type: 1, selectorText, style: ['fill'], cssRules: [] })
+
+  /** A stylesheet's element whose rules, as the page has them, are these. */
+  const styleOf = rules => {
+    const style = document.createElement('style')
+    const sheet = { cssRules: rules, deleteRule: at => rules.splice(at, 1) }
+    Object.defineProperty(style, 'sheet', { value: sheet })
+    return style
+  }
+
+  /** Mermaid's element for a drawing, in the page, and the drawing in it. */
+  const drawingIn = id => {
+    const around = document.createElement('div')
+    around.id = `d${id}`
+    const drawing = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    drawing.id = id
+    drawing.append(document.createElementNS('http://www.w3.org/2000/svg', 'g'))
+    around.append(drawing)
+    document.body.append(around)
+    return { around, drawing }
+  }
+
+  /** The same, with a stylesheet of these rules in it already. */
+  const drawingWith = (id, rules) => {
+    const { around, drawing } = drawingIn(id)
+    drawing.append(styleOf(rules))
+    return around
+  }
+
+  const told = () => new Promise(done => setTimeout(done))
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('are kept to the drawing for as long as it is drawn, and no longer', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    /** @type {string[]} */
+    let during = []
+    let drawn = ''
+    mermaid.render.mockImplementation(async id => {
+      drawn = id
+      const { around, drawing } = drawingIn(id)
+      // Mermaid reads the diagram's text, then gives the drawing its
+      // stylesheet and goes straight on to measure by it.
+      await told()
+      const rules = [rule(`#${id} .node`), rule(':root'), rule('html')]
+      drawing.insertBefore(styleOf(rules), drawing.firstChild)
+      during = rules.map(one => one.selectorText)
+      around.remove()
+      return { svg: svg() }
+    })
+
+    await drawDiagram('flowchart TD\n  A --> B')
+    expect(during).toEqual([`#${drawn} .node`])
+
+    // Nothing is watched once it is drawn: this is somebody else's by then.
+    const later = [rule(':root')]
+    drawingWith(drawn, later)
+    await told()
+    expect(later).toHaveLength(1)
+  })
+
+  it('are let go of when the drawing fails, too', async () => {
+    const { mermaid, drawDiagram } = await fresh()
+    let drawn = ''
+    mermaid.render.mockImplementation(async id => {
+      drawn = id
+      throw new Error('Parse error on line 2')
+    })
+
+    await drawDiagram('flowchart TD\n  A -->')
+    const later = [rule(':root')]
+    drawingWith(drawn, later)
+    await told()
+    expect(later).toHaveLength(1)
+  })
 })
 
 describe('what Mermaid leaves in the page', () => {
@@ -503,7 +598,8 @@ describe('a diagram that stopped the app', () => {
     mermaid.render.mockResolvedValue({ svg: svg() })
 
     expect(await drawDiagram(source)).toEqual({
-      error: 'This diagram isn’t drawn. Drawing it stopped the app before.',
+      error:
+        'This diagram isn’t drawn, because drawing it stopped the app before. Change its text to try again.',
     })
     expect(mermaid.render).not.toHaveBeenCalled()
 

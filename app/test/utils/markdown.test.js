@@ -127,6 +127,53 @@ describe('renderMarkdown', () => {
       )
     })
 
+    it('keeps the formatting of a list whose items are parted by blank lines', () => {
+      // A renderer makes such an item's HTML and then hands it to itself as
+      // text that is HTML already. That is its own, and is not escaped again.
+      const rendered = renderMarkdown(
+        '1. **Bold** lead\n\n2. *Slanted* and [a link](https://example.com/) and `code`'
+      )
+      expect(rendered).toContain('<strong>Bold</strong> lead')
+      expect(rendered).toContain('<em>Slanted</em>')
+      expect(rendered).toContain('<a href="https://example.com/"')
+      expect(rendered).toContain('<code>code</code>')
+      expect(rendered).not.toContain('&lt;')
+    })
+
+    it('keeps the formatting of an item of two paragraphs, and of a list of things to do', () => {
+      const paragraphs = renderMarkdown('- **First** thought\n\n  A *second* one.\n- Next')
+      expect(paragraphs).toContain('<strong>First</strong>')
+      expect(paragraphs).toContain('<em>second</em>')
+      expect(paragraphs).not.toContain('&lt;')
+
+      const tasks = renderMarkdown('- [ ] **Case** the vault\n\n- [x] Find the *roof*')
+      expect(tasks).toContain('<input')
+      expect(tasks).toContain('<strong>Case</strong>')
+      expect(tasks).not.toContain('&lt;')
+    })
+
+    it('lets no tag through in such a list either', () => {
+      for (const list of [
+        '1. a <kbd> <img src=x onerror="boom()" \n\n2. two',
+        '- one\n\n  <kbd> <audio src=//elsewhere.example/x \n- two',
+        '- [ ] <code> <form action=//elsewhere.example/ \n\n- [x] done',
+        '1. <img src=x onerror="boom()">\n\n2. <script>boom()</script>',
+      ]) {
+        const rendered = renderMarkdown(list)
+        // Every tag in it is the list's own, or a box to tick.
+        const tags = new Set(
+          (rendered.match(/<\/?[a-z][a-z0-9]*/gi) ?? []).map(tag => tag.replace(/[</]/g, ''))
+        )
+        const own = ['ol', 'ul', 'li', 'p', ...(list.includes('[ ]') ? ['input'] : [])]
+        expect(
+          [...tags].filter(tag => !own.includes(tag)),
+          list
+        ).toEqual([])
+        // And there is a list at all: the test is of one.
+        expect(tags.has('li'), list).toBe(true)
+      }
+    })
+
     it('escapes markup on the way out of a failure too', () => {
       // The fallback lands in the same v-html the parsed output does. There is
       // no path that reaches it with raw text.

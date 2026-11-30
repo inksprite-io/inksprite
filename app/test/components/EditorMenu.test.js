@@ -614,9 +614,7 @@ describe('EditorMenu', () => {
 
       await item(wrapper, 'Copy as picture').command()
 
-      expect(toastError).toHaveBeenCalledWith(
-        'Could not copy the diagram. The browser did not allow it here.'
-      )
+      expect(toastError).toHaveBeenCalledWith('The diagram couldn’t be copied.')
       expect(toastSuccess).not.toHaveBeenCalled()
       logged.mockRestore()
     })
