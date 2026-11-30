@@ -1,14 +1,16 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest'
 import { execFile } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, generateKeyPairSync } from 'node:crypto'
 import { Buffer } from 'node:buffer'
 import { createServer } from 'node:http'
-import { mkdir, mkdtemp, readFile, rm, stat, symlink } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { arch, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { launcherEntry } from '../../electron/src/appImage.js'
+import { UPDATE_KEYS } from '../../electron/src/updateKeys.js'
+import { signUpdates } from '../../electron/scripts/sign-updates.js'
 
 /** The script inksprite.io/install serves. */
 const SCRIPT = fileURLToPath(new URL('../../../docs/public/install', import.meta.url))
@@ -45,6 +47,43 @@ ${PACKED}EOF
 esac
 `
 
+/** A key pair, in PEM, as the release's is. */
+const pair = () => {
+  const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' })
+  return {
+    private: privateKey.export({ type: 'sec1', format: 'pem' }),
+    public: publicKey.export({ type: 'spki', format: 'pem' }),
+  }
+}
+
+/** The key the made-up release is signed with, a spare, and somebody else's. */
+const ours = pair()
+const spare = pair()
+const stranger = pair()
+
+/**
+ * A build's signature as the release workflow writes it, by the script that
+ * writes it there, so that what the install script reads is what is made.
+ *
+ * @param {string} name - The build's, in the release
+ * @param {Buffer} bytes
+ * @param {object} [as]
+ * @param {string} [as.key] - The private key to sign with
+ * @param {string} [as.version]
+ * @returns {Promise<string>}
+ */
+async function signatureOf(name, bytes, { key = ours.private, version = '0.2.0' } = {}) {
+  const folder = await mkdtemp(join(tmpdir(), 'install-sign-'))
+  try {
+    await writeFile(join(folder, name), bytes)
+    const { publicKey } = { publicKey: [ours, spare, stranger].find(each => each.private === key) }
+    await signUpdates(folder, { key, keys: [publicKey.public], version })
+    return await readFile(join(folder, `${name}.sig`), 'utf8')
+  } finally {
+    await rm(folder, { recursive: true, force: true })
+  }
+}
+
 /** What the made-up release serves, by name. */
 const files = new Map()
 let server
@@ -76,6 +115,7 @@ beforeEach(async () => {
   files.clear()
   files.set(BUILD, Buffer.from(APPIMAGE))
   files.set(UPDATE, updateFile(BUILD, Buffer.from(APPIMAGE)))
+  files.set(`${BUILD}.sig`, await signatureOf(BUILD, Buffer.from(APPIMAGE)))
 })
 
 afterEach(() => rm(root, { recursive: true, force: true }))
@@ -86,7 +126,15 @@ const install = (args = [], env = {}) =>
     execFile(
       'sh',
       [SCRIPT, ...args],
-      { env: { PATH: process.env.PATH, HOME: home, INKSPRITE_RELEASES: releases, ...env } },
+      {
+        env: {
+          PATH: process.env.PATH,
+          HOME: home,
+          INKSPRITE_RELEASES: releases,
+          INKSPRITE_KEYS: `${ours.public}${spare.public}`,
+          ...env,
+        },
+      },
       (error, stdout, stderr) => resolve({ code: error ? error.code : 0, stdout, stderr })
     )
   )
@@ -159,7 +207,7 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
     const bin = join(root, 'bin')
     await mkdir(bin)
     const tools = ['sh', 'curl', 'awk', 'sed', 'mktemp', 'rm', 'mkdir', 'chmod', 'mv', 'cp', 'cat']
-    tools.push('od', 'tr', 'base64', 'uname', 'basename', 'dirname', 'id', 'env')
+    tools.push('od', 'tr', 'base64', 'uname', 'basename', 'dirname', 'id', 'env', 'openssl')
     for (const tool of tools) {
       const found = await which(tool)
       if (found) await symlink(found, join(bin, tool))
@@ -168,6 +216,98 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
     expect(code).toBe(1)
     expect(stderr).toContain('needs sha512sum or shasum')
     expect(await exists(join(home, 'Applications'))).toBe(false)
+  })
+
+  it('downloads nothing on a system with no openssl to check whose the build is', async () => {
+    const bin = join(root, 'bin')
+    await mkdir(bin)
+    const tools = ['sh', 'curl', 'awk', 'sed', 'mktemp', 'rm', 'mkdir', 'chmod', 'mv', 'cp', 'cat']
+    tools.push('od', 'tr', 'base64', 'uname', 'basename', 'dirname', 'id', 'env', 'sha512sum')
+    for (const tool of tools) {
+      const found = await which(tool)
+      if (found) await symlink(found, join(bin, tool))
+    }
+    const { code, stdout, stderr } = await install(['--appimage'], { PATH: bin })
+    expect(code).toBe(1)
+    expect(stderr).toContain('needs openssl')
+    expect(stdout).not.toContain('Downloading')
+    expect(await exists(join(home, 'Applications'))).toBe(false)
+  })
+
+  describe('checking the build is ours', () => {
+    /** Nothing was installed, and the script said this. */
+    const refused = async said => {
+      const { code, stderr } = await install(['--appimage'])
+      expect(stderr).toContain(said)
+      expect(code).toBe(1)
+      expect(await exists(join(home, 'Applications'))).toBe(false)
+    }
+
+    it('installs nothing the release has no signature for', async () => {
+      files.delete(`${BUILD}.sig`)
+      await refused(`The release has no signature for ${BUILD}, so nothing was installed.`)
+    })
+
+    it('installs nothing signed with a key that isn’t ours', async () => {
+      const bytes = Buffer.from(APPIMAGE)
+      files.set(`${BUILD}.sig`, await signatureOf(BUILD, bytes, { key: stranger.private }))
+      await refused(`${BUILD} isn't signed as ours, so nothing was installed.`)
+    })
+
+    it('installs a build signed with the spare key', async () => {
+      const bytes = Buffer.from(APPIMAGE)
+      files.set(`${BUILD}.sig`, await signatureOf(BUILD, bytes, { key: spare.private }))
+      expect((await install(['--appimage'])).code).toBe(0)
+    })
+
+    // Whoever can put a file in a release can put its SHA-512 in the
+    // release's list too. The signature is what they can't make.
+    it('installs nothing from a build changed along with the release’s list of it', async () => {
+      const changed = Buffer.from(`${APPIMAGE}# changed\n`)
+      files.set(BUILD, changed)
+      files.set(UPDATE, updateFile(BUILD, changed))
+      await refused(`${BUILD} isn't the file its signature is of, so nothing was installed.`)
+    })
+
+    it('installs nothing from an old build of ours served as the new one', async () => {
+      const old = Buffer.from(`${APPIMAGE}# an old version\n`)
+      files.set(BUILD, old)
+      files.set(UPDATE, updateFile(BUILD, old))
+      files.set(`${BUILD}.sig`, await signatureOf(BUILD, old, { version: '0.1.0' }))
+      await refused(`${BUILD}'s signature is of another build, so nothing was installed.`)
+    })
+
+    it('installs nothing from another computer’s build served under this one’s name', async () => {
+      const other = 'inksprite-0.2.0-linux-other.AppImage'
+      const bytes = Buffer.from(APPIMAGE)
+      files.set(`${BUILD}.sig`, await signatureOf(other, bytes))
+      await refused(`${BUILD}'s signature is of another build, so nothing was installed.`)
+    })
+
+    it('installs nothing once what a signature says is changed', async () => {
+      const signature = JSON.parse(files.get(`${BUILD}.sig`))
+      const changed = Buffer.from(`${APPIMAGE}# changed\n`)
+      files.set(BUILD, changed)
+      files.set(UPDATE, updateFile(BUILD, changed))
+      // The changed build's hash written into the signature, which no longer signs it.
+      signature.sha512 = createHash('sha512').update(changed).digest('base64')
+      files.set(`${BUILD}.sig`, `${JSON.stringify(signature, null, 2)}\n`)
+      await refused(`${BUILD} isn't signed as ours, so nothing was installed.`)
+    })
+
+    it('installs nothing from a signature that is no signature', async () => {
+      for (const written of ['', '<html>Not Found</html>', '{"version": "0.2.0"}', 'null']) {
+        files.set(`${BUILD}.sig`, written)
+        await refused(`${BUILD} isn't signed as ours, so nothing was installed.`)
+      }
+    })
+
+    it('goes by its own keys unless it is given others, and they refuse a test’s', async () => {
+      // The keys in the script are the app's, and a test's key isn't one.
+      const { code, stderr } = await install(['--appimage'], { INKSPRITE_KEYS: '' })
+      expect(code).toBe(1)
+      expect(stderr).toContain("isn't signed as ours")
+    })
   })
 
   it("says so when the release can't be reached", async () => {
@@ -198,5 +338,75 @@ describe.runIf(process.platform === 'linux')('the install script, on Linux', () 
     const { code, stderr } = await install(['--everything'])
     expect(code).toBe(1)
     expect(stderr).toContain("--everything isn't one of this script's options")
+  })
+})
+
+/**
+ * A folder of stand-ins for a Mac's own tools, ahead of this system's: uname
+ * says it's a Mac, ditto unpacks an app, and codesign answers as told,
+ * leaving what it was asked in `asked`.
+ *
+ * @param {string} folder
+ * @param {number} codesign - codesign's exit status
+ */
+async function macTools(folder, codesign) {
+  const tools = {
+    uname: 'case "$1" in -s) echo Darwin ;; -m) echo arm64 ;; esac',
+    sysctl: 'echo 0',
+    pgrep: 'exit 1',
+    ditto: 'mkdir -p "$4/inksprite.app" && echo new > "$4/inksprite.app/version"',
+    codesign: `printf '%s\\n' "$@" > "${folder}/asked"; exit ${codesign}`,
+  }
+  await mkdir(folder, { recursive: true })
+  for (const [name, body] of Object.entries(tools)) {
+    await writeFile(join(folder, name), `#!/bin/sh\n${body}\n`)
+    await chmod(join(folder, name), 0o755)
+  }
+}
+
+describe.runIf(process.platform === 'linux')('the install script, on a Mac', () => {
+  const ZIP = 'inksprite-0.2.0-mac-arm64.zip'
+  const onAMac = () => ({ PATH: `${join(root, 'mac')}:${process.env.PATH}` })
+
+  beforeEach(() => {
+    files.set(ZIP, Buffer.from('a zip'))
+    files.set('latest-mac.yml', updateFile(ZIP, Buffer.from('a zip')))
+  })
+
+  it('installs the app once codesign says it is whole and our team’s', async () => {
+    await macTools(join(root, 'mac'), 0)
+    const { code, stdout } = await install([], onAMac())
+    expect(code).toBe(0)
+    expect(stdout).toContain(`inksprite 0.2.0 is in ${join(home, 'Applications')}.`)
+    expect(await readFile(join(home, 'Applications/inksprite.app/version'), 'utf8')).toBe('new\n')
+
+    const asked = (await readFile(join(root, 'mac/asked'), 'utf8')).trim().split('\n')
+    const team = (await readFile(SCRIPT, 'utf8')).match(/^TEAM=(\w{10})$/m)[1]
+    expect(asked.slice(0, 3)).toEqual(['--verify', '--deep', '--strict'])
+    // The requirement as codesign takes one written out: after an equals sign.
+    expect(asked[3]).toBe(`-R=anchor apple generic and certificate leaf[subject.OU] = "${team}"`)
+    expect(asked[4]).toMatch(/\/app\/inksprite\.app$/)
+  })
+
+  it('installs nothing codesign refuses, and leaves the app that is there', async () => {
+    const installed = join(home, 'Applications/inksprite.app')
+    await mkdir(installed, { recursive: true })
+    await writeFile(join(installed, 'version'), 'old\n')
+    // 1 for a signature that isn't whole, 3 for one that isn't our team's.
+    for (const status of [1, 3]) {
+      await macTools(join(root, 'mac'), status)
+      const { code, stderr } = await install([], onAMac())
+      expect(code).toBe(1)
+      expect(stderr).toContain(`${ZIP} isn't signed as ours, so nothing was installed.`)
+      expect(await readFile(join(installed, 'version'), 'utf8')).toBe('old\n')
+    }
+  })
+})
+
+describe('what the install script is built with', () => {
+  it('has the keys the app checks its updates against, in the same order', async () => {
+    const script = await readFile(SCRIPT, 'utf8')
+    const keys = script.match(/^KEYS='([^']+)'$/m)[1]
+    expect(keys).toBe(UPDATE_KEYS.map(key => key.trim()).join('\n'))
   })
 })

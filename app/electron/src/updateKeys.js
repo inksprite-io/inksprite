@@ -16,7 +16,9 @@
  *
  * The first is on the site too (`docs/public/signing-key.pem`), for whoever
  * checks a download by hand as inksprite.io/download says: a release signed
- * with another key needs that file changed with it.
+ * with another key needs that file changed with it. And the install script
+ * (`docs/public/install`) carries both, to check a Linux build before it
+ * installs it: a key added or taken out here is added or taken out there.
  *
  * @type {string[]}
  */
