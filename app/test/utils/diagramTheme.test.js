@@ -148,6 +148,29 @@ describe('a line under the words on it', () => {
     })
   })
 
+  it('is cut where a group’s title is, which it runs through coming into the group', () => {
+    // A title has no size of its own: it is set in the middle of its group's box.
+    const group = (title, rows = 1) =>
+      `<g class="cluster"><rect style="" x="10" y="10" width="200" height="120"/>` +
+      `<g class="cluster-label" transform="translate(60, 18)"><g><rect class="background" style="stroke: none"/><text>` +
+      `${`<tspan class="text-outer-tspan row">${title}</tspan>`.repeat(rows)}</text></g></g></g>`
+    const lines = '<g class="edgePaths"><path d="M110,0L110,100"/></g>'
+    const drawing = titled =>
+      `<svg xmlns="http://www.w3.org/2000/svg" id="d7" viewBox="0 0 400 300"><style>#d7{font-family:sans-serif;font-size:14px;}</style>` +
+      `<g><g class="root"><g class="clusters">${titled}</g>${lines}<g class="edgeLabels">${bare}</g><g class="nodes"/></g></g></svg>`
+
+    // Twice what lies between where the title starts, 60, and the box's middle, 110, wide.
+    const one = parsed(finished(drawing(group('Group'))))
+    expect(cuts(one.querySelector('mask'))[1]).toBe('56 18 108 18.1 #000')
+    expect(one.querySelector('.edgePaths').hasAttribute('mask')).toBe(true)
+
+    const two = parsed(finished(drawing(group('Group', 2))))
+    expect(cuts(two.querySelector('mask'))[1]).toBe('56 18 108 34.2 #000')
+
+    const untitled = drawing(group(''))
+    expect(finished(untitled)).toBe(untitled)
+  })
+
   it('is left whole where it has no words', () => {
     const before = drawn(part(bare))
     expect(finished(before)).toBe(before)

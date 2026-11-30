@@ -237,15 +237,21 @@ export function diagramTheme(inDark) {
   }
 }
 
-/** How far past its words, on each side, a line is parted. */
+/** How far past words, on each side, a line is parted. */
 const ROOM = 4
 
 const SVG = 'http://www.w3.org/2000/svg'
 
+/** @param {Element} of @param {string} name */
+const number = (of, name) => Number(of.getAttribute(name) ?? 0)
+
+/** @param {Element} of @param {string} name */
+const classed = (of, name) => (of.getAttribute('class') ?? '').split(/\s+/).includes(name)
+
 /**
  * Where something is within what holds it: how far it has been moved, and
  * what it is in up to there, each by a `translate`, added up. Mermaid
- * places a line's words this way and no other.
+ * places a line's words and a group's title this way and no other.
  *
  * @param {Element|null} element
  * @param {Element} within - Where to stop: its own move is not counted
@@ -266,7 +272,53 @@ function placeIn(element, within) {
 }
 
 /**
- * A drawing as Mermaid made it, with its lines parted under their words.
+ * Where the words on lines are: the patch Mermaid put behind each. A line
+ * with no words has a patch of no size.
+ *
+ * @param {Element} words - The words on a part's lines
+ * @returns {{x: number, y: number, width: number, height: number}[]}
+ */
+function wordsOn(words) {
+  return [...words.querySelectorAll('.edgeLabel rect')]
+    .filter(patch => number(patch, 'width') > 0 && number(patch, 'height') > 0)
+    .map(patch => {
+      const at = placeIn(patch.parentElement, words)
+      // Nothing is painted behind the words: the line is cut there.
+      patch.setAttribute('style', 'fill: none')
+      return {
+        x: at.x + number(patch, 'x'),
+        y: at.y + number(patch, 'y'),
+        width: number(patch, 'width'),
+        height: number(patch, 'height'),
+      }
+    })
+}
+
+/**
+ * Where the titles of groups are. A title has no size written on it, but it
+ * is set in the middle of its group's box, so it is as wide as twice what
+ * lies between where it starts and that middle, and as tall as its lines of
+ * text.
+ *
+ * @param {Element} groups - A part's groups
+ * @param {number} textSize - The drawing's, in pixels
+ * @returns {{x: number, y: number, width: number, height: number}[]}
+ */
+function titlesIn(groups, textSize) {
+  return [...groups.children].flatMap(group => {
+    const box = [...group.children].find(child => child.localName === 'rect')
+    const title = [...group.children].find(child => classed(child, 'cluster-label'))
+    if (!box || !title || !title.textContent?.trim()) return []
+    const at = placeIn(title, groups)
+    const width = 2 * (number(box, 'x') + number(box, 'width') / 2 - at.x)
+    if (!(width > 0)) return []
+    const rows = Math.max(1, title.querySelectorAll('tspan.row').length)
+    return [{ x: at.x, y: at.y, width, height: rows * textSize * 1.15 + 2 }]
+  })
+}
+
+/**
+ * A drawing as Mermaid made it, with its lines parted under words.
  *
  * Where a line would run through the words on it, Mermaid paints a patch
  * over the line, half seen through, so the line shows through it as a box.
@@ -275,8 +327,11 @@ function placeIn(element, within) {
  * is painted. The lines are cut where the words are, by a mask, and whatever
  * the words lie on, a group or the page, is simply there.
  *
- * Each part of a drawing has its lines and their words side by side, placed
- * alike, so each has a mask of its own.
+ * A line that comes into a group from above runs through the group's title,
+ * which Mermaid does nothing about. It is cut there the same way.
+ *
+ * Each part of a drawing has its lines, their words and its groups side by
+ * side, placed alike, so each has a mask of its own.
  *
  * @param {string} svg
  * @returns {string}
@@ -284,47 +339,39 @@ function placeIn(element, within) {
 export function finished(svg) {
   const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
   if (drawing.querySelector('parsererror')) return svg
-  const number = /** @param {Element} of @param {string} name */ (of, name) =>
-    Number(of.getAttribute(name) ?? 0)
+  const textSize = Number(/font-size:\s*([\d.]+)px/.exec(svg)?.[1] ?? 16)
   const made = /** @param {string} name @param {Record<string, string|number>} given */ (
     name,
     given
   ) => {
     const element = drawing.createElementNS(SVG, name)
-    for (const [key, value] of Object.entries(given)) element.setAttribute(key, String(value))
+    for (const [key, value] of Object.entries(given)) {
+      element.setAttribute(
+        key,
+        String(typeof value === 'number' ? Math.round(value * 100) / 100 : value)
+      )
+    }
     return element
   }
 
   let masks = 0
-  for (const words of drawing.querySelectorAll('.edgeLabels')) {
-    const lines = [...(words.parentElement?.children ?? [])].find(beside =>
-      (beside.getAttribute('class') ?? '').split(/\s+/).includes('edgePaths')
-    )
-    if (!lines) continue
-    // A line with no words has a patch of no size.
-    const patches = [...words.querySelectorAll('.edgeLabel rect')].filter(
-      patch => number(patch, 'width') > 0 && number(patch, 'height') > 0
-    )
-    if (patches.length === 0) continue
+  for (const lines of drawing.querySelectorAll('.edgePaths')) {
+    const beside = /** @param {string} name */ name =>
+      [...(lines.parentElement?.children ?? [])].find(other => classed(other, name))
+    const words = beside('edgeLabels')
+    const groups = beside('clusters')
+    const cuts = [...(words ? wordsOn(words) : []), ...(groups ? titlesIn(groups, textSize) : [])]
+    if (cuts.length === 0) continue
 
     // Everything shows through a mask where it is white, and nothing where it is black.
     const everywhere = { x: -100000, y: -100000, width: 200000, height: 200000 }
     const id = `${drawing.documentElement.getAttribute('id') || 'diagram'}-words-${++masks}`
     const mask = made('mask', { id, maskUnits: 'userSpaceOnUse', ...everywhere })
     mask.append(made('rect', { ...everywhere, fill: '#fff' }))
-    for (const patch of patches) {
-      const at = placeIn(patch.parentElement, words)
+    for (const { x, y, width, height } of cuts) {
       mask.append(
-        made('rect', {
-          x: at.x + number(patch, 'x') - ROOM,
-          y: at.y + number(patch, 'y'),
-          width: number(patch, 'width') + ROOM * 2,
-          height: number(patch, 'height'),
-          rx: 4,
-          fill: '#000',
-        })
+        made('rect', { x: x - ROOM, y, width: width + ROOM * 2, height, rx: 4, fill: '#000' })
       )
-      patch.setAttribute('style', 'fill: none')
     }
     lines.before(mask)
     lines.setAttribute('mask', `url(#${id})`)
