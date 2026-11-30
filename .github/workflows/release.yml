@@ -206,7 +206,9 @@ jobs:
       # on Windows nothing did before the builds were signed
       # (app/electron/src/updateSignature.js): a .sig beside each update, made
       # with a key only this environment has. Checked here as the app will
-      # check it, so a key the app wasn't built with stops the release.
+      # check it, so a key the app wasn't built with stops the release. And a
+      # .signature beside each, of the file itself, for whoever checks a
+      # download by hand: inksprite.io/download says how.
       - name: Sign the updates
         if: runner.os != 'macOS'
         working-directory: app/electron
@@ -279,6 +281,7 @@ jobs:
             app/electron/dist/*.deb
             app/electron/dist/*.blockmap
             app/electron/dist/*.sig
+            app/electron/dist/*.signature
             app/electron/dist/latest*.yml
           if-no-files-found: error
           retention-days: 7
@@ -328,6 +331,8 @@ jobs:
             plain="release/$(basename "$file" | sed "s/-${TAG#v}-/-/")"
             [ "$plain" != "$file" ] || { echo "No version in $file"; exit 1; }
             cp "$file" "$plain"
+            # Its own signature with it: of the file, whatever it is called.
+            [ ! -f "$file.signature" ] || cp "$file.signature" "$plain.signature"
           done
           gh release create "$TAG" release/* \
             --repo "$GITHUB_REPOSITORY" \

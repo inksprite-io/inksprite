@@ -1,12 +1,21 @@
 // @vitest-environment node
+/* global Buffer */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
+import { spawnSync } from 'node:child_process'
 import { createHash, createPublicKey, generateKeyPairSync } from 'node:crypto'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { hashOf, signUpdate, signatureProblem } from '../../electron/src/updateSignature.js'
+import {
+  fileSignedBy,
+  hashOf,
+  signFile,
+  signUpdate,
+  signatureProblem,
+} from '../../electron/src/updateSignature.js'
 import { signUpdates } from '../../electron/scripts/sign-updates.js'
 import { UPDATE_KEYS } from '../../electron/src/updateKeys.js'
+import { BUILDS, verifying } from '../../../docs/src/downloads.js'
 
 /** A key pair, in PEM, as openssl writes one. */
 const pair = (type, options = {}) => {
@@ -102,6 +111,69 @@ describe('the keys the app is built with', () => {
       expect(pem).not.toMatch(/PRIVATE/)
     }
   })
+
+  it('have the one in use on the site, for whoever checks a download by hand', async () => {
+    // The download page's check fetches it from there, and openssl takes an
+    // elliptic curve key with a SHA-256.
+    const published = await readFile(
+      new URL('../../../docs/public/signing-key.pem', import.meta.url),
+      'utf8'
+    )
+    expect(published.trim()).toBe(UPDATE_KEYS[0].trim())
+    expect(createPublicKey(published).asymmetricKeyType).toBe('ec')
+  })
+})
+
+describe('a file’s own signature', () => {
+  let folder
+  let file
+
+  beforeAll(async () => {
+    folder = await mkdtemp(join(tmpdir(), 'inksprite-own-'))
+    file = join(folder, 'inksprite-linux-x86_64.AppImage')
+    await writeFile(file, 'an AppImage')
+  })
+
+  afterAll(() => rm(folder, { recursive: true, force: true }))
+
+  it('is taken from either key the app was built with, of either kind', async () => {
+    const keys = [inUse.public, spare.public]
+    expect(await fileSignedBy(file, await signFile(file, inUse.private), keys)).toBe(true)
+    expect(await fileSignedBy(file, await signFile(file, spare.private), keys)).toBe(true)
+  })
+
+  it('is refused from a key the app doesn’t have, or for another file', async () => {
+    const keys = [inUse.public, spare.public]
+    expect(await fileSignedBy(file, await signFile(file, stranger.private), keys)).toBe(false)
+
+    const other = join(folder, 'another')
+    await writeFile(other, 'an AppImage, changed')
+    expect(await fileSignedBy(other, await signFile(file, inUse.private), keys)).toBe(false)
+    expect(await fileSignedBy(file, Buffer.from('no signature'), keys)).toBe(false)
+    expect(await fileSignedBy(file, await signFile(file, inUse.private), ['no key'])).toBe(false)
+  })
+
+  // The download page's own command, run where its first two have left the
+  // build, its signature and the key.
+  it.skipIf(spawnSync('openssl', ['version']).status !== 0)(
+    'is what the download page’s check takes, and no other file passes',
+    async () => {
+      const build = BUILDS.find(each => each.file === 'inksprite-linux-x86_64.AppImage')
+      const check = verifying(build).at(-1)
+      const run = () => spawnSync('sh', ['-c', check], { cwd: folder, encoding: 'utf8' })
+      await writeFile(join(folder, 'signing-key.pem'), inUse.public)
+      await writeFile(`${file}.signature`, await signFile(file, inUse.private))
+
+      expect(check).toMatch(/^openssl dgst /)
+      expect(run()).toMatchObject({ status: 0, stdout: 'Verified OK\n' })
+
+      await writeFile(file, 'an AppImage, changed')
+      const changed = run()
+      expect(changed.status).not.toBe(0)
+      expect(changed.stdout + changed.stderr).not.toContain('Verified OK')
+      await writeFile(file, 'an AppImage')
+    }
+  )
 })
 
 describe('signing a build’s updates', () => {
@@ -125,6 +197,8 @@ describe('signing a build’s updates', () => {
   afterAll(() => rm(folder, { recursive: true, force: true }))
 
   const signatures = async () => (await readdir(folder)).filter(name => name.endsWith('.sig'))
+  const ownSignatures = async () =>
+    (await readdir(folder)).filter(name => name.endsWith('.signature'))
 
   it('signs nothing, and minds nothing, while the app has no keys', async () => {
     expect(await signUpdates(folder, { key: undefined, keys: [], version })).toEqual([])
@@ -145,6 +219,7 @@ describe('signing a build’s updates', () => {
       'private half of a key in src/updateKeys.js'
     )
     expect(await signatures()).toEqual([])
+    expect(await ownSignatures()).toEqual([])
   })
 
   it('stops a release with nothing in it to sign', async () => {
@@ -181,6 +256,21 @@ describe('signing a build’s updates', () => {
           keys,
         })
       ).toBeNull()
+    }
+  })
+
+  it('puts beside each its own signature too, of the file itself', async () => {
+    const signed = await signUpdates(folder, { key: inUse.private, keys, version })
+
+    expect(await ownSignatures()).toEqual(signed.map(name => `${name}.signature`))
+    for (const name of signed) {
+      const signature = await readFile(join(folder, `${name}.signature`))
+      expect(await fileSignedBy(join(folder, name), signature, keys)).toBe(true)
+      // Of the bytes, not the name: a copy under another name is signed by it too.
+      const copy = join(folder, 'copy')
+      await writeFile(copy, await readFile(join(folder, name)))
+      expect(await fileSignedBy(copy, signature, keys)).toBe(true)
+      await rm(copy)
     }
   })
 

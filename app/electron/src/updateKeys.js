@@ -14,6 +14,10 @@
  * A key is taken out only once no app still in use was built before its
  * replacement went in: an app can only check with the keys it has.
  *
+ * The first is on the site too (`docs/public/signing-key.pem`), for whoever
+ * checks a download by hand as inksprite.io/download says: a release signed
+ * with another key needs that file changed with it.
+ *
  * @type {string[]}
  */
 export const UPDATE_KEYS = [

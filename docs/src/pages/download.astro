@@ -1,97 +1,143 @@
 ---
 // inksprite.io/download: the desktop app's builds, laid out as VS Code's
-// downloads are. A button names the visitor's system and gives its most
-// common build, with the rest as small links under it; every build is listed
-// below, and the one-line install is at the foot, for people who use a
-// terminal. Without scripts, the list alone shows.
+// downloads are. A button names the visitor's system and gives its build,
+// with the other they may need as a question under it; Linux, which no
+// browser tells apart, has a button for each kind. On a Mac and on Linux
+// the one-line install comes next, with its source and how a build's
+// signature is checked by hand. Every build is on its system's card below:
+// the one most people want as the card's button, the rest as small links.
+// Without scripts, the install line and the cards show.
 import Layout from '../components/site/Layout.astro';
-import { APP, DOCS, GITHUB } from '../components/site/links.js';
-import { BUILDS, SYSTEMS, linkTo } from '../downloads.js';
+import { APP } from '../components/site/links.js';
+import { BUILDS, CARDS, INSTALL, SYSTEMS, VERIFYING_ON_MAC, linkTo, verifying } from '../downloads.js';
 
-const INSTALL = 'curl -fsSL https://inksprite.io/install | sh';
-
-/** Every system's builds, Linux's in two kinds. */
-const columns = [
-	{ name: SYSTEMS.mac, groups: [{ kind: '', builds: BUILDS.filter((build) => build.system === 'mac') }] },
-	{ name: SYSTEMS.windows, groups: [{ kind: '', builds: BUILDS.filter((build) => build.system === 'windows') }] },
-	{
-		name: SYSTEMS.linux,
-		groups: [
-			{ kind: '.deb: Debian, Ubuntu, Chromebooks', builds: BUILDS.filter((build) => build.kind === 'deb') },
-			{ kind: 'AppImage: other distributions', builds: BUILDS.filter((build) => build.kind === 'AppImage') },
-		],
-	},
-];
+/** The Linux builds whose check the visitor can choose between, the AppImage first. */
+const signed = BUILDS.filter((build) => build.system === 'linux').sort((a, b) => a.kind.localeCompare(b.kind));
+const shown = signed[0];
+/** A build as the chooser names it: "AppImage x64", ".deb ARM64". */
+const named = (build: (typeof BUILDS)[number]) => `${build.kind === 'deb' ? '.deb' : build.kind} ${build.label}`;
 ---
 
 <Layout title="Download inksprite" description="The inksprite desktop app for macOS, Windows and Linux." path="/download/">
+	<noscript>
+		<style is:inline>
+			.pick,
+			.reveal,
+			.builds {
+				display: none !important;
+			}
+			.verify[hidden] {
+				display: block !important;
+			}
+		</style>
+	</noscript>
+
 	<section class="top">
 		<div class="page">
 			<h1>Download inksprite</h1>
-			<div class="pick" hidden>
-				<a class="button primary large" href=""></a>
-				<p class="others"></p>
+			<div class="pick">
+				<div class="buttons">
+					{
+						[0, 1].map(() => (
+							<a class="button primary large" href="" hidden>
+								<svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+									<path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12" />
+								</svg>
+								<span />
+							</a>
+						))
+					}
+				</div>
+				<a class="question" href="" hidden></a>
 			</div>
 			<div class="no-pick" hidden>
 				<p>The desktop app is for Mac, Windows and Linux.</p>
 				<a class="button primary large" href={APP}>Open in your browser</a>
 			</div>
+
+			<div class="terminal">
+				<h2>Install from a terminal</h2>
+				<div class="command">
+					<code>{INSTALL}</code>
+					<button type="button" class="copy" aria-label="Copy" title="Copy">
+						<svg class="icon copy-icon" viewBox="0 0 20 20" aria-hidden="true"
+							><rect x="7" y="7" width="9.5" height="9.5" rx="2"></rect><path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"></path></svg
+						>
+						<svg class="icon copied-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"></path></svg>
+					</button>
+				</div>
+				<p class="under">
+					<a href="/install">View source</a>
+					<button type="button" class="reveal" aria-expanded="false" aria-controls="verify">Verify signature</button>
+				</p>
+
+				<div class="verify" id="verify" hidden>
+					<div class="builds" role="group" aria-label="Build">
+						{
+							signed.map((build) => (
+								<button type="button" class="build" data-file={build.file} aria-pressed={build === shown ? 'true' : 'false'}>
+									{named(build)}
+								</button>
+							))
+						}
+					</div>
+					<div class="lines">
+						<code data-mac={VERIFYING_ON_MAC}>{verifying(shown).map((line) => <span>{line}</span>)}</code>
+						<button type="button" class="copy" aria-label="Copy" title="Copy">
+							<svg class="icon copy-icon" viewBox="0 0 20 20" aria-hidden="true"
+								><rect x="7" y="7" width="9.5" height="9.5" rx="2"></rect><path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"></path></svg
+							>
+							<svg class="icon copied-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"></path></svg>
+						</button>
+					</div>
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<section class="all">
+	<section class="platforms">
 		<div class="page">
-			<h2>All downloads</h2>
-			<div class="columns">
+			<h2>Other platforms</h2>
+			<div class="cards">
 				{
-					columns.map(({ name, groups }) => (
-						<div class="column">
-							<h3>{name}</h3>
-							{groups.map(({ kind, builds }) => (
-								<>
-									{kind && <p class="kind">{kind}</p>}
-									<ul>
-										{builds.map((build) => (
-											<li>
-												<a href={linkTo(build)}>
-													{build.label}
-													<span>.{build.kind}</span>
-												</a>
-											</li>
+					CARDS.map(({ system, primary, rows }) => (
+						<div class="card">
+							<h3>{SYSTEMS[system]}</h3>
+							<a class="button primary" href={linkTo(primary.build)}>
+								<svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+									<path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12" />
+								</svg>
+								{primary.label}
+							</a>
+							<ul>
+								{rows.map(({ lead, offers }) => (
+									<li>
+										{lead && <span>{lead}</span>}
+										{offers.map(({ build, label }) => (
+											<a href={linkTo(build)}>{label}</a>
 										))}
-									</ul>
-								</>
-							))}
+									</li>
+								))}
+							</ul>
 						</div>
 					))
 				}
 			</div>
 		</div>
 	</section>
-
-	<section class="terminal">
-		<div class="page">
-			<h2>Install from a terminal</h2>
-			<p>On a Mac or Linux, this installs the right build for your computer, and updates it when run again.</p>
-			<div class="command">
-				<code>{INSTALL}</code>
-				<button type="button" class="copy" data-copy={INSTALL}>Copy</button>
-			</div>
-			<p class="small">
-				Read <a href="/install">the script</a> first, if you like. <code>--uninstall</code> removes the app and leaves your projects.
-			</p>
-			<p class="small">
-				<a href={`${DOCS}/desktop/#install-it`}>Help with installing</a> · <a href={`${GITHUB}/releases`}>Every release</a>
-			</p>
-		</div>
-	</section>
 </Layout>
 
 <script>
-	import { BUILDS, SYSTEMS, detect, linkTo, pick } from '../downloads.js';
+	import { BUILDS, detect, linkTo, offered, verifying } from '../downloads.js';
 
 	type Hints = { platform?: string; architecture?: string };
 	type Agent = { getHighEntropyValues: (keys: string[]) => Promise<Hints> };
+	type Build = (typeof BUILDS)[number];
+
+	const browser = { userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
+	const terminal = document.querySelector<HTMLElement>('.terminal')!;
+	const lines = document.querySelector<HTMLElement>('.verify code')!;
+	const builds = [...document.querySelectorAll<HTMLButtonElement>('.verify .build')];
 
 	/** The processor, where the browser says it: Chrome and Edge. */
 	async function hints(): Promise<Hints> {
@@ -104,53 +150,105 @@ const columns = [
 		}
 	}
 
-	/** Fill in the button for the visitor's computer, or offer the app in the browser on a phone. */
+	/** Write the commands of a check, a line each. */
+	function write(commands: string[]) {
+		lines.replaceChildren(
+			...commands.map((command) => {
+				// A copy of a line the page came with, which carries the page's styles.
+				const line = lines.firstElementChild!.cloneNode() as HTMLElement;
+				line.textContent = command;
+				return line;
+			}),
+		);
+	}
+
+	/** Show the check of one Linux build's signature, and mark it as the one chosen. */
+	function check(build: Build) {
+		write(verifying(build));
+		for (const button of builds) button.setAttribute('aria-pressed', String(button.dataset.file === build.file));
+	}
+
+	// The one-line install is a Mac's and Linux's, which the browser says at
+	// once: settled before the first paint where it can be, so it isn't seen
+	// to go. A Mac's check is its own, with nothing to choose.
+	const { system } = detect(browser);
+	if (system !== 'mac' && system !== 'linux') terminal.hidden = true;
+	if (system === 'mac') {
+		write([lines.dataset.mac ?? '']);
+		document.querySelector<HTMLElement>('.verify .builds')!.hidden = true;
+	}
+
+	// Linux gets two buttons, and their room is kept from the start too.
+	const box = document.querySelector<HTMLElement>('.pick')!;
+	box.dataset.system = system ?? '';
+
+	/** Fill in the buttons for the visitor's computer, or offer the app in the browser on a phone. */
 	async function offer() {
-		const computer = detect({ userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints, hints: await hints() });
-		const build = pick(computer);
-		if (!build) {
+		const computer = detect({ ...browser, hints: await hints() });
+		const top = offered(computer);
+		if (!top) {
+			box.hidden = true;
 			document.querySelector<HTMLElement>('.no-pick')!.hidden = false;
 			return;
 		}
-		const pickBox = document.querySelector<HTMLElement>('.pick')!;
-		const button = pickBox.querySelector('a')!;
-		button.href = linkTo(build);
-		button.textContent = `Download for ${SYSTEMS[build.system]}`;
-		// The others of its system, under the button: "Apple silicon · Intel Mac?"
-		const others = pickBox.querySelector('.others')!;
-		const label = (other: (typeof BUILDS)[number]) =>
-			build.system === 'linux'
-				? `${other.kind === 'deb' ? '.deb' : other.kind} ${other.label}`
-				: build.system === 'mac'
-					? `${other.label} Mac`
-					: other.label;
-		const own = document.createElement('span');
-		own.textContent = label(build);
-		others.append(own);
-		for (const other of BUILDS.filter((each) => each.system === build.system && each !== build)) {
-			const link = document.createElement('a');
-			link.href = linkTo(other);
-			link.textContent = build.system === 'mac' ? `${label(other)}?` : label(other);
-			others.append(' · ', link);
+		const buttons = box.querySelectorAll<HTMLAnchorElement>('.button');
+		top.buttons.forEach(({ build, label }, index) => {
+			buttons[index].href = linkTo(build);
+			buttons[index].querySelector('span')!.textContent = label;
+			buttons[index].hidden = false;
+		});
+		// The other build they may need, as a question: "Intel Mac?"
+		if (top.question) {
+			const question = box.querySelector<HTMLAnchorElement>('.question')!;
+			question.href = linkTo(top.question.build);
+			question.textContent = top.question.label;
+			question.hidden = false;
 		}
-		pickBox.hidden = false;
+		if (computer.system === 'linux') check(top.buttons[0].build);
 	}
 
 	offer();
 
+	for (const button of builds) {
+		button.addEventListener('click', () => {
+			const build = BUILDS.find((each) => each.file === button.dataset.file);
+			if (build) check(build);
+		});
+	}
+
+	const reveal = document.querySelector<HTMLButtonElement>('.reveal')!;
+	reveal.addEventListener('click', () => {
+		const open = reveal.getAttribute('aria-expanded') !== 'true';
+		reveal.setAttribute('aria-expanded', String(open));
+		document.querySelector<HTMLElement>('#verify')!.hidden = !open;
+	});
+
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
 		button.addEventListener('click', async () => {
-			await navigator.clipboard.writeText(button.dataset.copy ?? '');
-			button.textContent = 'Copied';
-			setTimeout(() => (button.textContent = 'Copy'), 1500);
+			const code = button.parentElement!.querySelector('code')!;
+			// The check's commands are an element each: a line each, copied.
+			const text = code.children.length > 0 ? [...code.children].map((line) => line.textContent).join('\n') : code.textContent;
+			try {
+				await navigator.clipboard.writeText(text ?? '');
+			} catch {
+				// A page that may not write to the clipboard: nothing is copied, and nothing says it was.
+				return;
+			}
+			button.classList.add('copied');
+			setTimeout(() => button.classList.remove('copied'), 1500);
 		});
 	}
 </script>
 
 <style>
+	/* One column for the whole page, so the command, the check and the cards share their edges. */
+	.page {
+		max-width: 50rem;
+	}
+
 	.top {
 		padding-top: clamp(3rem, 8vw, 5rem);
-		padding-bottom: 3rem;
+		padding-bottom: 1rem;
 		text-align: center;
 	}
 
@@ -161,6 +259,26 @@ const columns = [
 		letter-spacing: -0.03em;
 	}
 
+	h2 {
+		margin: 0 0 0.875rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		text-align: center;
+	}
+
+	.icon {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* The button and its question keep their room while the browser is asked what it runs on, so nothing under them moves. */
 	.pick,
 	.no-pick {
 		display: flex;
@@ -169,120 +287,222 @@ const columns = [
 		gap: 0.75rem;
 	}
 
-	.pick[hidden],
-	.no-pick[hidden] {
-		display: none;
+	.pick {
+		min-height: 5.75rem;
 	}
 
-	.others,
+	.pick[data-system='linux'] {
+		min-height: 7.875rem;
+	}
+
+	/* Linux's two, one over the other and as wide as each other. */
+	.buttons {
+		display: inline-grid;
+		gap: 0.75rem;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	.question,
 	.no-pick p {
 		margin: 0;
 		color: var(--text-soft);
 		font-size: 0.9375rem;
 	}
 
-	.all {
-		padding-top: 2rem;
-	}
-
-	.columns {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-		align-items: start;
-		gap: 1rem;
-	}
-
-	.column {
-		padding: 1.25rem 1.375rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--panel);
-	}
-
-	.column h3 {
-		margin: 0 0 0.75rem;
-		font-size: 1.125rem;
-	}
-
-	.kind {
-		margin: 0.75rem 0 0.25rem;
-		color: var(--text-soft);
-		font-size: 0.8125rem;
-	}
-
-	.column ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.column a {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.375rem;
-		padding: 0.5rem 0.875rem;
-		border: 1px solid var(--line);
-		border-radius: 0.5rem;
-		background: var(--bg);
-		color: var(--text);
-		font-weight: 500;
+	.question {
+		color: var(--link);
 		text-decoration: none;
 	}
 
-	.column a:hover {
-		border-color: var(--accent);
+	.question:hover {
+		text-decoration: underline;
 	}
 
-	.column a span {
-		color: var(--text-soft);
-		font-size: 0.8125rem;
-		font-weight: 400;
+	.terminal {
+		margin-top: 3rem;
 	}
 
-	.terminal p {
-		max-width: 44rem;
-		color: var(--text-soft);
+	/* The line to copy and the check under it: the same box, as wide as the cards together. */
+	.command,
+	.verify {
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--panel);
+		text-align: left;
 	}
 
-	.command {
+	.command,
+	.lines {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		max-width: 44rem;
-		margin-block: 1rem;
-		padding: 0.75rem 0.75rem 0.75rem 1rem;
-		border: 1px solid var(--line);
-		border-radius: 0.625rem;
-		background: var(--panel);
+		padding: 0.625rem 0.625rem 0.625rem 1.125rem;
 	}
 
-	.command code {
+	.command code,
+	.lines code {
 		flex: 1;
 		min-width: 0;
 		overflow-wrap: anywhere;
+		font-size: 0.875rem;
+	}
+
+	/* A command a line, and one too long for its line carried on under itself, set in. */
+	.lines {
+		align-items: flex-start;
+	}
+
+	.lines code {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		padding-block: 0.4375rem;
+	}
+
+	.lines code span {
+		padding-left: 1.5em;
+		text-indent: -1.5em;
 	}
 
 	.copy {
 		flex: none;
-		padding: 0.375rem 0.875rem;
-		border: 1px solid var(--line);
+		display: inline-flex;
+		padding: 0.5rem;
+		border: 0;
 		border-radius: 0.5rem;
-		background: var(--bg);
+		background: none;
+		color: var(--text-soft);
+		cursor: pointer;
+	}
+
+	.copy:hover {
+		background: var(--panel-strong);
 		color: var(--text);
+	}
+
+	.copy .copied-icon,
+	.copy.copied .copy-icon {
+		display: none;
+	}
+
+	.copy.copied .copied-icon {
+		display: block;
+	}
+
+	.under {
+		display: flex;
+		justify-content: center;
+		gap: 1.5rem;
+		margin: 0.75rem 0 0;
+		font-size: 0.9375rem;
+	}
+
+	.under a,
+	.reveal {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--link);
+		font: inherit;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.under a:hover,
+	.reveal:hover {
+		text-decoration: underline;
+	}
+
+	.verify {
+		margin-top: 0.75rem;
+	}
+
+	/* Which build's check: the one chosen on the page's own ground, as a tab is. */
+	.builds {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		padding: 0.625rem 0.625rem 0;
+	}
+
+	.build {
+		padding: 0.25rem 0.75rem;
+		border: 1px solid transparent;
+		border-radius: 999px;
+		background: none;
+		color: var(--text-soft);
 		font: inherit;
 		font-size: 0.875rem;
 		cursor: pointer;
 	}
 
-	.copy:hover {
-		border-color: var(--accent);
+	.build:hover {
+		color: var(--text);
 	}
 
-	.small {
+	.build[aria-pressed='true'] {
+		border-color: var(--line);
+		background: var(--bg);
+		color: var(--text);
+	}
+
+	.platforms {
+		padding-top: 3rem;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: 1rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.875rem;
+		padding: 1.125rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--panel);
+	}
+
+	.card h3 {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.card .button {
+		padding: 0.625rem 1rem;
 		font-size: 0.9375rem;
-		margin: 0.5rem 0;
+	}
+
+	.card ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875rem;
+	}
+
+	.card li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		color: var(--text-soft);
+	}
+
+	.card li a {
+		color: var(--link);
+		text-decoration: none;
+	}
+
+	.card li a:hover {
+		text-decoration: underline;
 	}
 </style>
