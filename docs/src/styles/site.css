@@ -14,6 +14,7 @@
 	--accent-hover: #4338ca;
 	--on-accent: #ffffff;
 	--link: #4338ca;
+	--highlight: #4f46e5;
 	--shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 40px -12px rgb(15 23 42 / 0.25);
 	--radius: 0.75rem;
 	--page: 72rem;
@@ -33,6 +34,7 @@
 		--accent: #6366f1;
 		--accent-hover: #4f46e5;
 		--link: #a5b4fc;
+		--highlight: #818cf8;
 		--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 48px -12px rgb(0 0 0 / 0.6);
 	}
 }
@@ -189,6 +191,7 @@ code {
 
 .dropdown li a {
 	display: block;
+	white-space: nowrap;
 	padding: 0.5rem 0.75rem;
 	border-radius: 0.5rem;
 	color: var(--text);

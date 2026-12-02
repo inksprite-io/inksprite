@@ -46,9 +46,9 @@ export default defineConfig({
 					items: [
 						{ label: 'All Features', link: '/features/' },
 						{ label: 'Creative Writing', link: '/features/creative-writing/' },
-						{ label: 'Research', link: '/features/research/' },
-						{ label: 'Roleplay and Solo Games', link: '/features/roleplay-and-games/' },
-						{ label: 'Coding Agents', link: '/features/coding-agents/' },
+						{ label: 'Research and Learning', link: '/features/research/' },
+						{ label: 'Spec-Driven Development', link: '/features/coding-agents/' },
+						{ label: 'Roleplay and Tabletop Gaming', link: '/features/roleplay-and-games/' },
 					],
 				},
 				{

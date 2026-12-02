@@ -126,11 +126,7 @@ What is only for developing inksprite, and never released, checks `hasDevFeature
 
 ### Third-party material
 
-This repository is published. The rulebooks, books, papers, character cards and chats we test against are other people's work:
-
-- Keep them in the gitignored folders: `app/harness/test-*/` (cards, chats, PDFs, epubs), `app/harness/research/`, and `local/` at the repository root.
-- Never name them in anything committed: design notes, comments, tests, fixtures, harness findings, commit messages. A commit is published as it is made, message and all, so one that names them can't be put right by the next. Describe them by their role instead: "the largest rulebook", "a third-party card", "a novel".
-- Never copy their text into a test or fixture, not even a heading or a line. Make up text of the same shape.
+This repository is published, and the rulebooks, adventures, books, papers, character cards and chats we test and play with are other people's work: don't publish their work through it. Their text, tables, art and maps stay in the gitignored folders (`app/harness/test-*/`, `app/harness/research/`, `local/`), and a test or fixture makes up text of the same shape rather than copying theirs. The development record (design notes, code, tests, commit messages) speaks of them by their role ("the largest rulebook", "a third-party card"), not their names, since a commit is published as it is made and can't be taken back. What we make by playing with them is ours, as an actual-play write-up is its writer's: a screenshot or a short excerpt of a session on the site or in the guides, or a post that names what was played, so long as nothing suggests their owners endorse inksprite.
 
 ### Testing
 

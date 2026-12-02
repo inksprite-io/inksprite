@@ -1,57 +1,92 @@
 ---
 // inksprite.io: the landing page. Everything it says is in WORDS below, the
-// writer's to write; what's in brackets is a slot still to be written.
-import { Image } from 'astro:assets';
+// writer's to write.
+import { Image, getImage } from 'astro:assets';
 import Layout from '../components/site/Layout.astro';
-import { APP, DOCS, FEATURES, GITHUB, HELP } from '../components/site/links.js';
+import { APP, FEATURES } from '../components/site/links.js';
 import screenshot from '../../readme/home-preschool.webp';
+import firstChat from '../assets/guide/first-chat.png';
+import firstChatDark from '../assets/guide/first-chat-dark.png';
+import summaries from '../assets/guide/research-summaries.png';
+import summariesDark from '../assets/guide/research-summaries-dark.png';
+import dice from '../assets/guide/roleplay-dice.png';
+import diceDark from '../assets/guide/roleplay-dice-dark.png';
+import comments from '../assets/guide/research-comments.png';
+import commentsDark from '../assets/guide/research-comments-dark.png';
 
 const WORDS = {
 	title: 'inksprite',
-	pitch: '[The pitch, in a line]',
-	more: '[A sentence or two on what only inksprite combines: free; your own AI provider, or a model on your own computer; your work kept on your device; a chat that edits your work, with suggestions you accept or reject.]',
-	open: 'Open in your browser',
-	openNote: 'No account, nothing to install',
+	pitch: 'Write. Learn. Create.',
+	tagline: 'Keep your privacy. **Lose the censorship.**',
+	more: 'The **research and writing** app that gives you the tools to take',
+	more2: '**your ideas** and make them a reality.',
+	open: 'Start writing',
 	download: 'Download the desktop app',
+	join: 'inksprite is **free** and **open source**.',
 	screenshot: 'inksprite with a project’s outline, a document, and a chat beside it',
 	points: [
-		{ heading: '[Free]', text: '[A sentence backing up the pitch.]' },
-		{ heading: '[Your own AI, or a local model]', text: '[A sentence backing up the pitch.]' },
-		{ heading: '[Your work on your device]', text: '[A sentence backing up the pitch.]' },
-		{ heading: '[A chat that edits with you]', text: '[A sentence backing up the pitch.]' },
-		{ heading: '[Open source]', text: '[A sentence backing up the pitch.]' },
-		{ heading: '[In a browser or on the desktop]', text: '[A sentence backing up the pitch.]' },
+		{ heading: 'AI, your way.', text: 'Write, edit, research, and brainstorm with any model. No censorship. No restrictions.' },
+		{ heading: 'Powerful and extensible.', text: 'Write your own tools and skills. Connect to other apps.' },
+		{ heading: 'Real privacy.', text: 'Your work lives on your device, and doesn’t go anywhere unless you want it to.' },
+		{ heading: 'Open source.', text: 'Read the source. Tinker to your heart’s content.' },
 	],
 	usesHeading: 'What people use it for',
 	uses: {
-		'Creative Writing': '[A line for writers.]',
-		Research: '[A line for research.]',
-		'Roleplay and Solo Games': '[A line for roleplay and solo games.]',
-		'Coding Agents': '[A line for working with a coding agent.]',
+		'Creative Writing': 'Get feedback on a draft. Brainstorm your villain’s origin story. Or just write some **terrible fanfiction**.',
+		'Research and Learning': 'Search and summarize the state of the art. Get help with your homework. **Teach yourself** a new skill.',
+		'Spec-Driven Development': 'Write and review technical designs in a format that **works for humans** too.',
+		'Roleplay and Tabletop Gaming': 'Create a fantasy world. **Find inspiration** for your next session. Play D&D by yourself.',
 	},
-	moreHeading: 'Find out more',
-	links: [
-		{ label: 'All features', href: `${DOCS}/features/` },
-		{ label: 'Getting started', href: `${DOCS}/getting-started/` },
-		{ label: 'The desktop app', href: '/download/' },
-		{ label: 'Get help', href: HELP },
-		{ label: 'GitHub', href: GITHUB },
-	],
 };
+
+/**
+ * A picture of the app for each kind of use, light and dark, and the part of
+ * it the card shows: `zoom` times the card's width, moved left and up by `x`
+ * and `y` of the picture's own width and height.
+ */
+const PICTURES = {
+	'Creative Writing': { light: firstChat, dark: firstChatDark, zoom: 1.7, x: 0.24, y: 0 },
+	'Research and Learning': { light: summaries, dark: summariesDark, zoom: 1.7, x: 0.2, y: 0 },
+	'Roleplay and Tabletop Gaming': { light: dice, dark: diceDark, zoom: 1.7, x: 0.27, y: 0.04 },
+	'Spec-Driven Development': { light: comments, dark: commentsDark, zoom: 1.7, x: 0, y: 0.06 },
+};
+
+const uses = await Promise.all(
+	FEATURES.map(async ({ label, href }) => {
+		const { light, dark, zoom, x, y } = PICTURES[label as keyof typeof PICTURES];
+		const [lightImage, darkImage] = await Promise.all(
+			[light, dark].map((src) => getImage({ src, width: Math.min(src.width, 1400), format: 'webp' })),
+		);
+		return {
+			label,
+			href,
+			// A sentence a line.
+			lines: WORDS.uses[label as keyof typeof WORDS.uses].split(/(?<=\.)\s+/),
+			light: lightImage.src,
+			dark: darkImage.src,
+			crop: `--zoom: ${zoom}; --x: ${x * 100}%; --y: ${y * 100}%`,
+		};
+	}),
+);
+
+/** A line of WORDS in pieces between its `**`s, each odd one in bold. */
+const pieces = (line: string) => line.split('**');
+
+/** A line of WORDS without its `**`s, for search results and shared links. */
+const plain = (line: string) => line.replaceAll('**', '');
 ---
 
-<Layout title={WORDS.title} description={WORDS.more} path="/">
+<Layout title={WORDS.title} description={`${plain(WORDS.tagline)} ${plain(WORDS.more)} ${plain(WORDS.more2)}`} path="/">
 	<section class="hero">
 		<div class="page">
 			<h1>{WORDS.pitch}</h1>
-			<p class="more">{WORDS.more}</p>
+			<p class="tagline">{pieces(WORDS.tagline).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</p>
+			<p class="more">{pieces(WORDS.more).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}<br/>{pieces(WORDS.more2).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</p>
 			<div class="actions">
-				<div class="open">
-					<a class="button primary large" href={APP}>{WORDS.open}</a>
-					<span>{WORDS.openNote}</span>
-				</div>
-				<a class="button secondary" href="/download/">{WORDS.download}</a>
+				<a class="button primary large" href={APP}>{WORDS.open}</a>
+				<a class="button secondary large" href="/download/">{WORDS.download}</a>
 			</div>
+			<p class="join">{pieces(WORDS.join).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</p>
 		</div>
 		<div class="page shot">
 			<Image src={screenshot} alt={WORDS.screenshot} widths={[800, 1200, 2000]} sizes="(max-width: 72rem) 100vw, 72rem" loading="eager" />
@@ -78,27 +113,24 @@ const WORDS = {
 			<h2>{WORDS.usesHeading}</h2>
 			<ul>
 				{
-					FEATURES.map(({ label, href }) => (
+					uses.map(({ label, href, lines, light, dark, crop }) => (
 						<li>
 							<a href={href}>
-								<h3>{label}</h3>
-								<p>{WORDS.uses[label as keyof typeof WORDS.uses]}</p>
+								<div class="words">
+									<h3>{label}</h3>
+									<p>
+										{lines.map((line) => (
+											<span>{pieces(line).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</span>
+										))}
+									</p>
+								</div>
+								<div class="picture" style={crop}>
+									<picture>
+										<source srcset={dark} media="(prefers-color-scheme: dark)" />
+										<img src={light} alt="" loading="lazy" decoding="async" />
+									</picture>
+								</div>
 							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
-
-	<section class="links">
-		<div class="page">
-			<h2>{WORDS.moreHeading}</h2>
-			<ul>
-				{
-					WORDS.links.map(({ label, href }) => (
-						<li>
-							<a href={href}>{label}</a>
 						</li>
 					))
 				}
@@ -116,43 +148,73 @@ const WORDS = {
 
 	h1 {
 		max-width: 48rem;
-		margin: 0 auto 1.25rem;
-		font-size: clamp(2.25rem, 6vw, 3.75rem);
-		line-height: 1.08;
-		letter-spacing: -0.035em;
+		margin: 0 auto 1rem;
+		font-size: clamp(2.5rem, 7vw, 4.25rem);
+		line-height: 1.05;
+		letter-spacing: -0.04em;
 		text-wrap: balance;
 	}
 
-	.more {
+	.tagline,
+	.more,
+	.join {
 		max-width: 40rem;
-		margin: 0 auto 2.25rem;
-		color: var(--text-soft);
-		font-size: clamp(1.0625rem, 2vw, 1.25rem);
+		margin-inline: auto;
 		text-wrap: pretty;
 	}
 
+	.tagline {
+		margin-block: 0 0.5rem;
+		font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	/* Wide enough that the line's first half fits before its break. */
+	.more {
+		max-width: 44rem;
+		margin-block: 0 2.5rem;
+		color: var(--text-soft);
+		font-size: clamp(1.0625rem, 2vw, 1.25rem);
+	}
+
+	/* Wide enough for one line on a desktop. */
+	.join {
+		max-width: 48rem;
+		margin-block: 1rem 0;
+		color: var(--text-soft);
+		font-size: 1.0625rem;
+	}
+
+	/* Words in bold stand out of the grey around them, in a colour of their
+	   own, and are never split across lines. */
+	.tagline strong,
+	.more strong,
+	.join strong {
+		color: var(--highlight);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	/* The two buttons side by side, each column as wide as the wider button;
+	   on a phone, one over the other. */
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: flex-start;
+		display: inline-grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
 		gap: 1rem;
 	}
 
-	.open {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.5rem;
+	.actions .button {
+		padding: 1rem 2.25rem;
+		font-size: 1.1875rem;
 	}
 
-	.open span {
-		color: var(--text-soft);
-		font-size: 0.875rem;
-	}
-
-	.actions .secondary {
-		margin-top: 0.125rem;
+	@media (max-width: 30rem) {
+		.actions {
+			display: grid;
+			grid-auto-flow: row;
+		}
 	}
 
 	.shot {
@@ -168,43 +230,74 @@ const WORDS = {
 	}
 
 	.points ul,
-	.uses ul,
-	.links ul {
+	.uses ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 		display: grid;
-		gap: 1rem;
+	}
+
+	/* Four points two by two, each under a rule; one under another on a
+	   phone. */
+	.points {
+		padding-block: 4.5rem 2rem;
 	}
 
 	.points ul {
-		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-		gap: 2rem 2.5rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem clamp(2.5rem, 6vw, 5rem);
 	}
 
-	.points h3,
-	.uses h3 {
-		margin: 0 0 0.375rem;
-		font-size: 1.0625rem;
-		line-height: 1.35;
+	.points li {
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--line);
 	}
 
-	.points p,
-	.uses p {
+	.points h3 {
+		margin: 0 0 0.625rem;
+		font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+	}
+
+	.points p {
 		margin: 0;
 		color: var(--text-soft);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
+
+	@media (max-width: 36rem) {
+		.points ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+	}
+
+	/* A card a row: the words at its top left, a sentence a line, and a
+	   corner of the app peeking in on the right, its top level with the
+	   words'. On a phone, words over picture. */
+	.uses {
+		padding-block: 4rem 5rem;
+	}
+
+	.uses h2 {
+		margin-bottom: 2rem;
 	}
 
 	.uses ul {
-		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
 	}
 
 	.uses a {
-		display: block;
-		height: 100%;
-		padding: 1.25rem 1.375rem;
+		display: grid;
+		grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+		column-gap: clamp(2rem, 5vw, 4rem);
+		overflow: hidden;
 		border: 1px solid var(--line);
-		border-radius: var(--radius);
+		border-radius: 1.25rem;
 		background: var(--panel);
 		color: inherit;
 		text-decoration: none;
@@ -215,29 +308,80 @@ const WORDS = {
 		border-color: var(--accent);
 	}
 
+	.words {
+		padding: 3rem 0 3rem 3rem;
+	}
+
+	.uses h3 {
+		margin: 0 0 1rem;
+		font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+		line-height: 1.15;
+		letter-spacing: -0.025em;
+	}
+
 	.uses h3::after {
 		content: '\00a0→';
 		color: var(--link);
 	}
 
-	.links ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
+	.uses p {
+		margin: 0;
+		color: var(--text-soft);
+		font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+		line-height: 1.6;
+		text-wrap: pretty;
 	}
 
-	.links a {
+	.uses p span {
 		display: block;
-		padding: 0.625rem 1.125rem;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		color: var(--text);
-		font-weight: 500;
-		text-decoration: none;
 	}
 
-	.links a:hover {
-		border-color: var(--accent);
-		color: var(--link);
+	.uses p strong {
+		color: var(--highlight);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.picture {
+		position: relative;
+		align-self: end;
+		margin-top: 3rem;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-width: 1px 0 0 1px;
+		border-top-left-radius: 0.75rem;
+		background: var(--bg);
+		translate: 0 0;
+		transition: translate 0.2s;
+	}
+
+	.uses a:hover .picture {
+		translate: -0.25rem -0.25rem;
+	}
+
+	.picture img {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: calc(100% * var(--zoom));
+		max-width: none;
+		height: auto;
+		transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+	}
+
+	@media (max-width: 48rem) {
+		.uses a {
+			grid-template-columns: 1fr;
+		}
+
+		.words {
+			padding: 2rem 2rem 0;
+		}
+
+		.picture {
+			margin: 1.75rem 0 0 2rem;
+			aspect-ratio: 16 / 10;
+		}
 	}
 </style>

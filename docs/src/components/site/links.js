@@ -25,7 +25,7 @@ export const FEEDBACK = 'feedback@inksprite.io';
 /** The Features menu: what inksprite has for each kind of use, a page of the guide each. */
 export const FEATURES = [
 	{ label: 'Creative Writing', href: `${DOCS}/features/creative-writing/` },
-	{ label: 'Research', href: `${DOCS}/features/research/` },
-	{ label: 'Roleplay and Solo Games', href: `${DOCS}/features/roleplay-and-games/` },
-	{ label: 'Coding Agents', href: `${DOCS}/features/coding-agents/` },
+	{ label: 'Research and Learning', href: `${DOCS}/features/research/` },
+	{ label: 'Spec-Driven Development', href: `${DOCS}/features/coding-agents/` },
+	{ label: 'Roleplay and Tabletop Gaming', href: `${DOCS}/features/roleplay-and-games/` },
 ];
