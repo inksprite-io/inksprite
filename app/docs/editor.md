@@ -44,272 +44,272 @@
 - [ParsedMarkup][40]
 - [TOKEN_PATTERN][41]
 - [CLOSE_PATTERN][42]
-- [newCommentId][43]
-- [BREAK_PATTERN][44]
-- [closeMarkup][45]
-  - [Parameters][46]
-- [cleanComment][47]
+- [threadIn][43]
+  - [Parameters][44]
+- [newCommentId][45]
+- [BREAK_PATTERN][46]
+- [closeMarkup][47]
   - [Parameters][48]
-- [commentOf][49]
+- [cleanComment][49]
   - [Parameters][50]
-- [parseMarkup][51]
+- [commentOf][51]
   - [Parameters][52]
-- [stack][53]
-- [pairs][54]
-- [pop][55]
-- [pop][56]
+- [parseMarkup][53]
+  - [Parameters][54]
+- [stack][55]
+- [pairs][56]
 - [pop][57]
-- [tokens][58]
-- [runs][59]
-- [runs][60]
-- [get][61]
-- [get][62]
+- [pop][58]
+- [pop][59]
+- [tokens][60]
+- [runs][61]
+- [runs][62]
 - [get][63]
 - [get][64]
-- [Span][65]
-- [renderMarkup][66]
-  - [Parameters][67]
-- [pop][68]
-- [pop][69]
-- [open][70]
-- [open][71]
+- [get][65]
+- [get][66]
+- [Span][67]
+- [renderMarkup][68]
+  - [Parameters][69]
+- [pop][70]
+- [pop][71]
 - [open][72]
-- [joinRuns][73]
-  - [Parameters][74]
-- [joined][75]
-- [joined][76]
-- [last][77]
-- [halvesOf][78]
-  - [Parameters][79]
+- [open][73]
+- [open][74]
+- [joinRuns][75]
+  - [Parameters][76]
+- [joined][77]
+- [joined][78]
+- [last][79]
 - [halvesOf][80]
   - [Parameters][81]
-- [countAhead][82]
+- [halvesOf][82]
   - [Parameters][83]
-- [markupOffset][84]
+- [countAhead][84]
   - [Parameters][85]
-- [changeStretch][86]
+- [markupOffset][86]
   - [Parameters][87]
-- [withoutRuns][88]
+- [changeStretch][88]
   - [Parameters][89]
-- [findComments][90]
+- [withoutRuns][90]
   - [Parameters][91]
-- [settleComments][92]
+- [findComments][92]
   - [Parameters][93]
-- [withoutComments][94]
+- [settleComments][94]
   - [Parameters][95]
-- [HALF_PATTERN][96]
-- [quoteWithoutComments][97]
-  - [Parameters][98]
-- [nearest][99]
+- [withoutComments][96]
+  - [Parameters][97]
+- [HALF_PATTERN][98]
+- [quoteWithoutComments][99]
   - [Parameters][100]
 - [nearest][101]
   - [Parameters][102]
-- [editStretch][103]
+- [nearest][103]
   - [Parameters][104]
-- [lost][105]
-- [lost][106]
-- [kept][107]
-- [spans][108]
-- [spans][109]
-- [editAroundComments][110]
-  - [Parameters][111]
-- [IndexedMarkup][112]
-  - [Properties][113]
-- [indexMarkup][114]
-  - [Parameters][115]
-- [knots][116]
-- [startsAt][117]
-- [endsAt][118]
-- [knotsBy][119]
-- [knotsBy][120]
+- [editStretch][105]
+  - [Parameters][106]
+- [lost][107]
+- [lost][108]
+- [kept][109]
+- [spans][110]
+- [spans][111]
+- [editAroundComments][112]
+  - [Parameters][113]
+- [IndexedMarkup][114]
+  - [Properties][115]
+- [indexMarkup][116]
+  - [Parameters][117]
+- [knots][118]
+- [startsAt][119]
+- [endsAt][120]
 - [knotsBy][121]
-  - [Parameters][122]
-- [knotAround][123]
+- [knotsBy][122]
+- [knotsBy][123]
   - [Parameters][124]
-- [counted][125]
+- [knotAround][125]
   - [Parameters][126]
-- [Part][127]
-  - [Properties][128]
+- [counted][127]
+  - [Parameters][128]
 - [Part][129]
   - [Properties][130]
-- [lengthOf][131]
-  - [Parameters][132]
-- [endOf][133]
+- [Part][131]
+  - [Properties][132]
+- [lengthOf][133]
   - [Parameters][134]
 - [endOf][135]
   - [Parameters][136]
 - [endOf][137]
   - [Parameters][138]
-- [markdownOf][139]
+- [endOf][139]
   - [Parameters][140]
-- [cutPart][141]
+- [markdownOf][141]
   - [Parameters][142]
-- [][143]
-- [joinedAcross][144]
-  - [Parameters][145]
-- [editPlacesAroundComments][146]
+- [cutPart][143]
+  - [Parameters][144]
+- [][145]
+- [joinedAcross][146]
   - [Parameters][147]
-- [before][148]
-- [before][149]
-- [after][150]
-- [after][151]
-- [resolved][152]
-- [reached][153]
-- [bringBack][154]
-- [partAt][155]
-  - [Parameters][156]
-- [neighbour][157]
+- [editPlacesAroundComments][148]
+  - [Parameters][149]
+- [before][150]
+- [before][151]
+- [after][152]
+- [after][153]
+- [resolved][154]
+- [reached][155]
+- [bringBack][156]
+- [partAt][157]
   - [Parameters][158]
-- [stretchStart][159]
+- [neighbour][159]
   - [Parameters][160]
-- [stretchEnd][161]
+- [stretchStart][161]
   - [Parameters][162]
-- [take][163]
+- [stretchEnd][163]
   - [Parameters][164]
-- [taken][165]
-- [rewriteAroundComments][166]
-  - [Parameters][167]
-- [placed][168]
-- [countComments][169]
-  - [Parameters][170]
-- [CONTEXT_CHARS][171]
-- [newPost][172]
-  - [Parameters][173]
-- [authorOf][174]
+- [take][165]
+  - [Parameters][166]
+- [taken][167]
+- [rewriteAroundComments][168]
+  - [Parameters][169]
+- [placed][170]
+- [countComments][171]
+  - [Parameters][172]
+- [CONTEXT_CHARS][173]
+- [newPost][174]
   - [Parameters][175]
-- [suggesterOf][176]
+- [authorOf][176]
   - [Parameters][177]
-- [newThread][178]
+- [suggesterOf][178]
   - [Parameters][179]
-- [placedIds][180]
+- [newThread][180]
   - [Parameters][181]
-- [threadState][182]
+- [placedIds][182]
   - [Parameters][183]
-- [wordsAround][184]
+- [threadState][184]
   - [Parameters][185]
-- [suggestionPlaced][186]
+- [wordsAround][186]
   - [Parameters][187]
-- [settleThreads][188]
+- [suggestionPlaced][188]
   - [Parameters][189]
-- [next][190]
-- [next][191]
-- [liftThreads][192]
-  - [Parameters][193]
-- [withThreadsOnly][194]
+- [settleThreads][190]
+  - [Parameters][191]
+- [next][192]
+- [next][193]
+- [liftThreads][194]
   - [Parameters][195]
-- [countOpen][196]
+- [withThreadsOnly][196]
   - [Parameters][197]
-- [sameThread][198]
+- [countOpen][198]
   - [Parameters][199]
-- [said][200]
+- [sameThread][200]
   - [Parameters][201]
-- [placeThread][202]
+- [said][202]
   - [Parameters][203]
-- [spots][204]
-- [commentOn][205]
-  - [Parameters][206]
-- [PlacedThread][207]
-  - [Properties][208]
-- [readableText][209]
-  - [Parameters][210]
-- [byId][211]
-- [byId][212]
-- [WIDEN_STEP][213]
-- [passageInText][214]
-  - [Parameters][215]
-- [][216]
-- [withoutComment][217]
-  - [Parameters][218]
-- [CommentRange][219]
-- [runsOver][220]
-  - [Parameters][221]
-- [ranges][222]
-- [ranges][223]
+- [placeThread][204]
+  - [Parameters][205]
+- [spots][206]
+- [commentOn][207]
+  - [Parameters][208]
+- [PlacedThread][209]
+  - [Properties][210]
+- [readableText][211]
+  - [Parameters][212]
+- [byId][213]
+- [byId][214]
+- [WIDEN_STEP][215]
+- [passageInText][216]
+  - [Parameters][217]
+- [][218]
+- [withoutComment][219]
+  - [Parameters][220]
+- [CommentRange][221]
+- [runsOver][222]
+  - [Parameters][223]
 - [ranges][224]
-- [going][225]
-- [commentRanges][226]
-  - [Parameters][227]
-- [pieces][228]
-- [pieces][229]
+- [ranges][225]
+- [ranges][226]
+- [going][227]
+- [commentRanges][228]
+  - [Parameters][229]
 - [pieces][230]
-- [keepComments][231]
-  - [Parameters][232]
-- [][233]
-- [nodes][234]
-- [nodes][235]
-- [nodes][236]
-- [commentAround][237]
-  - [Parameters][238]
-- [CommentEntry][239]
-  - [Properties][240]
-- [entriesOf][241]
-  - [Parameters][242]
-- [commentsInDoc][243]
-  - [Parameters][244]
-- [commentsGone][245]
-  - [Parameters][246]
-- [commentsInMarkdown][247]
-  - [Parameters][248]
-- [plainPassage][249]
-  - [Parameters][250]
-- [closeOf][251]
-  - [Parameters][252]
-- [CommentCount][253]
-- [commentMarkupPlugin][254]
+- [pieces][231]
+- [pieces][232]
+- [STRAYS_MOST][233]
+- [keepComments][234]
+  - [Parameters][235]
+- [][236]
+- [nodes][237]
+- [nodes][238]
+- [nodes][239]
+- [removeStrayComments][240]
+  - [Parameters][241]
+- [commentAround][242]
+  - [Parameters][243]
+- [CommentEntry][244]
+  - [Properties][245]
+- [entriesOf][246]
+  - [Parameters][247]
+- [commentsInDoc][248]
+  - [Parameters][249]
+- [commentsGone][250]
+  - [Parameters][251]
+- [commentsInMarkdown][252]
+  - [Parameters][253]
+- [plainPassage][254]
   - [Parameters][255]
-- [counts][256]
-- [counts][257]
-- [countOf][258]
-  - [Parameters][259]
-- [top][260]
-- [split][261]
-- [state][262]
-  - [Parameters][263]
-  - [state][264]
-- [state][265]
-  - [Parameters][266]
-  - [state][267]
-- [state][268]
-  - [Parameters][269]
-  - [state][270]
-- [state][271]
-  - [Parameters][272]
-  - [state][273]
-- [state][274]
-  - [Parameters][275]
-  - [state][276]
-- [state][277]
-  - [Parameters][278]
-  - [state][279]
-- [state][280]
-  - [Parameters][281]
-  - [state][282]
-- [loose][283]
-- [loose][284]
-- [editor/comparison][285]
-- [COMPARED][286]
-- [COMPARED][287]
-- [COMPARED][288]
-- [COMPARED][289]
-- [compareTexts][290]
-  - [Parameters][291]
-- [versionBetween][292]
-  - [Parameters][293]
-- [turned][294]
-  - [Parameters][295]
-- [addToSet][296]
-- [children][297]
-- [children][298]
-- [children][299]
-- [goneFirst][300]
-  - [Parameters][301]
-- [goneFirst][302]
-  - [Parameters][303]
-- [out][304]
-- [out][305]
-- [out][306]
-- [out][307]
-- [out][308]
+- [closeOf][256]
+  - [Parameters][257]
+- [CommentCount][258]
+- [commentMarkupPlugin][259]
+  - [Parameters][260]
+- [counts][261]
+- [counts][262]
+- [countOf][263]
+  - [Parameters][264]
+- [top][265]
+- [split][266]
+- [state][267]
+  - [Parameters][268]
+  - [state][269]
+- [state][270]
+  - [Parameters][271]
+  - [state][272]
+- [state][273]
+  - [Parameters][274]
+  - [state][275]
+- [state][276]
+  - [Parameters][277]
+  - [state][278]
+- [state][279]
+  - [Parameters][280]
+  - [state][281]
+- [state][282]
+  - [Parameters][283]
+  - [state][284]
+- [state][285]
+  - [Parameters][286]
+  - [state][287]
+- [loose][288]
+- [loose][289]
+- [editor/comparison][290]
+- [COMPARED][291]
+- [COMPARED][292]
+- [COMPARED][293]
+- [COMPARED][294]
+- [compareTexts][295]
+  - [Parameters][296]
+- [versionBetween][297]
+  - [Parameters][298]
+- [turned][299]
+  - [Parameters][300]
+- [addToSet][301]
+- [children][302]
+- [children][303]
+- [children][304]
+- [goneFirst][305]
+  - [Parameters][306]
+- [goneFirst][307]
+  - [Parameters][308]
 - [out][309]
 - [out][310]
 - [out][311]
@@ -318,883 +318,888 @@
 - [out][314]
 - [out][315]
 - [out][316]
-- [otherOf][317]
-  - [Parameters][318]
-- [isCompared][319]
-  - [Parameters][320]
-- [editor/diagrams][321]
-- [code_block][322]
-- [code_block][323]
-- [code_block][324]
-- [code_block][325]
-- [code_block][326]
-- [PAUSE_MS][327]
-- [STARTER][328]
-- [isDiagramNode][329]
-  - [Parameters][330]
-- [openDiagram][331]
-  - [Parameters][332]
-- [diagramAt][333]
-  - [Parameters][334]
-- [diagramUnder][335]
-  - [Parameters][336]
-- [diagramBeside][337]
-  - [Parameters][338]
-- [caretIn][339]
-  - [Parameters][340]
-- [insertDiagram][341]
-  - [Parameters][342]
-- [editDiagram][343]
-  - [Parameters][344]
-- [deleteDiagram][345]
-  - [Parameters][346]
-- [CodeView][347]
-  - [Parameters][348]
-  - [label][349]
-    - [Parameters][350]
-  - [update][351]
-    - [Parameters][352]
-- [DiagramView][353]
-  - [Parameters][354]
-  - [asked][355]
-  - [timer][356]
-  - [open][357]
-    - [Parameters][358]
-  - [draw][359]
-    - [Parameters][360]
-  - [show][361]
-    - [Parameters][362]
-  - [update][363]
-    - [Parameters][364]
-  - [stopEvent][365]
-    - [Parameters][366]
-  - [ignoreMutation][367]
-    - [Parameters][368]
-- [ARROWS][369]
-- [ArrowDown][370]
-- [caretAfter][371]
-  - [Parameters][372]
-- [keyed][373]
-  - [Parameters][374]
-- [event][375]
-- [event][376]
-- [event][377]
-- [diagramsPlugin][378]
-- [editor/format][379]
-- [link][380]
-- [link][381]
-- [Format][382]
-  - [Properties][383]
-- [MARKS][384]
-- [STYLES][385]
-- [WRAPPERS][386]
-- [TEXT_MARKS][387]
-- [styleOf][388]
-  - [Parameters][389]
-- [styleAt][390]
-  - [Parameters][391]
-- [style][392]
-- [rangeIn][393]
+- [out][317]
+- [out][318]
+- [out][319]
+- [out][320]
+- [out][321]
+- [otherOf][322]
+  - [Parameters][323]
+- [isCompared][324]
+  - [Parameters][325]
+- [editor/diagrams][326]
+- [code_block][327]
+- [code_block][328]
+- [code_block][329]
+- [code_block][330]
+- [code_block][331]
+- [PAUSE_MS][332]
+- [STARTER][333]
+- [isDiagramNode][334]
+  - [Parameters][335]
+- [openDiagram][336]
+  - [Parameters][337]
+- [diagramAt][338]
+  - [Parameters][339]
+- [diagramUnder][340]
+  - [Parameters][341]
+- [diagramBeside][342]
+  - [Parameters][343]
+- [caretIn][344]
+  - [Parameters][345]
+- [insertDiagram][346]
+  - [Parameters][347]
+- [editDiagram][348]
+  - [Parameters][349]
+- [deleteDiagram][350]
+  - [Parameters][351]
+- [CodeView][352]
+  - [Parameters][353]
+  - [label][354]
+    - [Parameters][355]
+  - [update][356]
+    - [Parameters][357]
+- [DiagramView][358]
+  - [Parameters][359]
+  - [asked][360]
+  - [timer][361]
+  - [open][362]
+    - [Parameters][363]
+  - [draw][364]
+    - [Parameters][365]
+  - [show][366]
+    - [Parameters][367]
+  - [update][368]
+    - [Parameters][369]
+  - [stopEvent][370]
+    - [Parameters][371]
+  - [ignoreMutation][372]
+    - [Parameters][373]
+- [ARROWS][374]
+- [ArrowDown][375]
+- [caretAfter][376]
+  - [Parameters][377]
+- [keyed][378]
+  - [Parameters][379]
+- [event][380]
+- [event][381]
+- [event][382]
+- [diagramsPlugin][383]
+- [editor/format][384]
+- [link][385]
+- [link][386]
+- [Format][387]
+  - [Properties][388]
+- [MARKS][389]
+- [STYLES][390]
+- [WRAPPERS][391]
+- [TEXT_MARKS][392]
+- [styleOf][393]
   - [Parameters][394]
-- [quoteRange][395]
+- [styleAt][395]
   - [Parameters][396]
-- [listRange][397]
-  - [Parameters][398]
-- [toggleQuote][399]
-  - [Parameters][400]
-- [toggleList][401]
-  - [Parameters][402]
-- [clearFormatting][403]
-  - [Parameters][404]
-- [COMMANDS][405]
-- [formatCommand][406]
+- [style][397]
+- [rangeIn][398]
+  - [Parameters][399]
+- [quoteRange][400]
+  - [Parameters][401]
+- [listRange][402]
+  - [Parameters][403]
+- [toggleQuote][404]
+  - [Parameters][405]
+- [toggleList][406]
   - [Parameters][407]
-- [Formatting][408]
-  - [Properties][409]
-- [formattingAt][410]
-  - [Parameters][411]
-- [on][412]
-- [can][413]
-- [hasStyles][414]
-  - [Parameters][415]
-- [editor/formulas][416]
-- [Side][417]
-- [formulaKey][418]
-- [isFormula][419]
+- [clearFormatting][408]
+  - [Parameters][409]
+- [COMMANDS][410]
+- [formatCommand][411]
+  - [Parameters][412]
+- [Formatting][413]
+  - [Properties][414]
+- [formattingAt][415]
+  - [Parameters][416]
+- [on][417]
+- [can][418]
+- [hasStyles][419]
   - [Parameters][420]
-- [asWritten][421]
-  - [Parameters][422]
-- [draw][423]
-  - [Parameters][424]
-- [texIn][425]
-  - [Parameters][426]
-- [views][427]
-- [FormulaView][428]
+- [editor/formulas][421]
+- [Side][422]
+- [formulaKey][423]
+- [isFormula][424]
+  - [Parameters][425]
+- [asWritten][426]
+  - [Parameters][427]
+- [draw][428]
   - [Parameters][429]
-  - [field][430]
-  - [preview][431]
-  - [update][432]
-    - [Parameters][433]
-  - [open][434]
-    - [Parameters][435]
-  - [fit][436]
-  - [key][437]
+- [texIn][430]
+  - [Parameters][431]
+- [views][432]
+- [FormulaView][433]
+  - [Parameters][434]
+  - [field][435]
+  - [preview][436]
+  - [update][437]
     - [Parameters][438]
-  - [close][439]
+  - [open][439]
     - [Parameters][440]
-  - [stopEvent][441]
-    - [Parameters][442]
-  - [ignoreMutation][443]
-- [][444]
-- [leave][445]
-- [settle][446]
-  - [Parameters][447]
-- [made][448]
-- [made][449]
-  - [Parameters][450]
-- [made][451]
-- [caretBeside][452]
-  - [Parameters][453]
-- [found][454]
-- [found][455]
-- [found][456]
-- [found][457]
-- [untypeset][458]
-  - [Parameters][459]
-- [SINGLE_BEFORE][460]
-- [DOUBLE_BEFORE][461]
-- [typed][462]
-  - [Parameters][463]
-- [closedBy][464]
-  - [Parameters][465]
-- [ownLineRule][466]
-- [formulaRules][467]
-- [typedBeforeCaret][468]
-  - [Parameters][469]
-- [insertFormula][470]
-  - [Parameters][471]
-- [formulasPlugin][472]
-- [editor/headings][473]
-- [DocHeading][474]
-  - [Properties][475]
-- [headingsIn][476]
-  - [Parameters][477]
-- [editor][478]
-  - [Examples][479]
-- [editor/insert][480]
-- [paragraph][481]
-- [paragraph][482]
-- [placeFor][483]
-  - [Parameters][484]
-- [insertBlocks][485]
-  - [Parameters][486]
-- [emptyRow][487]
-  - [Parameters][488]
-- [][489]
-- [insertTable][490]
+  - [fit][441]
+  - [key][442]
+    - [Parameters][443]
+  - [close][444]
+    - [Parameters][445]
+  - [stopEvent][446]
+    - [Parameters][447]
+  - [ignoreMutation][448]
+- [][449]
+- [leave][450]
+- [settle][451]
+  - [Parameters][452]
+- [made][453]
+- [made][454]
+  - [Parameters][455]
+- [made][456]
+- [caretBeside][457]
+  - [Parameters][458]
+- [found][459]
+- [found][460]
+- [found][461]
+- [found][462]
+- [untypeset][463]
+  - [Parameters][464]
+- [SINGLE_BEFORE][465]
+- [DOUBLE_BEFORE][466]
+- [typed][467]
+  - [Parameters][468]
+- [closedBy][469]
+  - [Parameters][470]
+- [ownLineRule][471]
+- [formulaRules][472]
+- [typedBeforeCaret][473]
+  - [Parameters][474]
+- [insertFormula][475]
+  - [Parameters][476]
+- [formulasPlugin][477]
+- [editor/headings][478]
+- [DocHeading][479]
+  - [Properties][480]
+- [headingsIn][481]
+  - [Parameters][482]
+- [editor][483]
+  - [Examples][484]
+- [editor/insert][485]
+- [paragraph][486]
+- [paragraph][487]
+- [placeFor][488]
+  - [Parameters][489]
+- [insertBlocks][490]
   - [Parameters][491]
-- [insertRule][492]
+- [emptyRow][492]
   - [Parameters][493]
-- [insertCodeBlock][494]
-  - [Parameters][495]
-- [editor/linkPicker][496]
-- [OPENED][497]
-- [OPENED][498]
-- [Picking][499]
-  - [Properties][500]
-- [pickingAt][501]
-  - [Parameters][502]
-- [putLink][503]
-  - [Parameters][504]
-- [linkPicker][505]
-  - [Parameters][506]
-- [dismissed][507]
-- [][508]
-- [picking][509]
-  - [Parameters][510]
-- [editor/links][511]
-- [LinkRange][512]
-  - [Properties][513]
-- [PASTED_LINK][514]
-- [linkAround][515]
-  - [Parameters][516]
-- [canLink][517]
-  - [Parameters][518]
-- [setLink][519]
-  - [Parameters][520]
-- [removeLink][521]
-  - [Parameters][522]
-- [normalizeHref][523]
-  - [Parameters][524]
-- [mapHrefs][525]
-  - [Parameters][526]
-- [relinked][527]
-  - [Parameters][528]
-- [map][529]
-  - [Parameters][530]
-- [map][531]
-  - [Parameters][532]
-- [map][533]
-  - [Parameters][534]
-- [pasteLink][535]
-  - [Parameters][536]
-- [links][537]
-  - [Parameters][538]
-- [editor/markdown][539]
-- [formulaInline][540]
+- [][494]
+- [insertTable][495]
+  - [Parameters][496]
+- [insertRule][497]
+  - [Parameters][498]
+- [insertCodeBlock][499]
+  - [Parameters][500]
+- [editor/linkPicker][501]
+- [OPENED][502]
+- [OPENED][503]
+- [Picking][504]
+  - [Properties][505]
+- [pickingAt][506]
+  - [Parameters][507]
+- [putLink][508]
+  - [Parameters][509]
+- [linkPicker][510]
+  - [Parameters][511]
+- [dismissed][512]
+- [][513]
+- [picking][514]
+  - [Parameters][515]
+- [editor/links][516]
+- [LinkRange][517]
+  - [Properties][518]
+- [PASTED_LINK][519]
+- [linkAround][520]
+  - [Parameters][521]
+- [canLink][522]
+  - [Parameters][523]
+- [setLink][524]
+  - [Parameters][525]
+- [removeLink][526]
+  - [Parameters][527]
+- [normalizeHref][528]
+  - [Parameters][529]
+- [mapHrefs][530]
+  - [Parameters][531]
+- [relinked][532]
+  - [Parameters][533]
+- [map][534]
+  - [Parameters][535]
+- [map][536]
+  - [Parameters][537]
+- [map][538]
+  - [Parameters][539]
+- [pasteLink][540]
   - [Parameters][541]
-- [formulaInline][542]
+- [links][542]
   - [Parameters][543]
-- [closeOn][544]
-  - [Parameters][545]
-- [formulaBlock][546]
-  - [Parameters][547]
-- [lines][548]
-- [lines][549]
-- [cellsIn][550]
-  - [Parameters][551]
-- [tokenizerOf][552]
-- [block][553]
-- [block][554]
-- [alignmentOf][555]
+- [editor/markdown][544]
+- [formulaInline][545]
+  - [Parameters][546]
+- [formulaInline][547]
+  - [Parameters][548]
+- [closeOn][549]
+  - [Parameters][550]
+- [formulaBlock][551]
+  - [Parameters][552]
+- [lines][553]
+- [lines][554]
+- [cellsIn][555]
   - [Parameters][556]
-- [alignmentOf][557]
-  - [Parameters][558]
-- [][559]
-- [][560]
-- [TAIL][561]
-- [ROOM][562]
-- [DELIMITED][563]
-- [spacesAsNeighbours][564]
-  - [Parameters][565]
-- [LinearSerializer][566]
-  - [serialize][567]
-    - [Parameters][568]
-  - [write][569]
-    - [Parameters][570]
-- [dollars][571]
-- [dollars][572]
-- [][573]
-- [DOLLAR_MARKS][574]
-- [DOLLAR_MARKS][575]
-- [dollarsResolved][576]
-  - [Parameters][577]
-- [opensFormula][578]
-  - [Parameters][579]
-- [dollarsIn][580]
-  - [Parameters][581]
-- [][582]
-- [][583]
-- [BETWEEN_DOLLARS][584]
-- [writtenFormula][585]
+- [tokenizerOf][557]
+- [block][558]
+- [block][559]
+- [alignmentOf][560]
+  - [Parameters][561]
+- [alignmentOf][562]
+  - [Parameters][563]
+- [][564]
+- [][565]
+- [TAIL][566]
+- [ROOM][567]
+- [DELIMITED][568]
+- [spacesAsNeighbours][569]
+  - [Parameters][570]
+- [LinearSerializer][571]
+  - [serialize][572]
+    - [Parameters][573]
+  - [write][574]
+    - [Parameters][575]
+- [dollars][576]
+- [dollars][577]
+- [][578]
+- [DOLLAR_MARKS][579]
+- [DOLLAR_MARKS][580]
+- [dollarsResolved][581]
+  - [Parameters][582]
+- [opensFormula][583]
+  - [Parameters][584]
+- [dollarsIn][585]
   - [Parameters][586]
-- [writtenFormulaBlock][587]
-  - [Parameters][588]
-- [ENTITY][589]
-- [AUTOLINK][590]
-- [escapeMore][591]
-  - [Parameters][592]
-- [endsLine][593]
-  - [Parameters][594]
-- [withBlockSuggestions][595]
-  - [Parameters][596]
-- [withBlockSuggestions][597]
-  - [Parameters][598]
-- [type][599]
-- [type][600]
-- [][601]
-- [][602]
-- [serializer][603]
-- [serializer][604]
-- [][605]
+- [][587]
+- [][588]
+- [BETWEEN_DOLLARS][589]
+- [writtenFormula][590]
+  - [Parameters][591]
+- [writtenFormulaBlock][592]
+  - [Parameters][593]
+- [ENTITY][594]
+- [AUTOLINK][595]
+- [escapeMore][596]
+  - [Parameters][597]
+- [endsLine][598]
+  - [Parameters][599]
+- [withBlockSuggestions][600]
+  - [Parameters][601]
+- [withBlockSuggestions][602]
+  - [Parameters][603]
+- [type][604]
+- [type][605]
 - [][606]
-- [cells][607]
-- [rowOf][608]
-  - [Parameters][609]
-- [ruleOf][610]
-  - [Parameters][611]
-- [parseMarkdown][612]
-  - [Parameters][613]
-- [serializeMarkdown][614]
-  - [Parameters][615]
-- [settleMarkdown][616]
-  - [Parameters][617]
-- [appendBlocks][618]
-  - [Parameters][619]
-- [editor/marks][620]
-- [markAround][621]
+- [][607]
+- [serializer][608]
+- [serializer][609]
+- [][610]
+- [][611]
+- [cells][612]
+- [rowOf][613]
+  - [Parameters][614]
+- [ruleOf][615]
+  - [Parameters][616]
+- [parseMarkdown][617]
+  - [Parameters][618]
+- [serializeMarkdown][619]
+  - [Parameters][620]
+- [settleMarkdown][621]
   - [Parameters][622]
-- [editor/pictures][623]
-- [LINGER][624]
-- [LINGER][625]
-- [LINGER][626]
-- [TALLEST][627]
-- [urls][628]
-- [takePictureUrl][629]
-  - [Parameters][630]
-- [givePictureUrl][631]
-  - [Parameters][632]
-- [placeholder][633]
-  - [Parameters][634]
-- [PictureView][635]
-  - [Parameters][636]
-  - [key][637]
-  - [draw][638]
-  - [update][639]
-    - [Parameters][640]
-  - [ignoreMutation][641]
-- [isFigure][642]
-  - [Parameters][643]
-- [figuresIn][644]
-  - [Parameters][645]
-- [figure][646]
-  - [Parameters][647]
-- [figuresAfter][648]
-  - [Parameters][649]
-- [picturesIn][650]
-  - [Parameters][651]
-- [hasWords][652]
-  - [Parameters][653]
-- [picturesFrom][654]
-  - [Parameters][655]
-- [insertPictures][656]
-  - [Parameters][657]
-- [dropPictures][658]
-  - [Parameters][659]
-- [adoptPictures][660]
-  - [Parameters][661]
-- [adopted][662]
-- [own][663]
+- [appendBlocks][623]
+  - [Parameters][624]
+- [editor/marks][625]
+- [markAround][626]
+  - [Parameters][627]
+- [editor/pictures][628]
+- [LINGER][629]
+- [LINGER][630]
+- [LINGER][631]
+- [TALLEST][632]
+- [urls][633]
+- [takePictureUrl][634]
+  - [Parameters][635]
+- [givePictureUrl][636]
+  - [Parameters][637]
+- [placeholder][638]
+  - [Parameters][639]
+- [PictureView][640]
+  - [Parameters][641]
+  - [key][642]
+  - [draw][643]
+  - [update][644]
+    - [Parameters][645]
+  - [ignoreMutation][646]
+- [isFigure][647]
+  - [Parameters][648]
+- [figuresIn][649]
+  - [Parameters][650]
+- [figure][651]
+  - [Parameters][652]
+- [figuresAfter][653]
+  - [Parameters][654]
+- [picturesIn][655]
+  - [Parameters][656]
+- [hasWords][657]
+  - [Parameters][658]
+- [picturesFrom][659]
+  - [Parameters][660]
+- [insertPictures][661]
+  - [Parameters][662]
+- [dropPictures][663]
   - [Parameters][664]
-- [held][665]
-  - [held][666]
-- [figuresPlugin][667]
-- [opens][668]
+- [adoptPictures][665]
+  - [Parameters][666]
+- [adopted][667]
+- [own][668]
   - [Parameters][669]
-- [][670]
-- [][671]
-- [editor/plainMacros][672]
-- [MACRO][673]
-- [editor/plainSearch][674]
-- [Found][675]
-  - [Properties][676]
-- [NONE][677]
-- [NONE][678]
-- [findMatches][679]
-  - [Parameters][680]
-- [findMatches][681]
-  - [Parameters][682]
-- [firstFrom][683]
-  - [Parameters][684]
-- [firstFrom][685]
-  - [Parameters][686]
-- [searchState][687]
-  - [Parameters][688]
-- [searchState][689]
-  - [Parameters][690]
-- [setSearch][691]
-- [define][692]
-- [plainSearch][693]
-- [searchOf][694]
+- [held][670]
+  - [held][671]
+- [figuresPlugin][672]
+- [opens][673]
+  - [Parameters][674]
+- [][675]
+- [][676]
+- [editor/plainMacros][677]
+- [MACRO][678]
+- [editor/plainSearch][679]
+- [Found][680]
+  - [Properties][681]
+- [NONE][682]
+- [NONE][683]
+- [findMatches][684]
+  - [Parameters][685]
+- [findMatches][686]
+  - [Parameters][687]
+- [firstFrom][688]
+  - [Parameters][689]
+- [firstFrom][690]
+  - [Parameters][691]
+- [searchState][692]
+  - [Parameters][693]
+- [searchState][694]
   - [Parameters][695]
-- [searchOf][696]
-  - [Parameters][697]
-- [go][698]
-  - [Parameters][699]
-- [find][700]
-  - [Parameters][701]
-- [find][702]
-  - [Parameters][703]
-- [find][704]
-  - [Parameters][705]
-- [find][706]
-- [findAt][707]
+- [setSearch][696]
+- [define][697]
+- [plainSearch][698]
+- [searchOf][699]
+  - [Parameters][700]
+- [searchOf][701]
+  - [Parameters][702]
+- [go][703]
+  - [Parameters][704]
+- [find][705]
+  - [Parameters][706]
+- [find][707]
   - [Parameters][708]
-- [findAt][709]
+- [find][709]
   - [Parameters][710]
-- [findNext][711]
-  - [Parameters][712]
-- [findNext][713]
-  - [Parameters][714]
-- [written][715]
-  - [Parameters][716]
-- [written][717]
-  - [Parameters][718]
-- [replaceCurrent][719]
-  - [Parameters][720]
-- [replaceCurrent][721]
-  - [Parameters][722]
-- [replaceAll][723]
-  - [Parameters][724]
-- [replaceAll][725]
-  - [Parameters][726]
-- [reveal][727]
-  - [Parameters][728]
-- [editor/projectSearch][729]
-- [ProjectFound][730]
-  - [Properties][731]
-- [LINE_LIMIT][732]
-- [BEFORE][733]
-- [AFTER][734]
-- [RUN][735]
-- [readOpen][736]
-- [lowered][737]
-- [lowerOf][738]
-  - [Parameters][739]
-- [blocksOf][740]
-  - [Parameters][741]
-- [lineOf][742]
-  - [Parameters][743]
-- [lineOf][744]
-  - [Parameters][745]
-- [][746]
-- [searchProject][747]
+- [find][711]
+- [findAt][712]
+  - [Parameters][713]
+- [findAt][714]
+  - [Parameters][715]
+- [findNext][716]
+  - [Parameters][717]
+- [findNext][718]
+  - [Parameters][719]
+- [written][720]
+  - [Parameters][721]
+- [written][722]
+  - [Parameters][723]
+- [replaceCurrent][724]
+  - [Parameters][725]
+- [replaceCurrent][726]
+  - [Parameters][727]
+- [replaceAll][728]
+  - [Parameters][729]
+- [replaceAll][730]
+  - [Parameters][731]
+- [reveal][732]
+  - [Parameters][733]
+- [editor/projectSearch][734]
+- [ProjectFound][735]
+  - [Properties][736]
+- [LINE_LIMIT][737]
+- [BEFORE][738]
+- [AFTER][739]
+- [RUN][740]
+- [readOpen][741]
+- [lowered][742]
+- [lowerOf][743]
+  - [Parameters][744]
+- [blocksOf][745]
+  - [Parameters][746]
+- [lineOf][747]
   - [Parameters][748]
-- [editor/schema][749]
-- [languageOf][750]
-  - [Parameters][751]
-- [][752]
-- [KEPT_SOURCE][753]
-- [image][754]
-- [getAttribute][755]
-- [getAttribute][756]
-- [getAttribute][757]
-- [getAttribute][758]
-- [texOf][759]
-  - [Parameters][760]
-- [pastedFormula][761]
-  - [Parameters][762]
-- [][763]
-- [formula][764]
-- [formula_block][765]
-- [strikethrough][766]
-- [ALIGNMENTS][767]
-- [cellAttrs][768]
-  - [Parameters][769]
-- [BREAKS][770]
-- [cellContent][771]
-  - [Parameters][772]
-- [cloneNode][773]
-- [table][774]
-- [table_row][775]
-- [table_cell][776]
-- [comment][777]
-- [suggested][778]
-  - [Parameters][779]
-- [getAttrs][780]
-  - [Parameters][781]
-- [BLOCK_MARKS][782]
-- [NODE_NAMES][783]
-- [MARK_NAMES][784]
-- [schema][785]
-- [editor/search][786]
-- [SearchState][787]
-  - [Properties][788]
-- [NOT_TEXT][789]
-- [searchKey][790]
-- [escapeRegExp][791]
-  - [Parameters][792]
-- [WORD][793]
-- [WORD][794]
-- [patternFor][795]
-  - [Parameters][796]
-- [matches][797]
-- [matches][798]
-  - [Parameters][799]
-- [textblocksOf][800]
+- [lineOf][749]
+  - [Parameters][750]
+- [][751]
+- [searchProject][752]
+  - [Parameters][753]
+- [editor/schema][754]
+- [languageOf][755]
+  - [Parameters][756]
+- [][757]
+- [KEPT_SOURCE][758]
+- [image][759]
+- [getAttribute][760]
+- [getAttribute][761]
+- [getAttribute][762]
+- [getAttribute][763]
+- [texOf][764]
+  - [Parameters][765]
+- [pastedFormula][766]
+  - [Parameters][767]
+- [][768]
+- [formula][769]
+- [formula_block][770]
+- [strikethrough][771]
+- [ALIGNMENTS][772]
+- [cellAttrs][773]
+  - [Parameters][774]
+- [BREAKS][775]
+- [cellContent][776]
+  - [Parameters][777]
+- [cloneNode][778]
+- [table][779]
+- [table_row][780]
+- [table_cell][781]
+- [comment][782]
+- [suggested][783]
+  - [Parameters][784]
+- [getAttrs][785]
+  - [Parameters][786]
+- [BLOCK_MARKS][787]
+- [NODE_NAMES][788]
+- [MARK_NAMES][789]
+- [schema][790]
+- [editor/search][791]
+- [SearchState][792]
+  - [Properties][793]
+- [NOT_TEXT][794]
+- [searchKey][795]
+- [escapeRegExp][796]
+  - [Parameters][797]
+- [WORD][798]
+- [WORD][799]
+- [patternFor][800]
   - [Parameters][801]
-- [blocks][802]
-- [blocks][803]
-- [blocks][804]
-- [blocks][805]
-- [searchPlugin][806]
-- [set][807]
-- [withSearch][808]
-  - [Parameters][809]
-- [inCaseOf][810]
-  - [Parameters][811]
-- [replaceText][812]
-  - [Parameters][813]
-- [editor/shortcuts][814]
-- [Shortcut][815]
-  - [Properties][816]
-- [ShortcutGroup][817]
-  - [Properties][818]
-- [SHORTCUTS][819]
-- [menuShortcuts][820]
-  - [Parameters][821]
-- [NAMES][822]
-- [keyLabel][823]
-  - [Parameters][824]
-- [][825]
-- [isShortcutsKey][826]
-  - [Parameters][827]
-- [editor/size][828]
-- [LAYOUT_LIMIT][829]
-- [laysOut][830]
-  - [Parameters][831]
-- [editor/spelling][832]
-- [SpellingMeta][833]
-  - [Properties][834]
-- [spellingKey][835]
-- [CHECK_DELAY][836]
-- [BATCH_BLOCKS][837]
-- [NEAR][838]
-- [NEAR][839]
-- [SCROLL_DELAY][840]
-- [BREAK][841]
-- [FORMULA][842]
-- [leafText][843]
-  - [Parameters][844]
-- [leafText][845]
-  - [Parameters][846]
-- [merged][847]
-  - [Parameters][848]
-- [changedRanges][849]
-  - [Parameters][850]
-- [blockText][851]
-  - [Parameters][852]
-- [offsets][853]
-- [codeIn][854]
+- [matches][802]
+- [matches][803]
+  - [Parameters][804]
+- [textblocksOf][805]
+  - [Parameters][806]
+- [blocks][807]
+- [blocks][808]
+- [blocks][809]
+- [blocks][810]
+- [searchPlugin][811]
+- [set][812]
+- [withSearch][813]
+  - [Parameters][814]
+- [inCaseOf][815]
+  - [Parameters][816]
+- [replaceText][817]
+  - [Parameters][818]
+- [editor/shortcuts][819]
+- [Shortcut][820]
+  - [Properties][821]
+- [ShortcutGroup][822]
+  - [Properties][823]
+- [SHORTCUTS][824]
+- [menuShortcuts][825]
+  - [Parameters][826]
+- [NAMES][827]
+- [keyLabel][828]
+  - [Parameters][829]
+- [][830]
+- [isShortcutsKey][831]
+  - [Parameters][832]
+- [editor/size][833]
+- [LAYOUT_LIMIT][834]
+- [laysOut][835]
+  - [Parameters][836]
+- [editor/spelling][837]
+- [SpellingMeta][838]
+  - [Properties][839]
+- [spellingKey][840]
+- [CHECK_DELAY][841]
+- [BATCH_BLOCKS][842]
+- [NEAR][843]
+- [NEAR][844]
+- [SCROLL_DELAY][845]
+- [BREAK][846]
+- [FORMULA][847]
+- [leafText][848]
+  - [Parameters][849]
+- [leafText][850]
+  - [Parameters][851]
+- [merged][852]
+  - [Parameters][853]
+- [changedRanges][854]
   - [Parameters][855]
-- [underlines][856]
+- [blockText][856]
   - [Parameters][857]
-- [][858]
-- [blocksIn][859]
+- [offsets][858]
+- [codeIn][859]
   - [Parameters][860]
-- [onScreen][861]
+- [underlines][861]
   - [Parameters][862]
-- [topLevel][863]
-  - [Parameters][864]
-- [nearScreen][865]
-  - [Parameters][866]
-- [splitBy][867]
-  - [Parameters][868]
-- [inside][869]
-- [outside][870]
-- [inOrder][871]
-  - [Parameters][872]
-- [pos][873]
-- [spellingPlugin][874]
-  - [Parameters][875]
-- [init][876]
+- [][863]
+- [blocksIn][864]
+  - [Parameters][865]
+- [onScreen][866]
+  - [Parameters][867]
+- [topLevel][868]
+  - [Parameters][869]
+- [nearScreen][870]
+  - [Parameters][871]
+- [splitBy][872]
+  - [Parameters][873]
+- [inside][874]
+- [outside][875]
+- [inOrder][876]
   - [Parameters][877]
-- [meta][878]
-- [busy][879]
-- [idle][880]
-- [timer][881]
-- [schedule][882]
-  - [Parameters][883]
-- [send][884]
-  - [Parameters][885]
-- [checked][886]
-- [pending][887]
-- [wanted][888]
-- [lintAt][889]
+- [pos][878]
+- [spellingPlugin][879]
+  - [Parameters][880]
+- [init][881]
+  - [Parameters][882]
+- [meta][883]
+- [busy][884]
+- [idle][885]
+- [timer][886]
+- [schedule][887]
+  - [Parameters][888]
+- [send][889]
   - [Parameters][890]
-- [replaceWith][891]
-  - [Parameters][892]
-- [forgetWord][893]
-  - [Parameters][894]
-- [][895]
-- [editor/state][896]
-- [strong][897]
-- [insertHardBreak][898]
+- [checked][891]
+- [pending][892]
+- [wanted][893]
+- [lintAt][894]
+  - [Parameters][895]
+- [replaceWith][896]
+  - [Parameters][897]
+- [forgetWord][898]
   - [Parameters][899]
-- [keys][900]
-- [keys][901]
-- [wholeTableKeys][902]
-- [markInputRule][903]
+- [][900]
+- [editor/state][901]
+- [strong][902]
+- [insertHardBreak][903]
   - [Parameters][904]
-- [horizontalRuleRule][905]
-- [typography][906]
-- [rules][907]
-- [plugins][908]
-- [createEditorState][909]
-  - [Parameters][910]
-- [isEmptyDocument][911]
-  - [Parameters][912]
-- [replaceContent][913]
-  - [Parameters][914]
-- [replaceChanged][915]
-  - [Parameters][916]
-- [editsTo][917]
-  - [Parameters][918]
-- [starts][919]
-- [starts][920]
-- [key][921]
-  - [Parameters][922]
-- [changes][923]
-- [][924]
-- [appendContent][925]
-  - [Parameters][926]
-- [editor/streaming][927]
-- [Preview][928]
-  - [Properties][929]
-- [PREVIEW_ID][930]
-- [DRAW_INTERVAL][931]
-- [streamingPlugin][932]
-- [][933]
-- [previewsOf][934]
-  - [Parameters][935]
-- [startPreview][936]
-  - [Parameters][937]
-- [endPreview][938]
-  - [Parameters][939]
-- [texts][940]
-- [texts][941]
+- [keys][905]
+- [keys][906]
+- [wholeTableKeys][907]
+- [markInputRule][908]
+  - [Parameters][909]
+- [horizontalRuleRule][910]
+- [typography][911]
+- [rules][912]
+- [plugins][913]
+- [createEditorState][914]
+  - [Parameters][915]
+- [isEmptyDocument][916]
+  - [Parameters][917]
+- [replaceContent][918]
+  - [Parameters][919]
+- [replaceChanged][920]
+  - [Parameters][921]
+- [editsTo][922]
+  - [Parameters][923]
+- [starts][924]
+- [starts][925]
+- [key][926]
+  - [Parameters][927]
+- [changes][928]
+- [][929]
+- [appendContent][930]
+  - [Parameters][931]
+- [editor/streaming][932]
+- [Preview][933]
+  - [Properties][934]
+- [PREVIEW_ID][935]
+- [DRAW_INTERVAL][936]
+- [streamingPlugin][937]
+- [][938]
+- [previewsOf][939]
+  - [Parameters][940]
+- [startPreview][941]
   - [Parameters][942]
-- [textFor][943]
+- [endPreview][943]
   - [Parameters][944]
-- [setPreviewText][945]
-  - [Parameters][946]
-- [dropPreviewText][947]
-  - [Parameters][948]
-- [previewBlocks][949]
-  - [Parameters][950]
-- [drawers][951]
-- [Drawer][952]
+- [texts][945]
+- [texts][946]
+  - [Parameters][947]
+- [textFor][948]
+  - [Parameters][949]
+- [setPreviewText][950]
+  - [Parameters][951]
+- [dropPreviewText][952]
   - [Parameters][953]
-  - [blocks][954]
-  - [timer][955]
-  - [schedule][956]
-  - [draw][957]
-- [editor/suggestions][958]
-- [SUGGESTION_MARKUP][959]
-- [SUGGESTION_MARKUP][960]
-- [SUGGESTION_MARKUP][961]
-- [SUGGESTION_MARKUP][962]
-- [ID_PATTERN][963]
-- [MAX_EDITS][964]
-- [MAX_BLOCK_EDITS][965]
-- [MAX_PAIRS][966]
-- [NEAR_BLOCKS][967]
-- [PIECES][968]
-- [newSuggestionId][969]
-- [closeSuggestion][970]
-  - [Parameters][971]
-- [Suggested][972]
-  - [Properties][973]
-- [SENTENCE_END][974]
-- [suggestChange][975]
+- [previewBlocks][954]
+  - [Parameters][955]
+- [drawers][956]
+- [Drawer][957]
+  - [Parameters][958]
+  - [blocks][959]
+  - [timer][960]
+  - [schedule][961]
+  - [draw][962]
+- [editor/suggestions][963]
+- [SUGGESTION_MARKUP][964]
+- [SUGGESTION_MARKUP][965]
+- [SUGGESTION_MARKUP][966]
+- [SUGGESTION_MARKUP][967]
+- [ID_PATTERN][968]
+- [MAX_EDITS][969]
+- [MAX_BLOCK_EDITS][970]
+- [MAX_PAIRS][971]
+- [NEAR_BLOCKS][972]
+- [PIECES][973]
+- [newSuggestionId][974]
+- [closeSuggestion][975]
   - [Parameters][976]
-- [layOut][977]
-  - [Parameters][978]
-- [placesOf][979]
-  - [Parameters][980]
-- [partsOf][981]
-  - [Parameters][982]
-- [its][983]
-  - [Parameters][984]
-- [its][985]
-  - [Parameters][986]
-- [its][987]
-  - [Parameters][988]
-- [marks][989]
-- [apart][990]
+- [Suggested][977]
+  - [Properties][978]
+- [SENTENCE_END][979]
+- [suggestChange][980]
+  - [Parameters][981]
+- [layOut][982]
+  - [Parameters][983]
+- [placesOf][984]
+  - [Parameters][985]
+- [partsOf][986]
+  - [Parameters][987]
+- [its][988]
+  - [Parameters][989]
+- [its][990]
   - [Parameters][991]
-- [join][992]
+- [its][992]
   - [Parameters][993]
-- [touch][994]
-  - [Parameters][995]
-- [owner][996]
-- [into][997]
-- [ids][998]
-- [ids][999]
-- [ids][1000]
-- [all][1001]
-- [near][1002]
-  - [Parameters][1003]
-- [moved][1004]
-  - [Parameters][1005]
-- [beside][1006]
-- [][1007]
-- [rejecting][1008]
-  - [Parameters][1009]
-- [][1010]
-- [putBack][1011]
-  - [Parameters][1012]
-- [docOf][1013]
+- [marks][994]
+- [apart][995]
+  - [Parameters][996]
+- [join][997]
+  - [Parameters][998]
+- [touch][999]
+  - [Parameters][1000]
+- [owner][1001]
+- [into][1002]
+- [ids][1003]
+- [ids][1004]
+- [ids][1005]
+- [all][1006]
+- [near][1007]
+  - [Parameters][1008]
+- [moved][1009]
+  - [Parameters][1010]
+- [beside][1011]
+- [][1012]
+- [rejecting][1013]
   - [Parameters][1014]
-- [acceptSuggestion][1015]
-  - [Parameters][1016]
-- [rejectSuggestion][1017]
-  - [Parameters][1018]
-- [settling][1019]
-  - [Parameters][1020]
-- [][1021]
-- [seeing][1022]
+- [][1015]
+- [putBack][1016]
+  - [Parameters][1017]
+- [docOf][1018]
+  - [Parameters][1019]
+- [acceptSuggestion][1020]
+  - [Parameters][1021]
+- [rejectSuggestion][1022]
   - [Parameters][1023]
-- [blockSeen][1024]
+- [settling][1024]
   - [Parameters][1025]
-- [goneFor][1026]
-  - [Parameters][1027]
-- [changeOf][1028]
-  - [Parameters][1029]
-- [piecesOf][1030]
-  - [Parameters][1031]
-- [SuggestionRange][1032]
-  - [Properties][1033]
-- [suggestionRanges][1034]
-  - [Parameters][1035]
-- [suggestionAround][1036]
-  - [Parameters][1037]
-- [suggestionOf][1038]
-  - [Parameters][1039]
-- [SuggestionEntry][1040]
-- [suggestionEntries][1041]
+- [][1026]
+- [seeing][1027]
+  - [Parameters][1028]
+- [blockSeen][1029]
+  - [Parameters][1030]
+- [goneFor][1031]
+  - [Parameters][1032]
+- [changeOf][1033]
+  - [Parameters][1034]
+- [piecesOf][1035]
+  - [Parameters][1036]
+- [SuggestionRange][1037]
+  - [Properties][1038]
+- [suggestionRanges][1039]
+  - [Parameters][1040]
+- [suggestionAround][1041]
   - [Parameters][1042]
-- [suggestionsIn][1043]
+- [suggestionOf][1043]
   - [Parameters][1044]
-- [contentOf][1045]
-  - [Parameters][1046]
-- [sequenceOf][1047]
-  - [Parameters][1048]
-- [gone][1049]
-- [come][1050]
-- [latest][1051]
-  - [Parameters][1052]
-- [itemOf][1053]
-  - [Parameters][1054]
-- [][1055]
-- [isList][1056]
+- [SuggestionEntry][1045]
+- [suggestionEntries][1046]
+  - [Parameters][1047]
+- [suggestionsIn][1048]
+  - [Parameters][1049]
+- [contentOf][1050]
+  - [Parameters][1051]
+- [sequenceOf][1052]
+  - [Parameters][1053]
+- [gone][1054]
+- [come][1055]
+- [latest][1056]
   - [Parameters][1057]
-- [stretchOf][1058]
+- [itemOf][1058]
   - [Parameters][1059]
 - [][1060]
-- [pairsOf][1061]
+- [isList][1061]
   - [Parameters][1062]
-- [changedOf][1063]
+- [stretchOf][1063]
   - [Parameters][1064]
-- [tableChanged][1065]
-  - [Parameters][1066]
-- [row][1067]
-- [wordsChanged][1068]
+- [][1065]
+- [pairsOf][1066]
+  - [Parameters][1067]
+- [changedOf][1068]
   - [Parameters][1069]
-- [laid][1070]
-- [folded][1071]
-- [content][1072]
-- [content][1073]
-- [content][1074]
-- [inComments][1075]
-  - [Parameters][1076]
-- [wholly][1077]
-  - [Parameters][1078]
-- [insertedWhole][1079]
-  - [Parameters][1080]
-- [dropping][1081]
-  - [Parameters][1082]
-- [inline][1083]
-- [goneIn][1084]
+- [tableChanged][1070]
+  - [Parameters][1071]
+- [row][1072]
+- [wordsChanged][1073]
+  - [Parameters][1074]
+- [laid][1075]
+- [folded][1076]
+- [content][1077]
+- [content][1078]
+- [content][1079]
+- [inComments][1080]
+  - [Parameters][1081]
+- [wholly][1082]
+  - [Parameters][1083]
+- [insertedWhole][1084]
   - [Parameters][1085]
-- [suggestionMarkupPlugin][1086]
+- [dropping][1086]
   - [Parameters][1087]
-- [opened][1088]
-- [closeAhead][1089]
+- [inline][1088]
+- [goneIn][1089]
   - [Parameters][1090]
-- [suggestedBlock][1091]
+- [suggestionMarkupPlugin][1091]
   - [Parameters][1092]
-- [][1093]
-- [match][1094]
-- [match][1095]
-- [][1096]
-- [wordsOf][1097]
-  - [Parameters][1098]
-- [likeness][1099]
-  - [Parameters][1100]
-- [blockWords][1101]
-- [wordsIn][1102]
+- [opened][1093]
+- [closeAhead][1094]
+  - [Parameters][1095]
+- [suggestedBlock][1096]
+  - [Parameters][1097]
+- [][1098]
+- [match][1099]
+- [match][1100]
+- [][1101]
+- [wordsOf][1102]
   - [Parameters][1103]
-- [alike][1104]
+- [likeness][1104]
   - [Parameters][1105]
-- [marked][1106]
-  - [Parameters][1107]
-- [isSuggestion][1108]
-  - [Parameters][1109]
-- [commentsOf][1110]
-  - [Parameters][1111]
-- [remade][1112]
-  - [Parameters][1113]
-- [childrenOf][1114]
-  - [Parameters][1115]
-- [keyOf][1116]
-  - [Parameters][1117]
-- [child][1118]
-- [markupKey][1119]
+- [blockWords][1106]
+- [wordsIn][1107]
+  - [Parameters][1108]
+- [alike][1109]
+  - [Parameters][1110]
+- [marked][1111]
+  - [Parameters][1112]
+- [isSuggestion][1113]
+  - [Parameters][1114]
+- [commentsOf][1115]
+  - [Parameters][1116]
+- [remade][1117]
+  - [Parameters][1118]
+- [childrenOf][1119]
   - [Parameters][1120]
-- [marksKey][1121]
+- [keyOf][1121]
   - [Parameters][1122]
-- [utils/diff][1123]
-- [Step][1124]
-- [diffSequences][1125]
-  - [Parameters][1126]
-- [steps][1127]
-- [shortestEdit][1128]
-  - [Parameters][1129]
-- [trace][1130]
-- [at][1131]
-  - [Parameters][1132]
-- [deletionsFirst][1133]
+- [child][1123]
+- [markupKey][1124]
+  - [Parameters][1125]
+- [marksKey][1126]
+  - [Parameters][1127]
+- [utils/diff][1128]
+- [Step][1129]
+- [diffSequences][1130]
+  - [Parameters][1131]
+- [steps][1132]
+- [shortestEdit][1133]
   - [Parameters][1134]
-- [added][1135]
-- [Chunk][1136]
-  - [Properties][1137]
-- [diff3][1138]
+- [trace][1135]
+- [at][1136]
+  - [Parameters][1137]
+- [deletionsFirst][1138]
   - [Parameters][1139]
-- [chunks][1140]
-- [pairUp][1141]
-  - [Parameters][1142]
-- [sharedCount][1143]
+- [added][1140]
+- [Chunk][1141]
+  - [Properties][1142]
+- [diff3][1143]
   - [Parameters][1144]
-- [editor/suggestionText][1145]
-- [CLOSE][1146]
-- [CLOSE][1147]
-- [INSERTED][1148]
-- [DELETED][1149]
-- [holdsSuggestions][1150]
-  - [Parameters][1151]
-- [seenMarkdown][1152]
-  - [Parameters][1153]
-- [textAsItStands][1154]
-  - [Parameters][1155]
-- [withoutSuggestionMarkup][1156]
-  - [Parameters][1157]
-- [Turned][1158]
-  - [Properties][1159]
-- [Reading][1160]
-  - [Properties][1161]
-- [filter][1162]
-- [readingOf][1163]
-  - [Parameters][1164]
-- [says][1165]
-- [editor/tables][1166]
-- [intoCell][1167]
-  - [Parameters][1168]
-- [paragraphAfter][1169]
-  - [Parameters][1170]
-- [cellsOfRow][1171]
-  - [Parameters][1172]
-- [tableFromRow][1173]
-  - [Parameters][1174]
-- [nextRow][1175]
-  - [Parameters][1176]
-- [insertRow][1177]
-  - [Parameters][1178]
-- [insertColumn][1179]
-  - [Parameters][1180]
-- [exitTable][1181]
-  - [Parameters][1182]
-- [deleteEmptyTable][1183]
-  - [Parameters][1184]
-- [nextCell][1185]
-  - [Parameters][1186]
-- [previousCell][1187]
-  - [Parameters][1188]
-- [alignColumn][1189]
-  - [Parameters][1190]
-- [alignmentAt][1191]
-  - [Parameters][1192]
-- [cellPaste][1193]
+- [chunks][1145]
+- [pairUp][1146]
+  - [Parameters][1147]
+- [sharedCount][1148]
+  - [Parameters][1149]
+- [editor/suggestionText][1150]
+- [CLOSE][1151]
+- [CLOSE][1152]
+- [INSERTED][1153]
+- [DELETED][1154]
+- [holdsSuggestions][1155]
+  - [Parameters][1156]
+- [seenMarkdown][1157]
+  - [Parameters][1158]
+- [textAsItStands][1159]
+  - [Parameters][1160]
+- [withoutSuggestionMarkup][1161]
+  - [Parameters][1162]
+- [Turned][1163]
+  - [Properties][1164]
+- [Reading][1165]
+  - [Properties][1166]
+- [filter][1167]
+- [readingOf][1168]
+  - [Parameters][1169]
+- [says][1170]
+- [editor/tables][1171]
+- [intoCell][1172]
+  - [Parameters][1173]
+- [paragraphAfter][1174]
+  - [Parameters][1175]
+- [cellsOfRow][1176]
+  - [Parameters][1177]
+- [tableFromRow][1178]
+  - [Parameters][1179]
+- [nextRow][1180]
+  - [Parameters][1181]
+- [insertRow][1182]
+  - [Parameters][1183]
+- [insertColumn][1184]
+  - [Parameters][1185]
+- [exitTable][1186]
+  - [Parameters][1187]
+- [deleteEmptyTable][1188]
+  - [Parameters][1189]
+- [nextCell][1190]
+  - [Parameters][1191]
+- [previousCell][1192]
+  - [Parameters][1193]
+- [alignColumn][1194]
+  - [Parameters][1195]
+- [alignmentAt][1196]
+  - [Parameters][1197]
+- [cellPaste][1198]
 
 ## editor/clipboard
 
@@ -1222,7 +1227,7 @@ What markdown can't hold alone, such as a few cells of a table, is its text.
 
 - `state` **EditorState**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## markdownSlice
 
@@ -1231,7 +1236,7 @@ paragraph of it joins the line it lands in, as pasted text would.
 
 ### Parameters
 
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 Returns **Slice**&#x20;
 
@@ -1241,7 +1246,7 @@ Put markdown in place of the selection, as what it stands for.
 
 ### Parameters
 
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 Returns **Command**&#x20;
 
@@ -1250,13 +1255,13 @@ Returns **Command**&#x20;
 What the clipboard holds: its HTML, if any, its text, and its pictures, a
 screenshot's say.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `html` **[string][1194]**&#x20;
-- `text` **[string][1194]**&#x20;
-- `pictures` **[Array][1196]<[Blob][1197]>**&#x20;
+- `html` **[string][1199]**&#x20;
+- `text` **[string][1199]**&#x20;
+- `pictures` **[Array][1201]<[Blob][1202]>**&#x20;
 
 ## readClipboard
 
@@ -1268,13 +1273,13 @@ own copies by; a browser that doesn't know the option ignores it.
 
 - `clipboard` (optional, default `navigator.clipboard`)
 
-Returns **[Promise][1198]<[ClipboardContents][10]>**&#x20;
+Returns **[Promise][1203]<[ClipboardContents][10]>**&#x20;
 
 ## read
 
 ### Parameters
 
-- `type` **[string][1194]**&#x20;
+- `type` **[string][1199]**&#x20;
 
 ## read
 
@@ -1287,7 +1292,7 @@ A laid-out document's blocks, by document, while its markdown is the same.
 
 ## pictures
 
-Type: [Array][1196]<[Blob][1197]>
+Type: [Array][1201]<[Blob][1202]>
 
 ## pictures
 
@@ -1295,7 +1300,7 @@ Pictures, for a view: drawn, opened, and taken in.
 
 ### Parameters
 
-- `options` **[Object][1195]**&#x20;
+- `options` **[Object][1200]**&#x20;
   - `options.take` **Take?** Make a picture pasted or dropped the
     document's own; without it, files pasted or dropped are left to the editor
   - `options.describe` &#x20;
@@ -1317,7 +1322,7 @@ claims it or its parser will not load.
 
 ### Parameters
 
-- `filename` **[string][1194]**&#x20;
+- `filename` **[string][1199]**&#x20;
 
 ## editor/commentDraft
 
@@ -1332,7 +1337,7 @@ and tinted in the text as an open field's passage is.
 
 ## DraftRange
 
-Type: {from: [number][1199], to: [number][1199]}
+Type: {from: [number][1204], to: [number][1204]}
 
 ## draftKey
 
@@ -1406,7 +1411,7 @@ here.
 
 ## Threads
 
-Type: Record<[string][1194], CommentThread>
+Type: Record<[string][1199], CommentThread>
 
 ## FoundComment
 
@@ -1414,49 +1419,49 @@ One run of a comment, found in markdown: where its passage is in the text as
 it reads without the markup. A comment over two paragraphs has a run in
 each; the pieces of one written around another are one run.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
-- `text` **[string][1194]** The passage it is on, as markdown, without the
+- `id` **[string][1199]**&#x20;
+- `text` **[string][1199]** The passage it is on, as markdown, without the
   markup of comments inside it
-- `comment` **[string][1194]** What the old form said about it, in its
+- `comment` **[string][1199]** What the old form said about it, in its
   markup; empty for the form that holds only the id
-- `legacy` **[boolean][1200]** Whether it is in the old form
-- `start` **[number][1199]** Where the passage starts in the text without the markup
-- `end` **[number][1199]** Where it ends
+- `legacy` **[boolean][1205]** Whether it is in the old form
+- `start` **[number][1204]** Where the passage starts in the text without the markup
+- `end` **[number][1204]** Where it ends
 
 ## MarkupToken
 
 One half of a comment's markup, as written: where it is in the markdown,
 and where in the text without the markup.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
-- `at` **[number][1199]**&#x20;
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
+- `at` **[number][1204]**&#x20;
 
 ## OPEN_MARKUP
 
 A run as the markup holds it: the run, and its two halves.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## OPEN_MARKUP
 
 How the two halves are written around a passage.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## ParsedMarkup
 
 Markdown read for its comments: the text without the markup, and the runs.
 
-Type: {source: [string][1194], text: [string][1194], runs: [Array][1196]\<MarkedRun>}
+Type: {source: [string][1199], text: [string][1199], runs: [Array][1201]\<MarkedRun>}
 
 ## TOKEN_PATTERN
 
@@ -1467,12 +1472,25 @@ in the old form, what was said. Global, for finding every one.
 
 The close half alone, for the parser's closing rule.
 
+## threadIn
+
+The thread a document's row holds under an id, if it holds one. An id read
+off the text, the clipboard or a tool's call is anybody's to write, and what
+a row inherits under one (`constructor`) is not a thread it holds.
+
+### Parameters
+
+- `threads` **([Threads][33] | null | [undefined][1206])**&#x20;
+- `id` **[string][1199]**&#x20;
+
+Returns **(CommentThread | [undefined][1206])**&#x20;
+
 ## newCommentId
 
 A fresh comment id: short, lower-case, and unlike a word, so it reads as a
 handle in the markup and in a tool call.
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## BREAK_PATTERN
 
@@ -1484,9 +1502,9 @@ The closing markup for a comment: the end of the passage, then the id.
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## cleanComment
 
@@ -1495,9 +1513,9 @@ together and trimmed.
 
 ### Parameters
 
-- `comment` **[string][1194]**&#x20;
+- `comment` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## commentOf
 
@@ -1505,9 +1523,9 @@ What the old form said, from its markup: its breaks as new lines.
 
 ### Parameters
 
-- `markup` **[string][1194]**&#x20;
+- `markup` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## parseMarkup
 
@@ -1518,41 +1536,41 @@ paragraph.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
 Returns **[ParsedMarkup][40]**&#x20;
 
 ## stack
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## pairs
 
-Type: [Map][1202]<[number][1199], [number][1199]>
+Type: [Map][1207]<[number][1204], [number][1204]>
 
 ## pop
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## pop
 
-Type: [Part][127]
+Type: [Part][129]
 
 ## pop
 
-Type: [Part][127]
+Type: [Part][129]
 
 ## tokens
 
-Type: [Map][1202]<[number][1199], [MarkupToken][36]>
+Type: [Map][1207]<[number][1204], [MarkupToken][36]>
 
 ## runs
 
-Type: [Array][1196]\<MarkedRun>
+Type: [Array][1201]\<MarkedRun>
 
 ## runs
 
-Type: [Map][1202]<[string][1194], [Array][1196]<[FoundComment][34]>>
+Type: [Map][1207]<[string][1199], [Array][1201]<[FoundComment][34]>>
 
 ## get
 
@@ -1564,17 +1582,17 @@ Type: [MarkupToken][36]
 
 ## get
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## get
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## Span
 
 A stretch of text a comment is on, by its id.
 
-Type: {id: [string][1194], start: [number][1199], end: [number][1199]}
+Type: {id: [string][1199], start: [number][1204], end: [number][1204]}
 
 ## renderMarkup
 
@@ -1586,30 +1604,30 @@ comment, and spans of one id that touch are one.
 
 ### Parameters
 
-- `text` **[string][1194]** Without any markup
-- `spans` **[Array][1196]<[Span][65]>**&#x20;
+- `text` **[string][1199]** Without any markup
+- `spans` **[Array][1201]<[Span][67]>**&#x20;
 
-Returns **[string][1194]**&#x20;
-
-## pop
-
-Type: [Span][65]
+Returns **[string][1199]**&#x20;
 
 ## pop
 
-Type: [Span][65]
+Type: [Span][67]
+
+## pop
+
+Type: [Span][67]
 
 ## open
 
-Type: [Array][1196]<[Span][65]>
+Type: [Array][1201]<[Span][67]>
 
 ## open
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## open
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## joinRuns
 
@@ -1618,21 +1636,21 @@ start: what a comment written around another reads as.
 
 ### Parameters
 
-- `runs` **[Array][1196]\<T>**&#x20;
+- `runs` **[Array][1201]\<T>**&#x20;
 
-Returns **[Array][1196]\<T>**&#x20;
-
-## joined
-
-Type: [Array][1196]\<T>
+Returns **[Array][1201]\<T>**&#x20;
 
 ## joined
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]\<T>
+
+## joined
+
+Type: [Array][1201]<[Node][1208]>
 
 ## last
 
-Type: [Map][1202]<[string][1194], T>
+Type: [Map][1207]<[string][1199], T>
 
 ## halvesOf
 
@@ -1659,10 +1677,10 @@ How many of a sorted list come before the first for which `ahead` is false.
 
 ### Parameters
 
-- `list` **[Array][1196]\<T>**&#x20;
+- `list` **[Array][1201]\<T>**&#x20;
 - `ahead` &#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## markupOffset
 
@@ -1675,9 +1693,9 @@ the comments that close there and before those that open.
   - `markup.halves` &#x20;
   - `markup.before` &#x20;
 
-- `at` **[number][1199]**&#x20;
+- `at` **[number][1204]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## changeStretch
 
@@ -1690,11 +1708,11 @@ where they are in it, and gives back what they become.
 ### Parameters
 
 - `parsed` **[ParsedMarkup][40]**&#x20;
-- `from` **[number][1199]** In the text without the markup
-- `to` **[number][1199]**&#x20;
+- `from` **[number][1204]** In the text without the markup
+- `to` **[number][1204]**&#x20;
 - `change` &#x20;
 
-Returns **{old: [string][1194], new: [string][1194], from: [number][1199], to: [number][1199], start: [number][1199], end: [number][1199]}** The markdown it replaces, where, and what with; and the stretch
+Returns **{old: [string][1199], new: [string][1199], from: [number][1204], to: [number][1204], start: [number][1204], end: [number][1204]}** The markdown it replaces, where, and what with; and the stretch
 
 ## withoutRuns
 
@@ -1706,7 +1724,7 @@ passages left.
 - `parsed` **[ParsedMarkup][40]**&#x20;
 - `take` &#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## findComments
 
@@ -1714,9 +1732,9 @@ Every run of every comment in a piece of markdown, in the order they start.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[Array][1196]<[FoundComment][34]>**&#x20;
+Returns **[Array][1201]<[FoundComment][34]>**&#x20;
 
 ## settleComments
 
@@ -1727,9 +1745,9 @@ that touch made one. Each half stays where it was in the text.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## withoutComments
 
@@ -1738,9 +1756,9 @@ said about it gone.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## HALF_PATTERN
 
@@ -1753,9 +1771,9 @@ cut from the middle of a comment has half of its markup, which goes too.
 
 ### Parameters
 
-- `quote` **[string][1194]**&#x20;
+- `quote` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## nearest
 
@@ -1763,11 +1781,11 @@ Where a passage is in a text nearest to where it was, or -1.
 
 ### Parameters
 
-- `text` **[string][1194]**&#x20;
-- `passage` **[string][1194]**&#x20;
-- `near` **[number][1199]**&#x20;
+- `text` **[string][1199]**&#x20;
+- `passage` **[string][1199]**&#x20;
+- `near` **[number][1204]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## nearest
 
@@ -1778,10 +1796,10 @@ what follows it is written by what came before it.
 
 ### Parameters
 
-- `from` **[number][1199]**&#x20;
+- `from` **[number][1204]**&#x20;
 - `step` **(`-1` | `1`)**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## editStretch
 
@@ -1795,32 +1813,32 @@ back.
 ### Parameters
 
 - `parsed` **[ParsedMarkup][40]** Markdown with comments in it
-- `from` **[number][1199]** Where the stretch starts in the text without the markup
-- `to` **[number][1199]** Where it ends
-- `replacement` **[string][1194]** What it becomes, without any
+- `from` **[number][1204]** Where the stretch starts in the text without the markup
+- `to` **[number][1204]** Where it ends
+- `replacement` **[string][1199]** What it becomes, without any
 - `elsewhere` (optional, default `()=>false`)
 
-Returns **{old: [string][1194], new: [string][1194], from: [number][1199], to: [number][1199], resolved: [Array][1196]<[FoundComment][34]>}** The markdown it replaces, where, and what with
+Returns **{old: [string][1199], new: [string][1199], from: [number][1204], to: [number][1204], resolved: [Array][1201]<[FoundComment][34]>}** The markdown it replaces, where, and what with
 
 ## lost
 
-Type: [Array][1196]<[FoundComment][34]>
+Type: [Array][1201]<[FoundComment][34]>
 
 ## lost
 
-Type: [Set][1204]<[string][1194]>
+Type: [Set][1209]<[string][1199]>
 
 ## kept
 
-Type: [Set][1204]<[string][1194]>
+Type: [Set][1209]<[string][1199]>
 
 ## spans
 
-Type: [Array][1196]<[Span][65]>
+Type: [Array][1201]<[Span][67]>
 
 ## spans
 
-Type: [Map][1202]<[string][1194], {first: [number][1199], last: [number][1199]}>
+Type: [Map][1207]<[string][1199], {first: [number][1204], last: [number][1204]}>
 
 ## editAroundComments
 
@@ -1829,11 +1847,11 @@ edit to the markdown that holds them (see `editStretch`).
 
 ### Parameters
 
-- `content` **[string][1194]** The markdown, comments and all
-- `old` **[string][1194]** The passage to change, as it reads without them
-- `replacement` **[string][1194]** What it becomes, without them
+- `content` **[string][1199]** The markdown, comments and all
+- `old` **[string][1199]** The passage to change, as it reads without them
+- `replacement` **[string][1199]** What it becomes, without them
 
-Returns **{count: [number][1199], old: [string][1194], new: [string][1194], resolved: [Array][1196]<[FoundComment][34]>}** How many times `old` is in the text, and when once, the edit to make
+Returns **{count: [number][1204], old: [string][1199], new: [string][1199], resolved: [Array][1201]<[FoundComment][34]>}** How many times `old` is in the text, and when once, the edit to make
 
 ## IndexedMarkup
 
@@ -1841,47 +1859,47 @@ Markdown read for its comments, for cutting it where no comment's run
 crosses: where its markup is, where runs overlap, and which comments' runs
 start and end where.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
 - `parsed` **[ParsedMarkup][40]**&#x20;
 - `markup` **Halves**&#x20;
-- `knots` **[Array][1196]<{start: [number][1199], end: [number][1199]}>** The stretches of
+- `knots` **[Array][1201]<{start: [number][1204], end: [number][1204]}>** The stretches of
   the text comments' runs are on, one for runs that overlap: an edit that
   reaches into one takes it whole, as `changeStretch` widens. In order,
   and apart.
-- `startsAt` **[Map][1202]<[number][1199], [Array][1196]<[string][1194]>>** The comments with a run that
+- `startsAt` **[Map][1207]<[number][1204], [Array][1201]<[string][1199]>>** The comments with a run that
   starts at a place in the text, the pieces of one that touch as one run
-- `endsAt` **[Map][1202]<[number][1199], [Array][1196]<[string][1194]>>** And that ends there
+- `endsAt` **[Map][1207]<[number][1204], [Array][1201]<[string][1199]>>** And that ends there
 
 ## indexMarkup
 
 ### Parameters
 
-- `source` **[string][1194]**&#x20;
+- `source` **[string][1199]**&#x20;
 
-Returns **[IndexedMarkup][112]**&#x20;
+Returns **[IndexedMarkup][114]**&#x20;
 
 ## knots
 
-Type: [Array][1196]<{start: [number][1199], end: [number][1199]}>
+Type: [Array][1201]<{start: [number][1204], end: [number][1204]}>
 
 ## startsAt
 
-Type: [Map][1202]<[number][1199], [Array][1196]<[string][1194]>>
+Type: [Map][1207]<[number][1204], [Array][1201]<[string][1199]>>
 
 ## endsAt
 
-Type: [Map][1202]<[number][1199], [Array][1196]<[string][1194]>>
+Type: [Map][1207]<[number][1204], [Array][1201]<[string][1199]>>
 
 ## knotsBy
 
-Type: {start: [number][1199]}
+Type: {start: [number][1204]}
 
 ## knotsBy
 
-Type: {end: [number][1199]}
+Type: {end: [number][1204]}
 
 ## knotsBy
 
@@ -1890,10 +1908,10 @@ starts there or after.
 
 ### Parameters
 
-- `index` **[IndexedMarkup][112]**&#x20;
+- `index` **[IndexedMarkup][114]**&#x20;
   - `index.knots` &#x20;
 
-- `at` **[number][1199]**&#x20;
+- `at` **[number][1204]**&#x20;
 
 ## knotAround
 
@@ -1901,10 +1919,10 @@ The knot a place in a text is inside, not at either end of.
 
 ### Parameters
 
-- `index` **[IndexedMarkup][112]**&#x20;
-- `at` **[number][1199]**&#x20;
+- `index` **[IndexedMarkup][114]**&#x20;
+- `at` **[number][1204]**&#x20;
 
-Returns **({start: [number][1199], end: [number][1199]} | [undefined][1201])**&#x20;
+Returns **({start: [number][1204], end: [number][1204]} | [undefined][1206])**&#x20;
 
 ## counted
 
@@ -1912,11 +1930,11 @@ Comments' runs counted by id, added to a tally or taken from it.
 
 ### Parameters
 
-- `tally` **[Map][1202]<[string][1194], [number][1199]>**&#x20;
-- `runs` **[Array][1196]\<MarkedRun>**&#x20;
-- `by` **[number][1199]**&#x20;
+- `tally` **[Map][1207]<[string][1199], [number][1204]>**&#x20;
+- `runs` **[Array][1201]\<MarkedRun>**&#x20;
+- `by` **[number][1204]**&#x20;
 
-Returns **[Map][1202]<[string][1194], [number][1199]>**&#x20;
+Returns **[Map][1207]<[string][1199], [number][1204]>**&#x20;
 
 ## Part
 
@@ -1924,42 +1942,42 @@ A stretch of a piece of markdown, as part of the document a run of edits
 is making: the stretch of the piece's text it holds and of its markdown,
 and where it starts in the document's text.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `index` **[IndexedMarkup][112]** The piece
-- `from` **[number][1199]** Where the part starts in the piece's text
-- `to` **[number][1199]** Where it ends
-- `markupFrom` **[number][1199]** Where it starts in the piece's markdown
-- `markupTo` **[number][1199]** Where it ends
-- `at` **[number][1199]** Where it starts in the document's text
+- `index` **[IndexedMarkup][114]** The piece
+- `from` **[number][1204]** Where the part starts in the piece's text
+- `to` **[number][1204]** Where it ends
+- `markupFrom` **[number][1204]** Where it starts in the piece's markdown
+- `markupTo` **[number][1204]** Where it ends
+- `at` **[number][1204]** Where it starts in the document's text
 
 ## Part
 
 A part of a suggestion: a run of words carrying one of its marks, or a
 block it puts in or takes out whole, with the marks that make it so.
 
-Type: [object][1195]
+Type: [object][1200]
 
 ### Properties
 
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
-- `whole` **[boolean][1200]**&#x20;
-- `marks` **[Array][1196]<{from: [number][1199], to: [number][1199], mark: Mark, block: [boolean][1200]}>**&#x20;
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
+- `whole` **[boolean][1205]**&#x20;
+- `marks` **[Array][1201]<{from: [number][1204], to: [number][1204], mark: Mark, block: [boolean][1205]}>**&#x20;
 
 ## lengthOf
 
 ### Parameters
 
-- `part` **[Part][127]**&#x20;
+- `part` **[Part][129]**&#x20;
 
 ## endOf
 
 ### Parameters
 
-- `part` **[Part][127]**&#x20;
+- `part` **[Part][129]**&#x20;
 
 ## endOf
 
@@ -1970,7 +1988,7 @@ is all diagrams has nowhere else for it.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
 Returns **Selection**&#x20;
 
@@ -1982,15 +2000,15 @@ next, after the empty lines between. Undefined where it has not.
 
 ### Parameters
 
-- `block` **[number][1199]**&#x20;
+- `block` **[number][1204]**&#x20;
 
-Returns **([number][1199] | [undefined][1201])**&#x20;
+Returns **([number][1204] | [undefined][1206])**&#x20;
 
 ## markdownOf
 
 ### Parameters
 
-- `part` **[Part][127]**&#x20;
+- `part` **[Part][129]**&#x20;
 
 ## cutPart
 
@@ -1998,15 +2016,15 @@ A part cut down to a stretch of the document's text inside it.
 
 ### Parameters
 
-- `part` **[Part][127]**&#x20;
-- `from` **[number][1199]** In the document's text
-- `to` **[number][1199]**&#x20;
+- `part` **[Part][129]**&#x20;
+- `from` **[number][1204]** In the document's text
+- `to` **[number][1204]**&#x20;
 
-Returns **[Part][127]**&#x20;
+Returns **[Part][129]**&#x20;
 
 ##
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## joinedAcross
 
@@ -2016,10 +2034,10 @@ read as one run once the parts are one text.
 
 ### Parameters
 
-- `left` **[Part][127]**&#x20;
-- `right` **[Part][127]**&#x20;
+- `left` **[Part][129]**&#x20;
+- `right` **[Part][129]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## editPlacesAroundComments
 
@@ -2048,33 +2066,33 @@ changes after it are made as the parts read.
 
 ### Parameters
 
-- `content` **[string][1194]** The markdown, comments and all
-- `changes` **[Array][1196]<{from: [number][1199], to: [number][1199], new: [string][1194]}>** In the
+- `content` **[string][1199]** The markdown, comments and all
+- `changes` **[Array][1201]<{from: [number][1204], to: [number][1204], new: [string][1199]}>** In the
   order they are made: the stretch of the text without the markup, and
   what it becomes, without any
 
-Returns **{content: [string][1194], resolved: [Array][1196]<[FoundComment][34]>}** The markdown with
+Returns **{content: [string][1199], resolved: [Array][1201]<[FoundComment][34]>}** The markdown with
 every change made, and the comments they resolved, in the order resolved
 
 ## before
 
-Type: [Array][1196]<[Part][127]>
+Type: [Array][1201]<[Part][129]>
 
 ## before
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## after
 
-Type: [Array][1196]<[Part][127]>
+Type: [Array][1201]<[Part][129]>
 
 ## after
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## resolved
 
-Type: [Array][1196]<[FoundComment][34]>
+Type: [Array][1201]<[FoundComment][34]>
 
 ## reached
 
@@ -2091,10 +2109,10 @@ starts there or the one that ends there.
 
 ### Parameters
 
-- `at` **[number][1199]**&#x20;
-- `starting` **[boolean][1200]**&#x20;
+- `at` **[number][1204]**&#x20;
+- `starting` **[boolean][1205]**&#x20;
 
-Returns **[number][1199]** Its index in `before`
+Returns **[number][1204]** Its index in `before`
 
 ## neighbour
 
@@ -2103,10 +2121,10 @@ after the latest change where it is there.
 
 ### Parameters
 
-- `i` **[number][1199]**&#x20;
-- `step` **[number][1199]** -1 or 1
+- `i` **[number][1204]**&#x20;
+- `step` **[number][1204]** -1 or 1
 
-Returns **([Part][127] | [undefined][1201])**&#x20;
+Returns **([Part][129] | [undefined][1206])**&#x20;
 
 ## stretchStart
 
@@ -2115,9 +2133,9 @@ every run that goes on into its part from the part before.
 
 ### Parameters
 
-- `at` **[number][1199]**&#x20;
+- `at` **[number][1204]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## stretchEnd
 
@@ -2126,9 +2144,9 @@ on from its part into the next.
 
 ### Parameters
 
-- `at` **[number][1199]**&#x20;
+- `at` **[number][1204]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## take
 
@@ -2138,14 +2156,14 @@ and what lies before it stays.
 
 ### Parameters
 
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
 
-Returns **[Array][1196]<[Part][127]>**&#x20;
+Returns **[Array][1201]<[Part][129]>**&#x20;
 
 ## taken
 
-Type: [Array][1196]<[Part][127]>
+Type: [Array][1201]<[Part][129]>
 
 ## rewriteAroundComments
 
@@ -2158,14 +2176,14 @@ more than once, is resolved, and named in what comes back.
 
 ### Parameters
 
-- `content` **[string][1194]** The document as it is, comments and all
-- `body` **[string][1194]** What it becomes
+- `content` **[string][1199]** The document as it is, comments and all
+- `body` **[string][1199]** What it becomes
 
-Returns **{body: [string][1194], resolved: [Array][1196]<[FoundComment][34]>}**&#x20;
+Returns **{body: [string][1199], resolved: [Array][1201]<[FoundComment][34]>}**&#x20;
 
 ## placed
 
-Type: [Map][1202]<[string][1194], [Array][1196]<[Span][65]>>
+Type: [Map][1207]<[string][1199], [Array][1201]<[Span][67]>>
 
 ## countComments
 
@@ -2173,15 +2191,15 @@ How many runs of comments a piece of markdown holds.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## CONTEXT_CHARS
 
 How much of the text on each side of a passage its thread keeps.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## newPost
 
@@ -2189,9 +2207,9 @@ A post, as someone just wrote it.
 
 ### Parameters
 
-- `author` **[string][1194]** `writer` or `model`
-- `text` **[string][1194]**&#x20;
-- `now` **[number][1199]?** (optional, default `Date.now()`)
+- `author` **[string][1199]** `writer` or `model`
+- `text` **[string][1199]**&#x20;
+- `now` **[number][1204]?** (optional, default `Date.now()`)
 
 Returns **CommentPost**&#x20;
 
@@ -2207,7 +2225,7 @@ they show.
 - `post` &#x20;
 - `people` (optional, default `null`)
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## suggesterOf
 
@@ -2219,7 +2237,7 @@ Nothing for the chat's own model's, whose chat says it.
 
 - `suggestion` &#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## newThread
 
@@ -2228,7 +2246,7 @@ A thread, opened on a passage by its first post.
 ### Parameters
 
 - `post` **CommentPost**&#x20;
-- `quote` **[string][1194]** The passage, as markdown
+- `quote` **[string][1199]** The passage, as markdown
 
 Returns **CommentThread**&#x20;
 
@@ -2238,9 +2256,9 @@ The ids whose markers are in a piece of markdown: the threads it places.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[Set][1204]<[string][1194]>**&#x20;
+Returns **[Set][1209]<[string][1199]>**&#x20;
 
 ## threadState
 
@@ -2251,7 +2269,7 @@ undoing a resolve opens it again.
 ### Parameters
 
 - `thread` **CommentThread**&#x20;
-- `placed` **[boolean][1200]** Whether its id is in the text
+- `placed` **[boolean][1205]** Whether its id is in the text
 
 Returns **(`"open"` | `"stale"` | `"resolved"`)**&#x20;
 
@@ -2262,11 +2280,11 @@ back to whole words.
 
 ### Parameters
 
-- `text` **[string][1194]**&#x20;
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
+- `text` **[string][1199]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
 
-Returns **{before: [string][1194], after: [string][1194]}**&#x20;
+Returns **{before: [string][1199], after: [string][1199]}**&#x20;
 
 ## suggestionPlaced
 
@@ -2275,10 +2293,10 @@ holding its id.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## settleThreads
 
@@ -2291,10 +2309,10 @@ changed, so a save that touched no comment writes none.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
-- `threads` **([Threads][33] | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
+- `threads` **([Threads][33] | [undefined][1206])**&#x20;
 
-Returns **([Threads][33] | [undefined][1201])**&#x20;
+Returns **([Threads][33] | [undefined][1206])**&#x20;
 
 ## next
 
@@ -2313,9 +2331,9 @@ for an id is kept as it is.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `threads` **([Threads][33] | [undefined][1201])**&#x20;
-- `now` **[number][1199]?** When the moved posts say they were written (optional, default `Date.now()`)
+- `content` **[string][1199]**&#x20;
+- `threads` **([Threads][33] | [undefined][1206])**&#x20;
+- `now` **[number][1204]?** When the moved posts say they were written (optional, default `Date.now()`)
 
 ## withThreadsOnly
 
@@ -2324,10 +2342,10 @@ left: one pasted from another document, or written by hand.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `threads` **([Threads][33] | [undefined][1201])**&#x20;
+- `content` **[string][1199]**&#x20;
+- `threads` **([Threads][33] | [undefined][1206])**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## countOpen
 
@@ -2338,9 +2356,9 @@ A suggestion's thread is not a comment's.
 
 ### Parameters
 
-- `threads` **([Threads][33] | [undefined][1201])**&#x20;
+- `threads` **([Threads][33] | [undefined][1206])**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## sameThread
 
@@ -2350,10 +2368,10 @@ not what anyone said; nor is what a sync keeps of a linked Doc's.
 
 ### Parameters
 
-- `a` **(CommentThread | null | [undefined][1201])**&#x20;
-- `b` **(CommentThread | null | [undefined][1201])**&#x20;
+- `a` **(CommentThread | null | [undefined][1206])**&#x20;
+- `b` **(CommentThread | null | [undefined][1206])**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## said
 
@@ -2372,15 +2390,15 @@ markup is.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
+- `id` **[string][1199]**&#x20;
 - `thread` **CommentThread**&#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## spots
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## commentOn
 
@@ -2390,25 +2408,25 @@ needs. Null for an empty stretch.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## PlacedThread
 
 A thread as a read lists it: where its passage is in the text as read.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 - `thread` **CommentThread**&#x20;
-- `start` **[number][1199]** Where its passage starts in the text
-- `end` **[number][1199]** Where its last run ends
+- `start` **[number][1204]** Where its passage starts in the text
+- `end` **[number][1204]** Where its last run ends
 
 ## readableText
 
@@ -2418,24 +2436,24 @@ no thread is only taken out.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
-- `threads` **([Threads][33] | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
+- `threads` **([Threads][33] | [undefined][1206])**&#x20;
 
-Returns **{text: [string][1194], placed: [Array][1196]<[PlacedThread][207]>}**&#x20;
-
-## byId
-
-Type: [Map][1202]<[string][1194], [PlacedThread][207]>
+Returns **{text: [string][1199], placed: [Array][1201]<[PlacedThread][209]>}**&#x20;
 
 ## byId
 
-Type: [Map][1202]<[string][1194], [CommentEntry][239]>
+Type: [Map][1207]<[string][1199], [PlacedThread][209]>
+
+## byId
+
+Type: [Map][1207]<[string][1199], [CommentEntry][244]>
 
 ## WIDEN_STEP
 
 How far a passage's context grows at a step, and how far at most.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## passageInText
 
@@ -2446,13 +2464,13 @@ which of its occurrences it is.
 
 ### Parameters
 
-- `text` **[string][1194]**&#x20;
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
+- `text` **[string][1199]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
 
 ##
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## withoutComment
 
@@ -2460,14 +2478,14 @@ Markdown with one comment's markers taken out, its passage left.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## CommentRange
 
-Type: {id: [string][1194], from: [number][1199], to: [number][1199]}
+Type: {id: [string][1199], from: [number][1204], to: [number][1204]}
 
 ## runsOver
 
@@ -2477,26 +2495,26 @@ overlap. In the order they start.
 
 ### Parameters
 
-- `pieces` **[Array][1196]<{node: [Node][1203], pos: [number][1199]}>** In order
+- `pieces` **[Array][1201]<{node: [Node][1208], pos: [number][1204]}>** In order
 - `type` &#x20;
 
-Returns **[Array][1196]<[CommentRange][219]>**&#x20;
+Returns **[Array][1201]<[CommentRange][221]>**&#x20;
 
 ## ranges
 
-Type: [Array][1196]<[CommentRange][219]>
+Type: [Array][1201]<[CommentRange][221]>
 
 ## ranges
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Range][1210]>
 
 ## ranges
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Range][1210]>
 
 ## going
 
-Type: [Map][1202]<[string][1194], [CommentRange][219]>
+Type: [Map][1207]<[string][1199], [CommentRange][221]>
 
 ## commentRanges
 
@@ -2509,21 +2527,31 @@ passage is part of it, not the end of a run.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[CommentRange][219]>**&#x20;
-
-## pieces
-
-Type: [Array][1196]<{node: [Node][1203], pos: [number][1199]}>
+Returns **[Array][1201]<[CommentRange][221]>**&#x20;
 
 ## pieces
 
-Type: [Array][1196]<{node: [Node][1203], pos: [number][1199]}>
+Type: [Array][1201]<{node: [Node][1208], pos: [number][1204]}>
 
 ## pieces
 
-Type: Record<[string][1194], [Array][1196]<{to: [number][1199], text: [string][1194]}>>
+Type: [Array][1201]<{node: [Node][1208], pos: [number][1204]}>
+
+## pieces
+
+Type: Record<[string][1199], [Array][1201]<{to: [number][1204], text: [string][1199]}>>
+
+## STRAYS_MOST
+
+The most comment marks an undo takes off at once. Each is a step of its
+own, and a transaction keeps the document as it was before each, so the
+work grows with their square. A writer's undo brings back a handful. More
+than this is text written somewhere else, or one comment on more than a
+thousand paragraphs, which has a mark in each.
+
+Type: [number][1204]
 
 ## keepComments
 
@@ -2544,13 +2572,29 @@ Type: Fragment
 
 ## nodes
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## nodes
 
 ## nodes
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
+
+## removeStrayComments
+
+The change that removes from a document the comment marks it may not keep,
+leaving their passages, or null when it may keep them all. For words an
+undo or a redo put back as they went: the marker of a comment deleted since
+comes back on them, and the comment does not. The change is outside the
+undo history, as deleting the comment was.
+
+Null as well where there are more than `STRAYS_MOST` to remove. Those stay
+until the document is next opened, which takes them out.
+
+### Parameters
+
+- `state` &#x20;
+- `keep` &#x20;
 
 ## commentAround
 
@@ -2562,7 +2606,7 @@ words, the innermost, and of two as short the one that starts later.
 
 - `$pos` **ResolvedPos**&#x20;
 
-Returns **([CommentRange][219] | null)**&#x20;
+Returns **([CommentRange][221] | null)**&#x20;
 
 ## CommentEntry
 
@@ -2570,12 +2614,12 @@ A comment's place as a list shows it: once, however many runs its mark
 has, with the passage as it reads rather than as markdown. What was said
 is on its thread.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
-- `passage` **[string][1194]** The text it is on, its runs joined with a space
+- `id` **[string][1199]**&#x20;
+- `passage` **[string][1199]** The text it is on, its runs joined with a space
 
 ## entriesOf
 
@@ -2583,9 +2627,9 @@ Entries in the order their comments start, the runs of one id joined.
 
 ### Parameters
 
-- `runs` **[Array][1196]<[CommentEntry][239]>**&#x20;
+- `runs` **[Array][1201]<[CommentEntry][244]>**&#x20;
 
-Returns **[Array][1196]<[CommentEntry][239]>**&#x20;
+Returns **[Array][1201]<[CommentEntry][244]>**&#x20;
 
 ## commentsInDoc
 
@@ -2593,9 +2637,9 @@ The comments in an editor document, one entry each.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[CommentEntry][239]>**&#x20;
+Returns **[Array][1201]<[CommentEntry][244]>**&#x20;
 
 ## commentsGone
 
@@ -2604,10 +2648,10 @@ nowhere after.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[string][1194]>**&#x20;
+Returns **[Array][1201]<[string][1199]>**&#x20;
 
 ## commentsInMarkdown
 
@@ -2616,9 +2660,9 @@ gives for the same text, without parsing it.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[Array][1196]<[CommentEntry][239]>**&#x20;
+Returns **[Array][1201]<[CommentEntry][244]>**&#x20;
 
 ## plainPassage
 
@@ -2628,9 +2672,9 @@ markdown the serializer writes inside a comment.
 
 ### Parameters
 
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## closeOf
 
@@ -2639,18 +2683,18 @@ comment that opens and closes inside it. Null when it has none.
 
 ### Parameters
 
-- `src` **[string][1194]**&#x20;
-- `pos` **[number][1199]** At the open
-- `max` **[number][1199]**&#x20;
+- `src` **[string][1199]**&#x20;
+- `pos` **[number][1204]** At the open
+- `max` **[number][1204]**&#x20;
 
-Returns **({id: [string][1194], end: [number][1199]} | null)**&#x20;
+Returns **({id: [string][1199], end: [number][1204]} | null)**&#x20;
 
 ## CommentCount
 
 What the rules keep over one parse of a run of inline content: how many
 comments are open, and whether any has.
 
-Type: {depth: [number][1199], opened: [boolean][1200]}
+Type: {depth: [number][1204], opened: [boolean][1205]}
 
 ## commentMarkupPlugin
 
@@ -2679,7 +2723,7 @@ its own, shares with the passage around it.
 
 ## counts
 
-Type: [Map][1202]<[string][1194], [number][1199]>
+Type: [Map][1207]<[string][1199], [number][1204]>
 
 ## countOf
 
@@ -2730,9 +2774,9 @@ Type: TextSelection
 ### Parameters
 
 - `state` **StateBlock**&#x20;
-- `startLine` **[number][1199]**&#x20;
-- `endLine` **[number][1199]**&#x20;
-- `silent` **[boolean][1200]**&#x20;
+- `startLine` **[number][1204]**&#x20;
+- `endLine` **[number][1204]**&#x20;
+- `silent` **[boolean][1205]**&#x20;
 
 ### state
 
@@ -2772,11 +2816,11 @@ Type: TextSelection
 
 ## loose
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## loose
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## editor/comparison
 
@@ -2800,21 +2844,21 @@ is copied from it is the version's own text (`versionBetween`).
 
 ## COMPARED
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## COMPARED
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## COMPARED
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## COMPARED
 
 The id the comparison's marks carry, which no suggestion's markup can.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## compareTexts
 
@@ -2825,10 +2869,10 @@ for the texts to be compared as they are written.
 
 ### Parameters
 
-- `version` **[Node][1203]**&#x20;
-- `now` **[Node][1203]**&#x20;
+- `version` **[Node][1208]**&#x20;
+- `now` **[Node][1208]**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## versionBetween
 
@@ -2838,9 +2882,9 @@ copying a passage out of it.
 
 ### Parameters
 
-- `doc` **[Node][1203]** A comparison
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
+- `doc` **[Node][1208]** A comparison
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
 
 ## turned
 
@@ -2854,9 +2898,9 @@ place in the grid.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[Turned][294]**&#x20;
+Returns **[Turned][299]**&#x20;
 
 ## addToSet
 
@@ -2864,15 +2908,15 @@ Type: MarkType
 
 ## children
 
-Type: [Array][1196]<[Turned][294]>
+Type: [Array][1201]<[Turned][299]>
 
 ## children
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## children
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## goneFirst
 
@@ -2894,62 +2938,62 @@ block is its paragraph.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
-- `children` **[Array][1196]<[Turned][294]>**&#x20;
+- `node` **[Node][1208]**&#x20;
+- `children` **[Array][1201]<[Turned][299]>**&#x20;
 
-Returns **[Array][1196]<[Turned][294]>**&#x20;
-
-## out
-
-Type: [Array][1196]<[Turned][294]>
+Returns **[Array][1201]<[Turned][299]>**&#x20;
 
 ## out
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Turned][299]>
 
 ## out
 
-Type: [Array][1196]<[Part][127]>
+Type: [Array][1201]<[Range][1210]>
 
 ## out
 
-Type: [Array][1196]<[SuggestionRange][1032]>
+Type: [Array][1201]<[Part][129]>
 
 ## out
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[SuggestionRange][1037]>
 
 ## out
 
-Type: [Array][1196]<([Node][1203] | null)>
+Type: [Array][1201]<[Node][1208]>
 
 ## out
 
-Type: [Array][1196]<\[[number][1199], [number][1199]]>
+Type: [Array][1201]<([Node][1208] | null)>
 
 ## out
 
-Type: [Array][1196]<\[[number][1199], [number][1199]]>
+Type: [Array][1201]<\[[number][1204], [number][1204]]>
 
 ## out
 
-Type: [Array][1196]<{key: [string][1194], node: [Node][1203]}>
+Type: [Array][1201]<\[[number][1204], [number][1204]]>
 
 ## out
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<{key: [string][1199], node: [Node][1208]}>
 
 ## out
 
-Type: [Array][1196]<[Step][1124]>
+Type: [Array][1201]<[Node][1208]>
 
 ## out
 
-Type: [Array][1196]\<T>
+Type: [Array][1201]<[Step][1129]>
 
 ## out
 
-Type: [Array][1196]<\[[number][1199], [number][1199]]>
+Type: [Array][1201]\<T>
+
+## out
+
+Type: [Array][1201]<\[[number][1204], [number][1204]]>
 
 ## otherOf
 
@@ -3006,13 +3050,13 @@ picture that could be drawn stays above, faded.
 
 How long after the last keystroke an open diagram is drawn again.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## STARTER
 
 What a new diagram starts as: enough to draw, and to show how one is written.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## isDiagramNode
 
@@ -3020,9 +3064,9 @@ Whether a node is a diagram: a code block whose language says so.
 
 ### Parameters
 
-- `node` **(ProseNode | null | [undefined][1201])**&#x20;
+- `node` **(ProseNode | null | [undefined][1206])**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## openDiagram
 
@@ -3032,7 +3076,7 @@ The diagram the caret is in, which is the one that is open.
 
 - `state` **EditorState**&#x20;
 
-Returns **({from: [number][1199], to: [number][1199]} | null)** Where its node is
+Returns **({from: [number][1204], to: [number][1204]} | null)** Where its node is
 
 ## diagramAt
 
@@ -3042,7 +3086,7 @@ The diagram a menu is for: the one selected, or the one the caret is in.
 
 - `state` **EditorState**&#x20;
 
-Returns **({pos: [number][1199], node: ProseNode, open: [boolean][1200]} | null)**&#x20;
+Returns **({pos: [number][1204], node: ProseNode, open: [boolean][1205]} | null)**&#x20;
 
 ## diagramUnder
 
@@ -3053,9 +3097,9 @@ a click in text.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `target` **([EventTarget][1206] | null)** What was clicked
+- `target` **([EventTarget][1211] | null)** What was clicked
 
-Returns **([number][1199] | null)** Where the diagram's node is
+Returns **([number][1204] | null)** Where the diagram's node is
 
 ## diagramBeside
 
@@ -3066,7 +3110,7 @@ The diagram that is the block before or after the one the caret is in.
 - `state` **EditorState**&#x20;
 - `direction` **(`1` | `-1`)** After, or before
 
-Returns **({pos: [number][1199], node: ProseNode} | null)**&#x20;
+Returns **({pos: [number][1204], node: ProseNode} | null)**&#x20;
 
 ## caretIn
 
@@ -3075,7 +3119,7 @@ The selection with the caret in a diagram, at its start or its end.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `pos` **[number][1199]** Where the diagram's node is
+- `pos` **[number][1204]** Where the diagram's node is
 - `node` **ProseNode**&#x20;
 - `side` **(`"start"` | `"end"`)**&#x20;
 
@@ -3155,7 +3199,7 @@ Put the caret at the end of the diagram's text, which opens it.
 
 #### Parameters
 
-- `event` **[MouseEvent][1207]**&#x20;
+- `event` **[MouseEvent][1212]**&#x20;
 
 ### draw
 
@@ -3163,7 +3207,7 @@ Draw the diagram's text as it now stands, at once or after a pause.
 
 #### Parameters
 
-- `wait` **[number][1199]** In milliseconds
+- `wait` **[number][1204]** In milliseconds
 
 ### show
 
@@ -3182,7 +3226,7 @@ Draw the diagram's text as it now stands, at once or after a pause.
 
 #### Parameters
 
-- `event` **[Event][1208]**&#x20;
+- `event` **[Event][1213]**&#x20;
 
 ### ignoreMutation
 
@@ -3207,7 +3251,7 @@ there is a paragraph made to go on in.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `after` **[number][1199]** Where the diagram ends
+- `after` **[number][1204]** Where the diagram ends
 
 ## keyed
 
@@ -3217,17 +3261,17 @@ nothing to one.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `event` **[KeyboardEvent][1209]**&#x20;
+- `event` **[KeyboardEvent][1214]**&#x20;
 
 ## event
 
 ## event
 
-Type: ([HTMLInputElement][1210] | [HTMLTextAreaElement][1211])
+Type: ([HTMLInputElement][1215] | [HTMLTextAreaElement][1216])
 
 ## event
 
-Type: ([Element][1212] | null)
+Type: ([Element][1217] | null)
 
 ## diagramsPlugin
 
@@ -3255,13 +3299,13 @@ cannot write (see `editor/schema`).
 
 ## Format
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
-- `label` **[string][1194]**&#x20;
-- `keys` **[string][1194]?** Its binding, as ProseMirror writes one
+- `id` **[string][1199]**&#x20;
+- `label` **[string][1199]**&#x20;
+- `keys` **[string][1199]?** Its binding, as ProseMirror writes one
 
 ## MARKS
 
@@ -3287,7 +3331,7 @@ The style of a text block, if it is one of `STYLES`: not a table's cell.
 
 - `node` &#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## styleAt
 
@@ -3298,11 +3342,11 @@ differ or have none.
 
 - `state` **EditorState**&#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## style
 
-Type: ([string][1194] | null | [undefined][1201])
+Type: ([string][1199] | null | [undefined][1206])
 
 ## rangeIn
 
@@ -3373,21 +3417,21 @@ The command for a format, by its id in `MARKS`, `STYLES` or `WRAPPERS`, or
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
 Returns **Command**&#x20;
 
 ## Formatting
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `on` **Record<[string][1194], [boolean][1200]>** The marks the selection has, and
+- `on` **Record<[string][1199], [boolean][1205]>** The marks the selection has, and
   the quote and the kind of list it is in
-- `can` **Record<[string][1194], [boolean][1200]>** What applies here: in a code
+- `can` **Record<[string][1199], [boolean][1205]>** What applies here: in a code
   block no mark, in a table's cell no style
-- `style` **([string][1194] | null)** The style its blocks share
+- `style` **([string][1199] | null)** The style its blocks share
 
 ## formattingAt
 
@@ -3397,15 +3441,15 @@ What the selection has, and what can be done to it, for the buttons.
 
 - `state` **EditorState**&#x20;
 
-Returns **[Formatting][408]**&#x20;
+Returns **[Formatting][413]**&#x20;
 
 ## on
 
-Type: Record<[string][1194], [boolean][1200]>
+Type: Record<[string][1199], [boolean][1205]>
 
 ## can
 
-Type: Record<[string][1194], [boolean][1200]>
+Type: Record<[string][1199], [boolean][1205]>
 
 ## hasStyles
 
@@ -3413,9 +3457,9 @@ Whether the blocks can have a style: a table's cells have none.
 
 ### Parameters
 
-- `formatting` **[Formatting][408]**&#x20;
+- `formatting` **[Formatting][413]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## editor/formulas
 
@@ -3455,15 +3499,15 @@ The plugin's state: the side of the formula a selection put on it came
 from, for its field to open with the caret there; null where the selection
 on it should not open it.
 
-Type: PluginKey<([Side][417] | null)>
+Type: PluginKey<([Side][422] | null)>
 
 ## isFormula
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## asWritten
 
@@ -3471,9 +3515,9 @@ A formula as its field holds it.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## draw
 
@@ -3482,9 +3526,9 @@ written in the error colour with what is wrong on hover.
 
 ### Parameters
 
-- `element` **[HTMLElement][1213]**&#x20;
-- `tex` **[string][1194]**&#x20;
-- `display` **[boolean][1200]**&#x20;
+- `element` **[HTMLElement][1218]**&#x20;
+- `tex` **[string][1199]**&#x20;
+- `display` **[boolean][1205]**&#x20;
 - `again` &#x20;
 
 ## texIn
@@ -3494,9 +3538,9 @@ left of them without what delimiters they have.
 
 ### Parameters
 
-- `value` **[string][1194]**&#x20;
+- `value` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## views
 
@@ -3508,23 +3552,23 @@ A formula in the text, and its field while it is open.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 - `view` **EditorView**&#x20;
 - `getPos` &#x20;
 
 ### field
 
-Type: ([HTMLInputElement][1210] | [HTMLTextAreaElement][1211] | null)
+Type: ([HTMLInputElement][1215] | [HTMLTextAreaElement][1216] | null)
 
 ### preview
 
-Type: ([HTMLElement][1213] | null)
+Type: ([HTMLElement][1218] | null)
 
 ### update
 
 #### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
 ### open
 
@@ -3532,7 +3576,7 @@ Open the field.
 
 #### Parameters
 
-- `side` **[Side][417]**&#x20;
+- `side` **[Side][422]**&#x20;
 
 ### fit
 
@@ -3542,7 +3586,7 @@ Size the field to its words, and typeset them beneath it.
 
 #### Parameters
 
-- `event` **[KeyboardEvent][1209]**&#x20;
+- `event` **[KeyboardEvent][1214]**&#x20;
 
 ### close
 
@@ -3559,7 +3603,7 @@ The field's events are its own.
 
 #### Parameters
 
-- `event` **[Event][1208]**&#x20;
+- `event` **[Event][1213]**&#x20;
 
 ### ignoreMutation
 
@@ -3567,7 +3611,7 @@ What is drawn inside is the view's own, not the document's.
 
 ##
 
-Type: [KeyboardEvent][1209]
+Type: [KeyboardEvent][1214]
 
 ## leave
 
@@ -3581,15 +3625,15 @@ formula with new TeX, what they read as otherwise, or nothing.
 ### Parameters
 
 - `tr` **Transaction**&#x20;
-- `pos` **[number][1199]** The formula's
-- `node` **[Node][1203]** The formula
-- `value` **[string][1194]** The field's words
+- `pos` **[number][1204]** The formula's
+- `node` **[Node][1208]** The formula
+- `value` **[string][1199]** The field's words
 
-Returns **[number][1199]** How much is there now in its place
+Returns **[number][1204]** How much is there now in its place
 
 ## made
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## made
 
@@ -3605,7 +3649,7 @@ Returns **(Transaction | null)**&#x20;
 
 ## made
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## caretBeside
 
@@ -3615,7 +3659,7 @@ of its own with no text on that side gets a paragraph there to go on in.
 ### Parameters
 
 - `tr` **Transaction**&#x20;
-- `pos` **[number][1199]** Its edge
+- `pos` **[number][1204]** Its edge
 - `side` **(`"before"` | `"after"`)**&#x20;
 
 ## found
@@ -3624,15 +3668,15 @@ Type: (Selection | null)
 
 ## found
 
-Type: [Array][1196]<[DocHeading][474]>
+Type: [Array][1201]<[DocHeading][479]>
 
 ## found
 
-Type: [Array][1196]\<Decoration>
+Type: [Array][1201]\<Decoration>
 
 ## found
 
-Type: [ProjectFound][730]
+Type: [ProjectFound][735]
 
 ## untypeset
 
@@ -3641,9 +3685,9 @@ put back: a prime is no apostrophe.
 
 ### Parameters
 
-- `tex` **[string][1194]**&#x20;
+- `tex` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## SINGLE_BEFORE
 
@@ -3661,9 +3705,9 @@ the words had.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
-- `tex` **[string][1194]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
+- `tex` **[string][1199]**&#x20;
 
 Returns **(Transaction | null)**&#x20;
 
@@ -3674,7 +3718,7 @@ unless that is a digit or another dollar.
 
 ### Parameters
 
-- `before` **[RegExp][1214]**&#x20;
+- `before` **[RegExp][1219]**&#x20;
 
 Returns **InputRule**&#x20;
 
@@ -3686,7 +3730,7 @@ Type: InputRule
 
 ## formulaRules
 
-Type: [Array][1196]\<InputRule>
+Type: [Array][1201]\<InputRule>
 
 ## typedBeforeCaret
 
@@ -3726,13 +3770,13 @@ what a link to a heading is made from (`useDocumentLinks`).
 
 A heading in a document.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `title` **[string][1194]** Its words
-- `level` **[number][1199]** 1 to 6
-- `pos` **[number][1199]** Where its node starts; its text starts one further
+- `title` **[string][1199]** Its words
+- `level` **[number][1204]** 1 to 6
+- `pos` **[number][1204]** Where its node starts; its text starts one further
 
 ## headingsIn
 
@@ -3743,7 +3787,7 @@ is nothing to call it.
 
 - `doc` &#x20;
 
-Returns **[Array][1196]<[DocHeading][474]>**&#x20;
+Returns **[Array][1201]<[DocHeading][479]>**&#x20;
 
 ## editor
 
@@ -3855,7 +3899,7 @@ or after the innermost block the caret is in that they may follow.
 - `state` **EditorState**&#x20;
 - `blocks` **Fragment**&#x20;
 
-Returns **({from: [number][1199], to: [number][1199]} | null)**&#x20;
+Returns **({from: [number][1204], to: [number][1204]} | null)**&#x20;
 
 ## insertBlocks
 
@@ -3864,7 +3908,7 @@ Put blocks in, and the caret at a position counted from where they start.
 ### Parameters
 
 - `blocks` **Fragment**&#x20;
-- `caret` **[number][1199]** From the start of the first block
+- `caret` **[number][1204]** From the start of the first block
 
 Returns **Command**&#x20;
 
@@ -3878,7 +3922,7 @@ A row of empty cells.
 
 ##
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## insertTable
 
@@ -3940,13 +3984,13 @@ makes the link.
 
 The `[[` the caret is after, and what has been typed since.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `from` **[number][1199]** Where the `[[` starts
-- `to` **[number][1199]** The caret
-- `query` **[string][1194]** What follows the `[[`
+- `from` **[number][1204]** Where the `[[` starts
+- `to` **[number][1204]** The caret
+- `query` **[string][1199]** What follows the `[[`
 
 ## pickingAt
 
@@ -3956,7 +4000,7 @@ The `[[` the caret is after, if a link can go there.
 
 - `state` **EditorState**&#x20;
 
-Returns **([Picking][499] | null)**&#x20;
+Returns **([Picking][504] | null)**&#x20;
 
 ## putLink
 
@@ -3966,11 +4010,11 @@ after it.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `picking` **[Picking][499]**&#x20;
+- `picking` **[Picking][504]**&#x20;
   - `picking.from` &#x20;
   - `picking.to` &#x20;
 
-- `link` **{href: [string][1194], words: [string][1194]}**&#x20;
+- `link` **{href: [string][1199], words: [string][1199]}**&#x20;
   - `link.href` &#x20;
   - `link.words` &#x20;
 
@@ -3980,7 +4024,7 @@ The picker, for a view.
 
 ### Parameters
 
-- `options` **[Object][1195]**&#x20;
+- `options` **[Object][1200]**&#x20;
   - `options.update` &#x20;
   - `options.key` &#x20;
 
@@ -3992,7 +4036,7 @@ Where the `[[` Escape put the list away for starts, while it lasts.
 
 ##
 
-Type: ([number][1199] | null)
+Type: ([number][1204] | null)
 
 ## picking
 
@@ -4020,13 +4064,13 @@ another, which `mapHrefs` changes in a copied or pasted slice.
 
 A link in the document: where it starts and ends, and where it goes.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
-- `href` **[string][1194]**&#x20;
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
+- `href` **[string][1199]**&#x20;
 
 ## PASTED_LINK
 
@@ -4040,7 +4084,7 @@ The link the position is in, or against at either end.
 
 - `$pos` **ResolvedPos**&#x20;
 
-Returns **([LinkRange][512] | null)**&#x20;
+Returns **([LinkRange][517] | null)**&#x20;
 
 ## canLink
 
@@ -4060,8 +4104,8 @@ ends up after the link.
 
 ### Parameters
 
-- `href` **[string][1194]**&#x20;
-- `text` **[string][1194]?** (optional, default `''`)
+- `href` **[string][1199]**&#x20;
+- `text` **[string][1199]?** (optional, default `''`)
 
 Returns **Command**&#x20;
 
@@ -4085,9 +4129,9 @@ is. `localhost:3000` has no scheme; a port is not one.
 
 ### Parameters
 
-- `input` **[string][1194]**&#x20;
+- `input` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## mapHrefs
 
@@ -4124,7 +4168,7 @@ Returns **Slice**&#x20;
 
 ### Parameters
 
-- `pos` **[number][1199]** @param {number} assoc
+- `pos` **[number][1204]** @param {number} assoc
 - `assoc` &#x20;
 
 ## pasteLink
@@ -4141,7 +4185,7 @@ from this document; on its own the editor's paste makes it, words and all.
 - `event` **ClipboardEvent**&#x20;
 - `relink` &#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## links
 
@@ -4149,7 +4193,7 @@ What the editor does about links, for a view.
 
 ### Parameters
 
-- `options` **[Object][1195]**&#x20;
+- `options` **[Object][1200]**&#x20;
   - `options.edit` &#x20;
   - `options.open` &#x20;
   - `options.update` &#x20;
@@ -4222,9 +4266,9 @@ hold, as every inline rule is.
 ### Parameters
 
 - `state` **StateInline**&#x20;
-- `silent` **[boolean][1200]**&#x20;
+- `silent` **[boolean][1205]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## closeOn
 
@@ -4233,9 +4277,9 @@ nothing but spaces after it, or -1.
 
 ### Parameters
 
-- `line` **[string][1194]**&#x20;
+- `line` **[string][1199]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## formulaBlock
 
@@ -4246,19 +4290,19 @@ where it starts, as a fence does.
 ### Parameters
 
 - `state` **StateBlock**&#x20;
-- `startLine` **[number][1199]**&#x20;
-- `endLine` **[number][1199]**&#x20;
-- `silent` **[boolean][1200]**&#x20;
+- `startLine` **[number][1204]**&#x20;
+- `endLine` **[number][1204]**&#x20;
+- `silent` **[boolean][1205]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
-
-## lines
-
-Type: [Array][1196]<[string][1194]>
+Returns **[boolean][1205]**&#x20;
 
 ## lines
 
-Type: [Array][1196]\<FoundLine>
+Type: [Array][1201]<[string][1199]>
+
+## lines
+
+Type: [Array][1201]\<FoundLine>
 
 ## cellsIn
 
@@ -4267,9 +4311,9 @@ escaped, less the empty ends a leading and a trailing pipe leave.
 
 ### Parameters
 
-- `line` **[string][1194]**&#x20;
+- `line` **[string][1199]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## tokenizerOf
 
@@ -4280,7 +4324,7 @@ which must be answered the same way without leaving anything behind.
 
 ## block
 
-Type: {\_\_rules\_\_: [Array][1196]<{name: [string][1194], fn: [Function][1215], alt: [Array][1196]<[string][1194]>}>}
+Type: {\_\_rules\_\_: [Array][1201]<{name: [string][1199], fn: [Function][1220], alt: [Array][1201]<[string][1199]>}>}
 
 ## block
 
@@ -4300,9 +4344,9 @@ A pasted cell's alignment, from its style or the attribute older pages use.
 
 ### Parameters
 
-- `dom` **[HTMLElement][1213]**&#x20;
+- `dom` **[HTMLElement][1218]**&#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ##
 
@@ -4315,13 +4359,13 @@ Type: unknown
 How much of the output the state keeps to look back on. Two characters would
 do: whether a line has ended, and whether a `!` before a link is escaped.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## ROOM
 
 How long the state's output grows before all but its tail is moved out.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## DELIMITED
 
@@ -4338,9 +4382,9 @@ asterisks and all.
 
 ### Parameters
 
-- `parent` **[Node][1203]**&#x20;
+- `parent` **[Node][1208]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## LinearSerializer
 
@@ -4365,20 +4409,20 @@ tried, and with none left every dollar is escaped.
 
 #### Parameters
 
-- `content` **[Node][1203]**&#x20;
+- `content` **[Node][1208]**&#x20;
 - `options` (optional, default `{}`)
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ### write
 
 #### Parameters
 
-- `content` **[Node][1203]**&#x20;
+- `content` **[Node][1208]**&#x20;
 - `options` &#x20;
 - `dollars` **Dollars**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## dollars
 
@@ -4386,7 +4430,7 @@ Type: Dollars
 
 ## dollars
 
-Type: [Array][1196]<[string][1194]>
+Type: [Array][1201]<[string][1199]>
 
 ##
 
@@ -4408,9 +4452,9 @@ written after it, and a dollar escaped is no formula's close.
 
 ### Parameters
 
-- `pieces` **[Array][1196]<[string][1194]>** What was written, cut at the marks
+- `pieces` **[Array][1201]<[string][1199]>** What was written, cut at the marks
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## opensFormula
 
@@ -4419,11 +4463,11 @@ after it as far as a blank line, beyond which no formula reaches.
 
 ### Parameters
 
-- `pieces` **[Array][1196]<[string][1194]>**&#x20;
-- `dollars` **[Array][1196]<[string][1194]>** Those after it, settled
-- `i` **[number][1199]**&#x20;
+- `pieces` **[Array][1201]<[string][1199]>**&#x20;
+- `dollars` **[Array][1201]<[string][1199]>** Those after it, settled
+- `i` **[number][1204]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## dollarsIn
 
@@ -4432,9 +4476,9 @@ A text's dollars as the serialization writes them (`Dollars`).
 ### Parameters
 
 - `state` **MarkdownSerializerState**&#x20;
-- `text` **[string][1194]**&#x20;
+- `text` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ##
 
@@ -4454,10 +4498,10 @@ space, running over lines, or a digit following it.
 
 ### Parameters
 
-- `tex` **[string][1194]**&#x20;
-- `digitAfter` **[boolean][1200]?** Whether a digit follows it (optional, default `false`)
+- `tex` **[string][1199]**&#x20;
+- `digitAfter` **[boolean][1205]?** Whether a digit follows it (optional, default `false`)
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## writtenFormulaBlock
 
@@ -4466,9 +4510,9 @@ between, a blank line among them closed up, since none can be in it.
 
 ### Parameters
 
-- `tex` **[string][1194]**&#x20;
+- `tex` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## ENTITY
 
@@ -4488,11 +4532,11 @@ a heading. At the end of a heading, a `#` would be read as its closing.
 
 ### Parameters
 
-- `text` **[string][1194]** Already escaped by the reference
-- `startOfLine` **[boolean][1200]**&#x20;
-- `endsHeading` **[boolean][1200]**&#x20;
+- `text` **[string][1199]** Already escaped by the reference
+- `startOfLine` **[boolean][1205]**&#x20;
+- `endsHeading` **[boolean][1205]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## endsLine
 
@@ -4501,10 +4545,10 @@ the serializer drops trailing breaks.
 
 ### Parameters
 
-- `parent` **[Node][1203]**&#x20;
-- `index` **[number][1199]**&#x20;
+- `parent` **[Node][1208]**&#x20;
+- `index` **[number][1204]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## withBlockSuggestions
 
@@ -4520,9 +4564,9 @@ and the id.
 
 ### Parameters
 
-- `writers` **Record<[string][1194], BlockWriter>**&#x20;
+- `writers` **Record<[string][1199], BlockWriter>**&#x20;
 
-Returns **Record<[string][1194], BlockWriter>**&#x20;
+Returns **Record<[string][1199], BlockWriter>**&#x20;
 
 ## type
 
@@ -4565,9 +4609,9 @@ One row of a table, as a line.
 
 ### Parameters
 
-- `row` **[Node][1203]**&#x20;
+- `row` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## ruleOf
 
@@ -4575,9 +4619,9 @@ A column's cell in the line under the header.
 
 ### Parameters
 
-- `align` **([string][1194] | null)**&#x20;
+- `align` **([string][1199] | null)**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## parseMarkdown
 
@@ -4586,9 +4630,9 @@ cannot hold is read as the text it was written as.
 
 ### Parameters
 
-- `markdown` **([string][1194] | null | [undefined][1201])**&#x20;
+- `markdown` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[Node][1203]** A document in the editor's schema
+Returns **[Node][1208]** A document in the editor's schema
 
 ## serializeMarkdown
 
@@ -4596,9 +4640,9 @@ Write a document as markdown.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## settleMarkdown
 
@@ -4611,9 +4655,9 @@ is byte-identical.
 
 ### Parameters
 
-- `markdown` **([string][1194] | null | [undefined][1201])**&#x20;
+- `markdown` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## appendBlocks
 
@@ -4622,10 +4666,10 @@ block of its own rather than running on from the last one.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
-- `text` **[string][1194]**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
+- `text` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## editor/marks
 
@@ -4671,7 +4715,7 @@ component's (`take`), and so is copying one pasted from another document
 
 ## LINGER
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## LINGER
 
@@ -4682,19 +4726,19 @@ What a picture's path is.
 - `web` - An address on the web, on `host`
 - `missing` - Nothing there that is a picture; `label` says what was asked for
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## LINGER
 
 How long an object URL outlives the last node showing it.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## TALLEST
 
 How tall a picture is let be, as CSS, and so how wide one whose size is known.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## urls
 
@@ -4707,16 +4751,16 @@ nodes in every editor, and the viewer. Each taken is given back.
 
 ### Parameters
 
-- `key` **[string][1194]**&#x20;
+- `key` **[string][1199]**&#x20;
 - `load` &#x20;
 
-Returns **[Promise][1198]<([string][1194] | null)>**&#x20;
+Returns **[Promise][1203]<([string][1199] | null)>**&#x20;
 
 ## givePictureUrl
 
 ### Parameters
 
-- `key` **[string][1194]** One taken with `takePictureUrl`
+- `key` **[string][1199]** One taken with `takePictureUrl`
 
 ## placeholder
 
@@ -4724,11 +4768,11 @@ A placeholder in the text where a picture is not shown.
 
 ### Parameters
 
-- `className` **[string][1194]**&#x20;
-- `words` **[string][1194]**&#x20;
-- `title` **[string][1194]?**&#x20;
+- `className` **[string][1199]**&#x20;
+- `words` **[string][1199]**&#x20;
+- `title` **[string][1199]?**&#x20;
 
-Returns **[HTMLElement][1213]**&#x20;
+Returns **[HTMLElement][1218]**&#x20;
 
 ## PictureView
 
@@ -4736,12 +4780,12 @@ A picture in the text.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 - `describe` &#x20;
 
 ### key
 
-Type: ([string][1194] | null)
+Type: ([string][1199] | null)
 
 ### draw
 
@@ -4751,7 +4795,7 @@ Draw what the node's path is, in place of what was drawn.
 
 #### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
 ### ignoreMutation
 
@@ -4763,7 +4807,7 @@ Whether a textblock is a figure: a picture and nothing else.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
 ## figuresIn
 
@@ -4771,7 +4815,7 @@ The figures in a document, marked for the page to set apart.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
 Returns **DecorationSet**&#x20;
 
@@ -4779,7 +4823,7 @@ Returns **DecorationSet**&#x20;
 
 ### Parameters
 
-- `pos` **[number][1199]** @param {Node} node
+- `pos` **[number][1204]** @param {Node} node
 - `node` &#x20;
 
 ## figuresAfter
@@ -4800,9 +4844,9 @@ The pictures among a clipboard's or a drop's files.
 
 ### Parameters
 
-- `transfer` **(DataTransfer | null | [undefined][1201])**&#x20;
+- `transfer` **(DataTransfer | null | [undefined][1206])**&#x20;
 
-Returns **[Array][1196]\<File>**&#x20;
+Returns **[Array][1201]\<File>**&#x20;
 
 ## hasWords
 
@@ -4811,7 +4855,7 @@ with its pictures, rather than one picture copied alone.
 
 ### Parameters
 
-- `html` **[string][1194]**&#x20;
+- `html` **[string][1199]**&#x20;
 
 ## picturesFrom
 
@@ -4820,10 +4864,10 @@ Pictures from files, made the document's own, each named for its file.
 ### Parameters
 
 - `schema` &#x20;
-- `files` **[Array][1196]<(File | [Blob][1197])>**&#x20;
+- `files` **[Array][1201]<(File | [Blob][1202])>**&#x20;
 - `take` **Take**&#x20;
 
-Returns **[Array][1196]<[Node][1203]>**&#x20;
+Returns **[Array][1201]<[Node][1208]>**&#x20;
 
 ## insertPictures
 
@@ -4833,10 +4877,10 @@ does, each made the document's own.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `files` **[Array][1196]<(File | [Blob][1197])>**&#x20;
+- `files` **[Array][1201]<(File | [Blob][1202])>**&#x20;
 - `take` **Take**&#x20;
 
-Returns **[boolean][1200]** Whether any went in
+Returns **[boolean][1205]** Whether any went in
 
 ## dropPictures
 
@@ -4845,10 +4889,10 @@ Pictures dropped from the desktop, put in where they were dropped.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `event` **[DragEvent][1216]**&#x20;
+- `event` **[DragEvent][1221]**&#x20;
 - `take` **Take**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## adoptPictures
 
@@ -4866,17 +4910,17 @@ Returns **Slice**&#x20;
 
 ## adopted
 
-Type: [Map][1202]<[string][1194], [string][1194]>
+Type: [Map][1207]<[string][1199], [string][1199]>
 
 ## own
 
 ### Parameters
 
-- `node` **[Node][1203]** @returns {Node|null}
+- `node` **[Node][1208]** @returns {Node|null}
 
 ## held
 
-Type: [Array][1196]<([Set][1204]<[string][1194]> | [undefined][1201])>
+Type: [Array][1201]<([Set][1209]<[string][1199]> | [undefined][1206])>
 
 ### held
 
@@ -4894,7 +4938,7 @@ Returns **Plugin**&#x20;
 
 ### Parameters
 
-- `node` **[Node][1203]** @param {MouseEvent} event
+- `node` **[Node][1208]** @param {MouseEvent} event
 - `event` &#x20;
 
 ##
@@ -4903,7 +4947,7 @@ Type: Take
 
 ##
 
-Type: [DragEvent][1216]
+Type: [DragEvent][1221]
 
 ## editor/plainMacros
 
@@ -4938,14 +4982,14 @@ CodeMirror is not in the app until a plain document is opened.
 
 ## Found
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `query` **[string][1194]** What is being looked for; empty while nothing is
+- `query` **[string][1199]** What is being looked for; empty while nothing is
 - `options` **SearchOptions** How it is looked for
-- `matches` **[Array][1196]\<Match>** Every match, in order
-- `current` **[number][1199]** Which of them the writer is on, or -1 for none
+- `matches` **[Array][1201]\<Match>** Every match, in order
+- `current` **[number][1204]** Which of them the writer is on, or -1 for none
 
 ## NONE
 
@@ -4953,7 +4997,7 @@ Type: PlainSearchState
 
 ## NONE
 
-Type: [SearchState][687]
+Type: [SearchState][692]
 
 ## findMatches
 
@@ -4961,11 +5005,11 @@ Every place the query is found in the text, in order.
 
 ### Parameters
 
-- `doc` **[Text][1217]**&#x20;
-- `query` **[string][1194]**&#x20;
+- `doc` **[Text][1222]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
-Returns **[Array][1196]\<Match>**&#x20;
+Returns **[Array][1201]\<Match>**&#x20;
 
 ## findMatches
 
@@ -4973,11 +5017,11 @@ Every place the query is found in the document, in order.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `query` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
-Returns **[Array][1196]\<Match>**&#x20;
+Returns **[Array][1201]\<Match>**&#x20;
 
 ## firstFrom
 
@@ -4986,8 +5030,8 @@ from past the last. -1 when there are none.
 
 ### Parameters
 
-- `matches` **[Array][1196]\<Match>**&#x20;
-- `pos` **[number][1199]**&#x20;
+- `matches` **[Array][1201]\<Match>**&#x20;
+- `pos` **[number][1204]**&#x20;
 
 ## firstFrom
 
@@ -4996,14 +5040,14 @@ from past the last. -1 when there are none.
 
 ### Parameters
 
-- `matches` **[Array][1196]\<Match>**&#x20;
-- `pos` **[number][1199]**&#x20;
+- `matches` **[Array][1201]\<Match>**&#x20;
+- `pos` **[number][1204]**&#x20;
 
 ## searchState
 
 ### Parameters
 
-- `found` **[Found][454]**&#x20;
+- `found` **[Found][459]**&#x20;
   - `found.query` &#x20;
   - `found.options` &#x20;
   - `found.matches` &#x20;
@@ -5015,13 +5059,13 @@ Returns **PlainSearchState**&#x20;
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `query` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
-- `matches` **[Array][1196]\<Match>**&#x20;
-- `current` **[number][1199]**&#x20;
+- `matches` **[Array][1201]\<Match>**&#x20;
+- `current` **[number][1204]**&#x20;
 
-Returns **[SearchState][687]**&#x20;
+Returns **[SearchState][692]**&#x20;
 
 ## setSearch
 
@@ -5053,7 +5097,7 @@ The search a state holds. None for a state made without the plugin.
 
 - `state` **EditorState**&#x20;
 
-Returns **[SearchState][687]**&#x20;
+Returns **[SearchState][692]**&#x20;
 
 ## go
 
@@ -5062,7 +5106,7 @@ Set the search, with any change it comes with, and select the match it is on.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `found` **[Found][454]** Against the text after the change
+- `found` **[Found][459]** Against the text after the change
 - `changes` **ChangeSet?**&#x20;
 
 ## find
@@ -5073,7 +5117,7 @@ matches. An empty query is the search put away.
 
 ### Parameters
 
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
 ## find
@@ -5084,7 +5128,7 @@ matches. An empty query is the search put away.
 
 ### Parameters
 
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
 Returns **Command**&#x20;
@@ -5093,7 +5137,7 @@ Returns **Command**&#x20;
 
 ### Parameters
 
-- `i` **[number][1199]** @returns {number}
+- `i` **[number][1204]** @returns {number}
 
 ## find
 
@@ -5106,9 +5150,9 @@ them, as `search`'s `findAt` does. Past the last, the last.
 
 ### Parameters
 
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
-- `index` **[number][1199]**&#x20;
+- `index` **[number][1204]**&#x20;
 
 ## findAt
 
@@ -5118,9 +5162,9 @@ a search across the project names a match. Past the last, the last.
 
 ### Parameters
 
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
-- `index` **[number][1199]**&#x20;
+- `index` **[number][1204]**&#x20;
 
 Returns **Command**&#x20;
 
@@ -5152,15 +5196,15 @@ replaces where case does not count.
 ### Parameters
 
 - `state` &#x20;
-- `$1` **[Object][1195]**&#x20;
+- `$1` **[Object][1200]**&#x20;
   - `$1.from` &#x20;
   - `$1.to` &#x20;
 
-- `replacement` **[string][1194]**&#x20;
+- `replacement` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
 - `match` **Match**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## written
 
@@ -5169,18 +5213,9 @@ comments' markup, and without the blocks a reader has nothing of.
 
 ### Parameters
 
-- `blocks` **[Array][1196]<([Node][1203] | null)>**&#x20;
+- `blocks` **[Array][1201]<([Node][1208] | null)>**&#x20;
 
-Returns **[string][1194]**&#x20;
-
-## replaceCurrent
-
-Replace the match the writer is on, and move to the next one after what
-went in, so that a replacement holding the query is not found again.
-
-### Parameters
-
-- `replacement` **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## replaceCurrent
 
@@ -5189,7 +5224,16 @@ went in, so that a replacement holding the query is not found again.
 
 ### Parameters
 
-- `replacement` **[string][1194]**&#x20;
+- `replacement` **[string][1199]**&#x20;
+
+## replaceCurrent
+
+Replace the match the writer is on, and move to the next one after what
+went in, so that a replacement holding the query is not found again.
+
+### Parameters
+
+- `replacement` **[string][1199]**&#x20;
 
 Returns **Command**&#x20;
 
@@ -5200,7 +5244,7 @@ where it was, moved along with the text.
 
 ### Parameters
 
-- `replacement` **[string][1194]**&#x20;
+- `replacement` **[string][1199]**&#x20;
 
 ## replaceAll
 
@@ -5209,7 +5253,7 @@ where it was, moved along with the text.
 
 ### Parameters
 
-- `replacement` **[string][1194]**&#x20;
+- `replacement` **[string][1199]**&#x20;
 
 Returns **Command**&#x20;
 
@@ -5246,48 +5290,48 @@ editor is found in as it stands there.
 
 ## ProjectFound
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
-- `title` **[string][1194]** As the outline shows it
-- `content` **[string][1194]** Its markdown, or its text, as it stands
-- `laidOut` **[boolean][1200]** Whether its view lays it out, and is found
+- `id` **[string][1199]**&#x20;
+- `title` **[string][1199]** As the outline shows it
+- `content` **[string][1199]** Its markdown, or its text, as it stands
+- `laidOut` **[boolean][1205]** Whether its view lays it out, and is found
   in as the editor finds, rather than in its text as it is
-- `doc` **([Node][1203] | null)?** The editor's own, while it is open thereOne match, with what is around it on its line: for a laid-out document
+- `doc` **([Node][1208] | null)?** The editor's own, while it is open thereOne match, with what is around it on its line: for a laid-out document
   its paragraph, heading or cell; for a plain one its line.
-- `index` **[number][1199]** Which of the document's matches it is, from 0
-- `before` **[string][1194]** Its line up to it, cut to the last few words
-- `match` **[string][1194]**&#x20;
-- `after` **[string][1194]** Its line after it
-- `at` **[number][1199]?** Where it is in the text, in a document found in
+- `index` **[number][1204]** Which of the document's matches it is, from 0
+- `before` **[string][1199]** Its line up to it, cut to the last few words
+- `match` **[string][1199]**&#x20;
+- `after` **[string][1199]** Its line after it
+- `at` **[number][1204]?** Where it is in the text, in a document found in
   as it isA document that has what was looked for.
-- `id` **[string][1194]**&#x20;
-- `inTitle` **[boolean][1200]**&#x20;
-- `count` **[number][1199]** How many matches its text has
-- `lines` **[Array][1196]\<FoundLine>** Them, while the search has room for them
-- `documents` **[Array][1196]\<FoundDocument>** In the order they were given
-- `count` **[number][1199]** Every match, in every document
-- `cut` **[boolean][1200]** Whether there were more lines than are listed
+- `id` **[string][1199]**&#x20;
+- `inTitle` **[boolean][1205]**&#x20;
+- `count` **[number][1204]** How many matches its text has
+- `lines` **[Array][1201]\<FoundLine>** Them, while the search has room for them
+- `documents` **[Array][1201]\<FoundDocument>** In the order they were given
+- `count` **[number][1204]** Every match, in every document
+- `cut` **[boolean][1205]** Whether there were more lines than are listed
 
 ## LINE_LIMIT
 
 How many lines a search lists, in all; the counts go on past them.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## BEFORE
 
 How much of a line comes before a match, at most: a few words, so the match is in sight in a narrow sidebar.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## AFTER
 
 How much of it comes after, at most; the list cuts it to the panel's width.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## RUN
 
@@ -5305,10 +5349,10 @@ A document's markdown in lower case, while it is the same.
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
-- `content` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
+- `content` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## blocksOf
 
@@ -5318,7 +5362,7 @@ The text a laid-out document's find looks in, one entry per block.
 
 - `document` **Searchable**&#x20;
 
-Returns **[Array][1196]<[string][1194]>**&#x20;
+Returns **[Array][1201]<[string][1199]>**&#x20;
 
 ## lineOf
 
@@ -5327,10 +5371,10 @@ block shown as a space.
 
 ### Parameters
 
-- `line` **[string][1194]**&#x20;
-- `start` **[number][1199]**&#x20;
-- `end` **[number][1199]**&#x20;
-- `index` **[number][1199]**&#x20;
+- `line` **[string][1199]**&#x20;
+- `start` **[number][1204]**&#x20;
+- `end` **[number][1204]**&#x20;
+- `index` **[number][1204]**&#x20;
 
 Returns **FoundLine**&#x20;
 
@@ -5347,7 +5391,7 @@ Returns **(Slice | null)**&#x20;
 
 ##
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## searchProject
 
@@ -5357,11 +5401,11 @@ given, each with its matches' lines until the search has listed
 
 ### Parameters
 
-- `documents` **[Array][1196]\<Searchable>**&#x20;
-- `query` **[string][1194]**&#x20;
+- `documents` **[Array][1201]\<Searchable>**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
-Returns **[ProjectFound][730]**&#x20;
+Returns **[ProjectFound][735]**&#x20;
 
 ## editor/schema
 
@@ -5408,13 +5452,13 @@ A code block's language, from the info string kept on `data-params` or the
 
 ### Parameters
 
-- `dom` **[HTMLElement][1213]**&#x20;
+- `dom` **[HTMLElement][1218]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ##
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## KEPT_SOURCE
 
@@ -5424,19 +5468,19 @@ The sources a pasted picture keeps: a path, an address on the web, or the pictur
 
 ## getAttribute
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## getAttribute
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## getAttribute
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## getAttribute
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## texOf
 
@@ -5446,19 +5490,19 @@ MathJax write it. Null where there is none.
 
 ### Parameters
 
-- `dom` **[HTMLElement][1213]**&#x20;
+- `dom` **[HTMLElement][1218]**&#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## pastedFormula
 
 ### Parameters
 
-- `display` **[boolean][1200]** Whether the formula pasted is set on its own
+- `display` **[boolean][1205]** Whether the formula pasted is set on its own
 
 ##
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## formula
 
@@ -5480,13 +5524,13 @@ What a column can be aligned to.
 
 ### Parameters
 
-- `dom` **[HTMLElement][1213]**&#x20;
+- `dom` **[HTMLElement][1218]**&#x20;
 
 ## BREAKS
 
 Where one block, or one line, of a pasted cell ends.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## cellContent
 
@@ -5498,12 +5542,12 @@ words to go, and a space after each keeps two blocks' words apart.
 
 ### Parameters
 
-- `dom` **[Node][1203]**&#x20;
+- `dom` **[Node][1208]**&#x20;
 - `schema` **Schema**&#x20;
 
 ## cloneNode
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## table
 
@@ -5538,13 +5582,13 @@ form is in `suggestions.js`.
 
 ### Parameters
 
-- `dom` **[HTMLElement][1213]**&#x20;
+- `dom` **[HTMLElement][1218]**&#x20;
 
 ## BLOCK_MARKS
 
 The marks a block can carry: a suggestion's, put in or taken out whole.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## NODE_NAMES
 
@@ -5585,36 +5629,36 @@ show it in.
 
 ## SearchState
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
-- `matchCase` **[boolean][1200]?** Only text in the case the query is in
-- `wholeWord` **[boolean][1200]?** Only where the query is not part of a
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
+- `matchCase` **[boolean][1205]?** Only text in the case the query is in
+- `wholeWord` **[boolean][1205]?** Only where the query is not part of a
   longer word
-- `query` **[string][1194]** What is being looked for; empty while nothing is
+- `query` **[string][1199]** What is being looked for; empty while nothing is
 - `options` **SearchOptions** How it is looked for
-- `matches` **[Array][1196]\<Match>** Every match, in document order
-- `current` **[number][1199]** Which of them the writer is on, or -1 for none
+- `matches` **[Array][1201]\<Match>** Every match, in document order
+- `current` **[number][1204]** Which of them the writer is on, or -1 for none
 - `decorations` **DecorationSet**&#x20;
 
 ## NOT_TEXT
 
 Stands in for an inline node that is not text, such as a line break, so positions line up.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## searchKey
 
-Type: PluginKey<[SearchState][687]>
+Type: PluginKey<[SearchState][692]>
 
 ## escapeRegExp
 
 ### Parameters
 
-- `text` **[string][1194]**&#x20;
+- `text` **[string][1199]**&#x20;
 
 ## WORD
 
@@ -5632,16 +5676,16 @@ dash, already stops where it stops.
 
 ### Parameters
 
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
   - `options.matchCase` &#x20;
   - `options.wholeWord` &#x20;
 
-Returns **[RegExp][1214]**&#x20;
+Returns **[RegExp][1219]**&#x20;
 
 ## matches
 
-Type: [Array][1196]\<Match>
+Type: [Array][1201]\<Match>
 
 ## matches
 
@@ -5653,7 +5697,7 @@ Where each item of `a` is in `b`, or -1 where `b` lost it.
 - `b` &#x20;
 - `options` &#x20;
 
-Returns **([Int32Array][1218] | null)**&#x20;
+Returns **([Int32Array][1223] | null)**&#x20;
 
 ## textblocksOf
 
@@ -5663,25 +5707,25 @@ for each position it takes.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<{text: [string][1194], pos: [number][1199]}>**&#x20;
-
-## blocks
-
-Type: [Array][1196]<{text: [string][1194], pos: [number][1199]}>
+Returns **[Array][1201]<{text: [string][1199], pos: [number][1204]}>**&#x20;
 
 ## blocks
 
-Type: [Map][1202]<[number][1199], [Node][1203]>
+Type: [Array][1201]<{text: [string][1199], pos: [number][1204]}>
 
 ## blocks
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Map][1207]<[number][1204], [Node][1208]>
 
 ## blocks
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
+
+## blocks
+
+Type: [Array][1201]<[Node][1208]>
 
 ## searchPlugin
 
@@ -5690,11 +5734,11 @@ whole, found against the document it leaves; any other change to the
 document finds the query again, staying on the match that was current, or
 the next one if that one went.
 
-Returns **Plugin<[SearchState][687]>**&#x20;
+Returns **Plugin<[SearchState][692]>**&#x20;
 
 ## set
 
-Type: ({query: [string][1194], options: SearchOptions, matches: [Array][1196]\<Match>, current: [number][1199]} | [undefined][1201])
+Type: ({query: [string][1199], options: SearchOptions, matches: [Array][1201]\<Match>, current: [number][1204]} | [undefined][1206])
 
 ## withSearch
 
@@ -5703,10 +5747,10 @@ Put the search on a transaction, and select the match it is on.
 ### Parameters
 
 - `tr` **Transaction**&#x20;
-- `query` **[string][1194]**&#x20;
+- `query` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
-- `matches` **[Array][1196]\<Match>**&#x20;
-- `current` **[number][1199]**&#x20;
+- `matches` **[Array][1201]\<Match>**&#x20;
+- `current` **[number][1204]**&#x20;
 
 Returns **Transaction**&#x20;
 
@@ -5718,10 +5762,10 @@ a capital of their own goes in as they typed it.
 
 ### Parameters
 
-- `found` **[string][1194]** The text being replaced
-- `replacement` **[string][1194]**&#x20;
+- `found` **[string][1199]** The text being replaced
+- `replacement` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## replaceText
 
@@ -5736,10 +5780,10 @@ count, in the capitals of what it replaces.
   - `match.from` &#x20;
   - `match.to` &#x20;
 
-- `text` **[string][1194]**&#x20;
+- `text` **[string][1199]**&#x20;
 - `options` **SearchOptions**&#x20;
 
-Returns **[string][1194]** What went in
+Returns **[string][1199]** What went in
 
 ## editor/shortcuts
 
@@ -5758,26 +5802,26 @@ windows (`app/electron/src/menu.js`), which a browser keeps for its own.
 
 ## Shortcut
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `action` **[string][1194]** What it does
-- `keys` **[string][1194]?** A binding as ProseMirror writes one: `Mod-Shift-b`
-- `typed` **[string][1194]?** Or what is typed for it, shown as typed
+- `action` **[string][1199]** What it does
+- `keys` **[string][1199]?** A binding as ProseMirror writes one: `Mod-Shift-b`
+- `typed` **[string][1199]?** Or what is typed for it, shown as typed
 
 ## ShortcutGroup
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `title` **[string][1194]**&#x20;
-- `shortcuts` **[Array][1196]<[Shortcut][815]>**&#x20;
+- `title` **[string][1199]**&#x20;
+- `shortcuts` **[Array][1201]<[Shortcut][820]>**&#x20;
 
 ## SHORTCUTS
 
-Type: [Array][1196]<[ShortcutGroup][817]>
+Type: [Array][1201]<[ShortcutGroup][822]>
 
 ## menuShortcuts
 
@@ -5788,12 +5832,12 @@ Control-L is a shell's.
 
 ### Parameters
 
-- `$0` **[Object][1195]**&#x20;
+- `$0` **[Object][1200]**&#x20;
   - `$0.ai` &#x20;
   - `$0.terminal` (optional, default `false`)
   - `$0.mac` (optional, default `isMac`)
 
-Returns **[ShortcutGroup][817]**&#x20;
+Returns **[ShortcutGroup][822]**&#x20;
 
 ## NAMES
 
@@ -5806,10 +5850,10 @@ A binding spelled for the keyboard in front of the writer: `⌘⇧B` on a Mac,
 
 ### Parameters
 
-- `keys` **[string][1194]** As ProseMirror writes one: `Mod-Shift-b`
-- `mac` **[boolean][1200]?** Whether to spell it for a Mac; this one's, if not given (optional, default `isMac`)
+- `keys` **[string][1199]** As ProseMirror writes one: `Mod-Shift-b`
+- `mac` **[boolean][1205]?** Whether to spell it for a Mac; this one's, if not given (optional, default `isMac`)
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ##
 
@@ -5820,9 +5864,9 @@ since some keyboards reach the slash with it.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][1209]**&#x20;
+- `event` **[KeyboardEvent][1214]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## editor/size
 
@@ -5840,7 +5884,7 @@ a screen at a time whatever its length, and can be laid out from its menu.
 
 How many nodes a document can have and still come in laid out.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## laysOut
 
@@ -5850,7 +5894,7 @@ Whether a document is short enough for the editor to lay out.
 
 - `doc` &#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## editor/spelling
 
@@ -5884,21 +5928,21 @@ word may not be finished. Moving the caret shows it.
 
 ## SpellingMeta
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
 - `decorations` **DecorationSet** What is drawn; each decoration's
   spec holds its `lint`
-- `dirty` **[Array][1196]<[Range][1205]>** What has changed since it was last checked
-- `typing` **[boolean][1200]** Whether the text changed since the caret last
+- `dirty` **[Array][1201]<[Range][1210]>** What has changed since it was last checked
+- `typing` **[boolean][1205]** Whether the text changed since the caret last
   moved on its ownA paragraph's answer, as the view hands it to the state.
-- `from` **[number][1199]** The start of its content
-- `to` **[number][1199]** The end of its content
-- `decorations` **[Array][1196]\<Decoration>**&#x20;
-- `recheck` **[boolean][1200]?** Check the whole document again
-- `checked` **[Array][1196]\<CheckedBlock>?** Paragraphs answered
-- `pending` **[Array][1196]<[Range][1205]>?** With `checked`: what is still to check
+- `from` **[number][1204]** The start of its content
+- `to` **[number][1204]** The end of its content
+- `decorations` **[Array][1201]\<Decoration>**&#x20;
+- `recheck` **[boolean][1205]?** Check the whole document again
+- `checked` **[Array][1201]\<CheckedBlock>?** Paragraphs answered
+- `pending` **[Array][1201]<[Range][1210]>?** With `checked`: what is still to check
 
 ## spellingKey
 
@@ -5908,44 +5952,44 @@ Type: PluginKey\<SpellingState>
 
 How long typing has to pause before what changed is checked, in milliseconds.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## BATCH_BLOCKS
 
 How much is sent to the checker at a time: paragraphs, and characters.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## NEAR
 
 How far either side of the screen is checked, in the document's top-level blocks.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## NEAR
 
 Changes this many words apart in a sentence, or fewer, are one.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## SCROLL_DELAY
 
 How long scrolling has to pause before what came into view is checked.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## BREAK
 
 What a line break is in the text sent: one character, as it is one position.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## FORMULA
 
 What a formula in a sentence is in the text sent: a word, one character
 long as it is one position, so the sentence around it is still one.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## leafText
 
@@ -5953,9 +5997,9 @@ A leaf as the text sent has it: a formula a word, anything else a break.
 
 ### Parameters
 
-- `leaf` **[Node][1203]**&#x20;
+- `leaf` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## leafText
 
@@ -5964,9 +6008,9 @@ written, a break as one.
 
 ### Parameters
 
-- `leaf` **[Node][1203]**&#x20;
+- `leaf` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## merged
 
@@ -5974,9 +6018,9 @@ Join ranges that overlap or touch, in order.
 
 ### Parameters
 
-- `ranges` **[Array][1196]<[Range][1205]>**&#x20;
+- `ranges` **[Array][1201]<[Range][1210]>**&#x20;
 
-Returns **[Array][1196]<[Range][1205]>**&#x20;
+Returns **[Array][1201]<[Range][1210]>**&#x20;
 
 ## changedRanges
 
@@ -5986,7 +6030,7 @@ What a transaction changed, in the document it leaves.
 
 - `tr` **Transaction**&#x20;
 
-Returns **[Array][1196]<[Range][1205]>**&#x20;
+Returns **[Array][1201]<[Range][1210]>**&#x20;
 
 ## blockText
 
@@ -5998,11 +6042,11 @@ with it, so blanking it instead would leave a run of spaces to be flagged.
 
 ### Parameters
 
-- `node` **[Node][1203]** A textblock
+- `node` **[Node][1208]** A textblock
 
 ## offsets
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## codeIn
 
@@ -6011,9 +6055,9 @@ its text.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[Range][1205]>**&#x20;
+Returns **[Array][1201]<[Range][1210]>**&#x20;
 
 ## underlines
 
@@ -6022,18 +6066,18 @@ on inline code. One across what a suggestion would take out runs over it.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
-- `start` **[number][1199]** Where its content starts
-- `lints` **[Array][1196]\<LintInfo>**&#x20;
+- `node` **[Node][1208]**&#x20;
+- `start` **[number][1204]** Where its content starts
+- `lints` **[Array][1201]\<LintInfo>**&#x20;
 - `checker` **Checker**&#x20;
-- `offsets` **([Array][1196]<[number][1199]> | null)** Where the checked text's characters are
+- `offsets` **([Array][1201]<[number][1204]> | null)** Where the checked text's characters are
   in the paragraph, as `blockText` gives them
 
-Returns **[Array][1196]\<Decoration>**&#x20;
+Returns **[Array][1201]\<Decoration>**&#x20;
 
 ##
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## blocksIn
 
@@ -6041,10 +6085,10 @@ The textblocks a set of ranges falls in, in document order.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `ranges` **[Array][1196]<[Range][1205]>**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `ranges` **[Array][1201]<[Range][1210]>**&#x20;
 
-Returns **[Array][1196]<{pos: [number][1199], node: [Node][1203]}>**&#x20;
+Returns **[Array][1201]<{pos: [number][1204], node: [Node][1208]}>**&#x20;
 
 ## onScreen
 
@@ -6055,7 +6099,7 @@ Null when it can't, as in a test.
 
 - `view` **EditorView**&#x20;
 
-Returns **([Range][1205] | null)**&#x20;
+Returns **([Range][1210] | null)**&#x20;
 
 ## topLevel
 
@@ -6064,10 +6108,10 @@ that block starts.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `pos` **[number][1199]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `pos` **[number][1204]**&#x20;
 
-Returns **{index: [number][1199], offset: [number][1199]}**&#x20;
+Returns **{index: [number][1204], offset: [number][1204]}**&#x20;
 
 ## nearScreen
 
@@ -6076,10 +6120,10 @@ top-level blocks either side.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `screen` **[Range][1205]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `screen` **[Range][1210]**&#x20;
 
-Returns **[Range][1205]**&#x20;
+Returns **[Range][1210]**&#x20;
 
 ## splitBy
 
@@ -6087,18 +6131,18 @@ Split ranges into what falls inside a stretch and what falls outside it.
 
 ### Parameters
 
-- `ranges` **[Array][1196]<[Range][1205]>**&#x20;
-- `stretch` **[Range][1205]**&#x20;
+- `ranges` **[Array][1201]<[Range][1210]>**&#x20;
+- `stretch` **[Range][1210]**&#x20;
 
-Returns **{inside: [Array][1196]<[Range][1205]>, outside: [Array][1196]<[Range][1205]>}**&#x20;
+Returns **{inside: [Array][1201]<[Range][1210]>, outside: [Array][1201]<[Range][1210]>}**&#x20;
 
 ## inside
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Range][1210]>
 
 ## outside
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Range][1210]>
 
 ## inOrder
 
@@ -6107,12 +6151,12 @@ it, then those above.
 
 ### Parameters
 
-- `blocks` **[Array][1196]<{pos: [number][1199], node: [Node][1203]}>**&#x20;
-- `screen` **([Range][1205] | null)**&#x20;
+- `blocks` **[Array][1201]<{pos: [number][1204], node: [Node][1208]}>**&#x20;
+- `screen` **([Range][1210] | null)**&#x20;
 
 ## pos
 
-Type: {pos: [number][1199], node: [Node][1203]}
+Type: {pos: [number][1204], node: [Node][1208]}
 
 ## spellingPlugin
 
@@ -6135,7 +6179,7 @@ Returns **SpellingState**&#x20;
 
 ## meta
 
-Type: ([SpellingMeta][833] | [undefined][1201])
+Type: ([SpellingMeta][838] | [undefined][1206])
 
 ## busy
 
@@ -6152,25 +6196,25 @@ left waits for an edit or a scroll.
 
 ### Parameters
 
-- `delay` **[number][1199]**&#x20;
+- `delay` **[number][1204]**&#x20;
 
 ## send
 
 ### Parameters
 
-- `meta` **[SpellingMeta][833]**&#x20;
+- `meta` **[SpellingMeta][838]**&#x20;
 
 ## checked
 
-Type: [Array][1196]\<CheckedBlock>
+Type: [Array][1201]\<CheckedBlock>
 
 ## pending
 
-Type: [Array][1196]<[Range][1205]>
+Type: [Array][1201]<[Range][1210]>
 
 ## wanted
 
-Type: [Array][1196]<[string][1194]>
+Type: [Array][1201]<[string][1199]>
 
 ## lintAt
 
@@ -6180,9 +6224,9 @@ in or at either end of.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `pos` **[number][1199]**&#x20;
+- `pos` **[number][1204]**&#x20;
 
-Returns **({from: [number][1199], to: [number][1199], lint: LintInfo} | null)**&#x20;
+Returns **({from: [number][1204], to: [number][1204], lint: LintInfo} | null)**&#x20;
 
 ## replaceWith
 
@@ -6190,9 +6234,9 @@ Put a suggestion in place of the text it is for.
 
 ### Parameters
 
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
-- `text` **[string][1194]** Empty takes the text out
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
+- `text` **[string][1199]** Empty takes the text out
 
 Returns **Command**&#x20;
 
@@ -6204,7 +6248,7 @@ dictionary: the checker takes a moment to check again.
 ### Parameters
 
 - `view` **EditorView**&#x20;
-- `word` **[string][1194]**&#x20;
+- `word` **[string][1199]**&#x20;
 
 ##
 
@@ -6253,18 +6297,18 @@ paragraph split; Backspace undoes a typed shortcut before it deletes.
 Shift-Enter leaves a table where it would break a line, since a cell has
 only the one.
 
-Type: Record<[string][1194], Command>
+Type: Record<[string][1199], Command>
 
 ## keys
 
-Type: [WeakMap][1219]<[Node][1203], [string][1194]>
+Type: [WeakMap][1224]<[Node][1208], [string][1199]>
 
 ## wholeTableKeys
 
 The keys a whole table answers ahead of `tableEditing`, which would only
 empty its cells again.
 
-Type: Record<[string][1194], Command>
+Type: Record<[string][1199], Command>
 
 ## markInputRule
 
@@ -6275,7 +6319,7 @@ plain.
 
 ### Parameters
 
-- `regexp` **[RegExp][1214]**&#x20;
+- `regexp` **[RegExp][1219]**&#x20;
 - `markType` **MarkType**&#x20;
 
 Returns **InputRule**&#x20;
@@ -6296,11 +6340,11 @@ Not in code, and Backspace straight after takes any of them back.
 The dash wants something before it on the line, so that `---` on a line of
 its own still draws a rule.
 
-Type: [Array][1196]\<InputRule>
+Type: [Array][1201]\<InputRule>
 
 ## rules
 
-Type: [Array][1196]\<InputRule>
+Type: [Array][1201]\<InputRule>
 
 ## plugins
 
@@ -6313,7 +6357,7 @@ coming back to a chapter wants to be.
 
 ### Parameters
 
-- `markdown` **([string][1194] | null | [undefined][1201])**&#x20;
+- `markdown` **([string][1199] | null | [undefined][1206])**&#x20;
 
 Returns **EditorState**&#x20;
 
@@ -6323,9 +6367,9 @@ Whether a document holds nothing: one textblock with nothing in it.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## replaceContent
 
@@ -6335,7 +6379,7 @@ the end of what arrived.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 Returns **Transaction**&#x20;
 
@@ -6349,7 +6393,7 @@ not make in the text. Null when the two say the same.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 Returns **(Transaction | null)**&#x20;
 
@@ -6364,27 +6408,27 @@ step of their own. Null when the two say the same.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `next` **[Node][1203]** The document it is to be
+- `next` **[Node][1208]** The document it is to be
 
 Returns **(Transaction | null)**&#x20;
 
 ## starts
 
-Type: [Array][1196]<[number][1199]>
+Type: [Array][1201]<[number][1204]>
 
 ## starts
 
-Type: [Map][1202]<[string][1194], [number][1199]>
+Type: [Map][1207]<[string][1199], [number][1204]>
 
 ## key
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
 ## changes
 
-Type: [Array][1196]<{a: \[[number][1199], [number][1199]], b: \[[number][1199], [number][1199]]}>
+Type: [Array][1201]<{a: \[[number][1204], [number][1204]], b: \[[number][1204], [number][1204]]}>
 
 ##
 
@@ -6399,7 +6443,7 @@ added to, so no blank paragraph is left standing above.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `markdown` **[string][1194]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 Returns **Transaction**&#x20;
 
@@ -6424,35 +6468,35 @@ changed.
 
 ## Preview
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]** The call's, for as long as it is being written
-- `suggested` **[boolean][1200]** It will be suggested rather than made,
+- `id` **[string][1199]** The call's, for as long as it is being written
+- `suggested` **[boolean][1205]** It will be suggested rather than made,
   and is shown as a suggestion that puts it in
 
 ## PREVIEW_ID
 
 The id a previewed suggestion's marks carry: no suggestion's.
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## DRAW_INTERVAL
 
 How often a preview is redrawn at most, in ms.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## streamingPlugin
 
 The previews shown in a document, in the order they started.
 
-Returns **Plugin<[Array][1196]<[Preview][431]>>**&#x20;
+Returns **Plugin<[Array][1201]<[Preview][436]>>**&#x20;
 
 ##
 
-Type: [HTMLElement][1213]
+Type: [HTMLElement][1218]
 
 ## previewsOf
 
@@ -6462,7 +6506,7 @@ The previews a document shows.
 
 - `state` **EditorState**&#x20;
 
-Returns **[Array][1196]<[Preview][431]>**&#x20;
+Returns **[Array][1201]<[Preview][436]>**&#x20;
 
 ## startPreview
 
@@ -6472,7 +6516,7 @@ shown already, the same way.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `preview` **[Preview][431]**&#x20;
+- `preview` **[Preview][436]**&#x20;
 
 Returns **(Transaction | null)**&#x20;
 
@@ -6483,7 +6527,7 @@ Stop showing a call's text. Null when it is not shown.
 ### Parameters
 
 - `state` **EditorState**&#x20;
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
 Returns **(Transaction | null)**&#x20;
 
@@ -6491,19 +6535,19 @@ Returns **(Transaction | null)**&#x20;
 
 Each call's text as far as it has come, and the widgets drawing it.
 
-Type: [Map][1202]<[string][1194], {text: [string][1194], drawers: [Set][1204]<[Drawer][952]>}>
+Type: [Map][1207]<[string][1199], {text: [string][1199], drawers: [Set][1209]<[Drawer][957]>}>
 
 ## texts
 
 ### Parameters
 
-- `list` **[Array][1196]<{text: [string][1194]}>**&#x20;
+- `list` **[Array][1201]<{text: [string][1199]}>**&#x20;
 
 ## textFor
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
 ## setPreviewText
 
@@ -6512,8 +6556,8 @@ showing it to draw.
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
-- `markdown` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
+- `markdown` **[string][1199]**&#x20;
 
 ## dropPreviewText
 
@@ -6521,7 +6565,7 @@ Forget a call's text, once it is shown nowhere.
 
 ### Parameters
 
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
 ## previewBlocks
 
@@ -6531,14 +6575,14 @@ words yet, which would otherwise be an empty line.
 
 ### Parameters
 
-- `markdown` **[string][1194]**&#x20;
-- `suggested` **[boolean][1200]**&#x20;
+- `markdown` **[string][1199]**&#x20;
+- `suggested` **[boolean][1205]**&#x20;
 
-Returns **[Array][1196]<[Node][1203]>**&#x20;
+Returns **[Array][1201]<[Node][1208]>**&#x20;
 
 ## drawers
 
-Type: [WeakMap][1219]<[HTMLElement][1213], [Drawer][952]>
+Type: [WeakMap][1224]<[HTMLElement][1218], [Drawer][957]>
 
 ## Drawer
 
@@ -6547,12 +6591,12 @@ it shows.
 
 ### Parameters
 
-- `preview` **[Preview][431]**&#x20;
+- `preview` **[Preview][436]**&#x20;
 - `view` **EditorView**&#x20;
 
 ### blocks
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ### timer
 
@@ -6622,7 +6666,7 @@ Design: `.llm/suggestions_design.md`.
 
 How each half is written: what opens it, and what closes it before the id.
 
-Type: Record<(`"insertion"` | `"deletion"`), {open: [string][1194], close: [string][1194]}>
+Type: Record<(`"insertion"` | `"deletion"`), {open: [string][1199], close: [string][1199]}>
 
 ## ID_PATTERN
 
@@ -6632,26 +6676,26 @@ The id after a half's close.
 
 Past this many changes, a stretch of words is one change.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## MAX_BLOCK_EDITS
 
 Past this many blocks changed, the blocks are one stretch.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## MAX_PAIRS
 
 Past this many pairs of blocks to weigh in a stretch, those taken out are
 paired with those put in near where they are, not with the likest.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## NEAR_BLOCKS
 
 How many blocks along, of those put in, one taken out looks for its like.
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## PIECES
 
@@ -6661,7 +6705,7 @@ A word, or any other character.
 
 A fresh suggestion id: like a comment's, but for its first letter.
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## closeSuggestion
 
@@ -6670,9 +6714,9 @@ The closing markup for one half of a suggestion.
 ### Parameters
 
 - `kind` **(`"insertion"` | `"deletion"`)**&#x20;
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## Suggested
 
@@ -6680,13 +6724,13 @@ A change suggested, and where it went: the document, the suggestions it
 made, and each of the model's own it joined to an older one, by the one it
 went into.
 
-Type: [object][1195]
+Type: [object][1200]
 
 ### Properties
 
-- `doc` **[Node][1203]**&#x20;
-- `ids` **[Array][1196]<[string][1194]>** Those it made, in the text's order
-- `into` **Record<[string][1194], [string][1194]>**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `ids` **[Array][1201]<[string][1199]>** Those it made, in the text's order
+- `into` **Record<[string][1199], [string][1199]>**&#x20;
 
 ## SENTENCE_END
 
@@ -6715,13 +6759,13 @@ comments, suggestions and all.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
-- `own` **[Array][1196]<[string][1194]>?** The model's own pending suggestions, oldest first (optional, default `[]`)
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
+- `own` **[Array][1201]<[string][1199]>?** The model's own pending suggestions, oldest first (optional, default `[]`)
 - `fresh` (optional, default `newSuggestionId`)
 
-Returns **([Suggested][778] | null)**&#x20;
+Returns **([Suggested][783] | null)**&#x20;
 
 ## layOut
 
@@ -6736,11 +6780,11 @@ back.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## placesOf
 
@@ -6749,11 +6793,11 @@ take out as it is there, and what they put in as the place it would go.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `own` **[Array][1196]<[string][1194]>**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `own` **[Array][1201]<[string][1199]>**&#x20;
 - `map` &#x20;
 
-Returns **[Array][1196]<[Array][1196]<{from: [number][1199], to: [number][1199]}>>** One list for each of `own`
+Returns **[Array][1201]<[Array][1201]<{from: [number][1204], to: [number][1204]}>>** One list for each of `own`
 
 ## partsOf
 
@@ -6763,10 +6807,10 @@ since it goes only with its table.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[Array][1196]<[Part][127]>**&#x20;
+Returns **[Array][1201]<[Part][129]>**&#x20;
 
 ## its
 
@@ -6802,52 +6846,52 @@ near they are, unless what the change does between them joins them.
 
 ### Parameters
 
-- `laid` **[Node][1203]**&#x20;
-- `standing` **[Node][1203]** The text as it stands, which `laid` is laid over
-- `id` **[string][1194]**&#x20;
-- `own` **[Array][1196]<[string][1194]>** Oldest first
-- `places` **[Array][1196]<[Array][1196]<{from: [number][1199], to: [number][1199]}>>** Each of `own`'s, in `standing`
+- `laid` **[Node][1208]**&#x20;
+- `standing` **[Node][1208]** The text as it stands, which `laid` is laid over
+- `id` **[string][1199]**&#x20;
+- `own` **[Array][1201]<[string][1199]>** Oldest first
+- `places` **[Array][1201]<[Array][1201]<{from: [number][1204], to: [number][1204]}>>** Each of `own`'s, in `standing`
 - `fresh` &#x20;
 
-Returns **{doc: [Node][1203], ids: [Array][1196]<[string][1194]>, all: [Array][1196]<[string][1194]>, into: Record<[string][1194], [string][1194]>}**&#x20;
+Returns **{doc: [Node][1208], ids: [Array][1201]<[string][1199]>, all: [Array][1201]<[string][1199]>, into: Record<[string][1199], [string][1199]>}**&#x20;
 
 ## join
 
 ### Parameters
 
-- `i` **[number][1199]** @param {number} j
+- `i` **[number][1204]** @param {number} j
 - `j` &#x20;
 
 ## touch
 
 ### Parameters
 
-- `a` **{from: [number][1199], to: [number][1199]}** @param {{from: number, to: number}} b
+- `a` **{from: [number][1204], to: [number][1204]}** @param {{from: number, to: number}} b
 - `b` &#x20;
 
 ## owner
 
-Type: [Map][1202]<[number][1199], [string][1194]>
+Type: [Map][1207]<[number][1204], [string][1199]>
 
 ## into
 
-Type: Record<[string][1194], [string][1194]>
+Type: Record<[string][1199], [string][1199]>
 
 ## ids
 
-Type: [Array][1196]<[string][1194]>
+Type: [Array][1201]<[string][1199]>
 
 ## ids
 
-Type: [Set][1204]<[string][1194]>
+Type: [Set][1209]<[string][1199]>
 
 ## ids
 
-Type: [Set][1204]<[string][1194]>
+Type: [Set][1209]<[string][1199]>
 
 ## all
 
-Type: [Set][1204]<[string][1194]>
+Type: [Set][1209]<[string][1199]>
 
 ## near
 
@@ -6857,9 +6901,9 @@ word or two of one sentence, so a sentence rewritten is one.
 
 ### Parameters
 
-- `doc` **[Node][1203]** The text as it stands
-- `a` **{from: [number][1199], to: [number][1199], whole: [boolean][1200]}**&#x20;
-- `b` **{from: [number][1199], to: [number][1199], whole: [boolean][1200]}** The one after
+- `doc` **[Node][1208]** The text as it stands
+- `a` **{from: [number][1204], to: [number][1204], whole: [boolean][1205]}**&#x20;
+- `b` **{from: [number][1204], to: [number][1204], whole: [boolean][1205]}** The one after
 
 ## moved
 
@@ -6872,19 +6916,19 @@ other way: what they take out, for a block put in.
 
 ### Parameters
 
-- `laid` **[Node][1203]**&#x20;
-- `standing` **[Node][1203]**&#x20;
-- `parts` **[Array][1196]<[Part][127]>** In `laid`
-- `at` **[Array][1196]<{from: [number][1199], to: [number][1199], whole: [boolean][1200]}>** In `standing`
-- `i` **[number][1199]** The second of the two
+- `laid` **[Node][1208]**&#x20;
+- `standing` **[Node][1208]**&#x20;
+- `parts` **[Array][1201]<[Part][129]>** In `laid`
+- `at` **[Array][1201]<{from: [number][1204], to: [number][1204], whole: [boolean][1205]}>** In `standing`
+- `i` **[number][1204]** The second of the two
 
 ## beside
 
-Type: [Array][1196]<[string][1194]>
+Type: [Array][1201]<[string][1199]>
 
 ##
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## rejecting
 
@@ -6892,8 +6936,8 @@ The steps that reject some suggestions at once.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `ids` **[Array][1196]<[string][1194]>**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `ids` **[Array][1201]<[string][1199]>**&#x20;
 
 Returns **Transform**&#x20;
 
@@ -6912,12 +6956,12 @@ if one will not go back, or rejecting the change would not give `before`.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
+- `before` **[Node][1208]**&#x20;
 - `standing` **Transform**&#x20;
-- `laid` **[Node][1203]**&#x20;
-- `ids` **[Array][1196]<[string][1194]>** The change's
+- `laid` **[Node][1208]**&#x20;
+- `ids` **[Array][1201]<[string][1199]>** The change's
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## docOf
 
@@ -6926,9 +6970,9 @@ document holds.
 
 ### Parameters
 
-- `blocks` **[Array][1196]<[Node][1203]>**&#x20;
+- `blocks` **[Array][1201]<[Node][1208]>**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## acceptSuggestion
 
@@ -6937,10 +6981,10 @@ kept as plain words, and the blocks it took out gone.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## rejectSuggestion
 
@@ -6949,10 +6993,10 @@ would have taken out kept, and the blocks it put in gone.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## settling
 
@@ -6961,9 +7005,9 @@ can be undone.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
-- `accepted` **[boolean][1200]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
+- `accepted` **[boolean][1205]**&#x20;
 
 Returns **Transform**&#x20;
 
@@ -6979,8 +7023,8 @@ left. With none named, it is the text as it stands.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `accepted` **[Array][1196]<[string][1194]>**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `accepted` **[Array][1201]<[string][1199]>**&#x20;
 
 Returns **Transform**&#x20;
 
@@ -6992,10 +7036,10 @@ those left kept, so a long one can be seen a block at a time.
 
 ### Parameters
 
-- `block` **[Node][1203]**&#x20;
-- `accepted` **[Array][1196]<[string][1194]>**&#x20;
+- `block` **[Node][1208]**&#x20;
+- `accepted` **[Array][1201]<[string][1199]>**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## goneFor
 
@@ -7004,7 +7048,7 @@ not accepted, and a deletion accepted.
 
 ### Parameters
 
-- `accepted` **[Array][1196]<[string][1194]>**&#x20;
+- `accepted` **[Array][1201]<[string][1199]>**&#x20;
 
 ## changeOf
 
@@ -7013,10 +7057,10 @@ each in order, those apart parted by an ellipsis.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **{out: [string][1194], in: [string][1194]}**&#x20;
+Returns **{out: [string][1199], in: [string][1199]}**&#x20;
 
 ## piecesOf
 
@@ -7025,25 +7069,25 @@ each stretch of it, its blocks' words parted by a newline.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `doc` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **{out: [Array][1196]<[string][1194]>, in: [Array][1196]<[string][1194]>}**&#x20;
+Returns **{out: [Array][1201]<[string][1199]>, in: [Array][1201]<[string][1199]>}**&#x20;
 
 ## SuggestionRange
 
 One run of a suggestion's marks: text one half covers, or a block it puts
 in or takes out whole.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `id` **[string][1194]**&#x20;
-- `from` **[number][1199]**&#x20;
-- `to` **[number][1199]**&#x20;
+- `id` **[string][1199]**&#x20;
+- `from` **[number][1204]**&#x20;
+- `to` **[number][1204]**&#x20;
 - `kind` **(`"insertion"` | `"deletion"`)**&#x20;
-- `block` **[boolean][1200]** The mark is on a block, not on text
+- `block` **[boolean][1205]** The mark is on a block, not on text
 
 ## suggestionRanges
 
@@ -7052,9 +7096,9 @@ half that touch joined.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[SuggestionRange][1032]>**&#x20;
+Returns **[Array][1201]<[SuggestionRange][1037]>**&#x20;
 
 ## suggestionAround
 
@@ -7065,7 +7109,7 @@ or on a block it is in.
 
 - `$pos` &#x20;
 
-Returns **([string][1194] | null)** Its id
+Returns **([string][1199] | null)** Its id
 
 ## suggestionOf
 
@@ -7076,14 +7120,14 @@ a selection touches, the words between its halves or around it with it.
 
 - `selection` &#x20;
 
-Returns **([string][1194] | null)** Its id
+Returns **([string][1199] | null)** Its id
 
 ## SuggestionEntry
 
 A suggestion as a list shows it: once, where it starts, with what it
 changes.
 
-Type: {id: [string][1194], from: [number][1199], change: {out: [string][1194], in: [string][1194]}}
+Type: {id: [string][1199], from: [number][1204], change: {out: [string][1199], in: [string][1199]}}
 
 ## suggestionEntries
 
@@ -7091,9 +7135,9 @@ The suggestions in a document, one entry each, in the order they start.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[SuggestionEntry][1040]>**&#x20;
+Returns **[Array][1201]<[SuggestionEntry][1045]>**&#x20;
 
 ## suggestionsIn
 
@@ -7101,9 +7145,9 @@ The ids of the suggestions in a document, in the order they start.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[string][1194]>**&#x20;
+Returns **[Array][1201]<[string][1199]>**&#x20;
 
 ## contentOf
 
@@ -7112,9 +7156,9 @@ holds is no block to suggest taking out.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[Node][1203]>**&#x20;
+Returns **[Array][1201]<[Node][1208]>**&#x20;
 
 ## sequenceOf
 
@@ -7123,19 +7167,19 @@ Sibling blocks with a change to them suggested. Those both have stay as
 
 ### Parameters
 
-- `before` **[Array][1196]<[Node][1203]>**&#x20;
-- `after` **[Array][1196]<[Node][1203]>**&#x20;
-- `id` **[string][1194]**&#x20;
+- `before` **[Array][1201]<[Node][1208]>**&#x20;
+- `after` **[Array][1201]<[Node][1208]>**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Array][1196]<[Node][1203]> | null)**&#x20;
+Returns **([Array][1201]<[Node][1208]> | null)**&#x20;
 
 ## gone
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## come
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## latest
 
@@ -7158,13 +7202,13 @@ more changed around it comes out where it was.
 
 ##
 
-Type: {op: `"equal"`, a: [number][1199], b: [number][1199]}
+Type: {op: `"equal"`, a: [number][1204], b: [number][1204]}
 
 ## isList
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
 ## stretchOf
 
@@ -7173,15 +7217,15 @@ paired and changed within, the rest taken out or put in whole.
 
 ### Parameters
 
-- `gone` **[Array][1196]<[Node][1203]>**&#x20;
-- `come` **[Array][1196]<[Node][1203]>**&#x20;
-- `id` **[string][1194]**&#x20;
+- `gone` **[Array][1201]<[Node][1208]>**&#x20;
+- `come` **[Array][1201]<[Node][1208]>**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Array][1196]<[Node][1203]> | null)**&#x20;
+Returns **([Array][1201]<[Node][1208]> | null)**&#x20;
 
 ##
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## pairsOf
 
@@ -7193,10 +7237,10 @@ of the next few put in.
 
 ### Parameters
 
-- `gone` **[Array][1196]<[Node][1203]>**&#x20;
-- `come` **[Array][1196]<[Node][1203]>**&#x20;
+- `gone` **[Array][1201]<[Node][1208]>**&#x20;
+- `come` **[Array][1201]<[Node][1208]>**&#x20;
 
-Returns **[Array][1196]<\[[number][1199], [number][1199]]>**&#x20;
+Returns **[Array][1201]<\[[number][1204], [number][1204]]>**&#x20;
 
 ## changedOf
 
@@ -7207,11 +7251,11 @@ put in.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Array][1196]<[Node][1203]> | null)**&#x20;
+Returns **([Array][1201]<[Node][1208]> | null)**&#x20;
 
 ## tableChanged
 
@@ -7220,15 +7264,15 @@ not, for the table to be taken out and put in whole.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## row
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## wordsChanged
 
@@ -7241,11 +7285,11 @@ one block taken out and the other put in.
 
 ### Parameters
 
-- `before` **[Node][1203]**&#x20;
-- `after` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `before` **[Node][1208]**&#x20;
+- `after` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## laid
 
@@ -7253,15 +7297,15 @@ Returns **([Node][1203] | null)**&#x20;
 
 ## content
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## content
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## content
 
-Type: [Array][1196]<([string][1194] | {text: [string][1194], marks: [string][1194]})>
+Type: [Array][1201]<([string][1199] | {text: [string][1199], marks: [string][1199]})>
 
 ## inComments
 
@@ -7270,11 +7314,11 @@ in: words put in inside a commented passage are in its comment.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
-- `laid` **[Array][1196]<{op: [string][1194], node: [Node][1203]}>**&#x20;
-- `at` **[number][1199]**&#x20;
+- `node` **[Node][1208]**&#x20;
+- `laid` **[Array][1201]<{op: [string][1199], node: [Node][1208]}>**&#x20;
+- `at` **[number][1204]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## wholly
 
@@ -7283,11 +7327,11 @@ to mark, itself. A list's or a quote's are its blocks'.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 - `type` **MarkType**&#x20;
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## insertedWhole
 
@@ -7297,10 +7341,10 @@ in, or where it has none to mark, itself.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
-- `id` **[string][1194]**&#x20;
+- `node` **[Node][1208]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## dropping
 
@@ -7312,7 +7356,7 @@ paragraph.
 
 ### Parameters
 
-- `doc` **[Node][1203]**&#x20;
+- `doc` **[Node][1208]**&#x20;
 - `drops` &#x20;
 - `keeps` &#x20;
 
@@ -7320,7 +7364,7 @@ Returns **Transform**&#x20;
 
 ## inline
 
-Type: [Array][1196]\<Mark>
+Type: [Array][1201]\<Mark>
 
 ## goneIn
 
@@ -7329,12 +7373,12 @@ null when all of it, or else the ranges inside it, in order.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
-- `pos` **[number][1199]** Where it starts; -1 for the document
-- `removable` **[boolean][1200]** False for a table's row or cell, which goes only with the table
+- `node` **[Node][1208]**&#x20;
+- `pos` **[number][1204]** Where it starts; -1 for the document
+- `removable` **[boolean][1205]** False for a table's row or cell, which goes only with the table
 - `drops` &#x20;
 
-Returns **([Array][1196]<\[[number][1199], [number][1199]]> | null)**&#x20;
+Returns **([Array][1201]<\[[number][1204], [number][1204]]> | null)**&#x20;
 
 ## suggestionMarkupPlugin
 
@@ -7357,12 +7401,12 @@ first close of its kind ahead, since a half holds no other of its kind.
 
 ### Parameters
 
-- `src` **[string][1194]**&#x20;
-- `from` **[number][1199]** Past the open
-- `max` **[number][1199]**&#x20;
-- `close` **[string][1194]**&#x20;
+- `src` **[string][1199]**&#x20;
+- `from` **[number][1204]** Past the open
+- `max` **[number][1204]**&#x20;
+- `close` **[string][1199]**&#x20;
 
-Returns **({id: [string][1194], end: [number][1199]} | null)**&#x20;
+Returns **({id: [string][1199], end: [number][1204]} | null)**&#x20;
 
 ## suggestedBlock
 
@@ -7374,15 +7418,15 @@ empty paragraph writes.
 ### Parameters
 
 - `state` &#x20;
-- `startLine` **[number][1199]**&#x20;
-- `endLine` **[number][1199]**&#x20;
-- `silent` **[boolean][1200]**&#x20;
+- `startLine` **[number][1204]**&#x20;
+- `endLine` **[number][1204]**&#x20;
+- `silent` **[boolean][1205]**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ##
 
-Type: [number][1199]
+Type: [number][1204]
 
 ## match
 
@@ -7390,7 +7434,7 @@ Type: (RegExpExecArray | null)
 
 ## match
 
-Type: [string][1194]
+Type: [string][1199]
 
 ##
 
@@ -7403,9 +7447,9 @@ comments and suggestions aside. An inline node is one word.
 
 ### Parameters
 
-- `block` **[Node][1203]**&#x20;
+- `block` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<{key: [string][1194], node: [Node][1203]}>**&#x20;
+Returns **[Array][1201]<{key: [string][1199], node: [Node][1208]}>**&#x20;
 
 ## likeness
 
@@ -7414,14 +7458,14 @@ one kind, so that a pair of one kind is taken over a pair of two.
 
 ### Parameters
 
-- `a` **[Node][1203]**&#x20;
-- `b` **[Node][1203]**&#x20;
+- `a` **[Node][1208]**&#x20;
+- `b` **[Node][1208]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## blockWords
 
-Type: [WeakMap][1219]<[Node][1203], [Array][1196]<[string][1194]>>
+Type: [WeakMap][1224]<[Node][1208], [Array][1201]<[string][1199]>>
 
 ## wordsIn
 
@@ -7431,9 +7475,9 @@ weighs against every block on the other side of it.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[string][1194]>**&#x20;
+Returns **[Array][1201]<[string][1199]>**&#x20;
 
 ## alike
 
@@ -7442,18 +7486,18 @@ put in: of one kind, and sharing at least half the words of the shorter.
 
 ### Parameters
 
-- `a` **[Node][1203]**&#x20;
-- `b` **[Node][1203]**&#x20;
+- `a` **[Node][1208]**&#x20;
+- `b` **[Node][1208]**&#x20;
 
 ## marked
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 - `type` **MarkType**&#x20;
-- `id` **[string][1194]**&#x20;
+- `id` **[string][1199]**&#x20;
 
-Returns **[Node][1203]**&#x20;
+Returns **[Node][1208]**&#x20;
 
 ## isSuggestion
 
@@ -7465,9 +7509,9 @@ Returns **[Node][1203]**&#x20;
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]\<Mark>**&#x20;
+Returns **[Array][1201]\<Mark>**&#x20;
 
 ## remade
 
@@ -7475,18 +7519,18 @@ A node of the kind `like` is, holding `content`. Null when it cannot.
 
 ### Parameters
 
-- `like` **[Node][1203]**&#x20;
-- `content` **[Array][1196]<[Node][1203]>**&#x20;
+- `like` **[Node][1208]**&#x20;
+- `content` **[Array][1201]<[Node][1208]>**&#x20;
 
-Returns **([Node][1203] | null)**&#x20;
+Returns **([Node][1208] | null)**&#x20;
 
 ## childrenOf
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[Array][1196]<[Node][1203]>**&#x20;
+Returns **[Array][1201]<[Node][1208]>**&#x20;
 
 ## keyOf
 
@@ -7495,13 +7539,13 @@ text joined where only those parted it.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## child
 
-Type: [string][1194]
+Type: [string][1199]
 
 ## markupKey
 
@@ -7509,9 +7553,9 @@ What kind of node one is, its contents aside.
 
 ### Parameters
 
-- `node` **[Node][1203]**&#x20;
+- `node` **[Node][1208]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## marksKey
 
@@ -7521,7 +7565,7 @@ Marks, comments and suggestions left out.
 
 - `marks` &#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## utils/diff
 
@@ -7547,7 +7591,7 @@ table's rows or columns: as many pairs as can be, in order, the likest.
 
 ## Step
 
-Type: ({op: `"equal"`, a: [number][1199], b: [number][1199]} | {op: `"delete"`, a: [number][1199]} | {op: `"insert"`, b: [number][1199]})
+Type: ({op: `"equal"`, a: [number][1204], b: [number][1204]} | {op: `"delete"`, a: [number][1204]} | {op: `"insert"`, b: [number][1204]})
 
 ## diffSequences
 
@@ -7557,21 +7601,21 @@ The steps from `a` to `b`, items compared with `===`.
 
 - `a` &#x20;
 - `b` &#x20;
-- `$2` **[Object][1195]** (optional, default `{}`)
+- `$2` **[Object][1200]** (optional, default `{}`)
   - `$2.maxEdits` (optional, default `Infinity`)
   - `$2.startFirst` (optional, default `false`)
 
-- `options` **[Object][1195]?**&#x20;
-  - `options.maxEdits` **[number][1199]?** Past this many deletions and
+- `options` **[Object][1200]?**&#x20;
+  - `options.maxEdits` **[number][1204]?** Past this many deletions and
     insertions, give up
-  - `options.startFirst` **[boolean][1200]?** Set aside what the two share at
+  - `options.startFirst` **[boolean][1205]?** Set aside what the two share at
     the start before what they share at the end
 
-Returns **([Array][1196]<[Step][1124]> | null)** Null when the edit is over `maxEdits`
+Returns **([Array][1201]<[Step][1129]> | null)** Null when the edit is over `maxEdits`
 
 ## steps
 
-Type: [Array][1196]<[Step][1124]>
+Type: [Array][1201]<[Step][1129]>
 
 ## shortestEdit
 
@@ -7582,17 +7626,17 @@ Myers' greedy search for the fewest deletions and insertions between
 
 - `a` &#x20;
 - `b` &#x20;
-- `aLo` **[number][1199]**&#x20;
-- `aHi` **[number][1199]**&#x20;
-- `bLo` **[number][1199]**&#x20;
-- `bHi` **[number][1199]**&#x20;
-- `maxEdits` **[number][1199]**&#x20;
+- `aLo` **[number][1204]**&#x20;
+- `aHi` **[number][1204]**&#x20;
+- `bLo` **[number][1204]**&#x20;
+- `bHi` **[number][1204]**&#x20;
+- `maxEdits` **[number][1204]**&#x20;
 
-Returns **([Array][1196]<[Step][1124]> | null)**&#x20;
+Returns **([Array][1201]<[Step][1129]> | null)**&#x20;
 
 ## trace
 
-Type: [Array][1196]<[Int32Array][1218]>
+Type: [Array][1201]<[Int32Array][1223]>
 
 ## at
 
@@ -7600,11 +7644,11 @@ A diagonal's reach after `d` steps, from the array kept for it.
 
 ### Parameters
 
-- `v` **[Int32Array][1218]**&#x20;
-- `d` **[number][1199]**&#x20;
-- `k` **[number][1199]**&#x20;
+- `v` **[Int32Array][1223]**&#x20;
+- `d` **[number][1204]**&#x20;
+- `k` **[number][1204]**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## deletionsFirst
 
@@ -7612,13 +7656,13 @@ Each change's deletions before its insertions, each kept in order.
 
 ### Parameters
 
-- `steps` **[Array][1196]\<T>**&#x20;
+- `steps` **[Array][1201]\<T>**&#x20;
 
-Returns **[Array][1196]\<T>**&#x20;
+Returns **[Array][1201]\<T>**&#x20;
 
 ## added
 
-Type: [Array][1196]\<T>
+Type: [Array][1201]\<T>
 
 ## Chunk
 
@@ -7626,14 +7670,14 @@ A stretch of a sequence in three versions, as `diff3` lays them out: one
 all three share, or one between where a side differs from the base. Each
 range is `[from, to)`.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `stable` **[boolean][1200]** All three have the same items here
-- `base` **\[[number][1199], [number][1199]]**&#x20;
-- `mine` **\[[number][1199], [number][1199]]**&#x20;
-- `theirs` **\[[number][1199], [number][1199]]**&#x20;
+- `stable` **[boolean][1205]** All three have the same items here
+- `base` **\[[number][1204], [number][1204]]**&#x20;
+- `mine` **\[[number][1204], [number][1204]]**&#x20;
+- `theirs` **\[[number][1204], [number][1204]]**&#x20;
 
 ## diff3
 
@@ -7646,17 +7690,17 @@ both changed. Items compared with `===`.
 - `base` &#x20;
 - `mine` &#x20;
 - `theirs` &#x20;
-- `options` **[Object][1195]?**&#x20;
-  - `options.maxEdits` **[number][1199]?** Past this many deletions and
+- `options` **[Object][1200]?**&#x20;
+  - `options.maxEdits` **[number][1204]?** Past this many deletions and
     insertions on either side, give up
-  - `options.startFirst` **[boolean][1200]?** Line each side up against the
+  - `options.startFirst` **[boolean][1205]?** Line each side up against the
     base from the start first (`diffSequences`)
 
-Returns **([Array][1196]<[Chunk][1136]> | null)** Null when either side's edit is over `maxEdits`
+Returns **([Array][1201]<[Chunk][1141]> | null)** Null when either side's edit is over `maxEdits`
 
 ## chunks
 
-Type: [Array][1196]<[Chunk][1136]>
+Type: [Array][1201]<[Chunk][1141]>
 
 ## pairUp
 
@@ -7666,11 +7710,11 @@ that leaves one over, it is the last.
 
 ### Parameters
 
-- `n` **[number][1199]**&#x20;
-- `m` **[number][1199]**&#x20;
+- `n` **[number][1204]**&#x20;
+- `m` **[number][1204]**&#x20;
 - `likenessOf` &#x20;
 
-Returns **[Array][1196]<\[[number][1199], [number][1199]]>**&#x20;
+Returns **[Array][1201]<\[[number][1204], [number][1204]]>**&#x20;
 
 ## sharedCount
 
@@ -7678,10 +7722,10 @@ How many items two lists share, each counted once: empty ones aside.
 
 ### Parameters
 
-- `a` **[Array][1196]<[string][1194]>**&#x20;
-- `b` **[Array][1196]<[string][1194]>**&#x20;
+- `a` **[Array][1201]<[string][1199]>**&#x20;
+- `b` **[Array][1201]<[string][1199]>**&#x20;
 
-Returns **[number][1199]**&#x20;
+Returns **[number][1204]**&#x20;
 
 ## editor/suggestionText
 
@@ -7721,9 +7765,9 @@ Whether a text may hold a suggestion: it has a half's close.
 
 ### Parameters
 
-- `content` **([string][1194] | null | [undefined][1201])**&#x20;
+- `content` **([string][1199] | null | [undefined][1206])**&#x20;
 
-Returns **[boolean][1200]**&#x20;
+Returns **[boolean][1205]**&#x20;
 
 ## seenMarkdown
 
@@ -7733,10 +7777,10 @@ as it stands, which is what every reader but the editor reads.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
-- `accepted` **[Array][1196]<[string][1194]>?** (optional, default `[]`)
+- `content` **[string][1199]**&#x20;
+- `accepted` **[Array][1201]<[string][1199]>?** (optional, default `[]`)
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## textAsItStands
 
@@ -7745,9 +7789,9 @@ it stands, each suggestion rejected, and without comments' markup.
 
 ### Parameters
 
-- `content` **[string][1194]**&#x20;
+- `content` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## withoutSuggestionMarkup
 
@@ -7758,37 +7802,37 @@ its own: the tools make those.
 
 ### Parameters
 
-- `text` **[string][1194]**&#x20;
+- `text` **[string][1199]**&#x20;
 
-Returns **[string][1194]**&#x20;
+Returns **[string][1199]**&#x20;
 
 ## Turned
 
 A reader's text with one suggestion the other way.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `text` **[string][1194]**&#x20;
-- `start` **[number][1199]** How many characters, at least, it shares with
+- `text` **[string][1199]**&#x20;
+- `start` **[number][1204]** How many characters, at least, it shares with
   the reader's text at the start
-- `end` **[number][1199]** And at the end
+- `end` **[number][1204]** And at the end
 
 ## Reading
 
 A document as one reader has it, and as they would with any one of its
 suggestions the other way.
 
-Type: [Object][1195]
+Type: [Object][1200]
 
 ### Properties
 
-- `text` **[string][1194]** The reader's text, without comments' markup
+- `text` **[string][1199]** The reader's text, without comments' markup
 
 ## filter
 
-Type: [Array][1196]<[Node][1203]>
+Type: [Array][1201]<[Node][1208]>
 
 ## readingOf
 
@@ -7812,14 +7856,14 @@ a block's markdown has come to hang on more than its neighbours.
 
 ### Parameters
 
-- `doc` **[Node][1203]** As parsed, suggestions' marks and all
-- `accepted` **[Array][1196]<[string][1194]>** The suggestions the reader sees made
+- `doc` **[Node][1208]** As parsed, suggestions' marks and all
+- `accepted` **[Array][1201]<[string][1199]>** The suggestions the reader sees made
 
-Returns **[Reading][1160]**&#x20;
+Returns **[Reading][1165]**&#x20;
 
 ## says
 
-Type: [Array][1196]<([boolean][1200] | [undefined][1201])>
+Type: [Array][1201]<([boolean][1205] | [undefined][1206])>
 
 ## editor/tables
 
@@ -7851,7 +7895,7 @@ Put the caret at the end of the cell that starts at `pos`.
 ### Parameters
 
 - `tr` **Transaction**&#x20;
-- `pos` **[number][1199]** Directly before the cell
+- `pos` **[number][1204]** Directly before the cell
 
 Returns **Transaction**&#x20;
 
@@ -7862,7 +7906,7 @@ A new paragraph after a table, with the caret in it.
 ### Parameters
 
 - `tr` **Transaction**&#x20;
-- `after` **[number][1199]** Directly after the table
+- `after` **[number][1204]** Directly after the table
 
 Returns **Transaction**&#x20;
 
@@ -7874,9 +7918,9 @@ opened and closed with a pipe.
 
 ### Parameters
 
-- `line` **[Node][1203]** A paragraph
+- `line` **[Node][1208]** A paragraph
 
-Returns **([Array][1196]\<Fragment> | null)**&#x20;
+Returns **([Array][1201]\<Fragment> | null)**&#x20;
 
 ## tableFromRow
 
@@ -7993,7 +8037,7 @@ The column alignment the selection is in, as the first row has it.
 
 - `state` &#x20;
 
-Returns **([string][1194] | null)**&#x20;
+Returns **([string][1199] | null)**&#x20;
 
 ## cellPaste
 
@@ -8050,1180 +8094,1185 @@ Returns **Plugin**&#x20;
 [40]: #parsedmarkup
 [41]: #token_pattern
 [42]: #close_pattern
-[43]: #newcommentid
-[44]: #break_pattern
-[45]: #closemarkup
-[46]: #parameters-10
-[47]: #cleancomment
+[43]: #threadin
+[44]: #parameters-10
+[45]: #newcommentid
+[46]: #break_pattern
+[47]: #closemarkup
 [48]: #parameters-11
-[49]: #commentof
+[49]: #cleancomment
 [50]: #parameters-12
-[51]: #parsemarkup
+[51]: #commentof
 [52]: #parameters-13
-[53]: #stack
-[54]: #pairs
-[55]: #pop
-[56]: #pop-1
-[57]: #pop-2
-[58]: #tokens
-[59]: #runs
-[60]: #runs-1
-[61]: #get
-[62]: #get-1
-[63]: #get-2
-[64]: #get-3
-[65]: #span
-[66]: #rendermarkup
-[67]: #parameters-14
-[68]: #pop-3
-[69]: #pop-4
-[70]: #open
-[71]: #open-1
-[72]: #open-2
-[73]: #joinruns
-[74]: #parameters-15
-[75]: #joined
-[76]: #joined-1
-[77]: #last
-[78]: #halvesof
-[79]: #parameters-16
-[80]: #halvesof-1
+[53]: #parsemarkup
+[54]: #parameters-14
+[55]: #stack
+[56]: #pairs
+[57]: #pop
+[58]: #pop-1
+[59]: #pop-2
+[60]: #tokens
+[61]: #runs
+[62]: #runs-1
+[63]: #get
+[64]: #get-1
+[65]: #get-2
+[66]: #get-3
+[67]: #span
+[68]: #rendermarkup
+[69]: #parameters-15
+[70]: #pop-3
+[71]: #pop-4
+[72]: #open
+[73]: #open-1
+[74]: #open-2
+[75]: #joinruns
+[76]: #parameters-16
+[77]: #joined
+[78]: #joined-1
+[79]: #last
+[80]: #halvesof
 [81]: #parameters-17
-[82]: #countahead
+[82]: #halvesof-1
 [83]: #parameters-18
-[84]: #markupoffset
+[84]: #countahead
 [85]: #parameters-19
-[86]: #changestretch
+[86]: #markupoffset
 [87]: #parameters-20
-[88]: #withoutruns
+[88]: #changestretch
 [89]: #parameters-21
-[90]: #findcomments
+[90]: #withoutruns
 [91]: #parameters-22
-[92]: #settlecomments
+[92]: #findcomments
 [93]: #parameters-23
-[94]: #withoutcomments
+[94]: #settlecomments
 [95]: #parameters-24
-[96]: #half_pattern
-[97]: #quotewithoutcomments
-[98]: #parameters-25
-[99]: #nearest
+[96]: #withoutcomments
+[97]: #parameters-25
+[98]: #half_pattern
+[99]: #quotewithoutcomments
 [100]: #parameters-26
-[101]: #nearest-1
+[101]: #nearest
 [102]: #parameters-27
-[103]: #editstretch
+[103]: #nearest-1
 [104]: #parameters-28
-[105]: #lost
-[106]: #lost-1
-[107]: #kept
-[108]: #spans
-[109]: #spans-1
-[110]: #editaroundcomments
-[111]: #parameters-29
-[112]: #indexedmarkup
-[113]: #properties-3
-[114]: #indexmarkup
-[115]: #parameters-30
-[116]: #knots
-[117]: #startsat
-[118]: #endsat
-[119]: #knotsby
-[120]: #knotsby-1
-[121]: #knotsby-2
-[122]: #parameters-31
-[123]: #knotaround
+[105]: #editstretch
+[106]: #parameters-29
+[107]: #lost
+[108]: #lost-1
+[109]: #kept
+[110]: #spans
+[111]: #spans-1
+[112]: #editaroundcomments
+[113]: #parameters-30
+[114]: #indexedmarkup
+[115]: #properties-3
+[116]: #indexmarkup
+[117]: #parameters-31
+[118]: #knots
+[119]: #startsat
+[120]: #endsat
+[121]: #knotsby
+[122]: #knotsby-1
+[123]: #knotsby-2
 [124]: #parameters-32
-[125]: #counted
+[125]: #knotaround
 [126]: #parameters-33
-[127]: #part
-[128]: #properties-4
-[129]: #part-1
-[130]: #properties-5
-[131]: #lengthof
-[132]: #parameters-34
-[133]: #endof
+[127]: #counted
+[128]: #parameters-34
+[129]: #part
+[130]: #properties-4
+[131]: #part-1
+[132]: #properties-5
+[133]: #lengthof
 [134]: #parameters-35
-[135]: #endof-1
+[135]: #endof
 [136]: #parameters-36
-[137]: #endof-2
+[137]: #endof-1
 [138]: #parameters-37
-[139]: #markdownof
+[139]: #endof-2
 [140]: #parameters-38
-[141]: #cutpart
+[141]: #markdownof
 [142]: #parameters-39
-[143]: #
-[144]: #joinedacross
-[145]: #parameters-40
-[146]: #editplacesaroundcomments
+[143]: #cutpart
+[144]: #parameters-40
+[145]: #
+[146]: #joinedacross
 [147]: #parameters-41
-[148]: #before
-[149]: #before-1
-[150]: #after
-[151]: #after-1
-[152]: #resolved
-[153]: #reached
-[154]: #bringback
-[155]: #partat
-[156]: #parameters-42
-[157]: #neighbour
+[148]: #editplacesaroundcomments
+[149]: #parameters-42
+[150]: #before
+[151]: #before-1
+[152]: #after
+[153]: #after-1
+[154]: #resolved
+[155]: #reached
+[156]: #bringback
+[157]: #partat
 [158]: #parameters-43
-[159]: #stretchstart
+[159]: #neighbour
 [160]: #parameters-44
-[161]: #stretchend
+[161]: #stretchstart
 [162]: #parameters-45
-[163]: #take
+[163]: #stretchend
 [164]: #parameters-46
-[165]: #taken
-[166]: #rewritearoundcomments
-[167]: #parameters-47
-[168]: #placed
-[169]: #countcomments
-[170]: #parameters-48
-[171]: #context_chars
-[172]: #newpost
-[173]: #parameters-49
-[174]: #authorof
+[165]: #take
+[166]: #parameters-47
+[167]: #taken
+[168]: #rewritearoundcomments
+[169]: #parameters-48
+[170]: #placed
+[171]: #countcomments
+[172]: #parameters-49
+[173]: #context_chars
+[174]: #newpost
 [175]: #parameters-50
-[176]: #suggesterof
+[176]: #authorof
 [177]: #parameters-51
-[178]: #newthread
+[178]: #suggesterof
 [179]: #parameters-52
-[180]: #placedids
+[180]: #newthread
 [181]: #parameters-53
-[182]: #threadstate
+[182]: #placedids
 [183]: #parameters-54
-[184]: #wordsaround
+[184]: #threadstate
 [185]: #parameters-55
-[186]: #suggestionplaced
+[186]: #wordsaround
 [187]: #parameters-56
-[188]: #settlethreads
+[188]: #suggestionplaced
 [189]: #parameters-57
-[190]: #next
-[191]: #next-1
-[192]: #liftthreads
-[193]: #parameters-58
-[194]: #withthreadsonly
+[190]: #settlethreads
+[191]: #parameters-58
+[192]: #next
+[193]: #next-1
+[194]: #liftthreads
 [195]: #parameters-59
-[196]: #countopen
+[196]: #withthreadsonly
 [197]: #parameters-60
-[198]: #samethread
+[198]: #countopen
 [199]: #parameters-61
-[200]: #said
+[200]: #samethread
 [201]: #parameters-62
-[202]: #placethread
+[202]: #said
 [203]: #parameters-63
-[204]: #spots
-[205]: #commenton
-[206]: #parameters-64
-[207]: #placedthread
-[208]: #properties-6
-[209]: #readabletext
-[210]: #parameters-65
-[211]: #byid
-[212]: #byid-1
-[213]: #widen_step
-[214]: #passageintext
-[215]: #parameters-66
-[216]: #-1
-[217]: #withoutcomment
-[218]: #parameters-67
-[219]: #commentrange
-[220]: #runsover
-[221]: #parameters-68
-[222]: #ranges
-[223]: #ranges-1
-[224]: #ranges-2
-[225]: #going
-[226]: #commentranges
-[227]: #parameters-69
-[228]: #pieces
-[229]: #pieces-1
-[230]: #pieces-2
-[231]: #keepcomments
-[232]: #parameters-70
-[233]: #-2
-[234]: #nodes
-[235]: #nodes-1
-[236]: #nodes-2
-[237]: #commentaround
-[238]: #parameters-71
-[239]: #commententry
-[240]: #properties-7
-[241]: #entriesof
-[242]: #parameters-72
-[243]: #commentsindoc
-[244]: #parameters-73
-[245]: #commentsgone
-[246]: #parameters-74
-[247]: #commentsinmarkdown
-[248]: #parameters-75
-[249]: #plainpassage
-[250]: #parameters-76
-[251]: #closeof
-[252]: #parameters-77
-[253]: #commentcount
-[254]: #commentmarkupplugin
+[204]: #placethread
+[205]: #parameters-64
+[206]: #spots
+[207]: #commenton
+[208]: #parameters-65
+[209]: #placedthread
+[210]: #properties-6
+[211]: #readabletext
+[212]: #parameters-66
+[213]: #byid
+[214]: #byid-1
+[215]: #widen_step
+[216]: #passageintext
+[217]: #parameters-67
+[218]: #-1
+[219]: #withoutcomment
+[220]: #parameters-68
+[221]: #commentrange
+[222]: #runsover
+[223]: #parameters-69
+[224]: #ranges
+[225]: #ranges-1
+[226]: #ranges-2
+[227]: #going
+[228]: #commentranges
+[229]: #parameters-70
+[230]: #pieces
+[231]: #pieces-1
+[232]: #pieces-2
+[233]: #strays_most
+[234]: #keepcomments
+[235]: #parameters-71
+[236]: #-2
+[237]: #nodes
+[238]: #nodes-1
+[239]: #nodes-2
+[240]: #removestraycomments
+[241]: #parameters-72
+[242]: #commentaround
+[243]: #parameters-73
+[244]: #commententry
+[245]: #properties-7
+[246]: #entriesof
+[247]: #parameters-74
+[248]: #commentsindoc
+[249]: #parameters-75
+[250]: #commentsgone
+[251]: #parameters-76
+[252]: #commentsinmarkdown
+[253]: #parameters-77
+[254]: #plainpassage
 [255]: #parameters-78
-[256]: #counts
-[257]: #counts-1
-[258]: #countof
-[259]: #parameters-79
-[260]: #top
-[261]: #split
-[262]: #state
-[263]: #parameters-80
-[264]: #state-1
-[265]: #state-2
-[266]: #parameters-81
-[267]: #state-3
-[268]: #state-4
-[269]: #parameters-82
-[270]: #state-5
-[271]: #state-6
-[272]: #parameters-83
-[273]: #state-7
-[274]: #state-8
-[275]: #parameters-84
-[276]: #state-9
-[277]: #state-10
-[278]: #parameters-85
-[279]: #state-11
-[280]: #state-12
-[281]: #parameters-86
-[282]: #state-13
-[283]: #loose
-[284]: #loose-1
-[285]: #editorcomparison
-[286]: #compared
-[287]: #compared-1
-[288]: #compared-2
-[289]: #compared-3
-[290]: #comparetexts
-[291]: #parameters-87
-[292]: #versionbetween
-[293]: #parameters-88
-[294]: #turned
-[295]: #parameters-89
-[296]: #addtoset
-[297]: #children
-[298]: #children-1
-[299]: #children-2
-[300]: #gonefirst
-[301]: #parameters-90
-[302]: #gonefirst-1
-[303]: #parameters-91
-[304]: #out
-[305]: #out-1
-[306]: #out-2
-[307]: #out-3
-[308]: #out-4
-[309]: #out-5
-[310]: #out-6
-[311]: #out-7
-[312]: #out-8
-[313]: #out-9
-[314]: #out-10
-[315]: #out-11
-[316]: #out-12
-[317]: #otherof
-[318]: #parameters-92
-[319]: #iscompared
-[320]: #parameters-93
-[321]: #editordiagrams
-[322]: #code_block
-[323]: #code_block-1
-[324]: #code_block-2
-[325]: #code_block-3
-[326]: #code_block-4
-[327]: #pause_ms
-[328]: #starter
-[329]: #isdiagramnode
-[330]: #parameters-94
-[331]: #opendiagram
-[332]: #parameters-95
-[333]: #diagramat
-[334]: #parameters-96
-[335]: #diagramunder
-[336]: #parameters-97
-[337]: #diagrambeside
-[338]: #parameters-98
-[339]: #caretin
-[340]: #parameters-99
-[341]: #insertdiagram
-[342]: #parameters-100
-[343]: #editdiagram
-[344]: #parameters-101
-[345]: #deletediagram
-[346]: #parameters-102
-[347]: #codeview
-[348]: #parameters-103
-[349]: #label
-[350]: #parameters-104
-[351]: #update
-[352]: #parameters-105
-[353]: #diagramview
-[354]: #parameters-106
-[355]: #asked
-[356]: #timer
-[357]: #open-3
-[358]: #parameters-107
-[359]: #draw
-[360]: #parameters-108
-[361]: #show
-[362]: #parameters-109
-[363]: #update-1
-[364]: #parameters-110
-[365]: #stopevent
-[366]: #parameters-111
-[367]: #ignoremutation
-[368]: #parameters-112
-[369]: #arrows
-[370]: #arrowdown
-[371]: #caretafter
-[372]: #parameters-113
-[373]: #keyed
-[374]: #parameters-114
-[375]: #event
-[376]: #event-1
-[377]: #event-2
-[378]: #diagramsplugin
-[379]: #editorformat
-[380]: #link
-[381]: #link-1
-[382]: #format
-[383]: #properties-8
-[384]: #marks
-[385]: #styles
-[386]: #wrappers
-[387]: #text_marks
-[388]: #styleof
-[389]: #parameters-115
-[390]: #styleat
-[391]: #parameters-116
-[392]: #style
-[393]: #rangein
+[256]: #closeof
+[257]: #parameters-79
+[258]: #commentcount
+[259]: #commentmarkupplugin
+[260]: #parameters-80
+[261]: #counts
+[262]: #counts-1
+[263]: #countof
+[264]: #parameters-81
+[265]: #top
+[266]: #split
+[267]: #state
+[268]: #parameters-82
+[269]: #state-1
+[270]: #state-2
+[271]: #parameters-83
+[272]: #state-3
+[273]: #state-4
+[274]: #parameters-84
+[275]: #state-5
+[276]: #state-6
+[277]: #parameters-85
+[278]: #state-7
+[279]: #state-8
+[280]: #parameters-86
+[281]: #state-9
+[282]: #state-10
+[283]: #parameters-87
+[284]: #state-11
+[285]: #state-12
+[286]: #parameters-88
+[287]: #state-13
+[288]: #loose
+[289]: #loose-1
+[290]: #editorcomparison
+[291]: #compared
+[292]: #compared-1
+[293]: #compared-2
+[294]: #compared-3
+[295]: #comparetexts
+[296]: #parameters-89
+[297]: #versionbetween
+[298]: #parameters-90
+[299]: #turned
+[300]: #parameters-91
+[301]: #addtoset
+[302]: #children
+[303]: #children-1
+[304]: #children-2
+[305]: #gonefirst
+[306]: #parameters-92
+[307]: #gonefirst-1
+[308]: #parameters-93
+[309]: #out
+[310]: #out-1
+[311]: #out-2
+[312]: #out-3
+[313]: #out-4
+[314]: #out-5
+[315]: #out-6
+[316]: #out-7
+[317]: #out-8
+[318]: #out-9
+[319]: #out-10
+[320]: #out-11
+[321]: #out-12
+[322]: #otherof
+[323]: #parameters-94
+[324]: #iscompared
+[325]: #parameters-95
+[326]: #editordiagrams
+[327]: #code_block
+[328]: #code_block-1
+[329]: #code_block-2
+[330]: #code_block-3
+[331]: #code_block-4
+[332]: #pause_ms
+[333]: #starter
+[334]: #isdiagramnode
+[335]: #parameters-96
+[336]: #opendiagram
+[337]: #parameters-97
+[338]: #diagramat
+[339]: #parameters-98
+[340]: #diagramunder
+[341]: #parameters-99
+[342]: #diagrambeside
+[343]: #parameters-100
+[344]: #caretin
+[345]: #parameters-101
+[346]: #insertdiagram
+[347]: #parameters-102
+[348]: #editdiagram
+[349]: #parameters-103
+[350]: #deletediagram
+[351]: #parameters-104
+[352]: #codeview
+[353]: #parameters-105
+[354]: #label
+[355]: #parameters-106
+[356]: #update
+[357]: #parameters-107
+[358]: #diagramview
+[359]: #parameters-108
+[360]: #asked
+[361]: #timer
+[362]: #open-3
+[363]: #parameters-109
+[364]: #draw
+[365]: #parameters-110
+[366]: #show
+[367]: #parameters-111
+[368]: #update-1
+[369]: #parameters-112
+[370]: #stopevent
+[371]: #parameters-113
+[372]: #ignoremutation
+[373]: #parameters-114
+[374]: #arrows
+[375]: #arrowdown
+[376]: #caretafter
+[377]: #parameters-115
+[378]: #keyed
+[379]: #parameters-116
+[380]: #event
+[381]: #event-1
+[382]: #event-2
+[383]: #diagramsplugin
+[384]: #editorformat
+[385]: #link
+[386]: #link-1
+[387]: #format
+[388]: #properties-8
+[389]: #marks
+[390]: #styles
+[391]: #wrappers
+[392]: #text_marks
+[393]: #styleof
 [394]: #parameters-117
-[395]: #quoterange
+[395]: #styleat
 [396]: #parameters-118
-[397]: #listrange
-[398]: #parameters-119
-[399]: #togglequote
-[400]: #parameters-120
-[401]: #togglelist
-[402]: #parameters-121
-[403]: #clearformatting
-[404]: #parameters-122
-[405]: #commands
-[406]: #formatcommand
+[397]: #style
+[398]: #rangein
+[399]: #parameters-119
+[400]: #quoterange
+[401]: #parameters-120
+[402]: #listrange
+[403]: #parameters-121
+[404]: #togglequote
+[405]: #parameters-122
+[406]: #togglelist
 [407]: #parameters-123
-[408]: #formatting
-[409]: #properties-9
-[410]: #formattingat
-[411]: #parameters-124
-[412]: #on
-[413]: #can
-[414]: #hasstyles
-[415]: #parameters-125
-[416]: #editorformulas
-[417]: #side
-[418]: #formulakey
-[419]: #isformula
-[420]: #parameters-126
-[421]: #aswritten
-[422]: #parameters-127
-[423]: #draw-1
-[424]: #parameters-128
-[425]: #texin
-[426]: #parameters-129
-[427]: #views
-[428]: #formulaview
+[408]: #clearformatting
+[409]: #parameters-124
+[410]: #commands
+[411]: #formatcommand
+[412]: #parameters-125
+[413]: #formatting
+[414]: #properties-9
+[415]: #formattingat
+[416]: #parameters-126
+[417]: #on
+[418]: #can
+[419]: #hasstyles
+[420]: #parameters-127
+[421]: #editorformulas
+[422]: #side
+[423]: #formulakey
+[424]: #isformula
+[425]: #parameters-128
+[426]: #aswritten
+[427]: #parameters-129
+[428]: #draw-1
 [429]: #parameters-130
-[430]: #field
-[431]: #preview
-[432]: #update-2
-[433]: #parameters-131
-[434]: #open-4
-[435]: #parameters-132
-[436]: #fit
-[437]: #key
+[430]: #texin
+[431]: #parameters-131
+[432]: #views
+[433]: #formulaview
+[434]: #parameters-132
+[435]: #field
+[436]: #preview
+[437]: #update-2
 [438]: #parameters-133
-[439]: #close
+[439]: #open-4
 [440]: #parameters-134
-[441]: #stopevent-1
-[442]: #parameters-135
-[443]: #ignoremutation-1
-[444]: #-3
-[445]: #leave
-[446]: #settle
-[447]: #parameters-136
-[448]: #made
-[449]: #made-1
-[450]: #parameters-137
-[451]: #made-2
-[452]: #caretbeside
-[453]: #parameters-138
-[454]: #found
-[455]: #found-1
-[456]: #found-2
-[457]: #found-3
-[458]: #untypeset
-[459]: #parameters-139
-[460]: #single_before
-[461]: #double_before
-[462]: #typed
-[463]: #parameters-140
-[464]: #closedby
-[465]: #parameters-141
-[466]: #ownlinerule
-[467]: #formularules
-[468]: #typedbeforecaret
-[469]: #parameters-142
-[470]: #insertformula
-[471]: #parameters-143
-[472]: #formulasplugin
-[473]: #editorheadings
-[474]: #docheading
-[475]: #properties-10
-[476]: #headingsin
-[477]: #parameters-144
-[478]: #editor
-[479]: #examples
-[480]: #editorinsert
-[481]: #paragraph
-[482]: #paragraph-1
-[483]: #placefor
-[484]: #parameters-145
-[485]: #insertblocks
-[486]: #parameters-146
-[487]: #emptyrow
-[488]: #parameters-147
-[489]: #-4
-[490]: #inserttable
+[441]: #fit
+[442]: #key
+[443]: #parameters-135
+[444]: #close
+[445]: #parameters-136
+[446]: #stopevent-1
+[447]: #parameters-137
+[448]: #ignoremutation-1
+[449]: #-3
+[450]: #leave
+[451]: #settle
+[452]: #parameters-138
+[453]: #made
+[454]: #made-1
+[455]: #parameters-139
+[456]: #made-2
+[457]: #caretbeside
+[458]: #parameters-140
+[459]: #found
+[460]: #found-1
+[461]: #found-2
+[462]: #found-3
+[463]: #untypeset
+[464]: #parameters-141
+[465]: #single_before
+[466]: #double_before
+[467]: #typed
+[468]: #parameters-142
+[469]: #closedby
+[470]: #parameters-143
+[471]: #ownlinerule
+[472]: #formularules
+[473]: #typedbeforecaret
+[474]: #parameters-144
+[475]: #insertformula
+[476]: #parameters-145
+[477]: #formulasplugin
+[478]: #editorheadings
+[479]: #docheading
+[480]: #properties-10
+[481]: #headingsin
+[482]: #parameters-146
+[483]: #editor
+[484]: #examples
+[485]: #editorinsert
+[486]: #paragraph
+[487]: #paragraph-1
+[488]: #placefor
+[489]: #parameters-147
+[490]: #insertblocks
 [491]: #parameters-148
-[492]: #insertrule
+[492]: #emptyrow
 [493]: #parameters-149
-[494]: #insertcodeblock
-[495]: #parameters-150
-[496]: #editorlinkpicker
-[497]: #opened
-[498]: #opened-1
-[499]: #picking
-[500]: #properties-11
-[501]: #pickingat
-[502]: #parameters-151
-[503]: #putlink
-[504]: #parameters-152
-[505]: #linkpicker
-[506]: #parameters-153
-[507]: #dismissed
-[508]: #-5
-[509]: #picking-1
-[510]: #parameters-154
-[511]: #editorlinks
-[512]: #linkrange
-[513]: #properties-12
-[514]: #pasted_link
-[515]: #linkaround
-[516]: #parameters-155
-[517]: #canlink
-[518]: #parameters-156
-[519]: #setlink
-[520]: #parameters-157
-[521]: #removelink
-[522]: #parameters-158
-[523]: #normalizehref
-[524]: #parameters-159
-[525]: #maphrefs
-[526]: #parameters-160
-[527]: #relinked
-[528]: #parameters-161
-[529]: #map
-[530]: #parameters-162
-[531]: #map-1
-[532]: #parameters-163
-[533]: #map-2
-[534]: #parameters-164
-[535]: #pastelink
-[536]: #parameters-165
-[537]: #links
-[538]: #parameters-166
-[539]: #editormarkdown
-[540]: #formulainline
+[494]: #-4
+[495]: #inserttable
+[496]: #parameters-150
+[497]: #insertrule
+[498]: #parameters-151
+[499]: #insertcodeblock
+[500]: #parameters-152
+[501]: #editorlinkpicker
+[502]: #opened
+[503]: #opened-1
+[504]: #picking
+[505]: #properties-11
+[506]: #pickingat
+[507]: #parameters-153
+[508]: #putlink
+[509]: #parameters-154
+[510]: #linkpicker
+[511]: #parameters-155
+[512]: #dismissed
+[513]: #-5
+[514]: #picking-1
+[515]: #parameters-156
+[516]: #editorlinks
+[517]: #linkrange
+[518]: #properties-12
+[519]: #pasted_link
+[520]: #linkaround
+[521]: #parameters-157
+[522]: #canlink
+[523]: #parameters-158
+[524]: #setlink
+[525]: #parameters-159
+[526]: #removelink
+[527]: #parameters-160
+[528]: #normalizehref
+[529]: #parameters-161
+[530]: #maphrefs
+[531]: #parameters-162
+[532]: #relinked
+[533]: #parameters-163
+[534]: #map
+[535]: #parameters-164
+[536]: #map-1
+[537]: #parameters-165
+[538]: #map-2
+[539]: #parameters-166
+[540]: #pastelink
 [541]: #parameters-167
-[542]: #formulainline-1
+[542]: #links
 [543]: #parameters-168
-[544]: #closeon
-[545]: #parameters-169
-[546]: #formulablock
-[547]: #parameters-170
-[548]: #lines
-[549]: #lines-1
-[550]: #cellsin
-[551]: #parameters-171
-[552]: #tokenizerof
-[553]: #block
-[554]: #block-1
-[555]: #alignmentof
-[556]: #parameters-172
-[557]: #alignmentof-1
-[558]: #parameters-173
-[559]: #-6
-[560]: #-7
-[561]: #tail
-[562]: #room
-[563]: #delimited
-[564]: #spacesasneighbours
-[565]: #parameters-174
-[566]: #linearserializer
-[567]: #serialize
-[568]: #parameters-175
-[569]: #write
+[544]: #editormarkdown
+[545]: #formulainline
+[546]: #parameters-169
+[547]: #formulainline-1
+[548]: #parameters-170
+[549]: #closeon
+[550]: #parameters-171
+[551]: #formulablock
+[552]: #parameters-172
+[553]: #lines
+[554]: #lines-1
+[555]: #cellsin
+[556]: #parameters-173
+[557]: #tokenizerof
+[558]: #block
+[559]: #block-1
+[560]: #alignmentof
+[561]: #parameters-174
+[562]: #alignmentof-1
+[563]: #parameters-175
+[564]: #-6
+[565]: #-7
+[566]: #tail
+[567]: #room
+[568]: #delimited
+[569]: #spacesasneighbours
 [570]: #parameters-176
-[571]: #dollars
-[572]: #dollars-1
-[573]: #-8
-[574]: #dollar_marks
-[575]: #dollar_marks-1
-[576]: #dollarsresolved
-[577]: #parameters-177
-[578]: #opensformula
-[579]: #parameters-178
-[580]: #dollarsin
-[581]: #parameters-179
-[582]: #-9
-[583]: #-10
-[584]: #between_dollars
-[585]: #writtenformula
-[586]: #parameters-180
-[587]: #writtenformulablock
-[588]: #parameters-181
-[589]: #entity
-[590]: #autolink
-[591]: #escapemore
-[592]: #parameters-182
-[593]: #endsline
-[594]: #parameters-183
-[595]: #withblocksuggestions
-[596]: #parameters-184
-[597]: #withblocksuggestions-1
-[598]: #parameters-185
-[599]: #type
-[600]: #type-1
-[601]: #-11
-[602]: #-12
-[603]: #serializer
-[604]: #serializer-1
-[605]: #-13
-[606]: #-14
-[607]: #cells
-[608]: #rowof
-[609]: #parameters-186
-[610]: #ruleof
-[611]: #parameters-187
-[612]: #parsemarkdown
-[613]: #parameters-188
-[614]: #serializemarkdown
-[615]: #parameters-189
-[616]: #settlemarkdown
-[617]: #parameters-190
-[618]: #appendblocks
-[619]: #parameters-191
-[620]: #editormarks
-[621]: #markaround
+[571]: #linearserializer
+[572]: #serialize
+[573]: #parameters-177
+[574]: #write
+[575]: #parameters-178
+[576]: #dollars
+[577]: #dollars-1
+[578]: #-8
+[579]: #dollar_marks
+[580]: #dollar_marks-1
+[581]: #dollarsresolved
+[582]: #parameters-179
+[583]: #opensformula
+[584]: #parameters-180
+[585]: #dollarsin
+[586]: #parameters-181
+[587]: #-9
+[588]: #-10
+[589]: #between_dollars
+[590]: #writtenformula
+[591]: #parameters-182
+[592]: #writtenformulablock
+[593]: #parameters-183
+[594]: #entity
+[595]: #autolink
+[596]: #escapemore
+[597]: #parameters-184
+[598]: #endsline
+[599]: #parameters-185
+[600]: #withblocksuggestions
+[601]: #parameters-186
+[602]: #withblocksuggestions-1
+[603]: #parameters-187
+[604]: #type
+[605]: #type-1
+[606]: #-11
+[607]: #-12
+[608]: #serializer
+[609]: #serializer-1
+[610]: #-13
+[611]: #-14
+[612]: #cells
+[613]: #rowof
+[614]: #parameters-188
+[615]: #ruleof
+[616]: #parameters-189
+[617]: #parsemarkdown
+[618]: #parameters-190
+[619]: #serializemarkdown
+[620]: #parameters-191
+[621]: #settlemarkdown
 [622]: #parameters-192
-[623]: #editorpictures
-[624]: #linger
-[625]: #linger-1
-[626]: #linger-2
-[627]: #tallest
-[628]: #urls
-[629]: #takepictureurl
-[630]: #parameters-193
-[631]: #givepictureurl
-[632]: #parameters-194
-[633]: #placeholder
-[634]: #parameters-195
-[635]: #pictureview
-[636]: #parameters-196
-[637]: #key-1
-[638]: #draw-2
-[639]: #update-3
-[640]: #parameters-197
-[641]: #ignoremutation-2
-[642]: #isfigure
-[643]: #parameters-198
-[644]: #figuresin
+[623]: #appendblocks
+[624]: #parameters-193
+[625]: #editormarks
+[626]: #markaround
+[627]: #parameters-194
+[628]: #editorpictures
+[629]: #linger
+[630]: #linger-1
+[631]: #linger-2
+[632]: #tallest
+[633]: #urls
+[634]: #takepictureurl
+[635]: #parameters-195
+[636]: #givepictureurl
+[637]: #parameters-196
+[638]: #placeholder
+[639]: #parameters-197
+[640]: #pictureview
+[641]: #parameters-198
+[642]: #key-1
+[643]: #draw-2
+[644]: #update-3
 [645]: #parameters-199
-[646]: #figure
-[647]: #parameters-200
-[648]: #figuresafter
-[649]: #parameters-201
-[650]: #picturesin
-[651]: #parameters-202
-[652]: #haswords
-[653]: #parameters-203
-[654]: #picturesfrom
-[655]: #parameters-204
-[656]: #insertpictures
-[657]: #parameters-205
-[658]: #droppictures
-[659]: #parameters-206
-[660]: #adoptpictures
-[661]: #parameters-207
-[662]: #adopted
-[663]: #own
+[646]: #ignoremutation-2
+[647]: #isfigure
+[648]: #parameters-200
+[649]: #figuresin
+[650]: #parameters-201
+[651]: #figure
+[652]: #parameters-202
+[653]: #figuresafter
+[654]: #parameters-203
+[655]: #picturesin
+[656]: #parameters-204
+[657]: #haswords
+[658]: #parameters-205
+[659]: #picturesfrom
+[660]: #parameters-206
+[661]: #insertpictures
+[662]: #parameters-207
+[663]: #droppictures
 [664]: #parameters-208
-[665]: #held
-[666]: #held-1
-[667]: #figuresplugin
-[668]: #opens
-[669]: #parameters-209
-[670]: #-15
-[671]: #-16
-[672]: #editorplainmacros
-[673]: #macro
-[674]: #editorplainsearch
-[675]: #found-4
-[676]: #properties-13
-[677]: #none
-[678]: #none-1
-[679]: #findmatches
-[680]: #parameters-210
-[681]: #findmatches-1
-[682]: #parameters-211
-[683]: #firstfrom
-[684]: #parameters-212
-[685]: #firstfrom-1
-[686]: #parameters-213
-[687]: #searchstate
-[688]: #parameters-214
-[689]: #searchstate-1
-[690]: #parameters-215
-[691]: #setsearch
-[692]: #define
-[693]: #plainsearch
-[694]: #searchof
-[695]: #parameters-216
-[696]: #searchof-1
-[697]: #parameters-217
-[698]: #go
-[699]: #parameters-218
-[700]: #find
-[701]: #parameters-219
-[702]: #find-1
-[703]: #parameters-220
-[704]: #find-2
-[705]: #parameters-221
-[706]: #find-3
-[707]: #findat
+[665]: #adoptpictures
+[666]: #parameters-209
+[667]: #adopted
+[668]: #own
+[669]: #parameters-210
+[670]: #held
+[671]: #held-1
+[672]: #figuresplugin
+[673]: #opens
+[674]: #parameters-211
+[675]: #-15
+[676]: #-16
+[677]: #editorplainmacros
+[678]: #macro
+[679]: #editorplainsearch
+[680]: #found-4
+[681]: #properties-13
+[682]: #none
+[683]: #none-1
+[684]: #findmatches
+[685]: #parameters-212
+[686]: #findmatches-1
+[687]: #parameters-213
+[688]: #firstfrom
+[689]: #parameters-214
+[690]: #firstfrom-1
+[691]: #parameters-215
+[692]: #searchstate
+[693]: #parameters-216
+[694]: #searchstate-1
+[695]: #parameters-217
+[696]: #setsearch
+[697]: #define
+[698]: #plainsearch
+[699]: #searchof
+[700]: #parameters-218
+[701]: #searchof-1
+[702]: #parameters-219
+[703]: #go
+[704]: #parameters-220
+[705]: #find
+[706]: #parameters-221
+[707]: #find-1
 [708]: #parameters-222
-[709]: #findat-1
+[709]: #find-2
 [710]: #parameters-223
-[711]: #findnext
-[712]: #parameters-224
-[713]: #findnext-1
-[714]: #parameters-225
-[715]: #written
-[716]: #parameters-226
-[717]: #written-1
-[718]: #parameters-227
-[719]: #replacecurrent
-[720]: #parameters-228
-[721]: #replacecurrent-1
-[722]: #parameters-229
-[723]: #replaceall
-[724]: #parameters-230
-[725]: #replaceall-1
-[726]: #parameters-231
-[727]: #reveal
-[728]: #parameters-232
-[729]: #editorprojectsearch
-[730]: #projectfound
-[731]: #properties-14
-[732]: #line_limit
-[733]: #before-2
-[734]: #after-2
-[735]: #run
-[736]: #readopen
-[737]: #lowered
-[738]: #lowerof
-[739]: #parameters-233
-[740]: #blocksof
-[741]: #parameters-234
-[742]: #lineof
-[743]: #parameters-235
-[744]: #lineof-1
-[745]: #parameters-236
-[746]: #-17
-[747]: #searchproject
+[711]: #find-3
+[712]: #findat
+[713]: #parameters-224
+[714]: #findat-1
+[715]: #parameters-225
+[716]: #findnext
+[717]: #parameters-226
+[718]: #findnext-1
+[719]: #parameters-227
+[720]: #written
+[721]: #parameters-228
+[722]: #written-1
+[723]: #parameters-229
+[724]: #replacecurrent
+[725]: #parameters-230
+[726]: #replacecurrent-1
+[727]: #parameters-231
+[728]: #replaceall
+[729]: #parameters-232
+[730]: #replaceall-1
+[731]: #parameters-233
+[732]: #reveal
+[733]: #parameters-234
+[734]: #editorprojectsearch
+[735]: #projectfound
+[736]: #properties-14
+[737]: #line_limit
+[738]: #before-2
+[739]: #after-2
+[740]: #run
+[741]: #readopen
+[742]: #lowered
+[743]: #lowerof
+[744]: #parameters-235
+[745]: #blocksof
+[746]: #parameters-236
+[747]: #lineof
 [748]: #parameters-237
-[749]: #editorschema
-[750]: #languageof
-[751]: #parameters-238
-[752]: #-18
-[753]: #kept_source
-[754]: #image
-[755]: #getattribute
-[756]: #getattribute-1
-[757]: #getattribute-2
-[758]: #getattribute-3
-[759]: #texof
-[760]: #parameters-239
-[761]: #pastedformula
-[762]: #parameters-240
-[763]: #-19
-[764]: #formula
-[765]: #formula_block
-[766]: #strikethrough
-[767]: #alignments
-[768]: #cellattrs
-[769]: #parameters-241
-[770]: #breaks
-[771]: #cellcontent
-[772]: #parameters-242
-[773]: #clonenode
-[774]: #table
-[775]: #table_row
-[776]: #table_cell
-[777]: #comment
-[778]: #suggested
-[779]: #parameters-243
-[780]: #getattrs
-[781]: #parameters-244
-[782]: #block_marks
-[783]: #node_names
-[784]: #mark_names
-[785]: #schema
-[786]: #editorsearch
-[787]: #searchstate-2
-[788]: #properties-15
-[789]: #not_text
-[790]: #searchkey
-[791]: #escaperegexp
-[792]: #parameters-245
-[793]: #word
-[794]: #word-1
-[795]: #patternfor
-[796]: #parameters-246
-[797]: #matches
-[798]: #matches-1
-[799]: #parameters-247
-[800]: #textblocksof
+[749]: #lineof-1
+[750]: #parameters-238
+[751]: #-17
+[752]: #searchproject
+[753]: #parameters-239
+[754]: #editorschema
+[755]: #languageof
+[756]: #parameters-240
+[757]: #-18
+[758]: #kept_source
+[759]: #image
+[760]: #getattribute
+[761]: #getattribute-1
+[762]: #getattribute-2
+[763]: #getattribute-3
+[764]: #texof
+[765]: #parameters-241
+[766]: #pastedformula
+[767]: #parameters-242
+[768]: #-19
+[769]: #formula
+[770]: #formula_block
+[771]: #strikethrough
+[772]: #alignments
+[773]: #cellattrs
+[774]: #parameters-243
+[775]: #breaks
+[776]: #cellcontent
+[777]: #parameters-244
+[778]: #clonenode
+[779]: #table
+[780]: #table_row
+[781]: #table_cell
+[782]: #comment
+[783]: #suggested
+[784]: #parameters-245
+[785]: #getattrs
+[786]: #parameters-246
+[787]: #block_marks
+[788]: #node_names
+[789]: #mark_names
+[790]: #schema
+[791]: #editorsearch
+[792]: #searchstate-2
+[793]: #properties-15
+[794]: #not_text
+[795]: #searchkey
+[796]: #escaperegexp
+[797]: #parameters-247
+[798]: #word
+[799]: #word-1
+[800]: #patternfor
 [801]: #parameters-248
-[802]: #blocks
-[803]: #blocks-1
-[804]: #blocks-2
-[805]: #blocks-3
-[806]: #searchplugin
-[807]: #set
-[808]: #withsearch
-[809]: #parameters-249
-[810]: #incaseof
-[811]: #parameters-250
-[812]: #replacetext
-[813]: #parameters-251
-[814]: #editorshortcuts
-[815]: #shortcut
-[816]: #properties-16
-[817]: #shortcutgroup
-[818]: #properties-17
-[819]: #shortcuts
-[820]: #menushortcuts
-[821]: #parameters-252
-[822]: #names
-[823]: #keylabel
-[824]: #parameters-253
-[825]: #-20
-[826]: #isshortcutskey
-[827]: #parameters-254
-[828]: #editorsize
-[829]: #layout_limit
-[830]: #laysout
-[831]: #parameters-255
-[832]: #editorspelling
-[833]: #spellingmeta
-[834]: #properties-18
-[835]: #spellingkey
-[836]: #check_delay
-[837]: #batch_blocks
-[838]: #near
-[839]: #near-1
-[840]: #scroll_delay
-[841]: #break
-[842]: #formula-1
-[843]: #leaftext
-[844]: #parameters-256
-[845]: #leaftext-1
-[846]: #parameters-257
-[847]: #merged
-[848]: #parameters-258
-[849]: #changedranges
-[850]: #parameters-259
-[851]: #blocktext
-[852]: #parameters-260
-[853]: #offsets
-[854]: #codein
+[802]: #matches
+[803]: #matches-1
+[804]: #parameters-249
+[805]: #textblocksof
+[806]: #parameters-250
+[807]: #blocks
+[808]: #blocks-1
+[809]: #blocks-2
+[810]: #blocks-3
+[811]: #searchplugin
+[812]: #set
+[813]: #withsearch
+[814]: #parameters-251
+[815]: #incaseof
+[816]: #parameters-252
+[817]: #replacetext
+[818]: #parameters-253
+[819]: #editorshortcuts
+[820]: #shortcut
+[821]: #properties-16
+[822]: #shortcutgroup
+[823]: #properties-17
+[824]: #shortcuts
+[825]: #menushortcuts
+[826]: #parameters-254
+[827]: #names
+[828]: #keylabel
+[829]: #parameters-255
+[830]: #-20
+[831]: #isshortcutskey
+[832]: #parameters-256
+[833]: #editorsize
+[834]: #layout_limit
+[835]: #laysout
+[836]: #parameters-257
+[837]: #editorspelling
+[838]: #spellingmeta
+[839]: #properties-18
+[840]: #spellingkey
+[841]: #check_delay
+[842]: #batch_blocks
+[843]: #near
+[844]: #near-1
+[845]: #scroll_delay
+[846]: #break
+[847]: #formula-1
+[848]: #leaftext
+[849]: #parameters-258
+[850]: #leaftext-1
+[851]: #parameters-259
+[852]: #merged
+[853]: #parameters-260
+[854]: #changedranges
 [855]: #parameters-261
-[856]: #underlines
+[856]: #blocktext
 [857]: #parameters-262
-[858]: #-21
-[859]: #blocksin
+[858]: #offsets
+[859]: #codein
 [860]: #parameters-263
-[861]: #onscreen
+[861]: #underlines
 [862]: #parameters-264
-[863]: #toplevel
-[864]: #parameters-265
-[865]: #nearscreen
-[866]: #parameters-266
-[867]: #splitby
-[868]: #parameters-267
-[869]: #inside
-[870]: #outside
-[871]: #inorder
-[872]: #parameters-268
-[873]: #pos
-[874]: #spellingplugin
-[875]: #parameters-269
-[876]: #init
+[863]: #-21
+[864]: #blocksin
+[865]: #parameters-265
+[866]: #onscreen
+[867]: #parameters-266
+[868]: #toplevel
+[869]: #parameters-267
+[870]: #nearscreen
+[871]: #parameters-268
+[872]: #splitby
+[873]: #parameters-269
+[874]: #inside
+[875]: #outside
+[876]: #inorder
 [877]: #parameters-270
-[878]: #meta
-[879]: #busy
-[880]: #idle
-[881]: #timer-1
-[882]: #schedule
-[883]: #parameters-271
-[884]: #send
-[885]: #parameters-272
-[886]: #checked
-[887]: #pending
-[888]: #wanted
-[889]: #lintat
-[890]: #parameters-273
-[891]: #replacewith
-[892]: #parameters-274
-[893]: #forgetword
-[894]: #parameters-275
-[895]: #-22
-[896]: #editorstate
-[897]: #strong
-[898]: #inserthardbreak
-[899]: #parameters-276
-[900]: #keys
-[901]: #keys-1
-[902]: #wholetablekeys
-[903]: #markinputrule
-[904]: #parameters-277
-[905]: #horizontalrulerule
-[906]: #typography
-[907]: #rules
-[908]: #plugins
-[909]: #createeditorstate
-[910]: #parameters-278
-[911]: #isemptydocument
-[912]: #parameters-279
-[913]: #replacecontent
-[914]: #parameters-280
-[915]: #replacechanged
-[916]: #parameters-281
-[917]: #editsto
-[918]: #parameters-282
-[919]: #starts
-[920]: #starts-1
-[921]: #key-2
-[922]: #parameters-283
-[923]: #changes
-[924]: #-23
-[925]: #appendcontent
-[926]: #parameters-284
-[927]: #editorstreaming
-[928]: #preview-1
-[929]: #properties-19
-[930]: #preview_id
-[931]: #draw_interval
-[932]: #streamingplugin
-[933]: #-24
-[934]: #previewsof
-[935]: #parameters-285
-[936]: #startpreview
-[937]: #parameters-286
-[938]: #endpreview
-[939]: #parameters-287
-[940]: #texts
-[941]: #texts-1
+[878]: #pos
+[879]: #spellingplugin
+[880]: #parameters-271
+[881]: #init
+[882]: #parameters-272
+[883]: #meta
+[884]: #busy
+[885]: #idle
+[886]: #timer-1
+[887]: #schedule
+[888]: #parameters-273
+[889]: #send
+[890]: #parameters-274
+[891]: #checked
+[892]: #pending
+[893]: #wanted
+[894]: #lintat
+[895]: #parameters-275
+[896]: #replacewith
+[897]: #parameters-276
+[898]: #forgetword
+[899]: #parameters-277
+[900]: #-22
+[901]: #editorstate
+[902]: #strong
+[903]: #inserthardbreak
+[904]: #parameters-278
+[905]: #keys
+[906]: #keys-1
+[907]: #wholetablekeys
+[908]: #markinputrule
+[909]: #parameters-279
+[910]: #horizontalrulerule
+[911]: #typography
+[912]: #rules
+[913]: #plugins
+[914]: #createeditorstate
+[915]: #parameters-280
+[916]: #isemptydocument
+[917]: #parameters-281
+[918]: #replacecontent
+[919]: #parameters-282
+[920]: #replacechanged
+[921]: #parameters-283
+[922]: #editsto
+[923]: #parameters-284
+[924]: #starts
+[925]: #starts-1
+[926]: #key-2
+[927]: #parameters-285
+[928]: #changes
+[929]: #-23
+[930]: #appendcontent
+[931]: #parameters-286
+[932]: #editorstreaming
+[933]: #preview-1
+[934]: #properties-19
+[935]: #preview_id
+[936]: #draw_interval
+[937]: #streamingplugin
+[938]: #-24
+[939]: #previewsof
+[940]: #parameters-287
+[941]: #startpreview
 [942]: #parameters-288
-[943]: #textfor
+[943]: #endpreview
 [944]: #parameters-289
-[945]: #setpreviewtext
-[946]: #parameters-290
-[947]: #droppreviewtext
-[948]: #parameters-291
-[949]: #previewblocks
-[950]: #parameters-292
-[951]: #drawers
-[952]: #drawer
+[945]: #texts
+[946]: #texts-1
+[947]: #parameters-290
+[948]: #textfor
+[949]: #parameters-291
+[950]: #setpreviewtext
+[951]: #parameters-292
+[952]: #droppreviewtext
 [953]: #parameters-293
-[954]: #blocks-4
-[955]: #timer-2
-[956]: #schedule-1
-[957]: #draw-3
-[958]: #editorsuggestions
-[959]: #suggestion_markup
-[960]: #suggestion_markup-1
-[961]: #suggestion_markup-2
-[962]: #suggestion_markup-3
-[963]: #id_pattern
-[964]: #max_edits
-[965]: #max_block_edits
-[966]: #max_pairs
-[967]: #near_blocks
-[968]: #pieces-3
-[969]: #newsuggestionid
-[970]: #closesuggestion
-[971]: #parameters-294
-[972]: #suggested-1
-[973]: #properties-20
-[974]: #sentence_end
-[975]: #suggestchange
-[976]: #parameters-295
-[977]: #layout
-[978]: #parameters-296
-[979]: #placesof
-[980]: #parameters-297
-[981]: #partsof
-[982]: #parameters-298
-[983]: #its
-[984]: #parameters-299
-[985]: #its-1
-[986]: #parameters-300
-[987]: #its-2
-[988]: #parameters-301
-[989]: #marks-1
-[990]: #apart
+[954]: #previewblocks
+[955]: #parameters-294
+[956]: #drawers
+[957]: #drawer
+[958]: #parameters-295
+[959]: #blocks-4
+[960]: #timer-2
+[961]: #schedule-1
+[962]: #draw-3
+[963]: #editorsuggestions
+[964]: #suggestion_markup
+[965]: #suggestion_markup-1
+[966]: #suggestion_markup-2
+[967]: #suggestion_markup-3
+[968]: #id_pattern
+[969]: #max_edits
+[970]: #max_block_edits
+[971]: #max_pairs
+[972]: #near_blocks
+[973]: #pieces-3
+[974]: #newsuggestionid
+[975]: #closesuggestion
+[976]: #parameters-296
+[977]: #suggested-1
+[978]: #properties-20
+[979]: #sentence_end
+[980]: #suggestchange
+[981]: #parameters-297
+[982]: #layout
+[983]: #parameters-298
+[984]: #placesof
+[985]: #parameters-299
+[986]: #partsof
+[987]: #parameters-300
+[988]: #its
+[989]: #parameters-301
+[990]: #its-1
 [991]: #parameters-302
-[992]: #join
+[992]: #its-2
 [993]: #parameters-303
-[994]: #touch
-[995]: #parameters-304
-[996]: #owner
-[997]: #into
-[998]: #ids
-[999]: #ids-1
-[1000]: #ids-2
-[1001]: #all
-[1002]: #near-2
-[1003]: #parameters-305
-[1004]: #moved
-[1005]: #parameters-306
-[1006]: #beside
-[1007]: #-25
-[1008]: #rejecting
-[1009]: #parameters-307
-[1010]: #-26
-[1011]: #putback
-[1012]: #parameters-308
-[1013]: #docof
+[994]: #marks-1
+[995]: #apart
+[996]: #parameters-304
+[997]: #join
+[998]: #parameters-305
+[999]: #touch
+[1000]: #parameters-306
+[1001]: #owner
+[1002]: #into
+[1003]: #ids
+[1004]: #ids-1
+[1005]: #ids-2
+[1006]: #all
+[1007]: #near-2
+[1008]: #parameters-307
+[1009]: #moved
+[1010]: #parameters-308
+[1011]: #beside
+[1012]: #-25
+[1013]: #rejecting
 [1014]: #parameters-309
-[1015]: #acceptsuggestion
-[1016]: #parameters-310
-[1017]: #rejectsuggestion
-[1018]: #parameters-311
-[1019]: #settling
-[1020]: #parameters-312
-[1021]: #-27
-[1022]: #seeing
+[1015]: #-26
+[1016]: #putback
+[1017]: #parameters-310
+[1018]: #docof
+[1019]: #parameters-311
+[1020]: #acceptsuggestion
+[1021]: #parameters-312
+[1022]: #rejectsuggestion
 [1023]: #parameters-313
-[1024]: #blockseen
+[1024]: #settling
 [1025]: #parameters-314
-[1026]: #gonefor
-[1027]: #parameters-315
-[1028]: #changeof
-[1029]: #parameters-316
-[1030]: #piecesof
-[1031]: #parameters-317
-[1032]: #suggestionrange
-[1033]: #properties-21
-[1034]: #suggestionranges
-[1035]: #parameters-318
-[1036]: #suggestionaround
-[1037]: #parameters-319
-[1038]: #suggestionof
-[1039]: #parameters-320
-[1040]: #suggestionentry
-[1041]: #suggestionentries
+[1026]: #-27
+[1027]: #seeing
+[1028]: #parameters-315
+[1029]: #blockseen
+[1030]: #parameters-316
+[1031]: #gonefor
+[1032]: #parameters-317
+[1033]: #changeof
+[1034]: #parameters-318
+[1035]: #piecesof
+[1036]: #parameters-319
+[1037]: #suggestionrange
+[1038]: #properties-21
+[1039]: #suggestionranges
+[1040]: #parameters-320
+[1041]: #suggestionaround
 [1042]: #parameters-321
-[1043]: #suggestionsin
+[1043]: #suggestionof
 [1044]: #parameters-322
-[1045]: #contentof
-[1046]: #parameters-323
-[1047]: #sequenceof
-[1048]: #parameters-324
-[1049]: #gone
-[1050]: #come
-[1051]: #latest
-[1052]: #parameters-325
-[1053]: #itemof
-[1054]: #parameters-326
-[1055]: #-28
-[1056]: #islist
+[1045]: #suggestionentry
+[1046]: #suggestionentries
+[1047]: #parameters-323
+[1048]: #suggestionsin
+[1049]: #parameters-324
+[1050]: #contentof
+[1051]: #parameters-325
+[1052]: #sequenceof
+[1053]: #parameters-326
+[1054]: #gone
+[1055]: #come
+[1056]: #latest
 [1057]: #parameters-327
-[1058]: #stretchof
+[1058]: #itemof
 [1059]: #parameters-328
-[1060]: #-29
-[1061]: #pairsof
+[1060]: #-28
+[1061]: #islist
 [1062]: #parameters-329
-[1063]: #changedof
+[1063]: #stretchof
 [1064]: #parameters-330
-[1065]: #tablechanged
-[1066]: #parameters-331
-[1067]: #row
-[1068]: #wordschanged
+[1065]: #-29
+[1066]: #pairsof
+[1067]: #parameters-331
+[1068]: #changedof
 [1069]: #parameters-332
-[1070]: #laid
-[1071]: #folded
-[1072]: #content
-[1073]: #content-1
-[1074]: #content-2
-[1075]: #incomments
-[1076]: #parameters-333
-[1077]: #wholly
-[1078]: #parameters-334
-[1079]: #insertedwhole
-[1080]: #parameters-335
-[1081]: #dropping
-[1082]: #parameters-336
-[1083]: #inline
-[1084]: #gonein
+[1070]: #tablechanged
+[1071]: #parameters-333
+[1072]: #row
+[1073]: #wordschanged
+[1074]: #parameters-334
+[1075]: #laid
+[1076]: #folded
+[1077]: #content
+[1078]: #content-1
+[1079]: #content-2
+[1080]: #incomments
+[1081]: #parameters-335
+[1082]: #wholly
+[1083]: #parameters-336
+[1084]: #insertedwhole
 [1085]: #parameters-337
-[1086]: #suggestionmarkupplugin
+[1086]: #dropping
 [1087]: #parameters-338
-[1088]: #opened-2
-[1089]: #closeahead
+[1088]: #inline
+[1089]: #gonein
 [1090]: #parameters-339
-[1091]: #suggestedblock
+[1091]: #suggestionmarkupplugin
 [1092]: #parameters-340
-[1093]: #-30
-[1094]: #match
-[1095]: #match-1
-[1096]: #-31
-[1097]: #wordsof
-[1098]: #parameters-341
-[1099]: #likeness
-[1100]: #parameters-342
-[1101]: #blockwords
-[1102]: #wordsin
+[1093]: #opened-2
+[1094]: #closeahead
+[1095]: #parameters-341
+[1096]: #suggestedblock
+[1097]: #parameters-342
+[1098]: #-30
+[1099]: #match
+[1100]: #match-1
+[1101]: #-31
+[1102]: #wordsof
 [1103]: #parameters-343
-[1104]: #alike
+[1104]: #likeness
 [1105]: #parameters-344
-[1106]: #marked
-[1107]: #parameters-345
-[1108]: #issuggestion
-[1109]: #parameters-346
-[1110]: #commentsof
-[1111]: #parameters-347
-[1112]: #remade
-[1113]: #parameters-348
-[1114]: #childrenof
-[1115]: #parameters-349
-[1116]: #keyof
-[1117]: #parameters-350
-[1118]: #child
-[1119]: #markupkey
+[1106]: #blockwords
+[1107]: #wordsin
+[1108]: #parameters-345
+[1109]: #alike
+[1110]: #parameters-346
+[1111]: #marked
+[1112]: #parameters-347
+[1113]: #issuggestion
+[1114]: #parameters-348
+[1115]: #commentsof
+[1116]: #parameters-349
+[1117]: #remade
+[1118]: #parameters-350
+[1119]: #childrenof
 [1120]: #parameters-351
-[1121]: #markskey
+[1121]: #keyof
 [1122]: #parameters-352
-[1123]: #utilsdiff
-[1124]: #step
-[1125]: #diffsequences
-[1126]: #parameters-353
-[1127]: #steps
-[1128]: #shortestedit
-[1129]: #parameters-354
-[1130]: #trace
-[1131]: #at
-[1132]: #parameters-355
-[1133]: #deletionsfirst
+[1123]: #child
+[1124]: #markupkey
+[1125]: #parameters-353
+[1126]: #markskey
+[1127]: #parameters-354
+[1128]: #utilsdiff
+[1129]: #step
+[1130]: #diffsequences
+[1131]: #parameters-355
+[1132]: #steps
+[1133]: #shortestedit
 [1134]: #parameters-356
-[1135]: #added
-[1136]: #chunk
-[1137]: #properties-22
-[1138]: #diff3
-[1139]: #parameters-357
-[1140]: #chunks
-[1141]: #pairup
-[1142]: #parameters-358
-[1143]: #sharedcount
+[1135]: #trace
+[1136]: #at
+[1137]: #parameters-357
+[1138]: #deletionsfirst
+[1139]: #parameters-358
+[1140]: #added
+[1141]: #chunk
+[1142]: #properties-22
+[1143]: #diff3
 [1144]: #parameters-359
-[1145]: #editorsuggestiontext
-[1146]: #close-1
-[1147]: #close-2
-[1148]: #inserted
-[1149]: #deleted
-[1150]: #holdssuggestions
-[1151]: #parameters-360
-[1152]: #seenmarkdown
-[1153]: #parameters-361
-[1154]: #textasitstands
-[1155]: #parameters-362
-[1156]: #withoutsuggestionmarkup
-[1157]: #parameters-363
-[1158]: #turned-1
-[1159]: #properties-23
-[1160]: #reading
-[1161]: #properties-24
-[1162]: #filter
-[1163]: #readingof
-[1164]: #parameters-364
-[1165]: #says
-[1166]: #editortables
-[1167]: #intocell
-[1168]: #parameters-365
-[1169]: #paragraphafter
-[1170]: #parameters-366
-[1171]: #cellsofrow
-[1172]: #parameters-367
-[1173]: #tablefromrow
-[1174]: #parameters-368
-[1175]: #nextrow
-[1176]: #parameters-369
-[1177]: #insertrow
-[1178]: #parameters-370
-[1179]: #insertcolumn
-[1180]: #parameters-371
-[1181]: #exittable
-[1182]: #parameters-372
-[1183]: #deleteemptytable
-[1184]: #parameters-373
-[1185]: #nextcell
-[1186]: #parameters-374
-[1187]: #previouscell
-[1188]: #parameters-375
-[1189]: #aligncolumn
-[1190]: #parameters-376
-[1191]: #alignmentat
-[1192]: #parameters-377
-[1193]: #cellpaste
-[1194]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[1195]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[1196]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[1197]: https://developer.mozilla.org/docs/Web/API/Blob
-[1198]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[1199]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[1200]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[1201]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[1202]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[1203]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
-[1204]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
-[1205]: https://developer.mozilla.org/docs/Web/HTML/Element/Input
-[1206]: https://developer.mozilla.org/docs/Web/API/EventTarget
-[1207]: https://developer.mozilla.org/docs/Web/API/MouseEvent
-[1208]: https://developer.mozilla.org/docs/Web/API/Event
-[1209]: https://developer.mozilla.org/docs/Web/API/KeyboardEvent
-[1210]: https://developer.mozilla.org/docs/Web/API/HTMLInputElement
-[1211]: https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement
-[1212]: https://developer.mozilla.org/docs/Web/API/Element
-[1213]: https://developer.mozilla.org/docs/Web/HTML/Element
-[1214]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-[1215]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
-[1216]: https://developer.mozilla.org/docs/Web/API/DragEvent
-[1217]: https://developer.mozilla.org/docs/Web/HTML
-[1218]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Int32Array
-[1219]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
+[1145]: #chunks
+[1146]: #pairup
+[1147]: #parameters-360
+[1148]: #sharedcount
+[1149]: #parameters-361
+[1150]: #editorsuggestiontext
+[1151]: #close-1
+[1152]: #close-2
+[1153]: #inserted
+[1154]: #deleted
+[1155]: #holdssuggestions
+[1156]: #parameters-362
+[1157]: #seenmarkdown
+[1158]: #parameters-363
+[1159]: #textasitstands
+[1160]: #parameters-364
+[1161]: #withoutsuggestionmarkup
+[1162]: #parameters-365
+[1163]: #turned-1
+[1164]: #properties-23
+[1165]: #reading
+[1166]: #properties-24
+[1167]: #filter
+[1168]: #readingof
+[1169]: #parameters-366
+[1170]: #says
+[1171]: #editortables
+[1172]: #intocell
+[1173]: #parameters-367
+[1174]: #paragraphafter
+[1175]: #parameters-368
+[1176]: #cellsofrow
+[1177]: #parameters-369
+[1178]: #tablefromrow
+[1179]: #parameters-370
+[1180]: #nextrow
+[1181]: #parameters-371
+[1182]: #insertrow
+[1183]: #parameters-372
+[1184]: #insertcolumn
+[1185]: #parameters-373
+[1186]: #exittable
+[1187]: #parameters-374
+[1188]: #deleteemptytable
+[1189]: #parameters-375
+[1190]: #nextcell
+[1191]: #parameters-376
+[1192]: #previouscell
+[1193]: #parameters-377
+[1194]: #aligncolumn
+[1195]: #parameters-378
+[1196]: #alignmentat
+[1197]: #parameters-379
+[1198]: #cellpaste
+[1199]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[1200]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[1201]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[1202]: https://developer.mozilla.org/docs/Web/API/Blob
+[1203]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[1204]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[1205]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[1206]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[1207]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[1208]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
+[1209]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[1210]: https://developer.mozilla.org/docs/Web/HTML/Element/Input
+[1211]: https://developer.mozilla.org/docs/Web/API/EventTarget
+[1212]: https://developer.mozilla.org/docs/Web/API/MouseEvent
+[1213]: https://developer.mozilla.org/docs/Web/API/Event
+[1214]: https://developer.mozilla.org/docs/Web/API/KeyboardEvent
+[1215]: https://developer.mozilla.org/docs/Web/API/HTMLInputElement
+[1216]: https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement
+[1217]: https://developer.mozilla.org/docs/Web/API/Element
+[1218]: https://developer.mozilla.org/docs/Web/HTML/Element
+[1219]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+[1220]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
+[1221]: https://developer.mozilla.org/docs/Web/API/DragEvent
+[1222]: https://developer.mozilla.org/docs/Web/HTML
+[1223]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Int32Array
+[1224]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
