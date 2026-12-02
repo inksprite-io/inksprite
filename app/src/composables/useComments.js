@@ -44,6 +44,7 @@ import {
   placeThread,
   plainPassage,
   sameThread,
+  threadIn,
   threadState,
   withoutComment,
 } from '@/editor/comments.js'
@@ -367,7 +368,7 @@ export function useComments(storyId) {
     const drafting = draft.value?.documentId === documentId
     const threads = api.threadsOf(documentId) || (drafting ? {} : null)
     if (!threads) return null
-    const placed = placesOf(documentId).filter(entry => threads[entry.id])
+    const placed = placesOf(documentId).filter(entry => threadIn(threads, entry.id))
     const on = new Set(placed.map(entry => entry.id))
     /** @type {CommentGroup} */
     const group = {
@@ -376,7 +377,7 @@ export function useComments(storyId) {
       comments: placed.map(entry => ({
         id: entry.id,
         passage: entry.passage,
-        thread: threads[entry.id],
+        thread: /** @type {CommentThread} */ (threadIn(threads, entry.id)),
         state: 'open',
         ...(entry.change ? { change: entry.change } : {}),
       })),
@@ -482,7 +483,7 @@ export function useComments(storyId) {
       if (!act()) return false
       const after = threadsNow(documentId)
       const ids = [...new Set([...Object.keys(threads), ...Object.keys(after)])].filter(
-        id => JSON.stringify(threads[id]) !== JSON.stringify(after[id])
+        id => JSON.stringify(threadIn(threads, id)) !== JSON.stringify(threadIn(after, id))
       )
       const now = content === null ? null : api.currentContent(documentId)
       taken = {
@@ -510,7 +511,8 @@ export function useComments(storyId) {
    */
   const takeBack = (documentId, taken) => {
     const current = api.threadsOf(documentId) ?? {}
-    if (!taken.ids.every(id => sameThread(current[id], taken.after[id]))) return false
+    if (!taken.ids.every(id => sameThread(threadIn(current, id), threadIn(taken.after, id))))
+      return false
     const state = editor.stateOf(documentId)
     const { tr, content } = taken
     // The text as it left it, though another change and its undoing may lie
@@ -522,7 +524,8 @@ export function useComments(storyId) {
     // The threads first, so the text's save finds them as they were.
     const threads = { ...current }
     for (const id of taken.ids) {
-      if (taken.threads[id]) threads[id] = taken.threads[id]
+      const was = threadIn(taken.threads, id)
+      if (was) threads[id] = was
       else delete threads[id]
     }
     api.setThreads(documentId, threads)
@@ -576,7 +579,7 @@ export function useComments(storyId) {
    * @param {string} id
    * @returns {CommentThread|null}
    */
-  const threadOf = (documentId, id) => api.threadsOf(documentId)?.[id] || null
+  const threadOf = (documentId, id) => threadIn(api.threadsOf(documentId), id) || null
 
   /**
    * Put one thread in place of the one there, or take it away.
@@ -769,9 +772,8 @@ export function useComments(storyId) {
       suggestion: { ...suggestion, settledAt: Date.now() },
     }
     for (const gone of commentsGone(before, steps.doc)) {
-      if (threads[gone] && !threads[gone].suggestion) {
-        threads[gone] = { ...threads[gone], status: 'resolved' }
-      }
+      const taken = threadIn(threads, gone)
+      if (taken && !taken.suggestion) threads[gone] = { ...taken, status: 'resolved' }
     }
     api.setThreads(documentId, threads)
     if (state) {

@@ -113,6 +113,15 @@ describe('useComments', () => {
     expect(group.resolved).toMatchObject([{ id: 'cdone1', passage: 'done', state: 'resolved' }])
   })
 
+  it('leaves out a marker whose id is the name of an inherited property', () => {
+    const document = text('Chapter', 'A {==b==}{>>cabcd1<<} and {==c==}{>>constructor<<}.', {
+      cabcd1: open('b', said('one')),
+    })
+    const comments = useComments(STORY)
+    expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
+    expect(comments.threadOf(document.id, 'constructor')).toBeNull()
+  })
+
   it('follows a document open in the editor as it changes', () => {
     const document = text('Chapter', 'Nothing yet.', { cabcd9: open('Nothing', said('hm')) })
     const editor = useEditor()
@@ -236,6 +245,15 @@ describe('useComments', () => {
       useComments(STORY).accept(document.id, 'sabcd1')
       expect(store.getDocument(document.id).content).toBe('A night.')
       expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+    })
+
+    it('resolves nothing for a marker accepting takes out whose id is the name of an inherited property', () => {
+      const document = text('Chapter', 'A {--{==cold==}{>>constructor<<} --}{>>sabcd1<<}night.', {
+        sabcd1: pending('cold ', ''),
+      })
+      useComments(STORY).accept(document.id, 'sabcd1')
+      expect(store.getDocument(document.id).content).toBe('A night.')
+      expect(Object.keys(store.getDocument(document.id).comments)).toEqual(['sabcd1'])
     })
 
     it('rejects one in an open document as a change to it, which undoing opens again', () => {
@@ -460,6 +478,22 @@ describe('useComments', () => {
     expect(comments.undo()).toBe(true)
     expect(store.getDocument(closed.id).content).toBe('She {==ran==}{>>cabcd2<<}.')
     expect(thread(closed.id, 'cabcd2')).toMatchObject(open('ran', said('x')))
+  })
+
+  it('takes back the delete of a comment whose own id is the name of an inherited property', () => {
+    const document = text('Chapter', 'A {==cold==}{>>constructor<<} attic.', {
+      constructor: open('cold', said('why cold?')),
+    })
+    const comments = useComments(STORY)
+
+    comments.remove(document.id, 'constructor')
+    expect(store.getDocument(document.id).content).toBe('A cold attic.')
+    expect(comments.undo()).toBe(true)
+
+    expect(store.getDocument(document.id).content).toBe('A {==cold==}{>>constructor<<} attic.')
+    expect(comments.threadOf(document.id, 'constructor')).toMatchObject(
+      open('cold', said('why cold?'))
+    )
   })
 
   it('takes back a reply while the thread says what it left it saying, in its project only', () => {

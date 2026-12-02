@@ -99,6 +99,19 @@ const TOKEN_PATTERN = /\{==|==\}\{>>([a-z0-9]{4,12})(?:(:) ?([\s\S]*?))?<<\}/g
 const CLOSE_PATTERN = /^==\}\{>>([a-z0-9]{4,12})(?:: ?[\s\S]*?)?<<\}/
 
 /**
+ * The thread a document's row holds under an id, if it holds one. An id read
+ * off the text, the clipboard or a tool's call is anybody's to write, and what
+ * a row inherits under one (`constructor`) is not a thread it holds.
+ *
+ * @param {Threads|null|undefined} threads
+ * @param {string} id
+ * @returns {CommentThread|undefined}
+ */
+export function threadIn(threads, id) {
+  return threads && Object.hasOwn(threads, id) ? threads[id] : undefined
+}
+
+/**
  * A fresh comment id: short, lower-case, and unlike a word, so it reads as a
  * handle in the markup and in a tool call.
  *
@@ -1166,7 +1179,9 @@ export function liftThreads(content, threads, now = Date.now()) {
     written = written.slice(0, run.close.from) + closeMarkup(run.id) + written.slice(run.close.to)
   }
   for (const run of legacy) {
-    if (!next[run.id]) next[run.id] = newThread(newPost('writer', run.comment, now), run.text)
+    if (!threadIn(next, run.id)) {
+      next[run.id] = newThread(newPost('writer', run.comment, now), run.text)
+    }
   }
   return { content: written, threads: settleThreads(written, next), lifted: legacy.length }
 }
@@ -1181,7 +1196,7 @@ export function liftThreads(content, threads, now = Date.now()) {
  */
 export function withThreadsOnly(content, threads) {
   if (!content.includes(OPEN_MARKUP)) return content
-  return withoutRuns(parseMarkup(content), run => !threads?.[run.id])
+  return withoutRuns(parseMarkup(content), run => !threadIn(threads, run.id))
 }
 
 /**
@@ -1294,7 +1309,7 @@ export function readableText(content, threads) {
   /** @type {Map<string, PlacedThread>} */
   const byId = new Map()
   for (const run of runs) {
-    const thread = threads?.[run.id]
+    const thread = threadIn(threads, run.id)
     if (!thread) continue
     const held = byId.get(run.id)
     if (held) held.end = Math.max(held.end, run.end)
@@ -1398,6 +1413,15 @@ export function commentRanges(doc) {
 }
 
 /**
+ * The most comment marks an undo takes off at once. Each is a step of its
+ * own, and a transaction keeps the document as it was before each, so the
+ * work grows with their square. A writer's undo brings back a handful. More
+ * than this is text written somewhere else, or one comment on more than a
+ * thousand paragraphs, which has a mark in each.
+ */
+export const STRAYS_MOST = 1000
+
+/**
  * A slice with the comment marks taken off that it may not keep: a paste
  * that would put a second marker of one thread in a document, or a marker
  * whose thread is in another.
@@ -1426,19 +1450,22 @@ export function keepComments(slice, keep) {
 }
 
 /**
- * The change that takes off a document the comment marks it may not keep,
- * their passages left, or null when it may keep them all. For words an undo
- * put back as they went: the marker of a comment deleted since comes back on
- * them, and its comment does not. Outside the undo history, as deleting the
- * comment was.
+ * The change that removes from a document the comment marks it may not keep,
+ * leaving their passages, or null when it may keep them all. For words an
+ * undo or a redo put back as they went: the marker of a comment deleted since
+ * comes back on them, and the comment does not. The change is outside the
+ * undo history, as deleting the comment was.
+ *
+ * Null as well where there are more than `STRAYS_MOST` to remove. Those stay
+ * until the document is next opened, which takes them out.
  *
  * @param {import('prosemirror-state').EditorState} state
  * @param {(id: string) => boolean} keep - Whether a comment's marker stays
  * @returns {import('prosemirror-state').Transaction|null}
  */
-export function keepingComments(state, keep) {
+export function removeStrayComments(state, keep) {
   const strays = commentRanges(state.doc).filter(range => !keep(range.id))
-  if (strays.length === 0) return null
+  if (strays.length === 0 || strays.length > STRAYS_MOST) return null
   const type = state.schema.marks.comment
   const tr = state.tr
   for (const { from, to, id } of strays) tr.removeMark(from, to, type.create({ id }))

@@ -714,6 +714,59 @@ describe('Editor', () => {
       await flushPromises()
     }
 
+    // An id is anybody's to write, on a web page or in a file, and the row's
+    // threads are a plain object: `constructor` is on every one.
+    describe('a marker whose id is the name of an inherited property', () => {
+      it('is pasted as its words alone, and the document goes on being saved', async () => {
+        const wrapper = await mountAttached('doc_2')
+        const view = wrapper.vm.$.setupState.view
+        select('doc_2', useEditor().stateOf('doc_2').doc.content.size - 1)
+
+        view.pasteHTML('<p>Some <mark data-comment-id="constructor">words</mark> here.</p>')
+        await flushPromises()
+
+        const editor = useEditor()
+        expect(marked('doc_2').map(({ id }) => id)).toEqual(['cabcd1'])
+        expect(editor.markdown('doc_2')).toBe(
+          'We had a {==cold==}{>>cabcd1<<} attic.Some words here.'
+        )
+        editor.flush('doc_2')
+        expect(mockUpdateDocument).toHaveBeenCalledWith('doc_2', {
+          content: 'We had a {==cold==}{>>cabcd1<<} attic.Some words here.',
+        })
+        wrapper.unmount()
+      })
+
+      it('is no comment where a sync brings it into the open document', async () => {
+        const wrapper = await mountAttached('doc_2')
+        const editor = useEditor()
+        const synced = 'We had a {==cold==}{>>cabcd1<<} attic, {==and==}{>>constructor<<} more.'
+
+        editor.takeStored('doc_2', synced, synced)
+        editor.dispatch('doc_2', editor.stateOf('doc_2').tr.insertText('!'))
+        await flushPromises()
+
+        expect(wrapper.find('.ProseMirror').text()).toBe('We had a cold attic, and more.!')
+        expect(wrapper.find('.ProseMirror').html()).toContain('title="reword"')
+        editor.flush('doc_2')
+        expect(mockUpdateDocument).toHaveBeenCalledWith('doc_2', { content: `${synced}!` })
+        wrapper.unmount()
+      })
+
+      it('is no comment in a document opened with it in its text', async () => {
+        mockDocuments.get('doc_2').content =
+          'We had a {==cold==}{>>cabcd1<<} attic, {==and==}{>>constructor<<} more.'
+        try {
+          const wrapper = await mountAttached('doc_2')
+          expect(wrapper.find('.ProseMirror').text()).toBe('We had a cold attic, and more.')
+          expect(wrapper.findAll('mark.comment').map(mark => mark.text())).toEqual(['cold'])
+          wrapper.unmount()
+        } finally {
+          mockDocuments.get('doc_2').content = 'We had a {==cold==}{>>cabcd1<<} attic.'
+        }
+      })
+    })
+
     it('offers to comment on selected text, and begins the comment in the Comments tab', async () => {
       const wrapper = await mountAttached('doc_1')
       wrapper.find('.ProseMirror').element.focus()

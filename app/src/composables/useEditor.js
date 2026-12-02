@@ -33,7 +33,7 @@ import {
   replaceContent as replaceIn,
 } from '@/editor/state.js'
 import { appendBlocks, parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
-import { keepingComments } from '@/editor/comments.js'
+import { commentsGone, removeStrayComments, threadIn } from '@/editor/comments.js'
 import { startPreview, endPreview as stopPreview } from '@/editor/streaming.js'
 import { useDocumentsStore } from '@/stores/documentsStore.js'
 
@@ -309,16 +309,25 @@ export function useEditor() {
     const entry = entries.get(id)
     if (entry?.kind !== 'document') return
     let next = entry.state.apply(tr)
-    // An undo puts words back as they went, a comment's marker with them:
-    // one deleted since is no comment, and comes back as its passage alone.
+    // An undo or a redo puts words back as they went, a comment's marker with
+    // them. Where the comment has been deleted since, the marker comes off and
+    // the words come back alone. Only a comment the step brought back is
+    // looked at: one with a marker in the text before the step is left alone.
     if (tr.docChanged && isHistoryTransaction(tr)) {
-      const threads = useDocumentsStore().getDocument(id)?.comments
-      const kept = keepingComments(next, commentId => !!threads?.[commentId])
-      if (kept) next = next.apply(kept)
+      const back = new Set(commentsGone(next.doc, entry.state.doc))
+      if (back.size > 0) {
+        const threads = useDocumentsStore().getDocument(id)?.comments
+        const kept = removeStrayComments(
+          next,
+          commentId => !back.has(commentId) || !!threadIn(threads, commentId)
+        )
+        if (kept) next = next.apply(kept)
+      }
     }
     entry.state = next
-    entry.view?.updateState(next)
+    // Marked before the view draws it, so a change the view fails to draw is still saved.
     if (tr.docChanged) markDirty(id, entry)
+    entry.view?.updateState(next)
   }
 
   /**

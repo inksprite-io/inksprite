@@ -438,6 +438,20 @@ describe('comments', () => {
       expect(threads(document.id).cabcd2.status).toBe('open')
     })
 
+    it('finds no comment under an id that is the name of an inherited property', async () => {
+      const document = text('Chapter 1', 'A {==cold==}{>>constructor<<} attic.', {
+        cabcd1: open('x', said('check')),
+      })
+      const call = { path: 'Chapter 1', id: 'constructor' }
+
+      const resolved = await executeResolveComment(call, context)
+      const replied = await executeReplyComment({ ...call, text: 'Done.' }, context)
+
+      expect(resolved.error).toMatch(/^No comment "constructor"/)
+      expect(replied.error).toMatch(/^No comment "constructor"/)
+      expect(Object.keys(threads(document.id))).toEqual(['cabcd1'])
+    })
+
     it('resolves a comment whose passage is gone, with no text to change', async () => {
       const document = text('Chapter 1', 'Nothing marked.', { cgone1: open('x', said('check')) })
       const edits = []
@@ -552,6 +566,24 @@ describe('comments', () => {
 
       expect(content(document.id)).not.toContain('cfake1')
       expect(content(document.id)).toContain('to the door.')
+    })
+
+    it('resolves nothing for a marker whose words it changes, where the id is the name of an inherited property', async () => {
+      const document = text(
+        'Chapter 1',
+        'A {==cold==}{>>constructor<<} attic, {==and==}{>>cabcd1<<} more.',
+        { cabcd1: open('and', said('check')) }
+      )
+
+      const result = await executeEditDocument(
+        { path: 'Chapter 1', old: 'A cold attic', new: 'An attic' },
+        context
+      )
+
+      expect(result.success).toBe(true)
+      expect(content(document.id)).toBe('An attic, {==and==}{>>cabcd1<<} more.')
+      expect(Object.keys(threads(document.id))).toEqual(['cabcd1'])
+      expect(threads(document.id).cabcd1.status).toBe('open')
     })
   })
 

@@ -5,6 +5,7 @@ import { createEditorState } from '@/editor/state.js'
 import {
   authorOf,
   suggesterOf,
+  threadIn,
   cleanComment,
   closeMarkup,
   commentAround,
@@ -19,7 +20,8 @@ import {
   editPlacesAroundComments,
   findComments,
   keepComments,
-  keepingComments,
+  removeStrayComments,
+  STRAYS_MOST,
   liftThreads,
   newCommentId,
   newPost,
@@ -742,12 +744,44 @@ describe('keepComments', () => {
   })
 })
 
-describe('keepingComments', () => {
+describe('threadIn', () => {
+  const threads = { cabcd1: thread('reword', 'cold') }
+
+  it('is the thread a row holds under an id, or nothing', () => {
+    expect(threadIn(threads, 'cabcd1')).toBe(threads.cabcd1)
+    expect(threadIn(threads, 'cabcd9')).toBeUndefined()
+    expect(threadIn(undefined, 'cabcd1')).toBeUndefined()
+    expect(threadIn(null, 'cabcd1')).toBeUndefined()
+  })
+
+  it('is nothing for an id that is the name of an inherited property', () => {
+    for (const id of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+      expect(threadIn(threads, id)).toBeUndefined()
+    }
+  })
+
+  // `constructor` is the one such name the markup's ids can spell.
+  const MARKED = 'A {==b==}{>>constructor<<} c {==d==}{>>cabcd1<<} e.'
+
+  it('reads a marker under such an id as no comment, when the text is opened and when it is read', () => {
+    expect(withThreadsOnly(MARKED, threads)).toBe('A b c {==d==}{>>cabcd1<<} e.')
+    expect(withThreadsOnly(MARKED, {})).toBe('A b c d e.')
+    expect(readableText(MARKED, threads).placed.map(placed => placed.id)).toEqual(['cabcd1'])
+  })
+
+  it('gives the old form under such an id a thread of its own', () => {
+    const { threads: lifted } = liftThreads('A {==b==}{>>constructor: why<<} c.', {}, 5)
+    expect(Object.hasOwn(lifted, 'constructor')).toBe(true)
+    expect(lifted.constructor.posts).toEqual([{ author: 'writer', text: 'why', created: 5 }])
+  })
+})
+
+describe('removeStrayComments', () => {
   it('takes off the marks a document may not keep and leaves their passages', () => {
     const state = createEditorState(
       'A {==b==}{>>cabcd1<<} c {==d==}{>>cabcd2<<}.\n\n- e {==f==}{>>cabcd2<<}'
     )
-    const tr = keepingComments(state, id => id === 'cabcd1')
+    const tr = removeStrayComments(state, id => id === 'cabcd1')
     expect(serializeMarkdown(tr.doc)).toBe('A {==b==}{>>cabcd1<<} c d.\n\n- e f')
     // As deleting the comment was: not a step for an undo to take back.
     expect(tr.getMeta('addToHistory')).toBe(false)
@@ -755,13 +789,23 @@ describe('keepingComments', () => {
 
   it('leaves another comment on the same words', () => {
     const state = createEditorState('A {=={==b==}{>>cabcd2<<} c==}{>>cabcd1<<}.')
-    const tr = keepingComments(state, id => id === 'cabcd1')
+    const tr = removeStrayComments(state, id => id === 'cabcd1')
     expect(serializeMarkdown(tr.doc)).toBe('A {==b c==}{>>cabcd1<<}.')
   })
 
+  it('leaves them all where there are more than an undo takes off at once', () => {
+    const marked = (/** @type {number} */ count) =>
+      Array.from({ length: count }, (_, i) => `{==w==}{>>c${String(i).padStart(5, '0')}<<}`).join(
+        ' '
+      )
+    const most = removeStrayComments(createEditorState(marked(STRAYS_MOST)), () => false)
+    expect(serializeMarkdown(most.doc)).toBe(Array(STRAYS_MOST).fill('w').join(' '))
+    expect(removeStrayComments(createEditorState(marked(STRAYS_MOST + 1)), () => false)).toBeNull()
+  })
+
   it('is nothing to do when every mark stays', () => {
-    expect(keepingComments(createEditorState(MD), () => true)).toBeNull()
-    expect(keepingComments(createEditorState('No comments.'), () => false)).toBeNull()
+    expect(removeStrayComments(createEditorState(MD), () => true)).toBeNull()
+    expect(removeStrayComments(createEditorState('No comments.'), () => false)).toBeNull()
   })
 })
 

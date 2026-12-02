@@ -206,7 +206,27 @@ describe('useEditor', () => {
       expect(editor.markdown('doc_1')).toBe('An cold attic.')
     })
 
-    it('leaves the step it took to be done again', () => {
+    it('puts the words back alone where the id is the name of an inherited property', () => {
+      mockGetDocument.mockReturnValue({ comments: { cabcd1: { status: 'open', posts: [] } } })
+      editor.open('doc_1', 'A {==cold==}{>>constructor<<} attic.')
+      cutWord()
+
+      run(undo)
+
+      expect(editor.markdown('doc_1')).toBe('A cold attic.')
+    })
+
+    it('leaves a marker the text had before the undo, thread or none', () => {
+      editor.open('doc_1', COMMENTED)
+      typeText(editor, 'doc_1', ' Dust.')
+      expect(editor.markdown('doc_1')).toBe(`${COMMENTED} Dust.`)
+
+      run(undo)
+
+      expect(editor.markdown('doc_1')).toBe(COMMENTED)
+    })
+
+    it('leaves the step the undo took back to be done again', () => {
       editor.open('doc_1', COMMENTED)
       cutWord()
       mockGetDocument.mockReturnValue({})
@@ -219,6 +239,20 @@ describe('useEditor', () => {
   })
 
   describe('the projection', () => {
+    it('reaches the store though the view fails to draw the change', () => {
+      editor.open('doc_1', 'One')
+      editor.attach('doc_1', {
+        updateState: () => {
+          throw new Error('The view could not draw it.')
+        },
+      })
+
+      expect(() => typeText(editor, 'doc_1', ' two')).toThrow('The view could not draw it.')
+      vi.advanceTimersByTime(PROJECTION_DELAY)
+
+      expect(mockUpdateDocument).toHaveBeenCalledWith('doc_1', { content: 'One two' })
+    })
+
     it('reaches the store after a pause in typing, once', () => {
       editor.open('doc_1', 'One')
       typeText(editor, 'doc_1', ' two')

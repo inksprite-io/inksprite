@@ -15,7 +15,7 @@
  * pair of passages found in the reader's text, and what was said on it.
  */
 
-import { passageInText, readableText } from '@/editor/comments.js'
+import { passageInText, readableText, threadIn } from '@/editor/comments.js'
 import { holdsSuggestions, readingOf, seenMarkdown } from '@/editor/suggestionText.js'
 import { parseMarkdown } from '@/editor/markdown.js'
 import { suggestionsIn } from '@/editor/suggestions.js'
@@ -234,7 +234,7 @@ export function suggestionsAsRead(stored, names, chatId = null) {
   const content = stored?.type === 'text' && !stored.plain ? stored.content || '' : ''
   if (!threads || !holdsSuggestions(content)) return none
   const doc = parseMarkdown(content)
-  const waiting = suggestionsIn(doc).filter(id => threads[id]?.suggestion)
+  const waiting = suggestionsIn(doc).filter(id => threadIn(threads, id)?.suggestion)
   if (waiting.length === 0) return none
 
   const own = ownSuggestions(threads, chatId).filter(id => waiting.includes(id))

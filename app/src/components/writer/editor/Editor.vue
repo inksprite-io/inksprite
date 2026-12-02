@@ -199,6 +199,7 @@ import {
   commentRanges,
   keepComments,
   newCommentId,
+  threadIn,
   withThreadsOnly,
 } from '@/editor/comments.js'
 import {
@@ -794,7 +795,9 @@ let titled = {
 const commentTitles = state => {
   const threads = currentDocument.value?.comments
   if (titled.doc === state.doc && titled.threads === threads) return titled.decorations
-  const ranges = threads ? commentRanges(state.doc).filter(range => threads[range.id]) : []
+  const ranges = threads
+    ? commentRanges(state.doc).filter(range => threadIn(threads, range.id))
+    : []
   const cuts = [...new Set(ranges.flatMap(range => [range.from, range.to]))].sort((a, b) => a - b)
   /** @type {Decoration[]} */
   const decorations = []
@@ -803,7 +806,7 @@ const commentTitles = state => {
     const over = ranges.filter(range => range.from <= from && range.to >= to)
     if (over.length === 0) continue
     const title = over
-      .map(range => titleOf(/** @type {CommentThread} */ (threads?.[range.id])))
+      .map(range => titleOf(/** @type {CommentThread} */ (threadIn(threads, range.id))))
       .join('\n\n―\n\n')
     decorations.push(Decoration.inline(from, to, { title }))
   }
@@ -1460,7 +1463,7 @@ onMounted(async () => {
       const here = new Set(commentRanges(editorView.state.doc).map(range => range.id))
       const kept = keepComments(
         slice,
-        commentId => !!threads?.[commentId] && (moving || !here.has(commentId))
+        commentId => !!threadIn(threads, commentId) && (moving || !here.has(commentId))
       )
       return mapHrefs(kept, href => documentLinks.pastedHref(href, props.documentId))
     },

@@ -90,6 +90,7 @@ import {
   plainPassage,
   quoteWithoutComments,
   rewriteAroundComments,
+  threadIn,
   threadState,
   withoutComment,
   withoutComments,
@@ -1615,9 +1616,11 @@ export async function documentLocator(storyId, chat) {
  */
 function resolving(api, documentId, ids) {
   const threads = api.threadsOf(documentId) || {}
-  return [...new Set(ids)]
-    .filter(id => threads[id] && threads[id].status !== 'resolved')
-    .map(id => ({ id, before: threads[id], after: { ...threads[id], status: 'resolved' } }))
+  return [...new Set(ids)].flatMap(id => {
+    const before = threadIn(threads, id)
+    if (!before || before.status === 'resolved') return []
+    return [{ id, before, after: { ...before, status: 'resolved' } }]
+  })
 }
 
 /**
@@ -1905,7 +1908,7 @@ export async function executeReplyComment(args, context) {
 
   const said = typeof args.text === 'string' ? args.text.trim() : ''
   if (!said) return { error: 'Give what you say as "text".' }
-  const thread = api.threadsOf(document.id)?.[args.id]
+  const thread = threadIn(api.threadsOf(document.id), args.id)
   if (!thread) return noComment(args)
 
   const after = { ...thread, posts: [...thread.posts, postBy(context, said)] }
@@ -1969,7 +1972,7 @@ export async function executeResolveComment(args, context) {
   if ('error' in target) return target
   const { document } = target
 
-  const thread = api.threadsOf(document.id)?.[args.id]
+  const thread = threadIn(api.threadsOf(document.id), args.id)
   if (!thread) return noComment(args)
   if (thread.suggestion) {
     return {
