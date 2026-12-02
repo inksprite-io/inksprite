@@ -19,7 +19,7 @@
             ? 'border-surface-300 dark:border-surface-600'
             : change
               ? 'border-green-500'
-              : 'border-yellow-500'
+              : 'border-comment'
         "
         data-comment-passage
       >

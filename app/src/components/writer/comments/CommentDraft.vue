@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-3" data-comment-draft>
     <!-- The passage, edged as the highlight it will have. -->
     <p
-      class="border-l-2 border-yellow-500 pl-2 text-xs text-surface-500 dark:text-surface-400 line-clamp-2 break-words"
+      class="border-l-2 border-comment pl-2 text-xs text-surface-500 dark:text-surface-400 line-clamp-2 break-words"
       data-comment-passage
     >
       {{ passage }}

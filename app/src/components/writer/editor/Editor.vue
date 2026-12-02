@@ -1587,8 +1587,8 @@ onBeforeUnmount(() => {
 
 /* A commented passage: marked in the text, with the comment on hover. */
 .ProseMirror mark.comment {
-  background-color: rgb(250 204 21 / 0.25);
-  border-bottom: 2px solid rgb(234 179 8);
+  background-color: color-mix(in srgb, var(--color-comment) 20%, transparent);
+  border-bottom: 2px solid var(--color-comment);
   border-radius: 0.15em;
   color: inherit;
   cursor: pointer;
@@ -1600,7 +1600,7 @@ onBeforeUnmount(() => {
   padding: 0;
 }
 .ProseMirror mark.comment:hover {
-  background-color: rgb(250 204 21 / 0.45);
+  background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
 }
 /* What the spelling checker found: a misspelling, and grammar. */
 .ProseMirror .spelling-error,
@@ -1810,7 +1810,7 @@ div.ProseMirror pre {
 /* The comment gone to last, from the comments list or the caret: drawn over
    its highlight, inside the mark. */
 .ProseMirror .comment-current {
-  background-color: rgb(250 204 21 / 0.45);
+  background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
   border-radius: 0.15em;
 }
 
