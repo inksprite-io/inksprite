@@ -14,8 +14,8 @@
   /* The chat's message box in the dark, a step lighter than the page as it
      was before the page lightened. */
   --color-surface-750: color-mix(in srgb, var(--p-surface-700), var(--p-surface-800));
-  /* A comment: the line under its passage in the text, tinted for its
-     highlight, and the edge of the passage in the Comments tab. */
+  /* A comment's colour: tinted for its passage's highlight in the text and
+     the line under it, and plain for the passage's edge in the Comments tab. */
   --color-comment: rgb(96 165 250);
 }
 
