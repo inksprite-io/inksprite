@@ -1587,12 +1587,12 @@ onBeforeUnmount(() => {
 
 /* A commented passage: marked in the text, with the comment on hover. */
 .ProseMirror mark.comment {
-  background-color: color-mix(in srgb, var(--color-comment) 20%, transparent);
-  border-bottom: 2px solid var(--color-comment);
+  background-color: color-mix(in srgb, var(--color-comment) 30%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
   border-radius: 0.15em;
   color: inherit;
   cursor: pointer;
-  padding: 0 0.05em;
+  padding: 0;
 }
 /* A comment inside another: the tints add up, and the edges are the outer's. */
 .ProseMirror mark.comment mark.comment {
@@ -1601,6 +1601,7 @@ onBeforeUnmount(() => {
 }
 .ProseMirror mark.comment:hover {
   background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
 }
 /* What the spelling checker found: a misspelling, and grammar. */
 .ProseMirror .spelling-error,
@@ -1811,6 +1812,7 @@ div.ProseMirror pre {
    its highlight, inside the mark. */
 .ProseMirror .comment-current {
   background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
   border-radius: 0.15em;
 }
 
