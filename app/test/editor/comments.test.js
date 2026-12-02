@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { parseMarkdown, serializeMarkdown, settleMarkdown } from '@/editor/markdown.js'
 import { schema } from '@/editor/schema.js'
+import { createEditorState } from '@/editor/state.js'
 import {
   authorOf,
   suggesterOf,
@@ -18,6 +19,7 @@ import {
   editPlacesAroundComments,
   findComments,
   keepComments,
+  keepingComments,
   liftThreads,
   newCommentId,
   newPost,
@@ -737,6 +739,29 @@ describe('keepComments', () => {
     expect(kept.openStart).toBe(slice.openStart)
     // Nothing to take off: the slice as it was.
     expect(keepComments(slice, () => true)).toBe(slice)
+  })
+})
+
+describe('keepingComments', () => {
+  it('takes off the marks a document may not keep and leaves their passages', () => {
+    const state = createEditorState(
+      'A {==b==}{>>cabcd1<<} c {==d==}{>>cabcd2<<}.\n\n- e {==f==}{>>cabcd2<<}'
+    )
+    const tr = keepingComments(state, id => id === 'cabcd1')
+    expect(serializeMarkdown(tr.doc)).toBe('A {==b==}{>>cabcd1<<} c d.\n\n- e f')
+    // As deleting the comment was: not a step for an undo to take back.
+    expect(tr.getMeta('addToHistory')).toBe(false)
+  })
+
+  it('leaves another comment on the same words', () => {
+    const state = createEditorState('A {=={==b==}{>>cabcd2<<} c==}{>>cabcd1<<}.')
+    const tr = keepingComments(state, id => id === 'cabcd1')
+    expect(serializeMarkdown(tr.doc)).toBe('A {==b c==}{>>cabcd1<<}.')
+  })
+
+  it('is nothing to do when every mark stays', () => {
+    expect(keepingComments(createEditorState(MD), () => true)).toBeNull()
+    expect(keepingComments(createEditorState('No comments.'), () => false)).toBeNull()
   })
 })
 

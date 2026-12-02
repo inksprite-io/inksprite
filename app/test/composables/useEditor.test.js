@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { computed } from 'vue'
+import { redo, undo } from 'prosemirror-history'
 import { useEditor, clearEditor, PROJECTION_DELAY } from '../../src/composables/useEditor'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
 
@@ -158,6 +159,62 @@ describe('useEditor', () => {
       editor.close('doc_1')
 
       expect(() => editor.dispatch('doc_1', tr)).not.toThrow()
+    })
+  })
+
+  describe('an undo and a comment deleted since', () => {
+    const COMMENTED = 'A {==cold==}{>>cabcd1<<} attic.'
+
+    /** Delete the commented word, as typing over it would. */
+    const cutWord = () => editor.dispatch('doc_1', editor.stateOf('doc_1').tr.delete(3, 7))
+    const run = command => command(editor.stateOf('doc_1'), tr => editor.dispatch('doc_1', tr))
+
+    it('puts the words back with their comment while it has a thread', () => {
+      mockGetDocument.mockReturnValue({ comments: { cabcd1: { status: 'open', posts: [] } } })
+      editor.open('doc_1', COMMENTED)
+      cutWord()
+      expect(editor.markdown('doc_1')).toBe('A  attic.')
+
+      run(undo)
+
+      expect(editor.markdown('doc_1')).toBe(COMMENTED)
+    })
+
+    it('puts the words back alone once the comment is deleted', () => {
+      mockGetDocument.mockReturnValue({ comments: { cabcd1: { status: 'open', posts: [] } } })
+      editor.open('doc_1', COMMENTED)
+      cutWord()
+      mockGetDocument.mockReturnValue({})
+
+      run(undo)
+
+      expect(editor.markdown('doc_1')).toBe('A cold attic.')
+    })
+
+    it('does the same for words a redo puts back', () => {
+      mockGetDocument.mockReturnValue({ comments: { cabcd1: { status: 'open', posts: [] } } })
+      editor.open('doc_1', 'An attic.')
+      const state = editor.stateOf('doc_1')
+      const word = state.schema.text('cold ', [state.schema.marks.comment.create({ id: 'cabcd1' })])
+      editor.dispatch('doc_1', state.tr.insert(4, word))
+      expect(editor.markdown('doc_1')).toBe('An {==cold ==}{>>cabcd1<<}attic.')
+      run(undo)
+      mockGetDocument.mockReturnValue({})
+
+      run(redo)
+
+      expect(editor.markdown('doc_1')).toBe('An cold attic.')
+    })
+
+    it('leaves the step it took to be done again', () => {
+      editor.open('doc_1', COMMENTED)
+      cutWord()
+      mockGetDocument.mockReturnValue({})
+      run(undo)
+
+      run(redo)
+
+      expect(editor.markdown('doc_1')).toBe('A  attic.')
     })
   })
 

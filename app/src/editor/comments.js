@@ -1426,6 +1426,26 @@ export function keepComments(slice, keep) {
 }
 
 /**
+ * The change that takes off a document the comment marks it may not keep,
+ * their passages left, or null when it may keep them all. For words an undo
+ * put back as they went: the marker of a comment deleted since comes back on
+ * them, and its comment does not. Outside the undo history, as deleting the
+ * comment was.
+ *
+ * @param {import('prosemirror-state').EditorState} state
+ * @param {(id: string) => boolean} keep - Whether a comment's marker stays
+ * @returns {import('prosemirror-state').Transaction|null}
+ */
+export function keepingComments(state, keep) {
+  const strays = commentRanges(state.doc).filter(range => !keep(range.id))
+  if (strays.length === 0) return null
+  const type = state.schema.marks.comment
+  const tr = state.tr
+  for (const { from, to, id } of strays) tr.removeMark(from, to, type.create({ id }))
+  return tr.setMeta('addToHistory', false)
+}
+
+/**
  * The comment the position is in, or against at either end: its id, and the
  * run of it in this textblock. Where comments overlap, the one on the fewest
  * words, the innermost, and of two as short the one that starts later.

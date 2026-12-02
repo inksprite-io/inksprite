@@ -25,6 +25,7 @@
  */
 
 import { shallowReactive } from 'vue'
+import { isHistoryTransaction } from 'prosemirror-history'
 import {
   createEditorState,
   appendContent as appendTo,
@@ -32,6 +33,7 @@ import {
   replaceContent as replaceIn,
 } from '@/editor/state.js'
 import { appendBlocks, parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
+import { keepingComments } from '@/editor/comments.js'
 import { startPreview, endPreview as stopPreview } from '@/editor/streaming.js'
 import { useDocumentsStore } from '@/stores/documentsStore.js'
 
@@ -306,7 +308,14 @@ export function useEditor() {
   const dispatch = (id, tr) => {
     const entry = entries.get(id)
     if (entry?.kind !== 'document') return
-    const next = entry.state.apply(tr)
+    let next = entry.state.apply(tr)
+    // An undo puts words back as they went, a comment's marker with them:
+    // one deleted since is no comment, and comes back as its passage alone.
+    if (tr.docChanged && isHistoryTransaction(tr)) {
+      const threads = useDocumentsStore().getDocument(id)?.comments
+      const kept = keepingComments(next, commentId => !!threads?.[commentId])
+      if (kept) next = next.apply(kept)
+    }
     entry.state = next
     entry.view?.updateState(next)
     if (tr.docChanged) markDirty(id, entry)
