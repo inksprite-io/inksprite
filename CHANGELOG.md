@@ -6,6 +6,25 @@ published, not with each change. The release workflow puts the section
 for its tag at the top of the release's notes.
 -->
 
+## v0.1.0-dev.35
+
+Comments are highlighted in blue, and undo no longer brings back the
+highlight of a comment you deleted.
+
+- A comment's passage is highlighted in blue. It was yellow.
+- When undo puts back words whose comment you've deleted, they come back
+  without its highlight. They used to come back highlighted, with no
+  comment behind the highlight.
+
+Security:
+
+- Text copied from a web page could carry a comment marker that inksprite
+  took for one of the document's own comments. Once it was pasted, the
+  document stopped being saved, and what you typed from then on was lost
+  when you closed it. At worst the document wouldn't open again. Such a
+  marker is pasted as its words alone now, and a document that holds one
+  opens.
+
 ## v0.1.0-dev.34
 
 Diagrams in documents and chats, a document's contents under the outline,
