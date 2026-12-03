@@ -11,6 +11,7 @@
  */
 
 import { Slice } from 'prosemirror-model'
+import { withShownOnly } from './comments.js'
 import { parseMarkdown, serializeMarkdown } from './markdown.js'
 
 /**
@@ -21,14 +22,19 @@ import { parseMarkdown, serializeMarkdown } from './markdown.js'
 /**
  * The selection as markdown, as Copy as Markdown puts it on the clipboard.
  * What markdown can't hold alone, such as a few cells of a table, is its text.
+ * A comment that shows nothing, a resolved one, is left out of it: its
+ * marker would be markup nobody saw selected.
  *
  * @param {EditorState} state
+ * @param {(id: string) => boolean} [shown] - Whether a comment shows on its passage
  * @returns {string}
  */
-export function selectionMarkdown(state) {
+export function selectionMarkdown(state, shown = () => true) {
   const { from, to } = state.selection
   const doc = state.schema.topNodeType.createAndFill(null, state.selection.content().content)
-  return doc ? serializeMarkdown(doc).trim() : state.doc.textBetween(from, to, '\n\n')
+  return doc
+    ? withShownOnly(serializeMarkdown(doc), shown).trim()
+    : state.doc.textBetween(from, to, '\n\n')
 }
 
 /**

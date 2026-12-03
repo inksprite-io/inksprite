@@ -638,8 +638,9 @@ export function commentsIn({ document, read, doc, threads, docId, tabId }) {
     changed += across.changed
     let { status: now } = thread
     if (status !== thread.google?.status && status !== now) {
-      if (status === 'resolved') transform.removeMark(0, doc.content.size, mark.create({ id }))
-      else if (!placed.has(id)) putOn(id, comment)
+      // Resolved in the Doc, it keeps its marker here as one resolved here
+      // does; reopened there, it has it still, unless its words have gone.
+      if (status === 'open' && !placed.has(id)) putOn(id, comment)
       now = status
       changed++
     }
@@ -651,11 +652,10 @@ export function commentsIn({ document, read, doc, threads, docId, tabId }) {
     }
   }
 
-  // Gone from the Doc, as only its author can take it: resolved here. A
-  // suggestion's thread is `drive/suggestions`'.
+  // Gone from the Doc, as only its author can take it: resolved here, on
+  // its passage still. A suggestion's thread is `drive/suggestions`'.
   for (const [id, thread] of Object.entries(next)) {
     if (thread.google?.doc !== docId || thread.suggestion || there.has(thread.google.id)) continue
-    transform.removeMark(0, doc.content.size, mark.create({ id }))
     const { google: _google, ...rest } = thread
     next[id] = { ...rest, status: 'resolved' }
     if (thread.status !== 'resolved') changed++

@@ -8,7 +8,7 @@ import { writeDoc } from '@/drive/write.js'
 import { DriveError, NotGrantedError, StaleRevisionError } from '@/drive/errors.js'
 import { parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
 import { pictureHref } from '@/utils/pictures.js'
-import { commentRanges, withoutComment } from '@/editor/comments.js'
+import { commentRanges } from '@/editor/comments.js'
 import {
   acceptSuggestion,
   changeOf,
@@ -667,7 +667,8 @@ describe('syncDoc, comments both ways', () => {
       mine,
       threads: { cmta01: writers('Which ferry?'), cmta02: writers('Check the time.') },
     })
-    // Resolved in Docs: cmta01. Resolved here: cmta02, its mark taken off.
+    // Resolved in Docs: cmta01. Resolved here: cmta02. Each keeps its marker
+    // on its words here, for opening it again to have nothing to look for.
     state.doc = applyBatch(state.doc, [
       {
         addCommentReply: {
@@ -678,11 +679,12 @@ describe('syncDoc, comments both ways', () => {
     ]).document
     const synced = await sync({
       base: { ...baseOf(state.doc), ...made.base },
-      mine: 'The {==ferry==}{>>cmta01<<} left at six.\n\nIt rained.',
+      mine,
       threads: { ...made.threads, cmta02: { ...made.threads.cmta02, status: 'resolved' } },
     })
-    expect(serializeMarkdown(synced.doc)).toBe(as('The ferry left at six.\n\nIt rained.'))
+    expect(serializeMarkdown(synced.doc)).toBe(as(mine))
     expect(synced.threads.cmta01.status).toBe('resolved')
+    expect(synced.threads.cmta02.status).toBe('resolved')
     expect(Object.values(threadsIn(state.doc)).map(each => each.status)).toEqual([
       'RESOLVED',
       'RESOLVED',
@@ -2369,7 +2371,6 @@ describe('syncDoc, comments at random on both sides, sync after sync', { timeout
       } else if (act < 0.6 && ids.length) {
         const id = pick(ids)
         if (mine.includes(`{>>${id}<<}`)) {
-          mine = withoutComment(mine, id)
           threads = { ...threads, [id]: { ...threads[id], status: 'resolved' } }
         }
       }
@@ -2414,7 +2415,6 @@ describe('syncDoc, comments at random on both sides, sync after sync', { timeout
           expect(thread.status, `${said}: ${id} open`).toBe('open')
         } else if (thread) {
           expect(thread.status, `${said}: ${id} resolved`).toBe('resolved')
-          expect(placed.has(id), `${said}: ${id} off its words`).toBe(false)
         }
         if (thread)
           expect(

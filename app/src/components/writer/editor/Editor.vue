@@ -4,6 +4,7 @@
   <div
     ref="root"
     class="h-full w-full flex flex-col items-center min-w-0"
+    :data-editor="scope"
     :style="{ paddingBottom: barShown && covered ? `${covered}px` : undefined }"
     @keydown.esc="finding && ($event.stopPropagation(), closeFind())"
   >
@@ -138,6 +139,7 @@
     </div>
     <EditorMenu
       ref="editorMenu"
+      :shown-comment="shownComment"
       @add-word="spelling.addWord"
       @add-to-project="spelling.addProjectWord"
       @ignore="spelling.ignore"
@@ -163,11 +165,16 @@
       data-picture-input
       @change="insertChosen"
     />
+    <!-- The resolved comments' passages, drawn as no comment (`resolvedStyle`). -->
+    <component :is="'style'" v-if="resolvedStyle" data-resolved-comments>{{
+      resolvedStyle
+    }}</component>
   </div>
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, nextTick, computed, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, nextTick, computed, ref, useId, watch } from 'vue'
+import { DOMSerializer } from 'prosemirror-model'
 import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
 import { NodeSelection, Plugin, TextSelection } from 'prosemirror-state'
 import 'prosemirror-view/style/prosemirror.css'
@@ -199,6 +206,8 @@ import {
   commentRanges,
   dropMoves,
   keepMarkers,
+  resolvedIds,
+  shownIn,
   newCommentId,
   threadIn,
   withThreadsOnly,
@@ -316,6 +325,56 @@ const commentPopover = ref(null)
 
 /** What the comments do, on the document's row: see useComments. */
 const comments = useComments(props.storyId)
+
+/** This editor among any others on the page, for the styles that are its document's alone. */
+const scope = useId()
+
+/**
+ * Whether a comment shows on its passage: it has a thread, and is not
+ * resolved. A resolved comment's marker is in the text still, where the
+ * caret, the pointer and the menus find nothing.
+ *
+ * @param {string} id
+ * @returns {boolean}
+ */
+const shownComment = id => shownIn(currentDocument.value?.comments)(id)
+
+/**
+ * The style that draws a resolved comment's passage as no comment. Its
+ * marker stays in the text, so that opening it again has nothing to look
+ * for, and whether it shows is its thread's to say: so it is unstyled from
+ * here, by its id, and resolving changes nothing in the document. The line
+ * under the passage keeps its width, so no word moves.
+ */
+const resolvedStyle = computed(() => {
+  const ids = resolvedIds(currentDocument.value?.comments)
+  if (ids.length === 0) return ''
+  const marks = ids.map(
+    id => `[data-editor="${scope}"] .ProseMirror mark.comment[data-comment-id="${id}"]`
+  )
+  return `${marks.join(',')}{background-color:transparent!important;border-bottom-color:transparent!important;cursor:inherit!important}`
+})
+
+/**
+ * What a copy puts on the clipboard: the document's own HTML, but for the
+ * mark of a comment that shows nothing, a resolved one, which is written as
+ * a span. Pasted here it is the comment's marker still, so a cut and paste
+ * moves it with its words; pasted anywhere else it is nothing, where a
+ * `mark` would highlight words that showed no comment.
+ *
+ * @param {import('prosemirror-model').Schema} schema
+ * @returns {DOMSerializer}
+ */
+const clipboardFor = schema => {
+  const own = DOMSerializer.fromSchema(schema)
+  return new DOMSerializer(own.nodes, {
+    ...own.marks,
+    comment: (mark, inline) =>
+      shownComment(mark.attrs.id)
+        ? own.marks.comment(mark, inline)
+        : ['span', { 'data-comment-id': mark.attrs.id }, 0],
+  })
+}
 const people = usePeople(() => props.storyId)
 
 /** The thread of the comment showing, as the row has it now. */
@@ -376,7 +435,7 @@ const focusMode = useFocusMode()
 const pickComment = id => {
   if (!view) return false
   const ranges = commentRanges(view.state.doc).filter(range => range.id === id)
-  if (ranges.length === 0 || !comments.threadOf(props.documentId, id)) return false
+  if (ranges.length === 0 || !shownComment(id)) return false
   // On the desktop the thread is answered in the Comments tab.
   if (!isMobile.value) {
     askReply(props.documentId, id)
@@ -511,15 +570,12 @@ const showComment = (editorView, prevState) => {
     return
   }
   const { selection } = state
+  // A marker with no thread, or a resolved comment's, is no comment: there
+  // is nothing to show.
   const around =
     selection.empty && editorView.hasFocus() && !typing && !linkAround(selection.$from)
-      ? commentAround(selection.$from)
+      ? commentAround(selection.$from, shownComment)
       : null
-  // A marker with no thread is no comment: there is nothing to show.
-  if (around && !comments.threadOf(props.documentId, around.id)) {
-    commentPopover.value = null
-    return
-  }
   commentPopover.value = around
     ? { ...around, editing: false, ...below(editorView, selection.head, around.from) }
     : null
@@ -558,7 +614,7 @@ const followCaret = (editorView, prevState) => {
  * @returns {string|null}
  */
 const cardAt = $pos => {
-  const id = commentAround($pos)?.id ?? suggestionAround($pos)
+  const id = commentAround($pos, shownComment)?.id ?? suggestionAround($pos)
   return id && comments.threadOf(props.documentId, id) ? id : null
 }
 
@@ -801,9 +857,8 @@ let titled = {
 const commentTitles = state => {
   const threads = currentDocument.value?.comments
   if (titled.doc === state.doc && titled.threads === threads) return titled.decorations
-  const ranges = threads
-    ? commentRanges(state.doc).filter(range => threadIn(threads, range.id))
-    : []
+  const shown = shownIn(threads)
+  const ranges = threads ? commentRanges(state.doc).filter(range => shown(range.id)) : []
   const cuts = [...new Set(ranges.flatMap(range => [range.from, range.to]))].sort((a, b) => a - b)
   /** @type {Decoration[]} */
   const decorations = []
@@ -1423,6 +1478,7 @@ onMounted(async () => {
   )
   view = new EditorView(page.value, {
     state,
+    clipboardSerializer: clipboardFor(state.schema),
     plugins: [
       links({
         edit: editLink,
@@ -1458,11 +1514,12 @@ onMounted(async () => {
     // document's and its passage is not here already: a cut and paste moves
     // it, and a copy, or text from another document, comes as words alone.
     // A drag that moves its passage moves it too, a move by the key held as
-    // it is dropped (`dropping`, noted as the drop comes in below). A
-    // comment resolved since it was copied, or a suggestion settled, stays
-    // as it is: its marker is not kept. A suggestion's marks are kept or
-    // taken off by the same rule. Taken off, they leave both its halves as
-    // plain words: what it would take out, then what it would put in.
+    // it is dropped (`dropping`, noted as the drop comes in below). Open or
+    // resolved: a resolved comment's marker goes where its words go. A
+    // suggestion's marks are kept or taken off by the same rule, while it is
+    // open: one settled since it was copied stays settled. Taken off, they
+    // leave both its halves as plain words: what it would take out, then
+    // what it would put in.
     //
     // A link goes on the clipboard as a path from the top of the project, and
     // comes off it written from the document it is pasted into, which may be
@@ -1476,7 +1533,10 @@ onMounted(async () => {
       const here = new Set([...commentRanges(doc), ...suggestionRanges(doc)].map(({ id }) => id))
       const kept = keepMarkers(slice, (markerId, suggestion) => {
         const thread = threadIn(threads, markerId)
-        const its = thread?.status === 'open' && !!thread.suggestion === suggestion
+        const its =
+          !!thread &&
+          !!thread.suggestion === suggestion &&
+          (!suggestion || thread.status === 'open')
         return its && (moving || !here.has(markerId))
       })
       return mapHrefs(kept, href => documentLinks.pastedHref(href, props.documentId))
@@ -1535,7 +1595,7 @@ onMounted(async () => {
       const mod = event.metaKey || event.ctrlKey
       if (!mod || !event.shiftKey || event.key.toLowerCase() !== 'm') return false
       const { selection } = editorView.state
-      const around = selection.empty ? commentAround(selection.$from) : null
+      const around = selection.empty ? commentAround(selection.$from, shownComment) : null
       const opened = around ? pickComment(around.id) : commentOn(selection.from, selection.to)
       if (opened) event.preventDefault()
       return opened

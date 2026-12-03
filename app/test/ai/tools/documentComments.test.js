@@ -414,7 +414,7 @@ describe('comments', () => {
   })
 
   describe('resolve_comment', () => {
-    it('takes the marker off, leaves the passage, and keeps the thread resolved', async () => {
+    it('resolves the thread and leaves the text as it is, marker and all', async () => {
       const document = chapter()
       const edits = []
 
@@ -425,17 +425,27 @@ describe('comments', () => {
 
       expect(result.success).toBe(true)
       expect(result.resolved).toBe('cabcd2')
-      expect(content(document.id)).toContain('She walked to the door.')
-      expect(content(document.id)).toContain('{==cold and narrow==}{>>cabcd1<<}')
+      // Its marker stays on its words, for the writer to open it again there.
+      expect(content(document.id)).toBe(CHAPTER)
       expect(threads(document.id).cabcd2.status).toBe('resolved')
       expect(threads(document.id).cabcd2.posts).toEqual([said('too slow?')])
+      expect(threads(document.id).cabcd1.status).toBe('open')
 
-      // Recorded as an ordinary edit, so it can be undone and made again.
+      // Recorded as a change to the comment alone, which can be taken back.
       expect(edits).toHaveLength(1)
-      expect(edits[0]).toMatchObject({ tool: 'edit_document' })
+      expect(edits[0]).toMatchObject({ tool: 'resolve_comment', old: '', new: '' })
       expect(useDocuments(STORY).revertEdit(edits[0])).toBe(true)
       expect(content(document.id)).toBe(CHAPTER)
       expect(threads(document.id).cabcd2.status).toBe('open')
+    })
+
+    it('is no longer among the comments a read lists, its marker out of what is read', async () => {
+      chapter()
+      await executeResolveComment({ path: 'Chapter 1', id: 'cabcd2' }, context)
+
+      const listed = await executeListComments({ path: 'Chapter 1' }, context)
+
+      expect(listed.comments.map(comment => comment.id)).toEqual(['cabcd1'])
     })
 
     it('finds no comment under an id that is the name of an inherited property', async () => {
@@ -489,7 +499,7 @@ describe('comments', () => {
       expect(result.error).toContain('list_comments')
     })
 
-    it('proposes the change when the chat asks the writer first', async () => {
+    it('resolves at once in a chat that asks the writer first, there being no text to change', async () => {
       const document = chapter()
       const edits = []
 
@@ -498,13 +508,10 @@ describe('comments', () => {
         { ...context, propose: true, edits }
       )
 
-      expect(result.proposed).toBe(true)
+      expect(result.proposed).toBeUndefined()
       expect(content(document.id)).toBe(CHAPTER)
-      expect(edits[0]).toMatchObject({ tool: 'edit_document', status: 'proposed' })
-
-      await applyProposal(STORY, edits[0])
-      expect(content(document.id)).toContain('We had a cold and narrow attic.')
       expect(threads(document.id).cabcd1.status).toBe('resolved')
+      expect(edits[0]).toMatchObject({ tool: 'resolve_comment', old: '', new: '' })
     })
   })
 

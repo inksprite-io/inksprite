@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { FORMAT, TEXT_FORMAT, HELD_FORMAT, formatOf } from '@/cloud/format.js'
+import {
+  FORMAT,
+  TEXT_FORMAT,
+  HELD_FORMAT,
+  RESOLVED_FORMAT,
+  formatOf,
+  keepsResolved,
+} from '@/cloud/format.js'
 import { schema } from '@/editor/schema.js'
 
 /**
@@ -80,6 +87,39 @@ describe('the format synced records carry', () => {
     ).toBe(TEXT_FORMAT)
     expect(formatOf('documents', null)).toBe(1)
     expect(formatOf('chats', { id: 'chat_1' })).toBe(1)
-    expect(Math.max(TEXT_FORMAT, HELD_FORMAT)).toBe(FORMAT)
+    expect(Math.max(TEXT_FORMAT, HELD_FORMAT, RESOLVED_FORMAT)).toBe(FORMAT)
+  })
+
+  // An app from before takes a marker in the text for an open comment, and
+  // opens it again as it saves: so a text that keeps a resolved comment's
+  // marker is one it is kept from, and no other.
+  it("is the one a resolved comment's marker came with, for a text that keeps one", () => {
+    const post = { author: 'writer', text: 'reword this', created: 1 }
+    const thread = (/** @type {string} */ status) => ({ status, quote: 'cold', posts: [post] })
+    const text = (/** @type {string} */ content, /** @type {any} */ comments) => ({
+      type: 'text',
+      content,
+      comments,
+    })
+    const marked = 'A {==cold==}{>>cabcd1<<} attic.'
+
+    expect(formatOf('documents', text(marked, { cabcd1: thread('resolved') }))).toBe(
+      RESOLVED_FORMAT
+    )
+    // Open on its words, or resolved with its marker gone, as before the change.
+    expect(formatOf('documents', text(marked, { cabcd1: thread('open') }))).toBe(1)
+    expect(formatOf('documents', text('A cold attic.', { cabcd1: thread('resolved') }))).toBe(1)
+    expect(formatOf('documents', text(marked, undefined))).toBe(1)
+    // A settled suggestion keeps no marker, whatever its id closes in the text.
+    const settled = { ...thread('resolved'), suggestion: { text: 'warm', settled: 'accepted' } }
+    expect(formatOf('documents', text(marked, { cabcd1: settled }))).toBe(1)
+    // What only a row from outside holds is read as it is, and never thrown on.
+    for (const comments of [null, 'threads', [thread('resolved')], { cabcd1: null }]) {
+      expect(keepsResolved(text(marked, comments))).toBe(false)
+    }
+    expect(
+      keepsResolved({ type: 'text', content: null, comments: { cabcd1: thread('resolved') } })
+    ).toBe(false)
+    expect(keepsResolved(null)).toBe(false)
   })
 })

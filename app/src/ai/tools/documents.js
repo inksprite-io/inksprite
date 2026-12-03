@@ -86,13 +86,11 @@ import {
   newCommentId,
   newPost,
   newThread,
-  placedIds,
   plainPassage,
   quoteWithoutComments,
   rewriteAroundComments,
   threadIn,
   threadState,
-  withoutComment,
   withoutComments,
 } from '@/editor/comments.js'
 import { parseMarkdown, serializeMarkdown, appendBlocks } from '@/editor/markdown.js'
@@ -1987,47 +1985,20 @@ export async function executeResolveComment(args, context) {
   }
 
   // Resolved already, by an edit of its words or a call before: done.
-  const stored = api.currentContent(document.id)
-  const placed = placedIds(stored).has(args.id)
-  if (thread.status === 'resolved' && !placed) return { ...done, already: true }
+  if (comments.length === 0) return { ...done, already: true }
 
-  // Stale, its passage gone: there is no text to change, only the thread.
-  if (!placed) {
-    api.changeThreads(document.id, comments, false)
-    record(context, {
-      documentId: document.id,
-      path: pathOf(api, document),
-      tool: 'resolve_comment',
-      old: '',
-      new: '',
-      comments,
-    })
-    return done
-  }
-
-  const pair = diffEdit(stored, withoutComment(stored, args.id))
-  if (!pair) return noComment(args)
-  if (context.propose) {
-    return propose(context, {
-      documentId: document.id,
-      path: pathOf(api, document),
-      tool: 'edit_document',
-      ...pair,
-      comments,
-    })
-  }
-
-  recording(
-    context,
-    api,
-    document,
-    'edit_document',
-    () => {
-      api.changeThreads(document.id, comments, false)
-      api.replaceText(document.id, pair.old, pair.new)
-    },
-    comments
-  )
+  // Only the thread changes: its marker stays on its passage, undrawn, so
+  // that the writer opening it again finds it where it was. So there is no
+  // change to the text to propose, in a chat that asks first either.
+  api.changeThreads(document.id, comments, false)
+  record(context, {
+    documentId: document.id,
+    path: pathOf(api, document),
+    tool: 'resolve_comment',
+    old: '',
+    new: '',
+    comments,
+  })
   return done
 }
 

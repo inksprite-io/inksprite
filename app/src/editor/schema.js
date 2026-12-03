@@ -282,6 +282,12 @@ const comment = {
       tag: 'mark[data-comment-id]',
       getAttrs: dom => ({ id: /** @type {HTMLElement} */ (dom).getAttribute('data-comment-id') }),
     },
+    // As a copy writes a comment that shows nothing, a resolved one: a span,
+    // which is nothing to whatever else it is pasted into.
+    {
+      tag: 'span[data-comment-id]',
+      getAttrs: dom => ({ id: /** @type {HTMLElement} */ (dom).getAttribute('data-comment-id') }),
+    },
   ],
   toDOM(mark) {
     return ['mark', { class: 'comment', 'data-comment-id': mark.attrs.id }, 0]

@@ -1061,17 +1061,29 @@ export function placedIds(content) {
 }
 
 /**
+ * Whether a thread is a comment that has been resolved. Its marker stays on
+ * its passage while its words are there, and says only where it is: the
+ * thread says whether it is open. A suggestion that has been settled is not
+ * one: its marks are gone with it.
+ *
+ * @param {CommentThread|null|undefined} thread
+ * @returns {boolean}
+ */
+export const isResolved = thread => !!thread && !thread.suggestion && thread.status === 'resolved'
+
+/**
  * How a thread stands: open on its passage, stale with its passage gone, or
- * resolved. A marker in the text makes it open whatever it says, which is how
- * undoing a resolve opens it again.
+ * resolved. A resolved comment is resolved with its marker in the text or
+ * without. A suggestion's marks in the text make it open whatever its thread
+ * says, which is how undoing an accept opens it again.
  *
  * @param {CommentThread} thread
  * @param {boolean} placed - Whether its id is in the text
  * @returns {'open'|'stale'|'resolved'}
  */
 export function threadState(thread, placed) {
-  if (placed) return 'open'
-  return thread.status === 'resolved' ? 'resolved' : 'stale'
+  if (thread.status === 'resolved' && !(placed && thread.suggestion)) return 'resolved'
+  return placed ? 'open' : 'stale'
 }
 
 /**
@@ -1109,12 +1121,12 @@ const suggestionPlaced = (content, id) =>
   content.includes(`++}{>>${id}<<}`) || content.includes(`--}{>>${id}<<}`)
 
 /**
- * Threads brought up to date with the text: each placed one open, with its
- * passage and the words around it as they read now, so that a thread whose
- * passage goes later still knows what it was on and where. A suggestion's
- * thread is open while its marks are in the text, as a comment's is, which
- * is how undoing an accept opens it again. The same object back when nothing
- * changed, so a save that touched no comment writes none.
+ * Threads brought up to date with the text: each placed comment with its
+ * passage and the words around it as they read now, open or resolved as it
+ * was, so that one whose passage goes later still knows what it was on and
+ * where. A suggestion's thread is open while its marks are in the text,
+ * which is how undoing an accept opens it again. The same object back when
+ * nothing changed, so a save that touched no comment writes none.
  *
  * @param {string|null|undefined} content
  * @param {Threads|undefined} threads
@@ -1153,7 +1165,6 @@ export function settleThreads(content, threads) {
     const end = Math.max(...placed.map(run => run.end))
     const { before, after } = wordsAround(text, placed[0].start, end)
     if (
-      thread.status === 'open' &&
       thread.quote === quote &&
       (thread.before || '') === before &&
       (thread.after || '') === after
@@ -1161,7 +1172,7 @@ export function settleThreads(content, threads) {
       next[id] = thread
       continue
     }
-    next[id] = { ...thread, status: 'open', quote, before, after }
+    next[id] = { ...thread, quote, before, after }
     changed = true
   }
   return changed ? next : threads
@@ -1210,10 +1221,48 @@ export function withThreadsOnly(content, threads) {
 }
 
 /**
+ * Whether an id is a comment shown on its passage, by a document's threads:
+ * it has a thread, and is not resolved. A resolved comment's marker is in
+ * the text and shows nothing, and a marker with no thread is no comment.
+ *
+ * @param {Threads|undefined} threads
+ * @returns {(id: string) => boolean}
+ */
+export const shownIn = threads => id => {
+  const thread = threadIn(threads, id)
+  return !!thread && !isResolved(thread)
+}
+
+/**
+ * The ids of a document's resolved comments that a marker can carry: those
+ * of an id's shape, which are all the app makes.
+ *
+ * @param {Threads|undefined} threads
+ * @returns {string[]}
+ */
+export function resolvedIds(threads) {
+  if (!threads) return []
+  return Object.keys(threads).filter(id => ID_SHAPE.test(id) && isResolved(threadIn(threads, id)))
+}
+
+/**
+ * Markdown with only the markers that show as comments left in (`shownIn`),
+ * the others' passages left: for text that is only shown, a version's, or
+ * copied out as Markdown.
+ *
+ * @param {string} content
+ * @param {(id: string) => boolean} shown
+ * @returns {string}
+ */
+export function withShownOnly(content, shown) {
+  if (!content.includes(OPEN_MARKUP)) return content
+  return withoutRuns(parseMarkup(content), run => !shown(run.id))
+}
+
+/**
  * How many of a document's comments are open: on their passages, or stale
- * with their passages gone, and not resolved. Saving the text keeps a
- * placed thread open (`settleThreads`), so the row says it without the text.
- * A suggestion's thread is not a comment's.
+ * with their passages gone, and not resolved. The row says it without the
+ * text. A suggestion's thread is not a comment's.
  *
  * @param {Threads|undefined} threads
  * @returns {number}
@@ -1242,16 +1291,12 @@ export function sameThread(a, b) {
 
 /**
  * Markdown with a thread's marker put back on its passage, for a resolved
- * thread opened again: where its quote is once, or once among several with
- * the words that were around it, over other comments or not. Null when that
- * place cannot be told: the words are gone, or are there more than once
- * with nothing to choose between them. Within one paragraph only, as the
- * markup is.
- *
- * With `ownPlace`, only where the words around it are those the thread
- * kept, as `settleThreads` would keep them there, even when its quote is
- * there just once: for a comment that an undo puts back, which goes to its
- * own place or to none.
+ * comment opened again whose marker is not in the text: one resolved before
+ * 3 Dec 2026, when resolving took the marker off. Where its quote is once,
+ * or once among several with the words that were around it, over other
+ * comments or not. Null when that place cannot be told: the words are gone,
+ * or are there more than once with nothing to choose between them. Within
+ * one paragraph only, as the markup is.
  *
  * Null as well for an id that is not an id's shape, which only a row from
  * outside the app can hold: it would be written into the text as it is.
@@ -1259,10 +1304,9 @@ export function sameThread(a, b) {
  * @param {string} content
  * @param {string} id
  * @param {CommentThread} thread
- * @param {boolean} [ownPlace]
  * @returns {string|null}
  */
-export function placeThread(content, id, thread, ownPlace = false) {
+export function placeThread(content, id, thread) {
   const quote = typeof thread.quote === 'string' ? thread.quote : ''
   if (!ID_SHAPE.test(id) || !quote.trim() || quote.includes('\n')) return null
   const { text } = parseMarkup(content)
@@ -1271,13 +1315,9 @@ export function placeThread(content, id, thread, ownPlace = false) {
   /** @type {number[]} */
   const spots = []
   for (let at = text.indexOf(quote); at !== -1; at = text.indexOf(quote, at + 1)) spots.push(at)
-  const kept = (/** @type {number} */ at) => {
-    const around = wordsAround(text, at, at + quote.length)
-    return around.before === before && around.after === after
-  }
   const fits = (/** @type {number} */ at) =>
     text.slice(0, at).endsWith(before) && text.slice(at + quote.length).startsWith(after)
-  const chosen = ownPlace ? spots.filter(kept) : spots.length === 1 ? spots : spots.filter(fits)
+  const chosen = spots.length === 1 ? spots : spots.filter(fits)
   if (chosen.length !== 1) return null
   return commentOn(content, chosen[0], chosen[0] + quote.length, id)
 }
@@ -1315,8 +1355,8 @@ export function commentOn(content, start, end, id) {
 
 /**
  * Markdown as the model reads it, without the comments' markup, and each
- * thread its text places, in the order their passages start. A marker with
- * no thread is only taken out.
+ * open thread its text places, in the order their passages start. A marker
+ * with no thread, or a resolved comment's, is only taken out.
  *
  * @param {string|null|undefined} content
  * @param {Threads|undefined} threads
@@ -1328,7 +1368,7 @@ export function readableText(content, threads) {
   const byId = new Map()
   for (const run of runs) {
     const thread = threadIn(threads, run.id)
-    if (!thread) continue
+    if (!thread || isResolved(thread)) continue
     const held = byId.get(run.id)
     if (held) held.end = Math.max(held.end, run.end)
     else byId.set(run.id, { id: run.id, thread, start: run.start, end: run.end })
@@ -1516,12 +1556,15 @@ export function removeStrayComments(state, keep) {
 /**
  * The comment the position is in, or against at either end: its id, and the
  * run of it in this textblock. Where comments overlap, the one on the fewest
- * words, the innermost, and of two as short the one that starts later.
+ * words, the innermost, and of two as short the one that starts later. Only
+ * among those `shown` says are shown, where it is given: a resolved
+ * comment's marker is in the text and is nothing to be in.
  *
  * @param {ResolvedPos} $pos
+ * @param {(id: string) => boolean} [shown]
  * @returns {CommentRange|null}
  */
-export function commentAround($pos) {
+export function commentAround($pos, shown = () => true) {
   const type = $pos.doc.type.schema.marks.comment
   if (!type || !$pos.parent.inlineContent) return null
   /** @type {Array<{node: Node, pos: number}>} */
@@ -1529,7 +1572,7 @@ export function commentAround($pos) {
   const start = $pos.start()
   $pos.parent.forEach((node, offset) => pieces.push({ node, pos: start + offset }))
   const around = runsOver(pieces, type)
-    .filter(range => range.from <= $pos.pos && $pos.pos <= range.to)
+    .filter(range => range.from <= $pos.pos && $pos.pos <= range.to && shown(range.id))
     .sort((a, b) => a.to - a.from - (b.to - b.from) || b.from - a.from)
   return around[0] ?? null
 }

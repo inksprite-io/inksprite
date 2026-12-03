@@ -16,6 +16,7 @@
  */
 
 import { mayHoldFormula } from '@/utils/tex.js'
+import { closeMarkup, resolvedIds } from '@/editor/comments.js'
 
 /**
  * The newest format this app reads, and so the newest a record it writes may
@@ -26,7 +27,7 @@ import { mayHoldFormula } from '@/utils/tex.js'
  * new table or index raises the schema instead. Records from before formats
  * carry none, which reads as 0.
  */
-export const FORMAT = 3
+export const FORMAT = 4
 
 /** What every record has carried at the least since formats began, 21 Oct 2026. */
 const FIRST = 1
@@ -61,6 +62,26 @@ const textFormatOf = row =>
 export const HELD_FORMAT = 2
 
 /**
+ * The format a resolved comment's marker came with, 3 Dec 2026: it stays in
+ * the text, and the thread alone says the comment is resolved. An older app
+ * takes a marker in the text for an open comment, and opens each one again
+ * as it saves the document.
+ */
+export const RESOLVED_FORMAT = 4
+
+/**
+ * Whether a document's text holds the marker of a comment its threads say
+ * is resolved.
+ *
+ * @param {any} row
+ * @returns {boolean}
+ */
+export const keepsResolved = row =>
+  row?.type === 'text' &&
+  typeof row.content === 'string' &&
+  resolvedIds(row.comments).some(id => row.content.includes(closeMarkup(id)))
+
+/**
  * The format a record is written in: the oldest that holds it.
  *
  * @param {string} table
@@ -72,5 +93,9 @@ export const HELD_FORMAT = 2
 export function formatOf(table, row, parentType) {
   if (table !== 'documents' || !row) return FIRST
   const held = parentType !== undefined && parentType !== 'folder'
-  return Math.max(textFormatOf(row), held ? HELD_FORMAT : FIRST)
+  return Math.max(
+    textFormatOf(row),
+    held ? HELD_FORMAT : FIRST,
+    keepsResolved(row) ? RESOLVED_FORMAT : FIRST
+  )
 }

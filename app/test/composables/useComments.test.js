@@ -113,6 +113,23 @@ describe('useComments', () => {
     expect(group.resolved).toMatchObject([{ id: 'cdone1', passage: 'done', state: 'resolved' }])
   })
 
+  it('lists a resolved comment that is on its words still with the resolved, by how they read now', () => {
+    text('Chapter', 'A {==b==}{>>cabcd1<<} and {==sea==}{>>cdone1<<}, {==d==}{>>cdone2<<}.', {
+      cabcd1: open('b', said('one')),
+      cdone2: resolved('d', said('later in the text')),
+      cdone1: resolved('ocean', said('earlier in the text')),
+      cdone0: resolved('gone', said('its words are gone')),
+    })
+    const [group] = useComments(STORY).groups.value
+    expect(group.comments.map(c => c.id)).toEqual(['cabcd1'])
+    // Those on the text first, in its order, then those that are not.
+    expect(group.resolved.map(c => [c.id, c.passage, c.state])).toEqual([
+      ['cdone1', 'sea', 'resolved'],
+      ['cdone2', 'd', 'resolved'],
+      ['cdone0', 'gone', 'resolved'],
+    ])
+  })
+
   it('leaves out a marker whose id is the name of an inherited property', () => {
     const document = text('Chapter', 'A {==b==}{>>cabcd1<<} and {==c==}{>>constructor<<}.', {
       cabcd1: open('b', said('one')),
@@ -136,42 +153,55 @@ describe('useComments', () => {
     expect(groups.value[0].comments).toMatchObject([{ id: 'cabcd9', passage: 'Nothing' }])
   })
 
-  it('resolves a comment in a closed document, keeps its thread, and lets it go', () => {
+  it('resolves a comment in a closed document: its thread resolved, its text as it was', () => {
     const document = chapter()
     const { groups, resolve } = useComments(STORY)
     goToComment(document.id, 'cabcd1')
 
     resolve(document.id, 'cabcd1')
 
-    expect(store.getDocument(document.id).content).toBe('We had a cold and narrow attic.')
-    expect(thread(document.id, 'cabcd1')).toMatchObject({ status: 'resolved', after: ' attic.' })
+    // Its marker stays on its words, so opening it again has nothing to look for.
+    expect(store.getDocument(document.id).content).toBe(CHAPTER)
+    expect(thread(document.id, 'cabcd1').status).toBe('resolved')
     expect(groups.value[0].comments).toEqual([])
     expect(groups.value[0].resolved.map(c => c.id)).toEqual(['cabcd1'])
     expect(currentComment.value).toBeNull()
+    // Resolved already: nothing to do, and nothing noted to take back.
+    expect(resolve(document.id, 'cabcd1')).toBe(false)
   })
 
-  it('resolves a comment in an open document as a change to it, which undoing opens again', () => {
+  it('resolves a comment in an open document without changing it, and a save keeps it resolved', () => {
     const document = chapter()
     const editor = useEditor()
     editor.open(document.id, document.content)
     const { groups, resolve } = useComments(STORY)
-    const caret = editor.stateOf(document.id).selection.head
+    const before = editor.stateOf(document.id)
 
     resolve(document.id, 'cabcd1')
 
     const after = editor.stateOf(document.id)
-    expect(commentRanges(after.doc)).toEqual([])
-    expect(after.doc.textContent).toBe('We had a cold and narrow attic.')
-    expect(after.selection.head).toBe(caret)
+    expect(after.doc.eq(before.doc)).toBe(true)
+    expect(after.selection.eq(before.selection)).toBe(true)
+    expect(commentRanges(after.doc).map(range => range.id)).toEqual(['cabcd1'])
+    expect(groups.value[0].comments).toEqual([])
     expect(groups.value[0].resolved.map(c => c.id)).toEqual(['cabcd1'])
+    // Not a change to the text, so the text's own undo has nothing of it.
+    expect(undo(after)).toBe(false)
 
-    undo(after, tr => editor.dispatch(document.id, tr))
-    expect(groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
+    // Typed in and saved, marker and all: resolved still, by its words as they read.
+    editor.dispatch(document.id, after.tr.insertText(' very', 14))
     editor.flush(document.id)
-    expect(thread(document.id, 'cabcd1').status).toBe('open')
+    expect(store.getDocument(document.id).content).toBe(
+      'We had a {==cold very and narrow==}{>>cabcd1<<} attic.'
+    )
+    expect(thread(document.id, 'cabcd1')).toMatchObject({
+      status: 'resolved',
+      quote: 'cold very and narrow',
+    })
+    expect(groups.value[0].resolved.map(c => c.passage)).toEqual(['cold very and narrow'])
   })
 
-  it('resolves one of two overlapping comments in an open document, the other kept', () => {
+  it('resolves one of two overlapping comments, the other open on its words', () => {
     const content =
       'We had a {==cold {==and narrow==}{>>cabcd2<<}==}{>>cabcd1<<}{== attic==}{>>cabcd2<<}.'
     const document = text('Chapter', content, {
@@ -180,18 +210,18 @@ describe('useComments', () => {
     })
     const editor = useEditor()
     editor.open(document.id, document.content)
-    const { resolve } = useComments(STORY)
+    const { groups, resolve } = useComments(STORY)
 
     resolve(document.id, 'cabcd1')
 
-    const { doc } = editor.stateOf(document.id)
-    expect(
-      commentRanges(doc).map(range => [range.id, doc.textBetween(range.from, range.to)])
-    ).toEqual([['cabcd2', 'and narrow attic']])
+    expect(groups.value[0].comments.map(c => [c.id, c.passage])).toEqual([
+      ['cabcd2', 'and narrow attic'],
+    ])
+    expect(groups.value[0].resolved.map(c => [c.id, c.passage])).toEqual([
+      ['cabcd1', 'cold and narrow'],
+    ])
     editor.flush(document.id)
-    expect(store.getDocument(document.id).content).toBe(
-      'We had a cold {==and narrow attic==}{>>cabcd2<<}.'
-    )
+    expect(store.getDocument(document.id).content).toBe(content)
   })
 
   describe('suggestions', () => {
@@ -446,241 +476,169 @@ describe('useComments', () => {
     expect(undo(after)).toBe(false)
   })
 
-  it('takes back a comment resolved or deleted, on its passage with its thread', () => {
+  it('takes back a resolve by opening the comment again, and does it again', () => {
     const document = chapter()
     const editor = useEditor()
     editor.open(document.id, document.content)
     const comments = useComments(STORY)
-    const placed = () => commentRanges(editor.stateOf(document.id).doc).map(range => range.id)
+    const { doc } = editor.stateOf(document.id)
 
     comments.resolve(document.id, 'cabcd1')
     expect(comments.undo()).toBe(true)
-    expect(placed()).toEqual(['cabcd1'])
-    expect(thread(document.id, 'cabcd1')).toMatchObject(
-      open('cold and narrow', said('reword this'))
-    )
-
-    comments.remove(document.id, 'cabcd1')
-    expect(comments.undo()).toBe(true)
-    expect(placed()).toEqual(['cabcd1'])
-    expect(thread(document.id, 'cabcd1')).toMatchObject(
-      open('cold and narrow', said('reword this'))
-    )
-    // Neither is in the editor's own history now: it was taken back there, or never in it.
-    expect(undo(editor.stateOf(document.id))).toBe(false)
+    expect(thread(document.id, 'cabcd1').status).toBe('open')
+    expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
 
     expect(comments.redo()).toBe(true)
-    expect(placed()).toEqual([])
-    expect(store.getDocument(document.id).comments).toBeUndefined()
-
-    const closed = text('Two', 'She {==ran==}{>>cabcd2<<}.', { cabcd2: open('ran', said('x')) })
-    comments.deletePost(closed.id, 'cabcd2', 0)
+    expect(thread(document.id, 'cabcd1').status).toBe('resolved')
     expect(comments.undo()).toBe(true)
-    expect(store.getDocument(closed.id).content).toBe('She {==ran==}{>>cabcd2<<}.')
-    expect(thread(closed.id, 'cabcd2')).toMatchObject(open('ran', said('x')))
+
+    // And a reopen, by resolving it again.
+    comments.resolve(document.id, 'cabcd1')
+    comments.reopen(document.id, 'cabcd1')
+    expect(comments.undo()).toBe(true)
+    expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+
+    // None of it changed the text, or left anything in its history.
+    expect(editor.stateOf(document.id).doc.eq(doc)).toBe(true)
+    expect(undo(editor.stateOf(document.id))).toBe(false)
   })
 
-  it('takes back the delete of a comment whose own id is the name of an inherited property', () => {
+  it('deletes a comment for good: nothing takes it back, nor what was done before it', () => {
+    const document = text('Chapter', CHAPTER, {
+      cabcd1: open('cold and narrow', said('reword this')),
+    })
+    const other = text('Two', 'She {==ran==}{>>cabcd2<<}.', { cabcd2: open('ran', said('x')) })
+    const editor = useEditor()
+    editor.open(document.id, document.content)
+    const comments = useComments(STORY)
+
+    comments.reply(other.id, 'cabcd2', 'and then?')
+    comments.remove(document.id, 'cabcd1')
+
+    expect(commentRanges(editor.stateOf(document.id).doc)).toEqual([])
+    expect(store.getDocument(document.id).comments).toBeUndefined()
+    // Mod-Z does not pass over the delete to take the reply back.
+    expect(comments.undo()).toBe(false)
+    expect(comments.redo()).toBe(false)
+    expect(thread(other.id, 'cabcd2').posts.map(post => post.text)).toEqual(['x', 'and then?'])
+    expect(undo(editor.stateOf(document.id))).toBe(false)
+
+    // By its first post too, in a document that is not open.
+    comments.deletePost(other.id, 'cabcd2', 0)
+    expect(store.getDocument(other.id).content).toBe('She ran.')
+    expect(store.getDocument(other.id).comments).toBeUndefined()
+    expect(comments.undo()).toBe(false)
+
+    // In another project, what was done is still there to take back.
+    expect(comments.remove(document.id, 'cabcd1')).toBe(false)
+  })
+
+  it('resolves, reopens and deletes a comment whose own id is the name of an inherited property', () => {
     const document = text('Chapter', 'A {==cold==}{>>constructor<<} attic.', {
       constructor: open('cold', said('why cold?')),
     })
     const comments = useComments(STORY)
 
-    comments.remove(document.id, 'constructor')
-    expect(store.getDocument(document.id).content).toBe('A cold attic.')
+    comments.resolve(document.id, 'constructor')
+    expect(comments.threadOf(document.id, 'constructor').status).toBe('resolved')
     expect(comments.undo()).toBe(true)
-
-    expect(store.getDocument(document.id).content).toBe('A {==cold==}{>>constructor<<} attic.')
     expect(comments.threadOf(document.id, 'constructor')).toMatchObject(
       open('cold', said('why cold?'))
     )
+
+    comments.remove(document.id, 'constructor')
+    expect(store.getDocument(document.id).content).toBe('A cold attic.')
+    expect(store.getDocument(document.id).comments).toBeUndefined()
   })
 
-  describe('a comment deleted after its words, and brought back after they were', () => {
-    const around = { before: 'We had a ', after: ' attic.' }
-    /**
-     * The chapter open in the editor, its comment knowing the words around it.
-     * @param {string} [content]
-     */
+  describe('a resolved comment keeps its place', () => {
+    /** The chapter open in the editor. @param {string} [content] */
     const opened = (content = CHAPTER) => {
       const document = text('Chapter', content, {
-        cabcd1: { ...open('cold and narrow', said('reword this')), ...around },
+        cabcd1: open('cold and narrow', said('reword this')),
       })
       const editor = useEditor()
       editor.open(document.id, document.content)
-      const placed = () => commentRanges(editor.stateOf(document.id).doc).map(range => range.id)
-      /** Delete its words, then the comment, struck through by then. */
-      const deleteBoth = comments => {
-        const [range] = commentRanges(editor.stateOf(document.id).doc)
-        editor.dispatch(document.id, editor.stateOf(document.id).tr.delete(range.from, range.to))
-        expect(comments.groups.value[0].stale.map(listed => listed.id)).toEqual(['cabcd1'])
-        comments.remove(document.id, 'cabcd1')
+      /** The words its marker is on, a run to each paragraph. */
+      const on = () => {
+        const { doc } = editor.stateOf(document.id)
+        return commentRanges(doc)
+          .filter(range => range.id === 'cabcd1')
+          .map(range => doc.textBetween(range.from, range.to))
       }
-      return { document, editor, placed, deleteBoth }
+      return { document, editor, on }
     }
 
-    it('is on its words again, though they came back first and without its marker', () => {
-      const { document, editor, placed, deleteBoth } = opened()
+    it('opens again on its own words, wherever edits have taken them, changing no text', () => {
+      const { document, editor, on } = opened(`${CHAPTER}\n\nWe had a cold and narrow attic.`)
       const comments = useComments(STORY)
-      deleteBoth(comments)
-      // Mod-Z in the text: the words, and no marker, there being no comment to keep it for.
-      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
-      expect(editor.markdown(document.id)).toBe('We had a cold and narrow attic.')
-
-      expect(comments.undo()).toBe(true)
-
-      expect(editor.markdown(document.id)).toBe(CHAPTER)
-      expect(placed()).toEqual(['cabcd1'])
-      expect(comments.groups.value[0].comments.map(listed => listed.id)).toEqual(['cabcd1'])
-      expect(comments.groups.value[0].stale).toEqual([])
-      // Outside the text's own history, as the delete was: nothing there to undo.
-      expect(undo(editor.stateOf(document.id))).toBe(false)
-
-      // Deleted again and put back again, its marker with it this time.
-      expect(comments.redo()).toBe(true)
-      expect(placed()).toEqual([])
-      expect(store.getDocument(document.id).comments).toBeUndefined()
-      expect(comments.undo()).toBe(true)
-      expect(placed()).toEqual(['cabcd1'])
-    })
-
-    it('comes back struck through where its words are still gone', () => {
-      const { placed, deleteBoth } = opened()
-      const comments = useComments(STORY)
-      deleteBoth(comments)
-
-      expect(comments.undo()).toBe(true)
-
-      expect(placed()).toEqual([])
-      expect(comments.groups.value[0].stale.map(listed => listed.id)).toEqual(['cabcd1'])
-    })
-
-    it('comes back struck through where a word has been typed beside its words since', () => {
-      const { document, editor, placed, deleteBoth } = opened()
-      const comments = useComments(STORY)
-      deleteBoth(comments)
-      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
-      const at = editor.stateOf(document.id).doc.textContent.indexOf('cold') + 1
-      editor.dispatch(document.id, editor.stateOf(document.id).tr.insertText('very ', at))
-
-      expect(comments.undo()).toBe(true)
-
-      expect(editor.markdown(document.id)).toBe('We had a very cold and narrow attic.')
-      expect(placed()).toEqual([])
-      expect(comments.groups.value[0].stale.map(listed => listed.id)).toEqual(['cabcd1'])
-    })
-
-    it('puts its marker on as a mark, and replaces nothing of a text that is not what its Markdown says', () => {
-      const { document, editor, placed, deleteBoth } = opened(`The first winter.\n\n${CHAPTER}`)
-      const comments = useComments(STORY)
-      deleteBoth(comments)
-      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
-      // A space typed at the end of the paragraph above, which the text's
-      // Markdown does not hold: a place read from the Markdown is one off.
-      const end = editor.stateOf(document.id).doc.firstChild.nodeSize - 1
+      comments.resolve(document.id, 'cabcd1')
+      // A paragraph put in above, a word beside it, and a space typed last,
+      // which the text's Markdown does not hold.
+      const state = editor.stateOf(document.id)
+      editor.dispatch(document.id, state.tr.insertText('Before all that, ', 1))
+      const end = editor.stateOf(document.id).doc.content.size - 1
       editor.dispatch(document.id, editor.stateOf(document.id).tr.insertText(' ', end))
       const typed = editor.stateOf(document.id).doc
-      expect(typed.eq(parseMarkdown(editor.markdown(document.id)))).toBe(false)
 
-      // The undo places nothing there, and the text is as it was typed.
-      expect(comments.undo()).toBe(true)
-      expect(placed()).toEqual([])
-      expect(editor.stateOf(document.id).doc.eq(typed)).toBe(true)
-      expect(comments.groups.value[0].stale.map(listed => listed.id)).toEqual(['cabcd1'])
-
-      // Reopen still finds its words, as it always has.
-      comments.resolve(document.id, 'cabcd1')
       expect(comments.reopen(document.id, 'cabcd1')).toBe(true)
-      expect(placed()).toEqual(['cabcd1'])
-      const [on] = commentRanges(editor.stateOf(document.id).doc)
-      expect(editor.stateOf(document.id).doc.textBetween(on.from, on.to)).toBe('cold and narrow')
-    })
 
-    it('puts its marker on the words themselves in a text of several paragraphs', () => {
-      const { document, editor, deleteBoth } = opened(
-        `The first winter.\n\n${CHAPTER}\n\nThen spring.`
+      // Of two sentences the same word for word, its own.
+      expect(on()).toEqual(['cold and narrow'])
+      expect(editor.markdown(document.id).startsWith('Before all that, We had a {==cold')).toBe(
+        true
       )
-      const comments = useComments(STORY)
-      deleteBoth(comments)
-      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
-      const size = editor.stateOf(document.id).doc.content.size
-
-      expect(comments.undo()).toBe(true)
-
-      const [on] = commentRanges(editor.stateOf(document.id).doc)
-      expect(editor.stateOf(document.id).doc.textBetween(on.from, on.to)).toBe('cold and narrow')
-      expect(editor.stateOf(document.id).doc.content.size).toBe(size)
-    })
-
-    it('comes back struck through where the same words stand somewhere else', () => {
-      const { document, editor, placed, deleteBoth } = opened()
-      const comments = useComments(STORY)
-      deleteBoth(comments)
-      const state = editor.stateOf(document.id)
-      editor.dispatch(
-        document.id,
-        state.tr.insertText(' The cold and narrow stair led up.', state.doc.content.size - 1)
-      )
-
-      expect(comments.undo()).toBe(true)
-
-      // Reopen would put it there, its words being there once; an undo goes
-      // back to its own place or to none.
-      expect(placed()).toEqual([])
-      expect(comments.groups.value[0].stale.map(listed => listed.id)).toEqual(['cabcd1'])
-    })
-
-    it('is on its words again in a document that is not open', () => {
-      const document = text('Chapter', 'We had a cold and narrow attic.', {
-        cabcd1: { ...open('cold and narrow', said('reword this')), ...around },
-      })
-      const comments = useComments(STORY)
-      comments.remove(document.id, 'cabcd1')
-
-      expect(comments.undo()).toBe(true)
-
-      expect(store.getDocument(document.id).content).toBe(CHAPTER)
-      expect(thread(document.id, 'cabcd1')).toMatchObject(
-        open('cold and narrow', said('reword this'))
-      )
-    })
-
-    it('writes no marker where its words stand in a code block, by the undo or by Reopen', () => {
-      const code = 'An attic.\n\n```\nWe had a cold and narrow attic.\n```'
-      const document = text('Chapter', code, {
-        cabcd1: { ...open('cold and narrow', said('reword this')), ...around },
-        cabcd2: resolved('cold and narrow', said('and this')),
-      })
-      const editor = useEditor()
-      editor.open(document.id, document.content)
-      const comments = useComments(STORY)
-
-      comments.remove(document.id, 'cabcd1')
-      expect(comments.undo()).toBe(true)
-      expect(comments.reopen(document.id, 'cabcd2')).toBe(false)
-
-      expect(editor.markdown(document.id)).toBe(code)
+      expect(editor.stateOf(document.id).doc.eq(typed)).toBe(true)
       expect(thread(document.id, 'cabcd1').status).toBe('open')
-      expect(thread(document.id, 'cabcd2').status).toBe('resolved')
+      expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
     })
 
-    it('leaves a suggestion, and a comment that was resolved, as they were deleted', () => {
-      const document = text('Chapter', 'We had a cold and narrow attic.', {
-        cabcd1: { ...resolved('cold and narrow', said('reword this')), ...around },
-        sabcd1: { ...open('cold and narrow'), ...around, suggestion: { text: 'warm', created: 1 } },
-      })
+    it('opens again on a passage that runs over two paragraphs', () => {
+      const { document, on } = opened(
+        'We had a {==cold and narrow==}{>>cabcd1<<}\n\n{==attic==}{>>cabcd1<<} for a year.'
+      )
       const comments = useComments(STORY)
+      comments.resolve(document.id, 'cabcd1')
 
-      comments.remove(document.id, 'cabcd1')
-      expect(comments.undo()).toBe(true)
-      comments.remove(document.id, 'sabcd1')
+      expect(comments.reopen(document.id, 'cabcd1')).toBe(true)
+
+      expect(on()).toEqual(['cold and narrow', 'attic'])
+      expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
+    })
+
+    it('goes with its words when they are deleted, and comes back with them', () => {
+      const { document, editor, on } = opened()
+      const comments = useComments(STORY)
+      comments.resolve(document.id, 'cabcd1')
+      const [range] = commentRanges(editor.stateOf(document.id).doc)
+      editor.dispatch(document.id, editor.stateOf(document.id).tr.delete(range.from, range.to))
+
+      // Its words are gone: there is nothing to open it on.
+      expect(comments.reopen(document.id, 'cabcd1')).toBe(false)
+      expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+
+      // Mod-Z in the text puts them back, its marker with them.
+      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
+      expect(on()).toEqual(['cold and narrow'])
+      expect(comments.reopen(document.id, 'cabcd1')).toBe(true)
+      expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
+    })
+
+    it('is open and without its words where a resolve is taken back after they went', () => {
+      const { document, editor } = opened()
+      const comments = useComments(STORY)
+      comments.resolve(document.id, 'cabcd1')
+      const [range] = commentRanges(editor.stateOf(document.id).doc)
+      editor.dispatch(document.id, editor.stateOf(document.id).tr.delete(range.from, range.to))
+
       expect(comments.undo()).toBe(true)
 
-      expect(store.getDocument(document.id).content).toBe('We had a cold and narrow attic.')
-      expect(Object.keys(store.getDocument(document.id).comments).sort()).toEqual([
-        'cabcd1',
-        'sabcd1',
-      ])
+      expect(thread(document.id, 'cabcd1').status).toBe('open')
+      expect(comments.groups.value[0].stale.map(c => c.id)).toEqual(['cabcd1'])
+      // And on them again once the text's own undo brings them back.
+      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
+      expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['cabcd1'])
+      expect(comments.groups.value[0].stale).toEqual([])
     })
   })
 
@@ -708,7 +666,7 @@ describe('useComments', () => {
     expect(texts()).toEqual(['reword this', 'and the tense', 'Done.'])
   })
 
-  it('reopens a resolved comment on its passage, in a closed or an open document', () => {
+  it('reopens a comment resolved before markers were kept, by finding its words, closed or open', () => {
     const document = text('Chapter', 'We had a cold and narrow attic.', {
       cabcd1: { ...resolved('cold and narrow', said('reword this')), before: 'We had a ' },
     })

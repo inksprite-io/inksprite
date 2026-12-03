@@ -68,6 +68,14 @@ import { useToast } from '@/composables/useToast'
  * pictures to choose from the disk; `paste-pictures`: the clipboard's.
  * `picture-alt`, `view-picture` and `save-picture`: for the picture selected.
  */
+const given = defineProps({
+  /**
+   * Whether a comment shows on its passage: it has a thread, and is not
+   * resolved. A marker that shows nothing is no comment to reply to.
+   */
+  shownComment: { type: Function, default: () => true },
+})
+
 const emit = defineEmits([
   'add-word',
   'add-to-project',
@@ -281,7 +289,9 @@ function clipboardItems(view) {
     {
       label: 'Copy as Markdown',
       disabled: empty,
-      command: then(view, () => navigator.clipboard.writeText(selectionMarkdown(view.state))),
+      command: then(view, () =>
+        navigator.clipboard.writeText(selectionMarkdown(view.state, id => given.shownComment(id)))
+      ),
     },
     ...copyPictureItems(view),
     {
@@ -315,7 +325,9 @@ function markItems(view) {
   const { state } = view
   const { selection } = state
   const link = selection.empty ? linkAround(selection.$from) : null
-  const comment = selection.empty ? commentAround(selection.$from) : null
+  const comment = selection.empty
+    ? commentAround(selection.$from, id => given.shownComment(id))
+    : null
   /** @param {string} event @param {unknown} [detail] */
   const asks = (event, detail) =>
     then(view, () => /** @type {any} */ (emit)(event, ...(detail === undefined ? [] : [detail])))

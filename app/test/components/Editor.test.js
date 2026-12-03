@@ -872,7 +872,7 @@ describe('Editor', () => {
       })
     })
 
-    it('pastes a comment resolved since it was copied as its words alone', async () => {
+    it('pastes a resolved comment cut from the text with its marker, resolved still', async () => {
       const wrapper = await mountAttached('doc_2')
       const editor = useEditor()
       const all = editor.stateOf('doc_2')
@@ -880,13 +880,36 @@ describe('Editor', () => {
       const comments = mockDocuments.get('doc_2').comments
       comments.cabcd1 = { ...comments.cabcd1, status: 'resolved' }
 
+      // As a copy writes a comment that shows nothing: a span, not a mark.
       wrapper.vm.$.setupState.view.pasteHTML(
-        '<p>A <mark class="comment" data-comment-id="cabcd1">cold</mark> night.</p>'
+        '<p>A <span data-comment-id="cabcd1">cold</span> night.</p>'
       )
       await flushPromises()
 
-      expect(marked('doc_2')).toEqual([])
+      // Its marker goes where its words go, for opening it again there.
+      expect(marked('doc_2').map(({ id }) => id)).toEqual(['cabcd1'])
       expect(editor.stateOf('doc_2').doc.textContent).toBe('A cold night.')
+      expect(mockDocuments.get('doc_2').comments.cabcd1.status).toBe('resolved')
+      wrapper.unmount()
+    })
+
+    it('pastes a copy of a resolved comment as its words alone', async () => {
+      const wrapper = await mountAttached('doc_2')
+      const editor = useEditor()
+      const comments = mockDocuments.get('doc_2').comments
+      comments.cabcd1 = { ...comments.cabcd1, status: 'resolved' }
+      select('doc_2', 1)
+
+      wrapper.vm.$.setupState.view.pasteHTML(
+        '<p>A <span data-comment-id="cabcd1">cold</span> night.</p>'
+      )
+      await flushPromises()
+
+      // On its own words still, and not on the copy's.
+      const { doc } = editor.stateOf('doc_2')
+      const on = commentRanges(doc).filter(range => range.id === 'cabcd1')
+      expect(on.map(range => doc.textBetween(range.from, range.to))).toEqual(['cold'])
+      expect(doc.textContent.startsWith('A cold night.')).toBe(true)
       wrapper.unmount()
     })
 
@@ -1138,32 +1161,6 @@ describe('Editor', () => {
     it('opens a marker with no thread as its passage alone', async () => {
       mockDocuments.get('doc_2').comments = undefined
       const wrapper = await mountAttached('doc_2')
-      expect(marked('doc_2')).toEqual([])
-      expect(wrapper.find('.ProseMirror p').text()).toBe('We had a cold attic.')
-      wrapper.unmount()
-    })
-
-    it('resolves the comment the caret is in, leaving the passage', async () => {
-      onPhone()
-      const wrapper = await mountAttached('doc_2')
-      wrapper.find('.ProseMirror').element.focus()
-      select('doc_2', 12)
-      await flushPromises()
-
-      await wrapper.find('[data-action="resolve-comment"]').trigger('click')
-      await flushPromises()
-
-      expect(marked('doc_2')).toEqual([])
-      expect(wrapper.find('.ProseMirror p').text()).toBe('We had a cold attic.')
-      expect(wrapper.find('[data-comment-popover]').exists()).toBe(false)
-      wrapper.unmount()
-    })
-
-    it('resolves the comment the right-click menu names', async () => {
-      const wrapper = await mountAttached('doc_2')
-      wrapper.findComponent({ name: 'EditorMenu' }).vm.$emit('resolve-comment', 'cabcd1')
-      await flushPromises()
-
       expect(marked('doc_2')).toEqual([])
       expect(wrapper.find('.ProseMirror p').text()).toBe('We had a cold attic.')
       wrapper.unmount()

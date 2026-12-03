@@ -37,6 +37,10 @@ import {
   sameThread,
   settleThreads,
   threadState,
+  isResolved,
+  resolvedIds,
+  shownIn,
+  withShownOnly,
   withoutComment,
   withoutComments,
   withThreadsOnly,
@@ -456,8 +460,19 @@ describe('threads', () => {
     expect(threadState(open, true)).toBe('open')
     expect(threadState(open, false)).toBe('stale')
     expect(threadState(resolved, false)).toBe('resolved')
-    // A marker back in the text, as undoing a resolve puts it, opens it.
-    expect(threadState(resolved, true)).toBe('open')
+    // Its marker says where it is, and only its thread whether it is open.
+    expect(threadState(resolved, true)).toBe('resolved')
+    expect(isResolved(resolved)).toBe(true)
+    expect(isResolved(open)).toBe(false)
+    expect(isResolved(undefined)).toBe(false)
+  })
+
+  it("stands open while a suggestion's marks are in the text, whatever its thread says", () => {
+    const settled = { status: 'resolved', quote: 'cold', posts: [], suggestion: { text: 'warm' } }
+    expect(threadState(settled, true)).toBe('open')
+    expect(threadState(settled, false)).toBe('resolved')
+    // Settled, it is not a resolved comment: it has no marker to keep.
+    expect(isResolved(settled)).toBe(false)
   })
 
   it('keeps its passage and the words around it as the text reads now', () => {
@@ -480,12 +495,19 @@ describe('threads', () => {
     expect(cabcd.after).toBe(' nine ten eleven twelve thirteen')
   })
 
-  it('reopens a resolved thread whose marker is back, and leaves an unplaced one be', () => {
-    const resolved = thread('reword this', 'cold and narrow', { status: 'resolved' })
+  it('leaves a resolved thread resolved with its marker in the text, and an unplaced one be', () => {
+    const resolved = thread('reword this', 'old words', { status: 'resolved' })
     const stale = thread('gone', 'the old lines')
     const settled = settleThreads(MD, { c7k2m1: resolved, cgone1: stale })
-    expect(settled.c7k2m1.status).toBe('open')
+    // Its passage as it reads now, so it is listed by the words it is on.
+    expect(settled.c7k2m1).toMatchObject({
+      status: 'resolved',
+      quote: 'cold and narrow',
+      before: 'We had a ',
+      after: ' attic.',
+    })
     expect(settled.cgone1).toBe(stale)
+    expect(settleThreads(MD, settled)).toBe(settled)
   })
 
   it("reopens a settled suggestion's thread whose marks are back, and only that", () => {
@@ -664,6 +686,19 @@ describe('overlapping comments', () => {
     expect(commentAround(split.resolve(20)).id).toBe('cone11')
     expect(commentAround(split.resolve(28)).id).toBe('ctwo22')
   })
+
+  it('finds only a comment that is shown, where it is told which are', () => {
+    const doc = parseMarkdown('{==outer {==inner==}{>>cinner<<} rest==}{>>couter<<}')
+    // The inner one resolved: its marker is there, and the caret is in the outer.
+    const shown = shownIn({
+      cinner: thread('done', 'inner', { status: 'resolved' }),
+      couter: thread('reword', 'outer inner rest'),
+    })
+    expect(commentAround(doc.resolve(9), shown)).toEqual({ id: 'couter', from: 1, to: 17 })
+    // Both resolved, or neither with a thread: nothing to be in.
+    expect(commentAround(doc.resolve(9), () => false)).toBe(null)
+    expect(commentAround(doc.resolve(9), shownIn(undefined))).toBe(null)
+  })
 })
 
 describe('placeThread', () => {
@@ -685,40 +720,6 @@ describe('placeThread', () => {
     )
     // Two places the words around it fit as well: nothing to choose by.
     expect(placeThread(md, 'cabcd', resolved('said yes', 'She ', '.'))).toBe(null)
-  })
-
-  it('in its own place only, places it where the words around it are those it kept', () => {
-    const md = 'The ferry left at noon for the island.'
-    const on = 'The ferry {==left at noon==}{>>cabcd<<} for the island.'
-    expect(
-      placeThread(md, 'cabcd', resolved('left at noon', 'The ferry ', ' for the island.'), true)
-    ).toBe(on)
-    // There once, and not as it was on one side or on both: Reopen's place, and none for an undo.
-    for (const moved of [
-      resolved('left at noon', 'The boat ', ' for the island.'),
-      resolved('left at noon', 'The ferry ', ' for the mainland.'),
-      resolved('left at noon', 'The boat ', ' from the pier'),
-    ]) {
-      expect(placeThread(md, 'cabcd', moved)).toBe(on)
-      expect(placeThread(md, 'cabcd', moved, true)).toBe(null)
-    }
-  })
-
-  it("in its own place only, takes one that kept no words on a side to have been at its line's end", () => {
-    const line = resolved('Left at noon.', '', '')
-    expect(placeThread('First.\n\nLeft at noon.\n\nLast.', 'cabcd', line, true)).toBe(
-      'First.\n\n{==Left at noon.==}{>>cabcd<<}\n\nLast.'
-    )
-    // The same words with others beside them, where it never was.
-    expect(placeThread('We Left at noon.', 'cabcd', line, true)).toBe(null)
-    expect(placeThread('Left at noon. Then rain.', 'cabcd', line, true)).toBe(null)
-    // And the same words at the start of two lines: its own was the one that went on as it kept.
-    const start = resolved('By October', '', ' the cider was dark.')
-    const two = 'By October the cider was dark.\n\nBy October we had sold it.'
-    expect(placeThread(two, 'cabcd', start, true)).toBe(
-      '{==By October==}{>>cabcd<<} the cider was dark.\n\nBy October we had sold it.'
-    )
-    expect(placeThread('By October we had sold it.', 'cabcd', start, true)).toBe(null)
   })
 
   it('places nothing for an id or a quote that only a row from outside could hold', () => {
@@ -757,6 +758,14 @@ describe('reads', () => {
     expect(placed).toEqual([{ id: 'cabcd', thread: threads.cabcd, start: 2, end: 10 }])
   })
 
+  it('gives no resolved comment among those the text places, its marker out with the rest', () => {
+    const md = 'A {==b==}{>>cabcd<<} c {==d==}{>>cdone1<<}.'
+    const threads = { cabcd: thread('x', 'b'), cdone1: thread('y', 'd', { status: 'resolved' }) }
+    const { text, placed } = readableText(md, threads)
+    expect(text).toBe('A b c d.')
+    expect(placed.map(each => each.id)).toEqual(['cabcd'])
+  })
+
   it('tells a passage apart from its repeats by what is around it', () => {
     const text = 'She said yes. He said no. She said yes.'
     expect(passageInText(text, 14, 25)).toEqual({ passage: 'He said no.' })
@@ -767,6 +776,36 @@ describe('reads', () => {
   it('says which of its repeats it is past a paragraph of the same words', () => {
     const text = 'word '.repeat(300)
     expect(passageInText(text, 700, 704)).toEqual({ passage: 'word', occurrence: '141 of 300' })
+  })
+})
+
+describe('what shows as a comment', () => {
+  const threads = {
+    copen1: thread('reword', 'cold'),
+    cdone1: thread('done', 'narrow', { status: 'resolved' }),
+    sabcd1: { status: 'resolved', quote: 'x', posts: [], suggestion: { text: 'y' } },
+    'Not An Id': thread('from outside', 'attic', { status: 'resolved' }),
+  }
+
+  it('is one with a thread that is not resolved', () => {
+    const shown = shownIn(threads)
+    expect(shown('copen1')).toBe(true)
+    expect(shown('cdone1')).toBe(false)
+    expect(shown('cnone1')).toBe(false)
+    expect(shown('constructor')).toBe(false)
+    expect(shownIn(undefined)('copen1')).toBe(false)
+  })
+
+  it('names the resolved comments a marker can carry', () => {
+    // Not the suggestion, which keeps no marker, nor an id no marker could be under.
+    expect(resolvedIds(threads)).toEqual(['cdone1'])
+    expect(resolvedIds(undefined)).toEqual([])
+  })
+
+  it('leaves in only the markers that show, and the words of the rest', () => {
+    const md = 'A {==cold==}{>>copen1<<} and {==narrow==}{>>cdone1<<} {==attic==}{>>cnone1<<}.'
+    expect(withShownOnly(md, shownIn(threads))).toBe('A {==cold==}{>>copen1<<} and narrow attic.')
+    expect(withShownOnly('No markup.', () => false)).toBe('No markup.')
   })
 })
 

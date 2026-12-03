@@ -53,9 +53,16 @@ import {
   experimentalOffProfiles,
 } from '../stores/migrations/experimentalSkills.js'
 import { viewsOffStories } from '../stores/migrations/projectViews.js'
+import { keepsResolved } from '../cloud/format.js'
 
-/** Format of the backup envelope itself, independent of the database schema. */
-export const BACKUP_FORMAT = 1
+/**
+ * Format of the backup envelope itself, independent of the database schema.
+ * 2 is the same envelope with a document in it whose text keeps the marker
+ * of a resolved comment (`keepsResolved`): an app from before would open
+ * each such comment again as it saved, so it is told to update instead. A
+ * backup with none is written as 1, and every app reads it.
+ */
+export const BACKUP_FORMAT = 2
 
 /**
  * @typedef {'database'|'chat'|'project'|'settings'|'selection'} BackupScope
@@ -579,7 +586,7 @@ export function buildBackup(
 
   return {
     app: 'inksprite',
-    format: BACKUP_FORMAT,
+    format: (out.documents ?? []).some(keepsResolved) ? BACKUP_FORMAT : 1,
     dbVersion,
     exported,
     includesApiKeys: includeApiKeys,

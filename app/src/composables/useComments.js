@@ -38,6 +38,7 @@ import {
   commentsGone,
   commentsInDoc,
   commentsInMarkdown,
+  isResolved,
   newCommentId,
   newPost,
   newThread,
@@ -229,6 +230,21 @@ export const forgetDone = () => {
 }
 
 /**
+ * Forget what was done in one project: after a comment is deleted there,
+ * which nothing takes back. Mod-Z would otherwise pass over the delete and
+ * take back whatever was done before it, a reply on another comment say,
+ * which is not what was asked.
+ *
+ * @param {string} storyId
+ */
+const forgetDoneIn = storyId => {
+  for (const list of [done, undone]) {
+    for (let at = list.length - 1; at >= 0; at--)
+      if (list[at].storyId === storyId) list.splice(at, 1)
+  }
+}
+
+/**
  * A comment's place, or a suggestion's with what it changes, and where it
  * starts in an editor document.
  *
@@ -306,8 +322,9 @@ const ofText = (documentId, content) => {
  */
 
 /**
- * One document's comments, for the list: those on its text in the order the
- * text has them, then the stale ones, then the resolved ones.
+ * One document's comments, for the list: the open ones on its text in the
+ * order the text has them, then the stale ones, then the resolved ones,
+ * those still on the text first and in its order.
  *
  * @typedef {Object} CommentGroup
  * @property {string} documentId
@@ -370,11 +387,15 @@ export function useComments(storyId) {
     if (!threads) return null
     const placed = placesOf(documentId).filter(entry => threadIn(threads, entry.id))
     const on = new Set(placed.map(entry => entry.id))
+    // A resolved comment's marker is still on its words, and it is listed
+    // with the resolved ones, by its passage as it reads now.
+    const shown = placed.filter(entry => entry.change || !isResolved(threadIn(threads, entry.id)))
+    const at = new Set(shown)
     /** @type {CommentGroup} */
     const group = {
       documentId,
       path: api.pathOf(documentId),
-      comments: placed.map(entry => ({
+      comments: shown.map(entry => ({
         id: entry.id,
         passage: entry.passage,
         thread: /** @type {CommentThread} */ (threadIn(threads, entry.id)),
@@ -382,8 +403,15 @@ export function useComments(storyId) {
         ...(entry.change ? { change: entry.change } : {}),
       })),
       stale: [],
-      resolved: [],
-      draftAt: drafting ? draftPlace(documentId, placed) : null,
+      resolved: placed
+        .filter(entry => !at.has(entry))
+        .map(entry => ({
+          id: entry.id,
+          passage: entry.passage,
+          thread: /** @type {CommentThread} */ (threadIn(threads, entry.id)),
+          state: 'resolved',
+        })),
+      draftAt: drafting ? draftPlace(documentId, shown) : null,
     }
     for (const [id, thread] of Object.entries(threads)) {
       if (on.has(id)) continue
@@ -537,25 +565,14 @@ export function useComments(storyId) {
         change(documentId, back.setMeta('addToHistory', false))
       }
     } else if (content) api.editContent(documentId, content.before)
-    // A comment the undo brings back, open, with no marker in the text: one
-    // deleted while its words were gone, where an undo in the text has since
-    // put the words back. They came back without its marker, since there was
-    // no comment then to keep it for. The marker goes on them again, if the
-    // words around them are as they were.
-    const on = new Set(placesOf(documentId).map(entry => entry.id))
-    for (const id of taken.ids) {
-      const was = threadIn(taken.threads, id)
-      if (!was || threadIn(current, id) || on.has(id)) continue
-      if (was.suggestion || was.status !== 'open') continue
-      marker(documentId, id, was, true)?.()
-    }
     return true
   }
 
   /**
-   * How to put a thread's marker on its passage (`placeThread`), or null
-   * where that can't be done: the passage can't be told, or its words stand
-   * in something that reads no markup, a code block, a link's address or a
+   * How to put a thread's marker back on its passage (`placeThread`), for a
+   * comment resolved when resolving still took the marker off, or null where
+   * that can't be done: the passage can't be told, or its words stand in
+   * something that reads no markup, a code block, a link's address or a
    * formula, where the marker would be characters among them.
    *
    * In a document open in the editor the marker is a mark put on the
@@ -563,21 +580,19 @@ export function useComments(storyId) {
    * text is what its Markdown says, since the place is read from the
    * Markdown. A space at a paragraph's edge, an empty paragraph, or two
    * comments' marks in another order than the Markdown gives them make it
-   * otherwise, until the document is next opened: Reopen then puts the text
-   * with its marker in place of what changed, as it always has, and a
-   * comment an undo puts back (`ownPlace`) is not placed. Either way
-   * outside the undo history, as a new comment's marker is: undone, its
-   * thread would be left open with nothing to be on.
+   * otherwise, until the document is next opened: the text with its marker
+   * is then put in place of what changed. Either way outside the undo
+   * history, as a new comment's marker is: undone, its thread would be left
+   * open with nothing to be on.
    *
    * @param {string} documentId
    * @param {string} id
    * @param {CommentThread} thread
-   * @param {boolean} [ownPlace] - Only where it was (`placeThread`)
    * @returns {(() => void)|null}
    */
-  const marker = (documentId, id, thread, ownPlace = false) => {
+  const marker = (documentId, id, thread) => {
     const content = api.currentContent(documentId)
-    const placed = placeThread(content, id, thread, ownPlace)
+    const placed = placeThread(content, id, thread)
     if (placed === null) return null
     const [before, after] = [parseMarkdown(content), parseMarkdown(placed)]
     const ranges = commentRanges(after).filter(range => range.id === id)
@@ -592,7 +607,6 @@ export function useComments(storyId) {
         change(documentId, tr)
       }
     }
-    if (ownPlace) return null
     return () => {
       const tr = replaceChanged(state, placed)
       if (tr) change(documentId, tr.setMeta('addToHistory', false))
@@ -704,10 +718,10 @@ export function useComments(storyId) {
     })
 
   /**
-   * Resolve a comment: its marker off the text, its passage left, its thread
-   * kept, resolved. In a document open in the editor the marker comes off in
-   * a change to its state, which leaves the caret and the scroll where they
-   * are, and undoing it there opens the comment again.
+   * Resolve a comment: its thread kept, resolved, and nothing of the text
+   * changed. Its marker stays on its passage, which is no longer shown as
+   * commented, and goes with its words through every edit after, so that
+   * opening it again has nothing to look for.
    *
    * @param {string} documentId
    * @param {string} id
@@ -715,83 +729,64 @@ export function useComments(storyId) {
   const resolve = (documentId, id) =>
     noted(documentId, () => {
       const thread = threadOf(documentId, id)
-      if (!thread) return false
-      // The thread first, so the text's save finds it resolved and leaves it.
+      if (!thread || thread.status === 'resolved') return false
       putThread(documentId, id, { ...thread, status: 'resolved' })
-      if (editor.stateOf(documentId)) offInEditor(documentId, id)
-      else {
-        const before = api.currentContent(documentId)
-        const after = withoutComment(before, id)
-        if (after !== before) api.setContent(documentId, after)
-      }
       leaveComment(documentId)
       return true
     })
 
   /**
-   * @param {string} documentId
-   * @param {string} id
-   * @param {boolean} [undoable] - Whether undoing in the editor puts it back
-   */
-  const offInEditor = (documentId, id, undoable = true) => {
-    const state = /** @type {import('prosemirror-state').EditorState} */ (
-      editor.stateOf(documentId)
-    )
-    // This comment's mark alone: another comment on the same words stays.
-    const mark = state.schema.marks.comment.create({ id })
-    const ranges = commentRanges(state.doc).filter(range => range.id === id)
-    if (ranges.length === 0) return
-    // A step of its own in the history, which undoing from the list takes back.
-    const tr = closeHistory(state.tr)
-    for (const range of ranges) tr.removeMark(range.from, range.to, mark)
-    change(documentId, undoable ? tr : tr.setMeta('addToHistory', false))
-  }
-
-  /**
-   * Open a resolved comment again, on its passage: where its words are once,
-   * or once among repeats by the words that were around them.
+   * Open a resolved comment again. Its marker is on its passage still, and
+   * only its thread changes. One with no marker in the text is put back on
+   * its words where they can be told (`marker`): a comment resolved before
+   * resolving left the marker, or one whose marker went some other way.
    *
    * @param {string} documentId
    * @param {string} id
-   * @returns {boolean} Whether it found its passage; it stays resolved otherwise
+   * @returns {boolean} Whether it has a passage to be on; it stays resolved otherwise
    */
   const reopen = (documentId, id) =>
     noted(documentId, () => {
       const thread = threadOf(documentId, id)
       if (!thread) return false
-      const put = marker(documentId, id, thread)
-      if (!put) return false
+      const placed = placesOf(documentId).some(entry => entry.id === id)
+      const put = placed ? null : marker(documentId, id, thread)
+      if (!placed && !put) return false
       putThread(documentId, id, { ...thread, status: 'open' })
-      put()
+      put?.()
       return true
     })
 
   /**
-   * Delete a comment, thread and marker: open, stale or resolved. In a
-   * document open in the editor the marker comes off outside the undo
-   * history, since undone there it would come back with no thread to show;
-   * undone from the list, the two come back together.
+   * Delete a comment, thread and marker: open, stale or resolved. Nothing
+   * takes it back, here or in the text: in a document open in the editor the
+   * marker comes off outside the undo history, and what was done in the
+   * project before it is forgotten (`forgetDoneIn`).
    *
-   * @param {string} documentId
-   * @param {string} id
-   */
-  const remove = (documentId, id) => noted(documentId, () => removing(documentId, id))
-
-  /**
    * @param {string} documentId
    * @param {string} id
    * @returns {boolean} Whether there was a comment to delete
    */
-  const removing = (documentId, id) => {
+  const remove = (documentId, id) => {
     if (!threadOf(documentId, id)) return false
     putThread(documentId, id, null)
-    if (editor.stateOf(documentId)) offInEditor(documentId, id, false)
-    else {
+    const state = editor.stateOf(documentId)
+    if (state) {
+      // This comment's mark alone: another comment on the same words stays.
+      const mark = state.schema.marks.comment.create({ id })
+      const ranges = commentRanges(state.doc).filter(range => range.id === id)
+      if (ranges.length > 0) {
+        const tr = state.tr.setMeta('addToHistory', false)
+        for (const range of ranges) tr.removeMark(range.from, range.to, mark)
+        change(documentId, tr)
+      }
+    } else {
       const before = api.currentContent(documentId)
       const after = withoutComment(before, id)
       if (after !== before) api.setContent(documentId, after)
     }
     leaveComment(documentId)
+    forgetDoneIn(storyId)
     return true
   }
 
@@ -860,14 +855,16 @@ export function useComments(storyId) {
    * @param {string} id
    * @param {number} index
    */
-  const deletePost = (documentId, id, index) =>
-    noted(documentId, () => {
+  const deletePost = (documentId, id, index) => {
+    const first = threadOf(documentId, id)
+    if (index === 0 && first && !first.suggestion) return remove(documentId, id)
+    return noted(documentId, () => {
       const thread = threadOf(documentId, id)
       if (!thread || !thread.posts[index]) return false
-      if (index === 0 && !thread.suggestion) return removing(documentId, id)
       putThread(documentId, id, { ...thread, posts: thread.posts.filter((_, at) => at !== index) })
       return true
     })
+  }
 
   return {
     groups,

@@ -247,9 +247,26 @@ describe('buildBackup', () => {
     const backup = buildBackup(tables, { dbVersion: 3, exported: 42 })
 
     expect(backup.app).toBe('inksprite')
-    expect(backup.format).toBe(BACKUP_FORMAT)
+    expect(backup.format).toBe(1)
     expect(backup.dbVersion).toBe(3)
     expect(backup.exported).toBe(42)
+  })
+
+  it("stamps a backup that keeps a resolved comment's marker as one an older app is kept from", () => {
+    const post = { author: 'writer', text: 'reword this', created: 1 }
+    const document = (/** @type {string} */ status) => ({
+      id: 'doc_1',
+      type: 'text',
+      content: 'A {==cold==}{>>cabcd1<<} attic.',
+      comments: { cabcd1: { status, quote: 'cold', posts: [post] } },
+    })
+
+    expect(buildBackup({ documents: [document('open')] }, { dbVersion: 3 }).format).toBe(1)
+    const kept = buildBackup({ documents: [document('resolved')] }, { dbVersion: 3 })
+    expect(kept.format).toBe(2)
+    expect(kept.format).toBe(BACKUP_FORMAT)
+    // Which this app reads.
+    expect(validateBackup(kept, 3).ok).toBe(true)
   })
 
   it('does not mutate the tables it was given', () => {

@@ -175,7 +175,7 @@ import { useDocumentsStore } from '@/stores/documentsStore'
 import { useToast } from '@/composables/useToast'
 import { TAKEN_BEFORE } from '@/utils/versions.js'
 import { textChanges } from '@/utils/wordDiff.js'
-import { withThreadsOnly } from '@/editor/comments.js'
+import { shownIn, withShownOnly } from '@/editor/comments.js'
 import { compareTexts } from '@/editor/comparison.js'
 import { parseMarkdown } from '@/editor/markdown.js'
 
@@ -234,7 +234,8 @@ const selectedId = ref(null)
 const now = ref('')
 /**
  * Its threads then: a comment whose thread is gone is its passage alone, as
- * the editor and a restore read it.
+ * the editor and a restore read it, and so here is one resolved, whose
+ * marker the text keeps and the editor doesn't draw.
  * @type {import('vue').Ref<import('@/types/models.js').Document['comments']>}
  */
 const threads = shallowRef(undefined)
@@ -242,7 +243,7 @@ const threads = shallowRef(undefined)
 const selected = computed(() => versions.value.find(v => v.id === selectedId.value) ?? null)
 
 /** @param {string} markdown */
-const read = markdown => parseMarkdown(withThreadsOnly(markdown, threads.value))
+const read = markdown => parseMarkdown(withShownOnly(markdown, shownIn(threads.value)))
 
 /** Whether the document is a plain one, whose text is shown as it is written. */
 const plain = computed(() => !!document.value?.plain)
