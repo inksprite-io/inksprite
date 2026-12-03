@@ -8,10 +8,10 @@ for its tag at the top of the release's notes.
 
 ## v0.1.0-dev.35
 
-Comments are highlighted in blue, and undo no longer brings back the
+Comments are highlighted in violet, and undo no longer brings back the
 highlight of a comment you deleted.
 
-- A comment's passage is highlighted in blue. It was yellow.
+- A comment's passage is highlighted in violet. It was yellow.
 - When undo puts back words whose comment you've deleted, they come back
   without its highlight. They used to come back highlighted, with no
   comment behind the highlight.

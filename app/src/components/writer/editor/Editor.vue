@@ -1590,12 +1590,15 @@ onBeforeUnmount(() => {
 
 /* A commented passage: marked in the text, with the comment on hover. */
 .ProseMirror mark.comment {
-  background-color: color-mix(in srgb, var(--color-comment) 30%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-comment) 20%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 30%, transparent);
   border-radius: 0.15em;
   color: inherit;
   cursor: pointer;
   padding: 0;
+}
+.dark .ProseMirror mark.comment {
+  background-color: color-mix(in srgb, var(--color-comment) 30%, transparent);
 }
 /* A comment inside another: the tints add up, and the edges are the outer's. */
 .ProseMirror mark.comment mark.comment {
@@ -1603,8 +1606,10 @@ onBeforeUnmount(() => {
   padding: 0;
 }
 .ProseMirror mark.comment:hover {
-  background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-comment) 30%, transparent);
+}
+.dark .ProseMirror mark.comment:hover {
+  background-color: color-mix(in srgb, var(--color-comment) 45%, transparent);
 }
 /* What the spelling checker found: a misspelling, and grammar. */
 .ProseMirror .spelling-error,
@@ -1814,8 +1819,8 @@ div.ProseMirror pre {
 /* The comment gone to last, from the comments list or the caret: drawn over
    its highlight, inside the mark. */
 .ProseMirror .comment-current {
-  background-color: color-mix(in srgb, var(--color-comment) 40%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-comment) 30%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment) 30%, transparent);
   border-radius: 0.15em;
 }
 

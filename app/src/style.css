@@ -16,7 +16,7 @@
   --color-surface-750: color-mix(in srgb, var(--p-surface-700), var(--p-surface-800));
   /* A comment's colour: tinted for its passage's highlight in the text and
      the line under it, and plain for the passage's edge in the Comments tab. */
-  --color-comment: rgb(96 165 250);
+  --color-comment: var(--p-violet-400);
 }
 
 /* The typography plugin wraps every block quote in curly quotes, and inline
