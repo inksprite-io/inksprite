@@ -550,6 +550,59 @@ describe('comments', () => {
       expect(threads(document.id).cabcd2.status).toBe('open')
     })
 
+    it('opens a comment it resolved again once its words are back, the edit undone in the text or a version restored', async () => {
+      const document = chapter()
+
+      await edit('She walked to the door.', 'She ran.')
+      expect(threads(document.id).cabcd2).toMatchObject({ status: 'resolved', gone: true })
+      expect((await executeReadDocument({ path: 'Chapter 1' }, context)).comments).toHaveLength(1)
+
+      // As Mod-Z in the text or a version's restore leaves it: the words back, marker and all.
+      useDocuments(STORY).setContent(document.id, CHAPTER)
+
+      expect(threads(document.id).cabcd2).toMatchObject({ status: 'open', quote: 'walked' })
+      expect('gone' in threads(document.id).cabcd2).toBe(false)
+      const read = await executeReadDocument({ path: 'Chapter 1' }, context)
+      expect(read.comments.map(comment => comment.id)).toEqual(['cabcd1', 'cabcd2'])
+    })
+
+    it('lets the model resolve one that reads as open while its row has yet to say so', async () => {
+      const document = chapter()
+      const gone = { ...THREADS.cabcd2, status: 'resolved', gone: true }
+      store.updateDocument(document.id, { comments: { ...THREADS, cabcd2: gone } })
+      const listed = async () =>
+        (await executeReadDocument({ path: 'Chapter 1' }, context)).comments.map(c => c.id)
+      expect(await listed()).toEqual(['cabcd1', 'cabcd2'])
+
+      const result = await executeResolveComment({ path: 'Chapter 1', id: 'cabcd2' }, context)
+
+      expect(result).toMatchObject({ success: true, resolved: 'cabcd2' })
+      expect(result.already).toBeUndefined()
+      expect(threads(document.id).cabcd2.status).toBe('resolved')
+      expect('gone' in threads(document.id).cabcd2).toBe(false)
+      expect(await listed()).toEqual(['cabcd1'])
+    })
+
+    it('says one resolved with its words is done while they are out of the text', async () => {
+      const document = chapter()
+      await edit('She walked to the door.', 'She ran.')
+
+      const result = await executeResolveComment({ path: 'Chapter 1', id: 'cabcd2' }, context)
+
+      expect(result).toMatchObject({ success: true, already: true })
+      expect(threads(document.id).cabcd2).toMatchObject({ status: 'resolved', gone: true })
+    })
+
+    it('leaves one the model resolved where it stood resolved, whatever is saved after', async () => {
+      const document = chapter()
+
+      await executeResolveComment({ path: 'Chapter 1', id: 'cabcd2' }, context)
+      expect('gone' in threads(document.id).cabcd2).toBe(false)
+      useDocuments(STORY).setContent(document.id, `${CHAPTER}\n\nMore.`)
+
+      expect(threads(document.id).cabcd2.status).toBe('resolved')
+    })
+
     it('rewrites a sentence a comment ends inside of, and resolves it', async () => {
       const document = text(
         'Chapter 1',
@@ -602,6 +655,6 @@ describe('comments', () => {
     )
     expect(content(document.id)).toBe('It was {==cold and narrow==}{>>cabcd1<<} up there.')
     expect(result.resolvedComments).toEqual([{ id: 'cabcd2', comment: 'too slow?' }])
-    expect(threads(document.id).cabcd2.status).toBe('resolved')
+    expect(threads(document.id).cabcd2).toMatchObject({ status: 'resolved', gone: true })
   })
 })

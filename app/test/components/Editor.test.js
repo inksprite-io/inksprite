@@ -1469,6 +1469,119 @@ describe('Editor', () => {
       wrapper.unmount()
     })
 
+    describe('a resolved comment', () => {
+      /** The one comment doc_2 has, resolved: its marker in the text still. */
+      const resolveIt = () => {
+        const comments = mockDocuments.get('doc_2').comments
+        comments.cabcd1 = { ...comments.cabcd1, status: 'resolved' }
+      }
+
+      it('keeps its marker in the text, drawn as no comment by a style that is this editor’s own', async () => {
+        const open = await mountAttached('doc_2')
+        expect(open.find('[data-resolved-comments]').exists()).toBe(false)
+        open.unmount()
+
+        resolveIt()
+        const wrapper = await mountAttached('doc_2')
+        expect(marked('doc_2').map(({ id }) => id)).toEqual(['cabcd1'])
+        const scope = wrapper.find('[data-editor]').attributes('data-editor')
+        expect(scope).toBeTruthy()
+        expect(wrapper.find('style[data-resolved-comments]').text()).toBe(
+          `[data-editor="${scope}"] .ProseMirror mark.comment[data-comment-id="cabcd1"]` +
+            '{background-color:transparent!important;border-bottom-color:transparent!important;cursor:inherit!important}'
+        )
+        // And nothing said on hovering over it.
+        expect(wrapper.find('.ProseMirror [title]').exists()).toBe(false)
+        wrapper.unmount()
+      })
+
+      it('is nothing for the caret, a click, Mod-Shift-M or the menu to find', async () => {
+        resolveIt()
+        const wrapper = await mountAttached('doc_2')
+        const page = wrapper.find('.ProseMirror').element
+        page.focus()
+
+        select('doc_2', 12)
+        await flushPromises()
+        expect(currentComment.value).toBe(null)
+
+        clickAt(wrapper, 12)
+        expect(useSidebarTab().take()).toBe(null)
+
+        const asked = replyRequest.value
+        page.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'M', metaKey: true, shiftKey: true, bubbles: true })
+        )
+        await flushPromises()
+        expect(replyRequest.value).toBe(asked)
+        expect(currentComment.value).toBe(null)
+
+        const menu = wrapper.findComponent({ name: 'EditorMenu' })
+        expect(menu.props('shownComment')('cabcd1')).toBe(false)
+        wrapper.unmount()
+      })
+
+      it('leaves the open comment around it for the caret to find', async () => {
+        const wrapper = await mountAttached('doc_2')
+        const editor = useEditor()
+        const state = editor.stateOf('doc_2')
+        // A second comment on "ol" of "cold", resolved: the innermost at the caret.
+        mockDocuments.get('doc_2').comments.cdone1 = {
+          status: 'resolved',
+          quote: 'ol',
+          posts: [{ author: 'writer', text: 'done', created: 1 }],
+        }
+        const mark = state.schema.marks.comment.create({ id: 'cdone1' })
+        editor.dispatch('doc_2', state.tr.addMark(11, 13, mark).setMeta('addToHistory', false))
+        wrapper.find('.ProseMirror').element.focus()
+
+        select('doc_2', 12)
+        await flushPromises()
+
+        expect(currentComment.value).toMatchObject({ documentId: 'doc_2', id: 'cabcd1' })
+        expect(wrapper.findComponent({ name: 'EditorMenu' }).props('shownComment')('cabcd1')).toBe(
+          true
+        )
+        leaveComment('doc_2')
+        wrapper.unmount()
+      })
+
+      it('shows its passage while it is the one picked in the list', async () => {
+        resolveIt()
+        const wrapper = await mountAttached('doc_2')
+        expect(wrapper.find('.ProseMirror .comment-current').exists()).toBe(false)
+
+        goToComment('doc_2', 'cabcd1')
+        await flushPromises()
+        expect(wrapper.find('.ProseMirror .comment-current').text()).toBe('cold')
+
+        leaveComment('doc_2')
+        wrapper.unmount()
+      })
+    })
+
+    it('copies a comment and a suggestion as spans that show nothing anywhere else', async () => {
+      const wrapper = await mountAttached('doc_2')
+      const { view } = wrapper.vm.$.setupState
+      const holder = document.createElement('div')
+      holder.appendChild(
+        view.someProp('clipboardSerializer').serializeFragment(view.state.doc.content)
+      )
+      expect(holder.querySelector('mark')).toBeNull()
+      expect(holder.querySelector('span[data-comment-id="cabcd1"]').textContent).toBe('cold')
+      wrapper.unmount()
+
+      const suggested = await mountAttached('doc_s')
+      const other = suggested.vm.$.setupState.view
+      const halves = document.createElement('div')
+      halves.appendChild(
+        other.someProp('clipboardSerializer').serializeFragment(other.state.doc.content)
+      )
+      expect(halves.querySelector('ins, del')).toBeNull()
+      expect(halves.textContent).toBe('A coldwarm night.')
+      suggested.unmount()
+    })
+
     it('takes up a comment gone to before its document opened', async () => {
       goToComment('doc_2', 'cabcd1')
       const wrapper = await mountAttached('doc_2')

@@ -38,6 +38,9 @@ import {
   settleThreads,
   threadState,
   isResolved,
+  asOpen,
+  asResolved,
+  holdsMarkerOf,
   resolvedIds,
   shownIn,
   withShownOnly,
@@ -467,6 +470,42 @@ describe('threads', () => {
     expect(isResolved(undefined)).toBe(false)
   })
 
+  it('stands open with its marker back in the text when it was resolved because its words went', () => {
+    const open = thread('reword this', 'cold and narrow')
+    const gone = asResolved(open, { gone: true })
+    expect(gone).toMatchObject({ status: 'resolved', gone: true })
+    // Out of the text it is resolved; back in it, the change was taken back.
+    expect(threadState(gone, false)).toBe('resolved')
+    expect(threadState(gone, true)).toBe('open')
+    expect(isResolved(gone)).toBe(false)
+
+    // Resolved or opened where it stands, it is tied to its words no longer.
+    expect(asResolved(gone)).toEqual({ ...open, status: 'resolved' })
+    expect(asOpen(gone)).toEqual(open)
+    expect(asResolved(open)).toEqual({ ...open, status: 'resolved' })
+  })
+
+  it('opens one resolved because its words went once a save finds its marker in the text', () => {
+    const MARKED = 'We had a {==cold and narrow==}{>>c7k2m1<<} attic.'
+    const open = thread('reword this', 'cold and narrow')
+    const byHand = { c7k2m1: asResolved(open) }
+    const byEdit = { c7k2m1: asResolved(open, { gone: true }) }
+
+    // With its words out of the text, as the change left it.
+    expect(settleThreads('We had a warm loft.', byEdit)).toBe(byEdit)
+
+    const back = settleThreads(MARKED, byEdit)
+    expect(back.c7k2m1).toMatchObject({
+      status: 'open',
+      quote: 'cold and narrow',
+      after: ' attic.',
+    })
+    expect('gone' in back.c7k2m1).toBe(false)
+
+    // One resolved where it stood stays so, its marker in the text all along.
+    expect(settleThreads(MARKED, byHand).c7k2m1.status).toBe('resolved')
+  })
+
   it("stands open while a suggestion's marks are in the text, whatever its thread says", () => {
     const settled = { status: 'resolved', quote: 'cold', posts: [], suggestion: { text: 'warm' } }
     expect(threadState(settled, true)).toBe('open')
@@ -800,6 +839,26 @@ describe('what shows as a comment', () => {
     // Not the suggestion, which keeps no marker, nor an id no marker could be under.
     expect(resolvedIds(threads)).toEqual(['cdone1'])
     expect(resolvedIds(undefined)).toEqual([])
+  })
+
+  it('shows one resolved because its words went, its marker being back', () => {
+    const back = { ...threads, cgone1: asResolved(thread('fix', 'attic'), { gone: true }) }
+    expect(shownIn(back)('cgone1')).toBe(true)
+    expect(resolvedIds(back)).toEqual(['cdone1'])
+  })
+
+  it('finds the marker of any of some comments in one pass over the text', () => {
+    const md = 'A {==cold==}{>>copen1<<} and {==narrow==}{>>cdone1<<} attic.'
+    expect(holdsMarkerOf(md, ['cdone1'])).toBe(true)
+    expect(holdsMarkerOf(md, ['cnone1', 'copen1'])).toBe(true)
+    expect(holdsMarkerOf(md, ['cnone1'])).toBe(false)
+    expect(holdsMarkerOf(md, [])).toBe(false)
+    // An id alone is no marker, nor is a suggestion's.
+    expect(holdsMarkerOf('See cdone1, {--x--}{>>cdone1<<}.', ['cdone1'])).toBe(false)
+    // As `closeMarkup` writes it, for every id it can.
+    for (const id of ['abcd', 'c7k2m1', 'z9z9z9z9z9z9']) {
+      expect(holdsMarkerOf(`a${closeMarkup(id)}`, [id])).toBe(true)
+    }
   })
 
   it('leaves in only the markers that show, and the words of the rest', () => {

@@ -6,8 +6,10 @@
  *
  * Cut, Copy and the keys' Paste are the editor's own: the view writes and
  * reads the clipboard in its copy and paste events, with the document's
- * formatting as HTML. A paste chosen from a menu has no paste event, so the
- * clipboard is read instead, which a browser may ask the writer to allow.
+ * formatting as HTML, but for its comments and suggestions, which go as
+ * spans that show nothing in another app (`clipboardSerializer`). A paste
+ * chosen from a menu has no paste event, so the clipboard is read instead,
+ * which a browser may ask the writer to allow.
  */
 
 import { DOMSerializer, Slice } from 'prosemirror-model'

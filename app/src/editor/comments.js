@@ -147,6 +147,24 @@ export function closeMarkup(id) {
   return `==}{>>${id}<<}`
 }
 
+/** The end of any comment's markup, its id caught. */
+const CLOSERS = /==\}\{>>([a-z0-9]{4,12})<<\}/g
+
+/**
+ * Whether a text holds the marker of any of these comments: one pass over
+ * the text, however many there are.
+ *
+ * @param {string} content
+ * @param {string[]} ids
+ * @returns {boolean}
+ */
+export function holdsMarkerOf(content, ids) {
+  if (ids.length === 0) return false
+  const wanted = new Set(ids)
+  for (const [, id] of content.matchAll(CLOSERS)) if (wanted.has(id)) return true
+  return false
+}
+
 /**
  * What someone said, as a post keeps it: its lines, each with its spaces run
  * together and trimmed.
@@ -1061,28 +1079,71 @@ export function placedIds(content) {
 }
 
 /**
- * Whether a thread is a comment that has been resolved. Its marker stays on
- * its passage while its words are there, and says only where it is: the
- * thread says whether it is open. A suggestion that has been settled is not
- * one: its marks are gone with it.
+ * Whether a marker in the text is a resolved comment's, by its thread. Its
+ * marker stays on its passage while its words are there, and says only where
+ * it is: the thread says whether it is open. A suggestion that has been
+ * settled is not one: its marks are gone with it. Nor is a comment that was
+ * resolved because a change took its words out (`gone`): with its marker in
+ * the text its words are back, the change undone, and it is open again
+ * (`settleThreads` says so on the row at the next save).
  *
  * @param {CommentThread|null|undefined} thread
  * @returns {boolean}
  */
-export const isResolved = thread => !!thread && !thread.suggestion && thread.status === 'resolved'
+export const isResolved = thread =>
+  !!thread && !thread.suggestion && thread.status === 'resolved' && !thread.gone
+
+/**
+ * Whether a comment resolved with its words (`gone`) has them back: its
+ * marker is in the text, so everything reads it as open, while its row says
+ * resolved until the next save of the text writes it open. A row that came
+ * from another device can stay so for longer.
+ *
+ * @param {CommentThread|null|undefined} thread
+ * @param {boolean} placed - Whether its id is in the text
+ * @returns {boolean}
+ */
+export const wordsBack = (thread, placed) =>
+  placed && !!thread && !thread.suggestion && thread.status === 'resolved' && !!thread.gone
+
+/**
+ * A thread resolved: where it stands, its marker left on its words, or with
+ * `gone`, because a change took its words out of the text.
+ *
+ * @param {CommentThread} thread
+ * @param {{gone?: boolean}} [how]
+ * @returns {CommentThread}
+ */
+export function asResolved(thread, { gone = false } = {}) {
+  const { gone: _gone, ...rest } = thread
+  return { ...rest, status: 'resolved', ...(gone ? { gone: true } : {}) }
+}
+
+/**
+ * A thread open again.
+ *
+ * @param {CommentThread} thread
+ * @returns {CommentThread}
+ */
+export function asOpen(thread) {
+  const { gone: _gone, ...rest } = thread
+  return { ...rest, status: 'open' }
+}
 
 /**
  * How a thread stands: open on its passage, stale with its passage gone, or
  * resolved. A resolved comment is resolved with its marker in the text or
  * without. A suggestion's marks in the text make it open whatever its thread
- * says, which is how undoing an accept opens it again.
+ * says, which is how undoing an accept opens it again; so does the marker of
+ * a comment resolved because its words went (`gone`).
  *
  * @param {CommentThread} thread
  * @param {boolean} placed - Whether its id is in the text
  * @returns {'open'|'stale'|'resolved'}
  */
 export function threadState(thread, placed) {
-  if (thread.status === 'resolved' && !(placed && thread.suggestion)) return 'resolved'
+  const back = placed && (!!thread.suggestion || !!thread.gone)
+  if (thread.status === 'resolved' && !back) return 'resolved'
   return placed ? 'open' : 'stale'
 }
 
@@ -1164,6 +1225,13 @@ export function settleThreads(content, threads) {
     const quote = placed.map(run => run.text).join('\n\n')
     const end = Math.max(...placed.map(run => run.end))
     const { before, after } = wordsAround(text, placed[0].start, end)
+    // Resolved by a change that took its words out, and here they are with
+    // its marker: the change was taken back, and the resolve with it.
+    if (thread.status === 'resolved' && thread.gone) {
+      next[id] = { ...asOpen(thread), quote, before, after }
+      changed = true
+      continue
+    }
     if (
       thread.quote === quote &&
       (thread.before || '') === before &&

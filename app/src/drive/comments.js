@@ -32,7 +32,7 @@
  */
 
 import { Transform } from 'prosemirror-transform'
-import { commentRanges, newCommentId } from '@/editor/comments.js'
+import { asOpen, asResolved, commentRanges, newCommentId } from '@/editor/comments.js'
 import { schema } from '@/editor/schema.js'
 import { diffSequences } from '@/utils/diff.js'
 
@@ -645,8 +645,8 @@ export function commentsIn({ document, read, doc, threads, docId, tabId }) {
       changed++
     }
     next[id] = {
-      ...thread,
-      status: now,
+      // The Doc's resolve or reopen is of the comment where it stands.
+      ...(now === thread.status ? thread : now === 'open' ? asOpen(thread) : asResolved(thread)),
       posts,
       google: { doc: docId, id: comment.commentId, status },
     }
@@ -657,7 +657,7 @@ export function commentsIn({ document, read, doc, threads, docId, tabId }) {
   for (const [id, thread] of Object.entries(next)) {
     if (thread.google?.doc !== docId || thread.suggestion || there.has(thread.google.id)) continue
     const { google: _google, ...rest } = thread
-    next[id] = { ...rest, status: 'resolved' }
+    next[id] = asResolved(rest)
     if (thread.status !== 'resolved') changed++
   }
   return { doc: transform.doc, threads: next, came, changed: came + changed }

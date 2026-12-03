@@ -35,6 +35,9 @@ import { useDocuments } from './useDocuments.js'
 import { useEditor } from './useEditor.js'
 import {
   commentRanges,
+  asOpen,
+  asResolved,
+  wordsBack,
   commentsGone,
   commentsInDoc,
   commentsInMarkdown,
@@ -317,6 +320,8 @@ const ofText = (documentId, content) => {
  * @property {string} passage - As it reads now, or as it last read
  * @property {CommentThread} thread
  * @property {'open'|'stale'|'resolved'} state
+ * @property {boolean} [placed] - For a resolved one: its marker is on its
+ *   words still, so it has a place in the text to be shown at
  * @property {{out: string, in: string}} [change] - A suggestion's: what it
  *   takes out and puts in, as it reads now, or as it last read
  */
@@ -410,6 +415,7 @@ export function useComments(storyId) {
           passage: entry.passage,
           thread: /** @type {CommentThread} */ (threadIn(threads, entry.id)),
           state: 'resolved',
+          placed: true,
         })),
       draftAt: drafting ? draftPlace(documentId, shown) : null,
     }
@@ -729,8 +735,15 @@ export function useComments(storyId) {
   const resolve = (documentId, id) =>
     noted(documentId, () => {
       const thread = threadOf(documentId, id)
-      if (!thread || thread.status === 'resolved') return false
-      putThread(documentId, id, { ...thread, status: 'resolved' })
+      if (!thread) return false
+      // Resolved already, unless with its words, which are back: that one
+      // shows as open, and this resolves it where it stands.
+      const back = wordsBack(
+        thread,
+        placesOf(documentId).some(entry => entry.id === id)
+      )
+      if (thread.status === 'resolved' && !back) return false
+      putThread(documentId, id, asResolved(thread))
       leaveComment(documentId)
       return true
     })
@@ -752,7 +765,7 @@ export function useComments(storyId) {
       const placed = placesOf(documentId).some(entry => entry.id === id)
       const put = placed ? null : marker(documentId, id, thread)
       if (!placed && !put) return false
-      putThread(documentId, id, { ...thread, status: 'open' })
+      putThread(documentId, id, asOpen(thread))
       put?.()
       return true
     })
@@ -821,7 +834,11 @@ export function useComments(storyId) {
     }
     for (const gone of commentsGone(before, steps.doc)) {
       const taken = threadIn(threads, gone)
-      if (taken && !taken.suggestion) threads[gone] = { ...taken, status: 'resolved' }
+      // One resolved already stays as it was resolved: by hand, it is not
+      // its words' to bring back.
+      if (taken && !taken.suggestion && taken.status !== 'resolved') {
+        threads[gone] = asResolved(taken, { gone: true })
+      }
     }
     api.setThreads(documentId, threads)
     if (state) {

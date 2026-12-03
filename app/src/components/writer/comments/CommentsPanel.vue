@@ -237,9 +237,11 @@ const keyOf = (documentId, id) => `${documentId} ${id}`
 
 /**
  * Pick a thread: it becomes the current comment, which opens the field to
- * reply under it, and is gone to if it is on the text. It is made current
- * before its document opens, so the editor showing it finds it waiting. A
- * thread already picked stays as it is.
+ * reply under it, and is gone to if it is on the text: an open one on its
+ * passage, or a resolved one whose marker is on its words still, which the
+ * editor shows while it is picked. It is made current before its document
+ * opens, so the editor showing it finds it waiting. A thread already picked
+ * stays as it is.
  *
  * @param {string} documentId
  * @param {import('@/composables/useComments.js').ListedComment} comment
@@ -247,7 +249,7 @@ const keyOf = (documentId, id) => `${documentId} ${id}`
 const pick = (documentId, comment) => {
   if (isCurrent(documentId, comment.id)) return
   comments.goTo(documentId, comment.id)
-  if (comment.state === 'open') emit('open-document', documentId)
+  if (comment.state === 'open' || comment.placed) emit('open-document', documentId)
 }
 
 /** @type {import('vue').Ref<{ $el: HTMLElement }|null>} */

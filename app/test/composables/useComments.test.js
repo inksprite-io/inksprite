@@ -128,6 +128,8 @@ describe('useComments', () => {
       ['cdone2', 'd', 'resolved'],
       ['cdone0', 'gone', 'resolved'],
     ])
+    // Which of them has a place in the text to be shown at.
+    expect(group.resolved.map(c => !!c.placed)).toEqual([true, true, false])
   })
 
   it('leaves out a marker whose id is the name of an inherited property', () => {
@@ -275,6 +277,110 @@ describe('useComments', () => {
       useComments(STORY).accept(document.id, 'sabcd1')
       expect(store.getDocument(document.id).content).toBe('A night.')
       expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+    })
+
+    it('opens that comment again when the accept is undone in the text, as the suggestion is', () => {
+      const WAITING = 'A {--{==cold==}{>>cabcd1<<} --}{>>sabcd1<<}night.'
+      const document = text('Chapter', WAITING, {
+        cabcd1: open('cold', said('why cold?')),
+        sabcd1: pending('cold ', ''),
+      })
+      const editor = useEditor()
+      editor.open(document.id, document.content)
+      const comments = useComments(STORY)
+      const waiting = editor.markdown(document.id)
+
+      comments.accept(document.id, 'sabcd1')
+      editor.flush(document.id)
+      // Resolved with its words, and not where it stands.
+      expect(thread(document.id, 'cabcd1')).toMatchObject({ status: 'resolved', gone: true })
+      expect(comments.groups.value[0].resolved.map(c => c.id)).toContain('cabcd1')
+
+      // Mod-Z in the text.
+      expect(undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))).toBe(true)
+      expect(editor.markdown(document.id)).toBe(waiting)
+      // At once in the list, before anything is saved.
+      const [group] = comments.groups.value
+      expect(group.comments.map(c => [c.id, c.state])).toEqual([
+        ['cabcd1', 'open'],
+        ['sabcd1', 'open'],
+      ])
+      expect(group.resolved).toEqual([])
+
+      // And on the row with the save.
+      editor.flush(document.id)
+      expect(thread(document.id, 'cabcd1').status).toBe('open')
+      expect('gone' in thread(document.id, 'cabcd1')).toBe(false)
+      expect(thread(document.id, 'sabcd1').status).toBe('open')
+    })
+
+    it('leaves a comment resolved by hand resolved when an accept over its words is undone in the text', () => {
+      const document = text('Chapter', 'A {--{==cold==}{>>cabcd1<<} --}{>>sabcd1<<}night.', {
+        cabcd1: open('cold', said('why cold?')),
+        sabcd1: pending('cold ', ''),
+      })
+      const editor = useEditor()
+      editor.open(document.id, document.content)
+      const comments = useComments(STORY)
+
+      comments.resolve(document.id, 'cabcd1')
+      comments.accept(document.id, 'sabcd1')
+      editor.flush(document.id)
+      // Resolved before its words went, and not because they did.
+      expect('gone' in thread(document.id, 'cabcd1')).toBe(false)
+
+      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
+      editor.flush(document.id)
+
+      expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+      expect(thread(document.id, 'sabcd1').status).toBe('open')
+      expect(comments.groups.value[0].comments.map(c => c.id)).toEqual(['sabcd1'])
+    })
+
+    it('resolves a comment that shows as open while its row has yet to say so', () => {
+      // As a merge of two devices can leave it, and as it is between an undo
+      // and the save: resolved with its words, which are in the text.
+      const document = text('Chapter', 'A {==cold==}{>>cabcd1<<} night.', {
+        cabcd1: open('cold', said('why cold?')),
+      })
+      store.updateDocument(document.id, {
+        comments: {
+          cabcd1: { ...open('cold', said('why cold?')), status: 'resolved', gone: true },
+        },
+      })
+      const comments = useComments(STORY)
+      expect(comments.groups.value[0].comments.map(c => [c.id, c.state])).toEqual([
+        ['cabcd1', 'open'],
+      ])
+
+      expect(comments.resolve(document.id, 'cabcd1')).toBe(true)
+
+      expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+      expect('gone' in thread(document.id, 'cabcd1')).toBe(false)
+      expect(comments.groups.value[0].comments).toEqual([])
+      // Resolved where it stands, it is resolved already.
+      expect(comments.resolve(document.id, 'cabcd1')).toBe(false)
+    })
+
+    it('leaves a comment resolved by hand as it is when its words come back', () => {
+      const document = text('Chapter', 'A {==cold==}{>>cabcd1<<} night.', {
+        cabcd1: open('cold', said('why cold?')),
+      })
+      const editor = useEditor()
+      const state = editor.open(document.id, document.content)
+      const comments = useComments(STORY)
+
+      comments.resolve(document.id, 'cabcd1')
+      expect('gone' in thread(document.id, 'cabcd1')).toBe(false)
+      // Its words deleted, and the delete undone.
+      editor.dispatch(document.id, closeHistory(state.tr).delete(3, 7))
+      editor.flush(document.id)
+      undo(editor.stateOf(document.id), tr => editor.dispatch(document.id, tr))
+      editor.flush(document.id)
+
+      expect(store.getDocument(document.id).content).toBe('A {==cold==}{>>cabcd1<<} night.')
+      expect(thread(document.id, 'cabcd1').status).toBe('resolved')
+      expect(comments.groups.value[0].comments).toEqual([])
     })
 
     it('resolves nothing for a marker accepting takes out whose id is the name of an inherited property', () => {

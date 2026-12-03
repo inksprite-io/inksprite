@@ -337,6 +337,45 @@ describe('CommentsPanel', () => {
     expect(comments.deletePost).toHaveBeenCalledWith('doc_1', 'cdone1', 0)
   })
 
+  it('goes to a resolved comment that is on its words still, opening its document, and to no document for one that is not', async () => {
+    comments.groups = ref([
+      {
+        ...GROUPS[0],
+        resolved: [
+          { ...listed('cdone2', 'still here', 'resolved', said('fixed')), placed: true },
+          listed('cdone1', 'done', 'resolved', said('fixed')),
+        ],
+      },
+    ])
+    const wrapper = mountPanel()
+    await wrapper.find('[data-action="show-resolved"]').trigger('click')
+
+    await pickEntry(wrapper, 'cdone2')
+    expect(comments.goTo).toHaveBeenCalledWith('doc_1', 'cdone2')
+    expect(wrapper.emitted('open-document')).toEqual([['doc_1']])
+
+    await pickEntry(wrapper, 'cdone1')
+    expect(comments.goTo).toHaveBeenCalledWith('doc_1', 'cdone1')
+    expect(wrapper.emitted('open-document')).toHaveLength(1)
+  })
+
+  it('takes nothing back with Mod-Z once a comment is deleted, there being nothing noted', async () => {
+    comments.undo = vi.fn(() => false)
+    const wrapper = mountPanel({}, { attachTo: document.body })
+    const panel = wrapper.find('[data-comments-panel]')
+    const entry = () => wrapper.find('[data-comment-entry="cabcd3"]')
+    await entry().find('[data-action="post-menu"]').trigger('click')
+    await entry().find('[data-action="delete-post"]').trigger('click')
+    expect(comments.deletePost).toHaveBeenCalledWith('doc_2', 'cabcd3', 0)
+
+    // The key is the panel's still, and says nothing when there is nothing to take back.
+    expect(document.activeElement).toBe(panel.element)
+    await panel.trigger('keydown', { key: 'z', metaKey: true })
+    expect(comments.undo).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('.p-toast-message')).toBeNull()
+    wrapper.unmount()
+  })
+
   it("writes a new comment in its place among its document's comments, and scrolls to it", async () => {
     const scrolled = vi.fn()
     window.HTMLElement.prototype.scrollIntoView = scrolled

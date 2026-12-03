@@ -699,6 +699,51 @@ describe.skipIf(!HAVE_SERVER)('a newer app’s records', () => {
     expect(b.db.documents.get('doc_scene')).toMatchObject({ parentId: 'doc_ch1' })
   })
 
+  it('hold an app from before on a text that keeps a resolved comment’s marker, and on no other', async () => {
+    const { a, b } = await twoDevices()
+    writeProject(a)
+    await settled(a)
+    await a.sync()
+    b.update({ format: 3 })
+    await b.sync()
+
+    // An open comment is as an app from before has it: nothing held.
+    const thread = { status: 'open', quote: 'locked', posts: [{ author: 'writer', text: 'how?' }] }
+    const chapter = a.db.documents.get('doc_ch1')
+    const commented = chapter.content.replace('locked', '{==locked==}{>>cabcd1<<}')
+    a.put('documents', {
+      ...chapter,
+      content: commented,
+      comments: { cabcd1: thread },
+      updated: 2000,
+    })
+    await settled(a)
+    await a.sync()
+    await b.sync()
+    expect(b.engine.status.phase).toBe('idle')
+    expect(b.db.documents.get('doc_ch1').content).toBe(commented)
+
+    // Resolved, its marker in the text still: that app would open it again as it saved.
+    a.put('documents', {
+      ...a.db.documents.get('doc_ch1'),
+      comments: { cabcd1: { ...thread, status: 'resolved' } },
+      updated: 3000,
+    })
+    await settled(a)
+    await a.sync()
+    await b.sync()
+    expect(b.engine.status).toMatchObject({ phase: 'held', error: null })
+    expect(b.db.documents.get('doc_ch1').comments.cabcd1.status).toBe('open')
+
+    b.update({})
+    await b.sync()
+    expect(b.engine.status.phase).toBe('idle')
+    expect(b.db.documents.get('doc_ch1')).toMatchObject({
+      content: commented,
+      comments: { cabcd1: { status: 'resolved' } },
+    })
+  })
+
   it('stop a whole read partway without removing what it hasn’t reached, read whole once updated', async () => {
     const { a, b } = await twoDevices()
     writeProject(a)

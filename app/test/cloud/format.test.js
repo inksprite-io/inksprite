@@ -121,5 +121,10 @@ describe('the format synced records carry', () => {
       keepsResolved({ type: 'text', content: null, comments: { cabcd1: thread('resolved') } })
     ).toBe(false)
     expect(keepsResolved(null)).toBe(false)
+    // Resolved because its words went, and they are back: open again, as an
+    // app from before would have it too.
+    expect(keepsResolved(text(marked, { cabcd1: { ...thread('resolved'), gone: true } }))).toBe(
+      false
+    )
   })
 })

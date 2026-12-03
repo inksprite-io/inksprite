@@ -158,5 +158,27 @@ export function markdownOfHtml(source, { pictures = false } = {}) {
   for (const link of page.querySelectorAll('a')) {
     if (!LINKED.test(link.getAttribute('href')?.trim() || '')) link.replaceWith(...link.childNodes)
   }
-  return serializeMarkdown(ProseMirrorDOMParser.fromSchema(schema).parse(page.body)).trim()
+  return markdownOfPage(page.body)
+}
+
+/** What names a comment or a suggestion on the clipboard, as the editor's own copy writes them. */
+const THREAD_ATTRIBUTES = ['data-comment-id', 'data-suggestion-id', 'data-suggestion']
+
+/**
+ * A page from outside as Markdown, read with the editor's schema. What names
+ * a comment or a suggestion comes off it first. Only the editor's own copy
+ * writes those, for its own paste to read, which keeps one only where the
+ * document has its thread. A page has no thread here, and one that carried
+ * the attributes (a site's `data-comment-id` on its readers' comments, say)
+ * would be read as text with comments and changes on it.
+ *
+ * @param {Element} root - The part of the page to read, cleaned of what is not its text
+ * @returns {string}
+ */
+export function markdownOfPage(root) {
+  // What is inside the root: the parser reads a root's children, never the root.
+  for (const node of root.querySelectorAll(`[${THREAD_ATTRIBUTES.join('], [')}]`)) {
+    for (const name of THREAD_ATTRIBUTES) node.removeAttribute(name)
+  }
+  return serializeMarkdown(ProseMirrorDOMParser.fromSchema(schema).parse(root)).trim()
 }

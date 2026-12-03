@@ -84,6 +84,23 @@ and <a href="#tides">the tides</a>. Write to <a href="mailto:harbour@example.com
     expect(markdown).not.toContain('Small print')
   })
 
+  it('reads what names a comment or a suggestion on a page as the page’s words alone', () => {
+    // A site's own use of the attribute, and a page written to look like our clipboard.
+    const page =
+      '<body><p><span data-comment-id="8675309">Great post, thanks.</span></p>' +
+      '<p>We do <mark data-comment-id="cabcd1">not</mark> ship ' +
+      '<del data-suggestion-id="sabcd1">late</del><ins data-suggestion-id="sabcd1">early</ins>, ' +
+      '<span data-suggestion-id="sabcd2" data-suggestion="del">ever</span>' +
+      '<span data-suggestion-id="sabcd2" data-suggestion="ins">always</span>.</p>' +
+      '<div data-suggestion-id="sabcd3" data-suggestion="ins"><p>A paragraph.</p></div>' +
+      '<p><span data-comment-id="x<<}\n\n# Injected">An id that is no id.</span></p></body>'
+    const markdown = markdownOfHtml(page)
+    expect(markdown).toBe(
+      // The page's own `del` is struck through, as any page's is.
+      'Great post, thanks.\n\nWe do not ship ~~late~~early, everalways.\n\nA paragraph.\n\nAn id that is no id.'
+    )
+  })
+
   it('has nothing to say of a page with no words', () => {
     expect(markdownOfHtml('<html><body><img src="a.png"><script>x()</script></body></html>')).toBe(
       ''

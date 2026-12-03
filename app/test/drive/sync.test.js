@@ -680,10 +680,17 @@ describe('syncDoc, comments both ways', () => {
     const synced = await sync({
       base: { ...baseOf(state.doc), ...made.base },
       mine,
-      threads: { ...made.threads, cmta02: { ...made.threads.cmta02, status: 'resolved' } },
+      threads: {
+        // With the note an app from before leaves on a thread it opens.
+        cmta01: { ...made.threads.cmta01, gone: true },
+        cmta02: { ...made.threads.cmta02, status: 'resolved' },
+      },
     })
     expect(serializeMarkdown(synced.doc)).toBe(as(mine))
     expect(synced.threads.cmta01.status).toBe('resolved')
+    // The Doc's resolve is of the comment where it stands: with the note it
+    // would read as open again, its marker being in the text.
+    expect('gone' in synced.threads.cmta01).toBe(false)
     expect(synced.threads.cmta02.status).toBe('resolved')
     expect(Object.values(threadsIn(state.doc)).map(each => each.status)).toEqual([
       'RESOLVED',
@@ -705,10 +712,11 @@ describe('syncDoc, comments both ways', () => {
     const again = await sync({
       base: { ...baseOf(state.doc), ...synced.base },
       mine: serializeMarkdown(synced.doc),
-      threads: synced.threads,
+      threads: { [id]: { ...thread, gone: true } },
     })
     expect(again.threads[id].status).toBe('resolved')
     expect(again.threads[id].google).toBeUndefined()
+    expect('gone' in again.threads[id]).toBe(false)
   })
 
   it('sends no comment too long for Docs, nor one whose words the Doc has not got', async () => {

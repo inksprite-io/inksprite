@@ -627,8 +627,14 @@
  *
  * @typedef {Object} CommentThread
  * @property {'open'|'resolved'} status - Resolved by the writer or the model.
- *   An open thread whose marker has left the text is stale: its passage was
- *   deleted. A marker in the text makes its thread open, whatever this says.
+ *   It alone says whether a comment is open: a resolved one's marker stays on
+ *   its words, and says only where it is. An open thread whose marker has
+ *   left the text is stale: its passage was deleted.
+ * @property {boolean} [gone] - On a comment resolved because a change took
+ *   its words out of the text (an edit, a suggestion accepted), and not where
+ *   it stands: it is open again once its marker is back in the text (the
+ *   change undone, a version restored), as a settled suggestion is with its
+ *   marks back
  * @property {string} quote - The passage as markdown, as it last read: what it
  *   was on, once it is gone, and what Reopen looks for
  * @property {string} [before] - The words just before the passage, as they last read

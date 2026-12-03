@@ -19,14 +19,11 @@
  * does not fetch it a second time.
  */
 
-import { DOMParser as ProseMirrorDOMParser } from 'prosemirror-model'
 import { fetch, fetchFromWeb } from '@/platform/fetch.js'
 import { isLocalAddress, siteOf } from './addresses.js'
-import { DROPPED } from '@/files/html.js'
+import { DROPPED, markdownOfPage } from '@/files/html.js'
 import { docxToMarkdown, isDocx } from '@/files/docx.js'
 import { UNKNOWN_MIME, extensionFor, inspectFile, mimeOf, titleOf } from '@/files/inspect.js'
-import { schema } from '@/editor/schema.js'
-import { serializeMarkdown } from '@/editor/markdown.js'
 import { ServiceError } from './answers.js'
 
 /** @typedef {import('./answers.js').Page} Page */
@@ -74,7 +71,7 @@ export function pageOfHtml(source, url) {
       link.removeAttribute('href')
     }
   }
-  const text = serializeMarkdown(ProseMirrorDOMParser.fromSchema(schema).parse(root)).trim()
+  const text = markdownOfPage(root)
   return { ...(title ? { title } : {}), text }
 }
 

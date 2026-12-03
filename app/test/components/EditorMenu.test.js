@@ -82,9 +82,10 @@ const viewOf = (text = TEXT, lints = LINTS) => {
 const views = []
 
 /** The menu, with PrimeVue's ContextMenu stood in for: what it is given to show is its model. */
-const mountMenu = () => {
+const mountMenu = (props = {}) => {
   const show = vi.fn()
   const wrapper = mount(EditorMenu, {
+    props,
     global: {
       stubs: {
         ContextMenu: {
@@ -364,6 +365,37 @@ describe('EditorMenu', () => {
       await item(wrapper, 'Resolve comment').command()
       expect(wrapper.emitted('reply-comment')).toEqual([['c7k2m1']])
       expect(wrapper.emitted('resolve-comment')).toEqual([['c7k2m1']])
+    })
+
+    it('offers a new comment where the caret is in one that shows nothing, a resolved one', async () => {
+      const view = viewOf('It was a {==dark==}{>>c7k2m1: reword<<} night.', [])
+      const shownComment = vi.fn(() => false)
+      const { wrapper } = mountMenu({ shownComment })
+      await openAt(wrapper, view, 11)
+      expect(shownComment).toHaveBeenCalledWith('c7k2m1')
+      expect(labels(model(wrapper))).not.toContain('Reply to comment…')
+      expect(labels(model(wrapper))).not.toContain('Resolve comment')
+      expect(labels(model(wrapper))).toContain('Comment…')
+    })
+
+    it('answers the open comment around one that shows nothing', async () => {
+      const view = viewOf('It {==was a {==dark==}{>>cdone1<<} night==}{>>couter<<}.', [])
+      const { wrapper } = mountMenu({ shownComment: id => id === 'couter' })
+      await openAt(wrapper, view, 11)
+      await item(wrapper, 'Reply to comment…').command()
+      expect(wrapper.emitted('reply-comment')).toEqual([['couter']])
+    })
+
+    it('copies as Markdown without a comment or a suggestion in it', async () => {
+      const view = viewOf(
+        'A {==cold==}{>>c7k2m1<<} night, {--damp--}{>>sabcd1<<}{++dry++}{>>sabcd1<<}.',
+        []
+      )
+      const { wrapper } = mountMenu()
+      select(view, 1, view.state.doc.content.size - 1)
+      await openAt(wrapper, view, 4)
+      await item(wrapper, 'Copy as Markdown').command()
+      expect(clipboard.writeText).toHaveBeenCalledWith('A cold night, dampdry.')
     })
   })
 

@@ -47,15 +47,16 @@ ready.
 - Hover over something said and click its dots for **Edit** (anything you
   said) and **Delete**. Deleting the first one deletes the comment; deleting
   a reply deletes just that reply.
-- The tick (**Resolve**) takes the comment off the passage and leaves the
+- The tick (**Resolve**) takes the highlight off the passage and leaves the
   passage as it is. The comment is kept with the resolved ones in the
   Comments tab.
 
-<kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows and Linux)
-brings back a comment you resolved in the editor. It doesn't take back a
-comment you've just made, or one you deleted. Pressed in the **Comments**
-tab, it takes back the last reply, edit, resolve, reopen or delete you made
-there.
+Pressed in the **Comments** tab, <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd>
+<kbd>Z</kbd> on Windows and Linux) takes back the last thing you did there:
+a reply, an edit, a resolve, a reopen, or a reply you deleted. A deleted
+comment can't be brought back, and once you delete one the tab has nothing
+earlier to take back either. In the text, <kbd>⌘</kbd> <kbd>Z</kbd> leaves
+comments alone: it doesn't take back one you've made, resolved or deleted.
 
 Delete a commented passage and its comment stays in the Comments tab, struck
 through, until you resolve it. <kbd>⌘</kbd> <kbd>Z</kbd> brings the passage
@@ -82,9 +83,11 @@ passage struck through.
 The comment you picked, or the one the caret is in, is ringed in the list.
 
 The clock at the top (**Show resolved comments**) lists the resolved ones too.
-The circular arrow (**Reopen**) in place of the tick puts one back on its
-passage, if its words are still in the text, and **Delete** on its first
-post's dots deletes it for good.
+Click one whose words are still in the text to see its passage, tinted while
+it's picked. The circular arrow (**Reopen**) in place of the tick opens it
+again on that passage, wherever your edits have taken it. If its words have
+been deleted or rewritten, it says so and stays resolved. **Delete** on its
+first post's dots deletes it for good.
 
 <Screenshot name="research-comments" alt="The Comments tab with three comments on a design doc, one of them marked in the text" />
 
@@ -102,6 +105,14 @@ document:
 `{==…==}` holds the passage and `{>>…<<}` the comment's id. A comment on
 words inside another's sits inside its markup. Where two only partly overlap,
 one of them is written in two pieces with the same id.
+
+A resolved comment keeps its markup while its words are in the text, which
+is how **Reopen** finds its passage. Deleting the comment takes the markup
+out.
+
+Text you copy or drag out of inksprite comes without its comments: no
+highlight in what you paste elsewhere, and no markup from **Copy as
+Markdown**. Cut and paste within a document moves a comment with its words.
 
 What was said, by
 whom, and the replies are kept with the document, apart from its text: in the
@@ -134,10 +145,11 @@ them, and it:
 
 Any change to a passage's words resolves its comment. In a chat that asks
 first, the rewrite is a [suggestion](#suggestions), and the comment is resolved
-when you accept it. When the model rewrites a whole document, a comment stays
-if its words are still there unchanged. A
-resolved comment is kept, so **Reopen** brings back a note to yourself that
-the model rewrote. If some comments are notes to yourself, say which ones are
+when you accept it. When it resolves a comment without changing the passage,
+that doesn't wait for you, even in such a chat: **Reopen** brings the comment
+back. When the model rewrites a whole document, a comment stays if its words
+are still there unchanged. A resolved comment is kept in the Comments tab,
+and undoing the model's edit in the text brings it back with its words. If some comments are notes to yourself, say which ones are
 for the model.
 
 The model also leaves comments of its own: ask for notes on a chapter and it
@@ -181,6 +193,9 @@ comment.
 text or in the tab.
 
 - Accepting resolves the comments on the words it takes out.
+- A suggestion you copy is pasted as plain words, here or anywhere else: what
+  it takes out, then what it puts in. Cut and paste moves it within its
+  document.
 - Type over a suggestion's words and it's no longer in the text; the tick
   (**Resolve**) on its card closes it.
 - With **Show resolved comments** on, a settled suggestion says **Accepted**,

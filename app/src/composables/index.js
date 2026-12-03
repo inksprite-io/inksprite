@@ -40,7 +40,7 @@
  * - **useTrash** - The trash: what a project's holds of its documents and chats, and the projects in it, to restore or delete for good
  * - **useVersions** - A text document's versions, listed, compared with the text now, restored, named and kept; and the Versions dialog's state
  * - **useNarration** - A project read aloud: its voices and hints, a document's speakers, and the readings
- * - **useComments** - The writer's comments in a project, by document, kept up as they are typed; going to one, and resolving it
+ * - **useComments** - The writer's comments in a project, by document, kept up as they are typed; going to one, resolving it and opening it again by its thread alone, and deleting it for good
  * - **useSpeech** - Something read aloud then and there, a line at a time: a chat message. One thing at a time, app-wide
  * - **useSpeechServer** - What documents are read aloud through: a project's connection and model, as a request needs them, and the model's voices
  *

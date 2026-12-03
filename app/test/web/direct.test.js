@@ -45,6 +45,18 @@ describe('pageOfHtml', () => {
 
     expect(page.text).toContain('The rest of the page.')
   })
+
+  it('reads a page’s own comment sections as their words, with no comment of ours made of them', () => {
+    const page = pageOfHtml(
+      '<html><body><p>The post.</p>' +
+        '<p><span data-comment-id="8675309">Great post, thanks.</span> ' +
+        '<del data-suggestion-id="sabcd1">Old</del><ins data-suggestion-id="sabcd1">New</ins></p>' +
+        '</body></html>',
+      'https://example.org'
+    )
+
+    expect(page.text).toBe('The post.\n\nGreat post, thanks. ~~Old~~New')
+  })
 })
 
 // Each test sets the answer it needs. A hook that clears the mock would make

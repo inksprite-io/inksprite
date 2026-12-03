@@ -32,11 +32,8 @@
  * reason, rather than read out as noise.
  */
 
-import { withoutHead } from './html.js'
+import { markdownOfPage, withoutHead } from './html.js'
 import { MIB, TooLargeError, unzipWithin } from '@/utils/unzip.js'
-import { DOMParser as ProseMirrorDOMParser } from 'prosemirror-model'
-import { schema } from '@/editor/schema.js'
-import { serializeMarkdown } from '@/editor/markdown.js'
 
 /** The files an epub's text is in, or that say where it is. */
 /** The most text a book is taken to hold, unpacked: far more than any does. */
@@ -371,7 +368,7 @@ export function pageMarkdown(source, cuts = new Map()) {
   for (const node of page.querySelectorAll(DROPPED)) node.remove()
   // A link is its words: what it points at is a place in the zip.
   for (const link of page.querySelectorAll('a')) link.replaceWith(...link.childNodes)
-  return serializeMarkdown(ProseMirrorDOMParser.fromSchema(schema).parse(page.body)).trim()
+  return markdownOfPage(page.body)
 }
 
 /**

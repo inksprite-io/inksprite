@@ -16,7 +16,7 @@
  */
 
 import { mayHoldFormula } from '@/utils/tex.js'
-import { closeMarkup, resolvedIds } from '@/editor/comments.js'
+import { holdsMarkerOf, resolvedIds } from '@/editor/comments.js'
 
 /**
  * The newest format this app reads, and so the newest a record it writes may
@@ -79,7 +79,7 @@ export const RESOLVED_FORMAT = 4
 export const keepsResolved = row =>
   row?.type === 'text' &&
   typeof row.content === 'string' &&
-  resolvedIds(row.comments).some(id => row.content.includes(closeMarkup(id)))
+  holdsMarkerOf(row.content, resolvedIds(row.comments))
 
 /**
  * The format a record is written in: the oldest that holds it.

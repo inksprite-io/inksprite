@@ -9,6 +9,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { EditorState } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 import 'prosemirror-view/style/prosemirror.css'
+import { clipboardSerializer } from '@/editor/clipboard.js'
 import { COMPARED, versionBetween } from '@/editor/comparison.js'
 import { mapHrefs } from '@/editor/links.js'
 import { figuresPlugin, pictures } from '@/editor/pictures.js'
@@ -88,6 +89,8 @@ onMounted(() => {
       class:
         'version-text prose prose-sm font-sans dark:prose-invert max-w-none [&_li>*]:my-0 py-3 focus:outline-none',
     },
+    // A copy from here is as clean of comments and suggestions as one from the editor.
+    clipboardSerializer: clipboardSerializer(props.doc.type.schema),
     transformCopied: (_slice, editorView) => {
       const { from, to } = editorView.state.selection
       return mapHrefs(versionBetween(editorView.state.doc, from, to), href =>

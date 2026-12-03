@@ -78,6 +78,9 @@ import { lineCount } from '@/source/text.js'
 import {
   OPEN_MARKUP,
   commentOn,
+  asResolved,
+  wordsBack,
+  placedIds,
   commentsGone,
   commentsInDoc,
   countOpen,
@@ -1610,14 +1613,16 @@ export async function documentLocator(storyId, chat) {
  * @param {DocumentsApi} api
  * @param {string} documentId
  * @param {string[]} ids
+ * @param {{gone?: boolean}} [how] - `gone` where a change to the text took
+ *   their words out, so that taking the change back opens them again
  * @returns {CommentChange[]}
  */
-function resolving(api, documentId, ids) {
+function resolving(api, documentId, ids, how) {
   const threads = api.threadsOf(documentId) || {}
   return [...new Set(ids)].flatMap(id => {
     const before = threadIn(threads, id)
     if (!before || before.status === 'resolved') return []
-    return [{ id, before, after: { ...before, status: 'resolved' } }]
+    return [{ id, before, after: asResolved(before, how) }]
   })
 }
 
@@ -1977,7 +1982,12 @@ export async function executeResolveComment(args, context) {
       error: `"${args.id}" is a suggested change, which the writer accepts or rejects. To take it back, change its words back with edit_document.`,
     }
   }
-  const comments = resolving(api, document.id, [args.id])
+  // One resolved with its words, which are back, reads as open though its
+  // row has yet to say so: this resolves it where it stands.
+  const back = wordsBack(thread, placedIds(api.currentContent(document.id)).has(args.id))
+  const comments = back
+    ? [{ id: args.id, before: thread, after: asResolved(thread) }]
+    : resolving(api, document.id, [args.id])
   const done = {
     success: true,
     document: { id: document.id, title: document.title, path: pathOf(api, document) },
@@ -2803,7 +2813,9 @@ function changeSeen(context, api, document, tool, { before, own }, written) {
     name: context.postsAs,
   })
   // Made at once, the change resolves the comments whose passages it took.
-  const resolved = suggesting ? [] : resolving(api, document.id, commentsGone(before, doc))
+  const resolved = suggesting
+    ? []
+    : resolving(api, document.id, commentsGone(before, doc), { gone: true })
   const comments = [...changes, ...resolved]
   recording(
     context,
@@ -3059,7 +3071,8 @@ export async function executeUpdateDocument(args, context) {
   const comments = resolving(
     api,
     document.id,
-    resolved.map(comment => comment.id)
+    resolved.map(comment => comment.id),
+    { gone: true }
   )
   const resolvedComments = resolvedNote(comments, names)
 
@@ -3722,7 +3735,7 @@ function editDocument(context, api, document, names, path, asked) {
     return 'error' in change ? change : answerSeen(api, document, change, names, counts)
   }
 
-  const comments = resolving(api, document.id, made.resolved)
+  const comments = resolving(api, document.id, made.resolved, { gone: true })
   // What was said on each comment the edit resolved, for the model to see
   // what went with the old words.
   const resolvedComments = resolvedNote(comments, names)

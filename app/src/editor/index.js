@@ -9,7 +9,8 @@
  *   of the file format; `settleMarkdown` for text from outside; `appendBlocks`
  *   for joining markdown to markdown
  * - **comments** - A comment on a passage: the markup, the helpers, the parser rules, and
- *   the entries a list shows
+ *   the entries a list shows. Its thread says whether it is open; a resolved
+ *   one's marker stays in the text, and which markers show is `shownIn`
  * - **suggestions** - A suggested change: its markup and parser rules, a change
  *   laid out as one suggestion for each change in it, folded into the model's
  *   own where it touches them, where each is, and one accepted or rejected
@@ -30,7 +31,9 @@
  * - **spelling** - What the spelling checker found, drawn under the text, and
  *   the commands its menu runs; see `spelling/`
  * - **clipboard** - The selection as markdown, markdown pasted as what it
- *   stands for, and the clipboard read for a Paste from the editor's menu
+ *   stands for, the clipboard read for a Paste from the editor's menu, and
+ *   what a copy writes: comments and suggestions as spans that show nothing
+ *   anywhere else (`clipboardSerializer`)
  * - **insert** - A table, a horizontal rule or a code block put in from the
  *   editor's menu, where it is otherwise only typed
  * - **plainSearch** - The same for a plain document, in the CodeMirror view it
