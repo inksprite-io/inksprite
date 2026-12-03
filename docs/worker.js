@@ -5,18 +5,13 @@
  * in `dist` itself; this runs only for `/` and `/install`:
  *
  * - `/` is the landing page (`src/pages/index.astro`), but on the guide's own
- *   address, where it goes to Getting Started, and for now on inksprite.io,
- *   where it goes to the app: the page is built, and its words aren't
- *   written. On any other address, a preview's, it is the page.
+ *   address, where it goes to Getting Started.
  * - `/install`, the install script, is served as plain text, so a browser
  *   shows it to be read rather than downloading it.
  */
 
 /** Where the guide's front page sends its readers. */
 const GUIDE = '/getting-started/';
-
-/** Where inksprite.io's front page sends its visitors until the landing page is written. */
-const APP = 'https://app.inksprite.io/';
 
 /**
  * Answer a request that reached the Worker.
@@ -30,10 +25,6 @@ export async function handle(request, assets) {
 	if (url.pathname === '/' && url.hostname.startsWith('docs.')) {
 		// Temporary, so that browsers ask again if the guide gets a front page.
 		return Response.redirect(new URL(GUIDE, url).href, 302);
-	}
-	if (url.pathname === '/' && url.hostname === 'inksprite.io') {
-		// Temporary, so that browsers ask again once the landing page is there.
-		return Response.redirect(APP, 307);
 	}
 	const response = await assets.fetch(request);
 	if (url.pathname !== '/install' || !response.ok) return response;

@@ -98,20 +98,14 @@ describe("the app's Worker", () => {
 })
 
 describe("the docs site's Worker", () => {
-  it("sends inksprite.io's front page to the app, until the landing page is written", async () => {
+  it("serves the landing page from the built site as inksprite.io's front page", async () => {
     const response = await docs(new Request('https://inksprite.io/'), files())
-    expect(response.status).toBe(307)
-    expect(response.headers.get('location')).toBe('https://app.inksprite.io/')
-  })
-
-  it('serves the landing page from the built site on a preview’s address', async () => {
-    const response = await docs(new Request('https://inksprite-docs.example.workers.dev/'), files())
     expect(await response.text()).toBe('file /')
   })
 
-  it('holds back nothing but the front page', async () => {
-    const response = await docs(new Request('https://inksprite.io/download/'), files())
-    expect(await response.text()).toBe('file /download/')
+  it('serves the landing page on a preview’s address too', async () => {
+    const response = await docs(new Request('https://inksprite-docs.example.workers.dev/'), files())
+    expect(await response.text()).toBe('file /')
   })
 
   it("sends the guide's own front page to Getting Started", async () => {
