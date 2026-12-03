@@ -94,7 +94,13 @@ export {
 export { find, findAt, findNext, replaceCurrent, replaceAll, searchOf } from './search.js'
 export { searchProject } from './projectSearch.js'
 export { spellingKey, lintAt, replaceWith, forgetWord } from './spelling.js'
-export { selectionMarkdown, markdownSlice, pasteMarkdown, readClipboard } from './clipboard.js'
+export {
+  selectionMarkdown,
+  clipboardSerializer,
+  markdownSlice,
+  pasteMarkdown,
+  readClipboard,
+} from './clipboard.js'
 export { insertTable, insertRule, insertCodeBlock } from './insert.js'
 export { LAYOUT_LIMIT, laysOut } from './size.js'
 export {

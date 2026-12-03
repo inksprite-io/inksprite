@@ -1,8 +1,14 @@
 import { describe, it, expect } from 'vitest'
+import { DOMParser } from 'prosemirror-model'
 import { TextSelection } from 'prosemirror-state'
 import { createEditorState } from '../../src/editor/state.js'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
-import { pasteMarkdown, readClipboard, selectionMarkdown } from '../../src/editor/clipboard.js'
+import {
+  clipboardSerializer,
+  pasteMarkdown,
+  readClipboard,
+  selectionMarkdown,
+} from '../../src/editor/clipboard.js'
 
 /** Where `words` start in the state's document, or end. */
 const find = (state, words, end = false) => {
@@ -43,9 +49,101 @@ describe('selectionMarkdown', () => {
     expect(selectionMarkdown(state)).toBe('## The Ferry\n\n- one\n- two')
   })
 
-  it('keeps a comment as its markup', () => {
-    const state = selecting('It was a {==dark==}{>>c7k2m1<<} night.', 'It', 'night.')
-    expect(selectionMarkdown(state)).toBe('It was a {==dark==}{>>c7k2m1<<} night.')
+  it('leaves comments and suggestions out, their words as they are shown', () => {
+    const commented = selecting('It was a {==dark==}{>>c7k2m1<<} night.', 'It', 'night.')
+    expect(selectionMarkdown(commented)).toBe('It was a dark night.')
+
+    // Both of a suggestion's halves, as the page shows them: what it would
+    // take out, then what it would put in.
+    const suggested = selecting(
+      'She could charge {--more--}{>>sabcd1<<}{++twice as much++}{>>sabcd1<<}, **easily**.',
+      'She',
+      'easily'
+    )
+    expect(selectionMarkdown(suggested)).toBe('She could charge moretwice as much, **easily**')
+  })
+})
+
+describe('clipboardSerializer', () => {
+  /** A document's content as a copy writes it. */
+  const copied = markdown => {
+    const { doc, schema } = createEditorState(markdown)
+    const holder = document.createElement('div')
+    holder.appendChild(clipboardSerializer(schema).serializeFragment(doc.content))
+    return holder
+  }
+  /** What a paste here reads from it: each run of words with its marks. */
+  const pasted = holder => {
+    const { schema } = createEditorState('')
+    const runs = []
+    DOMParser.fromSchema(schema)
+      .parse(holder)
+      .descendants(node => {
+        if (!node.isText) return
+        const marks = node.marks.map(mark =>
+          mark.attrs.id ? `${mark.type.name}:${mark.attrs.id}` : mark.type.name
+        )
+        runs.push([node.text, ...marks])
+      })
+    return runs
+  }
+  const MARKED =
+    'A {==cold==}{>>cabcd1<<} night, {--damp--}{>>sabcd1<<}{++dry++}{>>sabcd1<<} and **dark**.'
+
+  it("writes a comment's mark and a suggestion's halves as spans, which show nothing elsewhere", () => {
+    const holder = copied(MARKED)
+
+    expect(holder.querySelector('mark, ins, del')).toBeNull()
+    expect(holder.querySelectorAll('[class]')).toHaveLength(0)
+    expect(holder.textContent).toBe('A cold night, dampdry and dark.')
+    expect(holder.querySelector('span[data-comment-id="cabcd1"]').textContent).toBe('cold')
+    expect(
+      [...holder.querySelectorAll('span[data-suggestion-id="sabcd1"]')].map(span => [
+        span.getAttribute('data-suggestion'),
+        span.textContent,
+      ])
+    ).toEqual([
+      ['del', 'damp'],
+      ['ins', 'dry'],
+    ])
+    // Everything else as the document has it.
+    expect(holder.querySelector('strong').textContent).toBe('dark')
+  })
+
+  it('is read back here as the marks it was, for the paste to keep or take off', () => {
+    expect(pasted(copied(MARKED))).toEqual([
+      ['A '],
+      ['cold', 'comment:cabcd1'],
+      [' night, '],
+      ['damp', 'deletion:sabcd1'],
+      ['dry', 'insertion:sabcd1'],
+      [' and '],
+      ['dark', 'strong'],
+      ['.'],
+    ])
+  })
+
+  it('still reads what a copy wrote before, and what the page itself shows', () => {
+    const holder = document.createElement('div')
+    holder.innerHTML =
+      '<p>A <mark class="comment" data-comment-id="cabcd1">cold</mark> night, ' +
+      '<del class="suggestion" data-suggestion-id="sabcd1">damp</del>' +
+      '<ins class="suggestion" data-suggestion-id="sabcd1">dry</ins>.</p>'
+    expect(pasted(holder)).toEqual([
+      ['A '],
+      ['cold', 'comment:cabcd1'],
+      [' night, '],
+      ['damp', 'deletion:sabcd1'],
+      ['dry', 'insertion:sabcd1'],
+      ['.'],
+    ])
+  })
+
+  it('writes a block a suggestion puts in whole as a block that names it', () => {
+    const holder = copied('Before.\n\n{++\n\n---\n\n++}{>>sabcd2<<}\n\nAfter.')
+    const block = holder.querySelector('[data-suggestion-id="sabcd2"]')
+    expect(block?.getAttribute('data-suggestion')).toBe('ins')
+    expect(holder.querySelector('ins, del')).toBeNull()
   })
 })
 

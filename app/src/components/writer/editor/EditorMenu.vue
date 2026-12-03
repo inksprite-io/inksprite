@@ -289,9 +289,7 @@ function clipboardItems(view) {
     {
       label: 'Copy as Markdown',
       disabled: empty,
-      command: then(view, () =>
-        navigator.clipboard.writeText(selectionMarkdown(view.state, id => given.shownComment(id)))
-      ),
+      command: then(view, () => navigator.clipboard.writeText(selectionMarkdown(view.state))),
     },
     ...copyPictureItems(view),
     {

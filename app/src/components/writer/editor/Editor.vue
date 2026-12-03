@@ -174,7 +174,6 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, nextTick, computed, ref, useId, watch } from 'vue'
-import { DOMSerializer } from 'prosemirror-model'
 import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
 import { NodeSelection, Plugin, TextSelection } from 'prosemirror-state'
 import 'prosemirror-view/style/prosemirror.css'
@@ -225,6 +224,7 @@ import {
 } from '@/composables/useComments.js'
 import { isMine, usePeople } from '@/cloud/people.js'
 import { draftRange, withDraft } from '@/editor/commentDraft.js'
+import { clipboardSerializer } from '@/editor/clipboard.js'
 import { suggestionAround, suggestionOf, suggestionRanges } from '@/editor/suggestions.js'
 import { useSidebarTab } from '@/composables/useSidebarTab.js'
 import { useFocusMode } from '@/composables/useFocusMode.js'
@@ -355,26 +355,6 @@ const resolvedStyle = computed(() => {
   return `${marks.join(',')}{background-color:transparent!important;border-bottom-color:transparent!important;cursor:inherit!important}`
 })
 
-/**
- * What a copy puts on the clipboard: the document's own HTML, but for the
- * mark of a comment that shows nothing, a resolved one, which is written as
- * a span. Pasted here it is the comment's marker still, so a cut and paste
- * moves it with its words; pasted anywhere else it is nothing, where a
- * `mark` would highlight words that showed no comment.
- *
- * @param {import('prosemirror-model').Schema} schema
- * @returns {DOMSerializer}
- */
-const clipboardFor = schema => {
-  const own = DOMSerializer.fromSchema(schema)
-  return new DOMSerializer(own.nodes, {
-    ...own.marks,
-    comment: (mark, inline) =>
-      shownComment(mark.attrs.id)
-        ? own.marks.comment(mark, inline)
-        : ['span', { 'data-comment-id': mark.attrs.id }, 0],
-  })
-}
 const people = usePeople(() => props.storyId)
 
 /** The thread of the comment showing, as the row has it now. */
@@ -1478,7 +1458,7 @@ onMounted(async () => {
   )
   view = new EditorView(page.value, {
     state,
-    clipboardSerializer: clipboardFor(state.schema),
+    clipboardSerializer: clipboardSerializer(state.schema),
     plugins: [
       links({
         edit: editLink,

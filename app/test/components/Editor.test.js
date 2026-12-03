@@ -870,6 +870,32 @@ describe('Editor', () => {
         expect(before).toContain('sabcd1')
         wrapper.unmount()
       })
+
+      // As a copy writes it now: spans, which another app shows as plain words.
+      const SPANS =
+        '<span data-suggestion-id="sabcd1" data-suggestion="del">cold</span>' +
+        '<span data-suggestion-id="sabcd1" data-suggestion="ins">warm</span>'
+
+      it('is moved by a cut and paste, and left out of a copy, written as a copy writes it', async () => {
+        const wrapper = await mountAttached('doc_s')
+        const editor = useEditor()
+        const { view } = wrapper.vm.$.setupState
+
+        // A copy, the suggestion still in the text: its words alone.
+        view.pasteHTML(`<p>A ${SPANS} night.</p>`)
+        await flushPromises()
+        expect(suggested('doc_s')).toEqual(['sabcd1', 'sabcd1'])
+        expect(editor.stateOf('doc_s').doc.textContent).toContain('A coldwarm night.')
+
+        // A cut: the whole text goes, and the paste brings the suggestion back.
+        const all = editor.stateOf('doc_s')
+        editor.dispatch('doc_s', all.tr.delete(1, all.doc.content.size - 1))
+        expect(suggested('doc_s')).toEqual([])
+        view.pasteHTML(`<p>A ${SPANS} night.</p>`)
+        await flushPromises()
+        expect(suggested('doc_s')).toEqual(['sabcd1', 'sabcd1'])
+        wrapper.unmount()
+      })
     })
 
     it('pastes a resolved comment cut from the text with its marker, resolved still', async () => {

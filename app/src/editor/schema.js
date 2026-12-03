@@ -282,8 +282,8 @@ const comment = {
       tag: 'mark[data-comment-id]',
       getAttrs: dom => ({ id: /** @type {HTMLElement} */ (dom).getAttribute('data-comment-id') }),
     },
-    // As a copy writes a comment that shows nothing, a resolved one: a span,
-    // which is nothing to whatever else it is pasted into.
+    // As a copy writes it (`clipboardSerializer`): a span, which is nothing
+    // to whatever else it is pasted into.
     {
       tag: 'span[data-comment-id]',
       getAttrs: dom => ({ id: /** @type {HTMLElement} */ (dom).getAttribute('data-comment-id') }),
@@ -316,6 +316,9 @@ const suggested = tag => {
     parseDOM: [
       { tag: `${tag}[data-suggestion-id]`, getAttrs },
       { tag: `div[data-suggestion-id][data-suggestion=${tag}]`, getAttrs },
+      // As a copy writes it (`clipboardSerializer`): a span, which is
+      // nothing to whatever else it is pasted into.
+      { tag: `span[data-suggestion-id][data-suggestion=${tag}]`, getAttrs },
     ],
     toDOM(mark, inline) {
       const attrs = { class: 'suggestion', 'data-suggestion-id': mark.attrs.id }
