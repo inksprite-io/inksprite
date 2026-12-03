@@ -490,250 +490,250 @@
 - [get][486]
 - [get][487]
 - [get][488]
-- [received][489]
-- [passed][490]
-- [held][491]
+- [get][489]
+- [received][490]
+- [passed][491]
 - [held][492]
-- [incoming][493]
+- [held][493]
 - [incoming][494]
 - [incoming][495]
-- [clashes][496]
+- [incoming][496]
 - [clashes][497]
 - [clashes][498]
-- [kept][499]
-  - [kept][500]
-- [kept][501]
-  - [kept][502]
-- [kept][503]
-  - [kept][504]
-- [kept][505]
-  - [kept][506]
-- [outbox][507]
+- [clashes][499]
+- [kept][500]
+  - [kept][501]
+- [kept][502]
+  - [kept][503]
+- [kept][504]
+  - [kept][505]
+- [kept][506]
+  - [kept][507]
 - [outbox][508]
 - [outbox][509]
 - [outbox][510]
-- [elsewhere][511]
-  - [Parameters][512]
-- [elsewhere][513]
-- [checked][514]
-- [check][515]
-- [behind][516]
-- [broken][517]
-- [repairTrees][518]
-  - [Parameters][519]
-- [take][520]
-  - [Parameters][521]
-- [openRecord][522]
-  - [Parameters][523]
-- [payload][524]
+- [outbox][511]
+- [elsewhere][512]
+  - [Parameters][513]
+- [elsewhere][514]
+- [checked][515]
+- [check][516]
+- [behind][517]
+- [broken][518]
+- [repairTrees][519]
+  - [Parameters][520]
+- [take][521]
+  - [Parameters][522]
+- [openRecord][523]
+  - [Parameters][524]
 - [payload][525]
-- [arrive][526]
-  - [Parameters][527]
-- [project][528]
-  - [project][529]
-- [gone][530]
-  - [Parameters][531]
-- [dropUnreceived][532]
-  - [Parameters][533]
-- [forget][534]
-  - [Parameters][535]
-- [make][536]
-  - [Parameters][537]
-- [pushGroup][538]
-  - [Parameters][539]
-- [batch][540]
-- [dropped][541]
-- [types][542]
-- [][543]
+- [payload][526]
+- [arrive][527]
+  - [Parameters][528]
+- [project][529]
+  - [project][530]
+- [gone][531]
+  - [Parameters][532]
+- [dropUnreceived][533]
+  - [Parameters][534]
+- [forget][535]
+  - [Parameters][536]
+- [make][537]
+  - [Parameters][538]
+- [pushGroup][539]
+  - [Parameters][540]
+- [batch][541]
+- [dropped][542]
+- [types][543]
 - [][544]
-- [print][545]
-- [file][546]
-- [stampNew][547]
-  - [Parameters][548]
-- [fresh][549]
-- [unsharedOf][550]
-  - [Parameters][551]
-- [ownFor][552]
-  - [Parameters][553]
-- [regroup][554]
-  - [Parameters][555]
-- [filter][556]
-- [again][557]
-- [send][558]
-  - [Parameters][559]
-- [send][560]
-  - [Parameters][561]
-- [pushed][562]
-- [upload][563]
-  - [Parameters][564]
-- [pending][565]
-- [fetchFiles][566]
-- [fetching][567]
-- [fetchOne][568]
-  - [Parameters][569]
-- [hasFile][570]
-  - [Parameters][571]
-- [fetchFile][572]
-  - [Parameters][573]
-- [want][574]
-- [fetchProjectFiles][575]
-  - [Parameters][576]
-- [fetchProjectFiles][577]
-  - [Parameters][578]
-- [keepOff][579]
-  - [Parameters][580]
-- [syncAgain][581]
-  - [Parameters][582]
-- [checkNextRound][583]
-- [cloud/format][584]
-- [FORMAT][585]
-- [FIRST][586]
-- [TEXT_FORMAT][587]
-- [textFormatOf][588]
-  - [Parameters][589]
-- [HELD_FORMAT][590]
-- [formatOf][591]
-  - [Parameters][592]
-- [SETTINGS][593]
+- [][545]
+- [print][546]
+- [file][547]
+- [stampNew][548]
+  - [Parameters][549]
+- [fresh][550]
+- [unsharedOf][551]
+  - [Parameters][552]
+- [ownFor][553]
+  - [Parameters][554]
+- [regroup][555]
+  - [Parameters][556]
+- [filter][557]
+- [again][558]
+- [send][559]
+  - [Parameters][560]
+- [send][561]
+  - [Parameters][562]
+- [pushed][563]
+- [upload][564]
+  - [Parameters][565]
+- [pending][566]
+- [fetchFiles][567]
+- [fetching][568]
+- [fetchOne][569]
+  - [Parameters][570]
+- [hasFile][571]
+  - [Parameters][572]
+- [fetchFile][573]
+  - [Parameters][574]
+- [want][575]
+- [fetchProjectFiles][576]
+  - [Parameters][577]
+- [fetchProjectFiles][578]
+  - [Parameters][579]
+- [keepOff][580]
+  - [Parameters][581]
+- [syncAgain][582]
+  - [Parameters][583]
+- [checkNextRound][584]
+- [cloud/format][585]
+- [FORMAT][586]
+- [FIRST][587]
+- [TEXT_FORMAT][588]
+- [textFormatOf][589]
+  - [Parameters][590]
+- [HELD_FORMAT][591]
+- [formatOf][592]
+  - [Parameters][593]
 - [SETTINGS][594]
-- [SETUP_SYNCED][595]
-- [OWN][596]
+- [SETTINGS][595]
+- [SETUP_SYNCED][596]
 - [OWN][597]
-- [STORY_ID][598]
-- [ROOT][599]
-- [isStoryId][600]
-  - [Parameters][601]
-- [From][602]
-  - [Properties][603]
-- [withOthers][604]
-  - [Parameters][605]
-- [refusal][606]
-  - [Parameters][607]
-- [isRow][608]
-  - [Parameters][609]
-- [belongs][610]
-  - [Parameters][611]
-- [cloud][612]
-- [cloud/invite][613]
-- [opened][614]
-- [takeInviteFromAddress][615]
-  - [Parameters][616]
-- [takeInvite][617]
-- [cloud/invited][618]
-- [cloud/local][619]
-- [putOf][620]
-  - [Parameters][621]
-- [putOf][622]
-  - [Parameters][623]
-- [putOf][624]
-  - [Parameters][625]
-- [putOf][626]
-  - [Parameters][627]
-- [putOf][628]
-  - [Parameters][629]
-- [removalOf][630]
-  - [Parameters][631]
-- [appLocal][632]
-  - [Parameters][633]
-- [intoEditor][634]
-  - [Parameters][635]
-- [keepClash][636]
-  - [Parameters][637]
-- [writeSetup][638]
-  - [Parameters][639]
-- [byTable][640]
-- [settings][641]
+- [OWN][598]
+- [STORY_ID][599]
+- [ROOT][600]
+- [isStoryId][601]
+  - [Parameters][602]
+- [From][603]
+  - [Properties][604]
+- [withOthers][605]
+  - [Parameters][606]
+- [refusal][607]
+  - [Parameters][608]
+- [isRow][609]
+  - [Parameters][610]
+- [belongs][611]
+  - [Parameters][612]
+- [cloud][613]
+- [cloud/invite][614]
+- [opened][615]
+- [takeInviteFromAddress][616]
+  - [Parameters][617]
+- [takeInvite][618]
+- [cloud/invited][619]
+- [cloud/local][620]
+- [putOf][621]
+  - [Parameters][622]
+- [putOf][623]
+  - [Parameters][624]
+- [putOf][625]
+  - [Parameters][626]
+- [putOf][627]
+  - [Parameters][628]
+- [putOf][629]
+  - [Parameters][630]
+- [removalOf][631]
+  - [Parameters][632]
+- [appLocal][633]
+  - [Parameters][634]
+- [intoEditor][635]
+  - [Parameters][636]
+- [keepClash][637]
+  - [Parameters][638]
+- [writeSetup][639]
+  - [Parameters][640]
+- [byTable][641]
 - [settings][642]
-- [write][643]
-  - [Parameters][644]
-- [straight][645]
-- [toStorage][646]
-  - [Parameters][647]
-- [versions][648]
-- [setup][649]
-- [][650]
-- [off][651]
-- [cloud/merge][652]
-- [Lost][653]
-  - [Properties][654]
-- [Merged][655]
-  - [Properties][656]
-- [MAX_EDITS][657]
-- [SMALL_CLASH][658]
-- [BY_ID][659]
-- [WORDS][660]
-- [same][661]
-  - [Parameters][662]
-- [comparable][663]
-  - [Parameters][664]
-- [mergeRow][665]
-  - [Parameters][666]
-- [row][667]
-  - [row][668]
-- [row][669]
-  - [row][670]
-- [row][671]
-  - [row][672]
-- [withoutBase][673]
+- [settings][643]
+- [write][644]
+  - [Parameters][645]
+- [straight][646]
+- [toStorage][647]
+  - [Parameters][648]
+- [versions][649]
+- [setup][650]
+- [][651]
+- [off][652]
+- [cloud/merge][653]
+- [Lost][654]
+  - [Properties][655]
+- [Merged][656]
+  - [Properties][657]
+- [MAX_EDITS][658]
+- [SMALL_CLASH][659]
+- [BY_ID][660]
+- [WORDS][661]
+- [same][662]
+  - [Parameters][663]
+- [own][664]
+  - [Parameters][665]
+- [comparable][666]
+  - [Parameters][667]
+- [mergeRow][668]
+  - [Parameters][669]
+- [fields][670]
+- [withoutBase][671]
+  - [Parameters][672]
+- [mergeValue][673]
   - [Parameters][674]
-- [mergeValue][675]
+- [mergeById][675]
   - [Parameters][676]
-- [mergeById][677]
-  - [Parameters][678]
-- [out][679]
-- [out][680]
-- [settleText][681]
+- [out][677]
+- [out][678]
+- [settleText][679]
+  - [Parameters][680]
+- [mergeText][681]
   - [Parameters][682]
-- [mergeText][683]
+- [mergeWords][683]
   - [Parameters][684]
-- [mergeWords][685]
+- [lines][685]
   - [Parameters][686]
-- [lines][687]
+- [sameLines][687]
   - [Parameters][688]
-- [sameLines][689]
-  - [Parameters][690]
-- [cloud/names][691]
-- [nameProblem][692]
-  - [Parameters][693]
-- [cloud/onDemand][694]
-- [FileSource][695]
-- [source][696]
-- [source][697]
-- [provideFiles][698]
+- [cloud/names][689]
+- [nameProblem][690]
+  - [Parameters][691]
+- [cloud/onDemand][692]
+- [FileSource][693]
+- [source][694]
+- [source][695]
+- [provideFiles][696]
+  - [Parameters][697]
+- [fileElsewhere][698]
   - [Parameters][699]
-- [fileElsewhere][700]
+- [fetchElsewhere][700]
   - [Parameters][701]
-- [fetchElsewhere][702]
-  - [Parameters][703]
-- [cloud/people][704]
-- [People][705]
-  - [Properties][706]
-- [][707]
-- [byMe][708]
+- [cloud/people][702]
+- [People][703]
+  - [Properties][704]
+- [][705]
+- [byMe][706]
+  - [Parameters][707]
+- [peopleOf][708]
   - [Parameters][709]
-- [peopleOf][710]
+- [usePeople][710]
   - [Parameters][711]
-- [usePeople][712]
+- [isMine][712]
   - [Parameters][713]
-- [isMine][714]
+- [nameOf][714]
   - [Parameters][715]
-- [nameOf][716]
-  - [Parameters][717]
-- [cloud/setup][718]
+- [cloud/setup][716]
+- [SETUP][717]
+- [SETUP][718]
 - [SETUP][719]
-- [SETUP][720]
-- [SETUP][721]
-- [SETUP_TABLES][722]
-- [DEVICE_SPELLING][723]
-- [idOf][724]
+- [SETUP_TABLES][720]
+- [DEVICE_SPELLING][721]
+- [idOf][722]
+  - [Parameters][723]
+- [asSent][724]
   - [Parameters][725]
-- [asSent][726]
-  - [Parameters][727]
-- [SAME_MOMENT_MS][728]
-- [asMade][729]
+- [SAME_MOMENT_MS][726]
+- [asMade][727]
+  - [Parameters][728]
+- [settingsRows][729]
   - [Parameters][730]
-- [settingsRows][731]
-  - [Parameters][732]
+- [row][731]
+- [row][732]
 - [settingsOf][733]
   - [Parameters][734]
 - [][735]
@@ -3450,6 +3450,10 @@ Type: ([Reading][294] | [undefined][774])
 
 ## get
 
+Type: [string][764]
+
+## get
+
 Type: [Document][776]
 
 ## received
@@ -4072,7 +4076,7 @@ Whether others hold a collection's key.
 
 ### Parameters
 
-- `collection` **[From][602]**&#x20;
+- `collection` **[From][603]**&#x20;
 
 ## refusal
 
@@ -4081,7 +4085,7 @@ never anything of the record's own.
 
 ### Parameters
 
-- `collection` **[From][602]**&#x20;
+- `collection` **[From][603]**&#x20;
 - `payload` **any** The record, opened
 - `$2` **[Object][766]** (optional, default `{}`)
   - `$2.own` (optional, default `false`)
@@ -4426,6 +4430,19 @@ A word, a run of spaces, or any other character.
 - `a` **unknown**&#x20;
 - `b` **unknown**&#x20;
 
+## own
+
+What a row, or a field of one, holds under a key. A row from the server is
+somebody else's to write, keys and ids too, and what an object inherits
+under one (`constructor`) is not a value it holds.
+
+### Parameters
+
+- `holder` **any**&#x20;
+- `key` **[string][764]**&#x20;
+
+Returns **unknown**&#x20;
+
 ## comparable
 
 A row without the fields that are the device's own.
@@ -4447,29 +4464,9 @@ A row as this device and the server have it, merged.
 
 Returns **[Merged][267]**&#x20;
 
-## row
+## fields
 
-Type: Record<[string][764], unknown>
-
-### row
-
-Type: [string][764]
-
-## row
-
-Type: Record<[string][764], unknown>
-
-### row
-
-Type: [string][764]
-
-## row
-
-Type: SettingsGroup
-
-### row
-
-Type: [string][764]
+Type: [Map][772]<[string][764], unknown>
 
 ## withoutBase
 
@@ -4503,14 +4500,14 @@ A field that holds things by their ids, merged id by id.
 
 ### Parameters
 
-- `base` **(Record<[string][764], unknown> | [undefined][774])**&#x20;
-- `mine` **(Record<[string][764], unknown> | [undefined][774])**&#x20;
-- `theirs` **(Record<[string][764], unknown> | [undefined][774])**&#x20;
+- `base` **unknown**&#x20;
+- `mine` **unknown**&#x20;
+- `theirs` **unknown**&#x20;
 - `mineNewer` **[boolean][769]**&#x20;
 
 ## out
 
-Type: Record<[string][764], unknown>
+Type: [Array][771]<\[[string][764], unknown]>
 
 ## out
 
@@ -4621,7 +4618,7 @@ Told how far a download has got, in parts.
 
 ## source
 
-Type: ([FileSource][695] | null)
+Type: ([FileSource][693] | null)
 
 ## provideFiles
 
@@ -4629,7 +4626,7 @@ Fetch files from here on, until the returned call stops it.
 
 ### Parameters
 
-- `next` **[FileSource][695]**&#x20;
+- `next` **[FileSource][693]**&#x20;
 
 ## fileElsewhere
 
@@ -4832,6 +4829,14 @@ each, the device's own left out.
 - `settings` **BackedUpSettings**&#x20;
 
 Returns **[Array][771]\<any>**&#x20;
+
+## row
+
+Type: Record<[string][764], unknown>
+
+## row
+
+Type: SettingsGroup
 
 ## settingsOf
 
@@ -5483,280 +5488,280 @@ Type: [Map][772]<[string][764], [Array][771]\<T>>
 [486]: #get-9
 [487]: #get-10
 [488]: #get-11
-[489]: #received
-[490]: #passed
-[491]: #held
-[492]: #held-1
-[493]: #incoming-1
-[494]: #incoming-2
-[495]: #incoming-3
-[496]: #clashes
-[497]: #clashes-1
-[498]: #clashes-2
-[499]: #kept-1
-[500]: #kept-2
-[501]: #kept-3
-[502]: #kept-4
-[503]: #kept-5
-[504]: #kept-6
-[505]: #kept-7
-[506]: #kept-8
-[507]: #outbox
-[508]: #outbox-1
-[509]: #outbox-2
-[510]: #outbox-3
-[511]: #elsewhere
-[512]: #parameters-139
-[513]: #elsewhere-1
-[514]: #checked
-[515]: #check
-[516]: #behind
-[517]: #broken
-[518]: #repairtrees
-[519]: #parameters-140
-[520]: #take
-[521]: #parameters-141
-[522]: #openrecord
-[523]: #parameters-142
-[524]: #payload-1
-[525]: #payload-2
-[526]: #arrive
-[527]: #parameters-143
-[528]: #project
-[529]: #project-1
-[530]: #gone-1
-[531]: #parameters-144
-[532]: #dropunreceived
-[533]: #parameters-145
-[534]: #forget
-[535]: #parameters-146
-[536]: #make
-[537]: #parameters-147
-[538]: #pushgroup
-[539]: #parameters-148
-[540]: #batch
-[541]: #dropped
-[542]: #types
-[543]: #-5
-[544]: #-6
-[545]: #print
-[546]: #file
-[547]: #stampnew
-[548]: #parameters-149
-[549]: #fresh
-[550]: #unsharedof
-[551]: #parameters-150
-[552]: #ownfor
-[553]: #parameters-151
-[554]: #regroup
-[555]: #parameters-152
-[556]: #filter
-[557]: #again
-[558]: #send
-[559]: #parameters-153
-[560]: #send-1
-[561]: #parameters-154
-[562]: #pushed
-[563]: #upload
-[564]: #parameters-155
-[565]: #pending-1
-[566]: #fetchfiles
-[567]: #fetching
-[568]: #fetchone
-[569]: #parameters-156
-[570]: #hasfile
-[571]: #parameters-157
-[572]: #fetchfile
-[573]: #parameters-158
-[574]: #want
-[575]: #fetchprojectfiles
-[576]: #parameters-159
-[577]: #fetchprojectfiles-1
-[578]: #parameters-160
-[579]: #keepoff
-[580]: #parameters-161
-[581]: #syncagain
-[582]: #parameters-162
-[583]: #checknextround
-[584]: #cloudformat
-[585]: #format
-[586]: #first
-[587]: #text_format
-[588]: #textformatof
-[589]: #parameters-163
-[590]: #held_format
-[591]: #formatof
-[592]: #parameters-164
-[593]: #settings
-[594]: #settings-1
-[595]: #setup_synced
-[596]: #own
-[597]: #own-1
-[598]: #story_id
-[599]: #root
-[600]: #isstoryid
-[601]: #parameters-165
-[602]: #from
-[603]: #properties-25
-[604]: #withothers
-[605]: #parameters-166
-[606]: #refusal
-[607]: #parameters-167
-[608]: #isrow
-[609]: #parameters-168
-[610]: #belongs
-[611]: #parameters-169
-[612]: #cloud
-[613]: #cloudinvite
-[614]: #opened
-[615]: #takeinvitefromaddress
-[616]: #parameters-170
-[617]: #takeinvite
-[618]: #cloudinvited
-[619]: #cloudlocal
-[620]: #putof
-[621]: #parameters-171
-[622]: #putof-1
-[623]: #parameters-172
-[624]: #putof-2
-[625]: #parameters-173
-[626]: #putof-3
-[627]: #parameters-174
-[628]: #putof-4
-[629]: #parameters-175
-[630]: #removalof
-[631]: #parameters-176
-[632]: #applocal
-[633]: #parameters-177
-[634]: #intoeditor
-[635]: #parameters-178
-[636]: #keepclash
-[637]: #parameters-179
-[638]: #writesetup
-[639]: #parameters-180
-[640]: #bytable
-[641]: #settings-2
-[642]: #settings-3
-[643]: #write
-[644]: #parameters-181
-[645]: #straight
-[646]: #tostorage
-[647]: #parameters-182
-[648]: #versions
-[649]: #setup
-[650]: #-7
-[651]: #off
-[652]: #cloudmerge
-[653]: #lost-2
-[654]: #properties-26
-[655]: #merged-1
-[656]: #properties-27
-[657]: #max_edits
-[658]: #small_clash
-[659]: #by_id
-[660]: #words
-[661]: #same
-[662]: #parameters-183
-[663]: #comparable
-[664]: #parameters-184
-[665]: #mergerow
-[666]: #parameters-185
-[667]: #row
-[668]: #row-1
-[669]: #row-2
-[670]: #row-3
-[671]: #row-4
-[672]: #row-5
-[673]: #withoutbase
-[674]: #parameters-186
-[675]: #mergevalue
-[676]: #parameters-187
-[677]: #mergebyid
-[678]: #parameters-188
-[679]: #out
-[680]: #out-1
-[681]: #settletext
-[682]: #parameters-189
-[683]: #mergetext
-[684]: #parameters-190
-[685]: #mergewords
-[686]: #parameters-191
-[687]: #lines
-[688]: #parameters-192
-[689]: #samelines
-[690]: #parameters-193
-[691]: #cloudnames
-[692]: #nameproblem
-[693]: #parameters-194
-[694]: #cloudondemand
-[695]: #filesource
-[696]: #source
-[697]: #source-1
-[698]: #providefiles
-[699]: #parameters-195
-[700]: #fileelsewhere
-[701]: #parameters-196
-[702]: #fetchelsewhere
-[703]: #parameters-197
-[704]: #cloudpeople
-[705]: #people-2
-[706]: #properties-28
-[707]: #-8
-[708]: #byme
-[709]: #parameters-198
-[710]: #peopleof
-[711]: #parameters-199
-[712]: #usepeople
-[713]: #parameters-200
-[714]: #ismine
-[715]: #parameters-201
-[716]: #nameof
-[717]: #parameters-202
-[718]: #cloudsetup
-[719]: #setup-1
-[720]: #setup-2
-[721]: #setup-3
-[722]: #setup_tables
-[723]: #device_spelling
-[724]: #idof
-[725]: #parameters-203
-[726]: #assent
-[727]: #parameters-204
-[728]: #same_moment_ms
-[729]: #asmade
-[730]: #parameters-205
-[731]: #settingsrows
-[732]: #parameters-206
+[489]: #get-12
+[490]: #received
+[491]: #passed
+[492]: #held
+[493]: #held-1
+[494]: #incoming-1
+[495]: #incoming-2
+[496]: #incoming-3
+[497]: #clashes
+[498]: #clashes-1
+[499]: #clashes-2
+[500]: #kept-1
+[501]: #kept-2
+[502]: #kept-3
+[503]: #kept-4
+[504]: #kept-5
+[505]: #kept-6
+[506]: #kept-7
+[507]: #kept-8
+[508]: #outbox
+[509]: #outbox-1
+[510]: #outbox-2
+[511]: #outbox-3
+[512]: #elsewhere
+[513]: #parameters-139
+[514]: #elsewhere-1
+[515]: #checked
+[516]: #check
+[517]: #behind
+[518]: #broken
+[519]: #repairtrees
+[520]: #parameters-140
+[521]: #take
+[522]: #parameters-141
+[523]: #openrecord
+[524]: #parameters-142
+[525]: #payload-1
+[526]: #payload-2
+[527]: #arrive
+[528]: #parameters-143
+[529]: #project
+[530]: #project-1
+[531]: #gone-1
+[532]: #parameters-144
+[533]: #dropunreceived
+[534]: #parameters-145
+[535]: #forget
+[536]: #parameters-146
+[537]: #make
+[538]: #parameters-147
+[539]: #pushgroup
+[540]: #parameters-148
+[541]: #batch
+[542]: #dropped
+[543]: #types
+[544]: #-5
+[545]: #-6
+[546]: #print
+[547]: #file
+[548]: #stampnew
+[549]: #parameters-149
+[550]: #fresh
+[551]: #unsharedof
+[552]: #parameters-150
+[553]: #ownfor
+[554]: #parameters-151
+[555]: #regroup
+[556]: #parameters-152
+[557]: #filter
+[558]: #again
+[559]: #send
+[560]: #parameters-153
+[561]: #send-1
+[562]: #parameters-154
+[563]: #pushed
+[564]: #upload
+[565]: #parameters-155
+[566]: #pending-1
+[567]: #fetchfiles
+[568]: #fetching
+[569]: #fetchone
+[570]: #parameters-156
+[571]: #hasfile
+[572]: #parameters-157
+[573]: #fetchfile
+[574]: #parameters-158
+[575]: #want
+[576]: #fetchprojectfiles
+[577]: #parameters-159
+[578]: #fetchprojectfiles-1
+[579]: #parameters-160
+[580]: #keepoff
+[581]: #parameters-161
+[582]: #syncagain
+[583]: #parameters-162
+[584]: #checknextround
+[585]: #cloudformat
+[586]: #format
+[587]: #first
+[588]: #text_format
+[589]: #textformatof
+[590]: #parameters-163
+[591]: #held_format
+[592]: #formatof
+[593]: #parameters-164
+[594]: #settings
+[595]: #settings-1
+[596]: #setup_synced
+[597]: #own
+[598]: #own-1
+[599]: #story_id
+[600]: #root
+[601]: #isstoryid
+[602]: #parameters-165
+[603]: #from
+[604]: #properties-25
+[605]: #withothers
+[606]: #parameters-166
+[607]: #refusal
+[608]: #parameters-167
+[609]: #isrow
+[610]: #parameters-168
+[611]: #belongs
+[612]: #parameters-169
+[613]: #cloud
+[614]: #cloudinvite
+[615]: #opened
+[616]: #takeinvitefromaddress
+[617]: #parameters-170
+[618]: #takeinvite
+[619]: #cloudinvited
+[620]: #cloudlocal
+[621]: #putof
+[622]: #parameters-171
+[623]: #putof-1
+[624]: #parameters-172
+[625]: #putof-2
+[626]: #parameters-173
+[627]: #putof-3
+[628]: #parameters-174
+[629]: #putof-4
+[630]: #parameters-175
+[631]: #removalof
+[632]: #parameters-176
+[633]: #applocal
+[634]: #parameters-177
+[635]: #intoeditor
+[636]: #parameters-178
+[637]: #keepclash
+[638]: #parameters-179
+[639]: #writesetup
+[640]: #parameters-180
+[641]: #bytable
+[642]: #settings-2
+[643]: #settings-3
+[644]: #write
+[645]: #parameters-181
+[646]: #straight
+[647]: #tostorage
+[648]: #parameters-182
+[649]: #versions
+[650]: #setup
+[651]: #-7
+[652]: #off
+[653]: #cloudmerge
+[654]: #lost-2
+[655]: #properties-26
+[656]: #merged-1
+[657]: #properties-27
+[658]: #max_edits
+[659]: #small_clash
+[660]: #by_id
+[661]: #words
+[662]: #same
+[663]: #parameters-183
+[664]: #own-2
+[665]: #parameters-184
+[666]: #comparable
+[667]: #parameters-185
+[668]: #mergerow
+[669]: #parameters-186
+[670]: #fields
+[671]: #withoutbase
+[672]: #parameters-187
+[673]: #mergevalue
+[674]: #parameters-188
+[675]: #mergebyid
+[676]: #parameters-189
+[677]: #out
+[678]: #out-1
+[679]: #settletext
+[680]: #parameters-190
+[681]: #mergetext
+[682]: #parameters-191
+[683]: #mergewords
+[684]: #parameters-192
+[685]: #lines
+[686]: #parameters-193
+[687]: #samelines
+[688]: #parameters-194
+[689]: #cloudnames
+[690]: #nameproblem
+[691]: #parameters-195
+[692]: #cloudondemand
+[693]: #filesource
+[694]: #source
+[695]: #source-1
+[696]: #providefiles
+[697]: #parameters-196
+[698]: #fileelsewhere
+[699]: #parameters-197
+[700]: #fetchelsewhere
+[701]: #parameters-198
+[702]: #cloudpeople
+[703]: #people-2
+[704]: #properties-28
+[705]: #-8
+[706]: #byme
+[707]: #parameters-199
+[708]: #peopleof
+[709]: #parameters-200
+[710]: #usepeople
+[711]: #parameters-201
+[712]: #ismine
+[713]: #parameters-202
+[714]: #nameof
+[715]: #parameters-203
+[716]: #cloudsetup
+[717]: #setup-1
+[718]: #setup-2
+[719]: #setup-3
+[720]: #setup_tables
+[721]: #device_spelling
+[722]: #idof
+[723]: #parameters-204
+[724]: #assent
+[725]: #parameters-205
+[726]: #same_moment_ms
+[727]: #asmade
+[728]: #parameters-206
+[729]: #settingsrows
+[730]: #parameters-207
+[731]: #row
+[732]: #row-1
 [733]: #settingsof
-[734]: #parameters-207
+[734]: #parameters-208
 [735]: #-9
 [736]: #cloudtree
 [737]: #treefixes
-[738]: #parameters-208
+[738]: #parameters-209
 [739]: #treefixes-1
-[740]: #parameters-209
+[740]: #parameters-210
 [741]: #byid
 [742]: #byid-1
 [743]: #fixed
 [744]: #current
-[745]: #parameters-210
+[745]: #parameters-211
 [746]: #change
-[747]: #parameters-211
+[747]: #parameters-212
 [748]: #-10
 [749]: #childrenof
-[750]: #parameters-212
+[750]: #parameters-213
 [751]: #toroot
-[752]: #parameters-213
+[752]: #parameters-214
 [753]: #placed
-[754]: #parameters-214
+[754]: #parameters-215
 [755]: #-11
 [756]: #settled
 [757]: #path
 [758]: #hiddendocuments
-[759]: #parameters-215
+[759]: #parameters-216
 [760]: #way
 [761]: #groupby
-[762]: #parameters-216
+[762]: #parameters-217
 [763]: #groups
 [764]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 [765]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number

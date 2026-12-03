@@ -1331,145 +1331,145 @@
 - [taken][1327]
 - [takeBack][1328]
   - [Parameters][1329]
-- [addDraft][1330]
+- [marker][1330]
   - [Parameters][1331]
-- [cancelDraft][1332]
-- [threadOf][1333]
-  - [Parameters][1334]
-- [putThread][1335]
+- [addDraft][1332]
+  - [Parameters][1333]
+- [cancelDraft][1334]
+- [threadOf][1335]
   - [Parameters][1336]
-- [reply][1337]
+- [putThread][1337]
   - [Parameters][1338]
-- [editPost][1339]
+- [reply][1339]
   - [Parameters][1340]
-- [resolve][1341]
+- [editPost][1341]
   - [Parameters][1342]
 - [resolve][1343]
-- [offInEditor][1344]
-  - [Parameters][1345]
-- [stateOf][1346]
-- [stateOf][1347]
-  - [Parameters][1348]
+  - [Parameters][1344]
+- [resolve][1345]
+- [offInEditor][1346]
+  - [Parameters][1347]
+- [stateOf][1348]
 - [stateOf][1349]
   - [Parameters][1350]
-- [removing][1351]
+- [stateOf][1351]
   - [Parameters][1352]
-- [settle][1353]
+- [removing][1353]
   - [Parameters][1354]
 - [settle][1355]
   - [Parameters][1356]
-- [deletePost][1357]
+- [settle][1357]
   - [Parameters][1358]
-- [undo][1359]
-- [redo][1360]
-- [composables/useConnectedApps][1361]
-- [SERVER_NAME][1362]
-- [SERVER_NAME][1363]
+- [deletePost][1359]
+  - [Parameters][1360]
+- [undo][1361]
+- [redo][1362]
+- [composables/useConnectedApps][1363]
 - [SERVER_NAME][1364]
-- [NEW_NAME][1365]
-- [nextAppName][1366]
-  - [Parameters][1367]
-- [appAddress][1368]
+- [SERVER_NAME][1365]
+- [SERVER_NAME][1366]
+- [NEW_NAME][1367]
+- [nextAppName][1368]
   - [Parameters][1369]
-- [claudeCodeCommand][1370]
+- [appAddress][1370]
   - [Parameters][1371]
-- [useConnectedApps][1372]
-- [load][1373]
-- [load][1374]
+- [claudeCodeCommand][1372]
+  - [Parameters][1373]
+- [useConnectedApps][1374]
 - [load][1375]
-  - [Parameters][1376]
+- [load][1376]
 - [load][1377]
-- [place][1378]
-  - [Parameters][1379]
-- [add][1380]
+  - [Parameters][1378]
+- [load][1379]
+- [place][1380]
   - [Parameters][1381]
-- [rename][1382]
+- [add][1382]
   - [Parameters][1383]
 - [rename][1384]
   - [Parameters][1385]
 - [rename][1386]
   - [Parameters][1387]
-- [setProject][1388]
+- [rename][1388]
   - [Parameters][1389]
-- [setReadOnly][1390]
+- [setProject][1390]
   - [Parameters][1391]
-- [setPort][1392]
+- [setReadOnly][1392]
   - [Parameters][1393]
-- [setEnabled][1394]
+- [setPort][1394]
   - [Parameters][1395]
-- [composables/useConnections][1396]
-- [STATE_LABELS][1397]
-- [STATE_LABELS][1398]
+- [setEnabled][1396]
+  - [Parameters][1397]
+- [composables/useConnections][1398]
 - [STATE_LABELS][1399]
 - [STATE_LABELS][1400]
-- [ConnectionState][1401]
-- [CheckResult][1402]
-  - [Properties][1403]
-- [states][1404]
-- [readStates][1405]
-- [hostOf][1406]
-  - [Parameters][1407]
+- [STATE_LABELS][1401]
+- [STATE_LABELS][1402]
+- [ConnectionState][1403]
+- [CheckResult][1404]
+  - [Properties][1405]
+- [states][1406]
+- [readStates][1407]
 - [hostOf][1408]
   - [Parameters][1409]
-- [stateOfError][1410]
+- [hostOf][1410]
   - [Parameters][1411]
-- [FailureFix][1412]
-  - [Properties][1413]
-- [nanoGptRefusal][1414]
-  - [Parameters][1415]
-- [describeFailure][1416]
+- [stateOfError][1412]
+  - [Parameters][1413]
+- [FailureFix][1414]
+  - [Properties][1415]
+- [nanoGptRefusal][1416]
   - [Parameters][1417]
-- [stateMessage][1418]
+- [describeFailure][1418]
   - [Parameters][1419]
-- [isSetUp][1420]
+- [stateMessage][1420]
   - [Parameters][1421]
-- [connections][1422]
-- [connectionsFor][1423]
-  - [Parameters][1424]
-- [hasChatConnection][1425]
-- [canChat][1426]
-- [forKind][1427]
-  - [Parameters][1428]
-- [nameFor][1429]
+- [isSetUp][1422]
+  - [Parameters][1423]
+- [connections][1424]
+- [connectionsFor][1425]
+  - [Parameters][1426]
+- [hasChatConnection][1427]
+- [canChat][1428]
+- [forKind][1429]
   - [Parameters][1430]
-- [addConnection][1431]
+- [nameFor][1431]
   - [Parameters][1432]
-- [connectionKind][1433]
-- [updateProvider][1434]
-- [missing][1435]
-  - [Parameters][1436]
-- [check][1437]
+- [addConnection][1433]
+  - [Parameters][1434]
+- [connectionKind][1435]
+- [updateProvider][1436]
+- [missing][1437]
   - [Parameters][1438]
 - [check][1439]
   - [Parameters][1440]
-- [composables/useContents][1441]
-- [EntryAsked][1442]
-- [bookmarks][1443]
-- [asked][1444]
-- [asked][1445]
-- [entryAsked][1446]
-- [keepBookmarks][1447]
-  - [Parameters][1448]
-- [goToEntry][1449]
+- [check][1441]
+  - [Parameters][1442]
+- [composables/useContents][1443]
+- [EntryAsked][1444]
+- [bookmarks][1445]
+- [asked][1446]
+- [asked][1447]
+- [entryAsked][1448]
+- [keepBookmarks][1449]
   - [Parameters][1450]
-- [takeEntry][1451]
+- [goToEntry][1451]
   - [Parameters][1452]
-- [clearContents][1453]
-- [useContents][1454]
-  - [Parameters][1455]
-- [parsed][1456]
-- [parsed][1457]
-- [listed][1458]
-- [listed][1459]
+- [takeEntry][1453]
+  - [Parameters][1454]
+- [clearContents][1455]
+- [useContents][1456]
+  - [Parameters][1457]
+- [parsed][1458]
+- [parsed][1459]
 - [listed][1460]
 - [listed][1461]
-- [headingsOf][1462]
-  - [Parameters][1463]
+- [listed][1462]
+- [listed][1463]
 - [headingsOf][1464]
   - [Parameters][1465]
-- [entriesOf][1466]
+- [headingsOf][1466]
   - [Parameters][1467]
-- [placeOf][1468]
+- [entriesOf][1468]
   - [Parameters][1469]
 - [placeOf][1470]
   - [Parameters][1471]
@@ -1477,167 +1477,167 @@
   - [Parameters][1473]
 - [placeOf][1474]
   - [Parameters][1475]
-- [composables/useCopyLink][1476]
-- [useCopyLink][1477]
-  - [Parameters][1478]
-- [tree][1479]
-- [tree][1480]
+- [placeOf][1476]
+  - [Parameters][1477]
+- [composables/useCopyLink][1478]
+- [useCopyLink][1479]
+  - [Parameters][1480]
 - [tree][1481]
 - [tree][1482]
-- [linkFor][1483]
-  - [Parameters][1484]
-- [copyLink][1485]
+- [tree][1483]
+- [tree][1484]
+- [linkFor][1485]
   - [Parameters][1486]
-- [copyHref][1487]
+- [copyLink][1487]
   - [Parameters][1488]
-- [escape][1489]
+- [copyHref][1489]
   - [Parameters][1490]
-- [composables/useDocumentLinks][1491]
-- [SUGGESTIONS_MOST][1492]
-- [SUGGESTIONS_MOST][1493]
-- [LinkSuggestion][1494]
-  - [Properties][1495]
-- [headingsRead][1496]
-- [useDocumentLinks][1497]
-  - [Parameters][1498]
-- [target][1499]
+- [escape][1491]
+  - [Parameters][1492]
+- [composables/useDocumentLinks][1493]
+- [SUGGESTIONS_MOST][1494]
+- [SUGGESTIONS_MOST][1495]
+- [LinkSuggestion][1496]
+  - [Properties][1497]
+- [headingsRead][1498]
+- [useDocumentLinks][1499]
   - [Parameters][1500]
-- [fragmentOf][1501]
+- [target][1501]
   - [Parameters][1502]
-- [addressFor][1503]
+- [fragmentOf][1503]
   - [Parameters][1504]
-- [copiedHref][1505]
+- [addressFor][1505]
   - [Parameters][1506]
-- [pastedHref][1507]
+- [copiedHref][1507]
   - [Parameters][1508]
-- [onClick][1509]
+- [pastedHref][1509]
   - [Parameters][1510]
-- [anchor][1511]
-- [documentsLike][1512]
-  - [Parameters][1513]
-- [visit][1514]
+- [onClick][1511]
+  - [Parameters][1512]
+- [anchor][1513]
+- [documentsLike][1514]
   - [Parameters][1515]
-- [suggest][1516]
+- [visit][1516]
   - [Parameters][1517]
-- [chatLink][1518]
+- [suggest][1518]
   - [Parameters][1519]
-- [chatPath][1520]
+- [chatLink][1520]
   - [Parameters][1521]
-- [composables/useDocuments][1522]
-- [clearDocumentInstances][1523]
-- [useDocuments][1524]
-  - [Parameters][1525]
-- [pendingRenameId][1526]
-- [error][1527]
-  - [error][1528]
+- [chatPath][1522]
+  - [Parameters][1523]
+- [composables/useDocuments][1524]
+- [clearDocumentInstances][1525]
+- [useDocuments][1526]
+  - [Parameters][1527]
+- [pendingRenameId][1528]
 - [error][1529]
-  - [Parameters][1530]
-  - [error][1531]
-- [initPromise][1532]
-- [root][1533]
-  - [root][1534]
-- [hasChat][1535]
-  - [Parameters][1536]
-- [hasSkill][1537]
+  - [error][1530]
+- [error][1531]
+  - [Parameters][1532]
+  - [error][1533]
+- [initPromise][1534]
+- [root][1535]
+  - [root][1536]
+- [hasChat][1537]
   - [Parameters][1538]
-- [activeDocumentId][1539]
-- [writeTabs][1540]
-  - [Parameters][1541]
-- [unasked][1542]
-- [takesCaret][1543]
-  - [Parameters][1544]
-- [dropDeleted][1545]
+- [hasSkill][1539]
+  - [Parameters][1540]
+- [activeDocumentId][1541]
+- [writeTabs][1542]
+  - [Parameters][1543]
+- [unasked][1544]
+- [takesCaret][1545]
   - [Parameters][1546]
-- [moveTab][1547]
+- [dropDeleted][1547]
   - [Parameters][1548]
-- [closeTab][1549]
+- [moveTab][1549]
   - [Parameters][1550]
-- [reopenTab][1551]
-- [releaseTabs][1552]
-- [childrenOf][1553]
-  - [Parameters][1554]
-- [isFolder][1555]
+- [closeTab][1551]
+  - [Parameters][1552]
+- [reopenTab][1553]
+- [releaseTabs][1554]
+- [childrenOf][1555]
   - [Parameters][1556]
-- [takesDocuments][1557]
+- [isFolder][1557]
   - [Parameters][1558]
-- [isOrdered][1559]
+- [takesDocuments][1559]
   - [Parameters][1560]
-- [isHidden][1561]
+- [isOrdered][1561]
   - [Parameters][1562]
-- [displayTitle][1563]
+- [isHidden][1563]
   - [Parameters][1564]
-- [pathOf][1565]
+- [displayTitle][1565]
   - [Parameters][1566]
-- [titlesOf][1567]
+- [pathOf][1567]
   - [Parameters][1568]
-- [firstTextDocument][1569]
-- [walk][1570]
-  - [Parameters][1571]
-- [createFolder][1572]
+- [titlesOf][1569]
+  - [Parameters][1570]
+- [firstTextDocument][1571]
+- [walk][1572]
   - [Parameters][1573]
-- [createTextDocument][1574]
+- [createFolder][1574]
   - [Parameters][1575]
-- [uniqueTitle][1576]
+- [createTextDocument][1576]
   - [Parameters][1577]
-- [namesakeOf][1578]
+- [uniqueTitle][1578]
   - [Parameters][1579]
-- [linkedTexts][1580]
-- [][1581]
-- [changing][1582]
-- [keepingLinks][1583]
-  - [Parameters][1584]
-- [value][1585]
-- [isPlain][1586]
-  - [Parameters][1587]
-- [fromOutside][1588]
+- [namesakeOf][1580]
+  - [Parameters][1581]
+- [linkedTexts][1582]
+- [][1583]
+- [changing][1584]
+- [keepingLinks][1585]
+  - [Parameters][1586]
+- [value][1587]
+- [isPlain][1588]
   - [Parameters][1589]
-- [setContent][1590]
+- [fromOutside][1590]
   - [Parameters][1591]
-- [editContent][1592]
+- [setContent][1592]
   - [Parameters][1593]
 - [editContent][1594]
   - [Parameters][1595]
-- [currentContent][1596]
+- [editContent][1596]
   - [Parameters][1597]
-- [replaceText][1598]
+- [currentContent][1598]
   - [Parameters][1599]
-- [appendContent][1600]
+- [replaceText][1600]
   - [Parameters][1601]
 - [appendContent][1602]
   - [Parameters][1603]
-- [setPlain][1604]
+- [appendContent][1604]
   - [Parameters][1605]
-- [moveToPath][1606]
+- [setPlain][1606]
   - [Parameters][1607]
-- [threadsOf][1608]
+- [moveToPath][1608]
   - [Parameters][1609]
-- [setThreads][1610]
+- [threadsOf][1610]
   - [Parameters][1611]
-- [changeThreads][1612]
+- [setThreads][1612]
   - [Parameters][1613]
-- [threadsOnly][1614]
+- [changeThreads][1614]
   - [Parameters][1615]
-- [revertEdit][1616]
+- [threadsOnly][1616]
   - [Parameters][1617]
-- [reapplyEdit][1618]
+- [revertEdit][1618]
   - [Parameters][1619]
-- [editableTitle][1620]
+- [reapplyEdit][1620]
   - [Parameters][1621]
-- [duplicate][1622]
+- [editableTitle][1622]
   - [Parameters][1623]
-- [copyPictures][1624]
+- [duplicate][1624]
   - [Parameters][1625]
-- [removed][1626]
-- [][1627]
-- [trash][1628]
-  - [Parameters][1629]
+- [copyPictures][1626]
+  - [Parameters][1627]
+- [removed][1628]
+- [][1629]
 - [trash][1630]
   - [Parameters][1631]
 - [trash][1632]
   - [Parameters][1633]
-- [][1634]
-- [restore][1635]
-  - [Parameters][1636]
+- [trash][1634]
+  - [Parameters][1635]
+- [][1636]
 - [restore][1637]
   - [Parameters][1638]
 - [restore][1639]
@@ -1646,27 +1646,27 @@
   - [Parameters][1642]
 - [restore][1643]
   - [Parameters][1644]
-- [deleteTrashed][1645]
+- [restore][1645]
   - [Parameters][1646]
-- [trashed][1647]
-- [trashed][1648]
-- [reorder][1649]
-  - [Parameters][1650]
-- [moveInto][1651]
+- [deleteTrashed][1647]
+  - [Parameters][1648]
+- [trashed][1649]
+- [trashed][1650]
+- [reorder][1651]
   - [Parameters][1652]
-- [setOrdered][1653]
+- [moveInto][1653]
   - [Parameters][1654]
-- [setHidden][1655]
+- [setOrdered][1655]
   - [Parameters][1656]
-- [canDropInto][1657]
+- [setHidden][1657]
   - [Parameters][1658]
-- [requestRename][1659]
+- [canDropInto][1659]
   - [Parameters][1660]
-- [claimRename][1661]
+- [requestRename][1661]
   - [Parameters][1662]
-- [composables/useDriveImport][1663]
-- [useDriveImport][1664]
-  - [Parameters][1665]
+- [claimRename][1663]
+  - [Parameters][1664]
+- [composables/useDriveImport][1665]
 - [useDriveImport][1666]
   - [Parameters][1667]
 - [useDriveImport][1668]
@@ -1675,164 +1675,164 @@
   - [Parameters][1671]
 - [useDriveImport][1672]
   - [Parameters][1673]
-- [importPicked][1674]
+- [useDriveImport][1674]
   - [Parameters][1675]
-- [gathered][1676]
-- [suggested][1677]
-- [composables/useDriveSync][1678]
-- [syncing][1679]
-- [clearDriveSync][1680]
-- [useDriveSync][1681]
-  - [Parameters][1682]
-- [linkOf][1683]
+- [importPicked][1676]
+  - [Parameters][1677]
+- [gathered][1678]
+- [suggested][1679]
+- [composables/useDriveSync][1680]
+- [syncing][1681]
+- [clearDriveSync][1682]
+- [useDriveSync][1683]
   - [Parameters][1684]
-- [canSync][1685]
+- [linkOf][1685]
   - [Parameters][1686]
-- [canSyncToNew][1687]
+- [canSync][1687]
   - [Parameters][1688]
-- [isSyncing][1689]
+- [canSyncToNew][1689]
   - [Parameters][1690]
-- [sync][1691]
+- [isSyncing][1691]
   - [Parameters][1692]
-- [syncToNew][1693]
+- [sync][1693]
   - [Parameters][1694]
-- [lastAccount][1695]
-- [folders][1696]
-- [make][1697]
-  - [Parameters][1698]
-- [signed][1699]
-- [link][1700]
-- [keepPictures][1701]
-  - [Parameters][1702]
-- [picture][1703]
-- [docAddress][1704]
-  - [Parameters][1705]
-- [unlink][1706]
+- [syncToNew][1695]
+  - [Parameters][1696]
+- [lastAccount][1697]
+- [folders][1698]
+- [make][1699]
+  - [Parameters][1700]
+- [signed][1701]
+- [link][1702]
+- [keepPictures][1703]
+  - [Parameters][1704]
+- [picture][1705]
+- [docAddress][1706]
   - [Parameters][1707]
-- [withoutLinks][1708]
+- [unlink][1708]
   - [Parameters][1709]
-- [failure][1710]
+- [withoutLinks][1710]
   - [Parameters][1711]
 - [failure][1712]
-- [composables/useEditor][1713]
-- [Entry][1714]
-  - [Properties][1715]
-- [PROJECTION_DELAY][1716]
-- [entries][1717]
-- [clearEditor][1718]
-- [contentOf][1719]
-  - [Parameters][1720]
-- [flushEntry][1721]
+  - [Parameters][1713]
+- [failure][1714]
+- [composables/useEditor][1715]
+- [Entry][1716]
+  - [Properties][1717]
+- [PROJECTION_DELAY][1718]
+- [entries][1719]
+- [clearEditor][1720]
+- [contentOf][1721]
   - [Parameters][1722]
-- [markDirty][1723]
+- [flushEntry][1723]
   - [Parameters][1724]
-- [makeEntry][1725]
+- [markDirty][1725]
   - [Parameters][1726]
-- [useEditor][1727]
-- [convert][1728]
-  - [Parameters][1729]
+- [makeEntry][1727]
+  - [Parameters][1728]
+- [useEditor][1729]
 - [convert][1730]
   - [Parameters][1731]
-- [discard][1732]
+- [convert][1732]
   - [Parameters][1733]
-- [holds][1734]
+- [discard][1734]
   - [Parameters][1735]
-- [openIds][1736]
-- [rememberScroll][1737]
-  - [Parameters][1738]
-- [scrollTop][1739]
+- [holds][1736]
+  - [Parameters][1737]
+- [openIds][1738]
+- [rememberScroll][1739]
   - [Parameters][1740]
-- [scrollAnchor][1741]
+- [scrollTop][1741]
   - [Parameters][1742]
-- [dispatch][1743]
+- [scrollAnchor][1743]
   - [Parameters][1744]
-- [setText][1745]
+- [dispatch][1745]
   - [Parameters][1746]
-- [flush][1747]
+- [setText][1747]
   - [Parameters][1748]
-- [replaceContent][1749]
+- [flush][1749]
   - [Parameters][1750]
-- [takeStored][1751]
+- [replaceContent][1751]
   - [Parameters][1752]
-- [showPreview][1753]
+- [takeStored][1753]
   - [Parameters][1754]
-- [endPreview][1755]
+- [showPreview][1755]
   - [Parameters][1756]
-- [markdown][1757]
+- [endPreview][1757]
   - [Parameters][1758]
-- [composables/useEditorRequest][1759]
-- [HeadingAsked][1760]
-- [heading][1761]
-- [headingAsked][1762]
-- [takeHeading][1763]
-  - [Parameters][1764]
-- [useEditorRequest][1765]
-- [goToHeading][1766]
-  - [Parameters][1767]
-- [composables/useExplore][1768]
-- [tokenCount][1769]
-  - [Parameters][1770]
+- [markdown][1759]
+  - [Parameters][1760]
+- [composables/useEditorRequest][1761]
+- [HeadingAsked][1762]
+- [heading][1763]
+- [headingAsked][1764]
+- [takeHeading][1765]
+  - [Parameters][1766]
+- [useEditorRequest][1767]
+- [goToHeading][1768]
+  - [Parameters][1769]
+- [composables/useExplore][1770]
 - [tokenCount][1771]
   - [Parameters][1772]
-- [ExploreDecision][1773]
-- [tokensOf][1774]
-  - [Parameters][1775]
-- [exploredName][1776]
+- [tokenCount][1773]
+  - [Parameters][1774]
+- [ExploreDecision][1775]
+- [tokensOf][1776]
   - [Parameters][1777]
-- [exploreQuestion][1778]
+- [exploredName][1778]
   - [Parameters][1779]
-- [askInDialog][1780]
+- [exploreQuestion][1780]
   - [Parameters][1781]
-- [confirmExploring][1782]
+- [askInDialog][1782]
   - [Parameters][1783]
-- [ASK_FROM_TOKENS][1784]
-- [ExploredOutcome][1785]
-- [exploreNow][1786]
-  - [Parameters][1787]
-- [composables/useExport][1788]
-- [fileOfExport][1789]
-  - [Parameters][1790]
+- [confirmExploring][1784]
+  - [Parameters][1785]
+- [ASK_FROM_TOKENS][1786]
+- [ExploredOutcome][1787]
+- [exploreNow][1788]
+  - [Parameters][1789]
+- [composables/useExport][1790]
 - [fileOfExport][1791]
   - [Parameters][1792]
-- [leftOut][1793]
+- [fileOfExport][1793]
   - [Parameters][1794]
-- [useExport][1795]
+- [leftOut][1795]
   - [Parameters][1796]
-- [exportDocument][1797]
+- [useExport][1797]
   - [Parameters][1798]
-- [composables/useFileView][1799]
-- [asText][1800]
-- [keyFor][1801]
-  - [Parameters][1802]
-- [][1803]
-- [useFileView][1804]
-  - [Parameters][1805]
-- [showsText][1806]
+- [exportDocument][1799]
+  - [Parameters][1800]
+- [composables/useFileView][1801]
+- [asText][1802]
+- [keyFor][1803]
+  - [Parameters][1804]
+- [][1805]
+- [useFileView][1806]
   - [Parameters][1807]
-- [setShowsText][1808]
+- [showsText][1808]
   - [Parameters][1809]
-- [fileViewItem][1810]
+- [setShowsText][1810]
   - [Parameters][1811]
-- [clearFileViews][1812]
-- [utils/sessionStorage][1813]
-- [sessionStorage][1814]
-  - [get][1815]
-    - [Parameters][1816]
-  - [set][1817]
+- [fileViewItem][1812]
+  - [Parameters][1813]
+- [clearFileViews][1814]
+- [utils/sessionStorage][1815]
+- [sessionStorage][1816]
+  - [get][1817]
     - [Parameters][1818]
-  - [remove][1819]
+  - [set][1819]
     - [Parameters][1820]
-- [composables/useFindKey][1821]
-- [pressed][1822]
-- [pressed][1823]
+  - [remove][1821]
+    - [Parameters][1822]
+- [composables/useFindKey][1823]
 - [pressed][1824]
-- [remember][1825]
-  - [Parameters][1826]
-- [isFindKey][1827]
+- [pressed][1825]
+- [pressed][1826]
+- [remember][1827]
   - [Parameters][1828]
-- [useFindKey][1829]
+- [isFindKey][1829]
   - [Parameters][1830]
-- [onKeyDown][1831]
+- [useFindKey][1831]
   - [Parameters][1832]
 - [onKeyDown][1833]
   - [Parameters][1834]
@@ -1844,570 +1844,570 @@
   - [Parameters][1840]
 - [onKeyDown][1841]
   - [Parameters][1842]
-- [composables/useFocusMode][1843]
-- [focused][1844]
-- [ownFullScreen][1845]
-- [isFocusKey][1846]
-  - [Parameters][1847]
-- [keyboard][1848]
-- [navigator][1849]
-- [goFullScreen][1850]
-- [leaveFullScreen][1851]
-- [onFullScreenChange][1852]
-- [isFocusEscape][1853]
-  - [Parameters][1854]
-- [event][1855]
-- [event][1856]
+- [onKeyDown][1843]
+  - [Parameters][1844]
+- [composables/useFocusMode][1845]
+- [focused][1846]
+- [ownFullScreen][1847]
+- [isFocusKey][1848]
+  - [Parameters][1849]
+- [keyboard][1850]
+- [navigator][1851]
+- [goFullScreen][1852]
+- [leaveFullScreen][1853]
+- [onFullScreenChange][1854]
+- [isFocusEscape][1855]
+  - [Parameters][1856]
 - [event][1857]
 - [event][1858]
 - [event][1859]
-- [useFocusMode][1860]
-- [useFocusModeKeys][1861]
-- [composables/useGenerationSettings][1862]
-- [SettingKey][1863]
-- [useGenerationSettings][1864]
-  - [Parameters][1865]
-- [modelDefaults][1866]
-- [isOverridden][1867]
-  - [Parameters][1868]
-- [isParameterOverridden][1869]
+- [event][1860]
+- [event][1861]
+- [useFocusMode][1862]
+- [useFocusModeKeys][1863]
+- [composables/useGenerationSettings][1864]
+- [SettingKey][1865]
+- [useGenerationSettings][1866]
+  - [Parameters][1867]
+- [modelDefaults][1868]
+- [isOverridden][1869]
   - [Parameters][1870]
-- [setSetting][1871]
+- [isParameterOverridden][1871]
   - [Parameters][1872]
 - [setSetting][1873]
   - [Parameters][1874]
-- [setParameter][1875]
+- [setSetting][1875]
   - [Parameters][1876]
-- [resetSettings][1877]
+- [setParameter][1877]
   - [Parameters][1878]
-- [resetParameter][1879]
+- [resetSettings][1879]
   - [Parameters][1880]
-- [composables/useHoverSubmenus][1881]
-- [REST][1882]
-- [INLINE][1883]
-- [keepsOpen][1884]
-  - [onClickCapture][1885]
-    - [Parameters][1886]
-- [useHoverSubmenus][1887]
-  - [Parameters][1888]
-- [][1889]
-- [timer][1890]
-- [timer][1891]
+- [resetParameter][1881]
+  - [Parameters][1882]
+- [composables/useHoverSubmenus][1883]
+- [REST][1884]
+- [INLINE][1885]
+- [keepsOpen][1886]
+  - [onClickCapture][1887]
+    - [Parameters][1888]
+- [useHoverSubmenus][1889]
+  - [Parameters][1890]
+- [][1891]
 - [timer][1892]
 - [timer][1893]
 - [timer][1894]
-- [rested][1895]
-- [onMouseenterCapture][1896]
-  - [Parameters][1897]
-- [context][1898]
-- [composables/useJobs][1899]
-- [progressOf][1900]
-  - [Parameters][1901]
+- [timer][1895]
+- [timer][1896]
+- [rested][1897]
+- [onMouseenterCapture][1898]
+  - [Parameters][1899]
+- [context][1900]
+- [composables/useJobs][1901]
 - [progressOf][1902]
   - [Parameters][1903]
-- [elapsedOf][1904]
+- [progressOf][1904]
   - [Parameters][1905]
-- [formatElapsed][1906]
+- [elapsedOf][1906]
   - [Parameters][1907]
-- [useJobs][1908]
-- [jobs][1909]
-- [anyRunning][1910]
-- [runningJobs][1911]
-- [runningOn][1912]
-  - [Parameters][1913]
-- [projectOf][1914]
+- [formatElapsed][1908]
+  - [Parameters][1909]
+- [useJobs][1910]
+- [jobs][1911]
+- [anyRunning][1912]
+- [runningJobs][1913]
+- [runningOn][1914]
   - [Parameters][1915]
-- [openResult][1916]
+- [projectOf][1916]
   - [Parameters][1917]
-- [composables/useJobsToast][1918]
-- [toggle][1919]
-- [closed][1920]
-- [composables/useJumpToBottom][1921]
-- [HUSH_MS][1922]
-- [MAX_PASSES][1923]
-- [drawn][1924]
-- [useJumpToBottom][1925]
-  - [Parameters][1926]
-- [gapOf][1927]
+- [openResult][1918]
+  - [Parameters][1919]
+- [composables/useJobsToast][1920]
+- [toggle][1921]
+- [closed][1922]
+- [composables/useJumpToBottom][1923]
+- [HUSH_MS][1924]
+- [MAX_PASSES][1925]
+- [drawn][1926]
+- [useJumpToBottom][1927]
   - [Parameters][1928]
-- [far][1929]
-- [onScroll][1930]
-- [hush][1931]
-- [jump][1932]
-- [composables/useKeyboardCover][1933]
-- [useKeyboardCover][1934]
-  - [Parameters][1935]
-- [composables/useLastOpened][1936]
-- [useLastOpened][1937]
-  - [Parameters][1938]
-- [composables/useLibraryMove][1939]
-- [useLibraryMove][1940]
-- [moveIn][1941]
-- [composables/useLinkMenu][1942]
-- [OPENED][1943]
-- [OPENED][1944]
-- [ATTACHING][1945]
-- [linkAtCaret][1946]
-  - [Parameters][1947]
-- [useLinkMenu][1948]
+- [gapOf][1929]
+  - [Parameters][1930]
+- [far][1931]
+- [onScroll][1932]
+- [hush][1933]
+- [jump][1934]
+- [composables/useKeyboardCover][1935]
+- [useKeyboardCover][1936]
+  - [Parameters][1937]
+- [composables/useLastOpened][1938]
+- [useLastOpened][1939]
+  - [Parameters][1940]
+- [composables/useLibraryMove][1941]
+- [useLibraryMove][1942]
+- [moveIn][1943]
+- [composables/useLinkMenu][1944]
+- [OPENED][1945]
+- [OPENED][1946]
+- [ATTACHING][1947]
+- [linkAtCaret][1948]
   - [Parameters][1949]
-- [][1950]
-- [][1951]
-- [commanding][1952]
-  - [Parameters][1953]
-- [useMessageLinks][1954]
+- [useLinkMenu][1950]
+  - [Parameters][1951]
+- [][1952]
+- [][1953]
+- [commanding][1954]
   - [Parameters][1955]
-- [composables/useLongPress][1956]
-- [LONG_PRESS_MS][1957]
-- [HOLD_TO_DRAG_MS][1958]
-- [SLOP][1959]
-- [LongPressHandlers][1960]
-- [useLongPress][1961]
-  - [Parameters][1962]
-- [touchstart][1963]
+- [useMessageLinks][1956]
+  - [Parameters][1957]
+- [composables/useLongPress][1958]
+- [LONG_PRESS_MS][1959]
+- [HOLD_TO_DRAG_MS][1960]
+- [SLOP][1961]
+- [LongPressHandlers][1962]
+- [useLongPress][1963]
   - [Parameters][1964]
-- [touchmove][1965]
+- [touchstart][1965]
   - [Parameters][1966]
-- [touchend][1967]
+- [touchmove][1967]
   - [Parameters][1968]
-- [composables/useMcpServers][1969]
-- [ServerPreview][1970]
-  - [Properties][1971]
-- [SIGN_IN_WAIT_MS][1972]
-- [signIns][1973]
-- [useMcpServers][1974]
-- [preview][1975]
-  - [Parameters][1976]
+- [touchend][1969]
+  - [Parameters][1970]
+- [composables/useMcpServers][1971]
+- [ServerPreview][1972]
+  - [Properties][1973]
+- [SIGN_IN_WAIT_MS][1974]
+- [signIns][1975]
+- [useMcpServers][1976]
 - [preview][1977]
   - [Parameters][1978]
-- [isSignedIn][1979]
+- [preview][1979]
   - [Parameters][1980]
-- [addServer][1981]
+- [isSignedIn][1981]
   - [Parameters][1982]
-- [][1983]
-- [refreshServer][1984]
-  - [Parameters][1985]
-- [updateServer][1986]
+- [addServer][1983]
+  - [Parameters][1984]
+- [][1985]
+- [refreshServer][1986]
   - [Parameters][1987]
-- [removeServer][1988]
+- [updateServer][1988]
   - [Parameters][1989]
-- [allowTool][1990]
+- [removeServer][1990]
   - [Parameters][1991]
-- [setToolSetting][1992]
+- [allowTool][1992]
   - [Parameters][1993]
-- [having][1994]
+- [setToolSetting][1994]
   - [Parameters][1995]
-- [allowServer][1996]
+- [having][1996]
   - [Parameters][1997]
-- [composables/useMenuCommands][1998]
-- [dialogOpen][1999]
-- [dialogOpen][2000]
-- [inTerminal][2001]
-  - [Parameters][2002]
-- [panelOf][2003]
+- [allowServer][1998]
+  - [Parameters][1999]
+- [composables/useMenuCommands][2000]
+- [dialogOpen][2001]
+- [dialogOpen][2002]
+- [inTerminal][2003]
   - [Parameters][2004]
 - [panelOf][2005]
   - [Parameters][2006]
-- [PanelTabs][2007]
-- [useMenuCommands][2008]
-  - [Parameters][2009]
-- [panelTabs][2010]
+- [panelOf][2007]
+  - [Parameters][2008]
+- [PanelTabs][2009]
+- [useMenuCommands][2010]
   - [Parameters][2011]
-- [thenFocus][2012]
+- [panelTabs][2012]
   - [Parameters][2013]
-- [terminalsHere][2014]
-- [outside][2015]
-- [noteOutside][2016]
-  - [Parameters][2017]
-- [leaveTerminal][2018]
+- [thenFocus][2014]
+  - [Parameters][2015]
+- [terminalsHere][2016]
+- [outside][2017]
+- [noteOutside][2018]
   - [Parameters][2019]
-- [showTerminal][2020]
+- [leaveTerminal][2020]
   - [Parameters][2021]
-- [stop][2022]
-- [stop][2023]
-  - [Parameters][2024]
+- [showTerminal][2022]
+  - [Parameters][2023]
+- [stop][2024]
 - [stop][2025]
-- [composables/useMessageField][2026]
-- [fitsBeside][2027]
-  - [Parameters][2028]
-- [useMessageField][2029]
+  - [Parameters][2026]
+- [stop][2027]
+- [composables/useMessageField][2028]
+- [fitsBeside][2029]
   - [Parameters][2030]
-- [fit][2031]
-- [settling][2032]
-- [settling][2033]
-- [composables/useModelCapabilities][2034]
-- [useModelCapabilities][2035]
-  - [Parameters][2036]
-- [composables/useModelLists][2037]
-- [lists][2038]
-- [lists][2039]
+- [useMessageField][2031]
+  - [Parameters][2032]
+- [fit][2033]
+- [settling][2034]
+- [settling][2035]
+- [composables/useModelCapabilities][2036]
+- [useModelCapabilities][2037]
+  - [Parameters][2038]
+- [composables/useModelLists][2039]
 - [lists][2040]
-- [ModelList][2041]
-  - [Properties][2042]
-- [latest][2043]
-- [KINDS][2044]
-- [keyOf][2045]
-  - [Parameters][2046]
+- [lists][2041]
+- [lists][2042]
+- [ModelList][2043]
+  - [Properties][2044]
+- [latest][2045]
+- [KINDS][2046]
 - [keyOf][2047]
   - [Parameters][2048]
-- [useModelLists][2049]
-- [listOf][2050]
-  - [Parameters][2051]
+- [keyOf][2049]
+  - [Parameters][2050]
+- [useModelLists][2051]
 - [listOf][2052]
   - [Parameters][2053]
-- [forget][2054]
+- [listOf][2054]
   - [Parameters][2055]
 - [forget][2056]
   - [Parameters][2057]
-- [composables/useNarration][2058]
-- [ReadingTrack][2059]
-  - [Properties][2060]
-- [Reading][2061]
+- [forget][2058]
+  - [Parameters][2059]
+- [composables/useNarration][2060]
+- [ReadingTrack][2061]
   - [Properties][2062]
-- [clearNarrationInstances][2063]
-- [NarrationApi][2064]
-- [useNarration][2065]
-  - [Parameters][2066]
-- [choice][2067]
-- [voiceById][2068]
-  - [Parameters][2069]
-- [addVoice][2070]
+- [Reading][2063]
+  - [Properties][2064]
+- [clearNarrationInstances][2065]
+- [NarrationApi][2066]
+- [useNarration][2067]
+  - [Parameters][2068]
+- [choice][2069]
+- [voiceById][2070]
   - [Parameters][2071]
-- [voice][2072]
-- [updateVoice][2073]
-  - [Parameters][2074]
-- [removeVoice][2075]
+- [addVoice][2072]
+  - [Parameters][2073]
+- [voice][2074]
+- [updateVoice][2075]
   - [Parameters][2076]
-- [setDefaultVoice][2077]
+- [removeVoice][2077]
   - [Parameters][2078]
-- [setHints][2079]
+- [setDefaultVoice][2079]
   - [Parameters][2080]
-- [setFilters][2081]
+- [setHints][2081]
   - [Parameters][2082]
-- [blocksOf][2083]
+- [setFilters][2083]
   - [Parameters][2084]
-- [textsOf][2085]
+- [blocksOf][2085]
   - [Parameters][2086]
-- [speakersOf][2087]
+- [textsOf][2087]
   - [Parameters][2088]
-- [setSpeaker][2089]
+- [speakersOf][2089]
   - [Parameters][2090]
-- [utterancesOf][2091]
+- [setSpeaker][2091]
   - [Parameters][2092]
-- [watching][2093]
-- [readings][2094]
-- [controllers][2095]
-- [readingOf][2096]
-  - [Parameters][2097]
-- [ensureReading][2098]
+- [utterancesOf][2093]
+  - [Parameters][2094]
+- [watching][2095]
+- [readings][2096]
+- [controllers][2097]
+- [readingOf][2098]
   - [Parameters][2099]
-- [reading][2100]
-- [reading][2101]
-- [audible][2102]
-  - [Parameters][2103]
-- [inStep][2104]
+- [ensureReading][2100]
+  - [Parameters][2101]
+- [reading][2102]
+- [reading][2103]
+- [audible][2104]
   - [Parameters][2105]
-- [refreshTrack][2106]
+- [inStep][2106]
   - [Parameters][2107]
-- [joined][2108]
-- [keys][2109]
-- [keys][2110]
+- [refreshTrack][2108]
+  - [Parameters][2109]
+- [joined][2110]
 - [keys][2111]
-- [restoring][2112]
-- [prune][2113]
-  - [Parameters][2114]
-- [narrate][2115]
+- [keys][2112]
+- [keys][2113]
+- [restoring][2114]
+- [prune][2115]
   - [Parameters][2116]
-- [][2117]
-- [has][2118]
-- [has][2119]
-- [download][2120]
-  - [Parameters][2121]
-- [say][2122]
+- [narrate][2117]
+  - [Parameters][2118]
+- [][2119]
+- [has][2120]
+- [has][2121]
+- [download][2122]
   - [Parameters][2123]
-- [previewHints][2124]
-- [readAloud][2125]
-  - [Parameters][2126]
-- [dispose][2127]
-- [composables/useNearScreen][2128]
-- [useNearScreen][2129]
-  - [Parameters][2130]
-- [near][2131]
-- [near][2132]
-- [Set][2133]
-- [Set][2134]
-- [vNear][2135]
-- [composables/useNearTurns][2136]
-- [AHEAD][2137]
-- [BASE_HEIGHT][2138]
-- [LINE_HEIGHT][2139]
-- [CHARACTER_WIDTH][2140]
-- [UNKNOWN_WIDTH][2141]
-- [NEWEST][2142]
-- [OPENING][2143]
-- [STILL_MS][2144]
-- [HOLD][2145]
-- [HOLD_THIS][2146]
-- [STATE][2147]
-- [TurnLike][2148]
-  - [Properties][2149]
-- [useNearTurns][2150]
-  - [Parameters][2151]
-- [reported][2152]
-- [measured][2153]
-- [measured][2154]
-- [width][2155]
-- [lineHeight][2156]
-- [lineCounts][2157]
-- [lineCounts][2158]
-- [elements][2159]
-- [shift][2160]
-- [touching][2161]
-- [touched][2162]
-- [stilling][2163]
-- [listened][2164]
-- [listened][2165]
-- [intersect][2166]
-- [resize][2167]
-- [isMounted][2168]
-  - [Parameters][2169]
-- [perLine][2170]
-- [linesOf][2171]
-  - [Parameters][2172]
-- [guesses][2173]
-- [heightOf][2174]
-  - [Parameters][2175]
-- [calibrate][2176]
-- [hold][2177]
-  - [Parameters][2178]
-- [onScreen][2179]
+- [say][2124]
+  - [Parameters][2125]
+- [previewHints][2126]
+- [readAloud][2127]
+  - [Parameters][2128]
+- [dispose][2129]
+- [composables/useNearScreen][2130]
+- [useNearScreen][2131]
+  - [Parameters][2132]
+- [near][2133]
+- [near][2134]
+- [Set][2135]
+- [Set][2136]
+- [vNear][2137]
+- [composables/useNearTurns][2138]
+- [AHEAD][2139]
+- [BASE_HEIGHT][2140]
+- [LINE_HEIGHT][2141]
+- [CHARACTER_WIDTH][2142]
+- [UNKNOWN_WIDTH][2143]
+- [NEWEST][2144]
+- [OPENING][2145]
+- [STILL_MS][2146]
+- [HOLD][2147]
+- [HOLD_THIS][2148]
+- [STATE][2149]
+- [TurnLike][2150]
+  - [Properties][2151]
+- [useNearTurns][2152]
+  - [Parameters][2153]
+- [reported][2154]
+- [measured][2155]
+- [measured][2156]
+- [width][2157]
+- [lineHeight][2158]
+- [lineCounts][2159]
+- [lineCounts][2160]
+- [elements][2161]
+- [shift][2162]
+- [touching][2163]
+- [touched][2164]
+- [stilling][2165]
+- [listened][2166]
+- [listened][2167]
+- [intersect][2168]
+- [resize][2169]
+- [isMounted][2170]
+  - [Parameters][2171]
+- [perLine][2172]
+- [linesOf][2173]
+  - [Parameters][2174]
+- [guesses][2175]
+- [heightOf][2176]
+  - [Parameters][2177]
+- [calibrate][2178]
+- [hold][2179]
   - [Parameters][2180]
 - [onScreen][2181]
   - [Parameters][2182]
-- [keepInPlace][2183]
+- [onScreen][2183]
   - [Parameters][2184]
-- [shiftBy][2185]
+- [keepInPlace][2185]
   - [Parameters][2186]
-- [unshift][2187]
+- [shiftBy][2187]
   - [Parameters][2188]
-- [stillSoon][2189]
+- [unshift][2189]
   - [Parameters][2190]
-- [rearrange][2191]
+- [stillSoon][2191]
   - [Parameters][2192]
-- [useTurnHolder][2193]
+- [rearrange][2193]
   - [Parameters][2194]
-- [holdTurnWhile][2195]
+- [useTurnHolder][2195]
   - [Parameters][2196]
-- [set][2197]
+- [holdTurnWhile][2197]
   - [Parameters][2198]
-- [useTurnState][2199]
+- [set][2199]
   - [Parameters][2200]
-- [composables/useNewDocument][2201]
-- [outlineShowing][2202]
-- [useNewDocument][2203]
-  - [Parameters][2204]
-- [composables/usePagePress][2205]
-- [listen][2206]
-- [usePagePress][2207]
-- [composables/usePictures][2208]
-- [fresh][2209]
-- [fresh][2210]
-- [copying][2211]
-- [usePictures][2212]
-  - [Parameters][2213]
-- [bytes][2214]
+- [useTurnState][2201]
+  - [Parameters][2202]
+- [composables/useNewDocument][2203]
+- [outlineShowing][2204]
+- [useNewDocument][2205]
+  - [Parameters][2206]
+- [composables/usePagePress][2207]
+- [listen][2208]
+- [usePagePress][2209]
+- [composables/usePictures][2210]
+- [fresh][2211]
+- [fresh][2212]
+- [copying][2213]
+- [usePictures][2214]
   - [Parameters][2215]
-- [describe][2216]
+- [bytes][2216]
   - [Parameters][2217]
-- [adopt][2218]
+- [describe][2218]
   - [Parameters][2219]
-- [bytesOf][2220]
+- [adopt][2220]
   - [Parameters][2221]
-- [composables/usePictureViewer][2222]
-- [ShownPicture][2223]
-  - [Properties][2224]
-- [shown][2225]
-- [usePictureViewer][2226]
-- [composables/usePlainText][2227]
-- [PLAIN_TEXT_LABEL][2228]
-- [usePlainText][2229]
-  - [Parameters][2230]
-- [plainTextItem][2231]
+- [bytesOf][2222]
+  - [Parameters][2223]
+- [composables/usePictureViewer][2224]
+- [ShownPicture][2225]
+  - [Properties][2226]
+- [shown][2227]
+- [usePictureViewer][2228]
+- [composables/usePlainText][2229]
+- [PLAIN_TEXT_LABEL][2230]
+- [usePlainText][2231]
   - [Parameters][2232]
-- [composables/usePrint][2233]
-- [printing][2234]
-- [begun][2235]
-- [finish][2236]
-- [finish][2237]
-  - [Parameters][2238]
-- [isPrintKey][2239]
+- [plainTextItem][2233]
+  - [Parameters][2234]
+- [composables/usePrint][2235]
+- [printing][2236]
+- [begun][2237]
+- [finish][2238]
+- [finish][2239]
   - [Parameters][2240]
-- [usePrint][2241]
+- [isPrintKey][2241]
   - [Parameters][2242]
-- [printable][2243]
+- [usePrint][2243]
   - [Parameters][2244]
-- [ready][2245]
+- [printable][2245]
   - [Parameters][2246]
 - [ready][2247]
-- [ready][2248]
-  - [Parameters][2249]
+  - [Parameters][2248]
+- [ready][2249]
 - [ready][2250]
-- [ready][2251]
+  - [Parameters][2251]
 - [ready][2252]
-- [printDocument][2253]
-  - [Parameters][2254]
-- [exportPdf][2255]
+- [ready][2253]
+- [ready][2254]
+- [printDocument][2255]
   - [Parameters][2256]
-- [usePrintKey][2257]
+- [exportPdf][2257]
   - [Parameters][2258]
-- [composables/useProfiles][2259]
-- [ProfileEntry][2260]
-  - [Properties][2261]
-- [NSFW_COUNTERPARTS][2262]
-- [NSFW_COUNTERPARTS][2263]
-- [startingPresetId][2264]
-- [storedEntry][2265]
-  - [Parameters][2266]
-- [builtInEntry][2267]
+- [usePrintKey][2259]
+  - [Parameters][2260]
+- [composables/useProfiles][2261]
+- [ProfileEntry][2262]
+  - [Properties][2263]
+- [NSFW_COUNTERPARTS][2264]
+- [NSFW_COUNTERPARTS][2265]
+- [startingPresetId][2266]
+- [storedEntry][2267]
   - [Parameters][2268]
-- [inPlaceOf][2269]
+- [builtInEntry][2269]
   - [Parameters][2270]
-- [profiles][2271]
-- [getProfile][2272]
-  - [Parameters][2273]
-- [saveProfile][2274]
+- [inPlaceOf][2271]
+  - [Parameters][2272]
+- [profiles][2273]
+- [getProfile][2274]
   - [Parameters][2275]
-- [copyName][2276]
+- [saveProfile][2276]
   - [Parameters][2277]
-- [freeProfileName][2278]
+- [copyName][2278]
   - [Parameters][2279]
-- [duplicateProfile][2280]
+- [freeProfileName][2280]
   - [Parameters][2281]
-- [chatDefaultId][2282]
-- [roleplayDefaultId][2283]
-- [updateProfile][2284]
-  - [Parameters][2285]
-- [][2286]
-- [setProfileChoices][2287]
-  - [Parameters][2288]
-- [composables/useProjectActions][2289]
-- [keptOffSync][2290]
-  - [Parameters][2291]
-- [ItemsOptions][2292]
-  - [Properties][2293]
-- [useProjectActions][2294]
-- [readWhole][2295]
-  - [Parameters][2296]
-- [showSettings][2297]
+- [duplicateProfile][2282]
+  - [Parameters][2283]
+- [chatDefaultId][2284]
+- [roleplayDefaultId][2285]
+- [updateProfile][2286]
+  - [Parameters][2287]
+- [][2288]
+- [setProfileChoices][2289]
+  - [Parameters][2290]
+- [composables/useProjectActions][2291]
+- [keptOffSync][2292]
+  - [Parameters][2293]
+- [ItemsOptions][2294]
+  - [Properties][2295]
+- [useProjectActions][2296]
+- [readWhole][2297]
   - [Parameters][2298]
-- [exportProject][2299]
+- [showSettings][2299]
   - [Parameters][2300]
-- [confirmKeepHere][2301]
+- [exportProject][2301]
   - [Parameters][2302]
-- [syncAgain][2303]
+- [confirmKeepHere][2303]
   - [Parameters][2304]
-- [itemsFor][2305]
+- [syncAgain][2305]
   - [Parameters][2306]
-- [composables/useProjects][2307]
-  - [Examples][2308]
-- [useProjects][2309]
-- [useProjects][2310]
-- [projects][2311]
-- [workOutEdited][2312]
-  - [Parameters][2313]
-- [nameOf][2314]
+- [itemsFor][2307]
+  - [Parameters][2308]
+- [composables/useProjects][2309]
+  - [Examples][2310]
+- [useProjects][2311]
+- [useProjects][2312]
+- [projects][2313]
+- [workOutEdited][2314]
   - [Parameters][2315]
-- [editedOf][2316]
+- [nameOf][2316]
   - [Parameters][2317]
-- [rows][2318]
-- [openInNewWindow][2319]
-  - [Parameters][2320]
-- [][2321]
-- [lookElsewhere][2322]
-- [refresh][2323]
-- [refresh][2324]
-  - [Parameters][2325]
-- [create][2326]
+- [editedOf][2318]
+  - [Parameters][2319]
+- [rows][2320]
+- [openInNewWindow][2321]
+  - [Parameters][2322]
+- [][2323]
+- [lookElsewhere][2324]
+- [refresh][2325]
+- [refresh][2326]
   - [Parameters][2327]
 - [create][2328]
   - [Parameters][2329]
-- [importFile][2330]
+- [create][2330]
   - [Parameters][2331]
-- [importScrivener][2332]
+- [importFile][2332]
   - [Parameters][2333]
-- [elsewhere][2334]
-- [listChanged][2335]
-- [workingOut][2336]
-- [sweptTrash][2337]
-- [composables/useProjectsDialog][2338]
-- [useProjectsDialog][2339]
-- [composables/useProjectSearch][2340]
-- [Going][2341]
-  - [Properties][2342]
-- [DELAY][2343]
-- [Kept][2344]
-- [searches][2345]
-- [keptFor][2346]
-  - [Parameters][2347]
-- [goneTo][2348]
-- [goToMatch][2349]
-  - [Parameters][2350]
-- [takeUpMatch][2351]
+- [importScrivener][2334]
+  - [Parameters][2335]
+- [elsewhere][2336]
+- [listChanged][2337]
+- [workingOut][2338]
+- [sweptTrash][2339]
+- [composables/useProjectsDialog][2340]
+- [useProjectsDialog][2341]
+- [composables/useProjectSearch][2342]
+- [Going][2343]
+  - [Properties][2344]
+- [DELAY][2345]
+- [Kept][2346]
+- [searches][2347]
+- [keptFor][2348]
+  - [Parameters][2349]
+- [goneTo][2350]
+- [goToMatch][2351]
   - [Parameters][2352]
-- [focusing][2353]
-- [focusTaken][2354]
-- [focusRequests][2355]
-- [searchShowing][2356]
-  - [Parameters][2357]
-- [showSearch][2358]
+- [takeUpMatch][2353]
+  - [Parameters][2354]
+- [focusing][2355]
+- [focusTaken][2356]
+- [focusRequests][2357]
+- [searchShowing][2358]
   - [Parameters][2359]
-- [hideSearch][2360]
+- [showSearch][2360]
   - [Parameters][2361]
-- [takeSearchField][2362]
-- [useProjectSearch][2363]
-  - [Parameters][2364]
-- [][2365]
-- [options][2366]
-- [searchable][2367]
-- [searched][2368]
-- [searchedWith][2369]
-- [goTo][2370]
-  - [Parameters][2371]
-- [selectedWords][2372]
-- [isSearchKey][2373]
-  - [Parameters][2374]
-- [useProjectSearchKey][2375]
+- [hideSearch][2362]
+  - [Parameters][2363]
+- [takeSearchField][2364]
+- [useProjectSearch][2365]
+  - [Parameters][2366]
+- [][2367]
+- [options][2368]
+- [searchable][2369]
+- [searched][2370]
+- [searchedWith][2371]
+- [goTo][2372]
+  - [Parameters][2373]
+- [selectedWords][2374]
+- [isSearchKey][2375]
   - [Parameters][2376]
-- [composables/usePrompts][2377]
-- [toEntry][2378]
-  - [Parameters][2379]
+- [useProjectSearchKey][2377]
+  - [Parameters][2378]
+- [composables/usePrompts][2379]
 - [toEntry][2380]
   - [Parameters][2381]
-- [PromptEntry][2382]
-  - [Properties][2383]
-- [usePrompts][2384]
-- [getPrompt][2385]
-  - [Parameters][2386]
-- [duplicatePrompt][2387]
+- [toEntry][2382]
+  - [Parameters][2383]
+- [PromptEntry][2384]
+  - [Properties][2385]
+- [usePrompts][2386]
+- [getPrompt][2387]
   - [Parameters][2388]
-- [updatePrompt][2389]
+- [duplicatePrompt][2389]
   - [Parameters][2390]
-- [deletePrompt][2391]
+- [updatePrompt][2391]
   - [Parameters][2392]
-- [useReactiveTime][2393]
+- [deletePrompt][2393]
   - [Parameters][2394]
-- [formatRelativeTime][2395]
+- [useReactiveTime][2395]
   - [Parameters][2396]
-- [composables/useReadingConfirm][2397]
-- [READING_GUIDE][2398]
-- [READING_QUESTIONS][2399]
-- [useReadingConfirm][2400]
-- [confirmUnasked][2401]
-  - [Parameters][2402]
-- [guide][2403]
-- [composables/useRepositoryImport][2404]
-- [useRepositoryImport][2405]
-  - [Parameters][2406]
+- [formatRelativeTime][2397]
+  - [Parameters][2398]
+- [composables/useReadingConfirm][2399]
+- [READING_GUIDE][2400]
+- [READING_QUESTIONS][2401]
+- [useReadingConfirm][2402]
+- [confirmUnasked][2403]
+  - [Parameters][2404]
+- [guide][2405]
+- [composables/useRepositoryImport][2406]
 - [useRepositoryImport][2407]
   - [Parameters][2408]
 - [useRepositoryImport][2409]
@@ -2416,385 +2416,387 @@
   - [Parameters][2412]
 - [useRepositoryImport][2413]
   - [Parameters][2414]
-- [RepositoryImported][2415]
-  - [Properties][2416]
-- [ImportOptions][2417]
+- [useRepositoryImport][2415]
+  - [Parameters][2416]
+- [RepositoryImported][2417]
   - [Properties][2418]
-- [][2419]
-- [][2420]
-- [importFolder][2421]
-  - [Parameters][2422]
-- [source][2423]
-- [source][2424]
-- [importGitHub][2425]
-  - [Parameters][2426]
-- [fromGitHub][2427]
+- [ImportOptions][2419]
+  - [Properties][2420]
+- [][2421]
+- [][2422]
+- [importFolder][2423]
+  - [Parameters][2424]
+- [source][2425]
+- [source][2426]
+- [importGitHub][2427]
   - [Parameters][2428]
-- [describeRepositoryImport][2429]
+- [fromGitHub][2429]
   - [Parameters][2430]
-- [][2431]
-- [][2432]
-- [composables/useReveal][2433]
-- [platform][2434]
-- [useReveal][2435]
-- [revealItem][2436]
-  - [Parameters][2437]
-- [composables/useSaveBeforeClosing][2438]
-- [saveNow][2439]
-- [useSaveBeforeClosing][2440]
-- [NARROW_WIDTH][2441]
-- [useScreenSize][2442]
-- [SearchOptions][2443]
-  - [Properties][2444]
-- [SearchResult][2445]
+- [describeRepositoryImport][2431]
+  - [Parameters][2432]
+- [][2433]
+- [][2434]
+- [composables/useReveal][2435]
+- [platform][2436]
+- [useReveal][2437]
+- [revealItem][2438]
+  - [Parameters][2439]
+- [composables/useSaveBeforeClosing][2440]
+- [saveNow][2441]
+- [useSaveBeforeClosing][2442]
+- [NARROW_WIDTH][2443]
+- [useScreenSize][2444]
+- [SearchOptions][2445]
   - [Properties][2446]
-- [useSearch][2447]
-  - [Parameters][2448]
-- [stripHtml][2449]
+- [SearchResult][2447]
+  - [Properties][2448]
+- [useSearch][2449]
   - [Parameters][2450]
-- [composables/useSettingsFile][2451]
-- [importSettingsFile][2452]
-- [useSettingsFileNotice][2453]
-- [composables/useSettingsPanel][2454]
-- [SettingsSection][2455]
-- [SettingsPart][2456]
-- [requestedSection][2457]
-- [requestedPart][2458]
-- [requestedProject][2459]
-- [useSettingsPanel][2460]
-- [takeSection][2461]
-- [takePart][2462]
-- [sharingByStore][2463]
-- [sharingByStore][2464]
-- [useSharedDocuments][2465]
-  - [Parameters][2466]
-- [active][2467]
-- [sharingOfDocument][2468]
-  - [Parameters][2469]
-- [markOf][2470]
+- [stripHtml][2451]
+  - [Parameters][2452]
+- [composables/useSettingsFile][2453]
+- [importSettingsFile][2454]
+- [useSettingsFileNotice][2455]
+- [composables/useSettingsPanel][2456]
+- [SettingsSection][2457]
+- [SettingsPart][2458]
+- [requestedSection][2459]
+- [requestedPart][2460]
+- [requestedProject][2461]
+- [useSettingsPanel][2462]
+- [takeSection][2463]
+- [takePart][2464]
+- [sharingByStore][2465]
+- [sharingByStore][2466]
+- [useSharedDocuments][2467]
+  - [Parameters][2468]
+- [active][2469]
+- [sharingOfDocument][2470]
   - [Parameters][2471]
-- [setShared][2472]
+- [markOf][2472]
   - [Parameters][2473]
-- [composables/useSidebarTab][2474]
-- [SidebarRequest][2475]
-- [useSidebarTab][2476]
-- [composables/useSignIn][2477]
-- [SIGNED_IN_CHANNEL][2478]
-- [listening][2479]
-- [listenForSignIns][2480]
-- [][2481]
-- [tellSignedIn][2482]
-  - [Parameters][2483]
-- [openApart][2484]
+- [setShared][2474]
+  - [Parameters][2475]
+- [composables/useSidebarTab][2476]
+- [SidebarRequest][2477]
+- [useSidebarTab][2478]
+- [composables/useSignIn][2479]
+- [SIGNED_IN_CHANNEL][2480]
+- [listening][2481]
+- [listenForSignIns][2482]
+- [][2483]
+- [tellSignedIn][2484]
   - [Parameters][2485]
-- [signInPath][2486]
+- [openApart][2486]
   - [Parameters][2487]
-- [WAIT_MS][2488]
-- [sleep][2489]
-  - [Parameters][2490]
-- [useSignIn][2491]
+- [signInPath][2488]
+  - [Parameters][2489]
+- [WAIT_MS][2490]
+- [sleep][2491]
   - [Parameters][2492]
-- [service][2493]
-- [composables/useSkills][2494]
-- [renamedIn][2495]
-  - [Parameters][2496]
+- [useSignIn][2493]
+  - [Parameters][2494]
+- [service][2495]
+- [composables/useSkills][2496]
 - [renamedIn][2497]
   - [Parameters][2498]
 - [renamedIn][2499]
   - [Parameters][2500]
-- [ImportRow][2501]
-  - [Properties][2502]
-- [useSkills][2503]
-- [nameProblem][2504]
-  - [Parameters][2505]
-- [carryRename][2506]
+- [renamedIn][2501]
+  - [Parameters][2502]
+- [ImportRow][2503]
+  - [Properties][2504]
+- [useSkills][2505]
+- [nameProblem][2506]
   - [Parameters][2507]
-- [][2508]
-- [][2509]
-- [problemOf][2510]
-  - [Parameters][2511]
-- [nameFrom][2512]
+- [carryRename][2508]
+  - [Parameters][2509]
+- [][2510]
+- [][2511]
+- [problemOf][2512]
   - [Parameters][2513]
-- [settleNames][2514]
-- [createSkill][2515]
-  - [Parameters][2516]
-- [writeSkill][2517]
+- [nameFrom][2514]
+  - [Parameters][2515]
+- [settleNames][2516]
+- [createSkill][2517]
   - [Parameters][2518]
-- [deleteSkill][2519]
+- [writeSkill][2519]
   - [Parameters][2520]
-- [saveSkill][2521]
+- [deleteSkill][2521]
   - [Parameters][2522]
-- [planImport][2523]
+- [saveSkill][2523]
   - [Parameters][2524]
-- [seen][2525]
-- [seen][2526]
-  - [Parameters][2527]
-- [importSkills][2528]
+- [planImport][2525]
+  - [Parameters][2526]
+- [seen][2527]
+- [seen][2528]
   - [Parameters][2529]
-- [failed][2530]
-- [loaded][2531]
-- [composables/useSpeech][2532]
-- [SpeechRequest][2533]
-  - [Properties][2534]
-- [controller][2535]
-- [deferred][2536]
-- [promise][2537]
-- [speak][2538]
-  - [Parameters][2539]
-- [useSpeech][2540]
-- [composables/useSpeechServer][2541]
-- [askedOf][2542]
-- [askedOfOf][2543]
-  - [Parameters][2544]
-- [useSpeechServer][2545]
+- [importSkills][2530]
+  - [Parameters][2531]
+- [failed][2532]
+- [loaded][2533]
+- [composables/useSpeech][2534]
+- [SpeechRequest][2535]
+  - [Properties][2536]
+- [controller][2537]
+- [deferred][2538]
+- [promise][2539]
+- [speak][2540]
+  - [Parameters][2541]
+- [useSpeech][2542]
+- [composables/useSpeechServer][2543]
+- [askedOf][2544]
+- [askedOfOf][2545]
   - [Parameters][2546]
-- [configured][2547]
-- [via][2548]
-- [voices][2549]
-- [mixes][2550]
-- [composables/useSpelling][2551]
-- [NAME][2552]
-- [useProjectSpelling][2553]
-  - [Parameters][2554]
-- [own][2555]
-- [words][2556]
-- [ignored][2557]
-- [changeOwn][2558]
-  - [Parameters][2559]
-- [ignore][2560]
+- [useSpeechServer][2547]
+  - [Parameters][2548]
+- [configured][2549]
+- [via][2550]
+- [voices][2551]
+- [mixes][2552]
+- [composables/useSpelling][2553]
+- [NAME][2554]
+- [useProjectSpelling][2555]
+  - [Parameters][2556]
+- [own][2557]
+- [words][2558]
+- [ignored][2559]
+- [changeOwn][2560]
   - [Parameters][2561]
-- [useSpelling][2562]
+- [ignore][2562]
   - [Parameters][2563]
-- [titles][2564]
-- [on][2565]
-- [on][2566]
-- [TITLE_BAR_COLORS][2567]
-- [applyTheme][2568]
-  - [Parameters][2569]
-- [][2570]
-- [useTheme][2571]
-- [composables/useTerminals][2572]
-- [TerminalInfo][2573]
-  - [Properties][2574]
-- [TerminalsApi][2575]
-- [terminals][2576]
-- [stopWatching][2577]
-- [endedListeners][2578]
-- [onTerminalEnded][2579]
-  - [Parameters][2580]
-- [onEvent][2581]
+- [useSpelling][2564]
+  - [Parameters][2565]
+- [titles][2566]
+- [on][2567]
+- [on][2568]
+- [TITLE_BAR_COLORS][2569]
+- [applyTheme][2570]
+  - [Parameters][2571]
+- [][2572]
+- [useTheme][2573]
+- [composables/useTerminals][2574]
+- [TerminalInfo][2575]
+  - [Properties][2576]
+- [TerminalsApi][2577]
+- [terminals][2578]
+- [stopWatching][2579]
+- [endedListeners][2580]
+- [onTerminalEnded][2581]
   - [Parameters][2582]
-- [know][2583]
+- [onEvent][2583]
   - [Parameters][2584]
-- [watchProjects][2585]
-- [there][2586]
-- [clearTerminals][2587]
-- [useTerminals][2588]
-- [useToast][2589]
-- [showToast][2590]
-  - [Parameters][2591]
-- [success][2592]
+- [know][2585]
+  - [Parameters][2586]
+- [watchProjects][2587]
+- [there][2588]
+- [clearTerminals][2589]
+- [useTerminals][2590]
+- [useToast][2591]
+- [showToast][2592]
   - [Parameters][2593]
-- [warning][2594]
+- [success][2594]
   - [Parameters][2595]
-- [info][2596]
+- [warning][2596]
   - [Parameters][2597]
-- [action][2598]
+- [info][2598]
   - [Parameters][2599]
-- [composables/useToolApprovals][2600]
-- [Decision][2601]
-- [PendingApproval][2602]
-  - [Properties][2603]
-- [siteAsking][2604]
-  - [Parameters][2605]
-- [asksFirst][2606]
+- [action][2600]
+  - [Parameters][2601]
+- [composables/useToolApprovals][2602]
+- [Decision][2603]
+- [PendingApproval][2604]
+  - [Properties][2605]
+- [siteAsking][2606]
   - [Parameters][2607]
-- [askApproval][2608]
+- [asksFirst][2608]
   - [Parameters][2609]
-- [answerApproval][2610]
+- [askApproval][2610]
   - [Parameters][2611]
-- [denyWaiting][2612]
+- [answerApproval][2612]
   - [Parameters][2613]
-- [useToolApprovals][2614]
+- [denyWaiting][2614]
   - [Parameters][2615]
-- [composables/useToolChoices][2616]
-- [OWN_GROUPS][2617]
-- [OWN_GROUPS][2618]
-- [Lists][2619]
-  - [Properties][2620]
-- [legacyGroups][2621]
-  - [Parameters][2622]
-- [givenChoice][2623]
+- [useToolApprovals][2616]
+  - [Parameters][2617]
+- [composables/useToolChoices][2618]
+- [OWN_GROUPS][2619]
+- [OWN_GROUPS][2620]
+- [Lists][2621]
+  - [Properties][2622]
+- [legacyGroups][2623]
   - [Parameters][2624]
-- [readLists][2625]
-- [giveToolChoices][2626]
-- [forChat][2627]
-  - [Parameters][2628]
-- [switchesToMove][2629]
+- [givenChoice][2625]
+  - [Parameters][2626]
+- [readLists][2627]
+- [giveToolChoices][2628]
+- [forChat][2629]
   - [Parameters][2630]
-- [moveToolSwitches][2631]
-- [composables/useToolSettings][2632]
-- [Option][2633]
-- [OFF_ON][2634]
-- [OFF_ASK_ALWAYS][2635]
-- [WEB_TOOL_LABELS][2636]
-- [useToolSettings][2637]
-- [optionsFor][2638]
-  - [Parameters][2639]
-- [settingOf][2640]
+- [switchesToMove][2631]
+  - [Parameters][2632]
+- [moveToolSwitches][2633]
+- [composables/useToolSettings][2634]
+- [Option][2635]
+- [OFF_ON][2636]
+- [OFF_ASK_ALWAYS][2637]
+- [WEB_TOOL_LABELS][2638]
+- [useToolSettings][2639]
+- [optionsFor][2640]
   - [Parameters][2641]
-- [][2642]
-- [composables/useTopmostEscape][2643]
-- [MASK_SELECTOR][2644]
-- [isTopmostMask][2645]
-  - [Parameters][2646]
-- [top][2647]
-- [closingPopup][2648]
-- [notePopup][2649]
-  - [Parameters][2650]
-- [onShutPopup][2651]
+- [settingOf][2642]
+  - [Parameters][2643]
+- [][2644]
+- [composables/useTopmostEscape][2645]
+- [MASK_SELECTOR][2646]
+- [isTopmostMask][2647]
+  - [Parameters][2648]
+- [top][2649]
+- [closingPopup][2650]
+- [notePopup][2651]
   - [Parameters][2652]
-- [isEscapeFor][2653]
+- [onShutPopup][2653]
   - [Parameters][2654]
-- [useTopmostEscape][2655]
+- [isEscapeFor][2655]
   - [Parameters][2656]
-- [closeFor][2657]
+- [useTopmostEscape][2657]
   - [Parameters][2658]
-- [onKeyDownFirst][2659]
+- [closeFor][2659]
   - [Parameters][2660]
-- [composables/useTrash][2661]
-- [iconOf][2662]
-  - [Parameters][2663]
+- [onKeyDownFirst][2661]
+  - [Parameters][2662]
+- [composables/useTrash][2663]
 - [iconOf][2664]
   - [Parameters][2665]
-- [TrashItem][2666]
-  - [Properties][2667]
-- [TrashedProject][2668]
+- [iconOf][2666]
+  - [Parameters][2667]
+- [TrashItem][2668]
   - [Properties][2669]
-- [useTrash][2670]
-  - [Parameters][2671]
-- [items][2672]
-- [trashedProjects][2673]
-- [count][2674]
-- [deleteNow][2675]
-  - [Parameters][2676]
-- [restoreProject][2677]
+- [TrashedProject][2670]
+  - [Properties][2671]
+- [useTrash][2672]
+  - [Parameters][2673]
+- [items][2674]
+- [trashedProjects][2675]
+- [count][2676]
+- [deleteNow][2677]
   - [Parameters][2678]
-- [deleteProject][2679]
+- [restoreProject][2679]
   - [Parameters][2680]
-- [empty][2681]
-- [composables/useTreeDrop][2682]
-- [EDGE][2683]
-- [OPEN_AFTER][2684]
-- [zoneOf][2685]
-  - [Parameters][2686]
-- [][2687]
-- [][2688]
-- [destination][2689]
-- [dragging][2690]
-- [][2691]
-- [draggingFromOutline][2692]
+- [deleteProject][2681]
+  - [Parameters][2682]
+- [empty][2683]
+- [composables/useTreeDrop][2684]
+- [EDGE][2685]
+- [OPEN_AFTER][2686]
+- [zoneOf][2687]
+  - [Parameters][2688]
+- [][2689]
+- [][2690]
+- [destination][2691]
+- [dragging][2692]
 - [][2693]
-- [folderAt][2694]
-  - [Parameters][2695]
-- [follow][2696]
+- [draggingFromOutline][2694]
+- [][2695]
+- [folderAt][2696]
   - [Parameters][2697]
-- [useTreeDrop][2698]
-- [allowsMove][2699]
-- [composables/useTreeHistory][2700]
-- [LIMIT][2701]
-- [undoKeyOf][2702]
-  - [Parameters][2703]
-- [Step][2704]
-  - [Properties][2705]
-- [Place][2706]
+- [follow][2698]
+  - [Parameters][2699]
+- [useTreeDrop][2700]
+- [allowsMove][2701]
+- [composables/useTreeHistory][2702]
+- [LIMIT][2703]
+- [undoKeyOf][2704]
+  - [Parameters][2705]
+- [Step][2706]
   - [Properties][2707]
-- [histories][2708]
-- [makeHistory][2709]
-  - [Parameters][2710]
-- [push][2711]
+- [Place][2708]
+  - [Properties][2709]
+- [histories][2710]
+- [makeHistory][2711]
   - [Parameters][2712]
-- [inTrash][2713]
+- [push][2713]
   - [Parameters][2714]
-- [titleOf][2715]
+- [inTrash][2715]
   - [Parameters][2716]
-- [labelOf][2717]
+- [titleOf][2717]
   - [Parameters][2718]
-- [created][2719]
+- [labelOf][2719]
   - [Parameters][2720]
-- [retitle][2721]
+- [created][2721]
   - [Parameters][2722]
-- [samePlace][2723]
+- [retitle][2723]
   - [Parameters][2724]
-- [replace][2725]
+- [samePlace][2725]
   - [Parameters][2726]
-- [moving][2727]
-- [beginMove][2728]
-  - [Parameters][2729]
-- [endMove][2730]
-- [cancelMove][2731]
-- [nextUndo][2732]
-- [nextRedo][2733]
-- [useTreeHistory][2734]
-  - [Parameters][2735]
-- [composables/useUpdates][2736]
-- [UPDATE_CHECK_MS][2737]
-- [ReadyUpdate][2738]
-  - [Properties][2739]
-- [lookNow][2740]
-- [updateReady][2741]
-- [lookForUpdate][2742]
-- [useUpdates][2743]
-- [saveEdits][2744]
-- [offerReleases][2745]
-- [offered][2746]
-- [offerBuilds][2747]
-- [composables/useVersions][2748]
-- [showing][2749]
-- [showing][2750]
-- [picking][2751]
-- [useVersionsPanel][2752]
-- [useVersions][2753]
-  - [Parameters][2754]
-- [list][2755]
+- [replace][2727]
+  - [Parameters][2728]
+- [moving][2729]
+- [beginMove][2730]
+  - [Parameters][2731]
+- [endMove][2732]
+- [cancelMove][2733]
+- [nextUndo][2734]
+- [nextRedo][2735]
+- [useTreeHistory][2736]
+  - [Parameters][2737]
+- [composables/useUpdates][2738]
+- [UPDATE_CHECK_MS][2739]
+- [ReadyUpdate][2740]
+  - [Properties][2741]
+- [lookNow][2742]
+- [updateReady][2743]
+- [lookForUpdate][2744]
+- [useUpdates][2745]
+- [saveEdits][2746]
+- [offerReleases][2747]
+- [offered][2748]
+- [offerBuilds][2749]
+- [composables/useVersions][2750]
+- [showing][2751]
+- [showing][2752]
+- [picking][2753]
+- [useVersionsPanel][2754]
+- [useVersions][2755]
   - [Parameters][2756]
-- [keepNamed][2757]
+- [list][2757]
   - [Parameters][2758]
-- [composables/useWebSearch][2759]
-- [checks][2760]
-- [checks][2761]
+- [keepNamed][2759]
+  - [Parameters][2760]
+- [composables/useWebSearch][2761]
 - [checks][2762]
 - [checks][2763]
-- [checking][2764]
-- [][2765]
-- [PROBE][2766]
-- [PROBE_TIMEOUT_MS][2767]
-- [useWebSearch][2768]
-- [inUse][2769]
-- [setKey][2770]
-  - [Parameters][2771]
-- [connect][2772]
+- [checks][2764]
+- [checks][2765]
+- [checking][2766]
+- [][2767]
+- [PROBE][2768]
+- [PROBE_TIMEOUT_MS][2769]
+- [useWebSearch][2770]
+- [inUse][2771]
+- [setKey][2772]
   - [Parameters][2773]
-- [setAskBeforeSaving][2774]
+- [connect][2774]
   - [Parameters][2775]
-- [setAskBeforeReading][2776]
+- [setAskBeforeSaving][2776]
   - [Parameters][2777]
-- [setLocalReading][2778]
+- [setAskBeforeReading][2778]
   - [Parameters][2779]
-- [allowSite][2780]
+- [setLocalReading][2780]
   - [Parameters][2781]
-- [disallowSite][2782]
+- [allowSite][2782]
   - [Parameters][2783]
-- [composables/useWriterPanel][2784]
-- [WriterPanel][2785]
-- [last][2786]
-- [last][2787]
-- [note][2788]
-  - [Parameters][2789]
-- [watchWriterPanel][2790]
-- [writerPanel][2791]
-- [other][2792]
-- [resetWriterPanel][2793]
+- [disallowSite][2784]
+  - [Parameters][2785]
+- [composables/useWriterPanel][2786]
+- [WriterPanel][2787]
+- [last][2788]
+- [last][2789]
+- [note][2790]
+  - [Parameters][2791]
+- [watchWriterPanel][2792]
+- [writerPanel][2793]
+- [other][2794]
+- [resetWriterPanel][2795]
 
 ## composables
 
@@ -2960,9 +2962,9 @@ here wants the answer, not the thinking.
 
 ### Parameters
 
-- `raw` **[string][2794]** Accumulated content
+- `raw` **[string][2796]** Accumulated content
 
-Returns **[string][2794]** The content with any reasoning removed
+Returns **[string][2796]** The content with any reasoning removed
 
 ## extractTitle
 
@@ -2974,9 +2976,9 @@ is shown.
 
 ### Parameters
 
-- `raw` **[string][2794]** Accumulated content
+- `raw` **[string][2796]** Accumulated content
 
-Returns **[string][2794]** A cleaned title, or '' if nothing usable came back
+Returns **[string][2796]** A cleaned title, or '' if nothing usable came back
 
 ## TRACE_RESULT_CHARS
 
@@ -2985,7 +2987,7 @@ the writer to see what a skill did, and a document a skill read is already
 in the project; the whole of it on the turn as well would be the turn's
 largest part for nothing.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## consultedCalls
 
@@ -2995,8 +2997,8 @@ skill it reached did in turn when it reached one.
 
 ### Parameters
 
-- `calls` **[Array][2796]\<ToolCall>**&#x20;
-- `answered` **[Array][2796]\<ApiMessage>** Their results, in the same order
+- `calls` **[Array][2798]\<ToolCall>**&#x20;
+- `answered` **[Array][2798]\<ApiMessage>** Their results, in the same order
 
 ## replyAfter
 
@@ -3013,8 +3015,8 @@ command's.
 
 ### Parameters
 
-- `messages` **[Array][2796]\<Message>** The chat's, in order
-- `index` **[number][2795]** Where the writer's message is
+- `messages` **[Array][2798]\<Message>** The chat's, in order
+- `index` **[number][2797]** Where the writer's message is
 
 Returns **(Message | null)**&#x20;
 
@@ -3022,20 +3024,20 @@ Returns **(Message | null)**&#x20;
 
 What rewinding to a message would do, for asking the writer first.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `messages` **[Array][2796]\<Message>** The turns after it, which go
-- `edits` **[Array][2796]\<DocumentEdit>** Their changes, in the order they would be undone
-- `documents` **[Array][2796]<{documentId: [string][2794], path: [string][2794]}>** The documents those touch, each once
+- `messages` **[Array][2798]\<Message>** The turns after it, which go
+- `edits` **[Array][2798]\<DocumentEdit>** Their changes, in the order they would be undone
+- `documents` **[Array][2798]<{documentId: [string][2796], path: [string][2796]}>** The documents those touch, each once
 
 ## RewindOutcome
 
 How a rewind went: what was undone, and what was left because the writer
 had edited it since.
 
-Type: {reverted: [Array][2796]\<DocumentEdit>, skipped: [Array][2796]\<DocumentEdit>}
+Type: {reverted: [Array][2798]\<DocumentEdit>, skipped: [Array][2798]\<DocumentEdit>}
 
 ## TurnActivity
 
@@ -3047,14 +3049,14 @@ returned. `thinking` and `writing` are the model streaming one or the other.
 Live only, and never stored: a page reloaded mid-turn has no turn running,
 and nothing left over should say it has.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `messageId` **[string][2794]** The message the turn is writing into
+- `messageId` **[string][2796]** The message the turn is writing into
 - `phase` **(`"calling"` | `"running"` | `"waiting"` | `"thinking"` | `"writing"`)**&#x20;
-- `since` **[number][2795]?** When a wait began, for saying how long it has been
-- `progress` **[string][2794]?** While they run: how far a long one has got,
+- `since` **[number][2797]?** When a wait began, for saying how long it has been
+- `progress` **[string][2796]?** While they run: how far a long one has got,
   as it said ("3 of 7 requests")
 
 ## instances
@@ -3067,7 +3069,7 @@ Each chat's instance, by project and chat. Kept for the life of the page:
 an instance is a handful of closures, and one for a chat gone is never
 asked for again.
 
-Type: [Map][2798]<[string][2794], AIChatApi>
+Type: [Map][2800]<[string][2796], AIChatApi>
 
 ## instances
 
@@ -3079,7 +3081,7 @@ Type: [Map][2798]<[string][2794], AIChatApi>
 
 ## instances
 
-Type: [Map][2798]<[string][2794], [ChatTabsApi][1034]>
+Type: [Map][2800]<[string][2796], [ChatTabsApi][1034]>
 
 ## instances
 
@@ -3095,7 +3097,7 @@ Type: [Map][2798]<[string][2794], [ChatTabsApi][1034]>
 
 ## instances
 
-Type: [Map][2798]<[string][2794], [NarrationApi][2064]>
+Type: [Map][2800]<[string][2796], [NarrationApi][2066]>
 
 ## clearAIChatInstances
 
@@ -3112,8 +3114,8 @@ that says whether the model is working, for the chat's tab.
 
 ### Parameters
 
-- `storyId` **[string][2794]** The story ID
-- `chatId` **[string][2794]** The chat ID
+- `storyId` **[string][2796]** The story ID
+- `chatId` **[string][2796]** The chat ID
 
 Returns **AIChatApi**&#x20;
 
@@ -3129,10 +3131,10 @@ Type: [ChatTabsApi][1034]
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `link` &#x20;
 - `signing` &#x20;
-- `$3` **[Object][2797]** (optional, default `{}`)
+- `$3` **[Object][2799]** (optional, default `{}`)
   - `$3.made` (optional, default `false`)
 
 ## run
@@ -3140,7 +3142,7 @@ Type: [ChatTabsApi][1034]
 ### Parameters
 
 - `command` **MenuCommand**&#x20;
-- `detail` **[number][2795]?** For `showTab`, the tab's place, from 1
+- `detail` **[number][2797]?** For `showTab`, the tab's place, from 1
 
 ## createAIChat
 
@@ -3148,8 +3150,8 @@ AI chat service for assistant conversations. See `useAIChat`.
 
 ### Parameters
 
-- `storyId` **[string][2794]** The story ID
-- `chatId` **[string][2794]** The chat ID
+- `storyId` **[string][2796]** The story ID
+- `chatId` **[string][2796]** The chat ID
 
 Returns **AIChatApi**&#x20;
 
@@ -3177,7 +3179,7 @@ one turn at a time.
 
 ## turn
 
-Type: [Array][2796]\<MessageSegment>
+Type: [Array][2798]\<MessageSegment>
 
 ## addressesSeen
 
@@ -3215,7 +3217,7 @@ The document as it stands: the editor's, when it is open.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## current
 
@@ -3231,9 +3233,9 @@ A document's text now, what was typed in it included.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## begin
 
@@ -3256,10 +3258,10 @@ marker the editor puts on the text.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `text` **[string][2794]** What they said
-- `quote` **[string][2794]** The passage
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `text` **[string][2796]** What they said
+- `quote` **[string][2796]** The passage
 
 ## begin
 
@@ -3268,12 +3270,12 @@ loaded.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `documentId` **[string][2794]**&#x20;
-- `content` **[string][2794]**&#x20;
-- `title` **[string][2794]** What the window is called while it prints
+- `storyId` **[string][2796]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `content` **[string][2796]**&#x20;
+- `title` **[string][2796]** What the window is called while it prints
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it is ready; false when another print
+Returns **[Promise][2801]<[boolean][2802]>** Whether it is ready; false when another print
 has begun since
 
 ## end
@@ -3323,7 +3325,7 @@ Returns **(AIPreset | null)**&#x20;
 Check if AI is properly configured for chat
 
 - Throws **ProviderNotConfiguredError** If provider is not properly configured
-- Throws **[Error][2801]** If other configuration issues exist
+- Throws **[Error][2803]** If other configuration issues exist
 
 Returns **AIPreset** The active AI profile if configured
 
@@ -3341,7 +3343,7 @@ them. Not a preference, so a skill it runs is held to it too.
 
 - `preset` **AIPreset** What the chat runs on
 
-Returns **[Promise][2799]<[boolean][2800]>**&#x20;
+Returns **[Promise][2801]<[boolean][2802]>**&#x20;
 
 ## keepModel
 
@@ -3403,7 +3405,7 @@ its story starts chats on.
 The chat's roleplay prompt, a card's for a chat on one, goes after it. See
 `withOriginal`.
 
-Returns **[Promise][2799]<[string][2794]>**&#x20;
+Returns **[Promise][2801]<[string][2796]>**&#x20;
 
 ## resolveNote
 
@@ -3411,7 +3413,7 @@ The author's note this turn sends: the chat's, as the profile it runs on
 reads it (see `noteOnProfile`), with its post-history instructions after
 it (see `withOriginal`).
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## skillPromptFor
 
@@ -3424,9 +3426,9 @@ very prompt it is about to use.
 
 ### Parameters
 
-- `name` **[string][2794]** The skill's
+- `name` **[string][2796]** The skill's
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## REPEATS_BEFORE_STUCK
 
@@ -3435,7 +3437,7 @@ answers before it is taken to be going round: re-reading a document it
 has, retrying a call that fails the same way. The answers are part of it,
 so three rolls of the same die are three rolls and not a loop.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## roundSignature
 
@@ -3444,10 +3446,10 @@ that is working: its calls, and what came back.
 
 ### Parameters
 
-- `calls` **[Array][2796]\<ToolCall>**&#x20;
-- `results` **[Array][2796]\<ApiMessage>**&#x20;
+- `calls` **[Array][2798]\<ToolCall>**&#x20;
+- `results` **[Array][2798]\<ApiMessage>**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## wrapUpNote
 
@@ -3459,15 +3461,15 @@ needs to read it.
 ### Parameters
 
 - `why` **(`"limit"` | `"stuck"`)**&#x20;
-- `rounds` **[number][2795]** The rounds the turn made
+- `rounds` **[number][2797]** The rounds the turn made
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## TOOL_TIMEOUT_MS
 
 Per-tool execution timeout. Long enough for slow lookups, short enough that a stuck tool doesn't hang the chat.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## untilAborted
 
@@ -3477,10 +3479,10 @@ it to is not waited for.
 
 ### Parameters
 
-- `promise` **[Promise][2799]\<T>**&#x20;
+- `promise` **[Promise][2801]\<T>**&#x20;
 - `signal` **AbortSignal**&#x20;
 
-Returns **[Promise][2799]\<T>**&#x20;
+Returns **[Promise][2801]\<T>**&#x20;
 
 ## consult
 
@@ -3512,22 +3514,22 @@ conversation. Cadence is not the saving it looks like.
 
 ### Parameters
 
-- `systemPrompt` **[string][2794]** The role to run as
-- `toolNames` **[Array][2796]<[string][2794]>?** Tools the skill is asking for, by name (optional, default `[]`)
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.depth` **[number][2795]?** How many skills deep this consultation
+- `systemPrompt` **[string][2796]** The role to run as
+- `toolNames` **[Array][2798]<[string][2796]>?** Tools the skill is asking for, by name (optional, default `[]`)
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.depth` **[number][2797]?** How many skills deep this consultation
     is. The turn is 0 and each skill it reaches through adds one; a skill
     among the names is offered only while there is depth left for it. The
     loop sets it, not the skill: a skill that named its own depth could
     claim to be shallower than it is.
-  - `options.before` **[string][2794]?** Read the conversation as it stood before
+  - `options.before` **[string][2796]?** Read the conversation as it stood before
     this message. Set by a caller whose consultation is itself a message in
     the chat, so it neither reads itself nor, asked again later, reads a
     conversation that has moved on without it.
-  - `options.past` **[number][2795]?** With `before`: read this many messages
+  - `options.past` **[number][2797]?** With `before`: read this many messages
     past it as well. Compaction's, whose summary sits above the turns that
     were kept and read them all the same.
-  - `options.edits` **[Array][2796]\<DocumentEdit>?** The turn's record of what its
+  - `options.edits` **[Array][2798]\<DocumentEdit>?** The turn's record of what its
     tools changed, for the skill's own writes to join
   - `options.signal` **AbortSignal?** Stops it. Set by whoever runs the
     work it is part of, not by the skill.
@@ -3536,13 +3538,13 @@ conversation. Cadence is not the saving it looks like.
 
 - Throws **any** The signal's reason, once stopped
 
-Returns **[Promise][2799]<[string][2794]>** What it said, or '' if it said nothing usable
+Returns **[Promise][2801]<[string][2796]>** What it said, or '' if it said nothing usable
 
 ## IN_THREAD_ROUNDS
 
 How many times a request asked in the thread is made before it has to have answered.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## NO_TOOLS_NOW
 
@@ -3571,18 +3573,18 @@ caller's to keep or not.
 
 ### Parameters
 
-- `instruction` **[string][2794]** What is asked, as the writer's last word
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.before` **[string][2794]?** Read the conversation as it stood
+- `instruction` **[string][2796]** What is asked, as the writer's last word
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.before` **[string][2796]?** Read the conversation as it stood
     before this message, as `consult` does
-  - `options.past` **[number][2795]?** With `before`: this many messages past it
+  - `options.past` **[number][2797]?** With `before`: this many messages past it
   - `options.signal` **AbortSignal?** Stops it
 
 <!---->
 
 - Throws **any** The signal's reason, once stopped
 
-Returns **[Promise][2799]<[string][2794]>** What it said, or '' if it said nothing usable
+Returns **[Promise][2801]<[string][2796]>** What it said, or '' if it said nothing usable
 
 ## executeOneToolCall
 
@@ -3595,7 +3597,7 @@ than the chat hanging.
 - `toolCall` **ToolCall**&#x20;
 - `context` &#x20;
 
-Returns **[Promise][2799]\<ApiMessage>**&#x20;
+Returns **[Promise][2801]\<ApiMessage>**&#x20;
 
 ## message
 
@@ -3624,15 +3626,15 @@ than taking turns with the others request by request.
 
 ### Parameters
 
-- `toolCalls` **[Array][2796]\<ToolCall>**&#x20;
-- `depth` **[number][2795]** How many skills deep these calls are being made.
+- `toolCalls` **[Array][2798]\<ToolCall>**&#x20;
+- `depth` **[number][2797]** How many skills deep these calls are being made.
   The turn's own are 0; a skill reached from here consults one deeper.
-- `edits` **([Array][2796]\<DocumentEdit> | [undefined][2802])** The turn's record of what its tools
+- `edits` **([Array][2798]\<DocumentEdit> | [undefined][2804])** The turn's record of what its tools
   changed, for a writing tool to add to. A skill's calls add to the same
   record: they are the turn's changes too.
 - `signal` **AbortSignal** The work's, which stops the calls with it
 
-Returns **[Promise][2799]<[Array][2796]\<ApiMessage>>**&#x20;
+Returns **[Promise][2801]<[Array][2798]\<ApiMessage>>**&#x20;
 
 ## runToolCall
 
@@ -3649,13 +3651,13 @@ at" any more. A tool that acts on a document is told which one.
 ### Parameters
 
 - `toolCall` **ToolCall**&#x20;
-- `depth` **[number][2795]** How many skills deep the call is made. The turn's
+- `depth` **[number][2797]** How many skills deep the call is made. The turn's
   own are 0; a skill reached from here consults one deeper.
-- `edits` **([Array][2796]\<DocumentEdit> | [undefined][2802])** The turn's record of what its tools changed
+- `edits` **([Array][2798]\<DocumentEdit> | [undefined][2804])** The turn's record of what its tools changed
 - `signal` **AbortSignal** The work's
 - `stream` (optional, default `{}`)
 
-Returns **[Promise][2799]\<ApiMessage>**&#x20;
+Returns **[Promise][2801]\<ApiMessage>**&#x20;
 
 ## record
 
@@ -3666,8 +3668,8 @@ tools, or the trailing text the turn ended on.
 
 ### Parameters
 
-- `content` **([string][2794] | null)** Message content
-- `toolCalls` **[Array][2796]\<ToolCall>?** Tool calls, when this iteration made any
+- `content` **([string][2796] | null)** Message content
+- `toolCalls` **[Array][2798]\<ToolCall>?** Tool calls, when this iteration made any
 - `reasoningDetails` &#x20;
 
 Returns **ApiMessage**&#x20;
@@ -3676,23 +3678,23 @@ Returns **ApiMessage**&#x20;
 
 Streaming state for a chat completion
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `content` **[string][2794]** Accumulated content
-- `reasoning` **([string][2794] | null)** Accumulated reasoning
-- `reasoningBreak` **[boolean][2800]** Whether a new iteration is about to think
-- `contentBreak` **[boolean][2800]** Whether a new iteration is about to write, so its
+- `content` **[string][2796]** Accumulated content
+- `reasoning` **([string][2796] | null)** Accumulated reasoning
+- `reasoningBreak` **[boolean][2802]** Whether a new iteration is about to think
+- `contentBreak` **[boolean][2802]** Whether a new iteration is about to write, so its
   first words start a paragraph rather than run on from the last
-- `thinkingFinishTime` **([number][2795] | null)** When thinking first finished
-- `roundStart` **[number][2795]** When this round's request went out
-- `awaiting` **[boolean][2800]** Whether this round has had nothing back yet
-- `thinkingSince` **([number][2795] | null)** When the stretch of thinking under
+- `thinkingFinishTime` **([number][2797] | null)** When thinking first finished
+- `roundStart` **[number][2797]** When this round's request went out
+- `awaiting` **[boolean][2802]** Whether this round has had nothing back yet
+- `thinkingSince` **([number][2797] | null)** When the stretch of thinking under
   way began. A round that opens by thinking counts from its request, since
   taking in what it was sent is part of the thought.
-- `thinkingTime` **[number][2795]** Milliseconds thought, over the stretches that have ended
-- `timing` **[Object][2797]** Timing info for the message
+- `thinkingTime` **[number][2797]** Milliseconds thought, over the stretches that have ended
+- `timing` **[Object][2799]** Timing info for the message
 
 ## endThinking
 
@@ -3711,7 +3713,7 @@ Create a streaming callback that updates message state
 
 ### Parameters
 
-- `messageId` **[string][2794]** Message ID to update
+- `messageId` **[string][2796]** Message ID to update
 - `state` **[StreamingState][131]** Mutable state object
 - `signal` **AbortSignal** The turn's
 - `appends` &#x20;
@@ -3726,7 +3728,7 @@ writer's with an `answer`.
 
 - `message` **ApiMessage**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## handOverReply
 
@@ -3749,18 +3751,18 @@ model reads the error in the next round, as it would any tool's.
 
 ### Parameters
 
-- `toolCalls` **[Array][2796]\<ToolCall>** The round's calls, one of them handing over
-- `messageId` **[string][2794]** The assistant message being written
+- `toolCalls` **[Array][2798]\<ToolCall>** The round's calls, one of them handing over
+- `messageId` **[string][2796]** The assistant message being written
 - `state` **[StreamingState][131]** The turn's streaming state
-- `edits` **[Array][2796]\<DocumentEdit>** The turn's record of what its tools changed
+- `edits` **[Array][2798]\<DocumentEdit>** The turn's record of what its tools changed
 - `signal` **AbortSignal** The turn's
 
-Returns **[Promise][2799]<{results: [Array][2796]\<ApiMessage>, wrote: [boolean][2800]}>** The round's
+Returns **[Promise][2801]<{results: [Array][2798]\<ApiMessage>, wrote: [boolean][2802]}>** The round's
 results in call order, and whether the reply was written
 
 ## answered
 
-Type: [Map][2798]\<ToolCall, ApiMessage>
+Type: [Map][2800]\<ToolCall, ApiMessage>
 
 ## unlessForgotten
 
@@ -3770,9 +3772,9 @@ saved request, and a turn still running would otherwise write its own back.
 
 ### Parameters
 
-- `metadata` **Record<[string][2794], any>**&#x20;
+- `metadata` **Record<[string][2796], any>**&#x20;
 
-Returns **Record<[string][2794], any>**&#x20;
+Returns **Record<[string][2796], any>**&#x20;
 
 ## runCompletionLoop
 
@@ -3798,10 +3800,10 @@ where it got to rather than mid-work.
 
 ### Parameters
 
-- `params` **[Object][2797]**&#x20;
-  - `params.messages` **[Array][2796]** Initial messages
-  - `params.messageId` **[string][2794]** Assistant message ID for streaming
-  - `params.turnMetadata` **[Object][2797]?** Metadata already on the message, carried
+- `params` **[Object][2799]**&#x20;
+  - `params.messages` **[Array][2798]** Initial messages
+  - `params.messageId` **[string][2796]** Assistant message ID for streaming
+  - `params.turnMetadata` **[Object][2799]?** Metadata already on the message, carried
     through the mid-turn writes because updateMessage replaces metadata whole (optional, default `{}`)
   - `params.signal` **AbortSignal** The turn's. Once it is aborted the
     loop writes nothing more and throws its reason.
@@ -3810,7 +3812,7 @@ where it got to rather than mid-work.
 
 ## apiTrajectory
 
-Type: [Array][2796]\<ApiMessage>
+Type: [Array][2798]\<ApiMessage>
 
 ## edits
 
@@ -3836,7 +3838,7 @@ Type: const
 
 ## result
 
-Type: [CheckResult][1402]
+Type: [CheckResult][1404]
 
 ###
 
@@ -3848,16 +3850,16 @@ Generate an AI response for the current conversation
 
 ### Parameters
 
-- `storyId` **[string][2794]** The story ID
-- `chatId` **[string][2794]** The chat ID
-- `into` **[string][2794]** An assistant message to write into, emptied and
+- `storyId` **[string][2796]** The story ID
+- `chatId` **[string][2796]** The chat ID
+- `into` **[string][2796]** An assistant message to write into, emptied and
   waiting, or '' for a new one at the end. Asking again: the message
   keeps its place and its other answers, and the conversation is read
   as it stood before it.
 - `signal` **AbortSignal** The work's, from `begin`. Whoever began it
   ends it.
 
-Returns **[Promise][2799]<(Message | null)>** The generated assistant message, or null
+Returns **[Promise][2801]<(Message | null)>** The generated assistant message, or null
 if it was stopped
 
 ##
@@ -3873,7 +3875,7 @@ Type: const
 The chat as the turn being answered reads it: without the asides before
 it, which it was never shown. See ai/asides.js.
 
-Returns **[Array][2796]\<Message>**&#x20;
+Returns **[Array][2798]\<Message>**&#x20;
 
 ## answersAside
 
@@ -3883,9 +3885,9 @@ the writer's. See ai/asides.js.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The answer
+- `messageId` **[string][2796]** The answer
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## sendMessage
 
@@ -3893,9 +3895,9 @@ Send a message and get AI response
 
 ### Parameters
 
-- `userMessage` **[string][2794]** The user's message
+- `userMessage` **[string][2796]** The user's message
 
-Returns **[Promise][2799]<(Message | null)>** The generated assistant message or null
+Returns **[Promise][2801]<(Message | null)>** The generated assistant message or null
 
 ## saidSince
 
@@ -3905,10 +3907,10 @@ nothing said since.
 
 ### Parameters
 
-- `messages` **[Array][2796]\<Message>**&#x20;
-- `after` **([string][2794] | [undefined][2802])** The fork's last copied message
+- `messages` **[Array][2798]\<Message>**&#x20;
+- `after` **([string][2796] | [undefined][2804])** The fork's last copied message
 
-Returns **[Array][2796]\<Message>**&#x20;
+Returns **[Array][2798]\<Message>**&#x20;
 
 ## openingOf
 
@@ -3917,9 +3919,9 @@ theirs with anything said in it.
 
 ### Parameters
 
-- `messages` **[Array][2796]\<Message>**&#x20;
+- `messages` **[Array][2798]\<Message>**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## nameChat
 
@@ -3929,10 +3931,10 @@ default, and the next message asks again.
 
 ### Parameters
 
-- `opening` **[string][2794]**&#x20;
+- `opening` **[string][2796]**&#x20;
 - `signal` **AbortSignal**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## insertMessage
 
@@ -3951,10 +3953,10 @@ that promises not to call a model.
 
 ### Parameters
 
-- `text` **[string][2794]** What to write
+- `text` **[string][2796]** What to write
 - `role` **(`"user"` | `"assistant"`)?** Whose turn it is (optional, default `'user'`)
 
-Returns **[Promise][2799]<(Message | null)>** The last message written, or null if there
+Returns **[Promise][2801]<(Message | null)>** The last message written, or null if there
 was nothing to write
 
 ## regenerateMessage
@@ -3969,9 +3971,9 @@ forced.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The assistant message to ask again
+- `messageId` **[string][2796]** The assistant message to ask again
 
-Returns **[Promise][2799]<(Message | null)>** The message, answered again, or null
+Returns **[Promise][2801]<(Message | null)>** The message, answered again, or null
 
 ## selectAlternate
 
@@ -3985,16 +3987,16 @@ each where the writer has not been since, and the rest reported.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]** Which answer, in the order they were asked for
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]** Which answer, in the order they were asked for
 
 <!---->
 
 - Throws **CannotApplyError** While an answer is being written, or when the
   message is not the last
-- Throws **[Error][2801]** When there is no such answer
+- Throws **[Error][2803]** When there is no such answer
 
-Returns **[Promise][2799]<{skipped: [Array][2796]\<DocumentEdit>}>** The changes left as the
+Returns **[Promise][2801]<{skipped: [Array][2798]\<DocumentEdit>}>** The changes left as the
 writer has them, in either direction
 
 ## selectAlternate
@@ -4003,8 +4005,8 @@ Show one of a message's answers.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 
 Returns **Message**&#x20;
 
@@ -4016,21 +4018,21 @@ left as the writer has it, and reported.
 
 ### Parameters
 
-- `messages` **[Array][2796]\<Message>** The turns being removed, in chat order
+- `messages` **[Array][2798]\<Message>** The turns being removed, in chat order
 
 Returns **[RewindOutcome][26]**&#x20;
 
 ## reverted
 
-Type: [Array][2796]\<DocumentEdit>
+Type: [Array][2798]\<DocumentEdit>
 
 ## skipped
 
-Type: [Array][2796]\<DocumentEdit>
+Type: [Array][2798]\<DocumentEdit>
 
 ## skipped
 
-Type: [Array][2796]\<DocumentEdit>
+Type: [Array][2798]\<DocumentEdit>
 
 ## skipped
 
@@ -4041,17 +4043,17 @@ turn's last change first.
 
 ### Parameters
 
-- `messages` **[Array][2796]\<Message>** In chat order
+- `messages` **[Array][2798]\<Message>** In chat order
 
-Returns **[Array][2796]\<DocumentEdit>**&#x20;
-
-## out
-
-Type: [Array][2796]\<DocumentEdit>
+Returns **[Array][2798]\<DocumentEdit>**&#x20;
 
 ## out
 
-Type: [Array][2796]<[TrashItem][2666]>
+Type: [Array][2798]\<DocumentEdit>
+
+## out
+
+Type: [Array][2798]<[TrashItem][2668]>
 
 ## reapplyMessage
 
@@ -4063,11 +4065,11 @@ edited since is left as they have it, and reported.
 
 - `message` **Message** The turn, showing the answer whose changes to make
 
-Returns **[Promise][2799]<{made: [Array][2796]\<DocumentEdit>, skipped: [Array][2796]\<DocumentEdit>}>**&#x20;
+Returns **[Promise][2801]<{made: [Array][2798]\<DocumentEdit>, skipped: [Array][2798]\<DocumentEdit>}>**&#x20;
 
 ## made
 
-Type: [Array][2796]\<DocumentEdit>
+Type: [Array][2798]\<DocumentEdit>
 
 ## recordOf
 
@@ -4076,9 +4078,9 @@ decision the writer made while the turn was still writing.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 
-Returns **([Array][2796]\<DocumentEdit> | [undefined][2802])**&#x20;
+Returns **([Array][2798]\<DocumentEdit> | [undefined][2804])**&#x20;
 
 ## rewriteEdit
 
@@ -4086,8 +4088,8 @@ One recorded change with its status rewritten, on the message it belongs to.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 - `change` &#x20;
 
 ## acceptEdit
@@ -4097,12 +4099,12 @@ it. Recorded as applied, so rewinding past the turn undoes it.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]** Which of the turn's recorded changes
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]** Which of the turn's recorded changes
 
 <!---->
 
-- Throws **[Error][2801]** When the document has changed since
+- Throws **[Error][2803]** When the document has changed since
 - Throws **CannotApplyError** When nothing is waiting
 
 ## rejectEdit
@@ -4112,8 +4114,8 @@ what was offered.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 
 ## rewindPlan
 
@@ -4122,13 +4124,13 @@ the documents their tools changed, so the writer can be asked first.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The message to keep as the last one
+- `messageId` **[string][2796]** The message to keep as the last one
 
 Returns **[RewindPlan][24]**&#x20;
 
 ## documents
 
-Type: [Map][2798]<[string][2794], {documentId: [string][2794], path: [string][2794]}>
+Type: [Map][2800]<[string][2796], {documentId: [string][2796], path: [string][2796]}>
 
 ## documents
 
@@ -4142,7 +4144,7 @@ has not been since.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The message to keep as the last one
+- `messageId` **[string][2796]** The message to keep as the last one
 
 Returns **[RewindOutcome][26]**&#x20;
 
@@ -4157,9 +4159,9 @@ and everything after it goes.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The last message of the writer's turn
+- `messageId` **[string][2796]** The last message of the writer's turn
 
-Returns **[Promise][2799]<(Message | null)>** The reply, or null if it was stopped
+Returns **[Promise][2801]<(Message | null)>** The reply, or null if it was stopped
 
 ## generateChatTitle
 
@@ -4167,10 +4169,10 @@ Generate a title for a chat based on the first user message
 
 ### Parameters
 
-- `userMessage` **[string][2794]** The first user message
+- `userMessage` **[string][2796]** The first user message
 - `signal` **AbortSignal?** Stops it, and it answers with nothing
 
-Returns **[Promise][2799]<[string][2794]>** Generated title, or '' when none came back
+Returns **[Promise][2801]<[string][2796]>** Generated title, or '' when none came back
 
 ## messages
 
@@ -4183,10 +4185,10 @@ model, and this is where the model is. See useChatCommands.
 
 ### Parameters
 
-- `messageId` **[string][2794]** A message carrying a command
-- `index` **([number][2795] | null)?** Which segment, on a turn the writer took (optional, default `null`)
+- `messageId` **[string][2796]** A message carrying a command
+- `index` **([number][2797] | null)?** Which segment, on a turn the writer took (optional, default `null`)
 
-Returns **[Promise][2799]<(Message | null)>**&#x20;
+Returns **[Promise][2801]<(Message | null)>**&#x20;
 
 ## editCommand
 
@@ -4205,11 +4207,11 @@ which is the one being written and would be written straight over.
 
 ### Parameters
 
-- `messageId` **[string][2794]** A message carrying a command
-- `index` **([number][2795] | null)** Which piece, or null for the whole turn
-- `text` **[string][2794]** The turn as the writer has now written it
+- `messageId` **[string][2796]** A message carrying a command
+- `index` **([number][2797] | null)** Which piece, or null for the whole turn
+- `text` **[string][2796]** The turn as the writer has now written it
 
-Returns **[Promise][2799]<(Message | null)>**&#x20;
+Returns **[Promise][2801]<(Message | null)>**&#x20;
 
 ## halt
 
@@ -4227,7 +4229,7 @@ thinking, and no record of a call it made or a change it made.
 
 - `message` **Message**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## stopGeneration
 
@@ -4239,7 +4241,7 @@ altogether; one asked for again goes back to the answer it was asked
 instead of, and the project to how that answer left it, since asking
 again undid it.
 
-Returns **[Promise][2799]<{skipped: [Array][2796]\<DocumentEdit>}>** The changes of the answer
+Returns **[Promise][2801]<{skipped: [Array][2798]\<DocumentEdit>}>** The changes of the answer
 gone back to that were left as the writer has them
 
 ## removeMessage
@@ -4249,8 +4251,8 @@ first, when it is the one going.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)?** Which piece, on a turn of pieces (optional, default `null`)
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)?** Which piece, on a turn of pieces (optional, default `null`)
 
 ## aiPresetDefaults
 
@@ -4263,13 +4265,13 @@ Type: Partial\<AIPreset>
 
 What a chat or a profile names to run on: the connection and the model.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## MODEL_ALONE
 
 How the made-up id of a model no preset is on starts.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## modelAlone
 
@@ -4278,8 +4280,8 @@ id is made up, and names nothing stored.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
 
 Returns **AIPreset**&#x20;
 
@@ -4317,8 +4319,8 @@ preset, one per connection and model. Null for one never changed.
 
 ### Parameters
 
-- `providerId` **([string][2794] | null | [undefined][2802])**&#x20;
-- `model` **([string][2794] | null | [undefined][2802])**&#x20;
+- `providerId` **([string][2796] | null | [undefined][2804])**&#x20;
+- `model` **([string][2796] | null | [undefined][2804])**&#x20;
 
 Returns **(AIPreset | null)**&#x20;
 
@@ -4332,8 +4334,8 @@ never changed.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
 
 Returns **AIPreset**&#x20;
 
@@ -4357,8 +4359,8 @@ Change a model's settings, made the first time any is changed.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
 - `changes` **Partial\<AIPreset>**&#x20;
 
 Returns **(AIPreset | null)**&#x20;
@@ -4370,7 +4372,7 @@ its settings. Null for one that names none.
 
 ### Parameters
 
-- `choice` **(ModelChoice | null | [undefined][2802])**&#x20;
+- `choice` **(ModelChoice | null | [undefined][2804])**&#x20;
 
 Returns **(AIPreset | null)**&#x20;
 
@@ -4389,7 +4391,7 @@ profile's, and then what a profile never picked on starts chats on.
 
 ### Parameters
 
-- `chat` **(ModelChoice | null | [undefined][2802])**&#x20;
+- `chat` **(ModelChoice | null | [undefined][2804])**&#x20;
 - `profile` &#x20;
 
 Returns **(AIPreset | null)**&#x20;
@@ -4407,11 +4409,11 @@ go. The built-in one is kept in the winner's place where it is one of
 them, with the winner's settings, since an older device would only make
 it again.
 
-Returns **[number][2795]** How many went
+Returns **[number][2797]** How many went
 
 ## groups
 
-Type: [Map][2798]<[string][2794], [Array][2796]\<AIPreset>>
+Type: [Map][2800]<[string][2796], [Array][2798]\<AIPreset>>
 
 ## groups
 
@@ -4422,7 +4424,7 @@ since an older device would only make it again.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 
 ## useDocumentsStore
 
@@ -4430,20 +4432,20 @@ Thin wrapper that wires the Pinia stores into buildContext.
 
 ## BuildArgs
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `chatId` **[string][2794]?**&#x20;
-- `systemPrompt` **[string][2794]**&#x20;
-- `note` **[string][2794]?** The chat's author's note, written by the writer,
+- `chatId` **[string][2796]?**&#x20;
+- `systemPrompt` **[string][2796]**&#x20;
+- `note` **[string][2796]?** The chat's author's note, written by the writer,
   for the turn alone: a skill reads the conversation as a transcript and is
   not who it is for
-- `ask` **[string][2794]?** Something asked at the end of the conversation in
+- `ask` **[string][2796]?** Something asked at the end of the conversation in
   place of a turn; see `BuildOptions`
-- `before` **[string][2794]?**&#x20;
-- `past` **[number][2795]?**&#x20;
-- `toolsAllowed` **[boolean][2800]?** Whether the model may call tools at
+- `before` **[string][2796]?**&#x20;
+- `past` **[number][2797]?**&#x20;
+- `toolsAllowed` **[boolean][2802]?** Whether the model may call tools at
   all: the preset's switch, over the chat's. Absent means it may.
 
 ## build
@@ -4452,21 +4454,21 @@ Type: [Object][2797]
 
 - `opts` **[BuildArgs][252]**&#x20;
 
-Returns **[Promise][2799]<{messages: [Array][2796]}>**&#x20;
+Returns **[Promise][2801]<{messages: [Array][2798]}>**&#x20;
 
 ## AIConfig
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `providerId` **[string][2794]** Provider ID
-- `model` **[string][2794]** Model identifier
-- `allowedProviders` **[Array][2796]<[string][2794]>?** OpenRouter and NanoGPT: the
+- `providerId` **[string][2796]** Provider ID
+- `model` **[string][2796]** Model identifier
+- `allowedProviders` **[Array][2798]<[string][2796]>?** OpenRouter and NanoGPT: the
   upstreams allowed to serve this model. Empty or absent allows any.
-- `ignoredProviders` **[Array][2796]<[string][2794]>?** OpenRouter and NanoGPT: upstreams
+- `ignoredProviders` **[Array][2798]<[string][2796]>?** OpenRouter and NanoGPT: upstreams
   never routed to for this model, besides OpenRouter's connection's ignored ones.
-- `fallbacks` **[boolean][2800]?** Whether others may serve once the
+- `fallbacks` **[boolean][2802]?** Whether others may serve once the
   allowed ones can't; absent, only the allowed ones may.
 
 ## StreamChunk
@@ -4476,12 +4478,12 @@ that just arrived; `toolCalls` is every call so far, whole, each time any
 of them grows — the arguments are a JSON text mid-arrival, and the chat
 reads them as such.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `content` **[string][2794]**&#x20;
-- `reasoning` **([string][2794] | null)**&#x20;
+- `content` **[string][2796]**&#x20;
+- `reasoning` **([string][2796] | null)**&#x20;
 
 ## accumulateToolCalls
 
@@ -4490,7 +4492,7 @@ Tool calls stream as indexed deltas that need merging
 
 ### Parameters
 
-- `accumulated` **[Array][2796]\<ToolCall>** Array of accumulated tool calls
+- `accumulated` **[Array][2798]\<ToolCall>** Array of accumulated tool calls
 - `deltas` &#x20;
 
 ##
@@ -4511,16 +4513,16 @@ readable text. Anything a provider sends is passed through untouched, since
 a block that has lost a field it was signed with is a block the provider
 will reject when the turn continues.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `type` **[string][2794]** Type of reasoning (e.g., 'reasoning.text')
-- `text` **[string][2794]?** Reasoning text content
-- `signature` **[string][2794]?** Cryptographic signature for continuation
-- `data` **[string][2794]?** Encrypted reasoning, for a block the provider doesn't show
-- `format` **[string][2794]?** Format identifier (e.g., 'anthropic-claude-v1')
-- `index` **[number][2795]** Index in the reasoning chain
+- `type` **[string][2796]** Type of reasoning (e.g., 'reasoning.text')
+- `text` **[string][2796]?** Reasoning text content
+- `signature` **[string][2796]?** Cryptographic signature for continuation
+- `data` **[string][2796]?** Encrypted reasoning, for a block the provider doesn't show
+- `format` **[string][2796]?** Format identifier (e.g., 'anthropic-claude-v1')
+- `index` **[number][2797]** Index in the reasoning chain
 
 ## accumulateReasoningDetails
 
@@ -4534,12 +4536,12 @@ failure shows up later, mid-tool-loop, as a rejected continuation.
 
 ### Parameters
 
-- `accumulated` **[Array][2796]<[ReasoningDetail][264]>** Array of accumulated reasoning details
-- `deltas` **[Array][2796]<[ReasoningDetail][264]>** Deltas to merge
+- `accumulated` **[Array][2798]<[ReasoningDetail][264]>** Array of accumulated reasoning details
+- `deltas` **[Array][2798]<[ReasoningDetail][264]>** Deltas to merge
 
 ## OpenRouterProvider
 
-Type: {slug: [string][2794], name: [string][2794]}
+Type: {slug: [string][2796], name: [string][2796]}
 
 ## openRouterProvidersPromise
 
@@ -4547,16 +4549,16 @@ The upstream providers OpenRouter can route to. Public — no key needed — and
 stable enough to cache for the life of the page, since the routing panel
 re-reads it every time it opens.
 
-Type: ([Promise][2799]<[Array][2796]<[OpenRouterProvider][268]>> | null)
+Type: ([Promise][2801]<[Array][2798]<[OpenRouterProvider][268]>> | null)
 
 ## listOpenRouterProviders
 
 Fetch the OpenRouter provider directory, so the routing panel can offer real
 names instead of asking the user to know slugs.
 
-- Throws **[Error][2801]** When the request fails or returns an unexpected shape
+- Throws **[Error][2803]** When the request fails or returns an unexpected shape
 
-Returns **[Promise][2799]<[Array][2796]<[OpenRouterProvider][268]>>** Providers sorted by display name
+Returns **[Promise][2801]<[Array][2798]<[OpenRouterProvider][268]>>** Providers sorted by display name
 
 ## modelProvidersPromises
 
@@ -4564,7 +4566,7 @@ Which providers serve each model, by model id. Cached for the life of the
 page like the directory: the picker asks again every time it opens, and
 which upstreams carry a model changes over weeks, not minutes.
 
-Type: [Map][2798]<[string][2794], [Promise][2799]<[Array][2796]<[OpenRouterProvider][268]>>>
+Type: [Map][2800]<[string][2796], [Promise][2801]<[Array][2798]<[OpenRouterProvider][268]>>>
 
 ## listModelProviders
 
@@ -4580,20 +4582,20 @@ endpoints of its own — so the caller decides what empty means.
 
 ### Parameters
 
-- `model` **[string][2794]** A model id as OpenRouter lists it, `z-ai/glm-5.2`
+- `model` **[string][2796]** A model id as OpenRouter lists it, `z-ai/glm-5.2`
 
 <!---->
 
-- Throws **[Error][2801]** When the request fails, the model is unknown, or the shape is unexpected
+- Throws **[Error][2803]** When the request fails, the model is unknown, or the shape is unexpected
 
-Returns **[Promise][2799]<[Array][2796]<[OpenRouterProvider][268]>>** Each provider once, in the order listed
+Returns **[Promise][2801]<[Array][2798]<[OpenRouterProvider][268]>>** Each provider once, in the order listed
 
 ## nanoGptProvidersPromises
 
 NanoGPT's answers on which providers serve each model, by model id, kept
 for the life of the page as OpenRouter's are.
 
-Type: [Map][2798]<[string][2794], [Promise][2799]\<NanoGptProviders>>
+Type: [Map][2800]<[string][2796], [Promise][2801]\<NanoGptProviders>>
 
 ## listNanoGptProviders
 
@@ -4603,13 +4605,13 @@ NanoGPT's API address: the whole id is one segment of the path.
 
 ### Parameters
 
-- `model` **[string][2794]** A model id as NanoGPT lists it, `z-ai/glm-5`
+- `model` **[string][2796]** A model id as NanoGPT lists it, `z-ai/glm-5`
 
 <!---->
 
-- Throws **[Error][2801]** When the request fails
+- Throws **[Error][2803]** When the request fails
 
-Returns **[Promise][2799]\<NanoGptProviders>**&#x20;
+Returns **[Promise][2801]\<NanoGptProviders>**&#x20;
 
 ## explainFailure
 
@@ -4638,12 +4640,12 @@ long ago, so say where both live. A chat says it in its own words
 ### Parameters
 
 - `reported` **unknown** What the provider said
-- `$1` **[Object][2797]**&#x20;
+- `$1` **[Object][2799]**&#x20;
   - `$1.sentReasoning` &#x20;
   - `$1.askedForEffort` &#x20;
   - `$1.routingStep` &#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## useAIService
 
@@ -4655,14 +4657,14 @@ List available models for a specific provider
 
 ### Parameters
 
-- `providerId` **[string][2794]** The provider ID
+- `providerId` **[string][2796]** The provider ID
 - `kind` (optional, default `'chat'`)
 
 <!---->
 
-- Throws **[Error][2801]** When provider not found or API call fails
+- Throws **[Error][2803]** When provider not found or API call fails
 
-Returns **[Promise][2799]<[Array][2796]\<AIModel>>** Array of available models
+Returns **[Promise][2801]<[Array][2798]\<AIModel>>** Array of available models
 
 ## generateChatCompletion
 
@@ -4679,8 +4681,8 @@ auxiliary calls like title generation).
 - `messages` &#x20;
 - `config` **[AIConfig][256]** Active AI configuration (providerId, model, allowed and ignored providers)
 - `onChunk` &#x20;
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
-  - `options.tools` **[Array][2796]\<ToolDefinition>?** Tool definitions to include
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
+  - `options.tools` **[Array][2798]\<ToolDefinition>?** Tool definitions to include
   - `options.toolChoice` **(`"auto"` | `"none"`)?** `none` to have it answer without calling any
   - `options.overrides` **AISettingsOverrides?** Per-call overrides on top of AI_DEFAULTS
   - `options.signal` **AbortSignal?** Stops the request. Each caller
@@ -4689,7 +4691,7 @@ auxiliary calls like title generation).
 
 <!---->
 
-- Throws **[Error][2801]** When provider not found or API call fails, and the
+- Throws **[Error][2803]** When provider not found or API call fails, and the
   signal's `AbortError` when it is stopped
 
 ## streamCompletion
@@ -4706,15 +4708,15 @@ The request itself, read to the end of its stream.
 
 ## headers
 
-Type: Record<[string][2794], [string][2794]>
+Type: Record<[string][2796], [string][2796]>
 
 ## toolCalls
 
-Type: [Array][2796]\<ToolCall>
+Type: [Array][2798]\<ToolCall>
 
 ## reasoningDetails
 
-Type: [Array][2796]<[ReasoningDetail][264]>
+Type: [Array][2798]<[ReasoningDetail][264]>
 
 ## streamError
 
@@ -4726,9 +4728,9 @@ Validate an OpenRouter API key by checking the auth endpoint
 
 ### Parameters
 
-- `apiKey` **[string][2794]** The API key to validate
+- `apiKey` **[string][2796]** The API key to validate
 
-Returns **[Promise][2799]<[boolean][2800]>** True if valid, false otherwise
+Returns **[Promise][2801]<[boolean][2802]>** True if valid, false otherwise
 
 ## checkOpenRouterKey
 
@@ -4738,14 +4740,14 @@ proves nothing of a key; this does.
 
 ### Parameters
 
-- `apiKey` **[string][2794]**&#x20;
+- `apiKey` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** With `status` when OpenRouter answered and refused, and
+- Throws **[Error][2803]** With `status` when OpenRouter answered and refused, and
   without it when it couldn't be reached
 
-Returns **[Promise][2799]<{freeTier: [boolean][2800]}>**&#x20;
+Returns **[Promise][2801]<{freeTier: [boolean][2802]}>**&#x20;
 
 ## checkNanoGptKey
 
@@ -4754,11 +4756,11 @@ ask. Its model list is public, so listing models proves nothing of a key.
 
 ### Parameters
 
-- `apiKey` **[string][2794]**&#x20;
+- `apiKey` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** With `status` when NanoGPT answered and refused, and
+- Throws **[Error][2803]** With `status` when NanoGPT answered and refused, and
   without it when it couldn't be reached
 
 ## composables/useApplicationState
@@ -4781,7 +4783,7 @@ const theme = getState('ui.theme')
 
 Load state from localStorage with defaults
 
-Returns **[object][2797]** Merged state
+Returns **[object][2799]** Merged state
 
 ## fromElsewhere
 
@@ -4793,12 +4795,12 @@ What documents are read aloud through: one of the AI connections that
 speaks, and its model. Each project keeps its own (`StoryNarration`); this
 is the one last chosen, for a project that has none. See `useSpeechServer`.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `providerId` **([string][2794] | null)**&#x20;
-- `model` **([string][2794] | null)**&#x20;
+- `providerId` **([string][2796] | null)**&#x20;
+- `model` **([string][2796] | null)**&#x20;
 
 ## BackedUpSettings
 
@@ -4807,33 +4809,33 @@ database: what the writer chose and would choose again on another computer.
 Not the debug switch, the dialogs already seen, or the temporary Compact
 text switch, which are about this one browser.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `aiEnabled` **[boolean][2800]**&#x20;
-- `aiPreset` **([string][2794] | null)** The preset chats ran on by default, from
+- `aiEnabled` **[boolean][2802]**&#x20;
+- `aiPreset` **([string][2796] | null)** The preset chats ran on by default, from
   before each profile kept its own. Kept for where a profile never picked
   on starts chats.
 - `applyEdits` **(`"auto"` | `"ask"`)** Whether edits wait, for a chat from
   before each kept its own
-- `askBeforeExploring` **[boolean][2800]** Whether a chat asks before a big explore.
+- `askBeforeExploring` **[boolean][2802]** Whether a chat asks before a big explore.
   A file from before has it as the Explore workflow's `askFirst` instead.
-- `toolsOff` **[Array][2796]<[string][2794]>?** The app's own tools switched off for the
+- `toolsOff` **[Array][2798]<[string][2796]>?** The app's own tools switched off for the
   whole app, by name
-- `nsfwProfiles` **[boolean][2800]**&#x20;
-- `blurNsfw` **[boolean][2800]** Whether the card library blurs NSFW pictures
-- `roleplay` **[boolean][2800]** Whether the Roleplay extension is on
-- `python` **[boolean][2800]** Whether the Python extension is on
-- `terminal` **[boolean][2800]?** Whether the Terminal extension is on
-- `web` **[boolean][2800]?** Whether the Web search extension is on
-- `pythonTimeLimit` **[number][2795]** How long a run of Python may take, in
+- `nsfwProfiles` **[boolean][2802]**&#x20;
+- `blurNsfw` **[boolean][2802]** Whether the card library blurs NSFW pictures
+- `roleplay` **[boolean][2802]** Whether the Roleplay extension is on
+- `python` **[boolean][2802]** Whether the Python extension is on
+- `terminal` **[boolean][2802]?** Whether the Terminal extension is on
+- `web` **[boolean][2802]?** Whether the Web search extension is on
+- `pythonTimeLimit` **[number][2797]** How long a run of Python may take, in
   seconds; 0 for no limit
-- `chatProfileId` **([string][2794] | null)** The profile new chats start on
-- `roleplayProfileId` **([string][2794] | null)** The one chats on a character card start on
+- `chatProfileId` **([string][2796] | null)** The profile new chats start on
+- `roleplayProfileId` **([string][2796] | null)** The one chats on a character card start on
 - `narration` **[NarrationChoice][300]**&#x20;
 - `theme` **(`"light"` | `"dark"` | `"system"`)**&#x20;
-- `highlightSpeakers` **[boolean][2800]**&#x20;
+- `highlightSpeakers` **[boolean][2802]**&#x20;
 - `spelling` **[SpellingSettings][304]** As chosen: what was left to the
   browser's language stays so on another computer
 
@@ -4842,14 +4844,14 @@ Type: [Object][2797]
 How the editor's spelling is checked, as it is kept. See `spelling/` and
 `editor/spelling`.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `enabled` **([boolean][2800] | null)** Whether the app checks; null where the
+- `enabled` **([boolean][2802] | null)** Whether the app checks; null where the
   writer hasn't chosen
-- `grammar` **[boolean][2800]**&#x20;
-- `words` **[Array][2796]<[string][2794]>** The writer's dictionary
+- `grammar` **[boolean][2802]**&#x20;
+- `words` **[Array][2798]<[string][2796]>** The writer's dictionary
 
 ## spellingChoices
 
@@ -4866,7 +4868,7 @@ read as the checker off. What isn't there or isn't valid is null.
 
 - `value` **unknown**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## namesIn
 
@@ -4876,7 +4878,7 @@ The names a stored list holds, and nothing else it might.
 
 - `value` **unknown**&#x20;
 
-Returns **[Array][2796]<[string][2794]>**&#x20;
+Returns **[Array][2798]<[string][2796]>**&#x20;
 
 ## namesIn
 
@@ -4884,9 +4886,9 @@ The names in a project's titles, each once, in order.
 
 ### Parameters
 
-- `titles` **[Array][2796]<[string][2794]>**&#x20;
+- `titles` **[Array][2798]<[string][2796]>**&#x20;
 
-Returns **[Array][2796]<[string][2794]>**&#x20;
+Returns **[Array][2798]<[string][2796]>**&#x20;
 
 ## workflowFrom
 
@@ -4901,14 +4903,14 @@ holds and in the shape it holds it. A file can say anything.
 
 A model that answered lately, and how much it has written in all.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
-- `outputTokens` **[number][2795]** Every answer's, added up
-- `used` **[number][2795]** When it last answered
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
+- `outputTokens` **[number][2797]** Every answer's, added up
+- `used` **[number][2797]** When it last answered
 
 ## useApplicationState
 
@@ -4923,7 +4925,7 @@ where one was chosen. Read only. See `activeChatProfileId` above.
 
 How many models the model menu keeps.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## recentModels
 
@@ -4935,14 +4937,14 @@ Keep a model chosen, first among the recent ones.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
 
 ## MODEL_USES
 
 How many models' use is kept.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## modelUses
 
@@ -4957,9 +4959,9 @@ what it wrote is added to its tokens.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
-- `outputTokens` **[number][2795]?** What the answer came to, where the service says (optional, default `0`)
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
+- `outputTokens` **[number][2797]?** What the answer came to, where the service says (optional, default `0`)
 
 ## now
 
@@ -4972,7 +4974,7 @@ kept: after any chosen since, in the order given, up to as many as are kept.
 
 ### Parameters
 
-- `used` **[Array][2796]<{providerId: [string][2794], model: [string][2794]}>**&#x20;
+- `used` **[Array][2798]<{providerId: [string][2796], model: [string][2796]}>**&#x20;
 
 ## seedRecentModels
 
@@ -4981,7 +4983,7 @@ before they were kept: those whose settings they changed, the latest first
 (every preset from before was a model they set up), then those their
 profiles start chats on.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## chatsStamped
 
@@ -4991,7 +4993,7 @@ Whether this device's chats and profiles have been given the models they ran on.
 
 ### Parameters
 
-- `stamped` **[boolean][2800]**&#x20;
+- `stamped` **[boolean][2802]**&#x20;
 
 ## toolsGiven
 
@@ -5001,7 +5003,7 @@ Whether profiles and chats have been given their web, Python and servers as tool
 
 ### Parameters
 
-- `given` **[boolean][2800]**&#x20;
+- `given` **[boolean][2802]**&#x20;
 
 ## builtInProfiles
 
@@ -5014,12 +5016,12 @@ undefined is taken off, and the built-in's own reads again.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `settings` &#x20;
 
 ## merged
 
-Type: Record<[string][2794], any>
+Type: Record<[string][2796], any>
 
 ## merged
 
@@ -5034,7 +5036,7 @@ setting saved under that name still counts.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## aiEnabled
 
@@ -5045,7 +5047,7 @@ else that asks a model. On unless switched off.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## applyEdits
 
@@ -5091,7 +5093,7 @@ Whether a chat asks the writer before exploring a lot: more than about
 
 ### Parameters
 
-- `ask` **[boolean][2800]**&#x20;
+- `ask` **[boolean][2802]**&#x20;
 
 ## toolsOff
 
@@ -5104,8 +5106,8 @@ Switch one of the app's own tools off for the whole app, or back on.
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
-- `off` **[boolean][2800]**&#x20;
+- `name` **[string][2796]**&#x20;
+- `off` **[boolean][2802]**&#x20;
 
 ## nsfwProfiles
 
@@ -5116,7 +5118,7 @@ ai/profiles.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## blurNsfw
 
@@ -5127,7 +5129,7 @@ On unless switched off.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## pythonProfiles
 
@@ -5144,7 +5146,7 @@ minutes unless the writer chose.
 
 ### Parameters
 
-- `seconds` **[number][2795]**&#x20;
+- `seconds` **[number][2797]**&#x20;
 
 ## extensionOn
 
@@ -5153,16 +5155,16 @@ See extensions/.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **([boolean][2800] | [undefined][2802])**&#x20;
+Returns **([boolean][2802] | [undefined][2804])**&#x20;
 
 ## setExtension
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `on` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## roleplay
 
@@ -5201,13 +5203,13 @@ the one chats on a character card start on. Null for the built-ins'. See
 
 ### Parameters
 
-- `id` **([string][2794] | null)**&#x20;
+- `id` **([string][2796] | null)**&#x20;
 
 ## setRoleplayProfileId
 
 ### Parameters
 
-- `id` **([string][2794] | null)**&#x20;
+- `id` **([string][2796] | null)**&#x20;
 
 ## compactText
 
@@ -5218,11 +5220,11 @@ on. See `COMPACT` in the editor.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## value
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## narration
 
@@ -5251,7 +5253,7 @@ Change how a workflow is run, leaving the rest of it.
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
+- `name` **[string][2796]**&#x20;
 - `patch` &#x20;
 
 ## highlightSpeakers
@@ -5263,7 +5265,7 @@ showing. On unless switched off.
 
 ### Parameters
 
-- `highlight` **[boolean][2800]**&#x20;
+- `highlight` **[boolean][2802]**&#x20;
 
 ## spelling
 
@@ -5282,7 +5284,7 @@ Whether the app checks the editor's spelling; off, the browser does.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## setSpellingDialect
 
@@ -5294,7 +5296,7 @@ Whether the app checks the editor's spelling; off, the browser does.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## addWord
 
@@ -5302,7 +5304,7 @@ Put a word in the writer's dictionary, where every project knows it.
 
 ### Parameters
 
-- `word` **[string][2794]**&#x20;
+- `word` **[string][2796]**&#x20;
 
 ## addWord
 
@@ -5310,7 +5312,7 @@ Put a word in this project's dictionary.
 
 ### Parameters
 
-- `word` **[string][2794]**&#x20;
+- `word` **[string][2796]**&#x20;
 
 ## addWord
 
@@ -5318,13 +5320,13 @@ Put a word in the writer's dictionary, which every project knows.
 
 ### Parameters
 
-- `word` **[string][2794]**&#x20;
+- `word` **[string][2796]**&#x20;
 
 ## removeWord
 
 ### Parameters
 
-- `word` **[string][2794]**&#x20;
+- `word` **[string][2796]**&#x20;
 
 ## removeWord
 
@@ -5332,7 +5334,7 @@ Take a word out of this project's dictionary.
 
 ### Parameters
 
-- `word` **[string][2794]**&#x20;
+- `word` **[string][2796]**&#x20;
 
 ## setTheme
 
@@ -5358,7 +5360,7 @@ Get state value by dot notation path
 
 ### Parameters
 
-- `path` **[string][2794]** Dot notation path (e.g., 'ai.activeChatProfileId')
+- `path` **[string][2796]** Dot notation path (e.g., 'ai.activeChatProfileId')
 
 Returns **any** Value at path or undefined
 
@@ -5368,7 +5370,7 @@ Set state value by dot notation path
 
 ### Parameters
 
-- `path` **[string][2794]** Dot notation path (e.g., 'ui.theme')
+- `path` **[string][2796]** Dot notation path (e.g., 'ui.theme')
 - `value` **any** Value to set
 
 ## setState
@@ -5377,8 +5379,8 @@ Keep how a connection answered.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `state` **([ConnectionState][1401] | null)** Null to forget it
+- `providerId` **[string][2796]**&#x20;
+- `state` **([ConnectionState][1403] | null)** Null to forget it
 
 ## setLorebookSortBy
 
@@ -5414,13 +5416,13 @@ Set show welcome dialog state
 
 ### Parameters
 
-- `show` **[boolean][2800]** Whether to show the welcome dialog
+- `show` **[boolean][2802]** Whether to show the welcome dialog
 
 ## getShowWelcomeDialog
 
 Get show welcome dialog state
 
-Returns **[boolean][2800]** Whether to show the welcome dialog
+Returns **[boolean][2802]** Whether to show the welcome dialog
 
 ## showWelcomeDialog
 
@@ -5592,21 +5594,21 @@ backup holds. A project that was in the trash itself is left out.
 
 ### Parameters
 
-- `tables` **Record<[string][2794], [Array][2796]\<any>>** Moved forward to the running schema
+- `tables` **Record<[string][2796], [Array][2798]\<any>>** Moved forward to the running schema
 
-Returns **[Array][2796]\<ProjectRows>**&#x20;
+Returns **[Array][2798]\<ProjectRows>**&#x20;
 
 ## SelectionImport
 
 What a selection file holds, read and ready to take. Nothing is written
 until it is taken.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `projects` **[Array][2796]\<ProjectRows>**&#x20;
-- `cards` **{rows: [Array][2796]\<LibraryCard>, files: [Array][2796]\<CardFile>}**&#x20;
+- `projects` **[Array][2798]\<ProjectRows>**&#x20;
+- `cards` **{rows: [Array][2798]\<LibraryCard>, files: [Array][2798]\<CardFile>}**&#x20;
 - `plan` **SettingsImport** What its settings change here
 
 ## BackupAddable
@@ -5614,16 +5616,16 @@ Type: [Object][2797]
 What of a whole backup can be added beside what is here, read and ready
 to take: its projects and the cards in its library.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `projects` **[Array][2796]\<ProjectRows>**&#x20;
-- `cards` **{rows: [Array][2796]\<LibraryCard>, files: [Array][2796]\<CardFile>}**&#x20;
+- `projects` **[Array][2798]\<ProjectRows>**&#x20;
+- `cards` **{rows: [Array][2798]\<LibraryCard>, files: [Array][2798]\<CardFile>}**&#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## cardsOf
 
@@ -5631,9 +5633,9 @@ The cards in a backup's library, ready to add.
 
 ### Parameters
 
-- `tables` **Record<[string][2794], [Array][2796]\<any>>** Moved forward to the running schema
+- `tables` **Record<[string][2796], [Array][2798]\<any>>** Moved forward to the running schema
 
-Returns **{rows: [Array][2796]\<LibraryCard>, files: [Array][2796]\<CardFile>}**&#x20;
+Returns **{rows: [Array][2798]\<LibraryCard>, files: [Array][2798]\<CardFile>}**&#x20;
 
 ## downloadJson
 
@@ -5641,10 +5643,10 @@ Hand the user a JSON file.
 
 ### Parameters
 
-- `filename` **[string][2794]**&#x20;
+- `filename` **[string][2796]**&#x20;
 - `data` **unknown**&#x20;
 
-Returns **{filename: [string][2794], bytes: [number][2795]}**&#x20;
+Returns **{filename: [string][2796], bytes: [number][2797]}**&#x20;
 
 ## downloadArchive
 
@@ -5652,10 +5654,10 @@ Hand the user a backup as a zip, named as its JSON would be but `.zip`.
 
 ### Parameters
 
-- `filename` **[string][2794]** As for a JSON file
+- `filename` **[string][2796]** As for a JSON file
 - `backup` **Backup** Its byte-carrying rows holding Blobs
 
-Returns **[Promise][2799]<{filename: [string][2794], bytes: [number][2795]}>**&#x20;
+Returns **[Promise][2801]<{filename: [string][2796], bytes: [number][2797]}>**&#x20;
 
 ## readBackupFile
 
@@ -5668,19 +5670,19 @@ parsed, unchecked.
 
 <!---->
 
-- Throws **[Error][2801]** If it is neither
+- Throws **[Error][2803]** If it is neither
 
-Returns **[Promise][2799]\<any>**&#x20;
+Returns **[Promise][2801]\<any>**&#x20;
 
 ## parseJson
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** If it is not JSON
+- Throws **[Error][2803]** If it is not JSON
 
 Returns **any**&#x20;
 
@@ -5688,7 +5690,7 @@ Returns **any**&#x20;
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 Returns **(any | null)** Null when it does not parse, or parses to nothing a card could be
 
@@ -5697,7 +5699,7 @@ Returns **(any | null)** Null when it does not parse, or parses to nothing a car
 Where the fingerprint of each item a settings file brought in is kept: in
 this copy of the app, beside the settings it was imported into.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## readAllTables
 
@@ -5711,10 +5713,10 @@ same way, or kept as Blobs for a zip.
 
 ### Parameters
 
-- `$0` **[Object][2797]** (optional, default `{}`)
+- `$0` **[Object][2799]** (optional, default `{}`)
   - `$0.asBlobs` (optional, default `false`)
 
-Returns **[Promise][2799]\<Record<[string][2794], [Array][2796]\<any>>>**&#x20;
+Returns **[Promise][2801]\<Record<[string][2796], [Array][2798]\<any>>>**&#x20;
 
 ## createBackup
 
@@ -5722,11 +5724,11 @@ Snapshot the database.
 
 ### Parameters
 
-- `$0` **[Object][2797]** (optional, default `{}`)
+- `$0` **[Object][2799]** (optional, default `{}`)
   - `$0.includeApiKeys` (optional, default `false`)
   - `$0.asBlobs` (optional, default `false`)
 
-Returns **[Promise][2799]\<Backup>**&#x20;
+Returns **[Promise][2801]\<Backup>**&#x20;
 
 ## downloadBackup
 
@@ -5736,7 +5738,7 @@ Snapshot the database and hand the user a file.
 
 - `opts` (optional, default `{}`)
 
-Returns **[Promise][2799]<{filename: [string][2794], bytes: [number][2795]}>**&#x20;
+Returns **[Promise][2801]<{filename: [string][2796], bytes: [number][2797]}>**&#x20;
 
 ## parseBackupFile
 
@@ -5749,9 +5751,9 @@ Parse an uploaded file and check it is something this build can read.
 
 <!---->
 
-- Throws **[Error][2801]** If it is not, saying why
+- Throws **[Error][2803]** If it is not, saying why
 
-Returns **[Promise][2799]\<Backup>**&#x20;
+Returns **[Promise][2801]\<Backup>**&#x20;
 
 ## parseBackup
 
@@ -5759,12 +5761,12 @@ The same, for a file already read.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 - `scope` **BackupScope**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** If it is not, saying why
+- Throws **[Error][2803]** If it is not, saying why
 
 Returns **Backup**&#x20;
 
@@ -5780,7 +5782,7 @@ read.
 
 <!---->
 
-- Throws **[Error][2801]** If it does not, saying why
+- Throws **[Error][2803]** If it does not, saying why
 
 Returns **Backup**&#x20;
 
@@ -5801,9 +5803,9 @@ cards as well.
 
 <!---->
 
-- Throws **[Error][2801]** If the file is none of them, saying why
+- Throws **[Error][2803]** If the file is none of them, saying why
 
-Returns **[Promise][2799]<({kind: `"backup"`, backup: Backup, summary: [Array][2796]<{table: [string][2794], count: [number][2795]}>, addable: [BackupAddable][473], here: [Array][2796]<[string][2794]>, plan: SettingsImport} | {kind: `"settings"`, backup: Backup, plan: SettingsImport} | {kind: `"selection"`, backup: Backup, selection: [SelectionImport][471]})>**&#x20;
+Returns **[Promise][2801]<({kind: `"backup"`, backup: Backup, summary: [Array][2798]<{table: [string][2796], count: [number][2797]}>, addable: [BackupAddable][473], here: [Array][2798]<[string][2796]>, plan: SettingsImport} | {kind: `"settings"`, backup: Backup, plan: SettingsImport} | {kind: `"selection"`, backup: Backup, selection: [SelectionImport][471]})>**&#x20;
 
 ## restoreBackup
 
@@ -5822,7 +5824,7 @@ database are taken too, when the backup has them.
 
 - `backup` **Backup**&#x20;
 
-Returns **[Promise][2799]<{restored: [number][2795]}>** Total rows written
+Returns **[Promise][2801]<{restored: [number][2797]}>** Total rows written
 
 ## createChatBackup
 
@@ -5834,13 +5836,13 @@ transforms when it is read back.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** If there is no such chat
+- Throws **[Error][2803]** If there is no such chat
 
-Returns **[Promise][2799]\<Backup>**&#x20;
+Returns **[Promise][2801]\<Backup>**&#x20;
 
 ## savedPromptOf
 
@@ -5855,7 +5857,7 @@ tools is a better outcome than one that arrives with neither.
 
 - `chat` **Chat**&#x20;
 
-Returns **[Promise][2799]<(AIPrompt | [undefined][2802])>**&#x20;
+Returns **[Promise][2801]<(AIPrompt | [undefined][2804])>**&#x20;
 
 ## downloadChat
 
@@ -5868,11 +5870,11 @@ utils/obfuscate.js for what is kept.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `chatId` **[string][2796]**&#x20;
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.obfuscated` (optional, default `false`)
 
-Returns **[Promise][2799]<{filename: [string][2794], bytes: [number][2795]}>**&#x20;
+Returns **[Promise][2801]<{filename: [string][2796], bytes: [number][2797]}>**&#x20;
 
 ## readChatFile
 
@@ -5893,7 +5895,7 @@ it.
 
 <!---->
 
-- Throws **[Error][2801]** If the file is not a chat this build can read
+- Throws **[Error][2803]** If the file is not a chat this build can read
 
 ## chatFromTranscript
 
@@ -5908,10 +5910,10 @@ written.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
-- `filename` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
+- `filename` **[string][2796]**&#x20;
 
-Returns **{chat: Chat, messages: [Array][2796]\<Message>, character: [string][2794]}**&#x20;
+Returns **{chat: Chat, messages: [Array][2798]\<Message>, character: [string][2796]}**&#x20;
 
 ## chat
 
@@ -5929,9 +5931,9 @@ Read a project file back into rows this build can use. Nothing is written.
 
 <!---->
 
-- Throws **[Error][2801]** If the file is not a project this build can read
+- Throws **[Error][2803]** If the file is not a project this build can read
 
-Returns **[Promise][2799]\<ProjectRows>**&#x20;
+Returns **[Promise][2801]\<ProjectRows>**&#x20;
 
 ## importProject
 
@@ -5957,10 +5959,10 @@ the tree the project opened on, until the rename was saved.
 ### Parameters
 
 - `project` **ProjectRows**&#x20;
-- `options` **[object][2797]?** (optional, default `{}`)
-  - `options.title` **[string][2794]?** What to call it, if not what it was called
+- `options` **[object][2799]?** (optional, default `{}`)
+  - `options.title` **[string][2796]?** What to call it, if not what it was called
 
-Returns **[Promise][2799]\<Story>** The project as it now exists here
+Returns **[Promise][2801]\<Story>** The project as it now exists here
 
 ## readSetup
 
@@ -5968,14 +5970,14 @@ The rows and outside settings a setup is made of, as they are here.
 
 ### Parameters
 
-- `$0` **[Object][2797]** (optional, default `{}`)
+- `$0` **[Object][2799]** (optional, default `{}`)
   - `$0.flush` (optional, default `true`)
 
 ## listSettings
 
 Everything the writer could put in a settings file.
 
-Returns **[Promise][2799]<[Array][2796]\<SettingsItem>>**&#x20;
+Returns **[Promise][2801]<[Array][2798]\<SettingsItem>>**&#x20;
 
 ## createSettingsBackup
 
@@ -5983,11 +5985,11 @@ Snapshot the items picked of the writer's setup.
 
 ### Parameters
 
-- `$0` **[Object][2797]**&#x20;
+- `$0` **[Object][2799]**&#x20;
   - `$0.picked` &#x20;
   - `$0.includeApiKeys` (optional, default `false`)
 
-Returns **[Promise][2799]\<Backup>**&#x20;
+Returns **[Promise][2801]\<Backup>**&#x20;
 
 ## downloadSettings
 
@@ -5997,7 +5999,7 @@ Snapshot the items picked and hand the writer a file.
 
 - `options` &#x20;
 
-Returns **[Promise][2799]<{filename: [string][2794], bytes: [number][2795]}>**&#x20;
+Returns **[Promise][2801]<{filename: [string][2796], bytes: [number][2797]}>**&#x20;
 
 ## readSelection
 
@@ -6008,7 +6010,7 @@ settings change here.
 
 - `backup` **Backup** Checked already
 
-Returns **[Promise][2799]<[SelectionImport][471]>**&#x20;
+Returns **[Promise][2801]<[SelectionImport][471]>**&#x20;
 
 ## importSelection
 
@@ -6027,7 +6029,7 @@ page afterwards when they changed anything, as for a settings file.
   - `selection.cards` &#x20;
   - `selection.plan` &#x20;
 
-Returns **[Promise][2799]<{projects: [Array][2796]<[string][2794]>, cards: [Array][2796]<[string][2794]>, settingsChanged: [boolean][2800]}>** The
+Returns **[Promise][2801]<{projects: [Array][2798]<[string][2796]>, cards: [Array][2798]<[string][2796]>, settingsChanged: [boolean][2802]}>** The
 names the projects were given, those of the cards added, and whether
 the settings changed
 
@@ -6041,20 +6043,20 @@ reloading.
 
 ### Parameters
 
-- `taken` **{projects: [Array][2796]\<ProjectRows>, cards: {rows: [Array][2796]\<LibraryCard>, files: [Array][2796]\<CardFile>}}** Those of `readDataFile`'s `addable`, or of a selection
+- `taken` **{projects: [Array][2798]\<ProjectRows>, cards: {rows: [Array][2798]\<LibraryCard>, files: [Array][2798]\<CardFile>}}** Those of `readDataFile`'s `addable`, or of a selection
   - `taken.projects` &#x20;
   - `taken.cards` &#x20;
 
-Returns **[Promise][2799]<{projects: [Array][2796]<[string][2794]>, cards: [Array][2796]<[string][2794]>}>** The names the
+Returns **[Promise][2801]<{projects: [Array][2798]<[string][2796]>, cards: [Array][2798]<[string][2796]>}>** The names the
 projects were given, and those of the cards added
 
 ## names
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## names
 
-Type: [Set][1817]<[string][2794]>
+Type: [Set][1819]<[string][2796]>
 
 ## planSettings
 
@@ -6063,11 +6065,11 @@ Work out what a settings file changes here, writing nothing.
 ### Parameters
 
 - `backup` **Backup** Checked already
-- `options` **{byHand: [boolean][2800]}** Picked by the writer, or left by a
+- `options` **{byHand: [boolean][2802]}** Picked by the writer, or left by a
   script; see `planImport`
   - `options.byHand` &#x20;
 
-Returns **[Promise][2799]\<SettingsImport>**&#x20;
+Returns **[Promise][2801]\<SettingsImport>**&#x20;
 
 ## planLeftSettings
 
@@ -6077,13 +6079,13 @@ changed since it, or one like it, was last imported.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** If the text is not settings this build can read
+- Throws **[Error][2803]** If the text is not settings this build can read
 
-Returns **[Promise][2799]\<SettingsImport>**&#x20;
+Returns **[Promise][2801]\<SettingsImport>**&#x20;
 
 ## importSettings
 
@@ -6097,11 +6099,11 @@ opens, nothing has been read yet.
 
 - `plan` **SettingsImport**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## rowId
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## composables/useBlocking
 
@@ -6119,13 +6121,13 @@ Design: `.llm/sync_design.md`, "Invitations, people and blocks".
 
 A block being asked about: who, and the projects shared between the two.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `person` **{account: [number][2795], name: [string][2794]}**&#x20;
-- `mine` **[Array][2796]<[string][2794]>** This account's projects they are in
-- `theirs` **[Array][2796]<[string][2794]>** Their projects this account is in
+- `person` **{account: [number][2797], name: [string][2796]}**&#x20;
+- `mine` **[Array][2798]<[string][2796]>** This account's projects they are in
+- `theirs` **[Array][2798]<[string][2796]>** Their projects this account is in
 
 ## asking
 
@@ -6138,17 +6140,17 @@ sync last heard.
 
 ### Parameters
 
-- `account` **[number][2795]**&#x20;
+- `account` **[number][2797]**&#x20;
 
-Returns **{mine: [Array][2796]<[string][2794]>, theirs: [Array][2796]<[string][2794]>}**&#x20;
+Returns **{mine: [Array][2798]<[string][2796]>, theirs: [Array][2798]<[string][2796]>}**&#x20;
 
 ## mine
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## theirs
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## block
 
@@ -6157,7 +6159,7 @@ otherwise once the writer has said so.
 
 ### Parameters
 
-- `person` **{account: [number][2795], name: [string][2794]}**&#x20;
+- `person` **{account: [number][2797], name: [string][2796]}**&#x20;
 
 ## block
 
@@ -6166,7 +6168,7 @@ with this one goes to the trash here.
 
 ### Parameters
 
-- `accountId` **[number][2795]**&#x20;
+- `accountId` **[number][2797]**&#x20;
 
 ## composables/useBulkImport
 
@@ -6191,24 +6193,24 @@ is skipped and named at the end, rather than stopping the rest.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## Imported
 
 What a batch left behind.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `documents` **[number][2795]** Written, folders not counted
-- `folders` **[number][2795]** Made new; ones already there are not counted
-- `cards` **[number][2795]** Cards and lorebooks among them, written with the defaults
-- `scans` **[number][2795]** PDFs with no text in them
-- `skipped` **[Array][2796]<{name: [string][2794], reason: [string][2794]}>** What could not be read, and why
-- `images` **[number][2795]?** Pictures left out of what came in: a Google
+- `documents` **[number][2797]** Written, folders not counted
+- `folders` **[number][2797]** Made new; ones already there are not counted
+- `cards` **[number][2797]** Cards and lorebooks among them, written with the defaults
+- `scans` **[number][2797]** PDFs with no text in them
+- `skipped` **[Array][2798]<{name: [string][2796], reason: [string][2796]}>** What could not be read, and why
+- `images` **[number][2797]?** Pictures left out of what came in: a Google
   Doc's read through the Docs API, whose pictures stay in the Doc for now
-- `suggested` **[Array][2796]<[string][2794]>?** Google Docs that had suggested edits
+- `suggested` **[Array][2798]<[string][2796]>?** Google Docs that had suggested edits
   still open, by name: they came in as they were before them, and a sync
   brings the suggestions in
 
@@ -6218,14 +6220,14 @@ Write a batch of files, each into the folders above it.
 
 ### Parameters
 
-- `gathered` **[Array][2796]\<Gathered>**&#x20;
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.parentId` **[string][2794]?** Where the batch goes; the project's top otherwise
+- `gathered` **[Array][2798]\<Gathered>**&#x20;
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.parentId` **[string][2796]?** Where the batch goes; the project's top otherwise
   - `options.signal` **AbortSignal?** Stops it before the next file; what
     was written stays
   - `options.onProgress` &#x20;
 
-Returns **[Promise][2799]<[Imported][560]>**&#x20;
+Returns **[Promise][2801]<[Imported][560]>**&#x20;
 
 ## known
 
@@ -6237,7 +6239,7 @@ Folders made or found on the way, by their path under `into`.
 
 ### Parameters
 
-- `folders` **[Array][2796]<[string][2794]>**&#x20;
+- `folders` **[Array][2798]<[string][2796]>**&#x20;
 
 ## describeImport
 
@@ -6252,15 +6254,15 @@ outline shows it.
 
 ##
 
-Type: [number][2795]
+Type: [number][2797]
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ##
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## composables/useCardChat
 
@@ -6285,7 +6287,7 @@ that character's card and puts the same instructions on it.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## read
 
@@ -6293,7 +6295,7 @@ What a card folder offers, or null if it is not one.
 
 ### Parameters
 
-- `folderId` **[string][2794]**&#x20;
+- `folderId` **[string][2796]**&#x20;
 
 ## settingsFrom
 
@@ -6332,9 +6334,9 @@ the chat, since they say what it sees and what its names are.
 ### Parameters
 
 - `card` &#x20;
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## start
 
@@ -6347,13 +6349,13 @@ its model reads; the card's documents keep saying `{{char}}` and
 ### Parameters
 
 - `card` &#x20;
-- `$1` **[Object][2797]**&#x20;
+- `$1` **[Object][2799]**&#x20;
   - `$1.userName` &#x20;
   - `$1.greeting` (optional, default `0`)
 
-- `options` **[Object][2797]**&#x20;
-  - `options.userName` **[string][2794]** The writer's name in this chat
-  - `options.greeting` **[number][2795]?** Which greeting opens it; the first by default
+- `options` **[Object][2799]**&#x20;
+  - `options.userName` **[string][2796]** The writer's name in this chat
+  - `options.greeting` **[number][2797]?** Which greeting opens it; the first by default
 
 ## start
 
@@ -6366,7 +6368,7 @@ Where the finger went down, while it is still a press.
 
 ## start
 
-Type: ({x: [number][2795], y: [number][2795]} | null)
+Type: ({x: [number][2797], y: [number][2797]} | null)
 
 ## start
 
@@ -6376,14 +6378,14 @@ back and the key is kept.
 
 ### Parameters
 
-- `$0` **[Object][2797]** (optional, default `{}`)
+- `$0` **[Object][2799]** (optional, default `{}`)
   - `$0.providerId` &#x20;
 
 <!---->
 
-- Throws **[Error][2801]** With what the writer should be told
+- Throws **[Error][2803]** With what the writer should be told
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## start
 
@@ -6395,9 +6397,9 @@ A row has started being dragged.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `documentId` **[string][2794]**&#x20;
-- `item` **([Element][2803] | null)?** What the lists move about: the row's node (optional, default `null`)
+- `storyId` **[string][2796]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `item` **([Element][2805] | null)?** What the lists move about: the row's node (optional, default `null`)
 
 ## attach
 
@@ -6416,8 +6418,8 @@ after the profile's, where the import put it.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
-- `character` **[string][2794]** The name they spoke under
+- `chatId` **[string][2796]**&#x20;
+- `character` **[string][2796]** The name they spoke under
 
 ## attach
 
@@ -6427,7 +6429,7 @@ open.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `view` **(View | null)**&#x20;
 
 ## lastUserName
@@ -6435,7 +6437,7 @@ open.
 The name the writer went by in the chat they were in most recently that
 had one, for the next chat on a card to start from.
 
-Returns **[string][2794]** Empty when no chat in this project has one
+Returns **[string][2796]** Empty when no chat in this project has one
 
 ## composables/useCardImport
 
@@ -6471,31 +6473,31 @@ write when the writer says so.
 Counts rather than the text itself — this is what a dialog renders, and a
 card's description is not something to put in one.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `shape` **(`"card"` | `"lorebook"` | `"markdown"` | `"file"`)**&#x20;
-- `title` **[string][2794]** What the folder, or the document, will be called
-- `name` **[string][2794]** The character's own name; the same as `title` as often as not
-- `creator` **[string][2794]**&#x20;
-- `description` **[boolean][2800]**&#x20;
-- `personality` **[boolean][2800]**&#x20;
-- `scenario` **[boolean][2800]**&#x20;
-- `examples` **[boolean][2800]**&#x20;
-- `rules` **[boolean][2800]**&#x20;
-- `systemPrompt` **[boolean][2800]**&#x20;
-- `greetings` **[number][2795]**&#x20;
-- `lore` **[number][2795]**&#x20;
-- `documents` **[number][2795]** How many this will write, sidecar included
-- `asks` **[boolean][2800]** Whether there is anything to decide before writing
-- `mime` **[string][2794]?** A file: what it is
-- `pages` **[number][2795]?** A file: how many pages, for a format that has them
-- `text` **[boolean][2800]?** A file: whether any text could be read out of it
-- `plain` **[boolean][2800]?** Markdown that is plain text: kept as written
+- `title` **[string][2796]** What the folder, or the document, will be called
+- `name` **[string][2796]** The character's own name; the same as `title` as often as not
+- `creator` **[string][2796]**&#x20;
+- `description` **[boolean][2802]**&#x20;
+- `personality` **[boolean][2802]**&#x20;
+- `scenario` **[boolean][2802]**&#x20;
+- `examples` **[boolean][2802]**&#x20;
+- `rules` **[boolean][2802]**&#x20;
+- `systemPrompt` **[boolean][2802]**&#x20;
+- `greetings` **[number][2797]**&#x20;
+- `lore` **[number][2797]**&#x20;
+- `documents` **[number][2797]** How many this will write, sidecar included
+- `asks` **[boolean][2802]** Whether there is anything to decide before writing
+- `mime` **[string][2796]?** A file: what it is
+- `pages` **[number][2797]?** A file: how many pages, for a format that has them
+- `text` **[boolean][2802]?** A file: whether any text could be read out of it
+- `plain` **[boolean][2802]?** Markdown that is plain text: kept as written
 - `portrait` **(File | null)?** A card that came in a PNG: the PNG, which
   the card is
-- `replaces` **[string][2794]?** A card read back out of the tree, to be
+- `replaces` **[string][2796]?** A card read back out of the tree, to be
   written there again over what it holds
 - `value` **any** The card, the book, the text, or the inspected file
 
@@ -6525,7 +6527,7 @@ What a file with none of this in it gets told.
 
 ### Parameters
 
-- `message` **[string][2794]**&#x20;
+- `message` **[string][2796]**&#x20;
 
 ## NOTHING
 
@@ -6535,7 +6537,7 @@ The fields a card's dialog reads, at their defaults for anything that is not a c
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## inspect
 
@@ -6544,16 +6546,16 @@ Read a file and say what is in it, writing nothing.
 ### Parameters
 
 - `file` **File**&#x20;
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.cards` **[boolean][2800]?** Read a card or a lorebook as one: while
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.cards` **[boolean][2802]?** Read a card or a lorebook as one: while
     roleplay is on, unless asked otherwise (optional, default `useApplicationState().roleplay.value`)
 
 <!---->
 
 - Throws **[NotACardError][610]** If the file is a lorebook with nothing in it
-- Throws **[Error][2801]** If the file cannot be read at all
+- Throws **[Error][2803]** If the file cannot be read at all
 
-Returns **[Promise][2799]<[Found][604]>**&#x20;
+Returns **[Promise][2801]<[Found][604]>**&#x20;
 
 ## inspectCard
 
@@ -6563,14 +6565,14 @@ the card came in one, is beside it, or is the card, holding the rest.
 
 ### Parameters
 
-- `folderId` **[string][2794]** A card: its folder, or its portrait
+- `folderId` **[string][2796]** A card: its folder, or its portrait
 
 <!---->
 
 - Throws **[NotACardError][610]** When the folder has no sidecar to read, or it no
   longer parses as a card
 
-Returns **[Promise][2799]<[Found][604]>**&#x20;
+Returns **[Promise][2801]<[Found][604]>**&#x20;
 
 ## fromLibrary
 
@@ -6580,13 +6582,13 @@ came in as its portrait.
 
 ### Parameters
 
-- `id` **[string][2794]** The library card's
+- `id` **[string][2796]** The library card's
 
 <!---->
 
 - Throws **[NotACardError][610]** When the card is no longer in the library
 
-Returns **[Promise][2799]<[Found][604]>**&#x20;
+Returns **[Promise][2801]<[Found][604]>**&#x20;
 
 ## write
 
@@ -6604,9 +6606,9 @@ folder, over what is there, wherever the folder is.
 ### Parameters
 
 - `found` **[Found][604]**&#x20;
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.parentId` **[string][2794]?** The folder it was asked for on
-  - `options.useSystemPrompt` **[boolean][2800]?** Keep the card's prompt override
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.parentId` **[string][2796]?** The folder it was asked for on
+  - `options.useSystemPrompt` **[boolean][2802]?** Keep the card's prompt override
   - `options.drive` &#x20;
   - `options.base` &#x20;
 
@@ -6624,8 +6626,8 @@ clipboard shows nothing.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
-- `html` **[string][2794]?**&#x20;
+- `text` **[string][2796]**&#x20;
+- `html` **[string][2796]?**&#x20;
 
 ## write
 
@@ -6653,14 +6655,14 @@ Write what was gathered: a new repository, or the one being refreshed.
 
 - `gathered` &#x20;
 - `source` **RepositorySource**&#x20;
-- `title` **[string][2794]**&#x20;
-- `$3` **[Object][2797]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `$3` **[Object][2799]**&#x20;
   - `$3.parentId` &#x20;
   - `$3.signal` &#x20;
   - `$3.onStep` &#x20;
   - `$3.refresh` &#x20;
 
-Returns **[Promise][2799]<[RepositoryImported][2415]>**&#x20;
+Returns **[Promise][2801]<[RepositoryImported][2417]>**&#x20;
 
 ## foundCard
 
@@ -6681,7 +6683,7 @@ other rather than a mistake to report.
 
 ### Parameters
 
-- `data` **[ArrayBuffer][2804]**&#x20;
+- `data` **[ArrayBuffer][2806]**&#x20;
 
 Returns **(any | null)**&#x20;
 
@@ -6712,7 +6714,7 @@ Show the library, picking for a folder when one is named.
 
 ### Parameters
 
-- `$0` **[Object][2797]** (optional, default `{}`)
+- `$0` **[Object][2799]** (optional, default `{}`)
   - `$0.into` (optional, default `null`)
 
 ## open
@@ -6729,8 +6731,8 @@ outside the app. A link to a folder, or to nothing, does nothing.
 
 ### Parameters
 
-- `href` **[string][2794]**&#x20;
-- `fromId` **([string][2794] | null)?** The document the link is in
+- `href` **[string][2796]**&#x20;
+- `fromId` **([string][2796] | null)?** The document the link is in
 
 ## open
 
@@ -6741,7 +6743,7 @@ would.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `options` &#x20;
 
 ## open
@@ -6753,9 +6755,9 @@ open as the other kind is turned into this one.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `markdown` **[string][2794]** What the store holds
-- `plain` **[boolean][2800]?** As text, rather than as a structured document (optional, default `false`)
+- `id` **[string][2796]**&#x20;
+- `markdown` **[string][2796]** What the store holds
+- `plain` **[boolean][2802]?** As text, rather than as a structured document (optional, default `false`)
 
 Returns **(EditorState | null)** The state, for a structured document
 
@@ -6766,9 +6768,9 @@ app. One that is not there is a placeholder that says so already.
 
 ### Parameters
 
-- `src` **[string][2794]**&#x20;
-- `fromId` **([string][2794] | null)?**&#x20;
-- `alt` **([string][2794] | null)?**&#x20;
+- `src` **[string][2796]**&#x20;
+- `fromId` **([string][2796] | null)?**&#x20;
+- `alt` **([string][2796] | null)?**&#x20;
 
 ## open
 
@@ -6778,9 +6780,9 @@ there instead.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## open
 
@@ -6789,9 +6791,9 @@ open, and for a project other than the one open when one is named.
 
 ### Parameters
 
-- `section` **[SettingsSection][2455]?**&#x20;
-- `part` **[SettingsPart][2456]?**&#x20;
-- `project` **[string][2794]?**&#x20;
+- `section` **[SettingsSection][2457]?**&#x20;
+- `part` **[SettingsPart][2458]?**&#x20;
+- `project` **[string][2796]?**&#x20;
 
 ## composables/useChatActivity
 
@@ -6814,7 +6816,7 @@ The chats the model is working in, by id. @type {Set<string>}
 
 ## listeners
 
-Type: [Set][1817]\<StoppedListener>
+Type: [Set][1819]\<StoppedListener>
 
 ## reportWorking
 
@@ -6823,9 +6825,9 @@ reason, is passed on to whoever listens.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `chatId` **[string][2794]**&#x20;
-- `now` **[boolean][2800]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `chatId` **[string][2796]**&#x20;
+- `now` **[boolean][2802]**&#x20;
 
 ## isWorking
 
@@ -6833,9 +6835,9 @@ Whether the model is working in a chat.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## onStoppedWorking
 
@@ -6893,23 +6895,23 @@ chat handles it before anything is submitted here.
 
 ## FORK_ALONE
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## FORK_ALONE
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## FORK_ALONE
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## FORK_ALONE
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## FORK_ALONE
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## FORK_ALONE
 
@@ -6917,7 +6919,7 @@ Why a /fork can't go in with anything else. The chat makes the fork from a
 message that is nothing but one, before it is submitted (`forkAsked`); one
 that gets this far had something before it, or was put into a turn.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## piecesOf
 
@@ -6928,20 +6930,20 @@ since schema 11; one that somehow does not is its content, as one piece.
 
 - `message` **Message**&#x20;
 
-Returns **[Array][2796]\<MessageSegment>**&#x20;
+Returns **[Array][2798]\<MessageSegment>**&#x20;
 
 ## useChatCommands
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `chatId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 ## history
 
 The chat as it reads, in order.
 
-Returns **[Array][2796]\<Message>**&#x20;
+Returns **[Array][2798]\<Message>**&#x20;
 
 ## said
 
@@ -6950,9 +6952,9 @@ they stand now. See ai/context/attachments.js.
 
 ### Parameters
 
-- `content` **[string][2794]**&#x20;
+- `content` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<MessageSegment>**&#x20;
+Returns **[Promise][2801]\<MessageSegment>**&#x20;
 
 ## roomFor
 
@@ -6966,10 +6968,10 @@ already — would be read again as a turn under it.
 
 ### Parameters
 
-- `messageId` **[string][2794]** The summary, which may still be being written
-- `opening` **[number][2795]?** How much of the top it leaves standing (optional, default `KEPT_OPENING`)
+- `messageId` **[string][2796]** The summary, which may still be being written
+- `opening` **[number][2797]?** How much of the top it leaves standing (optional, default `KEPT_OPENING`)
 
-Returns **{up: [number][2795], down: [number][2795]}**&#x20;
+Returns **{up: [number][2797], down: [number][2797]}**&#x20;
 
 ## openTurn
 
@@ -6998,23 +7000,23 @@ things and asks for no turn.
 
 ### Parameters
 
-- `input` **[string][2794]** Everything the writer submitted
+- `input` **[string][2796]** Everything the writer submitted
 - `context` (optional, default `{}`)
 
 <!---->
 
 - Throws **CommandError** If a command cannot run. Nothing has been written.
 
-Returns **[Promise][2799]<{spoken: [string][2794], answered: [boolean][2800]}>** The prose among
+Returns **[Promise][2801]<{spoken: [string][2796], answered: [boolean][2802]}>** The prose among
 it, joined, and whether a command answered on a turn of its own
 
 ## answers
 
-Type: [Map][2798]<[number][2795], ChatCommand>
+Type: [Map][2800]<[number][2797], ChatCommand>
 
 ## spoken
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## pending
 
@@ -7024,11 +7026,11 @@ Pieces with no answer yet, by where they sit in the turn.
 
 ## waiting
 
-Type: [Array][2796]<{at: [number][2795], asked: CommandInput}>
+Type: [Array][2798]<{at: [number][2797], asked: CommandInput}>
 
 ## waiting
 
-Type: [Array][2796]<{at: [number][2795], asked: CommandInput}>
+Type: [Array][2798]<{at: [number][2797], asked: CommandInput}>
 
 ## waiting
 
@@ -7050,8 +7052,8 @@ writer stopped it.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)** Which piece of the turn, or null for a message
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)** Which piece of the turn, or null for a message
   that is nothing but this command
 - `parsed` **CommandInput**&#x20;
 - `context` **ToolContext**&#x20;
@@ -7061,7 +7063,7 @@ writer stopped it.
 - Throws **SummaryCutShortError** When a summary's request failed, once what
   it had written is kept
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## streamed
 
@@ -7086,7 +7088,7 @@ far, so it is about the same conversation however many times it is asked.
 
 ### Parameters
 
-- `$0` **[Object][2797]**&#x20;
+- `$0` **[Object][2799]**&#x20;
   - `$0.messageId` &#x20;
   - `$0.index` &#x20;
   - `$0.parsed` &#x20;
@@ -7100,27 +7102,27 @@ Returns **ToolContext**&#x20;
 
 ### Parameters
 
-- `said` **[string][2794]**&#x20;
+- `said` **[string][2796]**&#x20;
 
 ## onContent
 
 ### Parameters
 
-- `said` **[string][2794]**&#x20;
+- `said` **[string][2796]**&#x20;
 
 ## onReasoning
 
 ### Parameters
 
-- `thinking` **[string][2794]**&#x20;
+- `thinking` **[string][2796]**&#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ##
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## commandOf
 
@@ -7132,12 +7134,12 @@ somebody else took is a message of its own, and there is nothing to index.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)?** Which segment, on a turn the writer took
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)?** Which segment, on a turn the writer took
 
 <!---->
 
-- Throws **[Error][2801]** If there is no command there
+- Throws **[Error][2803]** If there is no command there
 
 Returns **ChatCommand**&#x20;
 
@@ -7149,7 +7151,7 @@ when the summary was first asked for however often it is written again.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 - `command` **ChatCommand**&#x20;
 
 ## writeCommand
@@ -7162,10 +7164,10 @@ to assemble on a message that is only ever one command.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)**&#x20;
 - `command` **ChatCommand**&#x20;
-- `$3` **[Object][2797]** (optional, default `{}`)
+- `$3` **[Object][2799]** (optional, default `{}`)
   - `$3.streamed` (optional, default `false`)
 
 ##
@@ -7178,7 +7180,7 @@ Take messages out of the chat.
 
 ### Parameters
 
-- `ids` **[Array][2796]<[string][2794]>**&#x20;
+- `ids` **[Array][2798]<[string][2796]>**&#x20;
 
 ## fold
 
@@ -7199,8 +7201,8 @@ what its going leaves touching is folded back together. See `fold`.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)?**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)?**&#x20;
 
 ## remove
 
@@ -7211,8 +7213,8 @@ undone from the list, the two come back together.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## remove
 
@@ -7220,7 +7222,7 @@ Remove a connection: its app is let in no more.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## remove
 
@@ -7229,7 +7231,7 @@ answered.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 
 ## remove
 
@@ -7238,15 +7240,15 @@ state has nowhere to go and its tab nothing to show, so both go with it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[number][2795]** How many documents were removed
+Returns **[number][2797]** How many documents were removed
 
 ## remove
 
 ### Parameters
 
-- `jobId` **[string][2794]**&#x20;
+- `jobId` **[string][2796]**&#x20;
 
 ## remove
 
@@ -7256,8 +7258,8 @@ this account's trash alone, and stops syncing until it is back.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `current` **[boolean][2800]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `current` **[boolean][2802]**&#x20;
 
 ## remove
 
@@ -7268,9 +7270,9 @@ stores depend on the jobs that depend on them.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## ask
 
@@ -7278,8 +7280,8 @@ Put the question to the command again and keep whatever it says.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **([number][2795] | null)**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **([number][2797] | null)**&#x20;
 - `parsed` **CommandInput**&#x20;
 - `context` **ToolContext**&#x20;
 
@@ -7287,7 +7289,7 @@ Put the question to the command again and keep whatever it says.
 
 - Throws **CommandError** If it can't run now. Nothing has changed.
 
-Returns **[Promise][2799]\<Message>**&#x20;
+Returns **[Promise][2801]\<Message>**&#x20;
 
 ## rerun
 
@@ -7300,7 +7302,7 @@ and not an argument between two.
 
 ### Parameters
 
-- `messageId` **[string][2794]** A message carrying a command
+- `messageId` **[string][2796]** A message carrying a command
 - `index` (optional, default `null`)
 - `context` **ToolContext?** What a consulting command needs to run (optional, default `{}`)
 
@@ -7308,7 +7310,7 @@ and not an argument between two.
 
 - Throws **CommandError** If it can't run now. Nothing has changed.
 
-Returns **[Promise][2799]\<Message>**&#x20;
+Returns **[Promise][2801]\<Message>**&#x20;
 
 ## takeSurvivor
 
@@ -7342,7 +7344,7 @@ roll can tell a changed die from a changed total.
 - `spare` &#x20;
 - `parsed` **CommandInput**&#x20;
 
-Returns **(ChatCommand | [undefined][2802])**&#x20;
+Returns **(ChatCommand | [undefined][2804])**&#x20;
 
 ## revise
 
@@ -7357,9 +7359,9 @@ fudged and an untouched question stay answered.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `at` **([number][2795] | null)** Which piece, or null for the whole turn
-- `text` **[string][2794]** The turn as the writer has now written it
+- `messageId` **[string][2796]**&#x20;
+- `at` **([number][2797] | null)** Which piece, or null for the whole turn
+- `text` **[string][2796]** The turn as the writer has now written it
   A context with no model to consult — which is what the caller passes while
   one is already answering — still takes every edit that asks nothing new of
   it, and refuses the ones that do.
@@ -7369,7 +7371,7 @@ fudged and an untouched question stay answered.
 
 - Throws **CommandError** If it cannot be run as written. Nothing has changed.
 
-Returns **[Promise][2799]\<Message>**&#x20;
+Returns **[Promise][2801]\<Message>**&#x20;
 
 ## held
 
@@ -7387,7 +7389,7 @@ Type: const
 
 ## next
 
-Type: [Array][2796]\<MessageSegment>
+Type: [Array][2798]\<MessageSegment>
 
 ## composables/useChatFind
 
@@ -7420,52 +7422,52 @@ for screen readers, is out of sight and so out of the find.
 
 How long after going to a match it is kept in view while the turns around it come in.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## SETTLE_MS
 
 How long a change of width has to hold before the guesses are made again at it.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## UNSEEN
 
 What a typeset formula has in the page that nobody sees: its MathML.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## ChatMatch
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `turn` **[string][2794]** The turn it is in
-- `message` **[string][2794]** The message it is in
-- `nth` **[number][2795]** Which match in the message it is, from 0
+- `turn` **[string][2796]** The turn it is in
+- `message` **[string][2796]** The message it is in
+- `nth` **[number][2797]** Which match in the message it is, from 0
 
 ## FindableTurn
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
-- `content` **[string][2794]?**&#x20;
-- `id` **[string][2794]**&#x20;
-- `messages` **[Array][2796]\<FindableMessage>**&#x20;
+- `id` **[string][2796]**&#x20;
+- `content` **[string][2796]?**&#x20;
+- `id` **[string][2796]**&#x20;
+- `messages` **[Array][2798]\<FindableMessage>**&#x20;
 
 ## escapeRegExp
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## patternFor
 
 ### Parameters
 
-- `query` **[string][2794]**&#x20;
+- `query` **[string][2796]**&#x20;
 
 ## registry
 
@@ -7478,22 +7480,22 @@ is in. A match can run across nodes, out of a bold word and on.
 
 ### Parameters
 
-- `element` **[Element][2803]**&#x20;
-- `pattern` **[RegExp][2805]**&#x20;
+- `element` **[Element][2805]**&#x20;
+- `pattern` **[RegExp][2807]**&#x20;
 
-Returns **[Array][2796]<[Range][2806]>**&#x20;
+Returns **[Array][2798]<[Range][2808]>**&#x20;
 
 ## contains
 
-Type: [Element][2803]
+Type: [Element][2805]
 
 ## nodes
 
-Type: [Array][2796]<{node: [Text][2807], start: [number][2795]}>
+Type: [Array][2798]<{node: [Text][2809], start: [number][2797]}>
 
 ##
 
-Type: [Text][2807]
+Type: [Text][2809]
 
 ## locate
 
@@ -7507,11 +7509,11 @@ The node an offset into the text falls in, and how far into it.
 
 ### Parameters
 
-- `offset` **[number][2795]** @returns {\[Text, number]}
+- `offset` **[number][2797]** @returns {\[Text, number]}
 
 ## ranges
 
-Type: [Array][2796]<[Range][2806]>
+Type: [Array][2798]<[Range][2808]>
 
 ## useChatFind
 
@@ -7537,7 +7539,7 @@ can be typeset.
 
 ### Parameters
 
-- `markdown` **[string][2794]**&#x20;
+- `markdown` **[string][2796]**&#x20;
 
 ## textOf
 
@@ -7549,15 +7551,15 @@ can be typeset.
 
 ## found
 
-Type: [Array][2796]<[ChatMatch][752]>
+Type: [Array][2798]<[ChatMatch][752]>
 
 ## found
 
-Type: [Array][2796]<{document: [Document][2808], rank: [number][2795], order: [number][2795]}>
+Type: [Array][2798]<{document: [Document][2810], rank: [number][2797], order: [number][2797]}>
 
 ## found
 
-Type: ([Element][2803] | null)
+Type: ([Element][2805] | null)
 
 ## found
 
@@ -7574,7 +7576,7 @@ the last before it, which in a chat read from the bottom is the nearest.
 
 ### Parameters
 
-- `was` **([ChatMatch][752] | [undefined][2802])**&#x20;
+- `was` **([ChatMatch][752] | [undefined][2804])**&#x20;
 
 ## wentAt
 
@@ -7586,7 +7588,7 @@ Which going-to is the latest, so that one overtaken by another gives way.
 
 ## going
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## going
 
@@ -7596,9 +7598,9 @@ The ranges of a message's matches on screen.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `pattern` **[RegExp][2805]**&#x20;
+- `root` **[Element][2805]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `pattern` **[RegExp][2807]**&#x20;
 
 ## currentRange
 
@@ -7611,7 +7613,7 @@ view already.
 
 ### Parameters
 
-- `target` **([Range][2806] | [Element][2803])**&#x20;
+- `target` **([Range][2808] | [Element][2805])**&#x20;
 
 ## reveal
 
@@ -7620,7 +7622,7 @@ has nowhere to be shown, and nothing happens.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## paint
 
@@ -7632,7 +7634,7 @@ Go to the match the writer is on: keep its turn in the page, and show it.
 
 ## frame
 
-Type: ([number][2795] | [undefined][2802])
+Type: ([number][2797] | [undefined][2804])
 
 ## frame
 
@@ -7640,7 +7642,7 @@ A frame asked for, to see where the lists have put the item.
 
 ## observer
 
-Type: ([MutationObserver][2809] | null)
+Type: ([MutationObserver][2811] | null)
 
 ## observer
 
@@ -7653,7 +7655,7 @@ theirs while the query grows and still matches it, or from the screen.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## step
 
@@ -7681,16 +7683,16 @@ the page: a chat opened after a reload opens at its end, as it always has.
 
 ## ChatPlace
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `turnId` **[string][2794]** The turn at the top of the screen
-- `offset` **[number][2795]** How far into it the screen began, in pixels
+- `turnId` **[string][2796]** The turn at the top of the screen
+- `offset` **[number][2797]** How far into it the screen began, in pixels
 
 ## places
 
-Type: [Map][2798]<[string][2794], [ChatPlace][812]>
+Type: [Map][2800]<[string][2796], [ChatPlace][812]>
 
 ## places
 
@@ -7702,7 +7704,7 @@ Keep where the writer was in a chat, or forget it with none.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 - `place` **([ChatPlace][812] | null)**&#x20;
 
 ## keepPlace
@@ -7711,8 +7713,8 @@ Keep which entry a document's view is in, as it scrolls.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `index` **[number][2795]** The entry's, or -1 above the first
+- `documentId` **[string][2796]**&#x20;
+- `index` **[number][2797]** The entry's, or -1 above the first
 
 ## placeIn
 
@@ -7720,7 +7722,7 @@ Where the writer was in a chat, if they left it anywhere but its end.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 Returns **([ChatPlace][812] | null)**&#x20;
 
@@ -7753,7 +7755,7 @@ Design: `.llm/ai_setup_design.md`, "Step 1: a chat's model".
 Wait for what a chat's model is read from: the connections, the presets
 and the writer's own profiles.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## named
 
@@ -7797,10 +7799,10 @@ Its tools with the names the model will call them by.
 
 ### Parameters
 
-- `prefix` **[string][2794]**&#x20;
-- `tools` **[Array][2796]\<Omit\<McpTool, `"exposed"`>>**&#x20;
+- `prefix` **[string][2796]**&#x20;
+- `tools` **[Array][2798]\<Omit\<McpTool, `"exposed"`>>**&#x20;
 
-Returns **[Array][2796]\<McpTool>**&#x20;
+Returns **[Array][2798]\<McpTool>**&#x20;
 
 ## legacyModel
 
@@ -7811,7 +7813,7 @@ settings were found by the model, where that preset is still here.
 
 - `holder` &#x20;
 
-Returns **({providerId: [string][2794], model: [string][2794]} | null)**&#x20;
+Returns **({providerId: [string][2796], model: [string][2796]} | null)**&#x20;
 
 ## stampFor
 
@@ -7832,9 +7834,9 @@ names it not.
 
 ### Parameters
 
-- `chats` **[Array][2796]\<Chat>**&#x20;
+- `chats` **[Array][2798]\<Chat>**&#x20;
 
-Returns **[Promise][2799]<[number][2795]>** How many were given any
+Returns **[Promise][2801]<[number][2797]>** How many were given any
 
 ## giveProfilesModels
 
@@ -7848,15 +7850,15 @@ no giving: a profile with none starts its chats there anyway.
 Give every chat on this device what it runs on, once: those loaded through
 the store, the rest where they are kept, in every project.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## composables/useChatRequest
 
@@ -7892,8 +7894,8 @@ Ask for a chat to be shown, once its project is open.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `chatId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 ## show
 
@@ -7903,14 +7905,14 @@ Show the toast; a job was started.
 
 ### Parameters
 
-- `id` **([string][2794] | null)**&#x20;
+- `id` **([string][2796] | null)**&#x20;
 
 ## show
 
 ### Parameters
 
 - `tab` **SidebarTab**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.open` (optional, default `true`)
 
 ## take
@@ -7919,15 +7921,15 @@ The chat asked for in this project, handed over once; null when none is.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## take
 
 Whether the editor was asked for, handed over once.
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## take
 
@@ -7938,17 +7940,17 @@ and its bytes kept; its size follows when it has been measured.
 
 ### Parameters
 
-- `documentId` **[string][2794]** A text document
-- `blob` **[Blob][2810]** The picture, with its media type
-- `name` **[string][2794]?** What it was called
+- `documentId` **[string][2796]** A text document
+- `blob` **[Blob][2812]** The picture, with its media type
+- `name` **[string][2796]?** What it was called
 
-Returns **([string][2794] | null)** Its path, or null when there is no such document
+Returns **([string][2796] | null)** Its path, or null when there is no such document
 
 ## take
 
 The list asked for, handed over once.
 
-Returns **([SidebarRequest][2475] | null)**&#x20;
+Returns **([SidebarRequest][2477] | null)**&#x20;
 
 ## take
 
@@ -7961,7 +7963,7 @@ One that cannot be taken is let go of.
 - `to` &#x20;
 - `way` **(`"undo"` | `"redo"`)**&#x20;
 
-Returns **({documentId: [string][2794], done: [boolean][2800]} | null)** Null with nothing to take
+Returns **({documentId: [string][2796], done: [boolean][2802]} | null)** Null with nothing to take
 
 ## unsentKey
 
@@ -7972,9 +7974,9 @@ have no row of their own, and a reload — or the desktop app updating itself
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## readUnsent
 
@@ -7989,7 +7991,7 @@ or kept something unreadable.
 
 ### Parameters
 
-- `storyId` **[string][2794]?**&#x20;
+- `storyId` **[string][2796]?**&#x20;
 
 Returns **UnsentChats**&#x20;
 
@@ -8020,7 +8022,7 @@ Returns a singleton instance per storyId to avoid duplicate state and watchers
 
 ### Parameters
 
-- `storyId` **[string][2794]?** Optional story ID to load chats for
+- `storyId` **[string][2796]?** Optional story ID to load chats for
 
 Returns **ChatsApi** API for managing chats and messages
 
@@ -8028,21 +8030,21 @@ Returns **ChatsApi** API for managing chats and messages
 
 ## \_initPromise
 
-Type: ([Promise][2799]\<void> | null)
+Type: ([Promise][2801]\<void> | null)
 
 ## init
 
 Load chats and their messages for the story. Safe to call multiple times.
 
-- Throws **[Error][2801]** If loading chats or messages fails
+- Throws **[Error][2803]** If loading chats or messages fails
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## init
 
 Load the story's tree and make sure it has a root to hang from.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## init
 
@@ -8064,7 +8066,7 @@ the app's default — also when the one it names is gone, a writer's own
 deleted or a built-in the app no longer ships. One with an NSFW or general
 counterpart is whichever the settings switch puts in its place.
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## defaultProfileId
 
@@ -8082,12 +8084,12 @@ others, and nothing on screen would tell them they had.
 
 ### Parameters
 
-- `title` **[string][2794]?** Optional chat title
-- `profileId` **[string][2794]?** Profile to stamp from; the project's otherwise
+- `title` **[string][2796]?** Optional chat title
+- `profileId` **[string][2796]?** Profile to stamp from; the project's otherwise
 
 <!---->
 
-- Throws **[Error][2801]** If chat creation fails
+- Throws **[Error][2803]** If chat creation fails
 
 Returns **(Chat | null)** Created chat or null
 
@@ -8115,7 +8117,7 @@ its place; a draft for a chat that is gone goes with it.
 
 ### Parameters
 
-- `chats` **[Array][2796]\<Chat>** The project's, as loaded
+- `chats` **[Array][2798]\<Chat>** The project's, as loaded
 
 ## isUnstarted
 
@@ -8123,9 +8125,9 @@ Whether an id is the unstarted chat's.
 
 ### Parameters
 
-- `chatId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `chatId` **([string][2796] | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## updateUnstartedChat
 
@@ -8148,12 +8150,12 @@ Update a chat
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 - `updates` **Partial\<Chat>** Updates to apply
 
 <!---->
 
-- Throws **[Error][2801]** If chat update fails
+- Throws **[Error][2803]** If chat update fails
 
 Returns **(Chat | null)** Updated chat or null if not found
 
@@ -8163,11 +8165,11 @@ Delete a chat and its messages
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID to delete
+- `chatId` **[string][2796]** Chat ID to delete
 
 <!---->
 
-- Throws **[Error][2801]** If deletion fails
+- Throws **[Error][2803]** If deletion fails
 
 Returns **void**&#x20;
 
@@ -8182,7 +8184,7 @@ Move a chat to the trash, its messages and its unsent draft with it. See
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 Returns **Chat**&#x20;
 
@@ -8192,9 +8194,9 @@ Bring a chat back from the trash, and read its messages again.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<Chat>**&#x20;
+Returns **[Promise][2801]\<Chat>**&#x20;
 
 ## deleteTrashedChat
 
@@ -8203,9 +8205,9 @@ only those read are known to be there to delete.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## getChatById
 
@@ -8213,7 +8215,7 @@ Get a chat by ID
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 
 Returns **(Chat | null)** Chat or null if not found
 
@@ -8223,16 +8225,16 @@ Add a message to a chat
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 - `role` **(`"user"` | `"assistant"`)** Message role (must be 'user' or 'assistant')
-- `content` **[string][2794]** Message content
-- `reasoningContent` **([string][2794] | null)** Optional model reasoning content (optional, default `null`)
+- `content` **[string][2796]** Message content
+- `reasoningContent` **([string][2796] | null)** Optional model reasoning content (optional, default `null`)
 - `segments` (optional, default `null`)
 - `metadata` (optional, default `null`)
 
 <!---->
 
-- Throws **[Error][2801]** If message creation fails
+- Throws **[Error][2803]** If message creation fails
 
 Returns **Message** Created message
 
@@ -8242,15 +8244,15 @@ Stream content updates to a message (for AI responses)
 
 ### Parameters
 
-- `messageId` **[string][2794]** Message ID
-- `content` **[string][2794]** Updated content
-- `reasoningContent` **([string][2794] | null)** Optional updated reasoning content (optional, default `null`)
+- `messageId` **[string][2796]** Message ID
+- `content` **[string][2796]** Updated content
+- `reasoningContent` **([string][2796] | null)** Optional updated reasoning content (optional, default `null`)
 - `timing` (optional, default `{}`)
 - `pendingToolCalls` (optional, default `undefined`)
 
 <!---->
 
-- Throws **[Error][2801]** If update fails
+- Throws **[Error][2803]** If update fails
 
 Returns **(Message | null)** Updated message or null if not found
 
@@ -8260,12 +8262,12 @@ Update a message
 
 ### Parameters
 
-- `messageId` **[string][2794]** Message ID
+- `messageId` **[string][2796]** Message ID
 - `updates` **Partial\<Message>** Updates to apply
 
 <!---->
 
-- Throws **[Error][2801]** If update fails
+- Throws **[Error][2803]** If update fails
 
 Returns **(Message | null)** Updated message or null if not found
 
@@ -8275,7 +8277,7 @@ Ask a message for another answer, keeping the one it has.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 
 Returns **Message**&#x20;
 
@@ -8285,7 +8287,7 @@ Take back the answer a message is showing, and show the one before it.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 
 Returns **Message**&#x20;
 
@@ -8298,9 +8300,9 @@ stamped so.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 - `segments` &#x20;
-- `content` **[string][2794]** The turn assembled from them
+- `content` **[string][2796]** The turn assembled from them
 
 Returns **Message**&#x20;
 
@@ -8310,10 +8312,10 @@ Write one of a turn's pieces without calling the turn edited.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `messageId` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 - `command` &#x20;
-- `content` **[string][2794]** The turn assembled around it
+- `content` **[string][2796]** The turn assembled around it
 
 Returns **Message**&#x20;
 
@@ -8323,13 +8325,13 @@ Delete a message
 
 ### Parameters
 
-- `messageId` **[string][2794]** Message ID
+- `messageId` **[string][2796]** Message ID
 
 <!---->
 
-- Throws **[Error][2801]** If deletion fails
+- Throws **[Error][2803]** If deletion fails
 
-Returns **[boolean][2800]** True if deleted, false otherwise
+Returns **[boolean][2802]** True if deleted, false otherwise
 
 ## moveMessage
 
@@ -8337,8 +8339,8 @@ Move a message up its chat, or down it. See the store's `moveMessage`.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
-- `by` **[number][2795]** How many places up; negative for down
+- `messageId` **[string][2796]**&#x20;
+- `by` **[number][2797]** How many places up; negative for down
 
 Returns **Message**&#x20;
 
@@ -8348,10 +8350,10 @@ Truncate messages for a chat from a given index
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
-- `fromIndex` **[number][2795]** Index to start deletion from
+- `chatId` **[string][2796]** Chat ID
+- `fromIndex` **[number][2797]** Index to start deletion from
 
-Returns **[number][2795]** Number of messages deleted
+Returns **[number][2797]** Number of messages deleted
 
 ## getMessagesForChat
 
@@ -8359,7 +8361,7 @@ Get all messages for a chat as a reactive computed ref
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 
 ## getMessageById
 
@@ -8367,7 +8369,7 @@ Get a message by its ID as a reactive computed ref
 
 ### Parameters
 
-- `messageId` **[string][2794]** Message ID
+- `messageId` **[string][2796]** Message ID
 
 ## getDraftMessage
 
@@ -8375,9 +8377,9 @@ Get draft message content for a chat
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 
-Returns **[string][2794]** Draft message content (empty string if no draft)
+Returns **[string][2796]** Draft message content (empty string if no draft)
 
 ## setDraftMessage
 
@@ -8385,8 +8387,8 @@ Set draft message content for a chat
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
-- `content` **[string][2794]** Draft message content
+- `chatId` **[string][2796]** Chat ID
+- `content` **[string][2796]** Draft message content
 
 Returns **void**&#x20;
 
@@ -8396,7 +8398,7 @@ Clear draft message for a chat
 
 ### Parameters
 
-- `chatId` **[string][2794]** Chat ID
+- `chatId` **[string][2796]** Chat ID
 
 Returns **void**&#x20;
 
@@ -8420,9 +8422,9 @@ every other character in the project.
 ### Parameters
 
 - `source` **Chat** Whose settings to carry over
-- `messages` **[Array][2796]\<Message>** In order; each is duplicated under the new chat
-- `title` **[string][2794]**&#x20;
-- `$3` **[Object][2797]** (optional, default `{}`)
+- `messages` **[Array][2798]\<Message>** In order; each is duplicated under the new chat
+- `title` **[string][2796]**&#x20;
+- `$3` **[Object][2799]** (optional, default `{}`)
   - `$3.now` (optional, default `false`)
   - `$3.named` (optional, default `true`)
 
@@ -8438,8 +8440,8 @@ it stay on the side, as in any fork. See ai/asides.js.
 
 ### Parameters
 
-- `chatId` **[string][2794]** Original chat ID
-- `messageId` **[string][2794]** Last message ID to include in the fork
+- `chatId` **[string][2796]** Original chat ID
+- `messageId` **[string][2796]** Last message ID to include in the fork
 
 <!---->
 
@@ -8454,8 +8456,8 @@ from the model, as a fork waits for one.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
 
 ## importChat
 
@@ -8473,7 +8475,7 @@ on that.
 ### Parameters
 
 - `chat` **Chat** As it was exported
-- `messages` **[Array][2796]\<Message>** Its messages, in order
+- `messages` **[Array][2798]\<Message>** Its messages, in order
 - `prompt` **AIPrompt?** The prompt it ran on, if the file carried one
 
 Returns **Chat** The chat as it now exists here
@@ -8499,7 +8501,7 @@ nothing showing them has to know.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 - `chatId` &#x20;
 
 ## update
@@ -8524,7 +8526,7 @@ profile's, the chat reads the profile's again.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## setNote
 
@@ -8535,7 +8537,7 @@ row.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## preset
 
@@ -8562,7 +8564,7 @@ Drive says it is.
 
 ### Parameters
 
-- `options` **[Object][2797]?** (optional, default `{}`)
+- `options` **[Object][2799]?** (optional, default `{}`)
   - `options.signal` **AbortSignal?** Stops the wait, and closes the popup
 
 ## choose
@@ -8581,7 +8583,7 @@ Use this service, or none; checked, unless it was just now.
 ### Parameters
 
 - `id` **(WebServiceId | null)**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.checked` (optional, default `false`)
 
 ## setModel
@@ -8591,8 +8593,8 @@ kept among the models the writer chose lately, for the model menu.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
-- `model` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
+- `model` **[string][2796]**&#x20;
 
 ## reasoningEffort
 
@@ -8606,7 +8608,7 @@ Have the model think this hard in this chat, and in the profile's next.
 
 ### Parameters
 
-- `effort` **[string][2794]**&#x20;
+- `effort` **[string][2796]**&#x20;
 
 ## setToolGroups
 
@@ -8616,8 +8618,8 @@ whole list, so what another chat on it switched since stays.
 
 ### Parameters
 
-- `groups` **[Array][2796]<[string][2794]>**&#x20;
-- `on` **[boolean][2800]**&#x20;
+- `groups` **[Array][2798]<[string][2796]>**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## setTool
 
@@ -8627,8 +8629,8 @@ as a group is. Every other tool is switched for the whole app
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
-- `on` **[boolean][2800]**&#x20;
+- `name` **[string][2796]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## setDocumentRow
 
@@ -8638,7 +8640,7 @@ commenting, on or off in this chat and in its profile's next chats.
 ### Parameters
 
 - `row` **(`"read"` | `"edit"` | `"comment"`)**&#x20;
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## editing
 
@@ -8664,7 +8666,7 @@ back on: each group and tool comes back as it was switched.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## isRoleplay
 
@@ -8677,25 +8679,25 @@ still fills its names in, and they stay where they can be changed.
 
 ### Parameters
 
-- `text` **[string][2794]** What `{{user}}` becomes
+- `text` **[string][2796]** What `{{user}}` becomes
 
 ## setCharacterName
 
 ### Parameters
 
-- `text` **[string][2794]** What `{{char}}` becomes
+- `text` **[string][2796]** What `{{char}}` becomes
 
 ## setRoleplayPrompt
 
 ### Parameters
 
-- `text` **[string][2794]** Sent after the system prompt
+- `text` **[string][2796]** Sent after the system prompt
 
 ## setPostHistory
 
 ### Parameters
 
-- `text` **[string][2794]** Sent after the author's note
+- `text` **[string][2796]** Sent after the author's note
 
 ## skillPromptOf
 
@@ -8706,7 +8708,7 @@ that until it is changed here. See `skillPrompt`.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## shippedSkillPrompt
 
@@ -8716,7 +8718,7 @@ Compact, and the skill's own otherwise.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## setSkillPrompt
 
@@ -8728,8 +8730,8 @@ own, from before, gives way.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `text` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## skills
 
@@ -8743,13 +8745,13 @@ Put a skill back on the wording it had before the profile reworded it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## isSkillReworded
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## promptUnsaved
 
@@ -8772,7 +8774,7 @@ reason to reach for one is a variation on what is already there.
 
 ### Parameters
 
-- `name` **[string][2794]?** (optional, default `''`)
+- `name` **[string][2796]?** (optional, default `''`)
 
 ## writeToProfile
 
@@ -8810,10 +8812,10 @@ Save text to the library under a new name.
 
 ### Parameters
 
-- `name` **[string][2794]** Display name
-- `content` **[string][2794]** Prompt text
+- `name` **[string][2796]** Display name
+- `content` **[string][2796]** Prompt text
 
-Returns **[PromptEntry][2382]** The saved prompt
+Returns **[PromptEntry][2384]** The saved prompt
 
 ## saveNote
 
@@ -8831,7 +8833,7 @@ settings nobody could trust.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## deleteProfile
 
@@ -8841,15 +8843,15 @@ next turn, since a profile that is gone reads as the default.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## deleteProfile
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## composables/useChatTabs
 
@@ -8885,7 +8887,7 @@ the watch that clears what is read outlives the view that first asked.
 
 ## ChatTabsApi
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## stopListening
 
@@ -8903,7 +8905,7 @@ A project's chat tabs: the one instance for it.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 Returns **[ChatTabsApi][1034]**&#x20;
 
@@ -8911,13 +8913,13 @@ Returns **[ChatTabsApi][1034]**&#x20;
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 Returns **[ChatTabsApi][1034]**&#x20;
 
 ## view
 
-Returns **(Record<[string][2794], any> | [undefined][2802])**&#x20;
+Returns **(Record<[string][2796], any> | [undefined][2804])**&#x20;
 
 ## canShow
 
@@ -8927,7 +8929,7 @@ project, and until the terminals there are are known is taken as stored.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## canShow
 
@@ -8936,9 +8938,9 @@ or a file, or the text of a chat or a skill still there.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## stored
 
@@ -8953,10 +8955,10 @@ settled for a structured one, so that it reads the same when opened.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `content` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `content` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## tabs
 
@@ -8982,7 +8984,7 @@ it, and there is nothing of it to open again.
 ### Parameters
 
 - `from` **Tabs**&#x20;
-- `ids` **[Array][2796]<[string][2794]>**&#x20;
+- `ids` **[Array][2798]<[string][2796]>**&#x20;
 
 ## close
 
@@ -8996,7 +8998,7 @@ Close a document, writing it out, and forget its entry.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## close
 
@@ -9004,7 +9006,7 @@ End a terminal, and what runs in it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## move
 
@@ -9028,10 +9030,10 @@ or once among repeats by the words that were around them.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether it found its passage; it stays resolved otherwise
+Returns **[boolean][2802]** Whether it found its passage; it stays resolved otherwise
 
 ## closeOthers
 
@@ -9055,13 +9057,13 @@ writer's next keystroke belongs in the document.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## focus
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## unreadIds
 
@@ -9142,48 +9144,48 @@ Design: `.llm/sync_design.md`.
 
 ## AFTER_WRITE_MS
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## AFTER_WRITE_MS
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## AFTER_WRITE_MS
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## AFTER_WRITE_MS
 
 How long after a write a round runs, so typing goes as one.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## SignedIn
 
 The account this device is signed in to, as kept.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `id` **`"account"`**&#x20;
-- `server` **[string][2794]**&#x20;
-- `name` **[string][2794]**&#x20;
-- `token` **[string][2794]**&#x20;
+- `server` **[string][2796]**&#x20;
+- `name` **[string][2796]**&#x20;
+- `token` **[string][2796]**&#x20;
 - `keys` **AccountKeys**&#x20;
-- `accountId` **[number][2795]?** The account's id on the server, once it has said
+- `accountId` **[number][2797]?** The account's id on the server, once it has said
 
 ## EVERY_MS
 
 How often a round runs with nothing else to start one.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## MOST_WAIT_MS
 
 How long to wait before listening again once the stream breaks, at most.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## DIAGNOSTICS_EVERY_MS
 
@@ -9193,13 +9195,13 @@ How often diagnostics go to the server while the app is open.
 
 Where this device keeps whether it sends them.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## TURNED_OFF
 
 What an account turned off on the server is told here.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## account
 
@@ -9226,31 +9228,31 @@ Whether this device sends the server its diagnostics.
 
 ## get
 
-Type: [boolean][2800]
+Type: [boolean][2802]
 
 ## get
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([Document][2808] | null)**&#x20;
-
-## get
-
-Type: [string][2794]
+Returns **([Document][2810] | null)**&#x20;
 
 ## get
 
-Type: [ModelList][2041]
+Type: [string][2796]
 
 ## get
 
-Type: [NarrationApi][2064]
+Type: [ModelList][2043]
 
 ## get
 
-Type: [ArrayBuffer][2804]
+Type: [NarrationApi][2066]
+
+## get
+
+Type: [ArrayBuffer][2806]
 
 ## people
 
@@ -9281,11 +9283,11 @@ The server, as this device is signed in to it. @type {ReturnType<typeof createAp
 
 ## api
 
-Type: [NarrationApi][2064]
+Type: [NarrationApi][2066]
 
 ## api
 
-Type: [TerminalsApi][2575]
+Type: [TerminalsApi][2577]
 
 ## leading
 
@@ -9299,7 +9301,7 @@ What to undo on signing out. @type {Array<() => void>}
 
 ## starting
 
-Type: ([Promise][2799]\<void> | null)
+Type: ([Promise][2801]\<void> | null)
 
 ## waitsForUpdate
 
@@ -9336,7 +9338,7 @@ Type: (MoveProgress | null)
 
 ## state
 
-Type: {open: [boolean][2800]}
+Type: {open: [boolean][2802]}
 
 ### moving
 
@@ -9374,9 +9376,9 @@ A row from an older schema, moved forward with the backup's transforms.
 
 ### Parameters
 
-- `table` **[string][2794]**&#x20;
+- `table` **[string][2796]**&#x20;
 - `row` **any**&#x20;
-- `from` **[number][2795]**&#x20;
+- `from` **[number][2797]**&#x20;
 
 ## round
 
@@ -9414,11 +9416,11 @@ Keep the account's id with it, for the comments written here to say who wrote th
 
 ### Parameters
 
-- `id` **[number][2795]**&#x20;
+- `id` **[number][2797]**&#x20;
 
 ## signedIn
 
-Type: ([SignedIn][1084] | [undefined][2802])
+Type: ([SignedIn][1084] | [undefined][2804])
 
 ## signedIn
 
@@ -9426,7 +9428,7 @@ The server, as this device is signed in to it.
 
 ## signedIn
 
-Type: ([SignedIn][1084] | [undefined][2802])
+Type: ([SignedIn][1084] | [undefined][2804])
 
 ## sendDiagnostics
 
@@ -9438,7 +9440,7 @@ Send diagnostics from this device, or not.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## signedOutElsewhere
 
@@ -9450,7 +9452,7 @@ Run a round in a while, unless one is due sooner.
 
 ### Parameters
 
-- `ms` **[number][2795]**&#x20;
+- `ms` **[number][2797]**&#x20;
 
 ## watchSettings
 
@@ -9516,7 +9518,7 @@ its place. For when the writer types in it or double-clicks it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## keep
 
@@ -9525,9 +9527,9 @@ kept is still heard: it is only made again next time.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `signature` **[string][2794]**&#x20;
-- `clip` **[ArrayBuffer][2804]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `signature` **[string][2796]**&#x20;
+- `clip` **[ArrayBuffer][2806]**&#x20;
 
 ## enqueue
 
@@ -9539,13 +9541,13 @@ Make an account on a server, and sync this device to it.
 
 ### Parameters
 
-- `details` **{server: [string][2794], name: [string][2794], passphrase: [string][2794], code: [string][2794]}**&#x20;
+- `details` **{server: [string][2796], name: [string][2796], passphrase: [string][2796], code: [string][2796]}**&#x20;
   - `details.server` &#x20;
   - `details.name` &#x20;
   - `details.passphrase` &#x20;
   - `details.code` &#x20;
 
-Returns **[Promise][2799]<[string][2794]>** The account's recovery code, to show once
+Returns **[Promise][2801]<[string][2796]>** The account's recovery code, to show once
 
 ## signIn
 
@@ -9553,7 +9555,7 @@ Sign this device in to an account, and sync it.
 
 ### Parameters
 
-- `details` **{server: [string][2794], name: [string][2794], passphrase: [string][2794]}**&#x20;
+- `details` **{server: [string][2796], name: [string][2796], passphrase: [string][2796]}**&#x20;
   - `details.server` &#x20;
   - `details.name` &#x20;
   - `details.passphrase` &#x20;
@@ -9567,9 +9569,9 @@ in the system browser, with the window waiting for it to come back.
 
 ### Parameters
 
-- `url` **[string][2794]**&#x20;
+- `url` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<({signedIn: `true`} | {error: [string][2794]})>**&#x20;
+Returns **[Promise][2801]<({signedIn: `true`} | {error: [string][2796]})>**&#x20;
 
 ## recover
 
@@ -9577,13 +9579,13 @@ Sign this device in with a recovery code, setting a new passphrase, and sync it.
 
 ### Parameters
 
-- `details` **{server: [string][2794], name: [string][2794], code: [string][2794], passphrase: [string][2794]}**&#x20;
+- `details` **{server: [string][2796], name: [string][2796], code: [string][2796], passphrase: [string][2796]}**&#x20;
   - `details.server` &#x20;
   - `details.name` &#x20;
   - `details.code` &#x20;
   - `details.passphrase` &#x20;
 
-Returns **[Promise][2799]<[string][2794]>** The new recovery code, to show once
+Returns **[Promise][2801]<[string][2796]>** The new recovery code, to show once
 
 ## syncNow
 
@@ -9597,11 +9599,11 @@ server, and the other devices take it as a project deleted.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 <!---->
 
-- Throws **[Error][2801]** When some of its files are on the server alone and can't
+- Throws **[Error][2803]** When some of its files are on the server alone and can't
   be fetched now
 
 ## syncProjectAgain
@@ -9610,7 +9612,7 @@ Sync a project kept on this device again: it goes up whole.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## running
 
@@ -9632,8 +9634,8 @@ to it, under its title as it is now.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `code` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `code` **[string][2796]**&#x20;
 
 ## accept
 
@@ -9641,14 +9643,14 @@ Accept an invitation: the project comes in as one shared did.
 
 ### Parameters
 
-- `collection` **[string][2794]**&#x20;
+- `collection` **[string][2796]**&#x20;
 
 ## accept
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## reject
 
@@ -9656,14 +9658,14 @@ Reject an invitation.
 
 ### Parameters
 
-- `collection` **[string][2794]**&#x20;
+- `collection` **[string][2796]**&#x20;
 
 ## reject
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## reject
 
@@ -9673,7 +9675,7 @@ Unblock an account.
 
 ### Parameters
 
-- `accountId` **[number][2795]**&#x20;
+- `accountId` **[number][2797]**&#x20;
 
 ## addPerson
 
@@ -9681,9 +9683,9 @@ Keep the account a friend code is of among this account's people.
 
 ### Parameters
 
-- `code` **[string][2794]**&#x20;
+- `code` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<Person>**&#x20;
+Returns **[Promise][2801]\<Person>**&#x20;
 
 ## forgetPerson
 
@@ -9691,7 +9693,7 @@ Let go of someone among this account's people.
 
 ### Parameters
 
-- `accountId` **[number][2795]**&#x20;
+- `accountId` **[number][2797]**&#x20;
 
 ## setSelective
 
@@ -9699,8 +9701,8 @@ Share a project with only some of its documents, or with all of them again.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `selective` **[boolean][2800]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `selective` **[boolean][2802]**&#x20;
 
 ## removeMember
 
@@ -9708,8 +9710,8 @@ Take someone out of a project shared.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `accountId` **[number][2795]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `accountId` **[number][2797]**&#x20;
 
 ## putOffUpdate
 
@@ -9725,9 +9727,9 @@ Make a new recovery code, in place of the one there was.
 
 ### Parameters
 
-- `passphrase` **[string][2794]**&#x20;
+- `passphrase` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[string][2794]>** The code, to show once
+Returns **[Promise][2801]<[string][2796]>** The code, to show once
 
 ## changePassphrase
 
@@ -9735,8 +9737,8 @@ Change the account's passphrase.
 
 ### Parameters
 
-- `current` **[string][2794]**&#x20;
-- `next` **[string][2794]**&#x20;
+- `current` **[string][2796]**&#x20;
+- `next` **[string][2796]**&#x20;
 
 ## hasRecovery
 
@@ -9752,7 +9754,7 @@ Sign another device out of the account.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## signOut
 
@@ -9766,7 +9768,7 @@ registered as.
 
 ### Parameters
 
-- `url` **[string][2794]**&#x20;
+- `url` **[string][2796]**&#x20;
 
 ## useCloudSync
 
@@ -9793,10 +9795,10 @@ while the focus stays in the field.
 
 ### Parameters
 
-- `listId` **[string][2794]** The menu's id
-- `name` **[string][2794]** The command's
+- `listId` **[string][2796]** The menu's id
+- `name` **[string][2796]** The command's
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## useCommandMenu
 
@@ -9835,7 +9837,7 @@ Where the caret is, or null while the field is not focused or holds a selection.
 
 ##
 
-Type: ([number][2795] | null)
+Type: ([number][2797] | null)
 
 ## shut
 
@@ -9864,8 +9866,8 @@ turn is gone.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `el` **([Element][2803] | null)**&#x20;
+- `id` **[string][2796]**&#x20;
+- `el` **([Element][2805] | null)**&#x20;
 
 ## pick
 
@@ -9873,7 +9875,7 @@ Finish the name with this entry, and put the caret after it.
 
 ### Parameters
 
-- `index` **[number][2795]** Which of the entries
+- `index` **[number][2797]** Which of the entries
 
 ## pick
 
@@ -9882,7 +9884,7 @@ caret after it.
 
 ### Parameters
 
-- `index` **[number][2795]** Which of the entries
+- `index` **[number][2797]** Which of the entries
 
 ## pick
 
@@ -9891,22 +9893,22 @@ in a new window (a new tab in a browser).
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `event` **[Event][2811]?** The click or key that picked it
+- `storyId` **[string][2796]**&#x20;
+- `event` **[Event][2813]?** The click or key that picked it
 
-Returns **[Promise][2799]\<void>**&#x20;
-
-## onKeydown
-
-### Parameters
-
-- `event` **[KeyboardEvent][2812]**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## onKeydown
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
+
+## onKeydown
+
+### Parameters
+
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## spot
 
@@ -9948,7 +9950,7 @@ a comment in the text makes it current too, and the list shows which.
 The comment gone to last. `seq` counts the goings, so going to the same
 comment again is asked again: the writer has scrolled away since.
 
-Type: {documentId: [string][2794], id: [string][2794], seq: [number][2795]}
+Type: {documentId: [string][2796], id: [string][2796], seq: [number][2797]}
 
 ## takenUp
 
@@ -9969,8 +9971,8 @@ scrolls to and marks.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## takeUpComment
 
@@ -9982,7 +9984,7 @@ finds it taken, and stays where the writer left it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 Returns **([CurrentComment][1254] | null)**&#x20;
 
@@ -9993,7 +9995,7 @@ text. Only that document's: another's stays current.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## CommentDraft
 
@@ -10002,7 +10004,7 @@ document open in the editor: which document, and the words, for the list
 to show. Where the passage is stays in the editor's state, which follows
 the text (see `editor/commentDraft.js`). One at a time, app-wide.
 
-Type: {documentId: [string][2794], passage: [string][2794]}
+Type: {documentId: [string][2796], passage: [string][2796]}
 
 ## draft
 
@@ -10017,8 +10019,8 @@ has put the range in its state.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `passage` **[string][2794]** The words, as they read
+- `documentId` **[string][2796]**&#x20;
+- `passage` **[string][2796]** The words, as they read
 
 ## dropDraft
 
@@ -10041,8 +10043,8 @@ to take the focus.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## Done
 
@@ -10051,11 +10053,11 @@ Comments tab to take back and Shift-Mod-Z to do again: there the focus is
 not in the text, whose own undo would take it back. Each is taken back
 only while what it changed is as it left it.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `storyId` **[string][2794]** The project it was done in
+- `storyId` **[string][2796]** The project it was done in
 
 ## done
 
@@ -10065,7 +10067,7 @@ What has been done, the last last. @type {Done\[]}
 
 ### Parameters
 
-- `outcome` **({signedIn: `true`} | {error: [string][2794]})**&#x20;
+- `outcome` **({signedIn: `true`} | {error: [string][2796]})**&#x20;
 
 ## done
 
@@ -10094,12 +10096,12 @@ the last taken back. One that no longer can be is forgotten.
 
 ### Parameters
 
-- `from` **[Array][2796]<[Done][1274]>**&#x20;
-- `to` **[Array][2796]<[Done][1274]>**&#x20;
+- `from` **[Array][2798]<[Done][1274]>**&#x20;
+- `to` **[Array][2798]<[Done][1274]>**&#x20;
 - `how` **(`"undo"` | `"redo"`)**&#x20;
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether anything was
+Returns **[boolean][2802]** Whether anything was
 
 ## forgetDone
 
@@ -10119,11 +10121,11 @@ after them all.
 
 ## fromDocs
 
-Type: [WeakMap][2813]<[Node][2814], [Array][2796]\<PlacedEntry>>
+Type: [WeakMap][2815]<[Node][2816], [Array][2798]\<PlacedEntry>>
 
 ## fromText
 
-Type: [Map][2798]<[string][2794], {content: [string][2794], entries: [Array][2796]\<PlacedEntry>}>
+Type: [Map][2800]<[string][2796], {content: [string][2796], entries: [Array][2798]\<PlacedEntry>}>
 
 ## placedIn
 
@@ -10132,19 +10134,19 @@ start.
 
 ### Parameters
 
-- `doc` **[Node][2814]**&#x20;
+- `doc` **[Node][2816]**&#x20;
 
-Returns **[Array][2796]\<PlacedEntry>**&#x20;
+Returns **[Array][2798]\<PlacedEntry>**&#x20;
 
 ## starts
 
-Type: [Map][2798]<[string][2794], [number][2795]>
+Type: [Map][2800]<[string][2796], [number][2797]>
 
 ## ofDoc
 
 ### Parameters
 
-- `doc` **[Node][2814]**&#x20;
+- `doc` **[Node][2816]**&#x20;
 
 ## ofText
 
@@ -10153,22 +10155,22 @@ tells their marks; without, its comments are found in the text.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `content` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `content` **[string][2796]**&#x20;
 
 ## ListedComment
 
 A comment as the list shows it: its passage, its thread, and how it stands.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
-- `passage` **[string][2794]** As it reads now, or as it last read
+- `id` **[string][2796]**&#x20;
+- `passage` **[string][2796]** As it reads now, or as it last read
 - `thread` **CommentThread**&#x20;
 - `state` **(`"open"` | `"stale"` | `"resolved"`)**&#x20;
-- `change` **{out: [string][2794], in: [string][2794]}?** A suggestion's: what it
+- `change` **{out: [string][2796], in: [string][2796]}?** A suggestion's: what it
   takes out and puts in, as it reads now, or as it last read
 
 ## CommentGroup
@@ -10176,23 +10178,23 @@ Type: [Object][2797]
 One document's comments, for the list: those on its text in the order the
 text has them, then the stale ones, then the resolved ones.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `documentId` **[string][2794]**&#x20;
-- `path` **[string][2794]**&#x20;
-- `comments` **[Array][2796]<[ListedComment][1298]>** The open ones, on the text
-- `stale` **[Array][2796]<[ListedComment][1298]>** Open, with their passages gone
-- `resolved` **[Array][2796]<[ListedComment][1298]>**&#x20;
-- `draftAt` **([number][2795] | null)** Where among `comments` a new comment being
+- `documentId` **[string][2796]**&#x20;
+- `path` **[string][2796]**&#x20;
+- `comments` **[Array][2798]<[ListedComment][1298]>** The open ones, on the text
+- `stale` **[Array][2798]<[ListedComment][1298]>** Open, with their passages gone
+- `resolved` **[Array][2798]<[ListedComment][1298]>**&#x20;
+- `draftAt` **([number][2797] | null)** Where among `comments` a new comment being
   written on this document goes, by where its passage is; null for none
 
 ## useComments
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## textIds
 
@@ -10200,15 +10202,15 @@ The text documents, in the outline's order. A repository is code, and holds none
 
 ## ids
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## ids
 
-Type: [WeakMap][2813]<[Element][2803], [string][2794]>
+Type: [WeakMap][2815]<[Element][2805], [string][2796]>
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## placesOf
 
@@ -10218,9 +10220,9 @@ one, or the store's.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]\<PlacedEntry>**&#x20;
+Returns **[Array][2798]\<PlacedEntry>**&#x20;
 
 ## groupOf
 
@@ -10229,7 +10231,7 @@ not a comment: pasted from elsewhere, or typed.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 Returns **([CommentGroup][1300] | null)** Null for a document with none
 
@@ -10248,10 +10250,10 @@ of the text: after those whose passages start before its passage does.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `placed` **[Array][2796]\<PlacedEntry>** The open comments and suggestions, in the text's order
+- `documentId` **[string][2796]**&#x20;
+- `placed` **[Array][2798]\<PlacedEntry>** The open comments and suggestions, in the text's order
 
-Returns **[number][2795]**&#x20;
+Returns **[number][2797]**&#x20;
 
 ## lastChange
 
@@ -10268,7 +10270,7 @@ is keeping it, as writing in it is.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `tr` **Transaction**&#x20;
 
 ## threadsNow
@@ -10277,9 +10279,9 @@ A document's threads as they are, a copy of its own to be put back.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **Record<[string][2794], CommentThread>**&#x20;
+Returns **Record<[string][2796], CommentThread>**&#x20;
 
 ## Taken
 
@@ -10287,16 +10289,16 @@ What doing something changed, to take it back: the threads it changed,
 as they were and as it left them, and the text, in an editor document
 the change it made there, and in another what it said before and after.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `threads` **Record<[string][2794], CommentThread>**&#x20;
-- `after` **Record<[string][2794], CommentThread>**&#x20;
-- `ids` **[Array][2796]<[string][2794]>** The threads it changed
+- `threads` **Record<[string][2796], CommentThread>**&#x20;
+- `after` **Record<[string][2796], CommentThread>**&#x20;
+- `ids` **[Array][2798]<[string][2796]>** The threads it changed
 - `tr` **(Transaction | null)**&#x20;
-- `depth` **[number][2795]** How many steps the editor's history had after it
-- `content` **({before: [string][2794], after: [string][2794]} | null)**&#x20;
+- `depth` **[number][2797]** How many steps the editor's history had after it
+- `content` **({before: [string][2796], after: [string][2796]} | null)**&#x20;
 
 ## noted
 
@@ -10310,10 +10312,10 @@ is as this left it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `act` &#x20;
 
-Returns **[boolean][2800]** Whether it did
+Returns **[boolean][2802]** Whether it did
 
 ## taken
 
@@ -10327,10 +10329,35 @@ The going a view has taken up: each is taken once.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `taken` **[Taken][1322]**&#x20;
 
-Returns **[boolean][2800]** Whether it could be taken back
+Returns **[boolean][2802]** Whether it could be taken back
+
+## marker
+
+How to put a thread's marker on its passage (`placeThread`), or null
+where that can't be done: the passage can't be told, or its words stand
+in something that reads no markup, a code block, a link's address or a
+formula, where the marker would be characters among them.
+
+In a document open in the editor the marker is a mark put on the
+passage where it stands, and nothing of the text is replaced, while the
+text is what its Markdown says, since the place is read from the
+Markdown. A space at a paragraph's edge, an empty paragraph, or two
+comments' marks in another order than the Markdown gives them make it
+otherwise, until the document is next opened: Reopen then puts the text
+with its marker in place of what changed, as it always has, and a
+comment an undo puts back (`ownPlace`) is not placed. Either way
+outside the undo history, as a new comment's marker is: undone, its
+thread would be left open with nothing to be on.
+
+### Parameters
+
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `thread` **CommentThread**&#x20;
+- `ownPlace` **[boolean][2802]?** Only where it was (`placeThread`) (optional, default `false`)
 
 ## addDraft
 
@@ -10341,9 +10368,9 @@ nothing to be on. The comment is current once made.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)** Its id; null when there was nothing to make it on
+Returns **([string][2796] | null)** Its id; null when there was nothing to make it on
 
 ## cancelDraft
 
@@ -10355,8 +10382,8 @@ A comment's thread, as the row has it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 Returns **(CommentThread | null)**&#x20;
 
@@ -10366,8 +10393,8 @@ Put one thread in place of the one there, or take it away.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `thread` **(CommentThread | null)**&#x20;
 
 ## reply
@@ -10376,9 +10403,9 @@ The writer's answer, after what has been said.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `text` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## editPost
 
@@ -10388,10 +10415,10 @@ leaves the thread as the writer has it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `index` **[number][2795]** Which post
-- `text` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `index` **[number][2797]** Which post
+- `text` **[string][2796]**&#x20;
 
 ## resolve
 
@@ -10402,8 +10429,8 @@ are, and undoing it there opens the comment again.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## resolve
 
@@ -10411,9 +10438,9 @@ are, and undoing it there opens the comment again.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `undoable` **[boolean][2800]?** Whether undoing in the editor puts it back (optional, default `true`)
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `undoable` **[boolean][2802]?** Whether undoing in the editor puts it back (optional, default `true`)
 
 ## stateOf
 
@@ -10423,9 +10450,9 @@ How a connection answered last, or null where nothing has asked it yet.
 
 ### Parameters
 
-- `providerId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `providerId` **([string][2796] | null | [undefined][2804])**&#x20;
 
-Returns **([ConnectionState][1401] | null)**&#x20;
+Returns **([ConnectionState][1403] | null)**&#x20;
 
 ## stateOf
 
@@ -10433,7 +10460,7 @@ A structured document's state; null for a plain one, or one not open.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 Returns **(EditorState | null)**&#x20;
 
@@ -10441,10 +10468,10 @@ Returns **(EditorState | null)**&#x20;
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether there was a comment to delete
+Returns **[boolean][2802]** Whether there was a comment to delete
 
 ## settle
 
@@ -10457,17 +10484,17 @@ open again with its marks.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `accepted` **[boolean][2800]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `accepted` **[boolean][2802]**&#x20;
 
-Returns **[boolean][2800]** Whether it was there to settle
+Returns **[boolean][2802]** Whether it was there to settle
 
 ## settle
 
 ### Parameters
 
-- `entries` **[Array][2796]\<IntersectionObserverEntry>**&#x20;
+- `entries` **[Array][2798]\<IntersectionObserverEntry>**&#x20;
 
 ## deletePost
 
@@ -10477,9 +10504,9 @@ the change is what it says.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 
 ## undo
 
@@ -10502,23 +10529,23 @@ One state for the app: wherever it is read, it is the same list.
 
 ## SERVER_NAME
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## SERVER_NAME
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## SERVER_NAME
 
 What an app's client calls the server it adds.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## NEW_NAME
 
 What a new connection is called until the writer names it: the app most are for.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## nextAppName
 
@@ -10527,9 +10554,9 @@ The name a new connection starts under: one no other has, numbered from
 
 ### Parameters
 
-- `connections` **[Array][2796]<{name: [string][2794]}>** Those there are
+- `connections` **[Array][2798]<{name: [string][2796]}>** Those there are
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## appAddress
 
@@ -10537,9 +10564,9 @@ Where an app reaches inksprite, on this computer.
 
 ### Parameters
 
-- `port` **[number][2795]**&#x20;
+- `port` **[number][2797]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## claudeCodeCommand
 
@@ -10547,10 +10574,10 @@ The command that adds a connection to Claude Code, to paste in a terminal.
 
 ### Parameters
 
-- `port` **[number][2795]**&#x20;
-- `token` **[string][2794]**&#x20;
+- `port` **[number][2797]**&#x20;
+- `token` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## useConnectedApps
 
@@ -10568,14 +10595,14 @@ Ask the provider what it serves, and keep the answer for every picker.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 - `kind` **ProviderKind?** (optional, default `'chat'`)
 
 <!---->
 
-- Throws **[Error][2801]** When the provider cannot be reached or refuses
+- Throws **[Error][2803]** When the provider cannot be reached or refuses
 
-Returns **[Promise][2799]<[Array][2796]\<AIModel>>**&#x20;
+Returns **[Promise][2801]<[Array][2798]\<AIModel>>**&#x20;
 
 ## load
 
@@ -10584,7 +10611,7 @@ models first, then, for a model it says no voices of, the server. A
 server that cannot be reached offers nothing; the writer can still type
 a voice.
 
-Returns **[Promise][2799]<[Array][2796]<[string][2794]>>**&#x20;
+Returns **[Promise][2801]<[Array][2798]<[string][2796]>>**&#x20;
 
 ## place
 
@@ -10600,16 +10627,16 @@ Make a connection for an app, with no project ticked yet.
 
 ### Parameters
 
-- `name` **[string][2794]** `nextAppName` gives one to start under
+- `name` **[string][2796]** `nextAppName` gives one to start under
 
-Returns **[Promise][2799]\<AppConnection>**&#x20;
+Returns **[Promise][2801]\<AppConnection>**&#x20;
 
 ## rename
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `name` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `name` **[string][2796]**&#x20;
 
 ## rename
 
@@ -10620,10 +10647,10 @@ folder renamed, are written again to its new name.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether it was renamed
+Returns **[boolean][2802]** Whether it was renamed
 
 ## rename
 
@@ -10631,10 +10658,10 @@ Rename a document, as `useDocuments.rename` does, and keep the step.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether it was renamed
+Returns **[boolean][2802]** Whether it was renamed
 
 ## setProject
 
@@ -10642,9 +10669,9 @@ Tick a project for a connection, or untick it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `storyId` **[string][2794]**&#x20;
-- `ticked` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `ticked` **[boolean][2802]**&#x20;
 
 ## setReadOnly
 
@@ -10652,8 +10679,8 @@ Say whether a connection only reads, or writes as well.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `readOnly` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `readOnly` **[boolean][2802]**&#x20;
 
 ## setPort
 
@@ -10661,7 +10688,7 @@ Have apps reach inksprite on another port, from now.
 
 ### Parameters
 
-- `port` **[number][2795]**&#x20;
+- `port` **[number][2797]**&#x20;
 
 ## setEnabled
 
@@ -10669,7 +10696,7 @@ Let apps in, or none.
 
 ### Parameters
 
-- `enabled` **[boolean][2800]**&#x20;
+- `enabled` **[boolean][2802]**&#x20;
 
 ## composables/useConnections
 
@@ -10711,23 +10738,23 @@ Type: (`"connected"` | `"key"` | `"unreachable"`)
 
 What came of checking a connection.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `state` **([ConnectionState][1401] | null)** Null when it answered with
+- `state` **([ConnectionState][1403] | null)** Null when it answered with
   something else wrong, which says nothing of the connection
-- `message` **[string][2794]** What to tell the writer
-- `freeTier` **[boolean][2800]?** OpenRouter: an account that has never
+- `message` **[string][2796]** What to tell the writer
+- `freeTier` **[boolean][2802]?** OpenRouter: an account that has never
   bought credits
 
 ## states
 
-Type: Record<[string][2794], [ConnectionState][1401]>
+Type: Record<[string][2796], [ConnectionState][1403]>
 
 ## readStates
 
-Returns **Record<[string][2794], [ConnectionState][1401]>**&#x20;
+Returns **Record<[string][2796], [ConnectionState][1403]>**&#x20;
 
 ## hostOf
 
@@ -10735,9 +10762,9 @@ Where a server is, as the writer would say it: its host and port.
 
 ### Parameters
 
-- `endpoint` **([string][2794] | [undefined][2802])**&#x20;
+- `endpoint` **([string][2796] | [undefined][2804])**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## hostOf
 
@@ -10746,9 +10773,9 @@ The host an address on the web is on; for one with none, such as a
 
 ### Parameters
 
-- `src` **[string][2794]**&#x20;
+- `src` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## stateOfError
 
@@ -10759,20 +10786,20 @@ not there, or neither.
 
 - `error` **any**&#x20;
 
-Returns **([ConnectionState][1401] | null)**&#x20;
+Returns **([ConnectionState][1403] | null)**&#x20;
 
 ## FailureFix
 
 What a failed reply offers to fix: the connection's settings, credits, or
 another model.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `kind` **(`"connection"` | `"credits"` | `"model"`)**&#x20;
-- `providerId` **[string][2794]** The connection the reply went through
-- `url` **[string][2794]?** Where its account buys credits. A fix kept from
+- `providerId` **[string][2796]** The connection the reply went through
+- `url` **[string][2796]?** Where its account buys credits. A fix kept from
   before it said was OpenRouter's.
 
 ## nanoGptRefusal
@@ -10791,9 +10818,9 @@ model, or by the model's own providers, which the model's fix leads to.
 
 - `code` **unknown**&#x20;
 - `provider` **AIProvider**&#x20;
-- `model` **[string][2794]**&#x20;
+- `model` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## describeFailure
 
@@ -10816,8 +10843,8 @@ limited to, or a model that can't use tools, another model.
 ### Parameters
 
 - `error` **any**&#x20;
-- `provider` **(AIProvider | null | [undefined][2802])** What the reply went through
-- `model` **[string][2794]**&#x20;
+- `provider` **(AIProvider | null | [undefined][2804])** What the reply went through
+- `model` **[string][2796]**&#x20;
 
 ## stateMessage
 
@@ -10826,9 +10853,9 @@ What to tell the writer of a connection in a state.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `state` **[ConnectionState][1401]**&#x20;
+- `state` **[ConnectionState][1403]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## isSetUp
 
@@ -10838,9 +10865,9 @@ a preset on it that could run.
 
 ### Parameters
 
-- `provider` **(AIProvider | null | [undefined][2802])**&#x20;
+- `provider` **(AIProvider | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## connections
 
@@ -10871,7 +10898,7 @@ built-in one left from before, to fill in. Null where there is neither.
 
 ### Parameters
 
-- `kindId` **[string][2794]**&#x20;
+- `kindId` **[string][2796]**&#x20;
 
 Returns **(AIProvider | null)**&#x20;
 
@@ -10884,7 +10911,7 @@ What a new connection of a kind is called: the kind's name, numbered from
 
 - `kind` **ConnectionKind**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## addConnection
 
@@ -10894,7 +10921,7 @@ the writer's other devices find it there.
 
 ### Parameters
 
-- `kindId` **[string][2794]**&#x20;
+- `kindId` **[string][2796]**&#x20;
 - `fields` &#x20;
 
 Returns **AIProvider**&#x20;
@@ -10916,7 +10943,7 @@ writer is told it, or null.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## check
 
@@ -10926,9 +10953,9 @@ list their models to anyone, so a list says nothing of a key.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[CheckResult][1402]>**&#x20;
+Returns **[Promise][2801]<[CheckResult][1404]>**&#x20;
 
 ## check
 
@@ -10938,7 +10965,7 @@ search when the writer asked.
 ### Parameters
 
 - `id` **WebServiceId**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.search` (optional, default `false`)
 
 ## composables/useContents
@@ -10959,7 +10986,7 @@ document are different views, and the document's is made by the going.
 
 ## EntryAsked
 
-Type: {documentId: [string][2794], index: [number][2795], seq: [number][2795]}
+Type: {documentId: [string][2796], index: [number][2797], seq: [number][2797]}
 
 ## bookmarks
 
@@ -10979,8 +11006,8 @@ Keep a PDF's bookmarks, as its view read them from the file.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `found` **[Array][2796]<{title: [string][2794], level: [number][2795]}>** In the outline's order
+- `documentId` **[string][2796]**&#x20;
+- `found` **[Array][2798]<{title: [string][2796], level: [number][2797]}>** In the outline's order
 
 ## goToEntry
 
@@ -10989,8 +11016,8 @@ shows the writer there at once, since the view may not be made yet.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `index` **[number][2795]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `index` **[number][2797]**&#x20;
 
 ## takeEntry
 
@@ -10999,9 +11026,9 @@ yet. Asked by a view when the going changes and when it is made.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([number][2795] | null)** Its index
+Returns **([number][2797] | null)** Its index
 
 ## clearContents
 
@@ -11013,7 +11040,7 @@ The contents of a project's documents.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## parsed
 
@@ -11026,11 +11053,11 @@ be kept for as long as the outline was.
 
 ## listed
 
-Type: [Array][2796]\<ContentsEntry>
+Type: [Array][2798]\<ContentsEntry>
 
 ## listed
 
-Type: [Array][2796]<[Document][2808]>
+Type: [Array][2798]<[Document][2810]>
 
 ## listed
 
@@ -11048,9 +11075,9 @@ it was last saved.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]\<ContentsEntry>**&#x20;
+Returns **[Array][2798]\<ContentsEntry>**&#x20;
 
 ## headingsOf
 
@@ -11059,9 +11086,9 @@ it is open, or as it was last saved.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]<[string][2794]>**&#x20;
+Returns **[Array][2798]<[string][2796]>**&#x20;
 
 ## entriesOf
 
@@ -11072,9 +11099,9 @@ gone to would wait for them, and be gone to whenever they next showed.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]\<ContentsEntry>**&#x20;
+Returns **[Array][2798]\<ContentsEntry>**&#x20;
 
 ## placeOf
 
@@ -11082,9 +11109,9 @@ Which of a document's entries its view is in.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[number][2795]** Its index, or -1 for none
+Returns **[number][2797]** Its index, or -1 for none
 
 ## placeOf
 
@@ -11094,9 +11121,9 @@ there, under its own name.
 
 ### Parameters
 
-- `path` **[string][2794]**&#x20;
+- `path` **[string][2796]**&#x20;
 
-Returns **{parentId: [string][2794], title: [string][2794]}**&#x20;
+Returns **{parentId: [string][2796], title: [string][2796]}**&#x20;
 
 ## placeOf
 
@@ -11105,15 +11132,15 @@ its title.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## placeOf
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([Place][1378] | null)**&#x20;
+Returns **([Place][1380] | null)**&#x20;
 
 ## composables/useCopyLink
 
@@ -11129,7 +11156,7 @@ menu, the tab strip's, the editor's and its link popover all copy this way.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## tree
 
@@ -11146,11 +11173,11 @@ it, and a drag from the outline: its path as text, and a link.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `heading` **[string][2794]?** The heading's words (optional, default `''`)
-- `words` **[string][2794]?** The link's own; the document's name otherwise (optional, default `''`)
+- `documentId` **[string][2796]**&#x20;
+- `heading` **[string][2796]?** The heading's words (optional, default `''`)
+- `words` **[string][2796]?** The link's own; the document's name otherwise (optional, default `''`)
 
-Returns **({text: [string][2794], html: [string][2794]} | null)**&#x20;
+Returns **({text: [string][2796], html: [string][2796]} | null)**&#x20;
 
 ## copyLink
 
@@ -11158,9 +11185,9 @@ A link to a document, or to a heading in it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `heading` **[string][2794]?** (optional, default `''`)
-- `words` **[string][2794]?** (optional, default `''`)
+- `documentId` **[string][2796]**&#x20;
+- `heading` **[string][2796]?** (optional, default `''`)
+- `words` **[string][2796]?** (optional, default `''`)
 
 ## copyHref
 
@@ -11169,9 +11196,9 @@ with the link's words; any other as its address.
 
 ### Parameters
 
-- `href` **[string][2794]**&#x20;
-- `fromId` **[string][2794]** The document it is in
-- `words` **[string][2794]?** (optional, default `''`)
+- `href` **[string][2796]**&#x20;
+- `fromId` **[string][2796]** The document it is in
+- `words` **[string][2796]?** (optional, default `''`)
 
 ## escape
 
@@ -11179,9 +11206,9 @@ Text as it is safe in HTML.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## composables/useDocumentLinks
 
@@ -11198,7 +11225,7 @@ for how a link is written and read.
 
 ## SUGGESTIONS_MOST
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## SUGGESTIONS_MOST
 
@@ -11206,25 +11233,25 @@ How many a list of suggestions holds at most. It scrolls, so every match
 of a name is there to be reached: the eleventh greeting of a card as well
 as the first. A limit all the same, for a project holding a repository.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## LinkSuggestion
 
 A document, or a heading in one, that a link can be made to: what the
 link field and `[[` offer as the writer types.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `key` **[string][2794]**&#x20;
-- `title` **[string][2794]** The document's name, or the heading's words
-- `detail` **[string][2794]** Where it is: the folders above the document,
+- `key` **[string][2796]**&#x20;
+- `title` **[string][2796]** The document's name, or the heading's words
+- `detail` **[string][2796]** Where it is: the folders above the document,
   or the document the heading is in
-- `href` **[string][2794]** The link, from the document it goes in
-- `heading` **[boolean][2800]?**&#x20;
-- `folder` **[boolean][2800]?**&#x20;
-- `words` **[number][2795]?** How long the document is, where that is asked
+- `href` **[string][2796]** The link, from the document it goes in
+- `heading` **[boolean][2802]?**&#x20;
+- `folder` **[boolean][2802]?**&#x20;
+- `words` **[number][2797]?** How long the document is, where that is asked
 
 ## headingsRead
 
@@ -11234,7 +11261,7 @@ The documents' headings as last read, by document, with the text read.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## target
 
@@ -11242,16 +11269,16 @@ The document a link goes to, if it goes to one that is there.
 
 ### Parameters
 
-- `href` **[string][2794]**&#x20;
-- `fromId` **([string][2794] | null)?** The document the link is in
+- `href` **[string][2796]**&#x20;
+- `fromId` **([string][2796] | null)?** The document the link is in
 
-Returns **([Document][2808] | null)**&#x20;
+Returns **([Document][2810] | null)**&#x20;
 
 ## fragmentOf
 
 ### Parameters
 
-- `href` **[string][2794]** @returns {string} Its `#…`, or nothing
+- `href` **[string][2796]** @returns {string} Its `#…`, or nothing
 
 ## addressFor
 
@@ -11262,10 +11289,10 @@ anything else is a web or mail address.
 
 ### Parameters
 
-- `input` **[string][2794]**&#x20;
-- `fromId` **[string][2794]** The document the link goes in
+- `input` **[string][2796]**&#x20;
+- `fromId` **[string][2796]** The document the link goes in
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## copiedHref
 
@@ -11275,10 +11302,10 @@ and a document's own picture, which is found by its id, as it is.
 
 ### Parameters
 
-- `href` **[string][2794]**&#x20;
-- `fromId` **[string][2794]** The document it is copied from
+- `href` **[string][2796]**&#x20;
+- `fromId` **[string][2796]** The document it is copied from
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## pastedHref
 
@@ -11288,10 +11315,10 @@ names no document stays as it came, and still goes to it from the top.
 
 ### Parameters
 
-- `pasted` **[string][2794]**&#x20;
-- `toId` **[string][2794]** The document it is pasted into
+- `pasted` **[string][2796]**&#x20;
+- `toId` **[string][2796]** The document it is pasted into
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## onClick
 
@@ -11301,11 +11328,11 @@ leave the app.
 
 ### Parameters
 
-- `event` **[MouseEvent][2815]**&#x20;
+- `event` **[MouseEvent][2817]**&#x20;
 
 ## anchor
 
-Type: [HTMLElement][2816]
+Type: [HTMLElement][2818]
 
 ## documentsLike
 
@@ -11317,16 +11344,16 @@ document, in the outline's order, for no name.
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
-- `folders` **[boolean][2800]?** (optional, default `false`)
+- `name` **[string][2796]**&#x20;
+- `folders` **[boolean][2802]?** (optional, default `false`)
 
-Returns **[Array][2796]<[Document][2808]>**&#x20;
+Returns **[Array][2798]<[Document][2810]>**&#x20;
 
 ## visit
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
+- `parentId` **[string][2796]**&#x20;
 
 ## suggest
 
@@ -11336,14 +11363,14 @@ it, or of this one with nothing before it.
 
 ### Parameters
 
-- `query` **[string][2794]**&#x20;
-- `fromId` **[string][2794]** The document the link goes in
-- `$2` **[Object][2797]** (optional, default `{}`)
+- `query` **[string][2796]**&#x20;
+- `fromId` **[string][2796]** The document the link goes in
+- `$2` **[Object][2799]** (optional, default `{}`)
   - `$2.limit` (optional, default `SUGGESTIONS_MOST`)
   - `$2.folders` (optional, default `false`)
   - `$2.words` (optional, default `false`)
 
-Returns **[Array][2796]<[LinkSuggestion][1494]>**&#x20;
+Returns **[Array][2798]<[LinkSuggestion][1496]>**&#x20;
 
 ## chatLink
 
@@ -11355,10 +11382,10 @@ to nothing of the project's.
 
 ### Parameters
 
-- `href` **[string][2794]** From the top of the project, as the clipboard has it
-- `words` **[string][2794]**&#x20;
+- `href` **[string][2796]** From the top of the project, as the clipboard has it
+- `words` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## chatPath
 
@@ -11369,9 +11396,9 @@ one. Null for a link to nothing of the project's.
 
 ### Parameters
 
-- `href` **[string][2794]** From the top of the project
+- `href` **[string][2796]** From the top of the project
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## composables/useDocuments
 
@@ -11418,7 +11445,7 @@ Clear all singleton instances (for testing)
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## pendingRenameId
 
@@ -11430,7 +11457,7 @@ hunt for is worse than a focused input.
 
 ### error
 
-Type: [Error][2801]
+Type: [Error][2803]
 
 ## error
 
@@ -11438,16 +11465,16 @@ Show an error toast
 
 ### Parameters
 
-- `message` **[string][2794]** The message to display
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
+- `message` **[string][2796]** The message to display
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
 
 ### error
 
-Type: [Error][2801]
+Type: [Error][2803]
 
 ## initPromise
 
-Type: ([Promise][2799]\<void> | null)
+Type: ([Promise][2801]\<void> | null)
 
 ## root
 
@@ -11455,7 +11482,7 @@ The story's root node — the project itself.
 
 ### root
 
-Type: ([HTMLElement][2816] | null)
+Type: ([HTMLElement][2818] | null)
 
 ## hasChat
 
@@ -11464,7 +11491,7 @@ the one not yet started. Until the chats are loaded any is.
 
 ### Parameters
 
-- `chatId` **[string][2794]**&#x20;
+- `chatId` **[string][2796]**&#x20;
 
 ## hasSkill
 
@@ -11473,7 +11500,7 @@ library is read any is.
 
 ### Parameters
 
-- `skillId` **[string][2794]**&#x20;
+- `skillId` **[string][2796]**&#x20;
 
 ## activeDocumentId
 
@@ -11501,9 +11528,9 @@ Whether a document coming forward takes the caret. See `unasked`.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## dropDeleted
 
@@ -11513,7 +11540,7 @@ place of the one showing came unasked.
 ### Parameters
 
 - `before` **Tabs**&#x20;
-- `gone` **[Array][2796]<[string][2794]>**&#x20;
+- `gone` **[Array][2798]<[string][2796]>**&#x20;
 
 ## moveTab
 
@@ -11522,8 +11549,8 @@ A preview is kept by it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `to` **[number][2795]** The place it comes to have, from 0
+- `documentId` **[string][2796]**&#x20;
+- `to` **[number][2797]** The place it comes to have, from 0
 
 ## closeTab
 
@@ -11533,7 +11560,7 @@ which the story remembers too.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## reopenTab
 
@@ -11552,17 +11579,17 @@ Children of a folder, in display order.
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
+- `parentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]<[Document][2808]>**&#x20;
+Returns **[Array][2798]<[Document][2810]>**&#x20;
 
 ## isFolder
 
 ### Parameters
 
-- `document` **([Document][2808] | null)**&#x20;
+- `document` **([Document][2810] | null)**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## takesDocuments
 
@@ -11576,9 +11603,9 @@ which undo and the tools ask too, is `canDropInto`'s.
 
 ### Parameters
 
-- `document` **([Document][2808] | null | [undefined][2802])**&#x20;
+- `document` **([Document][2810] | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## isOrdered
 
@@ -11587,9 +11614,9 @@ whether dragging to a position within it means anything.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## isHidden
 
@@ -11599,9 +11626,9 @@ and the folder is where it is switched off again.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## displayTitle
 
@@ -11611,9 +11638,9 @@ thing display adds is a stand-in for a document nobody has named yet.
 
 ### Parameters
 
-- `document` **([Document][2808] | null)**&#x20;
+- `document` **([Document][2810] | null)**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## pathOf
 
@@ -11624,9 +11651,9 @@ tool takes. See `utils/documentPath.js`.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[string][2794]** The path, or '' for a document not in the tree
+Returns **[string][2796]** The path, or '' for a document not in the tree
 
 ## titlesOf
 
@@ -11634,9 +11661,9 @@ The titles `pathOf` joins, for a caller that needs them one by one.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]<[string][2794]>**&#x20;
+Returns **[Array][2798]<[string][2796]>**&#x20;
 
 ## firstTextDocument
 
@@ -11647,13 +11674,13 @@ last had open. This is what a project with no history gets, and root
 children sort by title, so the default structure lands in `manuscript`
 without the code having to know that folder exists.
 
-Returns **([Document][2808] | null)**&#x20;
+Returns **([Document][2810] | null)**&#x20;
 
 ## walk
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
+- `parentId` **[string][2796]**&#x20;
 
 ## createFolder
 
@@ -11662,10 +11689,10 @@ A folder, under a name nothing else in `parentId` has: `title`, or
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
+- `parentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
 
-Returns **[Document][2808]**&#x20;
+Returns **[Document][2810]**&#x20;
 
 ## createTextDocument
 
@@ -11674,14 +11701,14 @@ A text document, under a name nothing else in `parentId` has. See
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `content` **[string][2794]?** Markdown, for callers creating a document with a
+- `parentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `content` **[string][2796]?** Markdown, for callers creating a document with a
   body; kept as written for a plain one (optional, default `''`)
-- `fields` **Partial<[Document][2808]>?** Anything else it is made with: where it
+- `fields` **Partial<[Document][2810]>?** Anything else it is made with: where it
   came from, or that it is plain (optional, default `{}`)
 
-Returns **[Document][2808]**&#x20;
+Returns **[Document][2810]**&#x20;
 
 ## uniqueTitle
 
@@ -11698,11 +11725,11 @@ writer types is theirs, and is refused rather than changed: `rename`.
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `exceptId` **[string][2794]?** A document moving in, which is not in its own way
+- `parentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `exceptId` **[string][2796]?** A document moving in, which is not in its own way
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## namesakeOf
 
@@ -11712,11 +11739,11 @@ The document in `parentId` that already goes by `title`, other than
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `exceptId` **[string][2794]?** The document being named
+- `parentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `exceptId` **[string][2796]?** The document being named
 
-Returns **([Document][2808] | null)**&#x20;
+Returns **([Document][2810] | null)**&#x20;
 
 ## linkedTexts
 
@@ -11725,7 +11752,7 @@ links in them to be read and kept.
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## changing
 
@@ -11743,7 +11770,7 @@ links, once.
 
 - `change` &#x20;
 
-Returns **{value: T, relinked: [Array][2796]<[string][2794]>}** What the change returned, and
+Returns **{value: T, relinked: [Array][2798]<[string][2796]>}** What the change returned, and
 the documents whose links were written again
 
 ## value
@@ -11756,9 +11783,9 @@ Whether a document is edited as plain text and stored as typed.
 
 ### Parameters
 
-- `documentId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `documentId` **([string][2796] | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## fromOutside
 
@@ -11768,7 +11795,7 @@ and the text kept as a version when one is due (`versionsStore`).
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `by` &#x20;
 - `write` &#x20;
 
@@ -11780,8 +11807,8 @@ Replace a document's body. Word count follows from it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `content` **[string][2794]** Markdown
+- `documentId` **[string][2796]**&#x20;
+- `content` **[string][2796]** Markdown
 
 ## editContent
 
@@ -11791,8 +11818,8 @@ a document open where its text is.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `content` **[string][2794]** Markdown
+- `documentId` **[string][2796]**&#x20;
+- `content` **[string][2796]** Markdown
 
 ## editContent
 
@@ -11803,8 +11830,8 @@ takes the text as it is. Written through at once.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `markdown` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `markdown` **[string][2796]**&#x20;
 
 ## currentContent
 
@@ -11813,9 +11840,9 @@ document, since the store hears about typing only after a pause.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## replaceText
 
@@ -11824,11 +11851,11 @@ found exactly once; otherwise nothing changes and the count says why.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `old` **[string][2794]** The passage, exactly as the body has it
-- `replacement` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `old` **[string][2796]** The passage, exactly as the body has it
+- `replacement` **[string][2796]**&#x20;
 
-Returns **{applied: [boolean][2800], count: [number][2795]}**&#x20;
+Returns **{applied: [boolean][2802], count: [number][2797]}**&#x20;
 
 ## appendContent
 
@@ -11836,8 +11863,8 @@ Add to the end of a document's body, as blocks of its own.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `markdown` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `markdown` **[string][2796]**&#x20;
 
 ## appendContent
 
@@ -11845,8 +11872,8 @@ Add blocks at the end of an open document. Written through at once.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `markdown` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `markdown` **[string][2796]**&#x20;
 
 ## setPlain
 
@@ -11858,8 +11885,8 @@ back to it. One that is open is turned in place, keeping what was typed.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `plain` **[boolean][2800]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `plain` **[boolean][2802]**&#x20;
 
 ## moveToPath
 
@@ -11870,10 +11897,10 @@ links are kept once, around the move and the rename together.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `path` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `path` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]** Whether it is there now
+Returns **[boolean][2802]** Whether it is there now
 
 ## threadsOf
 
@@ -11881,7 +11908,7 @@ A document's comment threads, as its row has them.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## setThreads
 
@@ -11890,7 +11917,7 @@ left, the field goes from the row.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `threads` &#x20;
 
 ## changeThreads
@@ -11902,11 +11929,11 @@ it is.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `changes` &#x20;
-- `undo` **[boolean][2800]**&#x20;
+- `undo` **[boolean][2802]**&#x20;
 
-Returns **[boolean][2800]** Whether every change was made
+Returns **[boolean][2802]** Whether every change was made
 
 ## threadsOnly
 
@@ -11928,7 +11955,7 @@ stands.
 
 - `edit` &#x20;
 
-Returns **[boolean][2800]** Whether it was undone
+Returns **[boolean][2802]** Whether it was undone
 
 ## reapplyEdit
 
@@ -11943,7 +11970,7 @@ half of `revertEdit`, for an answer switched back to.
 
 - `edit` &#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it was made
+Returns **[Promise][2801]<[boolean][2802]>** Whether it was made
 
 ## editableTitle
 
@@ -11951,9 +11978,9 @@ The name currently in the rename input for a document.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## duplicate
 
@@ -11968,9 +11995,9 @@ of the original.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([Document][2808] | null)** The copy, or null for anything but a text document
+Returns **([Document][2810] | null)** The copy, or null for anything but a text document
 
 ## copyPictures
 
@@ -11980,19 +12007,19 @@ out, and shows as missing.
 
 ### Parameters
 
-- `fromId` **[string][2794]**&#x20;
-- `toId` **[string][2794]**&#x20;
-- `names` **[Array][2796]<[string][2794]>**&#x20;
+- `fromId` **[string][2796]**&#x20;
+- `toId` **[string][2796]**&#x20;
+- `names` **[Array][2798]<[string][2796]>**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## removed
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## trash
 
@@ -12002,9 +12029,9 @@ close. See `utils/trash.js`.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[number][2795]** How many documents went, itself among them
+Returns **[number][2797]** How many documents went, itself among them
 
 ## trash
 
@@ -12013,9 +12040,9 @@ no one to answer them while it is there. See `utils/trash.js`.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## trash
 
@@ -12024,11 +12051,11 @@ delete is for good, and is not this.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## restore
 
@@ -12039,9 +12066,9 @@ since.
 
 ### Parameters
 
-- `documentId` **[string][2794]** One that was trashed, not one under it
+- `documentId` **[string][2796]** One that was trashed, not one under it
 
-Returns **[Document][2808]**&#x20;
+Returns **[Document][2810]**&#x20;
 
 ## restore
 
@@ -12052,7 +12079,7 @@ for the next run to let go.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## restore
 
@@ -12061,9 +12088,9 @@ taken since.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## restore
 
@@ -12071,9 +12098,9 @@ Bring something back from this project's trash.
 
 ### Parameters
 
-- `item` **[TrashItem][2666]**&#x20;
+- `item` **[TrashItem][2668]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## restore
 
@@ -12090,9 +12117,9 @@ Delete a document in the trash for good, and everything under it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[number][2795]** How many went
+Returns **[number][2797]** How many went
 
 ## trashed
 
@@ -12111,10 +12138,10 @@ Links to what moved, and from it, are kept going where they went.
 
 ### Parameters
 
-- `parentId` **[string][2794]**&#x20;
-- `documentIds` **[Array][2796]<[string][2794]>** Children in their new order
+- `parentId` **[string][2796]**&#x20;
+- `documentIds` **[Array][2798]<[string][2796]>** Children in their new order
 
-Returns **[Array][2796]<[Document][2808]>** The folder's children, as they now stand
+Returns **[Array][2798]<[Document][2810]>** The folder's children, as they now stand
 
 ## moveInto
 
@@ -12124,10 +12151,10 @@ there, and refuses what `canDropInto` refuses, as a drag does.
 
 ### Parameters
 
-- `folderId` **[string][2794]**&#x20;
-- `documentId` **[string][2794]**&#x20;
+- `folderId` **[string][2796]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Array][2796]<[Document][2808]>** The folder's children, as they now stand
+Returns **[Array][2798]<[Document][2810]>** The folder's children, as they now stand
 
 ## setOrdered
 
@@ -12140,15 +12167,15 @@ back to the sequence things were made in.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `ordered` **[boolean][2800]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `ordered` **[boolean][2802]**&#x20;
 
 ## setHidden
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `hidden` **[boolean][2800]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `hidden` **[boolean][2802]**&#x20;
 
 ## canDropInto
 
@@ -12159,10 +12186,10 @@ A text document is never the repository's own, so one in there can leave.
 
 ### Parameters
 
-- `folderId` **[string][2794]**&#x20;
-- `documentId` **[string][2794]**&#x20;
+- `folderId` **[string][2796]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## requestRename
 
@@ -12170,13 +12197,13 @@ Ask the node for `documentId` to start renaming as soon as it mounts.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## claimRename
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## composables/useDriveImport
 
@@ -12229,7 +12256,7 @@ Where an import is, for the dialog to say.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## importPicked
 
@@ -12239,11 +12266,11 @@ that ran out stops the lot before anything is written.
 
 ### Parameters
 
-- `ids` **[Array][2796]<[string][2794]>** The picked files' Drive ids
-- `token` **[string][2794]**&#x20;
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.parentId` **[string][2794]?** The folder; the project's top otherwise
-  - `options.account` **([string][2794] | null)?** The account that picked them,
+- `ids` **[Array][2798]<[string][2796]>** The picked files' Drive ids
+- `token` **[string][2796]**&#x20;
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.parentId` **[string][2796]?** The folder; the project's top otherwise
+  - `options.account` **([string][2796] | null)?** The account that picked them,
     which a Doc's link keeps
   - `options.signal` **AbortSignal?**&#x20;
   - `options.onStep` **OnStep?**&#x20;
@@ -12252,15 +12279,15 @@ that ran out stops the lot before anything is written.
 
 - Throws **SignInLapsedError** When Drive stopped taking the token
 
-Returns **[Promise][2799]<[Imported][560]>**&#x20;
+Returns **[Promise][2801]<[Imported][560]>**&#x20;
 
 ## gathered
 
-Type: [Array][2796]\<Gathered>
+Type: [Array][2798]\<Gathered>
 
 ## suggested
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## composables/useDriveSync
 
@@ -12300,7 +12327,7 @@ Forget every sync. For tests.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## linkOf
 
@@ -12309,7 +12336,7 @@ build can reach Google.
 
 ### Parameters
 
-- `documentId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `documentId` **([string][2796] | null | [undefined][2804])**&#x20;
 
 ## canSync
 
@@ -12318,7 +12345,7 @@ Google client.
 
 ### Parameters
 
-- `documentId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `documentId` **([string][2796] | null | [undefined][2804])**&#x20;
 
 ## canSyncToNew
 
@@ -12327,13 +12354,13 @@ linked to none, and this build has a Google client.
 
 ### Parameters
 
-- `documentId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `documentId` **([string][2796] | null | [undefined][2804])**&#x20;
 
 ## isSyncing
 
 ### Parameters
 
-- `documentId` **([string][2794] | null | [undefined][2802])**&#x20;
+- `documentId` **([string][2796] | null | [undefined][2804])**&#x20;
 
 ## sync
 
@@ -12343,9 +12370,9 @@ when no sign-in is held.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>** When it is done, or failed and said why
+Returns **[Promise][2801]\<void>** When it is done, or failed and said why
 
 ## syncToNew
 
@@ -12356,27 +12383,27 @@ Doc can't take yet stays here, as in any sync.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>** When it is done, or failed and said why
+Returns **[Promise][2801]\<void>** When it is done, or failed and said why
 
 ## lastAccount
 
 The account the project last synced a document with, which a new Doc
 goes in: none, when it has synced none, and then whoever signs in.
 
-Returns **([string][2794] | [undefined][2802])**&#x20;
+Returns **([string][2796] | [undefined][2804])**&#x20;
 
 ## folders
 
-Type: [Array][2796]<{id: [string][2794], title: [string][2794]}>
+Type: [Array][2798]<{id: [string][2796], title: [string][2796]}>
 
 ## make
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `account` **([string][2794] | [undefined][2802])**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `account` **([string][2796] | [undefined][2804])**&#x20;
 - `signing` &#x20;
 
 ## signed
@@ -12390,7 +12417,7 @@ each named on its row with the Doc's id for it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `pictures` &#x20;
 
 ## picture
@@ -12403,9 +12430,9 @@ Where the Doc a document is linked to opens in Google Docs.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## unlink
 
@@ -12414,7 +12441,7 @@ left as it is.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## withoutLinks
 
@@ -12431,15 +12458,15 @@ Why a sync stopped, said for the writer.
 ### Parameters
 
 - `error` **unknown**&#x20;
-- `account` **([string][2794] | null)** The account the Doc was linked from, if known
+- `account` **([string][2796] | null)** The account the Doc was linked from, if known
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## failure
 
 Why the file couldn't be imported, to say once the app is up.
 
-Type: ([string][2794] | null)
+Type: ([string][2796] | null)
 
 ## composables/useEditor
 
@@ -12475,12 +12502,12 @@ Type: (DocumentEntry | TextEntry)
 - `kind` **`"document"`**&#x20;
 - `state` **EditorState**&#x20;
 - `view` **(View | null)** The view showing the state, if one is
-- `dirty` **[boolean][2800]** Changed since the store last heard
-- `scrollTop` **[number][2795]** Where the view was scrolled to when it last wentA plain document, open: its text, as typed.
+- `dirty` **[boolean][2802]** Changed since the store last heard
+- `scrollTop` **[number][2797]** Where the view was scrolled to when it last wentA plain document, open: its text, as typed.
 - `kind` **`"text"`**&#x20;
-- `text` **[string][2794]**&#x20;
-- `dirty` **[boolean][2800]**&#x20;
-- `scrollTop` **[number][2795]**&#x20;
+- `text` **[string][2796]**&#x20;
+- `dirty` **[boolean][2802]**&#x20;
+- `scrollTop` **[number][2797]**&#x20;
 - `anchor` **unknown** Where its view was scrolled to, as that view
   keeps it: a long text's view guesses at the height of what it has not
   drawn, so a pixel offset does not come back to the same line
@@ -12489,11 +12516,11 @@ Type: (DocumentEntry | TextEntry)
 
 How long typing can go on before the store hears about it, in ms.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## entries
 
-Type: [Map][2798]<[string][2794], [Entry][1714]>
+Type: [Map][2800]<[string][2796], [Entry][1716]>
 
 ## clearEditor
 
@@ -12505,9 +12532,9 @@ A document's body as it stands in its entry.
 
 ### Parameters
 
-- `entry` **[Entry][1714]**&#x20;
+- `entry` **[Entry][1716]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## flushEntry
 
@@ -12517,15 +12544,15 @@ typed since the last projection goes with it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `entry` **[Entry][1714]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `entry` **[Entry][1716]**&#x20;
 
 ## markDirty
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `entry` **[Entry][1714]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `entry` **[Entry][1716]**&#x20;
 
 ## makeEntry
 
@@ -12534,11 +12561,11 @@ dependency, never proxied.
 
 ### Parameters
 
-- `markdown` **[string][2794]**&#x20;
-- `plain` **[boolean][2800]**&#x20;
-- `scrollTop` **[number][2795]?** (optional, default `0`)
+- `markdown` **[string][2796]**&#x20;
+- `plain` **[boolean][2802]**&#x20;
+- `scrollTop` **[number][2797]?** (optional, default `0`)
 
-Returns **[Entry][1714]**&#x20;
+Returns **[Entry][1716]**&#x20;
 
 ## useEditor
 
@@ -12552,15 +12579,15 @@ differently from here on, and the store should say so.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `plain` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `plain` **[boolean][2802]**&#x20;
 
 ## convert
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `documentId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## discard
 
@@ -12569,7 +12596,7 @@ entry has nowhere to go.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## holds
 
@@ -12577,9 +12604,9 @@ Whether the document is open.
 
 ### Parameters
 
-- `id` **([string][2794] | null | [undefined][2802])**&#x20;
+- `id` **([string][2796] | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## openIds
 
@@ -12594,17 +12621,17 @@ conversion, goes without.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `top` **[number][2795]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `top` **[number][2797]**&#x20;
 - `anchor` **unknown?** (optional, default `null`)
 
 ## scrollTop
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[number][2795]**&#x20;
+Returns **[number][2797]**&#x20;
 
 ## scrollAnchor
 
@@ -12612,7 +12639,7 @@ A plain document's view's own anchor, if it left one.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 Returns **unknown**&#x20;
 
@@ -12623,7 +12650,7 @@ through here, from the view and from the document API alike.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `tr` **Transaction**&#x20;
 
 ## setText
@@ -12633,8 +12660,8 @@ here, and the store hears after a pause.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `text` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## flush
 
@@ -12643,7 +12670,7 @@ on the debounce, and by anyone about to read the store.
 
 ### Parameters
 
-- `id` **[string][2794]?**&#x20;
+- `id` **[string][2796]?**&#x20;
 
 ## replaceContent
 
@@ -12653,8 +12680,8 @@ document takes the text as it is.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `markdown` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `markdown` **[string][2796]**&#x20;
 
 ## takeStored
 
@@ -12665,9 +12692,9 @@ else once the editor has it, as when typing was merged in.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `markdown` **[string][2794]**&#x20;
-- `stored` **[string][2794]** What the store has
+- `id` **[string][2796]**&#x20;
+- `markdown` **[string][2796]**&#x20;
+- `stored` **[string][2796]** What the store has
 
 ## showPreview
 
@@ -12678,11 +12705,11 @@ shows one.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `previewId` **[string][2794]** The call's
-- `suggested` **[boolean][2800]** Shown as a suggestion that puts it in
+- `id` **[string][2796]**&#x20;
+- `previewId` **[string][2796]** The call's
+- `suggested` **[boolean][2802]** Shown as a suggestion that puts it in
 
-Returns **[boolean][2800]** Whether the document shows it
+Returns **[boolean][2802]** Whether the document shows it
 
 ## endPreview
 
@@ -12690,7 +12717,7 @@ Stop showing a call's text, in whichever document shows it.
 
 ### Parameters
 
-- `previewId` **[string][2794]**&#x20;
+- `previewId` **[string][2796]**&#x20;
 
 ## markdown
 
@@ -12698,9 +12725,9 @@ An open document as markdown, whether or not it has been flushed.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## composables/useEditorRequest
 
@@ -12718,7 +12745,7 @@ One state for the app: every caller shares the same request.
 A heading a link went to, for the editor of its document to go to: by its
 words, and counted, so each is gone to once.
 
-Type: {documentId: [string][2794], words: [string][2794], seq: [number][2795]}
+Type: {documentId: [string][2796], words: [string][2796], seq: [number][2797]}
 
 ## heading
 
@@ -12733,9 +12760,9 @@ Asked by an editor when the request changes and when it is made.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **([string][2794] | null)** Its words
+Returns **([string][2796] | null)** Its words
 
 ## useEditorRequest
 
@@ -12745,8 +12772,8 @@ Have the editor of a document go to one of its headings, once it shows.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `words` **[string][2794]** The heading's, as a link names it
+- `documentId` **[string][2796]**&#x20;
+- `words` **[string][2796]** The heading's, as a link names it
 
 ## composables/useExplore
 
@@ -12769,9 +12796,9 @@ be: `800`, `12k`, `1.5M`.
 
 ### Parameters
 
-- `tokens` **[number][2795]**&#x20;
+- `tokens` **[number][2797]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## ExploreDecision
 
@@ -12789,7 +12816,7 @@ English.
 
 - `planned` **PlannedExplore**&#x20;
 
-Returns **[number][2795]**&#x20;
+Returns **[number][2797]**&#x20;
 
 ## exploredName
 
@@ -12800,7 +12827,7 @@ its path and a slash, a document by its path, and the root as the project.
 
 - `node` &#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## exploreQuestion
 
@@ -12812,7 +12839,7 @@ the part the writer weighs. `Explore Notes/ (~60k tokens)?`
 - `node` &#x20;
 - `planned` **PlannedExplore**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## askInDialog
 
@@ -12821,9 +12848,9 @@ as the confirm service does, the question its heading.
 
 ### Parameters
 
-- `question` **[string][2794]**&#x20;
+- `question` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>**&#x20;
+Returns **[Promise][2801]<[boolean][2802]>**&#x20;
 
 ## confirmExploring
 
@@ -12832,9 +12859,9 @@ Ask about exploring in the app's dialog, from anywhere: for the writer's
 
 ### Parameters
 
-- `question` **[string][2794]** `exploreQuestion`'s
+- `question` **[string][2796]** `exploreQuestion`'s
 
-Returns **[Promise][2799]<[ExploreDecision][1773]>**&#x20;
+Returns **[Promise][2801]<[ExploreDecision][1775]>**&#x20;
 
 ## ASK_FROM_TOKENS
 
@@ -12842,13 +12869,13 @@ More than this many tokens is asked about before it is explored: more
 than a few requests, or a bill worth knowing about before it is run up. A
 lorebook's folder is well under it, and a shelf of books well over.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## ExploredOutcome
 
 What came of exploring from a chat.
 
-Type: ({done: `true`} | {declined: `true`} | {error: [string][2794]})
+Type: ({done: `true`} | {declined: `true`} | {error: [string][2796]})
 
 ## exploreNow
 
@@ -12861,9 +12888,9 @@ off.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `id` **[string][2794]**&#x20;
-- `$2` **[Object][2797]** (optional, default `{}`)
+- `storyId` **[string][2796]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `$2` **[Object][2799]** (optional, default `{}`)
   - `$2.signal` &#x20;
   - `$2.progress` &#x20;
   - `$2.approve` &#x20;
@@ -12871,9 +12898,9 @@ off.
 
 <!---->
 
-- Throws **[Error][2801]** When it is gone or hidden, or the chat's model can't be asked
+- Throws **[Error][2803]** When it is gone or hidden, or the chat's model can't be asked
 
-Returns **[Promise][2799]<[ExploredOutcome][1785]>**&#x20;
+Returns **[Promise][2801]<[ExploredOutcome][1787]>**&#x20;
 
 ## composables/useExport
 
@@ -12903,11 +12930,11 @@ it arrives (`apps/exports.js`).
 ### Parameters
 
 - `made` **Export**&#x20;
-- `directory` **[boolean][2800]** Whether what was exported is a folder, whose
+- `directory` **[boolean][2802]** Whether what was exported is a folder, whose
   name is the archive's
 - `kind` **(`"zip"` | `"tar"`)?** What more than one file goes in (optional, default `'zip'`)
 
-Returns **[Promise][2799]<{blob: [Blob][2810], filename: [string][2794]}>**&#x20;
+Returns **[Promise][2801]<{blob: [Blob][2812], filename: [string][2796]}>**&#x20;
 
 ## leftOut
 
@@ -12916,15 +12943,15 @@ sync server and couldn't be downloaded.
 
 ### Parameters
 
-- `count` **[number][2795]**&#x20;
+- `count` **[number][2797]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## useExport
 
 ### Parameters
 
-- `storyId` **[string][2794]** The project exported from
+- `storyId` **[string][2796]** The project exported from
 - `toast` (optional, default `useToast()`)
 
 ## exportDocument
@@ -12935,9 +12962,9 @@ not chosen is nothing to say.
 
 ### Parameters
 
-- `documentId` **[string][2794]** The project's root, a folder, or a document
+- `documentId` **[string][2796]** The project's root, a folder, or a document
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it was handed out
+Returns **[Promise][2801]<[boolean][2802]>** Whether it was handed out
 
 ## composables/useFileView
 
@@ -12964,13 +12991,13 @@ The session key a document's choice is kept under.
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## useFileView
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## showsText
 
@@ -12978,9 +13005,9 @@ Whether this document's tab shows its text rather than the file.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## setShowsText
 
@@ -12988,8 +13015,8 @@ Show the file's text, or the file again.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `text` **[boolean][2800]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `text` **[boolean][2802]**&#x20;
 
 ## fileViewItem
 
@@ -12998,7 +13025,7 @@ file has a file to show; anything else gets none.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## clearFileViews
 
@@ -13018,7 +13045,7 @@ Get a value from sessionStorage
 
 #### Parameters
 
-- `key` **[string][2794]** The storage key
+- `key` **[string][2796]** The storage key
 - `defaultValue` **T** Default value if key doesn't exist (optional, default `null`)
 
 Returns **T** The stored value or defaultValue
@@ -13029,10 +13056,10 @@ Set a value in sessionStorage
 
 #### Parameters
 
-- `key` **[string][2794]** The storage key
+- `key` **[string][2796]** The storage key
 - `value` **any** The value to store (will be JSON stringified)
 
-Returns **[boolean][2800]** Success status
+Returns **[boolean][2802]** Success status
 
 ### remove
 
@@ -13040,9 +13067,9 @@ Remove an item from sessionStorage
 
 #### Parameters
 
-- `key` **[string][2794]** The storage key
+- `key` **[string][2796]** The storage key
 
-Returns **[boolean][2800]** Success status
+Returns **[boolean][2802]** Success status
 
 ## composables/useFindKey
 
@@ -13063,7 +13090,7 @@ What was last clicked or touched, for when nothing has the focus.
 
 ## pressed
 
-Type: ([EventTarget][2817] | null)
+Type: ([EventTarget][2819] | null)
 
 ## pressed
 
@@ -13082,9 +13109,9 @@ writer already reaches for.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useFindKey
 
@@ -13099,7 +13126,7 @@ Open a panel's find on the find key, while the writer is in the panel.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDown
 
@@ -13107,7 +13134,7 @@ The key goes in and out anywhere in the writer, and Escape comes out.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDown
 
@@ -13116,25 +13143,25 @@ One that can't apply is left alone.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDown
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDown
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDown
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## composables/useFocusMode
 
@@ -13174,9 +13201,9 @@ browser there, and on some keyboards types a character with that key.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## keyboard
 
@@ -13209,29 +13236,29 @@ written. A menu or a dialog closes on it, and focus mode stays.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
-
-## event
-
-Type: ([Element][2803] | null)
+Returns **[boolean][2802]**&#x20;
 
 ## event
 
-Type: [HTMLElement][2816]
+Type: ([Element][2805] | null)
 
 ## event
 
-Type: ([Element][2803] | null)
+Type: [HTMLElement][2818]
 
 ## event
 
-Type: ([Element][2803] | null)
+Type: ([Element][2805] | null)
 
 ## event
 
-Type: ([Node][2814] | null)
+Type: ([Element][2805] | null)
+
+## event
+
+Type: ([Node][2816] | null)
 
 ## useFocusMode
 
@@ -13272,7 +13299,7 @@ The samplers the model's list says it runs best at, where it says.
 
 ### Parameters
 
-- `key` **([SettingKey][1863] | `"parameters"`)**&#x20;
+- `key` **([SettingKey][1865] | `"parameters"`)**&#x20;
 
 ## isParameterOverridden
 
@@ -13284,7 +13311,7 @@ The samplers the model's list says it runs best at, where it says.
 
 ### Parameters
 
-- `key` **[SettingKey][1863]** @param {any} value
+- `key` **[SettingKey][1865]** @param {any} value
 - `value` &#x20;
 
 ## setSetting
@@ -13293,8 +13320,8 @@ Set a tool for the whole app.
 
 ### Parameters
 
-- `name` **[string][2794]** The tool, as the model calls it
-- `setting` **[string][2794]** `off`, `on`, `ask` or `always`
+- `name` **[string][2796]** The tool, as the model calls it
+- `setting` **[string][2796]** `off`, `on`, `ask` or `always`
 
 ## setParameter
 
@@ -13307,7 +13334,7 @@ Set a tool for the whole app.
 
 ### Parameters
 
-- `keys` **[Array][2796]<([SettingKey][1863] | `"parameters"`)>**&#x20;
+- `keys` **[Array][2798]<([SettingKey][1865] | `"parameters"`)>**&#x20;
 
 ## resetParameter
 
@@ -13344,13 +13371,13 @@ click still shuts it.
 
 How long the pointer rests on an item before the menu hears of it, in ms.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## INLINE
 
 TieredMenu's default breakpoint, under which its submenus open inline.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## keepsOpen
 
@@ -13360,7 +13387,7 @@ What an item with its submenu open does with a click: nothing.
 
 #### Parameters
 
-- `event` **[Event][2811]**&#x20;
+- `event` **[Event][2813]**&#x20;
 
 ## useHoverSubmenus
 
@@ -13368,11 +13395,11 @@ What an item with its submenu open does with a click: nothing.
 
 - `menu` &#x20;
 
-Returns **[Object][2797]** Pass-through for the menu to take
+Returns **[Object][2799]** Pass-through for the menu to take
 
 ##
 
-Type: [boolean][2800]
+Type: [boolean][2802]
 
 ## timer
 
@@ -13382,11 +13409,11 @@ Type: [boolean][2800]
 
 ## timer
 
-Type: ([number][2795] | [undefined][2802])
+Type: ([number][2797] | [undefined][2804])
 
 ## timer
 
-Type: ([number][2795] | [undefined][2802])
+Type: ([number][2797] | [undefined][2804])
 
 ## rested
 
@@ -13396,11 +13423,11 @@ The events sent once the pointer has rested, which go on to the menu.
 
 ### Parameters
 
-- `event` **[MouseEvent][2815]**&#x20;
+- `event` **[MouseEvent][2817]**&#x20;
 
 ## context
 
-Type: {context: {active: [boolean][2800]}}
+Type: {context: {active: [boolean][2802]}}
 
 ## composables/useJobs
 
@@ -13422,7 +13449,7 @@ How far along a job is: steps done over steps in all.
 
 - `job` **Job**&#x20;
 
-Returns **{done: [number][2795], total: [number][2795], fraction: [number][2795]}**&#x20;
+Returns **{done: [number][2797], total: [number][2797], fraction: [number][2797]}**&#x20;
 
 ## elapsedOf
 
@@ -13432,9 +13459,9 @@ the run in hand's time when one is going.
 ### Parameters
 
 - `job` **Job**&#x20;
-- `now` **[number][2795]**&#x20;
+- `now` **[number][2797]**&#x20;
 
-Returns **[number][2795]** ms
+Returns **[number][2797]** ms
 
 ## formatElapsed
 
@@ -13442,7 +13469,7 @@ A length of time the way the panel says it: `45s`, `12m 05s`, `1h 02m`.
 
 ### Parameters
 
-- `ms` **[number][2795]**&#x20;
+- `ms` **[number][2797]**&#x20;
 
 ## useJobs
 
@@ -13466,7 +13493,7 @@ The job running on a document, if one is.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 Returns **(Job | null)**&#x20;
 
@@ -13488,7 +13515,7 @@ one not open; going to it is the caller's.
 
 - `job` **Job**&#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether there was a document to open
+Returns **[Promise][2801]<[boolean][2802]>** Whether there was a document to open
 
 ## composables/useJobsToast
 
@@ -13534,13 +13561,13 @@ message landing there.
 
 How long after the chat moves the panel its scrolling is taken to be the chat's.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## MAX_PASSES
 
 How many times a jump goes again when the end moved under it.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## drawn
 
@@ -13559,7 +13586,7 @@ How far below what can be seen the end of the content is.
 
 ### Parameters
 
-- `panel` **[HTMLElement][2816]**&#x20;
+- `panel` **[HTMLElement][2818]**&#x20;
 
 ## far
 
@@ -13583,7 +13610,7 @@ it is. The panel can change height under it too, as the message box sizes
 itself when a chat opens. So the jump is made again once a frame has been
 drawn, until it is at the end.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## composables/useKeyboardCover
 
@@ -13634,7 +13661,7 @@ time the app opens, and needs nothing from the writer.
 Save everything still on its way, move the projects into the folder,
 and open the app again on them there.
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it got as far as opening again
+Returns **[Promise][2801]<[boolean][2802]>** Whether it got as far as opening again
 
 ## composables/useLinkMenu
 
@@ -13668,8 +13695,8 @@ the `@`, which attaches the document picked.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
-- `caret` **[number][2795]**&#x20;
+- `text` **[string][2796]**&#x20;
+- `caret` **[number][2797]**&#x20;
 
 ## useLinkMenu
 
@@ -13679,25 +13706,25 @@ The menu for one message field.
 
 - `field` &#x20;
 - `draft` &#x20;
-- `$2` **[Object][2797]**&#x20;
+- `$2` **[Object][2799]**&#x20;
   - `$2.suggest` &#x20;
   - `$2.textFor` &#x20;
 
-- `options` **[Object][2797]**&#x20;
+- `options` **[Object][2799]**&#x20;
 
 ##
 
-Type: ([number][2795] | null)
+Type: ([number][2797] | null)
 
 ##
 
-Type: ([number][2795] | null)
+Type: ([number][2797] | null)
 
 ## commanding
 
 ### Parameters
 
-- `before` **[string][2794]** A message, or as much of it as comes before something
+- `before` **[string][2796]** A message, or as much of it as comes before something
 
 ## useMessageLinks
 
@@ -13710,14 +13737,14 @@ attached, as in what the model said.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 - `field` &#x20;
 - `draft` &#x20;
-- `$3` **[Object][2797]** (optional, default `{}`)
+- `$3` **[Object][2799]** (optional, default `{}`)
   - `$3.attach` (optional, default `true`)
 
-- `options` **[Object][2797]?**&#x20;
-  - `options.attach` **[boolean][2800]?** Whether `@` attaches here
+- `options` **[Object][2799]?**&#x20;
+  - `options.attach` **[boolean][2802]?** Whether `@` attaches here
 
 ## composables/useLongPress
 
@@ -13738,7 +13765,7 @@ the menu does.
 
 How long a finger has to stay down to be a long press. iOS takes about this long.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## HOLD_TO_DRAG_MS
 
@@ -13746,17 +13773,17 @@ How long a finger has to stay down on a row of the outline, or a tab, before
 moving drags it. A finger that moves sooner is scrolling. Well short of a
 long press, so a drag is under way before the menu would open.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## SLOP
 
 How far a finger can wander, in pixels, and still be held still.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## LongPressHandlers
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## useLongPress
 
@@ -13765,25 +13792,25 @@ Type: [Object][2797]
 - `onPress` &#x20;
 - `onMoveAfter` (optional, default `()=>{}`)
 
-Returns **[LongPressHandlers][1960]**&#x20;
+Returns **[LongPressHandlers][1962]**&#x20;
 
 ## touchstart
 
 ### Parameters
 
-- `event` **[TouchEvent][2818]**&#x20;
+- `event` **[TouchEvent][2820]**&#x20;
 
 ## touchmove
 
 ### Parameters
 
-- `event` **[TouchEvent][2818]**&#x20;
+- `event` **[TouchEvent][2820]**&#x20;
 
 ## touchend
 
 ### Parameters
 
-- `event` **[TouchEvent][2818]**&#x20;
+- `event` **[TouchEvent][2820]**&#x20;
 
 ## composables/useMcpServers
 
@@ -13807,14 +13834,14 @@ which finishes it itself (`platform/signIn.js`).
 
 What a server offers, read for the writer before it is kept.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `serverName` **[string][2794]** What it calls itself
-- `instructions` **[string][2794]** What it tells a client about using it
-- `tools` **[Array][2796]\<Omit\<McpTool, `"exposed"`>>**&#x20;
-- `prompts` **[Array][2796]\<McpPrompt>**&#x20;
+- `serverName` **[string][2796]** What it calls itself
+- `instructions` **[string][2796]** What it tells a client about using it
+- `tools` **[Array][2798]\<Omit\<McpTool, `"exposed"`>>**&#x20;
+- `prompts` **[Array][2798]\<McpPrompt>**&#x20;
 
 ## SIGN_IN_WAIT_MS
 
@@ -13850,7 +13877,7 @@ Whether the writer is signed in to the server at this address.
 
 ### Parameters
 
-- `url` **[string][2794]**&#x20;
+- `url` **[string][2796]**&#x20;
 
 ## addServer
 
@@ -13859,7 +13886,7 @@ Keep a server, with what it offered when it was previewed.
 ### Parameters
 
 - `configured` **ConfiguredServer**&#x20;
-- `listed` **[ServerPreview][1970]?** Absent for one that runs as a program
+- `listed` **[ServerPreview][1972]?** Absent for one that runs as a program
 
 ##
 
@@ -13873,13 +13900,13 @@ it had; a new one gets the next free one.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## updateServer
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `updates` **Partial\<Pick\<McpServer, (`"name"` | `"url"` | `"headers"` | `"allowed"` | `"allowAll"` | `"asks"` | `"off"` | `"auth"`)>>**&#x20;
 
 ## removeServer
@@ -13889,7 +13916,7 @@ at the same address.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## allowTool
 
@@ -13898,7 +13925,7 @@ asked.
 
 ### Parameters
 
-- `exposed` **[string][2794]** The tool, as the model calls it
+- `exposed` **[string][2796]** The tool, as the model calls it
 
 ## setToolSetting
 
@@ -13907,7 +13934,7 @@ before each call, or always allowed.
 
 ### Parameters
 
-- `exposed` **[string][2794]** The tool, as the model calls it
+- `exposed` **[string][2796]** The tool, as the model calls it
 - `setting` **(`"off"` | `"ask"` | `"always"`)**&#x20;
 - `server` **McpServer?** Found already
 - `tool` &#x20;
@@ -13916,7 +13943,7 @@ before each call, or always allowed.
 
 ### Parameters
 
-- `list` **([Array][2796]<[string][2794]> | [undefined][2802])** @param {boolean} present
+- `list` **([Array][2798]<[string][2796]> | [undefined][2804])** @param {boolean} present
 - `present` &#x20;
 
 ## allowServer
@@ -13926,7 +13953,7 @@ included: the writer said so when one of its tools asked.
 
 ### Parameters
 
-- `exposed` **[string][2794]** One of its tools, as the model calls it
+- `exposed` **[string][2796]** One of its tools, as the model calls it
 
 ## composables/useMenuCommands
 
@@ -13972,9 +13999,9 @@ the page as if pressed on the frame's element (`TerminalFrame`).
 
 ### Parameters
 
-- `target` **([EventTarget][2817] | null)**&#x20;
+- `target` **([EventTarget][2819] | null)**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## panelOf
 
@@ -13983,7 +14010,7 @@ told (`useWriterPanel`): the outline is the editor's.
 
 ### Parameters
 
-- `target` **[Element][2803]**&#x20;
+- `target` **[Element][2805]**&#x20;
 
 Returns **(`"editor"` | `"chat"` | null)**&#x20;
 
@@ -13993,15 +14020,15 @@ The panel something on the page is in, or picks things for.
 
 ### Parameters
 
-- `target` **([EventTarget][2817] | null)**&#x20;
+- `target` **([EventTarget][2819] | null)**&#x20;
 
-Returns **([WriterPanel][2785] | null)**&#x20;
+Returns **([WriterPanel][2787] | null)**&#x20;
 
 ## PanelTabs
 
 A panel's tabs, as the keys act on them, whichever panel it is.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## useMenuCommands
 
@@ -14011,7 +14038,7 @@ browser, which has no such menu and no terminals.
 
 ### Parameters
 
-- `frame` **[Object][2797]**&#x20;
+- `frame` **[Object][2799]**&#x20;
   - `frame.storyId` &#x20;
   - `frame.showEditor` &#x20;
   - `frame.showChat` &#x20;
@@ -14024,9 +14051,9 @@ shell would end with it.
 
 ### Parameters
 
-- `project` **[string][2794]**&#x20;
+- `project` **[string][2796]**&#x20;
 
-Returns **([PanelTabs][2007] | null)**&#x20;
+Returns **([PanelTabs][2009] | null)**&#x20;
 
 ## thenFocus
 
@@ -14053,7 +14080,7 @@ terminal, by a click or a key alike.
 
 ### Parameters
 
-- `event` **[FocusEvent][2819]**&#x20;
+- `event` **[FocusEvent][2821]**&#x20;
 
 ## leaveTerminal
 
@@ -14065,7 +14092,7 @@ box. Where nothing was noted, the chat shown before the terminal.
 
 ### Parameters
 
-- `project` **[string][2794]**&#x20;
+- `project` **[string][2796]**&#x20;
 
 ## showTerminal
 
@@ -14075,8 +14102,8 @@ was asked for.
 
 ### Parameters
 
-- `project` **[string][2794]**&#x20;
-- `fresh` **[boolean][2800]** Whether to make one, whatever is open
+- `project` **[string][2796]**&#x20;
+- `fresh` **[boolean][2802]** Whether to make one, whatever is open
 
 ## stop
 
@@ -14086,7 +14113,7 @@ Stop a run. What was read stays.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## stop
 
@@ -14113,10 +14140,10 @@ measure a pixel over its own box. Another line is a lot more than that.
 
 ### Parameters
 
-- `row` **[HTMLElement][2816]** The flex row the field shares with its buttons
-- `field` **[HTMLElement][2816]** The textarea
+- `row` **[HTMLElement][2818]** The flex row the field shares with its buttons
+- `field` **[HTMLElement][2818]** The textarea
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useMessageField
 
@@ -14182,17 +14209,17 @@ reads aloud with, each asked for apart: OpenRouter lists them apart.
 
 ## lists
 
-Type: [Map][2798]<[string][2794], [ModelList][2041]>
+Type: [Map][2800]<[string][2796], [ModelList][2043]>
 
 ## ModelList
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `models` **[Array][2796]\<AIModel>** The last list the provider gave
-- `loading` **[boolean][2800]** Whether it is being asked again
-- `failed` **[boolean][2800]** Whether the last asking failed
+- `models` **[Array][2798]\<AIModel>** The last list the provider gave
+- `loading` **[boolean][2802]** Whether it is being asked again
+- `failed` **[boolean][2802]** Whether the last asking failed
 
 ## latest
 
@@ -14206,14 +14233,14 @@ Type: ReadonlyArray\<ProviderKind>
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 - `kind` **ProviderKind**&#x20;
 
 ## keyOf
 
 ### Parameters
 
-- `signature` **[string][2794]**&#x20;
+- `signature` **[string][2796]**&#x20;
 
 ## useModelLists
 
@@ -14223,7 +14250,7 @@ The provider's list, if it has been asked for.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 - `kind` **ProviderKind?** (optional, default `'chat'`)
 
 ## listOf
@@ -14241,13 +14268,13 @@ were another server's answer, and the next Connect asks the new one.
 
 ### Parameters
 
-- `providerId` **[string][2794]**&#x20;
+- `providerId` **[string][2796]**&#x20;
 
 ## forget
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## composables/useNarration
 
@@ -14277,31 +14304,31 @@ something to hear.
 
 The audio a document has, joined: where each block plays.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `segments` **[Array][2796]<{start: [number][2795], end: [number][2795], index: [number][2795]}>** In seconds, with the block each is
-- `duration` **[number][2795]** Seconds
-- `key` **[string][2794]** What it was joined from; see `trackKeyOf`
+- `segments` **[Array][2798]<{start: [number][2797], end: [number][2797], index: [number][2797]}>** In seconds, with the block each is
+- `duration` **[number][2797]** Seconds
+- `key` **[string][2796]** What it was joined from; see `trackKeyOf`
 
 ## Reading
 
 A document's reading: the audio it has, and how the last run went.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `status` **(`"idle"` | `"running"` | `"done"` | `"stopped"` | `"failed"`)** The last run, or the one under way
-- `done` **[number][2795]** How many utterances this run has read
-- `total` **[number][2795]** How many it set out to
-- `current` **([string][2794] | null)** The signature being asked for now
-- `failed` **([string][2794] | null)** The signature the last run failed on
-- `error` **([string][2794] | null)** Why it failed, when it did
-- `clips` **[Map][2798]<[string][2794], [ArrayBuffer][2804]>** The audio, by signature. Reactive.
-- `track` **([ReadingTrack][2059] | null)** The audio joined, in document order
-- `url` **([string][2794] | null)** The track as an object URL, for a player
+- `done` **[number][2797]** How many utterances this run has read
+- `total` **[number][2797]** How many it set out to
+- `current` **([string][2796] | null)** The signature being asked for now
+- `failed` **([string][2796] | null)** The signature the last run failed on
+- `error` **([string][2796] | null)** Why it failed, when it did
+- `clips` **[Map][2800]<[string][2796], [ArrayBuffer][2806]>** The audio, by signature. Reactive.
+- `track` **([ReadingTrack][2061] | null)** The audio joined, in document order
+- `url` **([string][2796] | null)** The track as an object URL, for a player
 
 ## clearNarrationInstances
 
@@ -14309,15 +14336,15 @@ Drop every instance, letting go of their audio. For tests.
 
 ## NarrationApi
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## useNarration
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[NarrationApi][2064]**&#x20;
+Returns **[NarrationApi][2066]**&#x20;
 
 ## choice
 
@@ -14329,7 +14356,7 @@ one last picked anywhere.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## addVoice
 
@@ -14347,7 +14374,7 @@ Type: TtsVoice
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `updates` **Partial\<TtsVoice>**&#x20;
 
 ## removeVoice
@@ -14357,25 +14384,25 @@ voice. Blocks it spoke read in the default voice from here.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## setDefaultVoice
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## setHints
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## setFilters
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## blocksOf
 
@@ -14384,13 +14411,13 @@ document is open.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## textsOf
 
 ### Parameters
 
-- `blocks` **[Array][2796]\<Block>**&#x20;
+- `blocks` **[Array][2798]\<Block>**&#x20;
 
 ## speakersOf
 
@@ -14399,8 +14426,8 @@ its blocks now.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `blocks` **[Array][2796]\<Block>?** The blocks, when the caller has them (optional, default `blocksOf(documentId)`)
+- `documentId` **[string][2796]**&#x20;
+- `blocks` **[Array][2798]\<Block>?** The blocks, when the caller has them (optional, default `blocksOf(documentId)`)
 
 ## setSpeaker
 
@@ -14409,9 +14436,9 @@ however many there are.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `indices` **[Array][2796]<[number][2795]>**&#x20;
-- `voiceId` **([string][2794] | null)**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `indices` **[Array][2798]<[number][2797]>**&#x20;
+- `voiceId` **([string][2796] | null)**&#x20;
 
 ## utterancesOf
 
@@ -14420,9 +14447,9 @@ its blocks, in their speakers' voices, filters and hints applied.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `blocks` **[Array][2796]\<Block>?** (optional, default `blocksOf(documentId)`)
-- `speakers` **[Array][2796]<([string][2794] | null)>?** (optional, default `speakersOf(documentId,blocks)`)
+- `documentId` **[string][2796]**&#x20;
+- `blocks` **[Array][2798]\<Block>?** (optional, default `blocksOf(documentId)`)
+- `speakers` **[Array][2798]<([string][2796] | null)>?** (optional, default `speakersOf(documentId,blocks)`)
 
 ## watching
 
@@ -14430,33 +14457,33 @@ How many narration panels are showing.
 
 ## readings
 
-Type: [Map][2798]<[string][2794], [Reading][2061]>
+Type: [Map][2800]<[string][2796], [Reading][2063]>
 
 ## controllers
 
-Type: [Map][2798]<[string][2794], AbortController>
+Type: [Map][2800]<[string][2796], AbortController>
 
 ## readingOf
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## ensureReading
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Reading][2061]**&#x20;
-
-## reading
-
-Type: [Reading][2061]
+Returns **[Reading][2063]**&#x20;
 
 ## reading
 
-Type: ([Reading][2061] | null)
+Type: [Reading][2063]
+
+## reading
+
+Type: ([Reading][2063] | null)
 
 ## audible
 
@@ -14464,15 +14491,15 @@ The utterances there is audio for, which is what a track is joined from.
 
 ### Parameters
 
-- `reading` **[Reading][2061]**&#x20;
-- `utterances` **[Array][2796]\<Utterance>**&#x20;
+- `reading` **[Reading][2063]**&#x20;
+- `utterances` **[Array][2798]\<Utterance>**&#x20;
 
 ## inStep
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `utterances` **[Array][2796]\<Utterance>?** As they stand, when the caller has them (optional, default `utterancesOf(documentId)`)
+- `documentId` **[string][2796]**&#x20;
+- `utterances` **[Array][2798]\<Utterance>?** As they stand, when the caller has them (optional, default `utterancesOf(documentId)`)
 
 ## refreshTrack
 
@@ -14485,13 +14512,13 @@ same utterance with a different take, which no key can tell apart.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `documentId` **[string][2796]**&#x20;
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.fresh` (optional, default `false`)
 
 ## joined
 
-Type: [Array][2796]\<BlobPart>
+Type: [Array][2798]\<BlobPart>
 
 ## keys
 
@@ -14499,11 +14526,11 @@ Each signature's key on disk, worked out once. @type {Map\<string, Promise<strin
 
 ## keys
 
-Type: [WeakMap][2813]<[Element][2803], [string][2794]>
+Type: [WeakMap][2815]<[Element][2805], [string][2796]>
 
 ## keys
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## restoring
 
@@ -14511,7 +14538,7 @@ The documents whose kept audio has been read back, or is being, by
 document and what it was read through: another model finds none, and
 going back to the first finds its audio again.
 
-Type: [Map][2798]<[string][2794], [Promise][2799]\<void>>
+Type: [Map][2800]<[string][2796], [Promise][2801]\<void>>
 
 ## prune
 
@@ -14519,8 +14546,8 @@ Delete the kept audio nothing in the document asks for any more.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `utterances` **[Array][2796]\<Utterance>** As the document stands
+- `documentId` **[string][2796]**&#x20;
+- `utterances` **[Array][2798]\<Utterance>** As the document stands
 
 ## narrate
 
@@ -14534,17 +14561,17 @@ way, this does nothing.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `documentId` **[string][2796]**&#x20;
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.blocks` &#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## has
 
-Type: [Reading][2061]
+Type: [Reading][2063]
 
 ## has
 
@@ -14556,7 +14583,7 @@ Hand the writer the track as a file, named for the document.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## say
 
@@ -14566,7 +14593,7 @@ Resolves once it is back and playing, not when it ends.
 ### Parameters
 
 - `voice` **TtsVoice**&#x20;
-- `text` **[string][2794]**&#x20;
+- `text` **[string][2796]**&#x20;
 
 ## previewHints
 
@@ -14582,11 +14609,11 @@ See `useSpeech`.
 
 ### Parameters
 
-- `key` **[string][2794]** Names what is read, for `useSpeech().current`
-- `markdown` **[string][2794]**&#x20;
-- `voiceId` **([string][2794] | null)?** The voice; the default when absent or gone
+- `key` **[string][2796]** Names what is read, for `useSpeech().current`
+- `markdown` **[string][2796]**&#x20;
+- `voiceId` **([string][2796] | null)?** The voice; the default when absent or gone
 
-Returns **[Promise][2799]\<void>** When it has been read, or stopped
+Returns **[Promise][2801]\<void>** When it has been read, or stopped
 
 ## dispose
 
@@ -14609,8 +14636,8 @@ Where the browser can't say (no IntersectionObserver), every row is near.
 
 ### Parameters
 
-- `options` **[Object][2797]?** (optional, default `{}`)
-  - `options.margin` **[number][2795]?** How far past the box's top and bottom
+- `options` **[Object][2799]?** (optional, default `{}`)
+  - `options.margin` **[number][2797]?** How far past the box's top and bottom
     still counts as near, in pixels (optional, default `400`)
   - `options.root` &#x20;
 
@@ -14622,11 +14649,11 @@ The keys of the rows near the screen.
 
 ## Set
 
-Type: [Set][1817]<[string][2794]>
+Type: [Set][1819]<[string][2796]>
 
 ## Set
 
-Type: [Set][1817]<[string][2794]>
+Type: [Set][1819]<[string][2796]>
 
 ## vNear
 
@@ -14678,49 +14705,49 @@ Without IntersectionObserver — under test — every turn is mounted.
 
 How far off screen a turn is mounted ahead of time: one screen either way.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## BASE_HEIGHT
 
 What a turn takes besides its text: its header, its padding and border.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## LINE_HEIGHT
 
 The height of a line of text until turns at this width have been measured: the chat's prose.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## CHARACTER_WIDTH
 
 How much of the turn's width a character of its text takes, on average.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## UNKNOWN_WIDTH
 
 The width taken until the turns have one.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## NEWEST
 
 How many of the newest turns stay mounted wherever the writer is.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## OPENING
 
 How many of the newest turns are mounted before the page has said which are near.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## STILL_MS
 
 How long the panel has to be still, with no finger on it, before a shift is taken out.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## HOLD
 
@@ -14730,11 +14757,11 @@ Type: [number][2795]
 
 ## TurnLike
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## useNearTurns
 
@@ -14754,7 +14781,7 @@ The height each turn had when it was last mounted, and how wide it was then.
 
 ## measured
 
-Type: [Map][2798]<[string][2794], {height: [number][2795], width: [number][2795]}>
+Type: [Map][2800]<[string][2796], {height: [number][2797], width: [number][2797]}>
 
 ## width
 
@@ -14770,11 +14797,11 @@ The lines each message's text takes, until the text or the width changes.
 
 ## lineCounts
 
-Type: [Map][2798]<[string][2794], {content: [string][2794], perLine: [number][2795], lines: [number][2795]}>
+Type: [Map][2800]<[string][2796], {content: [string][2796], perLine: [number][2797], lines: [number][2797]}>
 
 ## elements
 
-Type: [Map][2798]<[string][2794], [Element][2803]>
+Type: [Map][2800]<[string][2796], [Element][2805]>
 
 ## shift
 
@@ -14796,7 +14823,7 @@ The element listened to for touches and scrolling, once there is one.
 
 ## listened
 
-Type: ([HTMLElement][2816] | null)
+Type: ([HTMLElement][2818] | null)
 
 ## intersect
 
@@ -14812,7 +14839,7 @@ Whether the turn is in the page, rather than standing as a block.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## perLine
 
@@ -14824,8 +14851,8 @@ The lines a turn's text takes, counted once for each message and width.
 
 ### Parameters
 
-- `turn` **[TurnLike][2148]**&#x20;
-- `chars` **[number][2795]**&#x20;
+- `turn` **[TurnLike][2150]**&#x20;
+- `chars` **[number][2797]**&#x20;
 
 ## guesses
 
@@ -14837,7 +14864,7 @@ The height the turn stands at while it is not mounted.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## calibrate
 
@@ -14851,8 +14878,8 @@ An editor opened or closed in a turn.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `on` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## onScreen
 
@@ -14860,9 +14887,9 @@ The first turn on screen, and how far below the top of the scroller it is.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
+- `root` **[Element][2805]**&#x20;
 
-Returns **({el: [Element][2803], top: [number][2795]} | null)**&#x20;
+Returns **({el: [Element][2805], top: [number][2797]} | null)**&#x20;
 
 ## onScreen
 
@@ -14871,9 +14898,9 @@ away, or not there with the AI switched off.
 
 ### Parameters
 
-- `panel` **[WriterPanel][2785]**&#x20;
+- `panel` **[WriterPanel][2787]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## keepInPlace
 
@@ -14884,8 +14911,8 @@ did, and nothing else.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
-- `was` **({el: [Element][2803], top: [number][2795]} | null)**&#x20;
+- `root` **[Element][2805]**&#x20;
+- `was` **({el: [Element][2805], top: [number][2797]} | null)**&#x20;
 
 ## shiftBy
 
@@ -14893,8 +14920,8 @@ Shift the turns' container down, or up for a negative distance.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
-- `by` **[number][2795]**&#x20;
+- `root` **[Element][2805]**&#x20;
+- `by` **[number][2797]**&#x20;
 
 ## unshift
 
@@ -14903,7 +14930,7 @@ nothing on screen moves. For once the panel is still.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
+- `root` **[Element][2805]**&#x20;
 
 ## stillSoon
 
@@ -14912,7 +14939,7 @@ it has been still long enough.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
+- `root` **[Element][2805]**&#x20;
 
 ## rearrange
 
@@ -14920,7 +14947,7 @@ Change what the turns stand at, keeping the one being read where it is.
 
 ### Parameters
 
-- `root` **[Element][2803]**&#x20;
+- `root` **[Element][2805]**&#x20;
 - `change` &#x20;
 
 ## useTurnHolder
@@ -14944,7 +14971,7 @@ is open.
 
 ### Parameters
 
-- `on` **[boolean][2800]**&#x20;
+- `on` **[boolean][2802]**&#x20;
 
 ## useTurnState
 
@@ -14954,7 +14981,7 @@ it is the component's own, as a ref would be.
 
 ### Parameters
 
-- `key` **[string][2794]** What it belongs to: a message id and what is open in it
+- `key` **[string][2796]** What it belongs to: a message id and what is open in it
 - `initial` **T**&#x20;
 
 ## composables/useNewDocument
@@ -14976,13 +15003,13 @@ outline was next looked at.
 
 Whether the outline is on screen, for a new document to be named in.
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useNewDocument
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## composables/usePagePress
 
@@ -15028,26 +15055,26 @@ Design: `.llm/images_design.md`.
 The bytes of pictures just taken, by key, until storage has them: the
 editor shows a picture the moment it is pasted.
 
-Type: [Map][2798]<[string][2794], [Blob][2810]>
+Type: [Map][2800]<[string][2796], [Blob][2812]>
 
 ## copying
 
 The bytes of pictures being copied from another document, by the key of
 the copy, until storage has them.
 
-Type: [Map][2798]<[string][2794], [Promise][2799]<([Blob][2810] | null)>>
+Type: [Map][2800]<[string][2796], [Promise][2801]<([Blob][2812] | null)>>
 
 ## usePictures
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## bytes
 
 ### Parameters
 
-- `key` **[string][2794]**&#x20;
+- `key` **[string][2796]**&#x20;
 
 ## describe
 
@@ -15055,8 +15082,8 @@ What a picture's path is.
 
 ### Parameters
 
-- `src` **[string][2794]**&#x20;
-- `fromId` **([string][2794] | null)?** The document it is in, which a link is read from
+- `src` **[string][2796]**&#x20;
+- `fromId` **([string][2796] | null)?** The document it is in, which a link is read from
 
 Returns **PictureSource**&#x20;
 
@@ -15069,10 +15096,10 @@ this document's own, is its path as it is.
 
 ### Parameters
 
-- `documentId` **[string][2794]** The text document it is pasted into
-- `src` **[string][2794]**&#x20;
+- `documentId` **[string][2796]** The text document it is pasted into
+- `src` **[string][2796]**&#x20;
 
-Returns **[string][2794]** The path to write
+Returns **[string][2796]** The path to write
 
 ## bytesOf
 
@@ -15081,10 +15108,10 @@ them here: a document's own, or a file document's.
 
 ### Parameters
 
-- `src` **[string][2794]**&#x20;
-- `fromId` **([string][2794] | null)?**&#x20;
+- `src` **[string][2796]**&#x20;
+- `fromId` **([string][2796] | null)?**&#x20;
 
-Returns **[Promise][2799]<({blob: [Blob][2810], name: [string][2794]} | null)>**&#x20;
+Returns **[Promise][2801]<({blob: [Blob][2812], name: [string][2796]} | null)>**&#x20;
 
 ## composables/usePictureViewer
 
@@ -15101,12 +15128,12 @@ One state for the app: every caller shares the same picture.
 
 A picture to show.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `key` **[string][2794]** What its bytes are kept by, which the editor shows them by too
-- `alt` **[string][2794]?** Its alt text
+- `key` **[string][2796]** What its bytes are kept by, which the editor shows them by too
+- `alt` **[string][2796]?** Its alt text
 
 ## shown
 
@@ -15124,13 +15151,13 @@ do with it.
 
 What the switch is called, on the outline's menu and the tab strip's.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## usePlainText
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## plainTextItem
 
@@ -15140,7 +15167,7 @@ document has a kind to switch; a folder gets none.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## composables/usePrint
 
@@ -15162,7 +15189,7 @@ window's title is the document's meanwhile: the dialog names the PDF by it.
 The page being printed, the title it took the place of, and the keys of
 the pictures it shows, each given back when it goes.
 
-Type: ({page: [HTMLElement][2816], title: [string][2794], keys: [Array][2796]<[string][2794]>} | null)
+Type: ({page: [HTMLElement][2818], title: [string][2796], keys: [Array][2798]<[string][2796]>} | null)
 
 ## begun
 
@@ -15183,9 +15210,9 @@ the code for a key, and keep it on the connection.
 
 <!---->
 
-- Throws **[Error][2801]** With what the writer should be told
+- Throws **[Error][2803]** With what the writer should be told
 
-Returns **[Promise][2799]<[string][2794]>** The connection's id
+Returns **[Promise][2801]<[string][2796]>** The connection's id
 
 ## isPrintKey
 
@@ -15193,9 +15220,9 @@ Whether a key is the print's: Command-P on a Mac, Control-P elsewhere.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## usePrint
 
@@ -15210,7 +15237,7 @@ plain one, a file or a folder.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## ready
 
@@ -15218,10 +15245,10 @@ Put a document's page in the app's, or say why it couldn't be.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `failed` **[string][2794]** What didn't happen, for the writer
+- `documentId` **[string][2796]**&#x20;
+- `failed` **[string][2796]** What didn't happen, for the writer
 
-Returns **[Promise][2799]<({name: [string][2794]} | null)>** What it is called, once it is
+Returns **[Promise][2801]<({name: [string][2796]} | null)>** What it is called, once it is
 ready; null for a document that doesn't print, or a page not made
 
 ## ready
@@ -15229,15 +15256,15 @@ ready; null for a document that doesn't print, or a page not made
 The saved profiles load from the database, so anything that must not read
 a half-built library waits on this first.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## ready
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it is ready for what wants its documents
+Returns **[Promise][2801]<[boolean][2802]>** Whether it is ready for what wants its documents
 
 ## ready
 
@@ -15245,7 +15272,7 @@ Settles once the saved prompts have loaded. The built-ins are always
 there, but a saved prompt looked up before this resolves is not — so
 anything about to send a chat's prompt waits on it first.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## ready
 
@@ -15260,9 +15287,9 @@ Print a document through the system's print dialog.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## exportPdf
 
@@ -15271,9 +15298,9 @@ through the print dialog in a browser.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## usePrintKey
 
@@ -15320,13 +15347,13 @@ A chat or a project already on one runs on it all the same.
 A profile as the library hands it over: the same shape whether it ships with
 the app or was saved.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
-- `name` **[string][2794]**&#x20;
-- `readOnly` **[boolean][2800]** True for the ones that ship with the app
+- `id` **[string][2796]**&#x20;
+- `name` **[string][2796]**&#x20;
+- `readOnly` **[boolean][2802]** True for the ones that ship with the app
 
 ## NSFW_COUNTERPARTS
 
@@ -15343,7 +15370,7 @@ The preset a profile never picked on starts chats on: the one chats ran
 on before profiles kept their own, while it is here, then the built-in
 one, then any.
 
-Returns **([string][2794] | [undefined][2802])**&#x20;
+Returns **([string][2796] | [undefined][2804])**&#x20;
 
 ## storedEntry
 
@@ -15379,18 +15406,18 @@ callers read as the project's default.
 
 ### Parameters
 
-- `id` **([string][2794] | null | [undefined][2802])**&#x20;
+- `id` **([string][2796] | null | [undefined][2804])**&#x20;
 
-Returns **([ProfileEntry][2260] | null)**&#x20;
+Returns **([ProfileEntry][2262] | null)**&#x20;
 
 ## saveProfile
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
+- `name` **[string][2796]**&#x20;
 - `settings` &#x20;
 
-Returns **[ProfileEntry][2260]**&#x20;
+Returns **[ProfileEntry][2262]**&#x20;
 
 ## copyName
 
@@ -15400,9 +15427,9 @@ numbered on past a name already taken.
 
 ### Parameters
 
-- `source` **[ProfileEntry][2260]**&#x20;
+- `source` **[ProfileEntry][2262]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## freeProfileName
 
@@ -15410,9 +15437,9 @@ A name no profile has yet: this one, or this one numbered, `New Profile (2)`.
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
+- `name` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## duplicateProfile
 
@@ -15420,17 +15447,17 @@ A copy of a profile under a new name, with changes over its settings.
 
 ### Parameters
 
-- `id` **[string][2794]** The profile to copy
+- `id` **[string][2796]** The profile to copy
 - `changes` (optional, default `{}`)
 
-Returns **([ProfileEntry][2260] | null)**&#x20;
+Returns **([ProfileEntry][2262] | null)**&#x20;
 
 ## chatDefaultId
 
 The profile new chats start on where a project has not chosen one: the
 one chosen in the settings, while it is there, and Default otherwise.
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## roleplayDefaultId
 
@@ -15439,16 +15466,16 @@ settings, while it is there, and Roleplay otherwise — which the NSFW
 switch puts its counterpart in place of, as it does for any chat on it.
 A profile of the writer's own stays theirs whichever way the switch is.
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## updateProfile
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `updates` &#x20;
 
-Returns **([ProfileEntry][2260] | null)**&#x20;
+Returns **([ProfileEntry][2262] | null)**&#x20;
 
 ##
 
@@ -15462,7 +15489,7 @@ beside it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `choices` **ProfileChoices**&#x20;
 
 ## composables/useProjectActions
@@ -15489,11 +15516,11 @@ or by another device to itself and then brought back out of the trash here.
 
 ## ItemsOptions
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `current` **[boolean][2800]?** It is the project open in this window
+- `current` **[boolean][2802]?** It is the project open in this window
 
 ## useProjectActions
 
@@ -15508,16 +15535,16 @@ since the menu opened is shown there.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether it is here to use
+Returns **[Promise][2801]<[boolean][2802]>** Whether it is here to use
 
 ## showSettings
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `current` **[boolean][2800]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `current` **[boolean][2802]**&#x20;
 - `part` **`"sharing"`?**&#x20;
 
 ## exportProject
@@ -15526,8 +15553,8 @@ As it would be published; a backup is in the settings.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `current` **[boolean][2800]**&#x20;
+- `storyId` **[string][2796]**&#x20;
+- `current` **[boolean][2802]**&#x20;
 
 ## confirmKeepHere
 
@@ -15535,7 +15562,7 @@ Keep a project on this device only, once the writer has said so.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## syncAgain
 
@@ -15543,7 +15570,7 @@ Sync a project again, having kept it on this device only.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## itemsFor
 
@@ -15551,11 +15578,11 @@ The menu items for a project.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
-- `options` **[ItemsOptions][2292]?** (optional, default `{}`)
+- `storyId` **[string][2796]**&#x20;
+- `options` **[ItemsOptions][2294]?** (optional, default `{}`)
   - `options.current` (optional, default `false`)
 
-Returns **[Array][2796]<[Object][2797]>**&#x20;
+Returns **[Array][2798]<[Object][2799]>**&#x20;
 
 ## composables/useProjects
 
@@ -15594,15 +15621,15 @@ root keeps the answer.
 
 ### Parameters
 
-- `storyIds` **[Array][2796]<[string][2794]>**&#x20;
+- `storyIds` **[Array][2798]<[string][2796]>**&#x20;
 
 ## nameOf
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## editedOf
 
@@ -15611,9 +15638,9 @@ project whose root does not say yet; `init` works it out.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
-Returns **([number][2795] | [undefined][2802])**&#x20;
+Returns **([number][2797] | [undefined][2804])**&#x20;
 
 ## rows
 
@@ -15626,13 +15653,13 @@ finds for itself. One open in another window already is shown there.
 
 ### Parameters
 
-- `storyId` **[string][2794]?**&#x20;
+- `storyId` **[string][2796]?**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ##
 
-Type: ([MouseEvent][2815] | [KeyboardEvent][2812] | [undefined][2802])
+Type: ([MouseEvent][2817] | [KeyboardEvent][2814] | [undefined][2804])
 
 ## lookElsewhere
 
@@ -15645,7 +15672,7 @@ a project come, gone or renamed there. The projects this window holds are
 its own and stay as they are, and what it has yet to save is saved
 first, so that a project it has just made is not taken for gone.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## refresh
 
@@ -15654,10 +15681,10 @@ be chosen again: a page cannot keep hold of one.
 
 ### Parameters
 
-- `folderId` **[string][2794]** The repository folder
+- `folderId` **[string][2796]** The repository folder
 - `options` (optional, default `{}`)
 
-Returns **[Promise][2799]<[RepositoryImported][2415]>**&#x20;
+Returns **[Promise][2801]<[RepositoryImported][2417]>**&#x20;
 
 ## create
 
@@ -15669,11 +15696,11 @@ it has been.
 
 ### Parameters
 
-- `title` **[string][2794]**&#x20;
-- `$1` **[Object][2797]** (optional, default `{}`)
+- `title` **[string][2796]**&#x20;
+- `$1` **[Object][2799]** (optional, default `{}`)
   - `$1.open` (optional, default `true`)
 
-Returns **[Promise][2799]\<Story>**&#x20;
+Returns **[Promise][2801]\<Story>**&#x20;
 
 ## create
 
@@ -15683,9 +15710,9 @@ in again.
 
 ### Parameters
 
-- `project` **[string][2794]**&#x20;
+- `project` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[string][2794]>**&#x20;
+Returns **[Promise][2801]<[string][2796]>**&#x20;
 
 ## importFile
 
@@ -15698,7 +15725,7 @@ or a zip without a backup in it, is a Scrivener project.
 
 - `file` **File**&#x20;
 
-Returns **[Promise][2799]\<Story>**&#x20;
+Returns **[Promise][2801]\<Story>**&#x20;
 
 ## importScrivener
 
@@ -15711,7 +15738,7 @@ The project is read and checked before anything is made.
 
 - `file` **File**&#x20;
 
-Returns **[Promise][2799]\<Story>**&#x20;
+Returns **[Promise][2801]\<Story>**&#x20;
 
 ## elsewhere
 
@@ -15767,27 +15794,27 @@ is selected if that is a few words on one line.
 
 ## Going
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `documentId` **[string][2794]**&#x20;
-- `query` **[string][2794]**&#x20;
-- `options` **[SearchOptions][2443]**&#x20;
-- `index` **[number][2795]** Which of the document's matches, from 0
-- `at` **[number][2795]?** Where it is in the text, in a document found in
+- `documentId` **[string][2796]**&#x20;
+- `query` **[string][2796]**&#x20;
+- `options` **[SearchOptions][2445]**&#x20;
+- `index` **[number][2797]** Which of the document's matches, from 0
+- `at` **[number][2797]?** Where it is in the text, in a document found in
   as it is
-- `seq` **[number][2795]**&#x20;
+- `seq` **[number][2797]**&#x20;
 
 ## DELAY
 
 How long the typing pauses before the search runs, in ms.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## Kept
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## searches
 
@@ -15797,7 +15824,7 @@ Each project's search, while the app is open. @type {Map\<string, Kept>}
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 Returns **[Kept][1020]**&#x20;
 
@@ -15820,7 +15847,7 @@ yet. Asked by a view when the going changes and when it is made.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 Returns **([Going][790] | null)**&#x20;
 
@@ -15842,7 +15869,7 @@ Whether a project's search is showing, in its outline's place.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## showSearch
 
@@ -15851,7 +15878,7 @@ field: from the outline's search button, or Mod-Shift-F.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## hideSearch
 
@@ -15860,14 +15887,14 @@ for is kept for the next time.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## takeSearchField
 
 Whether the field was asked for since the list last looked: asked by the
 list when it is made, and when an ask comes.
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useProjectSearch
 
@@ -15875,11 +15902,11 @@ The search across one project.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## options
 
@@ -15895,7 +15922,7 @@ What the results were found for.
 
 ## searchedWith
 
-Type: [SearchOptions][2443]
+Type: [SearchOptions][2445]
 
 ## goTo
 
@@ -15903,8 +15930,8 @@ Go to one of a document's matches.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `$1` **[Object][2797]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `$1` **[Object][2799]**&#x20;
   - `$1.index` &#x20;
   - `$1.at` &#x20;
 
@@ -15913,7 +15940,7 @@ Go to one of a document's matches.
 What is selected, if it is a few words on one line: what Mod-Shift-F looks
 for, as Mod-F does.
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## isSearchKey
 
@@ -15921,9 +15948,9 @@ Whether a key is the search's: Shift with the find key.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useProjectSearchKey
 
@@ -15958,20 +15985,20 @@ built-ins are read-only, so editing one is what makes that copy — see
 
 - `prompt` **AIPrompt** A stored prompt
 
-Returns **[PromptEntry][2382]** The same prompt in library form
+Returns **[PromptEntry][2384]** The same prompt in library form
 
 ## PromptEntry
 
 A prompt as the library presents it, whether it came from source or storage.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]** Prompt identifier
-- `name` **[string][2794]** Display name
-- `content` **[string][2794]** The prompt text
-- `readOnly` **[boolean][2800]** True for the prompts that ship with the app
+- `id` **[string][2796]** Prompt identifier
+- `name` **[string][2796]** Display name
+- `content` **[string][2796]** The prompt text
+- `readOnly` **[boolean][2802]** True for the prompts that ship with the app
 
 ## usePrompts
 
@@ -15983,9 +16010,9 @@ Look up a prompt from either half of the library.
 
 ### Parameters
 
-- `id` **[string][2794]** Prompt ID
+- `id` **[string][2796]** Prompt ID
 
-Returns **([PromptEntry][2382] | null)** The prompt, or null if it no longer exists
+Returns **([PromptEntry][2384] | null)** The prompt, or null if it no longer exists
 
 ## duplicatePrompt
 
@@ -15995,10 +16022,10 @@ prompt of the user's own.
 
 ### Parameters
 
-- `id` **[string][2794]** Prompt to copy
-- `content` **[string][2794]?** Text for the copy, if not the original's
+- `id` **[string][2796]** Prompt to copy
+- `content` **[string][2796]?** Text for the copy, if not the original's
 
-Returns **([PromptEntry][2382] | null)** The copy, or null if there is nothing to copy
+Returns **([PromptEntry][2384] | null)** The copy, or null if there is nothing to copy
 
 ## updatePrompt
 
@@ -16007,10 +16034,10 @@ rather than silently forked.
 
 ### Parameters
 
-- `id` **[string][2794]** Prompt ID
+- `id` **[string][2796]** Prompt ID
 - `updates` &#x20;
 
-Returns **([PromptEntry][2382] | null)** The updated prompt, or null if it can't be edited
+Returns **([PromptEntry][2384] | null)** The updated prompt, or null if it can't be edited
 
 ## deletePrompt
 
@@ -16019,9 +16046,9 @@ copy of the text.
 
 ### Parameters
 
-- `id` **[string][2794]** Prompt ID
+- `id` **[string][2796]** Prompt ID
 
-Returns **[boolean][2800]** True if deleted
+Returns **[boolean][2802]** True if deleted
 
 ## useReactiveTime
 
@@ -16030,7 +16057,7 @@ This allows relative time displays to update automatically without page refresh
 
 ### Parameters
 
-- `updateInterval` **[number][2795]** Update interval in milliseconds (default: 1 minute) (optional, default `60000`)
+- `updateInterval` **[number][2797]** Update interval in milliseconds (default: 1 minute) (optional, default `60000`)
 
 ## formatRelativeTime
 
@@ -16038,9 +16065,9 @@ Format a timestamp as relative time using the reactive 'now' value
 
 ### Parameters
 
-- `timestamp` **[number][2795]** Unix timestamp in milliseconds
+- `timestamp` **[number][2797]** Unix timestamp in milliseconds
 
-Returns **[string][2794]** Formatted relative time string
+Returns **[string][2796]** Formatted relative time string
 
 ## composables/useReadingConfirm
 
@@ -16069,7 +16096,7 @@ Ask whether reading may stop asking; true when the writer says so.
 
 ## guide
 
-Type: [object][2797]
+Type: [object][2799]
 
 ## composables/useRepositoryImport
 
@@ -16110,39 +16137,39 @@ Where an import is, for the dialog to say.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## RepositoryImported
 
 What an import or a refresh did.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `folderId` **[string][2794]** The repository folder
-- `name` **[string][2794]** Its source's name
-- `files` **[number][2795]** How many files came in
+- `folderId` **[string][2796]** The repository folder
+- `name` **[string][2796]** Its source's name
+- `files` **[number][2797]** How many files came in
 - `left` **LeftOut** What was left out, and why
 - `refreshed` **Refreshed?** For a refresh, what changed
 
 ## ImportOptions
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `parentId` **[string][2794]?** Where a new repository goes; the project's top otherwise
+- `parentId` **[string][2796]?** Where a new repository goes; the project's top otherwise
 - `signal` **AbortSignal?**&#x20;
 - `onStep` **OnStep?**&#x20;
 
 ##
 
-Type: [number][2795]
+Type: [number][2797]
 
 ##
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## importFolder
 
@@ -16153,7 +16180,7 @@ A folder chosen with the folder chooser, or dropped on the tree.
 - `listed` &#x20;
 - `options` (optional, default `{}`)
 
-Returns **[Promise][2799]<[RepositoryImported][2415]>**&#x20;
+Returns **[Promise][2801]<[RepositoryImported][2417]>**&#x20;
 
 ## source
 
@@ -16169,20 +16196,20 @@ A repository on GitHub, by its URL.
 
 ### Parameters
 
-- `url` **[string][2794]**&#x20;
+- `url` **[string][2796]**&#x20;
 - `options` (optional, default `{}`)
 
-Returns **[Promise][2799]<[RepositoryImported][2415]>**&#x20;
+Returns **[Promise][2801]<[RepositoryImported][2417]>**&#x20;
 
 ## fromGitHub
 
 ### Parameters
 
 - `address` &#x20;
-- `at` **({ref: [string][2794], subpath: [string][2794]} | [undefined][2802])**&#x20;
+- `at` **({ref: [string][2796], subpath: [string][2796]} | [undefined][2804])**&#x20;
 - `options` &#x20;
 
-Returns **[Promise][2799]<[RepositoryImported][2415]>**&#x20;
+Returns **[Promise][2801]<[RepositoryImported][2417]>**&#x20;
 
 ## describeRepositoryImport
 
@@ -16193,15 +16220,15 @@ unsaid, as what came in does: the outline shows it.
 
 ### Parameters
 
-- `result` **[RepositoryImported][2415]**&#x20;
+- `result` **[RepositoryImported][2417]**&#x20;
 
 ##
 
-Type: [number][2795]
+Type: [number][2797]
 
 ##
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## composables/useReveal
 
@@ -16223,7 +16250,7 @@ where the projects are files.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## composables/useSaveBeforeClosing
 
@@ -16236,7 +16263,7 @@ another window to take.
 Save what is waiting to be saved. Edits wait twice on the way to the
 database, in the open document and then the store: both are saved.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## useSaveBeforeClosing
 
@@ -16249,7 +16276,7 @@ The window width, in pixels, below which the desktop layout's sidebar,
 editor and chat do not fit side by side: the outline is cut to a few
 letters and the chat to a column. See shownLayout in the writer's layout.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## useScreenSize
 
@@ -16257,25 +16284,25 @@ Composable to detect screen size and check if it matches Tailwind's md breakpoin
 
 ## SearchOptions
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `threshold` **[number][2795]?** Fuzzy match tolerance (0 = exact, 1 = match anything)
-- `minMatchCharLength` **[number][2795]?** Minimum characters before searching
-- `includeScore` **[boolean][2800]?** Include match scores in results
-- `ignoreLocation` **[boolean][2800]?** Search anywhere in text
-- `debounceMs` **[number][2795]?** Debounce time in milliseconds
+- `threshold` **[number][2797]?** Fuzzy match tolerance (0 = exact, 1 = match anything)
+- `minMatchCharLength` **[number][2797]?** Minimum characters before searching
+- `includeScore` **[boolean][2802]?** Include match scores in results
+- `ignoreLocation` **[boolean][2802]?** Search anywhere in text
+- `debounceMs` **[number][2797]?** Debounce time in milliseconds
 
 ## SearchResult
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `item` **T** The original item
-- `score` **[number][2795]?** Match score (lower is better)
-- `matches` **[Object][2797]?** Match details
+- `score` **[number][2797]?** Match score (lower is better)
+- `matches` **[Object][2799]?** Match details
 
 ## useSearch
 
@@ -16284,7 +16311,7 @@ Composable for fuzzy searching with Fuse.js
 ### Parameters
 
 - `items` &#x20;
-- `options` **[SearchOptions][2443]\<T>** Search configuration
+- `options` **[SearchOptions][2445]\<T>** Search configuration
 
 ## stripHtml
 
@@ -16292,9 +16319,9 @@ Strip HTML tags from text
 
 ### Parameters
 
-- `html` **[string][2794]** HTML string to strip
+- `html` **[string][2796]** HTML string to strip
 
-Returns **[string][2794]** Plain text
+Returns **[string][2796]** Plain text
 
 ## composables/useSettingsFile
 
@@ -16317,7 +16344,7 @@ Import the settings file a script left, if there is one. Called once, as
 the app opens, before it mounts. Never throws: a file that can't be read
 is said so once the app is up, and the app opens as it would without one.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## useSettingsFileNotice
 
@@ -16368,13 +16395,13 @@ the settings close.
 The section asked for, handed over once so the settings do not keep
 jumping back to it.
 
-Returns **([SettingsSection][2455] | null)**&#x20;
+Returns **([SettingsSection][2457] | null)**&#x20;
 
 ## takePart
 
 The part asked for, handed over once, as the section is.
 
-Returns **([SettingsPart][2456] | null)**&#x20;
+Returns **([SettingsPart][2458] | null)**&#x20;
 
 ## sharingByStore
 
@@ -16387,7 +16414,7 @@ its rows, by the store they read.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## active
 
@@ -16401,7 +16428,7 @@ What the others see of a document, in a project shared so.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 Returns **(Sharing | null)**&#x20;
 
@@ -16411,7 +16438,7 @@ What a document's row shows: shared, seen only on the way, or nothing.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 Returns **(`"shared"` | `"partly"` | null)**&#x20;
 
@@ -16422,8 +16449,8 @@ documents it is in up to its folder.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `shared` **[boolean][2800]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `shared` **[boolean][2802]**&#x20;
 
 ## composables/useSidebarTab
 
@@ -16442,7 +16469,7 @@ One state for the app: every caller shares the same request.
 
 A list asked for, and whether the sidebar opens for it.
 
-Type: {tab: SidebarTab, open: [boolean][2800]}
+Type: {tab: SidebarTab, open: [boolean][2802]}
 
 ## useSidebarTab
 
@@ -16472,7 +16499,7 @@ The channel a tab that finished a sign-in tells the app's other windows
 on: the tab is opened with no way back to the one that opened it, so the
 service signed in at has none either.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## listening
 
@@ -16495,8 +16522,8 @@ service sent the writer back to says so, and closes.
 
 ### Parameters
 
-- `provider` **[string][2794]** The connection's type
-- `providerId` **[string][2794]** The connection the key is on
+- `provider` **[string][2796]** The connection's type
+- `providerId` **[string][2796]** The connection the key is on
 
 ## openApart
 
@@ -16507,7 +16534,7 @@ by the page that ends up in it.
 
 ### Parameters
 
-- `address` **[string][2794]**&#x20;
+- `address` **[string][2796]**&#x20;
 
 ## signInPath
 
@@ -16515,9 +16542,9 @@ Where a service sends the writer back after signing in.
 
 ### Parameters
 
-- `type` **[string][2794]** The connection's type: `openrouter`, `nanogpt`
+- `type` **[string][2796]** The connection's type: `openrouter`, `nanogpt`
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## WAIT_MS
 
@@ -16527,13 +16554,13 @@ How long the desktop window waits for the writer to come back.
 
 ### Parameters
 
-- `ms` **[number][2795]**&#x20;
+- `ms` **[number][2797]**&#x20;
 
 ## useSignIn
 
 ### Parameters
 
-- `type` **[string][2794]** The connection's type, one with a sign-in
+- `type` **[string][2796]** The connection's type, one with a sign-in
 
 ## service
 
@@ -16581,28 +16608,28 @@ switched off. Nothing, when nothing in them names it.
 ### Parameters
 
 - `settings` &#x20;
-- `from` **[string][2794]**&#x20;
-- `to` **[string][2794]**&#x20;
+- `from` **[string][2796]**&#x20;
+- `to` **[string][2796]**&#x20;
 
 ## ImportRow
 
 A skill found in what the writer handed over, as the import shows it before
 anything is kept.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `path` **[string][2794]** Where it was found
-- `text` **[string][2794]** Its SKILL.md
-- `files` **[Array][2796]\<SkillFile>** What came with it
-- `dropped` **[Array][2796]<[string][2794]>** What was left behind, and why
-- `ignored` **[Array][2796]<[string][2794]>** Fields in it this app does not use
-- `errors` **[Array][2796]<[string][2794]>** Why its file does not read; it cannot come in
-- `name` **[string][2794]** What it is called, when it reads
-- `replaces` **([string][2794] | null)** One of the writer's own it would replace,
+- `path` **[string][2796]** Where it was found
+- `text` **[string][2796]** Its SKILL.md
+- `files` **[Array][2798]\<SkillFile>** What came with it
+- `dropped` **[Array][2798]<[string][2796]>** What was left behind, and why
+- `ignored` **[Array][2798]<[string][2796]>** Fields in it this app does not use
+- `errors` **[Array][2798]<[string][2796]>** Why its file does not read; it cannot come in
+- `name` **[string][2796]** What it is called, when it reads
+- `replaces` **([string][2796] | null)** One of the writer's own it would replace,
   having the same name
-- `problem` **[string][2794]** Why it cannot come in under its name, when it
+- `problem` **[string][2796]** Why it cannot come in under its name, when it
   is not one of theirs that has it: it needs another
 
 ## useSkills
@@ -16617,10 +16644,10 @@ another of theirs.
 
 ### Parameters
 
-- `name` **[string][2794]**&#x20;
-- `exceptId` **([string][2794] | null)?** The skill being saved, which may keep its own (optional, default `null`)
+- `name` **[string][2796]**&#x20;
+- `exceptId` **([string][2796] | null)?** The skill being saved, which may keep its own (optional, default `null`)
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## carryRename
 
@@ -16631,8 +16658,8 @@ old turns keep the name they were run under.
 
 ### Parameters
 
-- `from` **[string][2794]**&#x20;
-- `to` **[string][2794]**&#x20;
+- `from` **[string][2796]**&#x20;
+- `to` **[string][2796]**&#x20;
 
 ##
 
@@ -16652,7 +16679,7 @@ gives it.
 
 - `skill` **StoredSkill**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## nameFrom
 
@@ -16661,10 +16688,10 @@ under: a name as names go, and nobody else's.
 
 ### Parameters
 
-- `text` **[string][2794]**&#x20;
-- `id` **([string][2794] | null)** The skill, which may keep its own; none for a new one
+- `text` **[string][2796]**&#x20;
+- `id` **([string][2796] | null)** The skill, which may keep its own; none for a new one
 
-Returns **[string][2794]** Nothing when it gives none it can have
+Returns **[string][2796]** Nothing when it gives none it can have
 
 ## settleNames
 
@@ -16679,7 +16706,7 @@ nothing else has until then.
 
 ### Parameters
 
-- `text` **[string][2794]** The whole SKILL.md
+- `text` **[string][2796]** The whole SKILL.md
 
 Returns **StoredSkill**&#x20;
 
@@ -16692,18 +16719,18 @@ and a change of name carries the rewordings and the switches with it.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `text` **[string][2794]** The whole SKILL.md
+- `id` **[string][2796]**&#x20;
+- `text` **[string][2796]** The whole SKILL.md
 
-Returns **[Promise][2799]<(StoredSkill | null)>** Null for a skill no longer kept
+Returns **[Promise][2801]<(StoredSkill | null)>** Null for a skill no longer kept
 
 ## deleteSkill
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[boolean][2800]>** Whether there was one to delete
+Returns **[Promise][2801]<[boolean][2802]>** Whether there was one to delete
 
 ## saveSkill
 
@@ -16715,12 +16742,12 @@ free. A change of name carries the rewordings and the switches with it.
 
 ### Parameters
 
-- `$0` **[Object][2797]**&#x20;
+- `$0` **[Object][2799]**&#x20;
   - `$0.id` (optional, default `null`)
   - `$0.text` &#x20;
   - `$0.files` &#x20;
 
-Returns **[Promise][2799]<({skill: StoredSkill} | {errors: [Array][2796]<[string][2794]>})>**&#x20;
+Returns **[Promise][2801]<({skill: StoredSkill} | {errors: [Array][2798]<[string][2796]>})>**&#x20;
 
 ## planImport
 
@@ -16733,11 +16760,11 @@ a tool's, or another's in the same batch.
 
 - `found` &#x20;
 
-Returns **[Array][2796]<[ImportRow][2501]>**&#x20;
+Returns **[Array][2798]<[ImportRow][2503]>**&#x20;
 
 ## seen
 
-Type: [Set][1817]<[string][2794]>
+Type: [Set][1819]<[string][2796]>
 
 ## seen
 
@@ -16745,7 +16772,7 @@ A terminal that rang has been looked at, which every window is then told.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
 ## importSkills
 
@@ -16755,13 +16782,13 @@ a skill in again after changing it elsewhere should do.
 
 ### Parameters
 
-- `rows` **[Array][2796]<[ImportRow][2501]>**&#x20;
+- `rows` **[Array][2798]<[ImportRow][2503]>**&#x20;
 
-Returns **[Promise][2799]<{imported: [number][2795], failed: [Array][2796]<[string][2794]>}>**&#x20;
+Returns **[Promise][2801]<{imported: [number][2797], failed: [Array][2798]<[string][2796]>}>**&#x20;
 
 ## failed
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## loaded
 
@@ -16784,11 +16811,11 @@ audio kept and joined into a track. This is for hearing a message once.
 
 ## SpeechRequest
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `lines` **[Array][2796]<[string][2794]>** What to say, a paragraph each, in order
+- `lines` **[Array][2798]<[string][2796]>** What to say, a paragraph each, in order
 
 ## controller
 
@@ -16800,7 +16827,7 @@ A promise, and the means to settle it from outside.
 
 ## promise
 
-Type: [Promise][2799]<[ArrayBuffer][2804]>
+Type: [Promise][2801]<[ArrayBuffer][2806]>
 
 ## speak
 
@@ -16809,17 +16836,17 @@ when the reading is stopped, by `stop` or by another starting.
 
 ### Parameters
 
-- `key` **[string][2794]** What this is a reading of, for `current` to say
-- `request` **[SpeechRequest][2533]**&#x20;
+- `key` **[string][2796]** What this is a reading of, for `current` to say
+- `request` **[SpeechRequest][2535]**&#x20;
   - `request.connection` &#x20;
   - `request.voice` &#x20;
   - `request.lines` &#x20;
 
 <!---->
 
-- Throws **[Error][2801]** When the server refuses a line, or it cannot be played
+- Throws **[Error][2803]** When the server refuses a line, or it cannot be played
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## useSpeech
 
@@ -16842,7 +16869,7 @@ The connection the voices were asked of, so a changed one is asked again.
 
 ### Parameters
 
-- `providerId` **([string][2794] | [undefined][2802])**&#x20;
+- `providerId` **([string][2796] | [undefined][2804])**&#x20;
 - `server` &#x20;
 
 ## useSpeechServer
@@ -16894,7 +16921,7 @@ changed here. What the dictionary manager and the editor's menu change.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## own
 
@@ -16920,17 +16947,17 @@ Stop drawing one grammar lint, where it is.
 
 ### Parameters
 
-- `hash` **[string][2794]** The lint's hash, of it and the words around it
+- `hash` **[string][2796]** The lint's hash, of it and the words around it
 
 ## useSpelling
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## titles
 
-Type: [Array][2796]<[string][2794]>
+Type: [Array][2798]<[string][2796]>
 
 ## on
 
@@ -16938,7 +16965,7 @@ Whether the editor is checked here, rather than by the browser.
 
 ## on
 
-Type: [Map][2798]<[string][2794], [boolean][2800]>
+Type: [Map][2800]<[string][2796], [boolean][2802]>
 
 ## TITLE_BAR_COLORS
 
@@ -16956,7 +16983,7 @@ Apply the specified theme to the document.
 
 ##
 
-Type: [boolean][2800]
+Type: [boolean][2802]
 
 ## useTheme
 
@@ -16982,23 +17009,23 @@ project not saved yet saves it, as a chat does.
 
 ## TerminalInfo
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
-- `project` **[string][2794]** The project it is in, by its id
-- `title` **[string][2794]** What the program in it calls it; empty until one does
-- `rang` **[boolean][2800]** Whether it rang its bell, as a program does when
+- `id` **[string][2796]**&#x20;
+- `project` **[string][2796]** The project it is in, by its id
+- `title` **[string][2796]** What the program in it calls it; empty until one does
+- `rang` **[boolean][2802]** Whether it rang its bell, as a program does when
   it wants the writer, and hasn't been looked at since
 
 ## TerminalsApi
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ## terminals
 
-Type: [Map][2798]<[string][2794], [TerminalInfo][2573]>
+Type: [Map][2800]<[string][2796], [TerminalInfo][2575]>
 
 ## stopWatching
 
@@ -17022,7 +17049,7 @@ What the native side says of a terminal.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 - `event` &#x20;
 
 ## know
@@ -17032,8 +17059,8 @@ makes one is told of it as every window is, and by the call's answer too.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
-- `project` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `project` **[string][2796]**&#x20;
 
 ## watchProjects
 
@@ -17053,7 +17080,7 @@ Forget the terminals and every listener (for testing).
 
 The app's terminals, as this window knows them.
 
-Returns **[TerminalsApi][2575]**&#x20;
+Returns **[TerminalsApi][2577]**&#x20;
 
 ## useToast
 
@@ -17066,12 +17093,12 @@ Show a toast notification
 
 ### Parameters
 
-- `options` **[Object][2797]** Toast options
-  - `options.message` **[string][2794]** The message to display
-  - `options.title` **[string][2794]?** Optional title
-  - `options.type` **[string][2794]** Toast type: 'success', 'error', 'warning', 'info' (optional, default `'info'`)
-  - `options.duration` **[number][2795]** Duration in milliseconds (0 for permanent) (optional, default `5000`)
-  - `options.dismissible` **[boolean][2800]** Whether the toast can be dismissed (optional, default `true`)
+- `options` **[Object][2799]** Toast options
+  - `options.message` **[string][2796]** The message to display
+  - `options.title` **[string][2796]?** Optional title
+  - `options.type` **[string][2796]** Toast type: 'success', 'error', 'warning', 'info' (optional, default `'info'`)
+  - `options.duration` **[number][2797]** Duration in milliseconds (0 for permanent) (optional, default `5000`)
+  - `options.dismissible` **[boolean][2802]** Whether the toast can be dismissed (optional, default `true`)
 
 ## success
 
@@ -17079,8 +17106,8 @@ Show a success toast
 
 ### Parameters
 
-- `message` **[string][2794]** The message to display
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
+- `message` **[string][2796]** The message to display
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
 
 ## warning
 
@@ -17088,8 +17115,8 @@ Show a warning toast
 
 ### Parameters
 
-- `message` **[string][2794]** The message to display
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
+- `message` **[string][2796]** The message to display
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
 
 ## info
 
@@ -17097,8 +17124,8 @@ Show an info toast
 
 ### Parameters
 
-- `message` **[string][2794]** The message to display
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
+- `message` **[string][2796]** The message to display
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
 
 ## action
 
@@ -17107,11 +17134,11 @@ little longer than a notice, so there is time to take it up.
 
 ### Parameters
 
-- `message` **[string][2794]** The message to display
+- `message` **[string][2796]** The message to display
 - `action` &#x20;
-- `options` **[Object][2797]?** Additional options (optional, default `{}`)
-  - `options.duration` **[number][2795]?** In milliseconds; 0 keeps it until it is closed
-  - `options.dismissible` **[boolean][2800]?**&#x20;
+- `options` **[Object][2799]?** Additional options (optional, default `{}`)
+  - `options.duration` **[number][2797]?** In milliseconds; 0 keeps it until it is closed
+  - `options.dismissible` **[boolean][2802]?**&#x20;
 
 ## composables/useToolApprovals
 
@@ -17140,16 +17167,16 @@ Type: (`"allow"` | `"always"` | `"always-server"` | `"deny"`)
 
 ## PendingApproval
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]** The call's id
-- `messageId` **[string][2794]** The turn it was made in
-- `name` **[string][2794]** The tool, as the model called it
-- `arguments` **[string][2794]** As the model wrote them
-- `question` **[string][2794]?** What the tool itself asks, when it asks
-- `site` **[string][2794]?** The site whose address is what asks, for a
+- `id` **[string][2796]** The call's id
+- `messageId` **[string][2796]** The turn it was made in
+- `name` **[string][2796]** The tool, as the model called it
+- `arguments` **[string][2796]** As the model wrote them
+- `question` **[string][2796]?** What the tool itself asks, when it asks
+- `site` **[string][2796]?** The site whose address is what asks, for a
   page read or kept: Always allow is then for the site
 
 ## siteAsking
@@ -17160,11 +17187,11 @@ always allowed (web/addresses.js).
 
 ### Parameters
 
-- `name` **[string][2794]** The tool, as the model called it
-- `written` **[string][2794]?** Its arguments, as the model wrote them
+- `name` **[string][2796]** The tool, as the model called it
+- `written` **[string][2796]?** Its arguments, as the model wrote them
 - `seen` &#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## asksFirst
 
@@ -17175,11 +17202,11 @@ address the model put together, until they always allow its site.
 
 ### Parameters
 
-- `name` **[string][2794]** The tool, as the model called it
-- `written` **[string][2794]?** Its arguments, as the model wrote them
+- `name` **[string][2796]** The tool, as the model called it
+- `written` **[string][2796]?** Its arguments, as the model wrote them
 - `seen` &#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## askApproval
 
@@ -17187,12 +17214,12 @@ Wait for the writer to decide on a call.
 
 ### Parameters
 
-- `messageId` **[string][2794]**&#x20;
+- `messageId` **[string][2796]**&#x20;
 - `call` &#x20;
-- `question` **[string][2794]?** What the tool asks, when it asks as it runs
-- `site` **([string][2794] | null)?** The site whose address is what asks
+- `question` **[string][2796]?** What the tool asks, when it asks as it runs
+- `site` **([string][2796] | null)?** The site whose address is what asks
 
-Returns **[Promise][2799]<[Decision][2601]>**&#x20;
+Returns **[Promise][2801]<[Decision][2603]>**&#x20;
 
 ## answerApproval
 
@@ -17200,8 +17227,8 @@ The writer's answer to a call.
 
 ### Parameters
 
-- `id` **[string][2794]** The call's id
-- `decision` **[Decision][2601]**&#x20;
+- `id` **[string][2796]** The call's id
+- `decision` **[Decision][2603]**&#x20;
 
 ## denyWaiting
 
@@ -17210,7 +17237,7 @@ come of them.
 
 ### Parameters
 
-- `messageId` **[string][2794]?** The turn's message; every turn's when absent
+- `messageId` **[string][2796]?** The turn's message; every turn's when absent
 
 ## useToolApprovals
 
@@ -17249,15 +17276,15 @@ The app's own groups from before, which a choice already said of.
 
 What the old lists said of each group, for a holder on a profile.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `web` **([Array][2796]<[string][2794]> | null)** The profiles that searched; null where no
+- `web` **([Array][2798]<[string][2796]> | null)** The profiles that searched; null where no
   service is chosen
-- `python` **([Array][2796]<[string][2794]> | null)** The profiles that ran Python; null where
+- `python` **([Array][2798]<[string][2796]> | null)** The profiles that ran Python; null where
   it can't run here
-- `servers` **[Array][2796]<{id: [string][2794], profiles: [Array][2796]<[string][2794]>}>**&#x20;
+- `servers` **[Array][2798]<{id: [string][2796], profiles: [Array][2798]<[string][2796]>}>**&#x20;
 
 ## legacyGroups
 
@@ -17266,10 +17293,10 @@ The groups a profile or chat had on and off by the old lists, by group.
 ### Parameters
 
 - `holder` &#x20;
-- `profileId` **[string][2794]** The profile it was on, resolved
-- `lists` **[Lists][2038]**&#x20;
+- `profileId` **[string][2796]** The profile it was on, resolved
+- `lists` **[Lists][2040]**&#x20;
 
-Returns **[Map][2798]<[string][2794], [boolean][2800]>**&#x20;
+Returns **[Map][2800]<[string][2796], [boolean][2802]>**&#x20;
 
 ## givenChoice
 
@@ -17280,8 +17307,8 @@ ones it offers. Null where that changes nothing.
 ### Parameters
 
 - `choice` **ToolChoice** As it stands
-- `legacy` **[Map][2798]<[string][2794], [boolean][2800]>**&#x20;
-- `offers` **([Array][2796]<[string][2794]> | [undefined][2802])** The groups its profile offers, where
+- `legacy` **[Map][2800]<[string][2796], [boolean][2802]>**&#x20;
+- `offers` **([Array][2798]<[string][2796]> | [undefined][2804])** The groups its profile offers, where
   it offers only some
 
 Returns **(ToolChoice | null)**&#x20;
@@ -17290,14 +17317,14 @@ Returns **(ToolChoice | null)**&#x20;
 
 The old lists as this device has them.
 
-Returns **[Lists][2038]**&#x20;
+Returns **[Lists][2040]**&#x20;
 
 ## giveToolChoices
 
 Give every profile and chat its web, Python and servers as switches of
 its own, once on this device.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## forChat
 
@@ -17314,9 +17341,9 @@ here, a server's that is gone or a skill not loaded, is left where it is.
 
 ### Parameters
 
-- `off` **([Array][2796]<[string][2794]> | [undefined][2802])** A choice's `disabledTools`
+- `off` **([Array][2798]<[string][2796]> | [undefined][2804])** A choice's `disabledTools`
 
-Returns **[Array][2796]<[string][2794]>**&#x20;
+Returns **[Array][2798]<[string][2796]>**&#x20;
 
 ## moveToolSwitches
 
@@ -17326,7 +17353,7 @@ chat's say nothing from here on. Moved, not copied: taken off the profile
 as they are set for the app, so a tool switched back on stays on, and a
 second device finds nothing left to move.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## composables/useToolSettings
 
@@ -17339,7 +17366,7 @@ web's, beside the service that searches.
 
 ## Option
 
-Type: {label: [string][2794], value: [string][2794]}
+Type: {label: [string][2796], value: [string][2796]}
 
 ## OFF_ON
 
@@ -17354,7 +17381,7 @@ For a tool that may ask the writer before it runs. @type {Option\[]}
 The web's tools as the writer reads them, in the order they are listed,
 the group's name left unsaid.
 
-Type: Record<[string][2794], [string][2794]>
+Type: Record<[string][2796], [string][2796]>
 
 ## useToolSettings
 
@@ -17400,7 +17427,7 @@ it was.
 
 Every dialog mask on the page.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## isTopmostMask
 
@@ -17413,13 +17440,13 @@ later on the page is on top.
 
 ### Parameters
 
-- `mask` **([Element][2803] | null | [undefined][2802])**&#x20;
+- `mask` **([Element][2805] | null | [undefined][2804])**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## top
 
-Type: ([Element][2803] | null)
+Type: ([Element][2805] | null)
 
 ## closingPopup
 
@@ -17429,13 +17456,13 @@ the key is back up at the document the popup is gone and the control says
 so; and a select marks every Escape handled, open or not, so that says
 nothing either.
 
-Type: [WeakSet][2820]<[Event][2811]>
+Type: [WeakSet][2822]<[Event][2813]>
 
 ## notePopup
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onShutPopup
 
@@ -17446,9 +17473,9 @@ document, and the dialog takes it on its way down instead.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## isEscapeFor
 
@@ -17462,10 +17489,10 @@ being edited, stops it going further.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
-- `mask` **[Element][2803]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
+- `mask` **[Element][2805]**&#x20;
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ## useTopmostEscape
 
@@ -17485,13 +17512,13 @@ the dialog is showing.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## onKeyDownFirst
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 ## composables/useTrash
 
@@ -17515,43 +17542,43 @@ What a document is drawn as: a folder, a page, or the kind of file it is.
 
 ### Parameters
 
-- `document` **[Document][2808]**&#x20;
+- `document` **[Document][2810]**&#x20;
 
-Returns **[string][2794]**&#x20;
+Returns **[string][2796]**&#x20;
 
 ## TrashItem
 
 Something in a project's trash.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `kind` **(`"document"` | `"chat"`)**&#x20;
-- `id` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `icon` **[string][2794]** A PrimeIcons class, as the outline or the chat list draws it
-- `where` **[string][2794]** The folder it was in, as a path; '' at the top of the project, or for a chat
-- `inside` **[number][2795]** How many documents went with it
-- `trashed` **[number][2795]** When it went
+- `id` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `icon` **[string][2796]** A PrimeIcons class, as the outline or the chat list draws it
+- `where` **[string][2796]** The folder it was in, as a path; '' at the top of the project, or for a chat
+- `inside` **[number][2797]** How many documents went with it
+- `trashed` **[number][2797]** When it went
 
 ## TrashedProject
 
 A project in the trash.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `id` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `trashed` **[number][2795]**&#x20;
+- `id` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `trashed` **[number][2797]**&#x20;
 
 ## useTrash
 
 ### Parameters
 
-- `storyId` **([string][2794] | null)** The project open, whose trash is shown; null with none open
+- `storyId` **([string][2796] | null)** The project open, whose trash is shown; null with none open
 
 ## items
 
@@ -17571,9 +17598,9 @@ Delete something in this project's trash for good.
 
 ### Parameters
 
-- `item` **[TrashItem][2666]**&#x20;
+- `item` **[TrashItem][2668]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## restoreProject
 
@@ -17581,9 +17608,9 @@ Bring a project back from the trash.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## deleteProject
 
@@ -17591,16 +17618,16 @@ Delete a project in the trash for good.
 
 ### Parameters
 
-- `id` **[string][2794]**&#x20;
+- `id` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## empty
 
 Delete everything the trash shows for good: this project's, and the
 projects in it.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## composables/useTreeDrop
 
@@ -17628,13 +17655,13 @@ One drag happens at a time, so the state is the module's.
 
 How much of a row, from the top and from the bottom, means before and after it.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## OPEN_AFTER
 
 How long a shut folder is held over before it opens, in milliseconds.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## zoneOf
 
@@ -17642,18 +17669,18 @@ Where on a row a point is: its top or bottom edge, or its middle.
 
 ### Parameters
 
-- `rect` **{top: [number][2795], height: [number][2795]}** The row's box
-- `y` **[number][2795]** The point, in the same coordinates
+- `rect` **{top: [number][2797], height: [number][2797]}** The row's box
+- `y` **[number][2797]** The point, in the same coordinates
 
 Returns **(`"before"` | `"into"` | `"after"`)**&#x20;
 
 ##
 
-Type: ([string][2794] | null)
+Type: ([string][2796] | null)
 
 ##
 
-Type: ([string][2794] | null)
+Type: ([string][2796] | null)
 
 ## destination
 
@@ -17671,11 +17698,11 @@ about as it goes, when there is one to follow.
 Whether a row of the outline is being dragged now: for a field elsewhere
 that takes the document as a link, which has to say it takes the drag.
 
-Returns **[boolean][2800]**&#x20;
+Returns **[boolean][2802]**&#x20;
 
 ##
 
-Type: ([Element][2803] | null)
+Type: ([Element][2805] | null)
 
 ## folderAt
 
@@ -17684,10 +17711,10 @@ the document being dragged could go into it.
 
 ### Parameters
 
-- `x` **[number][2795]**&#x20;
-- `y` **[number][2795]**&#x20;
+- `x` **[number][2797]**&#x20;
+- `y` **[number][2797]**&#x20;
 
-Returns **([string][2794] | null)**&#x20;
+Returns **([string][2796] | null)**&#x20;
 
 ## follow
 
@@ -17697,7 +17724,7 @@ Caught on the way down, before the lists' own handlers ask whether to move.
 
 ### Parameters
 
-- `event` **([DragEvent][2821] | PointerEvent | [TouchEvent][2818])**&#x20;
+- `event` **([DragEvent][2823] | PointerEvent | [TouchEvent][2820])**&#x20;
 
 ## useTreeDrop
 
@@ -17731,7 +17758,7 @@ One history per project, for as long as the page is open.
 
 How many steps are kept to take back.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## undoKeyOf
 
@@ -17740,32 +17767,32 @@ Control-Z and Control-Y or Shift-Control-Z elsewhere.
 
 ### Parameters
 
-- `event` **[KeyboardEvent][2812]**&#x20;
+- `event` **[KeyboardEvent][2814]**&#x20;
 
 Returns **(`"undo"` | `"redo"` | null)**&#x20;
 
 ## Step
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
 - `verb` **(`"Create"` | `"Duplicate"` | `"Rename"` | `"Move"` | `"Delete"`)** What the writer did
-- `documentId` **[string][2794]** What it was done to
-- `title` **[string][2794]** What it was called when it was done, for when it has gone since
+- `documentId` **[string][2796]** What it was done to
+- `title` **[string][2796]** What it was called when it was done, for when it has gone since
 
 ## Place
 
 Where a document is: its folder, its name, and the folder's documents in
 their order, itself among them.
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `parentId` **[string][2794]**&#x20;
-- `title` **[string][2794]**&#x20;
-- `order` **[Array][2796]<[string][2794]>**&#x20;
+- `parentId` **[string][2796]**&#x20;
+- `title` **[string][2796]**&#x20;
+- `order` **[Array][2798]<[string][2796]>**&#x20;
 
 ## histories
 
@@ -17787,7 +17814,7 @@ Each project's history, kept with its documents' instance and gone with it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## titleOf
 
@@ -17811,7 +17838,7 @@ A document has been made: a new one, or a copy. Taking it back deletes it.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 - `verb` **(`"Create"` | `"Duplicate"`)?** (optional, default `'Create'`)
 
 ## retitle
@@ -17820,16 +17847,16 @@ Put a document's name back from one to another, if it still has the one.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `from` **[string][2794]**&#x20;
-- `to` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `from` **[string][2796]**&#x20;
+- `to` **[string][2796]**&#x20;
 
 ## samePlace
 
 ### Parameters
 
-- `a` **[Place][1378]**&#x20;
-- `b` **[Place][1378]**&#x20;
+- `a` **[Place][1380]**&#x20;
+- `b` **[Place][1380]**&#x20;
 
 ## replace
 
@@ -17840,16 +17867,16 @@ its name, unless something there has taken it since.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `now` **[Place][1378]** Where it was put
-- `then` **[Place][1378]** Where it goes back to
+- `documentId` **[string][2796]**&#x20;
+- `now` **[Place][1380]** Where it was put
+- `then` **[Place][1380]** Where it goes back to
 
 ## moving
 
 Where the document being dragged started from: a drag is several writes,
 one for each folder it touches, and one step.
 
-Type: ({documentId: [string][2794], from: [Place][1378]} | null)
+Type: ({documentId: [string][2796], from: [Place][1380]} | null)
 
 ## beginMove
 
@@ -17857,7 +17884,7 @@ A drag has begun.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
 ## endMove
 
@@ -17884,7 +17911,7 @@ The outline's history for a project.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## composables/useUpdates
 
@@ -17899,11 +17926,11 @@ How often the app looks for an update again, after it opens.
 
 ## ReadyUpdate
 
-Type: [Object][2797]
+Type: [Object][2799]
 
 ### Properties
 
-- `version` **([string][2794] | null)** A release's; none for a browser's build
+- `version` **([string][2796] | null)** A release's; none for a browser's build
 
 ## lookNow
 
@@ -17927,7 +17954,7 @@ once it is downloaded. Called once, by the app, in its setup.
 Edits wait twice on the way to the database, in the open document and then
 the store, and a restart or a reload would lose them: both are saved.
 
-Returns **[Promise][2799]\<void>**&#x20;
+Returns **[Promise][2801]\<void>**&#x20;
 
 ## offerReleases
 
@@ -17938,7 +17965,7 @@ In the desktop app: releases, downloaded, and restarted into.
 The version offered, if any. Each is offered once while the app is
 open; closed without a restart, it is offered again the next time.
 
-Type: ([string][2794] | null)
+Type: ([string][2796] | null)
 
 ## offerBuilds
 
@@ -17976,7 +18003,7 @@ Where the Versions dialog is opened from, and closed.
 
 ### Parameters
 
-- `storyId` **[string][2794]**&#x20;
+- `storyId` **[string][2796]**&#x20;
 
 ## list
 
@@ -17984,9 +18011,9 @@ A document's versions, the newest first.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<[Array][2796]\<Version>>**&#x20;
+Returns **[Promise][2801]<[Array][2798]\<Version>>**&#x20;
 
 ## keepNamed
 
@@ -17994,10 +18021,10 @@ Keep the text a document has now, under a name.
 
 ### Parameters
 
-- `documentId` **[string][2794]**&#x20;
-- `name` **[string][2794]**&#x20;
+- `documentId` **[string][2796]**&#x20;
+- `name` **[string][2796]**&#x20;
 
-Returns **[Promise][2799]<(Version | null)>**&#x20;
+Returns **[Promise][2801]<(Version | null)>**&#x20;
 
 ## composables/useWebSearch
 
@@ -18033,13 +18060,13 @@ Type: (WebServiceId | null)
 
 What Connect searches for, at a service with no free check.
 
-Type: [string][2794]
+Type: [string][2796]
 
 ## PROBE_TIMEOUT_MS
 
 How long Connect waits for a search, in milliseconds.
 
-Type: [number][2795]
+Type: [number][2797]
 
 ## useWebSearch
 
@@ -18054,7 +18081,7 @@ Keep a service's key. What a check of the last one found no longer holds.
 ### Parameters
 
 - `id` **WebServiceId**&#x20;
-- `key` **[string][2794]**&#x20;
+- `key` **[string][2796]**&#x20;
 
 ## connect
 
@@ -18063,7 +18090,7 @@ Keep a service's key, and check it, with a search if need be.
 ### Parameters
 
 - `id` **WebServiceId**&#x20;
-- `key` **[string][2794]**&#x20;
+- `key` **[string][2796]**&#x20;
 
 ## setAskBeforeSaving
 
@@ -18071,7 +18098,7 @@ Ask before the model keeps a page in the project, or stop asking.
 
 ### Parameters
 
-- `ask` **[boolean][2800]**&#x20;
+- `ask` **[boolean][2802]**&#x20;
 
 ## setAskBeforeReading
 
@@ -18080,7 +18107,7 @@ never ask.
 
 ### Parameters
 
-- `ask` **[boolean][2800]**&#x20;
+- `ask` **[boolean][2802]**&#x20;
 
 ## setLocalReading
 
@@ -18097,7 +18124,7 @@ Always read a site's addresses without asking, from now on.
 
 ### Parameters
 
-- `site` **[string][2794]** Its host name
+- `site` **[string][2796]** Its host name
 
 ## disallowSite
 
@@ -18106,7 +18133,7 @@ that was always allowed.
 
 ### Parameters
 
-- `site` **[string][2794]** Its host name
+- `site` **[string][2796]** Its host name
 
 ## composables/useWriterPanel
 
@@ -18136,13 +18163,13 @@ The panel last pressed or focused in. Until anything is, the editor.
 
 ## last
 
-Type: [WriterPanel][2785]
+Type: [WriterPanel][2787]
 
 ## note
 
 ### Parameters
 
-- `event` **[Event][2811]**&#x20;
+- `event` **[Event][2813]**&#x20;
 
 ## watchWriterPanel
 
@@ -18153,11 +18180,11 @@ Start noting where the writer is. Asked by the writer's frame, once.
 The panel the writer is in: the one last pressed or focused in, or the
 other when only that is on screen.
 
-Returns **([WriterPanel][2785] | null)** Null with neither on screen
+Returns **([WriterPanel][2787] | null)** Null with neither on screen
 
 ## other
 
-Type: [WriterPanel][2785]
+Type: [WriterPanel][2787]
 
 ## resetWriterPanel
 
@@ -19492,1495 +19519,1497 @@ Forget where the writer was (for testing).
 [1327]: #taken-2
 [1328]: #takeback
 [1329]: #parameters-410
-[1330]: #adddraft
+[1330]: #marker
 [1331]: #parameters-411
-[1332]: #canceldraft
-[1333]: #threadof
-[1334]: #parameters-412
-[1335]: #putthread
+[1332]: #adddraft
+[1333]: #parameters-412
+[1334]: #canceldraft
+[1335]: #threadof
 [1336]: #parameters-413
-[1337]: #reply
+[1337]: #putthread
 [1338]: #parameters-414
-[1339]: #editpost
+[1339]: #reply
 [1340]: #parameters-415
-[1341]: #resolve
+[1341]: #editpost
 [1342]: #parameters-416
-[1343]: #resolve-1
-[1344]: #offineditor
-[1345]: #parameters-417
-[1346]: #stateof
-[1347]: #stateof-1
-[1348]: #parameters-418
-[1349]: #stateof-2
+[1343]: #resolve
+[1344]: #parameters-417
+[1345]: #resolve-1
+[1346]: #offineditor
+[1347]: #parameters-418
+[1348]: #stateof
+[1349]: #stateof-1
 [1350]: #parameters-419
-[1351]: #removing
+[1351]: #stateof-2
 [1352]: #parameters-420
-[1353]: #settle
+[1353]: #removing
 [1354]: #parameters-421
-[1355]: #settle-1
+[1355]: #settle
 [1356]: #parameters-422
-[1357]: #deletepost
+[1357]: #settle-1
 [1358]: #parameters-423
-[1359]: #undo
-[1360]: #redo
-[1361]: #composablesuseconnectedapps
-[1362]: #server_name
-[1363]: #server_name-1
-[1364]: #server_name-2
-[1365]: #new_name
-[1366]: #nextappname
-[1367]: #parameters-424
-[1368]: #appaddress
+[1359]: #deletepost
+[1360]: #parameters-424
+[1361]: #undo
+[1362]: #redo
+[1363]: #composablesuseconnectedapps
+[1364]: #server_name
+[1365]: #server_name-1
+[1366]: #server_name-2
+[1367]: #new_name
+[1368]: #nextappname
 [1369]: #parameters-425
-[1370]: #claudecodecommand
+[1370]: #appaddress
 [1371]: #parameters-426
-[1372]: #useconnectedapps
-[1373]: #load
-[1374]: #load-1
-[1375]: #load-2
-[1376]: #parameters-427
-[1377]: #load-3
-[1378]: #place
-[1379]: #parameters-428
-[1380]: #add
+[1372]: #claudecodecommand
+[1373]: #parameters-427
+[1374]: #useconnectedapps
+[1375]: #load
+[1376]: #load-1
+[1377]: #load-2
+[1378]: #parameters-428
+[1379]: #load-3
+[1380]: #place
 [1381]: #parameters-429
-[1382]: #rename
+[1382]: #add
 [1383]: #parameters-430
-[1384]: #rename-1
+[1384]: #rename
 [1385]: #parameters-431
-[1386]: #rename-2
+[1386]: #rename-1
 [1387]: #parameters-432
-[1388]: #setproject
+[1388]: #rename-2
 [1389]: #parameters-433
-[1390]: #setreadonly
+[1390]: #setproject
 [1391]: #parameters-434
-[1392]: #setport
+[1392]: #setreadonly
 [1393]: #parameters-435
-[1394]: #setenabled
+[1394]: #setport
 [1395]: #parameters-436
-[1396]: #composablesuseconnections
-[1397]: #state_labels
-[1398]: #state_labels-1
-[1399]: #state_labels-2
-[1400]: #state_labels-3
-[1401]: #connectionstate
-[1402]: #checkresult
-[1403]: #properties-24
-[1404]: #states
-[1405]: #readstates
-[1406]: #hostof
-[1407]: #parameters-437
-[1408]: #hostof-1
+[1396]: #setenabled
+[1397]: #parameters-437
+[1398]: #composablesuseconnections
+[1399]: #state_labels
+[1400]: #state_labels-1
+[1401]: #state_labels-2
+[1402]: #state_labels-3
+[1403]: #connectionstate
+[1404]: #checkresult
+[1405]: #properties-24
+[1406]: #states
+[1407]: #readstates
+[1408]: #hostof
 [1409]: #parameters-438
-[1410]: #stateoferror
+[1410]: #hostof-1
 [1411]: #parameters-439
-[1412]: #failurefix
-[1413]: #properties-25
-[1414]: #nanogptrefusal
-[1415]: #parameters-440
-[1416]: #describefailure
+[1412]: #stateoferror
+[1413]: #parameters-440
+[1414]: #failurefix
+[1415]: #properties-25
+[1416]: #nanogptrefusal
 [1417]: #parameters-441
-[1418]: #statemessage
+[1418]: #describefailure
 [1419]: #parameters-442
-[1420]: #issetup
+[1420]: #statemessage
 [1421]: #parameters-443
-[1422]: #connections
-[1423]: #connectionsfor
-[1424]: #parameters-444
-[1425]: #haschatconnection
-[1426]: #canchat
-[1427]: #forkind
-[1428]: #parameters-445
-[1429]: #namefor
+[1422]: #issetup
+[1423]: #parameters-444
+[1424]: #connections
+[1425]: #connectionsfor
+[1426]: #parameters-445
+[1427]: #haschatconnection
+[1428]: #canchat
+[1429]: #forkind
 [1430]: #parameters-446
-[1431]: #addconnection
+[1431]: #namefor
 [1432]: #parameters-447
-[1433]: #connectionkind
-[1434]: #updateprovider
-[1435]: #missing
-[1436]: #parameters-448
-[1437]: #check
+[1433]: #addconnection
+[1434]: #parameters-448
+[1435]: #connectionkind
+[1436]: #updateprovider
+[1437]: #missing
 [1438]: #parameters-449
-[1439]: #check-1
+[1439]: #check
 [1440]: #parameters-450
-[1441]: #composablesusecontents
-[1442]: #entryasked
-[1443]: #bookmarks
-[1444]: #asked
-[1445]: #asked-1
-[1446]: #entryasked-1
-[1447]: #keepbookmarks
-[1448]: #parameters-451
-[1449]: #gotoentry
+[1441]: #check-1
+[1442]: #parameters-451
+[1443]: #composablesusecontents
+[1444]: #entryasked
+[1445]: #bookmarks
+[1446]: #asked
+[1447]: #asked-1
+[1448]: #entryasked-1
+[1449]: #keepbookmarks
 [1450]: #parameters-452
-[1451]: #takeentry
+[1451]: #gotoentry
 [1452]: #parameters-453
-[1453]: #clearcontents
-[1454]: #usecontents
-[1455]: #parameters-454
-[1456]: #parsed
-[1457]: #parsed-1
-[1458]: #listed
-[1459]: #listed-1
-[1460]: #listed-2
-[1461]: #listed-3
-[1462]: #headingsof
-[1463]: #parameters-455
-[1464]: #headingsof-1
+[1453]: #takeentry
+[1454]: #parameters-454
+[1455]: #clearcontents
+[1456]: #usecontents
+[1457]: #parameters-455
+[1458]: #parsed
+[1459]: #parsed-1
+[1460]: #listed
+[1461]: #listed-1
+[1462]: #listed-2
+[1463]: #listed-3
+[1464]: #headingsof
 [1465]: #parameters-456
-[1466]: #entriesof
+[1466]: #headingsof-1
 [1467]: #parameters-457
-[1468]: #placeof
+[1468]: #entriesof
 [1469]: #parameters-458
-[1470]: #placeof-1
+[1470]: #placeof
 [1471]: #parameters-459
-[1472]: #placeof-2
+[1472]: #placeof-1
 [1473]: #parameters-460
-[1474]: #placeof-3
+[1474]: #placeof-2
 [1475]: #parameters-461
-[1476]: #composablesusecopylink
-[1477]: #usecopylink
-[1478]: #parameters-462
-[1479]: #tree
-[1480]: #tree-1
-[1481]: #tree-2
-[1482]: #tree-3
-[1483]: #linkfor
-[1484]: #parameters-463
-[1485]: #copylink
+[1476]: #placeof-3
+[1477]: #parameters-462
+[1478]: #composablesusecopylink
+[1479]: #usecopylink
+[1480]: #parameters-463
+[1481]: #tree
+[1482]: #tree-1
+[1483]: #tree-2
+[1484]: #tree-3
+[1485]: #linkfor
 [1486]: #parameters-464
-[1487]: #copyhref
+[1487]: #copylink
 [1488]: #parameters-465
-[1489]: #escape
+[1489]: #copyhref
 [1490]: #parameters-466
-[1491]: #composablesusedocumentlinks
-[1492]: #suggestions_most
-[1493]: #suggestions_most-1
-[1494]: #linksuggestion
-[1495]: #properties-26
-[1496]: #headingsread
-[1497]: #usedocumentlinks
-[1498]: #parameters-467
-[1499]: #target
+[1491]: #escape
+[1492]: #parameters-467
+[1493]: #composablesusedocumentlinks
+[1494]: #suggestions_most
+[1495]: #suggestions_most-1
+[1496]: #linksuggestion
+[1497]: #properties-26
+[1498]: #headingsread
+[1499]: #usedocumentlinks
 [1500]: #parameters-468
-[1501]: #fragmentof
+[1501]: #target
 [1502]: #parameters-469
-[1503]: #addressfor
+[1503]: #fragmentof
 [1504]: #parameters-470
-[1505]: #copiedhref
+[1505]: #addressfor
 [1506]: #parameters-471
-[1507]: #pastedhref
+[1507]: #copiedhref
 [1508]: #parameters-472
-[1509]: #onclick
+[1509]: #pastedhref
 [1510]: #parameters-473
-[1511]: #anchor
-[1512]: #documentslike
-[1513]: #parameters-474
-[1514]: #visit
+[1511]: #onclick
+[1512]: #parameters-474
+[1513]: #anchor
+[1514]: #documentslike
 [1515]: #parameters-475
-[1516]: #suggest
+[1516]: #visit
 [1517]: #parameters-476
-[1518]: #chatlink
+[1518]: #suggest
 [1519]: #parameters-477
-[1520]: #chatpath
+[1520]: #chatlink
 [1521]: #parameters-478
-[1522]: #composablesusedocuments
-[1523]: #cleardocumentinstances
-[1524]: #usedocuments
-[1525]: #parameters-479
-[1526]: #pendingrenameid
-[1527]: #error
-[1528]: #error-1
-[1529]: #error-2
-[1530]: #parameters-480
-[1531]: #error-3
-[1532]: #initpromise
-[1533]: #root
-[1534]: #root-1
-[1535]: #haschat
-[1536]: #parameters-481
-[1537]: #hasskill
+[1522]: #chatpath
+[1523]: #parameters-479
+[1524]: #composablesusedocuments
+[1525]: #cleardocumentinstances
+[1526]: #usedocuments
+[1527]: #parameters-480
+[1528]: #pendingrenameid
+[1529]: #error
+[1530]: #error-1
+[1531]: #error-2
+[1532]: #parameters-481
+[1533]: #error-3
+[1534]: #initpromise
+[1535]: #root
+[1536]: #root-1
+[1537]: #haschat
 [1538]: #parameters-482
-[1539]: #activedocumentid
-[1540]: #writetabs
-[1541]: #parameters-483
-[1542]: #unasked
-[1543]: #takescaret
-[1544]: #parameters-484
-[1545]: #dropdeleted
+[1539]: #hasskill
+[1540]: #parameters-483
+[1541]: #activedocumentid
+[1542]: #writetabs
+[1543]: #parameters-484
+[1544]: #unasked
+[1545]: #takescaret
 [1546]: #parameters-485
-[1547]: #movetab
+[1547]: #dropdeleted
 [1548]: #parameters-486
-[1549]: #closetab
+[1549]: #movetab
 [1550]: #parameters-487
-[1551]: #reopentab
-[1552]: #releasetabs
-[1553]: #childrenof
-[1554]: #parameters-488
-[1555]: #isfolder
+[1551]: #closetab
+[1552]: #parameters-488
+[1553]: #reopentab
+[1554]: #releasetabs
+[1555]: #childrenof
 [1556]: #parameters-489
-[1557]: #takesdocuments
+[1557]: #isfolder
 [1558]: #parameters-490
-[1559]: #isordered
+[1559]: #takesdocuments
 [1560]: #parameters-491
-[1561]: #ishidden
+[1561]: #isordered
 [1562]: #parameters-492
-[1563]: #displaytitle
+[1563]: #ishidden
 [1564]: #parameters-493
-[1565]: #pathof
+[1565]: #displaytitle
 [1566]: #parameters-494
-[1567]: #titlesof
+[1567]: #pathof
 [1568]: #parameters-495
-[1569]: #firsttextdocument
-[1570]: #walk
-[1571]: #parameters-496
-[1572]: #createfolder
+[1569]: #titlesof
+[1570]: #parameters-496
+[1571]: #firsttextdocument
+[1572]: #walk
 [1573]: #parameters-497
-[1574]: #createtextdocument
+[1574]: #createfolder
 [1575]: #parameters-498
-[1576]: #uniquetitle
+[1576]: #createtextdocument
 [1577]: #parameters-499
-[1578]: #namesakeof
+[1578]: #uniquetitle
 [1579]: #parameters-500
-[1580]: #linkedtexts
-[1581]: #-33
-[1582]: #changing
-[1583]: #keepinglinks
-[1584]: #parameters-501
-[1585]: #value-2
-[1586]: #isplain
-[1587]: #parameters-502
-[1588]: #fromoutside
+[1580]: #namesakeof
+[1581]: #parameters-501
+[1582]: #linkedtexts
+[1583]: #-33
+[1584]: #changing
+[1585]: #keepinglinks
+[1586]: #parameters-502
+[1587]: #value-2
+[1588]: #isplain
 [1589]: #parameters-503
-[1590]: #setcontent
+[1590]: #fromoutside
 [1591]: #parameters-504
-[1592]: #editcontent
+[1592]: #setcontent
 [1593]: #parameters-505
-[1594]: #editcontent-1
+[1594]: #editcontent
 [1595]: #parameters-506
-[1596]: #currentcontent
+[1596]: #editcontent-1
 [1597]: #parameters-507
-[1598]: #replacetext
+[1598]: #currentcontent
 [1599]: #parameters-508
-[1600]: #appendcontent
+[1600]: #replacetext
 [1601]: #parameters-509
-[1602]: #appendcontent-1
+[1602]: #appendcontent
 [1603]: #parameters-510
-[1604]: #setplain
+[1604]: #appendcontent-1
 [1605]: #parameters-511
-[1606]: #movetopath
+[1606]: #setplain
 [1607]: #parameters-512
-[1608]: #threadsof
+[1608]: #movetopath
 [1609]: #parameters-513
-[1610]: #setthreads
+[1610]: #threadsof
 [1611]: #parameters-514
-[1612]: #changethreads
+[1612]: #setthreads
 [1613]: #parameters-515
-[1614]: #threadsonly
+[1614]: #changethreads
 [1615]: #parameters-516
-[1616]: #revertedit
+[1616]: #threadsonly
 [1617]: #parameters-517
-[1618]: #reapplyedit
+[1618]: #revertedit
 [1619]: #parameters-518
-[1620]: #editabletitle
+[1620]: #reapplyedit
 [1621]: #parameters-519
-[1622]: #duplicate
+[1622]: #editabletitle
 [1623]: #parameters-520
-[1624]: #copypictures
+[1624]: #duplicate
 [1625]: #parameters-521
-[1626]: #removed
-[1627]: #-34
-[1628]: #trash
-[1629]: #parameters-522
-[1630]: #trash-1
+[1626]: #copypictures
+[1627]: #parameters-522
+[1628]: #removed
+[1629]: #-34
+[1630]: #trash
 [1631]: #parameters-523
-[1632]: #trash-2
+[1632]: #trash-1
 [1633]: #parameters-524
-[1634]: #-35
-[1635]: #restore
-[1636]: #parameters-525
-[1637]: #restore-1
+[1634]: #trash-2
+[1635]: #parameters-525
+[1636]: #-35
+[1637]: #restore
 [1638]: #parameters-526
-[1639]: #restore-2
+[1639]: #restore-1
 [1640]: #parameters-527
-[1641]: #restore-3
+[1641]: #restore-2
 [1642]: #parameters-528
-[1643]: #restore-4
+[1643]: #restore-3
 [1644]: #parameters-529
-[1645]: #deletetrashed
+[1645]: #restore-4
 [1646]: #parameters-530
-[1647]: #trashed
-[1648]: #trashed-1
-[1649]: #reorder
-[1650]: #parameters-531
-[1651]: #moveinto
+[1647]: #deletetrashed
+[1648]: #parameters-531
+[1649]: #trashed
+[1650]: #trashed-1
+[1651]: #reorder
 [1652]: #parameters-532
-[1653]: #setordered
+[1653]: #moveinto
 [1654]: #parameters-533
-[1655]: #sethidden
+[1655]: #setordered
 [1656]: #parameters-534
-[1657]: #candropinto
+[1657]: #sethidden
 [1658]: #parameters-535
-[1659]: #requestrename
+[1659]: #candropinto
 [1660]: #parameters-536
-[1661]: #claimrename
+[1661]: #requestrename
 [1662]: #parameters-537
-[1663]: #composablesusedriveimport
-[1664]: #usedriveimport
-[1665]: #parameters-538
-[1666]: #usedriveimport-1
+[1663]: #claimrename
+[1664]: #parameters-538
+[1665]: #composablesusedriveimport
+[1666]: #usedriveimport
 [1667]: #parameters-539
-[1668]: #usedriveimport-2
+[1668]: #usedriveimport-1
 [1669]: #parameters-540
-[1670]: #usedriveimport-3
+[1670]: #usedriveimport-2
 [1671]: #parameters-541
-[1672]: #usedriveimport-4
+[1672]: #usedriveimport-3
 [1673]: #parameters-542
-[1674]: #importpicked
+[1674]: #usedriveimport-4
 [1675]: #parameters-543
-[1676]: #gathered
-[1677]: #suggested
-[1678]: #composablesusedrivesync
-[1679]: #syncing
-[1680]: #cleardrivesync
-[1681]: #usedrivesync
-[1682]: #parameters-544
-[1683]: #linkof
+[1676]: #importpicked
+[1677]: #parameters-544
+[1678]: #gathered
+[1679]: #suggested
+[1680]: #composablesusedrivesync
+[1681]: #syncing
+[1682]: #cleardrivesync
+[1683]: #usedrivesync
 [1684]: #parameters-545
-[1685]: #cansync
+[1685]: #linkof
 [1686]: #parameters-546
-[1687]: #cansynctonew
+[1687]: #cansync
 [1688]: #parameters-547
-[1689]: #issyncing
+[1689]: #cansynctonew
 [1690]: #parameters-548
-[1691]: #sync
+[1691]: #issyncing
 [1692]: #parameters-549
-[1693]: #synctonew
+[1693]: #sync
 [1694]: #parameters-550
-[1695]: #lastaccount
-[1696]: #folders
-[1697]: #make
-[1698]: #parameters-551
-[1699]: #signed
-[1700]: #link
-[1701]: #keeppictures
-[1702]: #parameters-552
-[1703]: #picture
-[1704]: #docaddress
-[1705]: #parameters-553
-[1706]: #unlink
+[1695]: #synctonew
+[1696]: #parameters-551
+[1697]: #lastaccount
+[1698]: #folders
+[1699]: #make
+[1700]: #parameters-552
+[1701]: #signed
+[1702]: #link
+[1703]: #keeppictures
+[1704]: #parameters-553
+[1705]: #picture
+[1706]: #docaddress
 [1707]: #parameters-554
-[1708]: #withoutlinks
+[1708]: #unlink
 [1709]: #parameters-555
-[1710]: #failure
+[1710]: #withoutlinks
 [1711]: #parameters-556
-[1712]: #failure-1
-[1713]: #composablesuseeditor
-[1714]: #entry
-[1715]: #properties-27
-[1716]: #projection_delay
-[1717]: #entries
-[1718]: #cleareditor
-[1719]: #contentof
-[1720]: #parameters-557
-[1721]: #flushentry
+[1712]: #failure
+[1713]: #parameters-557
+[1714]: #failure-1
+[1715]: #composablesuseeditor
+[1716]: #entry
+[1717]: #properties-27
+[1718]: #projection_delay
+[1719]: #entries
+[1720]: #cleareditor
+[1721]: #contentof
 [1722]: #parameters-558
-[1723]: #markdirty
+[1723]: #flushentry
 [1724]: #parameters-559
-[1725]: #makeentry
+[1725]: #markdirty
 [1726]: #parameters-560
-[1727]: #useeditor
-[1728]: #convert
-[1729]: #parameters-561
-[1730]: #convert-1
+[1727]: #makeentry
+[1728]: #parameters-561
+[1729]: #useeditor
+[1730]: #convert
 [1731]: #parameters-562
-[1732]: #discard
+[1732]: #convert-1
 [1733]: #parameters-563
-[1734]: #holds
+[1734]: #discard
 [1735]: #parameters-564
-[1736]: #openids
-[1737]: #rememberscroll
-[1738]: #parameters-565
-[1739]: #scrolltop
+[1736]: #holds
+[1737]: #parameters-565
+[1738]: #openids
+[1739]: #rememberscroll
 [1740]: #parameters-566
-[1741]: #scrollanchor
+[1741]: #scrolltop
 [1742]: #parameters-567
-[1743]: #dispatch
+[1743]: #scrollanchor
 [1744]: #parameters-568
-[1745]: #settext
+[1745]: #dispatch
 [1746]: #parameters-569
-[1747]: #flush
+[1747]: #settext
 [1748]: #parameters-570
-[1749]: #replacecontent
+[1749]: #flush
 [1750]: #parameters-571
-[1751]: #takestored
+[1751]: #replacecontent
 [1752]: #parameters-572
-[1753]: #showpreview
+[1753]: #takestored
 [1754]: #parameters-573
-[1755]: #endpreview
+[1755]: #showpreview
 [1756]: #parameters-574
-[1757]: #markdown-1
+[1757]: #endpreview
 [1758]: #parameters-575
-[1759]: #composablesuseeditorrequest
-[1760]: #headingasked
-[1761]: #heading
-[1762]: #headingasked-1
-[1763]: #takeheading
-[1764]: #parameters-576
-[1765]: #useeditorrequest
-[1766]: #gotoheading
-[1767]: #parameters-577
-[1768]: #composablesuseexplore
-[1769]: #tokencount
-[1770]: #parameters-578
-[1771]: #tokencount-1
+[1759]: #markdown-1
+[1760]: #parameters-576
+[1761]: #composablesuseeditorrequest
+[1762]: #headingasked
+[1763]: #heading
+[1764]: #headingasked-1
+[1765]: #takeheading
+[1766]: #parameters-577
+[1767]: #useeditorrequest
+[1768]: #gotoheading
+[1769]: #parameters-578
+[1770]: #composablesuseexplore
+[1771]: #tokencount
 [1772]: #parameters-579
-[1773]: #exploredecision
-[1774]: #tokensof
-[1775]: #parameters-580
-[1776]: #exploredname
+[1773]: #tokencount-1
+[1774]: #parameters-580
+[1775]: #exploredecision
+[1776]: #tokensof
 [1777]: #parameters-581
-[1778]: #explorequestion
+[1778]: #exploredname
 [1779]: #parameters-582
-[1780]: #askindialog
+[1780]: #explorequestion
 [1781]: #parameters-583
-[1782]: #confirmexploring
+[1782]: #askindialog
 [1783]: #parameters-584
-[1784]: #ask_from_tokens
-[1785]: #exploredoutcome
-[1786]: #explorenow
-[1787]: #parameters-585
-[1788]: #composablesuseexport
-[1789]: #fileofexport
-[1790]: #parameters-586
-[1791]: #fileofexport-1
+[1784]: #confirmexploring
+[1785]: #parameters-585
+[1786]: #ask_from_tokens
+[1787]: #exploredoutcome
+[1788]: #explorenow
+[1789]: #parameters-586
+[1790]: #composablesuseexport
+[1791]: #fileofexport
 [1792]: #parameters-587
-[1793]: #leftout
+[1793]: #fileofexport-1
 [1794]: #parameters-588
-[1795]: #useexport
+[1795]: #leftout
 [1796]: #parameters-589
-[1797]: #exportdocument
+[1797]: #useexport
 [1798]: #parameters-590
-[1799]: #composablesusefileview
-[1800]: #astext
-[1801]: #keyfor
-[1802]: #parameters-591
-[1803]: #-36
-[1804]: #usefileview
-[1805]: #parameters-592
-[1806]: #showstext
+[1799]: #exportdocument
+[1800]: #parameters-591
+[1801]: #composablesusefileview
+[1802]: #astext
+[1803]: #keyfor
+[1804]: #parameters-592
+[1805]: #-36
+[1806]: #usefileview
 [1807]: #parameters-593
-[1808]: #setshowstext
+[1808]: #showstext
 [1809]: #parameters-594
-[1810]: #fileviewitem
+[1810]: #setshowstext
 [1811]: #parameters-595
-[1812]: #clearfileviews
-[1813]: #utilssessionstorage
-[1814]: #sessionstorage
-[1815]: #get-6
-[1816]: #parameters-596
-[1817]: #set
+[1812]: #fileviewitem
+[1813]: #parameters-596
+[1814]: #clearfileviews
+[1815]: #utilssessionstorage
+[1816]: #sessionstorage
+[1817]: #get-6
 [1818]: #parameters-597
-[1819]: #remove-8
+[1819]: #set
 [1820]: #parameters-598
-[1821]: #composablesusefindkey
-[1822]: #pressed
-[1823]: #pressed-1
-[1824]: #pressed-2
-[1825]: #remember
-[1826]: #parameters-599
-[1827]: #isfindkey
+[1821]: #remove-8
+[1822]: #parameters-599
+[1823]: #composablesusefindkey
+[1824]: #pressed
+[1825]: #pressed-1
+[1826]: #pressed-2
+[1827]: #remember
 [1828]: #parameters-600
-[1829]: #usefindkey
+[1829]: #isfindkey
 [1830]: #parameters-601
-[1831]: #onkeydown-2
+[1831]: #usefindkey
 [1832]: #parameters-602
-[1833]: #onkeydown-3
+[1833]: #onkeydown-2
 [1834]: #parameters-603
-[1835]: #onkeydown-4
+[1835]: #onkeydown-3
 [1836]: #parameters-604
-[1837]: #onkeydown-5
+[1837]: #onkeydown-4
 [1838]: #parameters-605
-[1839]: #onkeydown-6
+[1839]: #onkeydown-5
 [1840]: #parameters-606
-[1841]: #onkeydown-7
+[1841]: #onkeydown-6
 [1842]: #parameters-607
-[1843]: #composablesusefocusmode
-[1844]: #focused
-[1845]: #ownfullscreen
-[1846]: #isfocuskey
-[1847]: #parameters-608
-[1848]: #keyboard
-[1849]: #navigator
-[1850]: #gofullscreen
-[1851]: #leavefullscreen
-[1852]: #onfullscreenchange
-[1853]: #isfocusescape
-[1854]: #parameters-609
-[1855]: #event
-[1856]: #event-1
-[1857]: #event-2
-[1858]: #event-3
-[1859]: #event-4
-[1860]: #usefocusmode
-[1861]: #usefocusmodekeys
-[1862]: #composablesusegenerationsettings
-[1863]: #settingkey
-[1864]: #usegenerationsettings
-[1865]: #parameters-610
-[1866]: #modeldefaults
-[1867]: #isoverridden
-[1868]: #parameters-611
-[1869]: #isparameteroverridden
+[1843]: #onkeydown-7
+[1844]: #parameters-608
+[1845]: #composablesusefocusmode
+[1846]: #focused
+[1847]: #ownfullscreen
+[1848]: #isfocuskey
+[1849]: #parameters-609
+[1850]: #keyboard
+[1851]: #navigator
+[1852]: #gofullscreen
+[1853]: #leavefullscreen
+[1854]: #onfullscreenchange
+[1855]: #isfocusescape
+[1856]: #parameters-610
+[1857]: #event
+[1858]: #event-1
+[1859]: #event-2
+[1860]: #event-3
+[1861]: #event-4
+[1862]: #usefocusmode
+[1863]: #usefocusmodekeys
+[1864]: #composablesusegenerationsettings
+[1865]: #settingkey
+[1866]: #usegenerationsettings
+[1867]: #parameters-611
+[1868]: #modeldefaults
+[1869]: #isoverridden
 [1870]: #parameters-612
-[1871]: #setsetting
+[1871]: #isparameteroverridden
 [1872]: #parameters-613
-[1873]: #setsetting-1
+[1873]: #setsetting
 [1874]: #parameters-614
-[1875]: #setparameter
+[1875]: #setsetting-1
 [1876]: #parameters-615
-[1877]: #resetsettings
+[1877]: #setparameter
 [1878]: #parameters-616
-[1879]: #resetparameter
+[1879]: #resetsettings
 [1880]: #parameters-617
-[1881]: #composablesusehoversubmenus
-[1882]: #rest
-[1883]: #inline
-[1884]: #keepsopen
-[1885]: #onclickcapture
-[1886]: #parameters-618
-[1887]: #usehoversubmenus
+[1881]: #resetparameter
+[1882]: #parameters-618
+[1883]: #composablesusehoversubmenus
+[1884]: #rest
+[1885]: #inline
+[1886]: #keepsopen
+[1887]: #onclickcapture
 [1888]: #parameters-619
-[1889]: #-37
-[1890]: #timer
-[1891]: #timer-1
-[1892]: #timer-2
-[1893]: #timer-3
-[1894]: #timer-4
-[1895]: #rested
-[1896]: #onmouseentercapture
-[1897]: #parameters-620
-[1898]: #context
-[1899]: #composablesusejobs
-[1900]: #progressof
-[1901]: #parameters-621
-[1902]: #progressof-1
+[1889]: #usehoversubmenus
+[1890]: #parameters-620
+[1891]: #-37
+[1892]: #timer
+[1893]: #timer-1
+[1894]: #timer-2
+[1895]: #timer-3
+[1896]: #timer-4
+[1897]: #rested
+[1898]: #onmouseentercapture
+[1899]: #parameters-621
+[1900]: #context
+[1901]: #composablesusejobs
+[1902]: #progressof
 [1903]: #parameters-622
-[1904]: #elapsedof
+[1904]: #progressof-1
 [1905]: #parameters-623
-[1906]: #formatelapsed
+[1906]: #elapsedof
 [1907]: #parameters-624
-[1908]: #usejobs
-[1909]: #jobs
-[1910]: #anyrunning
-[1911]: #runningjobs
-[1912]: #runningon
-[1913]: #parameters-625
-[1914]: #projectof
+[1908]: #formatelapsed
+[1909]: #parameters-625
+[1910]: #usejobs
+[1911]: #jobs
+[1912]: #anyrunning
+[1913]: #runningjobs
+[1914]: #runningon
 [1915]: #parameters-626
-[1916]: #openresult
+[1916]: #projectof
 [1917]: #parameters-627
-[1918]: #composablesusejobstoast
-[1919]: #toggle
-[1920]: #closed
-[1921]: #composablesusejumptobottom
-[1922]: #hush_ms
-[1923]: #max_passes
-[1924]: #drawn
-[1925]: #usejumptobottom
-[1926]: #parameters-628
-[1927]: #gapof
+[1918]: #openresult
+[1919]: #parameters-628
+[1920]: #composablesusejobstoast
+[1921]: #toggle
+[1922]: #closed
+[1923]: #composablesusejumptobottom
+[1924]: #hush_ms
+[1925]: #max_passes
+[1926]: #drawn
+[1927]: #usejumptobottom
 [1928]: #parameters-629
-[1929]: #far
-[1930]: #onscroll
-[1931]: #hush
-[1932]: #jump
-[1933]: #composablesusekeyboardcover
-[1934]: #usekeyboardcover
-[1935]: #parameters-630
-[1936]: #composablesuselastopened
-[1937]: #uselastopened
-[1938]: #parameters-631
-[1939]: #composablesuselibrarymove
-[1940]: #uselibrarymove
-[1941]: #movein
-[1942]: #composablesuselinkmenu
-[1943]: #opened
-[1944]: #opened-1
-[1945]: #attaching
-[1946]: #linkatcaret
-[1947]: #parameters-632
-[1948]: #uselinkmenu
+[1929]: #gapof
+[1930]: #parameters-630
+[1931]: #far
+[1932]: #onscroll
+[1933]: #hush
+[1934]: #jump
+[1935]: #composablesusekeyboardcover
+[1936]: #usekeyboardcover
+[1937]: #parameters-631
+[1938]: #composablesuselastopened
+[1939]: #uselastopened
+[1940]: #parameters-632
+[1941]: #composablesuselibrarymove
+[1942]: #uselibrarymove
+[1943]: #movein
+[1944]: #composablesuselinkmenu
+[1945]: #opened
+[1946]: #opened-1
+[1947]: #attaching
+[1948]: #linkatcaret
 [1949]: #parameters-633
-[1950]: #-38
-[1951]: #-39
-[1952]: #commanding
-[1953]: #parameters-634
-[1954]: #usemessagelinks
+[1950]: #uselinkmenu
+[1951]: #parameters-634
+[1952]: #-38
+[1953]: #-39
+[1954]: #commanding
 [1955]: #parameters-635
-[1956]: #composablesuselongpress
-[1957]: #long_press_ms
-[1958]: #hold_to_drag_ms
-[1959]: #slop
-[1960]: #longpresshandlers
-[1961]: #uselongpress
-[1962]: #parameters-636
-[1963]: #touchstart
+[1956]: #usemessagelinks
+[1957]: #parameters-636
+[1958]: #composablesuselongpress
+[1959]: #long_press_ms
+[1960]: #hold_to_drag_ms
+[1961]: #slop
+[1962]: #longpresshandlers
+[1963]: #uselongpress
 [1964]: #parameters-637
-[1965]: #touchmove
+[1965]: #touchstart
 [1966]: #parameters-638
-[1967]: #touchend
+[1967]: #touchmove
 [1968]: #parameters-639
-[1969]: #composablesusemcpservers
-[1970]: #serverpreview
-[1971]: #properties-28
-[1972]: #sign_in_wait_ms
-[1973]: #signins
-[1974]: #usemcpservers
-[1975]: #preview
-[1976]: #parameters-640
-[1977]: #preview-1
+[1969]: #touchend
+[1970]: #parameters-640
+[1971]: #composablesusemcpservers
+[1972]: #serverpreview
+[1973]: #properties-28
+[1974]: #sign_in_wait_ms
+[1975]: #signins
+[1976]: #usemcpservers
+[1977]: #preview
 [1978]: #parameters-641
-[1979]: #issignedin
+[1979]: #preview-1
 [1980]: #parameters-642
-[1981]: #addserver
+[1981]: #issignedin
 [1982]: #parameters-643
-[1983]: #-40
-[1984]: #refreshserver
-[1985]: #parameters-644
-[1986]: #updateserver
+[1983]: #addserver
+[1984]: #parameters-644
+[1985]: #-40
+[1986]: #refreshserver
 [1987]: #parameters-645
-[1988]: #removeserver
+[1988]: #updateserver
 [1989]: #parameters-646
-[1990]: #allowtool
+[1990]: #removeserver
 [1991]: #parameters-647
-[1992]: #settoolsetting
+[1992]: #allowtool
 [1993]: #parameters-648
-[1994]: #having
+[1994]: #settoolsetting
 [1995]: #parameters-649
-[1996]: #allowserver
+[1996]: #having
 [1997]: #parameters-650
-[1998]: #composablesusemenucommands
-[1999]: #dialogopen
-[2000]: #dialogopen-1
-[2001]: #interminal
-[2002]: #parameters-651
-[2003]: #panelof
+[1998]: #allowserver
+[1999]: #parameters-651
+[2000]: #composablesusemenucommands
+[2001]: #dialogopen
+[2002]: #dialogopen-1
+[2003]: #interminal
 [2004]: #parameters-652
-[2005]: #panelof-1
+[2005]: #panelof
 [2006]: #parameters-653
-[2007]: #paneltabs
-[2008]: #usemenucommands
-[2009]: #parameters-654
-[2010]: #paneltabs-1
+[2007]: #panelof-1
+[2008]: #parameters-654
+[2009]: #paneltabs
+[2010]: #usemenucommands
 [2011]: #parameters-655
-[2012]: #thenfocus
+[2012]: #paneltabs-1
 [2013]: #parameters-656
-[2014]: #terminalshere
-[2015]: #outside
-[2016]: #noteoutside
-[2017]: #parameters-657
-[2018]: #leaveterminal
+[2014]: #thenfocus
+[2015]: #parameters-657
+[2016]: #terminalshere
+[2017]: #outside
+[2018]: #noteoutside
 [2019]: #parameters-658
-[2020]: #showterminal
+[2020]: #leaveterminal
 [2021]: #parameters-659
-[2022]: #stop
-[2023]: #stop-1
-[2024]: #parameters-660
-[2025]: #stop-2
-[2026]: #composablesusemessagefield
-[2027]: #fitsbeside
-[2028]: #parameters-661
-[2029]: #usemessagefield
+[2022]: #showterminal
+[2023]: #parameters-660
+[2024]: #stop
+[2025]: #stop-1
+[2026]: #parameters-661
+[2027]: #stop-2
+[2028]: #composablesusemessagefield
+[2029]: #fitsbeside
 [2030]: #parameters-662
-[2031]: #fit
-[2032]: #settling
-[2033]: #settling-1
-[2034]: #composablesusemodelcapabilities
-[2035]: #usemodelcapabilities
-[2036]: #parameters-663
-[2037]: #composablesusemodellists
-[2038]: #lists
-[2039]: #lists-1
-[2040]: #lists-2
-[2041]: #modellist
-[2042]: #properties-29
-[2043]: #latest
-[2044]: #kinds
-[2045]: #keyof
-[2046]: #parameters-664
-[2047]: #keyof-1
+[2031]: #usemessagefield
+[2032]: #parameters-663
+[2033]: #fit
+[2034]: #settling
+[2035]: #settling-1
+[2036]: #composablesusemodelcapabilities
+[2037]: #usemodelcapabilities
+[2038]: #parameters-664
+[2039]: #composablesusemodellists
+[2040]: #lists
+[2041]: #lists-1
+[2042]: #lists-2
+[2043]: #modellist
+[2044]: #properties-29
+[2045]: #latest
+[2046]: #kinds
+[2047]: #keyof
 [2048]: #parameters-665
-[2049]: #usemodellists
-[2050]: #listof
-[2051]: #parameters-666
-[2052]: #listof-1
+[2049]: #keyof-1
+[2050]: #parameters-666
+[2051]: #usemodellists
+[2052]: #listof
 [2053]: #parameters-667
-[2054]: #forget
+[2054]: #listof-1
 [2055]: #parameters-668
-[2056]: #forget-1
+[2056]: #forget
 [2057]: #parameters-669
-[2058]: #composablesusenarration
-[2059]: #readingtrack
-[2060]: #properties-30
-[2061]: #reading
-[2062]: #properties-31
-[2063]: #clearnarrationinstances
-[2064]: #narrationapi
-[2065]: #usenarration
-[2066]: #parameters-670
-[2067]: #choice
-[2068]: #voicebyid
-[2069]: #parameters-671
-[2070]: #addvoice
+[2058]: #forget-1
+[2059]: #parameters-670
+[2060]: #composablesusenarration
+[2061]: #readingtrack
+[2062]: #properties-30
+[2063]: #reading
+[2064]: #properties-31
+[2065]: #clearnarrationinstances
+[2066]: #narrationapi
+[2067]: #usenarration
+[2068]: #parameters-671
+[2069]: #choice
+[2070]: #voicebyid
 [2071]: #parameters-672
-[2072]: #voice
-[2073]: #updatevoice
-[2074]: #parameters-673
-[2075]: #removevoice
+[2072]: #addvoice
+[2073]: #parameters-673
+[2074]: #voice
+[2075]: #updatevoice
 [2076]: #parameters-674
-[2077]: #setdefaultvoice
+[2077]: #removevoice
 [2078]: #parameters-675
-[2079]: #sethints
+[2079]: #setdefaultvoice
 [2080]: #parameters-676
-[2081]: #setfilters
+[2081]: #sethints
 [2082]: #parameters-677
-[2083]: #blocksof
+[2083]: #setfilters
 [2084]: #parameters-678
-[2085]: #textsof
+[2085]: #blocksof
 [2086]: #parameters-679
-[2087]: #speakersof
+[2087]: #textsof
 [2088]: #parameters-680
-[2089]: #setspeaker
+[2089]: #speakersof
 [2090]: #parameters-681
-[2091]: #utterancesof
+[2091]: #setspeaker
 [2092]: #parameters-682
-[2093]: #watching
-[2094]: #readings
-[2095]: #controllers
-[2096]: #readingof
-[2097]: #parameters-683
-[2098]: #ensurereading
+[2093]: #utterancesof
+[2094]: #parameters-683
+[2095]: #watching
+[2096]: #readings
+[2097]: #controllers
+[2098]: #readingof
 [2099]: #parameters-684
-[2100]: #reading-1
-[2101]: #reading-2
-[2102]: #audible
-[2103]: #parameters-685
-[2104]: #instep
+[2100]: #ensurereading
+[2101]: #parameters-685
+[2102]: #reading-1
+[2103]: #reading-2
+[2104]: #audible
 [2105]: #parameters-686
-[2106]: #refreshtrack
+[2106]: #instep
 [2107]: #parameters-687
-[2108]: #joined
-[2109]: #keys
-[2110]: #keys-1
-[2111]: #keys-2
-[2112]: #restoring
-[2113]: #prune
-[2114]: #parameters-688
-[2115]: #narrate
+[2108]: #refreshtrack
+[2109]: #parameters-688
+[2110]: #joined
+[2111]: #keys
+[2112]: #keys-1
+[2113]: #keys-2
+[2114]: #restoring
+[2115]: #prune
 [2116]: #parameters-689
-[2117]: #-41
-[2118]: #has
-[2119]: #has-1
-[2120]: #download
-[2121]: #parameters-690
-[2122]: #say
+[2117]: #narrate
+[2118]: #parameters-690
+[2119]: #-41
+[2120]: #has
+[2121]: #has-1
+[2122]: #download
 [2123]: #parameters-691
-[2124]: #previewhints
-[2125]: #readaloud
-[2126]: #parameters-692
-[2127]: #dispose
-[2128]: #composablesusenearscreen
-[2129]: #usenearscreen
-[2130]: #parameters-693
-[2131]: #near
-[2132]: #near-1
-[2133]: #set-1
-[2134]: #set-2
-[2135]: #vnear
-[2136]: #composablesusenearturns
-[2137]: #ahead
-[2138]: #base_height
-[2139]: #line_height
-[2140]: #character_width
-[2141]: #unknown_width
-[2142]: #newest
-[2143]: #opening
-[2144]: #still_ms
-[2145]: #hold
-[2146]: #hold_this
-[2147]: #state-4
-[2148]: #turnlike
-[2149]: #properties-32
-[2150]: #usenearturns
-[2151]: #parameters-694
-[2152]: #reported
-[2153]: #measured
-[2154]: #measured-1
-[2155]: #width
-[2156]: #lineheight
-[2157]: #linecounts
-[2158]: #linecounts-1
-[2159]: #elements
-[2160]: #shift
-[2161]: #touching
-[2162]: #touched
-[2163]: #stilling
-[2164]: #listened
-[2165]: #listened-1
-[2166]: #intersect
-[2167]: #resize
-[2168]: #ismounted
-[2169]: #parameters-695
-[2170]: #perline
-[2171]: #linesof
-[2172]: #parameters-696
-[2173]: #guesses
-[2174]: #heightof
-[2175]: #parameters-697
-[2176]: #calibrate
-[2177]: #hold-1
-[2178]: #parameters-698
-[2179]: #onscreen
+[2124]: #say
+[2125]: #parameters-692
+[2126]: #previewhints
+[2127]: #readaloud
+[2128]: #parameters-693
+[2129]: #dispose
+[2130]: #composablesusenearscreen
+[2131]: #usenearscreen
+[2132]: #parameters-694
+[2133]: #near
+[2134]: #near-1
+[2135]: #set-1
+[2136]: #set-2
+[2137]: #vnear
+[2138]: #composablesusenearturns
+[2139]: #ahead
+[2140]: #base_height
+[2141]: #line_height
+[2142]: #character_width
+[2143]: #unknown_width
+[2144]: #newest
+[2145]: #opening
+[2146]: #still_ms
+[2147]: #hold
+[2148]: #hold_this
+[2149]: #state-4
+[2150]: #turnlike
+[2151]: #properties-32
+[2152]: #usenearturns
+[2153]: #parameters-695
+[2154]: #reported
+[2155]: #measured
+[2156]: #measured-1
+[2157]: #width
+[2158]: #lineheight
+[2159]: #linecounts
+[2160]: #linecounts-1
+[2161]: #elements
+[2162]: #shift
+[2163]: #touching
+[2164]: #touched
+[2165]: #stilling
+[2166]: #listened
+[2167]: #listened-1
+[2168]: #intersect
+[2169]: #resize
+[2170]: #ismounted
+[2171]: #parameters-696
+[2172]: #perline
+[2173]: #linesof
+[2174]: #parameters-697
+[2175]: #guesses
+[2176]: #heightof
+[2177]: #parameters-698
+[2178]: #calibrate
+[2179]: #hold-1
 [2180]: #parameters-699
-[2181]: #onscreen-1
+[2181]: #onscreen
 [2182]: #parameters-700
-[2183]: #keepinplace
+[2183]: #onscreen-1
 [2184]: #parameters-701
-[2185]: #shiftby
+[2185]: #keepinplace
 [2186]: #parameters-702
-[2187]: #unshift
+[2187]: #shiftby
 [2188]: #parameters-703
-[2189]: #stillsoon
+[2189]: #unshift
 [2190]: #parameters-704
-[2191]: #rearrange
+[2191]: #stillsoon
 [2192]: #parameters-705
-[2193]: #useturnholder
+[2193]: #rearrange
 [2194]: #parameters-706
-[2195]: #holdturnwhile
+[2195]: #useturnholder
 [2196]: #parameters-707
-[2197]: #set-3
+[2197]: #holdturnwhile
 [2198]: #parameters-708
-[2199]: #useturnstate
+[2199]: #set-3
 [2200]: #parameters-709
-[2201]: #composablesusenewdocument
-[2202]: #outlineshowing
-[2203]: #usenewdocument
-[2204]: #parameters-710
-[2205]: #composablesusepagepress
-[2206]: #listen
-[2207]: #usepagepress
-[2208]: #composablesusepictures
-[2209]: #fresh
-[2210]: #fresh-1
-[2211]: #copying
-[2212]: #usepictures
-[2213]: #parameters-711
-[2214]: #bytes
+[2201]: #useturnstate
+[2202]: #parameters-710
+[2203]: #composablesusenewdocument
+[2204]: #outlineshowing
+[2205]: #usenewdocument
+[2206]: #parameters-711
+[2207]: #composablesusepagepress
+[2208]: #listen
+[2209]: #usepagepress
+[2210]: #composablesusepictures
+[2211]: #fresh
+[2212]: #fresh-1
+[2213]: #copying
+[2214]: #usepictures
 [2215]: #parameters-712
-[2216]: #describe
+[2216]: #bytes
 [2217]: #parameters-713
-[2218]: #adopt
+[2218]: #describe
 [2219]: #parameters-714
-[2220]: #bytesof
+[2220]: #adopt
 [2221]: #parameters-715
-[2222]: #composablesusepictureviewer
-[2223]: #shownpicture
-[2224]: #properties-33
-[2225]: #shown
-[2226]: #usepictureviewer
-[2227]: #composablesuseplaintext
-[2228]: #plain_text_label
-[2229]: #useplaintext
-[2230]: #parameters-716
-[2231]: #plaintextitem
+[2222]: #bytesof
+[2223]: #parameters-716
+[2224]: #composablesusepictureviewer
+[2225]: #shownpicture
+[2226]: #properties-33
+[2227]: #shown
+[2228]: #usepictureviewer
+[2229]: #composablesuseplaintext
+[2230]: #plain_text_label
+[2231]: #useplaintext
 [2232]: #parameters-717
-[2233]: #composablesuseprint
-[2234]: #printing
-[2235]: #begun
-[2236]: #finish
-[2237]: #finish-1
-[2238]: #parameters-718
-[2239]: #isprintkey
+[2233]: #plaintextitem
+[2234]: #parameters-718
+[2235]: #composablesuseprint
+[2236]: #printing
+[2237]: #begun
+[2238]: #finish
+[2239]: #finish-1
 [2240]: #parameters-719
-[2241]: #useprint
+[2241]: #isprintkey
 [2242]: #parameters-720
-[2243]: #printable
+[2243]: #useprint
 [2244]: #parameters-721
-[2245]: #ready
+[2245]: #printable
 [2246]: #parameters-722
-[2247]: #ready-1
-[2248]: #ready-2
-[2249]: #parameters-723
-[2250]: #ready-3
-[2251]: #ready-4
-[2252]: #ready-5
-[2253]: #printdocument
-[2254]: #parameters-724
-[2255]: #exportpdf
+[2247]: #ready
+[2248]: #parameters-723
+[2249]: #ready-1
+[2250]: #ready-2
+[2251]: #parameters-724
+[2252]: #ready-3
+[2253]: #ready-4
+[2254]: #ready-5
+[2255]: #printdocument
 [2256]: #parameters-725
-[2257]: #useprintkey
+[2257]: #exportpdf
 [2258]: #parameters-726
-[2259]: #composablesuseprofiles
-[2260]: #profileentry
-[2261]: #properties-34
-[2262]: #nsfw_counterparts
-[2263]: #nsfw_counterparts-1
-[2264]: #startingpresetid
-[2265]: #storedentry
-[2266]: #parameters-727
-[2267]: #builtinentry
+[2259]: #useprintkey
+[2260]: #parameters-727
+[2261]: #composablesuseprofiles
+[2262]: #profileentry
+[2263]: #properties-34
+[2264]: #nsfw_counterparts
+[2265]: #nsfw_counterparts-1
+[2266]: #startingpresetid
+[2267]: #storedentry
 [2268]: #parameters-728
-[2269]: #inplaceof
+[2269]: #builtinentry
 [2270]: #parameters-729
-[2271]: #profiles
-[2272]: #getprofile
-[2273]: #parameters-730
-[2274]: #saveprofile
+[2271]: #inplaceof
+[2272]: #parameters-730
+[2273]: #profiles
+[2274]: #getprofile
 [2275]: #parameters-731
-[2276]: #copyname
+[2276]: #saveprofile
 [2277]: #parameters-732
-[2278]: #freeprofilename
+[2278]: #copyname
 [2279]: #parameters-733
-[2280]: #duplicateprofile
+[2280]: #freeprofilename
 [2281]: #parameters-734
-[2282]: #chatdefaultid
-[2283]: #roleplaydefaultid
-[2284]: #updateprofile
-[2285]: #parameters-735
-[2286]: #-42
-[2287]: #setprofilechoices
-[2288]: #parameters-736
-[2289]: #composablesuseprojectactions
-[2290]: #keptoffsync
-[2291]: #parameters-737
-[2292]: #itemsoptions
-[2293]: #properties-35
-[2294]: #useprojectactions
-[2295]: #readwhole
-[2296]: #parameters-738
-[2297]: #showsettings
+[2282]: #duplicateprofile
+[2283]: #parameters-735
+[2284]: #chatdefaultid
+[2285]: #roleplaydefaultid
+[2286]: #updateprofile
+[2287]: #parameters-736
+[2288]: #-42
+[2289]: #setprofilechoices
+[2290]: #parameters-737
+[2291]: #composablesuseprojectactions
+[2292]: #keptoffsync
+[2293]: #parameters-738
+[2294]: #itemsoptions
+[2295]: #properties-35
+[2296]: #useprojectactions
+[2297]: #readwhole
 [2298]: #parameters-739
-[2299]: #exportproject
+[2299]: #showsettings
 [2300]: #parameters-740
-[2301]: #confirmkeephere
+[2301]: #exportproject
 [2302]: #parameters-741
-[2303]: #syncagain
+[2303]: #confirmkeephere
 [2304]: #parameters-742
-[2305]: #itemsfor
+[2305]: #syncagain
 [2306]: #parameters-743
-[2307]: #composablesuseprojects
-[2308]: #examples-3
-[2309]: #useprojects
-[2310]: #useprojects-1
-[2311]: #projects
-[2312]: #workoutedited
-[2313]: #parameters-744
-[2314]: #nameof
+[2307]: #itemsfor
+[2308]: #parameters-744
+[2309]: #composablesuseprojects
+[2310]: #examples-3
+[2311]: #useprojects
+[2312]: #useprojects-1
+[2313]: #projects
+[2314]: #workoutedited
 [2315]: #parameters-745
-[2316]: #editedof
+[2316]: #nameof
 [2317]: #parameters-746
-[2318]: #rows
-[2319]: #openinnewwindow
-[2320]: #parameters-747
-[2321]: #-43
-[2322]: #lookelsewhere
-[2323]: #refresh
-[2324]: #refresh-1
-[2325]: #parameters-748
-[2326]: #create
+[2318]: #editedof
+[2319]: #parameters-747
+[2320]: #rows
+[2321]: #openinnewwindow
+[2322]: #parameters-748
+[2323]: #-43
+[2324]: #lookelsewhere
+[2325]: #refresh
+[2326]: #refresh-1
 [2327]: #parameters-749
-[2328]: #create-1
+[2328]: #create
 [2329]: #parameters-750
-[2330]: #importfile
+[2330]: #create-1
 [2331]: #parameters-751
-[2332]: #importscrivener
+[2332]: #importfile
 [2333]: #parameters-752
-[2334]: #elsewhere
-[2335]: #listchanged
-[2336]: #workingout
-[2337]: #swepttrash
-[2338]: #composablesuseprojectsdialog
-[2339]: #useprojectsdialog
-[2340]: #composablesuseprojectsearch
-[2341]: #going-3
-[2342]: #properties-36
-[2343]: #delay
-[2344]: #kept-3
-[2345]: #searches
-[2346]: #keptfor
-[2347]: #parameters-753
-[2348]: #goneto
-[2349]: #gotomatch
-[2350]: #parameters-754
-[2351]: #takeupmatch
+[2334]: #importscrivener
+[2335]: #parameters-753
+[2336]: #elsewhere
+[2337]: #listchanged
+[2338]: #workingout
+[2339]: #swepttrash
+[2340]: #composablesuseprojectsdialog
+[2341]: #useprojectsdialog
+[2342]: #composablesuseprojectsearch
+[2343]: #going-3
+[2344]: #properties-36
+[2345]: #delay
+[2346]: #kept-3
+[2347]: #searches
+[2348]: #keptfor
+[2349]: #parameters-754
+[2350]: #goneto
+[2351]: #gotomatch
 [2352]: #parameters-755
-[2353]: #focusing
-[2354]: #focustaken
-[2355]: #focusrequests
-[2356]: #searchshowing
-[2357]: #parameters-756
-[2358]: #showsearch
+[2353]: #takeupmatch
+[2354]: #parameters-756
+[2355]: #focusing
+[2356]: #focustaken
+[2357]: #focusrequests
+[2358]: #searchshowing
 [2359]: #parameters-757
-[2360]: #hidesearch
+[2360]: #showsearch
 [2361]: #parameters-758
-[2362]: #takesearchfield
-[2363]: #useprojectsearch
-[2364]: #parameters-759
-[2365]: #-44
-[2366]: #options
-[2367]: #searchable
-[2368]: #searched
-[2369]: #searchedwith
-[2370]: #goto
-[2371]: #parameters-760
-[2372]: #selectedwords
-[2373]: #issearchkey
-[2374]: #parameters-761
-[2375]: #useprojectsearchkey
+[2362]: #hidesearch
+[2363]: #parameters-759
+[2364]: #takesearchfield
+[2365]: #useprojectsearch
+[2366]: #parameters-760
+[2367]: #-44
+[2368]: #options
+[2369]: #searchable
+[2370]: #searched
+[2371]: #searchedwith
+[2372]: #goto
+[2373]: #parameters-761
+[2374]: #selectedwords
+[2375]: #issearchkey
 [2376]: #parameters-762
-[2377]: #composablesuseprompts
-[2378]: #toentry
-[2379]: #parameters-763
-[2380]: #toentry-1
+[2377]: #useprojectsearchkey
+[2378]: #parameters-763
+[2379]: #composablesuseprompts
+[2380]: #toentry
 [2381]: #parameters-764
-[2382]: #promptentry
-[2383]: #properties-37
-[2384]: #useprompts
-[2385]: #getprompt
-[2386]: #parameters-765
-[2387]: #duplicateprompt
+[2382]: #toentry-1
+[2383]: #parameters-765
+[2384]: #promptentry
+[2385]: #properties-37
+[2386]: #useprompts
+[2387]: #getprompt
 [2388]: #parameters-766
-[2389]: #updateprompt
+[2389]: #duplicateprompt
 [2390]: #parameters-767
-[2391]: #deleteprompt
+[2391]: #updateprompt
 [2392]: #parameters-768
-[2393]: #usereactivetime
+[2393]: #deleteprompt
 [2394]: #parameters-769
-[2395]: #formatrelativetime
+[2395]: #usereactivetime
 [2396]: #parameters-770
-[2397]: #composablesusereadingconfirm
-[2398]: #reading_guide
-[2399]: #reading_questions
-[2400]: #usereadingconfirm
-[2401]: #confirmunasked
-[2402]: #parameters-771
-[2403]: #guide
-[2404]: #composablesuserepositoryimport
-[2405]: #userepositoryimport
-[2406]: #parameters-772
-[2407]: #userepositoryimport-1
+[2397]: #formatrelativetime
+[2398]: #parameters-771
+[2399]: #composablesusereadingconfirm
+[2400]: #reading_guide
+[2401]: #reading_questions
+[2402]: #usereadingconfirm
+[2403]: #confirmunasked
+[2404]: #parameters-772
+[2405]: #guide
+[2406]: #composablesuserepositoryimport
+[2407]: #userepositoryimport
 [2408]: #parameters-773
-[2409]: #userepositoryimport-2
+[2409]: #userepositoryimport-1
 [2410]: #parameters-774
-[2411]: #userepositoryimport-3
+[2411]: #userepositoryimport-2
 [2412]: #parameters-775
-[2413]: #userepositoryimport-4
+[2413]: #userepositoryimport-3
 [2414]: #parameters-776
-[2415]: #repositoryimported
-[2416]: #properties-38
-[2417]: #importoptions
-[2418]: #properties-39
-[2419]: #-45
-[2420]: #-46
-[2421]: #importfolder
-[2422]: #parameters-777
-[2423]: #source
-[2424]: #source-1
-[2425]: #importgithub
-[2426]: #parameters-778
-[2427]: #fromgithub
+[2415]: #userepositoryimport-4
+[2416]: #parameters-777
+[2417]: #repositoryimported
+[2418]: #properties-38
+[2419]: #importoptions
+[2420]: #properties-39
+[2421]: #-45
+[2422]: #-46
+[2423]: #importfolder
+[2424]: #parameters-778
+[2425]: #source
+[2426]: #source-1
+[2427]: #importgithub
 [2428]: #parameters-779
-[2429]: #describerepositoryimport
+[2429]: #fromgithub
 [2430]: #parameters-780
-[2431]: #-47
-[2432]: #-48
-[2433]: #composablesusereveal
-[2434]: #platform
-[2435]: #usereveal
-[2436]: #revealitem
-[2437]: #parameters-781
-[2438]: #composablesusesavebeforeclosing
-[2439]: #savenow
-[2440]: #usesavebeforeclosing
-[2441]: #narrow_width
-[2442]: #usescreensize
-[2443]: #searchoptions
-[2444]: #properties-40
-[2445]: #searchresult
-[2446]: #properties-41
-[2447]: #usesearch
-[2448]: #parameters-782
-[2449]: #striphtml
+[2431]: #describerepositoryimport
+[2432]: #parameters-781
+[2433]: #-47
+[2434]: #-48
+[2435]: #composablesusereveal
+[2436]: #platform
+[2437]: #usereveal
+[2438]: #revealitem
+[2439]: #parameters-782
+[2440]: #composablesusesavebeforeclosing
+[2441]: #savenow
+[2442]: #usesavebeforeclosing
+[2443]: #narrow_width
+[2444]: #usescreensize
+[2445]: #searchoptions
+[2446]: #properties-40
+[2447]: #searchresult
+[2448]: #properties-41
+[2449]: #usesearch
 [2450]: #parameters-783
-[2451]: #composablesusesettingsfile
-[2452]: #importsettingsfile
-[2453]: #usesettingsfilenotice
-[2454]: #composablesusesettingspanel
-[2455]: #settingssection
-[2456]: #settingspart
-[2457]: #requestedsection
-[2458]: #requestedpart
-[2459]: #requestedproject
-[2460]: #usesettingspanel
-[2461]: #takesection
-[2462]: #takepart
-[2463]: #sharingbystore
-[2464]: #sharingbystore-1
-[2465]: #useshareddocuments
-[2466]: #parameters-784
-[2467]: #active
-[2468]: #sharingofdocument
-[2469]: #parameters-785
-[2470]: #markof
+[2451]: #striphtml
+[2452]: #parameters-784
+[2453]: #composablesusesettingsfile
+[2454]: #importsettingsfile
+[2455]: #usesettingsfilenotice
+[2456]: #composablesusesettingspanel
+[2457]: #settingssection
+[2458]: #settingspart
+[2459]: #requestedsection
+[2460]: #requestedpart
+[2461]: #requestedproject
+[2462]: #usesettingspanel
+[2463]: #takesection
+[2464]: #takepart
+[2465]: #sharingbystore
+[2466]: #sharingbystore-1
+[2467]: #useshareddocuments
+[2468]: #parameters-785
+[2469]: #active
+[2470]: #sharingofdocument
 [2471]: #parameters-786
-[2472]: #setshared
+[2472]: #markof
 [2473]: #parameters-787
-[2474]: #composablesusesidebartab
-[2475]: #sidebarrequest
-[2476]: #usesidebartab
-[2477]: #composablesusesignin
-[2478]: #signed_in_channel
-[2479]: #listening
-[2480]: #listenforsignins
-[2481]: #-49
-[2482]: #tellsignedin
-[2483]: #parameters-788
-[2484]: #openapart
+[2474]: #setshared
+[2475]: #parameters-788
+[2476]: #composablesusesidebartab
+[2477]: #sidebarrequest
+[2478]: #usesidebartab
+[2479]: #composablesusesignin
+[2480]: #signed_in_channel
+[2481]: #listening
+[2482]: #listenforsignins
+[2483]: #-49
+[2484]: #tellsignedin
 [2485]: #parameters-789
-[2486]: #signinpath
+[2486]: #openapart
 [2487]: #parameters-790
-[2488]: #wait_ms
-[2489]: #sleep
-[2490]: #parameters-791
-[2491]: #usesignin
+[2488]: #signinpath
+[2489]: #parameters-791
+[2490]: #wait_ms
+[2491]: #sleep
 [2492]: #parameters-792
-[2493]: #service
-[2494]: #composablesuseskills
-[2495]: #renamedin
-[2496]: #parameters-793
-[2497]: #renamedin-1
+[2493]: #usesignin
+[2494]: #parameters-793
+[2495]: #service
+[2496]: #composablesuseskills
+[2497]: #renamedin
 [2498]: #parameters-794
-[2499]: #renamedin-2
+[2499]: #renamedin-1
 [2500]: #parameters-795
-[2501]: #importrow
-[2502]: #properties-42
-[2503]: #useskills
-[2504]: #nameproblem
-[2505]: #parameters-796
-[2506]: #carryrename
+[2501]: #renamedin-2
+[2502]: #parameters-796
+[2503]: #importrow
+[2504]: #properties-42
+[2505]: #useskills
+[2506]: #nameproblem
 [2507]: #parameters-797
-[2508]: #-50
-[2509]: #-51
-[2510]: #problemof
-[2511]: #parameters-798
-[2512]: #namefrom
+[2508]: #carryrename
+[2509]: #parameters-798
+[2510]: #-50
+[2511]: #-51
+[2512]: #problemof
 [2513]: #parameters-799
-[2514]: #settlenames
-[2515]: #createskill
-[2516]: #parameters-800
-[2517]: #writeskill
+[2514]: #namefrom
+[2515]: #parameters-800
+[2516]: #settlenames
+[2517]: #createskill
 [2518]: #parameters-801
-[2519]: #deleteskill
+[2519]: #writeskill
 [2520]: #parameters-802
-[2521]: #saveskill
+[2521]: #deleteskill
 [2522]: #parameters-803
-[2523]: #planimport
+[2523]: #saveskill
 [2524]: #parameters-804
-[2525]: #seen
-[2526]: #seen-1
-[2527]: #parameters-805
-[2528]: #importskills
+[2525]: #planimport
+[2526]: #parameters-805
+[2527]: #seen
+[2528]: #seen-1
 [2529]: #parameters-806
-[2530]: #failed
-[2531]: #loaded
-[2532]: #composablesusespeech
-[2533]: #speechrequest
-[2534]: #properties-43
-[2535]: #controller
-[2536]: #deferred
-[2537]: #promise
-[2538]: #speak
-[2539]: #parameters-807
-[2540]: #usespeech
-[2541]: #composablesusespeechserver
-[2542]: #askedof
-[2543]: #askedofof
-[2544]: #parameters-808
-[2545]: #usespeechserver
+[2530]: #importskills
+[2531]: #parameters-807
+[2532]: #failed
+[2533]: #loaded
+[2534]: #composablesusespeech
+[2535]: #speechrequest
+[2536]: #properties-43
+[2537]: #controller
+[2538]: #deferred
+[2539]: #promise
+[2540]: #speak
+[2541]: #parameters-808
+[2542]: #usespeech
+[2543]: #composablesusespeechserver
+[2544]: #askedof
+[2545]: #askedofof
 [2546]: #parameters-809
-[2547]: #configured
-[2548]: #via
-[2549]: #voices
-[2550]: #mixes
-[2551]: #composablesusespelling
-[2552]: #name
-[2553]: #useprojectspelling
-[2554]: #parameters-810
-[2555]: #own
-[2556]: #words
-[2557]: #ignored
-[2558]: #changeown
-[2559]: #parameters-811
-[2560]: #ignore
+[2547]: #usespeechserver
+[2548]: #parameters-810
+[2549]: #configured
+[2550]: #via
+[2551]: #voices
+[2552]: #mixes
+[2553]: #composablesusespelling
+[2554]: #name
+[2555]: #useprojectspelling
+[2556]: #parameters-811
+[2557]: #own
+[2558]: #words
+[2559]: #ignored
+[2560]: #changeown
 [2561]: #parameters-812
-[2562]: #usespelling
+[2562]: #ignore
 [2563]: #parameters-813
-[2564]: #titles
-[2565]: #on
-[2566]: #on-1
-[2567]: #title_bar_colors
-[2568]: #applytheme
-[2569]: #parameters-814
-[2570]: #-52
-[2571]: #usetheme
-[2572]: #composablesuseterminals
-[2573]: #terminalinfo
-[2574]: #properties-44
-[2575]: #terminalsapi
-[2576]: #terminals
-[2577]: #stopwatching
-[2578]: #endedlisteners
-[2579]: #onterminalended
-[2580]: #parameters-815
-[2581]: #onevent
+[2564]: #usespelling
+[2565]: #parameters-814
+[2566]: #titles
+[2567]: #on
+[2568]: #on-1
+[2569]: #title_bar_colors
+[2570]: #applytheme
+[2571]: #parameters-815
+[2572]: #-52
+[2573]: #usetheme
+[2574]: #composablesuseterminals
+[2575]: #terminalinfo
+[2576]: #properties-44
+[2577]: #terminalsapi
+[2578]: #terminals
+[2579]: #stopwatching
+[2580]: #endedlisteners
+[2581]: #onterminalended
 [2582]: #parameters-816
-[2583]: #know
+[2583]: #onevent
 [2584]: #parameters-817
-[2585]: #watchprojects
-[2586]: #there
-[2587]: #clearterminals
-[2588]: #useterminals
-[2589]: #usetoast
-[2590]: #showtoast
-[2591]: #parameters-818
-[2592]: #success
+[2585]: #know
+[2586]: #parameters-818
+[2587]: #watchprojects
+[2588]: #there
+[2589]: #clearterminals
+[2590]: #useterminals
+[2591]: #usetoast
+[2592]: #showtoast
 [2593]: #parameters-819
-[2594]: #warning
+[2594]: #success
 [2595]: #parameters-820
-[2596]: #info
+[2596]: #warning
 [2597]: #parameters-821
-[2598]: #action
+[2598]: #info
 [2599]: #parameters-822
-[2600]: #composablesusetoolapprovals
-[2601]: #decision
-[2602]: #pendingapproval
-[2603]: #properties-45
-[2604]: #siteasking
-[2605]: #parameters-823
-[2606]: #asksfirst
+[2600]: #action
+[2601]: #parameters-823
+[2602]: #composablesusetoolapprovals
+[2603]: #decision
+[2604]: #pendingapproval
+[2605]: #properties-45
+[2606]: #siteasking
 [2607]: #parameters-824
-[2608]: #askapproval
+[2608]: #asksfirst
 [2609]: #parameters-825
-[2610]: #answerapproval
+[2610]: #askapproval
 [2611]: #parameters-826
-[2612]: #denywaiting
+[2612]: #answerapproval
 [2613]: #parameters-827
-[2614]: #usetoolapprovals
+[2614]: #denywaiting
 [2615]: #parameters-828
-[2616]: #composablesusetoolchoices
-[2617]: #own_groups
-[2618]: #own_groups-1
-[2619]: #lists-3
-[2620]: #properties-46
-[2621]: #legacygroups
-[2622]: #parameters-829
-[2623]: #givenchoice
+[2616]: #usetoolapprovals
+[2617]: #parameters-829
+[2618]: #composablesusetoolchoices
+[2619]: #own_groups
+[2620]: #own_groups-1
+[2621]: #lists-3
+[2622]: #properties-46
+[2623]: #legacygroups
 [2624]: #parameters-830
-[2625]: #readlists
-[2626]: #givetoolchoices
-[2627]: #forchat
-[2628]: #parameters-831
-[2629]: #switchestomove
+[2625]: #givenchoice
+[2626]: #parameters-831
+[2627]: #readlists
+[2628]: #givetoolchoices
+[2629]: #forchat
 [2630]: #parameters-832
-[2631]: #movetoolswitches
-[2632]: #composablesusetoolsettings
-[2633]: #option
-[2634]: #off_on
-[2635]: #off_ask_always
-[2636]: #web_tool_labels
-[2637]: #usetoolsettings
-[2638]: #optionsfor
-[2639]: #parameters-833
-[2640]: #settingof
+[2631]: #switchestomove
+[2632]: #parameters-833
+[2633]: #movetoolswitches
+[2634]: #composablesusetoolsettings
+[2635]: #option
+[2636]: #off_on
+[2637]: #off_ask_always
+[2638]: #web_tool_labels
+[2639]: #usetoolsettings
+[2640]: #optionsfor
 [2641]: #parameters-834
-[2642]: #-53
-[2643]: #composablesusetopmostescape
-[2644]: #mask_selector
-[2645]: #istopmostmask
-[2646]: #parameters-835
-[2647]: #top
-[2648]: #closingpopup
-[2649]: #notepopup
-[2650]: #parameters-836
-[2651]: #onshutpopup
+[2642]: #settingof
+[2643]: #parameters-835
+[2644]: #-53
+[2645]: #composablesusetopmostescape
+[2646]: #mask_selector
+[2647]: #istopmostmask
+[2648]: #parameters-836
+[2649]: #top
+[2650]: #closingpopup
+[2651]: #notepopup
 [2652]: #parameters-837
-[2653]: #isescapefor
+[2653]: #onshutpopup
 [2654]: #parameters-838
-[2655]: #usetopmostescape
+[2655]: #isescapefor
 [2656]: #parameters-839
-[2657]: #closefor
+[2657]: #usetopmostescape
 [2658]: #parameters-840
-[2659]: #onkeydownfirst
+[2659]: #closefor
 [2660]: #parameters-841
-[2661]: #composablesusetrash
-[2662]: #iconof
-[2663]: #parameters-842
-[2664]: #iconof-1
+[2661]: #onkeydownfirst
+[2662]: #parameters-842
+[2663]: #composablesusetrash
+[2664]: #iconof
 [2665]: #parameters-843
-[2666]: #trashitem
-[2667]: #properties-47
-[2668]: #trashedproject
-[2669]: #properties-48
-[2670]: #usetrash
-[2671]: #parameters-844
-[2672]: #items
-[2673]: #trashedprojects
-[2674]: #count
-[2675]: #deletenow
-[2676]: #parameters-845
-[2677]: #restoreproject
+[2666]: #iconof-1
+[2667]: #parameters-844
+[2668]: #trashitem
+[2669]: #properties-47
+[2670]: #trashedproject
+[2671]: #properties-48
+[2672]: #usetrash
+[2673]: #parameters-845
+[2674]: #items
+[2675]: #trashedprojects
+[2676]: #count
+[2677]: #deletenow
 [2678]: #parameters-846
-[2679]: #deleteproject
+[2679]: #restoreproject
 [2680]: #parameters-847
-[2681]: #empty
-[2682]: #composablesusetreedrop
-[2683]: #edge
-[2684]: #open_after
-[2685]: #zoneof
-[2686]: #parameters-848
-[2687]: #-54
-[2688]: #-55
-[2689]: #destination
-[2690]: #dragging
-[2691]: #-56
-[2692]: #draggingfromoutline
-[2693]: #-57
-[2694]: #folderat
-[2695]: #parameters-849
-[2696]: #follow
+[2681]: #deleteproject
+[2682]: #parameters-848
+[2683]: #empty
+[2684]: #composablesusetreedrop
+[2685]: #edge
+[2686]: #open_after
+[2687]: #zoneof
+[2688]: #parameters-849
+[2689]: #-54
+[2690]: #-55
+[2691]: #destination
+[2692]: #dragging
+[2693]: #-56
+[2694]: #draggingfromoutline
+[2695]: #-57
+[2696]: #folderat
 [2697]: #parameters-850
-[2698]: #usetreedrop
-[2699]: #allowsmove
-[2700]: #composablesusetreehistory
-[2701]: #limit
-[2702]: #undokeyof
-[2703]: #parameters-851
-[2704]: #step-1
-[2705]: #properties-49
-[2706]: #place-1
-[2707]: #properties-50
-[2708]: #histories
-[2709]: #makehistory
-[2710]: #parameters-852
-[2711]: #push
+[2698]: #follow
+[2699]: #parameters-851
+[2700]: #usetreedrop
+[2701]: #allowsmove
+[2702]: #composablesusetreehistory
+[2703]: #limit
+[2704]: #undokeyof
+[2705]: #parameters-852
+[2706]: #step-1
+[2707]: #properties-49
+[2708]: #place-1
+[2709]: #properties-50
+[2710]: #histories
+[2711]: #makehistory
 [2712]: #parameters-853
-[2713]: #intrash
+[2713]: #push
 [2714]: #parameters-854
-[2715]: #titleof
+[2715]: #intrash
 [2716]: #parameters-855
-[2717]: #labelof
+[2717]: #titleof
 [2718]: #parameters-856
-[2719]: #created
+[2719]: #labelof
 [2720]: #parameters-857
-[2721]: #retitle
+[2721]: #created
 [2722]: #parameters-858
-[2723]: #sameplace
+[2723]: #retitle
 [2724]: #parameters-859
-[2725]: #replace
+[2725]: #sameplace
 [2726]: #parameters-860
-[2727]: #moving-4
-[2728]: #beginmove
-[2729]: #parameters-861
-[2730]: #endmove
-[2731]: #cancelmove
-[2732]: #nextundo
-[2733]: #nextredo
-[2734]: #usetreehistory
-[2735]: #parameters-862
-[2736]: #composablesuseupdates
-[2737]: #update_check_ms
-[2738]: #readyupdate
-[2739]: #properties-51
-[2740]: #looknow
-[2741]: #updateready
-[2742]: #lookforupdate
-[2743]: #useupdates
-[2744]: #saveedits
-[2745]: #offerreleases
-[2746]: #offered
-[2747]: #offerbuilds
-[2748]: #composablesuseversions
-[2749]: #showing
-[2750]: #showing-1
-[2751]: #picking
-[2752]: #useversionspanel
-[2753]: #useversions
-[2754]: #parameters-863
-[2755]: #list
+[2727]: #replace
+[2728]: #parameters-861
+[2729]: #moving-4
+[2730]: #beginmove
+[2731]: #parameters-862
+[2732]: #endmove
+[2733]: #cancelmove
+[2734]: #nextundo
+[2735]: #nextredo
+[2736]: #usetreehistory
+[2737]: #parameters-863
+[2738]: #composablesuseupdates
+[2739]: #update_check_ms
+[2740]: #readyupdate
+[2741]: #properties-51
+[2742]: #looknow
+[2743]: #updateready
+[2744]: #lookforupdate
+[2745]: #useupdates
+[2746]: #saveedits
+[2747]: #offerreleases
+[2748]: #offered
+[2749]: #offerbuilds
+[2750]: #composablesuseversions
+[2751]: #showing
+[2752]: #showing-1
+[2753]: #picking
+[2754]: #useversionspanel
+[2755]: #useversions
 [2756]: #parameters-864
-[2757]: #keepnamed
+[2757]: #list
 [2758]: #parameters-865
-[2759]: #composablesusewebsearch
-[2760]: #checks
-[2761]: #checks-1
-[2762]: #checks-2
-[2763]: #checks-3
-[2764]: #checking
-[2765]: #-58
-[2766]: #probe
-[2767]: #probe_timeout_ms
-[2768]: #usewebsearch
-[2769]: #inuse
-[2770]: #setkey
-[2771]: #parameters-866
-[2772]: #connect
+[2759]: #keepnamed
+[2760]: #parameters-866
+[2761]: #composablesusewebsearch
+[2762]: #checks
+[2763]: #checks-1
+[2764]: #checks-2
+[2765]: #checks-3
+[2766]: #checking
+[2767]: #-58
+[2768]: #probe
+[2769]: #probe_timeout_ms
+[2770]: #usewebsearch
+[2771]: #inuse
+[2772]: #setkey
 [2773]: #parameters-867
-[2774]: #setaskbeforesaving
+[2774]: #connect
 [2775]: #parameters-868
-[2776]: #setaskbeforereading
+[2776]: #setaskbeforesaving
 [2777]: #parameters-869
-[2778]: #setlocalreading
+[2778]: #setaskbeforereading
 [2779]: #parameters-870
-[2780]: #allowsite
+[2780]: #setlocalreading
 [2781]: #parameters-871
-[2782]: #disallowsite
+[2782]: #allowsite
 [2783]: #parameters-872
-[2784]: #composablesusewriterpanel
-[2785]: #writerpanel
-[2786]: #last
-[2787]: #last-1
-[2788]: #note
-[2789]: #parameters-873
-[2790]: #watchwriterpanel
-[2791]: #writerpanel-1
-[2792]: #other
-[2793]: #resetwriterpanel
-[2794]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[2795]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[2796]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[2797]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[2798]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[2799]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[2800]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[2801]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[2802]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[2803]: https://developer.mozilla.org/docs/Web/API/Element
-[2804]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-[2805]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-[2806]: https://developer.mozilla.org/docs/Web/HTML/Element/Input
-[2807]: https://developer.mozilla.org/docs/Web/HTML
-[2808]: https://developer.mozilla.org/docs/Web/API/Document
-[2809]: https://developer.mozilla.org/docs/Web/API/MutationObserver
-[2810]: https://developer.mozilla.org/docs/Web/API/Blob
-[2811]: https://developer.mozilla.org/docs/Web/API/Event
-[2812]: https://developer.mozilla.org/docs/Web/API/KeyboardEvent
-[2813]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
-[2814]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
-[2815]: https://developer.mozilla.org/docs/Web/API/MouseEvent
-[2816]: https://developer.mozilla.org/docs/Web/HTML/Element
-[2817]: https://developer.mozilla.org/docs/Web/API/EventTarget
-[2818]: https://developer.mozilla.org/docs/Web/API/TouchEvent
-[2819]: https://developer.mozilla.org/docs/Web/API/FocusEvent
-[2820]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakSet
-[2821]: https://developer.mozilla.org/docs/Web/API/DragEvent
+[2784]: #disallowsite
+[2785]: #parameters-873
+[2786]: #composablesusewriterpanel
+[2787]: #writerpanel
+[2788]: #last
+[2789]: #last-1
+[2790]: #note
+[2791]: #parameters-874
+[2792]: #watchwriterpanel
+[2793]: #writerpanel-1
+[2794]: #other
+[2795]: #resetwriterpanel
+[2796]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[2797]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[2798]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[2799]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[2800]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[2801]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[2802]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[2803]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[2804]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[2805]: https://developer.mozilla.org/docs/Web/API/Element
+[2806]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
+[2807]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+[2808]: https://developer.mozilla.org/docs/Web/HTML/Element/Input
+[2809]: https://developer.mozilla.org/docs/Web/HTML
+[2810]: https://developer.mozilla.org/docs/Web/API/Document
+[2811]: https://developer.mozilla.org/docs/Web/API/MutationObserver
+[2812]: https://developer.mozilla.org/docs/Web/API/Blob
+[2813]: https://developer.mozilla.org/docs/Web/API/Event
+[2814]: https://developer.mozilla.org/docs/Web/API/KeyboardEvent
+[2815]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
+[2816]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
+[2817]: https://developer.mozilla.org/docs/Web/API/MouseEvent
+[2818]: https://developer.mozilla.org/docs/Web/HTML/Element
+[2819]: https://developer.mozilla.org/docs/Web/API/EventTarget
+[2820]: https://developer.mozilla.org/docs/Web/API/TouchEvent
+[2821]: https://developer.mozilla.org/docs/Web/API/FocusEvent
+[2822]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WeakSet
+[2823]: https://developer.mozilla.org/docs/Web/API/DragEvent
