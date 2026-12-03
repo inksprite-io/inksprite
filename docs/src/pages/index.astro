@@ -51,19 +51,38 @@ const PICTURES = {
 	'Spec-Driven Development': { light: comments, dark: commentsDark, zoom: 1.7, x: 0, y: 0.06 },
 };
 
+/**
+ * The widths a card's picture is made in, for the browser to choose from: a
+ * card shows it at `zoom` times its own width, which on a screen of two
+ * pixels to the point is more than the narrowest holds.
+ */
+const WIDTHS = [1400, 2000, 2560];
+
+/** A picture in each of those widths it is wide enough for, as a `srcset`, and the narrowest for a browser that reads none. */
+const candidates = async (src: ImageMetadata) => {
+	const made = await Promise.all(
+		WIDTHS.filter((width, i) => i === 0 || width <= src.width).map(async (width) => ({
+			width: Math.min(width, src.width),
+			src: (await getImage({ src, width: Math.min(width, src.width), format: 'webp' })).src,
+		})),
+	);
+	return { src: made[0].src, srcset: made.map(({ src, width }) => `${src} ${width}w`).join(', ') };
+};
+
 const uses = await Promise.all(
 	FEATURES.map(async ({ label, href }) => {
 		const { light, dark, zoom, x, y } = PICTURES[label as keyof typeof PICTURES];
-		const [lightImage, darkImage] = await Promise.all(
-			[light, dark].map((src) => getImage({ src, width: Math.min(src.width, 1400), format: 'webp' })),
-		);
+		const [lightImage, darkImage] = await Promise.all([light, dark].map(candidates));
 		return {
 			label,
 			href,
 			// A sentence a line.
 			lines: WORDS.uses[label as keyof typeof WORDS.uses].split(/(?<=\.)\s+/),
-			light: lightImage.src,
-			dark: darkImage.src,
+			light: lightImage,
+			dark: darkImage,
+			// How wide the picture is drawn: `zoom` times the card in the phone's
+			// layout, and times the card's half beside the words.
+			sizes: `(max-width: 62rem) calc((100vw - 5rem) * ${zoom}), ${Math.ceil(32.5 * zoom)}rem`,
 			crop: `--zoom: ${zoom}; --x: ${x * 100}%; --y: ${y * 100}%`,
 		};
 	}),
@@ -113,7 +132,7 @@ const plain = (line: string) => line.replaceAll('**', '');
 			<h2>{WORDS.usesHeading}</h2>
 			<ul>
 				{
-					uses.map(({ label, href, lines, light, dark, crop }) => (
+					uses.map(({ label, href, lines, light, dark, sizes, crop }) => (
 						<li>
 							<a href={href}>
 								<div class="words">
@@ -128,8 +147,8 @@ const plain = (line: string) => line.replaceAll('**', '');
 								</div>
 								<div class="picture" style={crop}>
 									<picture>
-										<source srcset={dark} media="(prefers-color-scheme: dark)" />
-										<img src={light} alt="" loading="lazy" decoding="async" />
+										<source srcset={dark.srcset} sizes={sizes} media="(prefers-color-scheme: dark)" />
+										<img src={light.src} srcset={light.srcset} sizes={sizes} alt="" loading="lazy" decoding="async" />
 									</picture>
 								</div>
 							</a>
@@ -390,8 +409,9 @@ const plain = (line: string) => line.replaceAll('**', '');
 			padding: 2rem 2rem 0;
 		}
 
-		/* No taller in a wide window than on a big phone; its width is given,
-		   or the height's limit would narrow it too. */
+		/* No taller in a wide window than on a big phone. Its width is set
+		   outright: with its aspect ratio, the height's limit would narrow it
+		   too. */
 		.picture {
 			width: calc(100% - 2rem);
 			margin: 1.75rem 0 0 2rem;
