@@ -1,0 +1,7 @@
+# The same file answers on inksprite.io and on docs.inksprite.io, which one
+# build serves: each has its own sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://inksprite.io/sitemap-site.xml
+Sitemap: https://docs.inksprite.io/sitemap-index.xml

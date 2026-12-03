@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- inksprite.io's own pages (src/pages/). The guide's are in /sitemap-index.xml, made by the build. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>https://inksprite.io/</loc></url>
+	<url><loc>https://inksprite.io/download/</loc></url>
+</urlset>

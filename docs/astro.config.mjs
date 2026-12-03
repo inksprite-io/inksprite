@@ -32,6 +32,16 @@ const MOVED = {
 
 // https://astro.build/config
 export default defineConfig({
+	// The guide's own address, which gives each of its pages its one address
+	// (`rel="canonical"`) and the build a sitemap of them
+	// (`/sitemap-index.xml`). inksprite.io's own pages, which this build also
+	// holds, say theirs themselves (`components/site/Layout.astro`) and are
+	// listed in `public/sitemap-site.xml`; `public/robots.txt` names both.
+	// The build's sitemap lists those two under the guide's address as well,
+	// where `/` goes on to Getting Started and the download page names
+	// inksprite.io as its address: leaving them out takes a sitemap
+	// integration of our own in place of the guide's.
+	site: 'https://docs.inksprite.io',
 	redirects: MOVED,
 	integrations: [
 		starlight({
