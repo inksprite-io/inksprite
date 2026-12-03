@@ -129,6 +129,57 @@ describe('mergeRow', () => {
     expect(row.comments).toEqual({ a: { posts: ['x', 'reply'] }, b: { posts: ['mine'] } })
   })
 
+  it('merges a thread whose id is the name of an inherited property as any other', () => {
+    // Removed on the other device while this one changed the row.
+    const base = { ...doc, comments: { constructor: { posts: ['x'] }, a: { posts: ['y'] } } }
+    const mine = { ...base, title: 'Mine', updated: 20 }
+    const theirs = { ...base, comments: { a: { posts: ['y'] } }, updated: 30 }
+
+    const { row } = mergeRow('documents', base, mine, theirs)
+
+    expect(Object.keys(row.comments)).toEqual(['a'])
+    expect(Object.hasOwn(row.comments, 'constructor')).toBe(false)
+    // As the store has to copy it.
+    expect(() => globalThis.structuredClone(row)).not.toThrow()
+  })
+
+  it('takes a thread the other device made under the name of an inherited property, and keeps the threads a plain object', () => {
+    const base = { ...doc, comments: { a: { posts: ['y'] } } }
+    const mine = { ...base, title: 'Mine', updated: 20 }
+    const theirs = {
+      ...base,
+      comments: JSON.parse(
+        '{"a":{"posts":["y"]},"__proto__":{"posts":["z"]},"toString":{"posts":["w"]}}'
+      ),
+      updated: 30,
+    }
+
+    const { row } = mergeRow('documents', base, mine, theirs)
+
+    expect(Object.getPrototypeOf(row.comments)).toBe(Object.prototype)
+    expect(Object.keys(row.comments).sort()).toEqual(['__proto__', 'a', 'toString'])
+    expect(Object.getOwnPropertyDescriptor(row.comments, '__proto__')?.value).toEqual({
+      posts: ['z'],
+    })
+    expect(row.comments.toString).toEqual({ posts: ['w'] })
+  })
+
+  it('merges a field whose name is the name of an inherited property as any other', () => {
+    const base = { ...doc, constructor: 'kept once' }
+    const mine = { ...base, title: 'Mine', updated: 20 }
+    // Taken off on the other device, which adds one that would be the row's prototype.
+    const theirs = JSON.parse(
+      JSON.stringify({ ...doc, updated: 30 }).replace('{', '{"__proto__":{"title":"Theirs"},')
+    )
+
+    const { row } = mergeRow('documents', base, mine, theirs)
+
+    expect(Object.hasOwn(row, 'constructor')).toBe(false)
+    expect(Object.getPrototypeOf(row)).toBe(Object.prototype)
+    expect(row.title).toBe('Mine')
+    expect(() => globalThis.structuredClone(row)).not.toThrow()
+  })
+
   it('takes the newer row where the same field changed on both', () => {
     const mine = { ...doc, title: 'Mine', updated: 20 }
     const theirs = { ...doc, title: 'Theirs', updated: 30 }

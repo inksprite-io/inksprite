@@ -537,7 +537,66 @@ export function useComments(storyId) {
         change(documentId, back.setMeta('addToHistory', false))
       }
     } else if (content) api.editContent(documentId, content.before)
+    // A comment the undo brings back, open, with no marker in the text: one
+    // deleted while its words were gone, where an undo in the text has since
+    // put the words back. They came back without its marker, since there was
+    // no comment then to keep it for. The marker goes on them again, if the
+    // words around them are as they were.
+    const on = new Set(placesOf(documentId).map(entry => entry.id))
+    for (const id of taken.ids) {
+      const was = threadIn(taken.threads, id)
+      if (!was || threadIn(current, id) || on.has(id)) continue
+      if (was.suggestion || was.status !== 'open') continue
+      marker(documentId, id, was, true)?.()
+    }
     return true
+  }
+
+  /**
+   * How to put a thread's marker on its passage (`placeThread`), or null
+   * where that can't be done: the passage can't be told, or its words stand
+   * in something that reads no markup, a code block, a link's address or a
+   * formula, where the marker would be characters among them.
+   *
+   * In a document open in the editor the marker is a mark put on the
+   * passage where it stands, and nothing of the text is replaced, while the
+   * text is what its Markdown says, since the place is read from the
+   * Markdown. A space at a paragraph's edge, an empty paragraph, or two
+   * comments' marks in another order than the Markdown gives them make it
+   * otherwise, until the document is next opened: Reopen then puts the text
+   * with its marker in place of what changed, as it always has, and a
+   * comment an undo puts back (`ownPlace`) is not placed. Either way
+   * outside the undo history, as a new comment's marker is: undone, its
+   * thread would be left open with nothing to be on.
+   *
+   * @param {string} documentId
+   * @param {string} id
+   * @param {CommentThread} thread
+   * @param {boolean} [ownPlace] - Only where it was (`placeThread`)
+   * @returns {(() => void)|null}
+   */
+  const marker = (documentId, id, thread, ownPlace = false) => {
+    const content = api.currentContent(documentId)
+    const placed = placeThread(content, id, thread, ownPlace)
+    if (placed === null) return null
+    const [before, after] = [parseMarkdown(content), parseMarkdown(placed)]
+    const ranges = commentRanges(after).filter(range => range.id === id)
+    if (ranges.length === 0 || after.textContent !== before.textContent) return null
+    const state = editor.stateOf(documentId)
+    if (!state) return () => api.setContent(documentId, placed)
+    if (state.doc.eq(before)) {
+      return () => {
+        const tr = state.tr.setMeta('addToHistory', false)
+        const mark = state.schema.marks.comment.create({ id })
+        for (const { from, to } of ranges) tr.addMark(from, to, mark)
+        change(documentId, tr)
+      }
+    }
+    if (ownPlace) return null
+    return () => {
+      const tr = replaceChanged(state, placed)
+      if (tr) change(documentId, tr.setMeta('addToHistory', false))
+    }
   }
 
   /**
@@ -700,16 +759,10 @@ export function useComments(storyId) {
     noted(documentId, () => {
       const thread = threadOf(documentId, id)
       if (!thread) return false
-      const placed = placeThread(api.currentContent(documentId), id, thread)
-      if (placed === null) return false
+      const put = marker(documentId, id, thread)
+      if (!put) return false
       putThread(documentId, id, { ...thread, status: 'open' })
-      const state = editor.stateOf(documentId)
-      if (state) {
-        // Outside the undo history, as a new comment's marker is: undone, the
-        // thread would be left open with nothing to be on.
-        const tr = replaceChanged(state, placed)
-        if (tr) change(documentId, tr.setMeta('addToHistory', false))
-      } else api.setContent(documentId, placed)
+      put()
       return true
     })
 

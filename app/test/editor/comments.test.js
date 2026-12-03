@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { parseMarkdown, serializeMarkdown, settleMarkdown } from '@/editor/markdown.js'
 import { schema } from '@/editor/schema.js'
 import { createEditorState } from '@/editor/state.js'
+import { layOut } from '@/editor/suggestions.js'
 import {
   authorOf,
   suggesterOf,
@@ -19,7 +20,8 @@ import {
   editAroundComments,
   editPlacesAroundComments,
   findComments,
-  keepComments,
+  dropMoves,
+  keepMarkers,
   removeStrayComments,
   STRAYS_MOST,
   liftThreads,
@@ -685,6 +687,48 @@ describe('placeThread', () => {
     expect(placeThread(md, 'cabcd', resolved('said yes', 'She ', '.'))).toBe(null)
   })
 
+  it('in its own place only, places it where the words around it are those it kept', () => {
+    const md = 'The ferry left at noon for the island.'
+    const on = 'The ferry {==left at noon==}{>>cabcd<<} for the island.'
+    expect(
+      placeThread(md, 'cabcd', resolved('left at noon', 'The ferry ', ' for the island.'), true)
+    ).toBe(on)
+    // There once, and not as it was on one side or on both: Reopen's place, and none for an undo.
+    for (const moved of [
+      resolved('left at noon', 'The boat ', ' for the island.'),
+      resolved('left at noon', 'The ferry ', ' for the mainland.'),
+      resolved('left at noon', 'The boat ', ' from the pier'),
+    ]) {
+      expect(placeThread(md, 'cabcd', moved)).toBe(on)
+      expect(placeThread(md, 'cabcd', moved, true)).toBe(null)
+    }
+  })
+
+  it("in its own place only, takes one that kept no words on a side to have been at its line's end", () => {
+    const line = resolved('Left at noon.', '', '')
+    expect(placeThread('First.\n\nLeft at noon.\n\nLast.', 'cabcd', line, true)).toBe(
+      'First.\n\n{==Left at noon.==}{>>cabcd<<}\n\nLast.'
+    )
+    // The same words with others beside them, where it never was.
+    expect(placeThread('We Left at noon.', 'cabcd', line, true)).toBe(null)
+    expect(placeThread('Left at noon. Then rain.', 'cabcd', line, true)).toBe(null)
+    // And the same words at the start of two lines: its own was the one that went on as it kept.
+    const start = resolved('By October', '', ' the cider was dark.')
+    const two = 'By October the cider was dark.\n\nBy October we had sold it.'
+    expect(placeThread(two, 'cabcd', start, true)).toBe(
+      '{==By October==}{>>cabcd<<} the cider was dark.\n\nBy October we had sold it.'
+    )
+    expect(placeThread('By October we had sold it.', 'cabcd', start, true)).toBe(null)
+  })
+
+  it('places nothing for an id or a quote that only a row from outside could hold', () => {
+    const md = 'The ferry left at noon for the island.'
+    for (const id of ['Not An Id', 'ab', 'abcd\n\n# x', '']) {
+      expect(placeThread(md, id, resolved('left at noon'))).toBe(null)
+    }
+    expect(placeThread(md, 'cabcd', resolved(12))).toBe(null)
+  })
+
   it('places it on words another comment is on, nested in it or around it', () => {
     const md = 'One {==two three==}{>>cother<<} four.'
     expect(placeThread(md, 'cabcd', resolved('three'))).toBe(
@@ -726,21 +770,77 @@ describe('reads', () => {
   })
 })
 
-describe('keepComments', () => {
+describe('dropMoves', () => {
+  it('is by the key held as it is dropped: Option on a Mac, Control elsewhere', () => {
+    const drop = (altKey, ctrlKey) => ({ altKey, ctrlKey })
+    expect(dropMoves(drop(false, false), true)).toBe(true)
+    expect(dropMoves(drop(true, false), true)).toBe(false)
+    expect(dropMoves(drop(false, true), true)).toBe(true)
+    expect(dropMoves(drop(false, false), false)).toBe(true)
+    expect(dropMoves(drop(false, true), false)).toBe(false)
+    expect(dropMoves(drop(true, false), false)).toBe(true)
+  })
+})
+
+describe('keepMarkers', () => {
+  /** The ids of the marks of some kinds in a slice, in order. */
+  const idsIn = (slice, ...names) => {
+    const ids = []
+    slice.content.descendants(node => {
+      for (const mark of node.marks) if (names.includes(mark.type.name)) ids.push(mark.attrs.id)
+    })
+    return ids
+  }
+
   it('takes off the comment marks a paste may not keep, wherever they are in it', () => {
     const doc = parseMarkdown(
       'A {==b==}{>>cabcd1<<} c {==d==}{>>cabcd2<<}.\n\n- e {==f==}{>>cabcd2<<}'
     )
     const slice = doc.slice(0, doc.content.size)
-    const kept = keepComments(slice, id => id === 'cabcd1')
-    const ids = []
-    kept.content.descendants(node => {
-      for (const mark of node.marks) if (mark.type.name === 'comment') ids.push(mark.attrs.id)
-    })
-    expect(ids).toEqual(['cabcd1'])
+    const kept = keepMarkers(slice, id => id === 'cabcd1')
+    expect(idsIn(kept, 'comment')).toEqual(['cabcd1'])
     expect(kept.openStart).toBe(slice.openStart)
     // Nothing to take off: the slice as it was.
-    expect(keepComments(slice, () => true)).toBe(slice)
+    expect(keepMarkers(slice, () => true)).toBe(slice)
+  })
+
+  it("takes off a suggestion's marks and leaves both its halves as they are shown", () => {
+    const doc = parseMarkdown(
+      'She could charge {--more--}{>>s4k2m1<<}{++twice as much++}{>>s4k2m1<<}, and {++did++}{>>s4k2m2<<}.'
+    )
+    const slice = doc.slice(0, doc.content.size)
+    const asked = []
+
+    const kept = keepMarkers(slice, (id, suggestion) => {
+      asked.push([id, suggestion])
+      return id === 's4k2m2'
+    })
+
+    expect(idsIn(kept, 'insertion', 'deletion')).toEqual(['s4k2m2'])
+    expect(kept.content.textBetween(0, kept.content.size)).toBe(
+      'She could charge moretwice as much, and did.'
+    )
+    expect(asked).toEqual([
+      ['s4k2m1', true],
+      ['s4k2m1', true],
+      ['s4k2m2', true],
+    ])
+    // Three runs now: the two halves and the words either side as one, the
+    // suggestion that was kept, and the full stop.
+    expect(kept.content.firstChild.childCount).toBe(3)
+  })
+
+  it("takes a suggestion's marks off a block it puts in whole", () => {
+    const after = 'One.\n\n---\n\n```\ncode\n```'
+    const laid = layOut(parseMarkdown('One.'), parseMarkdown(after), 's4k2m1')
+    const slice = laid.slice(0, laid.content.size)
+    // The rule and the code block carry the mark themselves.
+    expect(idsIn(slice, 'insertion')).toEqual(['s4k2m1', 's4k2m1'])
+
+    const kept = keepMarkers(slice, () => false)
+
+    expect(idsIn(kept, 'insertion', 'deletion')).toEqual([])
+    expect(serializeMarkdown(schema.topNodeType.create(null, kept.content))).toBe(after)
   })
 })
 
@@ -758,6 +858,14 @@ describe('threadIn', () => {
     for (const id of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
       expect(threadIn(threads, id)).toBeUndefined()
     }
+  })
+
+  it("is nothing for what is no thread, or is held by what is no row's threads", () => {
+    // A string and an array hold a `length` themselves.
+    expect(threadIn('xyz', 'length')).toBeUndefined()
+    expect(threadIn([{}, {}], 'length')).toBeUndefined()
+    expect(threadIn({ cabcd1: 'reword', cabcd2: null, cabcd3: 3 }, 'cabcd1')).toBeUndefined()
+    expect(threadIn({ cabcd2: null }, 'cabcd2')).toBeUndefined()
   })
 
   // `constructor` is the one such name the markup's ids can spell.

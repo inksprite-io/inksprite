@@ -42,8 +42,9 @@ export const CALLBACK_PATH = '/connect/mcp'
 
 /**
  * The site the app and its client ID metadata document are served from. Not
- * inksprite.io, which only redirects here: a page can offer the document only
- * on the origin the document sends the writer back to.
+ * inksprite.io, which is the site's front page and not the app: a page can
+ * offer the document only on the origin the document sends the writer back
+ * to.
  */
 export const PUBLIC_ORIGIN = SITE_ORIGIN
 

@@ -8,13 +8,20 @@ for its tag at the top of the release's notes.
 
 ## v0.1.0-dev.35
 
-Comments are highlighted in violet, and undo no longer brings back the
-highlight of a comment you deleted.
+inksprite.io has a front page. Comments are highlighted in violet, and undo
+no longer brings back the highlight of a comment you deleted.
 
+- [inksprite.io](https://inksprite.io) has a front page. It used to open
+  the app, which is at [app.inksprite.io](https://app.inksprite.io) and
+  behind **Start writing** on the front page.
 - A comment's passage is highlighted in violet. It was yellow.
 - When undo puts back words whose comment you've deleted, they come back
   without its highlight. They used to come back highlighted, with no
   comment behind the highlight.
+- A suggestion you copy is pasted as plain words: what it would take out,
+  then what it would put in. It used to be pasted as a suggestion too, and
+  in another document there was nothing to accept or reject it by. Cut and
+  paste still moves a suggestion within its document.
 
 Security:
 

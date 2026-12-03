@@ -767,6 +767,129 @@ describe('Editor', () => {
       })
     })
 
+    // What is copied is what was on the page: a suggestion's two halves as
+    // plain words, wherever they are pasted.
+    describe('a pasted suggestion', () => {
+      /** The ids of the suggestions' marks in the open document, in order. */
+      const suggested = documentId => {
+        const ids = []
+        useEditor()
+          .stateOf(documentId)
+          .doc.descendants(node => {
+            for (const mark of node.marks) {
+              if (mark.type.name === 'insertion' || mark.type.name === 'deletion') {
+                ids.push(mark.attrs.id)
+              }
+            }
+          })
+        return ids
+      }
+      const SUGGESTION =
+        '<del class="suggestion" data-suggestion-id="sabcd1">cold</del>' +
+        '<ins class="suggestion" data-suggestion-id="sabcd1">warm</ins>'
+
+      it('from another document, or a page, comes as its words alone', async () => {
+        const wrapper = await mountAttached('doc_2')
+        select('doc_2', useEditor().stateOf('doc_2').doc.content.size - 1)
+
+        wrapper.vm.$.setupState.view.pasteHTML(`<p>A ${SUGGESTION} night.</p>`)
+        await flushPromises()
+
+        expect(suggested('doc_2')).toEqual([])
+        expect(useEditor().markdown('doc_2')).toBe(
+          'We had a {==cold==}{>>cabcd1<<} attic.A coldwarm night.'
+        )
+        wrapper.unmount()
+      })
+
+      it('copied within its own document comes as its words alone, the suggestion where it was', async () => {
+        const wrapper = await mountAttached('doc_s')
+        const before = suggested('doc_s')
+        expect(before.length).toBeGreaterThan(0)
+        select('doc_s', useEditor().stateOf('doc_s').doc.content.size - 1)
+
+        wrapper.vm.$.setupState.view.pasteHTML(`<p>${SUGGESTION}</p>`)
+        await flushPromises()
+
+        expect(suggested('doc_s')).toEqual(before)
+        expect(useEditor().stateOf('doc_s').doc.textContent).toMatch(/coldwarm$/)
+        wrapper.unmount()
+      })
+
+      it("leaves no comment under its id: a marker with a suggestion's id is pasted as its words", async () => {
+        const wrapper = await mountAttached('doc_s')
+        const editor = useEditor()
+        const all = editor.stateOf('doc_s')
+        // Its marks are out of the text, as after a cut or once it is settled.
+        editor.dispatch('doc_s', all.tr.delete(1, all.doc.content.size - 1))
+
+        wrapper.vm.$.setupState.view.pasteHTML(
+          '<p>Some <mark class="comment" data-comment-id="sabcd1">words</mark> here.</p>'
+        )
+        await flushPromises()
+
+        expect(commentRanges(editor.stateOf('doc_s').doc)).toEqual([])
+        expect(editor.stateOf('doc_s').doc.textContent).toBe('Some words here.')
+        wrapper.unmount()
+      })
+
+      it('settled since it was copied comes as its words alone, and stays settled', async () => {
+        const wrapper = await mountAttached('doc_s')
+        const editor = useEditor()
+        const all = editor.stateOf('doc_s')
+        // Accepted or rejected: its marks are out of the text and its thread is resolved.
+        editor.dispatch('doc_s', all.tr.delete(1, all.doc.content.size - 1))
+        const thread = mockDocuments.get('doc_s').comments.sabcd1
+        mockDocuments.get('doc_s').comments.sabcd1 = {
+          ...thread,
+          status: 'resolved',
+          suggestion: { ...thread.suggestion, settled: 'accepted' },
+        }
+
+        wrapper.vm.$.setupState.view.pasteHTML(`<p>A ${SUGGESTION} night.</p>`)
+        await flushPromises()
+
+        expect(suggested('doc_s')).toEqual([])
+        expect(editor.stateOf('doc_s').doc.textContent).toBe('A coldwarm night.')
+        wrapper.unmount()
+      })
+
+      it('cut and pasted in its own document is still the suggestion', async () => {
+        const wrapper = await mountAttached('doc_s')
+        const editor = useEditor()
+        const before = suggested('doc_s')
+        const all = editor.stateOf('doc_s')
+        // The cut: the whole text goes, its marks with it.
+        editor.dispatch('doc_s', all.tr.delete(1, all.doc.content.size - 1))
+        expect(suggested('doc_s')).toEqual([])
+
+        wrapper.vm.$.setupState.view.pasteHTML(`<p>A ${SUGGESTION} night.</p>`)
+        await flushPromises()
+
+        expect(suggested('doc_s')).toEqual(['sabcd1', 'sabcd1'])
+        expect(before).toContain('sabcd1')
+        wrapper.unmount()
+      })
+    })
+
+    it('pastes a comment resolved since it was copied as its words alone', async () => {
+      const wrapper = await mountAttached('doc_2')
+      const editor = useEditor()
+      const all = editor.stateOf('doc_2')
+      editor.dispatch('doc_2', all.tr.delete(1, all.doc.content.size - 1))
+      const comments = mockDocuments.get('doc_2').comments
+      comments.cabcd1 = { ...comments.cabcd1, status: 'resolved' }
+
+      wrapper.vm.$.setupState.view.pasteHTML(
+        '<p>A <mark class="comment" data-comment-id="cabcd1">cold</mark> night.</p>'
+      )
+      await flushPromises()
+
+      expect(marked('doc_2')).toEqual([])
+      expect(editor.stateOf('doc_2').doc.textContent).toBe('A cold night.')
+      wrapper.unmount()
+    })
+
     it('offers to comment on selected text, and begins the comment in the Comments tab', async () => {
       const wrapper = await mountAttached('doc_1')
       wrapper.find('.ProseMirror').element.focus()

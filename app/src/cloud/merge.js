@@ -68,6 +68,20 @@ const WORDS = /\s+|[\p{L}\p{N}\p{M}_'’]+|[^]/gu
 const same = (a, b) => a === b || stableJson(a) === stableJson(b)
 
 /**
+ * What a row, or a field of one, holds under a key. A row from the server is
+ * somebody else's to write, keys and ids too, and what an object inherits
+ * under one (`constructor`) is not a value it holds.
+ *
+ * @param {any} holder
+ * @param {string} key
+ * @returns {unknown}
+ */
+const own = (holder, key) =>
+  holder !== null && typeof holder === 'object' && Object.hasOwn(holder, key)
+    ? holder[key]
+    : undefined
+
+/**
  * A row without the fields that are the device's own.
  * @param {any} row
  */
@@ -93,34 +107,38 @@ export function mergeRow(table, base, mine, theirs) {
   }
   if (!base) return withoutBase(table, mine, theirs, newer)
 
-  /** @type {Record<string, unknown>} */
-  const row = {}
+  // The fields are gathered by name and made a row at the end: set on a row
+  // one by one, a field whose name somebody else chose could become the
+  // row's prototype.
+  /** @type {Map<string, unknown>} */
+  const fields = new Map()
   /** @type {Lost|null} */
   let lost = null
   for (const key of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
     if (OWN.has(key)) {
-      if (key in mine) row[key] = mine[key]
+      if (Object.hasOwn(mine, key)) fields.set(key, mine[key])
       continue
     }
     if (table === 'documents' && key === 'content' && mine.type !== 'folder') {
       const settled = settleText(base.content ?? '', mine.content ?? '', theirs.content ?? '')
-      row.content = settled.text
+      fields.set('content', settled.text)
       lost = settled.lost
       continue
     }
+    const [was, here, there] = [own(base, key), own(mine, key), own(theirs, key)]
     const value =
       table === 'documents' && BY_ID.has(key)
-        ? mergeById(base[key], mine[key], theirs[key], newer === mine)
-        : mergeValue(base[key], mine[key], theirs[key], newer === mine)
-    if (value !== undefined) row[key] = value
+        ? mergeById(was, here, there, newer === mine)
+        : mergeValue(was, here, there, newer === mine)
+    if (value !== undefined) fields.set(key, value)
   }
   if (mine.updated !== undefined || theirs.updated !== undefined) {
-    row.updated = Math.max(mine.updated ?? 0, theirs.updated ?? 0)
+    fields.set('updated', Math.max(mine.updated ?? 0, theirs.updated ?? 0))
   }
-  if (table === 'documents' && row.type !== 'folder' && 'content' in row) {
-    row.wordCount = countWords(/** @type {string} */ (row.content))
+  if (table === 'documents' && fields.get('type') !== 'folder' && fields.has('content')) {
+    fields.set('wordCount', countWords(/** @type {string} */ (fields.get('content'))))
   }
-  return { row, lost }
+  return { row: Object.fromEntries(fields), lost }
 }
 
 /**
@@ -164,20 +182,20 @@ function mergeValue(base, mine, theirs, mineNewer) {
 /**
  * A field that holds things by their ids, merged id by id.
  *
- * @param {Record<string, unknown>|undefined} base
- * @param {Record<string, unknown>|undefined} mine
- * @param {Record<string, unknown>|undefined} theirs
+ * @param {unknown} base
+ * @param {unknown} mine
+ * @param {unknown} theirs
  * @param {boolean} mineNewer
  */
 function mergeById(base, mine, theirs, mineNewer) {
-  /** @type {Record<string, unknown>} */
-  const out = {}
+  /** @type {Array<[string, unknown]>} */
+  const out = []
   const ids = new Set([...Object.keys(mine ?? {}), ...Object.keys(theirs ?? {})])
   for (const id of ids) {
-    const value = mergeValue(base?.[id], mine?.[id], theirs?.[id], mineNewer)
-    if (value !== undefined) out[id] = value
+    const value = mergeValue(own(base, id), own(mine, id), own(theirs, id), mineNewer)
+    if (value !== undefined) out.push([id, value])
   }
-  return Object.keys(out).length > 0 || mine || theirs ? out : undefined
+  return out.length > 0 || mine || theirs ? Object.fromEntries(out) : undefined
 }
 
 /**

@@ -4,7 +4,7 @@
  * app asks for the few things only the site has.
  */
 
-/** Not inksprite.io, which only redirects here. */
+/** Not inksprite.io, which is the site's front page and not the app. */
 export const SITE_ORIGIN = 'https://app.inksprite.io'
 
 /** The user guide. */

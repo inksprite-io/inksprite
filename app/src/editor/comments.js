@@ -98,6 +98,14 @@ const TOKEN_PATTERN = /\{==|==\}\{>>([a-z0-9]{4,12})(?:(:) ?([\s\S]*?))?<<\}/g
 /** The close half alone, for the parser's closing rule. */
 const CLOSE_PATTERN = /^==\}\{>>([a-z0-9]{4,12})(?:: ?[\s\S]*?)?<<\}/
 
+/** Whether this is a Mac, an iPhone or an iPad, where Option is the key that copies a drag. */
+const MAC =
+  typeof navigator !== 'undefined' &&
+  /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent || '')
+
+/** An id as the markup holds one. */
+const ID_SHAPE = /^[a-z0-9]{4,12}$/
+
 /**
  * The thread a document's row holds under an id, if it holds one. An id read
  * off the text, the clipboard or a tool's call is anybody's to write, and what
@@ -108,7 +116,9 @@ const CLOSE_PATTERN = /^==\}\{>>([a-z0-9]{4,12})(?:: ?[\s\S]*?)?<<\}/
  * @returns {CommentThread|undefined}
  */
 export function threadIn(threads, id) {
-  return threads && Object.hasOwn(threads, id) ? threads[id] : undefined
+  const held = threads !== null && typeof threads === 'object' && Object.hasOwn(threads, id)
+  const thread = held ? threads[id] : undefined
+  return thread !== null && typeof thread === 'object' ? thread : undefined
 }
 
 /**
@@ -1238,28 +1248,36 @@ export function sameThread(a, b) {
  * with nothing to choose between them. Within one paragraph only, as the
  * markup is.
  *
+ * With `ownPlace`, only where the words around it are those the thread
+ * kept, as `settleThreads` would keep them there, even when its quote is
+ * there just once: for a comment that an undo puts back, which goes to its
+ * own place or to none.
+ *
+ * Null as well for an id that is not an id's shape, which only a row from
+ * outside the app can hold: it would be written into the text as it is.
+ *
  * @param {string} content
  * @param {string} id
  * @param {CommentThread} thread
+ * @param {boolean} [ownPlace]
  * @returns {string|null}
  */
-export function placeThread(content, id, thread) {
-  const quote = thread.quote || ''
-  if (!quote.trim() || quote.includes('\n')) return null
-  const parsed = parseMarkup(content)
-  const { text } = parsed
+export function placeThread(content, id, thread, ownPlace = false) {
+  const quote = typeof thread.quote === 'string' ? thread.quote : ''
+  if (!ID_SHAPE.test(id) || !quote.trim() || quote.includes('\n')) return null
+  const { text } = parseMarkup(content)
+  const [before, after] = [thread.before || '', thread.after || '']
 
   /** @type {number[]} */
   const spots = []
   for (let at = text.indexOf(quote); at !== -1; at = text.indexOf(quote, at + 1)) spots.push(at)
-  const chosen =
-    spots.length === 1
-      ? spots
-      : spots.filter(
-          at =>
-            text.slice(0, at).endsWith(thread.before || '') &&
-            text.slice(at + quote.length).startsWith(thread.after || '')
-        )
+  const kept = (/** @type {number} */ at) => {
+    const around = wordsAround(text, at, at + quote.length)
+    return around.before === before && around.after === after
+  }
+  const fits = (/** @type {number} */ at) =>
+    text.slice(0, at).endsWith(before) && text.slice(at + quote.length).startsWith(after)
+  const chosen = ownPlace ? spots.filter(kept) : spots.length === 1 ? spots : spots.filter(fits)
   if (chosen.length !== 1) return null
   return commentOn(content, chosen[0], chosen[0] + quote.length, id)
 }
@@ -1422,21 +1440,44 @@ export function commentRanges(doc) {
 export const STRAYS_MOST = 1000
 
 /**
- * A slice with the comment marks taken off that it may not keep: a paste
- * that would put a second marker of one thread in a document, or a marker
- * whose thread is in another.
+ * Whether a drop moves what was dragged, or copies it: by the key held as
+ * it is dropped, Option on a Mac and Control elsewhere, as the editor
+ * itself decides it. The key held as the drag began is another matter, and
+ * most who copy by dragging press it once the drag is under way.
+ *
+ * @param {{altKey: boolean, ctrlKey: boolean}} event - The drop
+ * @param {boolean} [mac]
+ * @returns {boolean}
+ */
+export function dropMoves(event, mac = MAC) {
+  return !(mac ? event.altKey : event.ctrlKey)
+}
+
+/**
+ * A slice without the marks it may not keep, a comment's marker or either
+ * half of a suggestion: those a paste would put in a document a second
+ * time, and those whose thread is in another document. Their words stay,
+ * both what a suggestion would take out and what it would put in, since
+ * what is copied is what was on the page.
  *
  * @param {Slice} slice
- * @param {(id: string) => boolean} keep - Whether a comment's marker stays
+ * @param {(id: string, suggestion: boolean) => boolean} keep - Whether a
+ *   comment's marker, or a suggestion's marks, stay
  * @returns {Slice}
  */
-export function keepComments(slice, keep) {
+export function keepMarkers(slice, keep) {
   let changed = false
+  const stays = (/** @type {import('prosemirror-model').Mark} */ mark) => {
+    const { name } = mark.type
+    if (name === 'comment') return keep(mark.attrs.id, false)
+    if (name === 'insertion' || name === 'deletion') return keep(mark.attrs.id, true)
+    return true
+  }
   const strip = (/** @type {Fragment} */ fragment) => {
     /** @type {Node[]} */
     const nodes = []
     fragment.forEach(node => {
-      const marks = node.marks.filter(m => m.type.name !== 'comment' || keep(m.attrs.id))
+      const marks = node.marks.filter(stays)
       if (marks.length !== node.marks.length) {
         changed = true
         node = node.mark(marks)

@@ -197,7 +197,8 @@ import {
   authorOf,
   commentAround,
   commentRanges,
-  keepComments,
+  dropMoves,
+  keepMarkers,
   newCommentId,
   threadIn,
   withThreadsOnly,
@@ -586,6 +587,11 @@ const textBar = ref(null)
 
 /** Whether the mouse is down making a selection, which is offered once it lets go. */
 let selecting = false
+
+// Whether the drop coming in moves what is dragged (`dropMoves`), from the
+// drop itself until the paste rule has read it; null otherwise.
+/** @type {boolean|null} */
+let dropping = null
 
 /**
  * Offer what can be done with the text while the editor has the focus and no
@@ -1451,7 +1457,12 @@ onMounted(async () => {
     // A pasted comment comes with its marker while its thread is this
     // document's and its passage is not here already: a cut and paste moves
     // it, and a copy, or text from another document, comes as words alone.
-    // A drag that moves its passage moves it too.
+    // A drag that moves its passage moves it too, a move by the key held as
+    // it is dropped (`dropping`, noted as the drop comes in below). A
+    // comment resolved since it was copied, or a suggestion settled, stays
+    // as it is: its marker is not kept. A suggestion's marks are kept or
+    // taken off by the same rule. Taken off, they leave both its halves as
+    // plain words: what it would take out, then what it would put in.
     //
     // A link goes on the clipboard as a path from the top of the project, and
     // comes off it written from the document it is pasted into, which may be
@@ -1459,12 +1470,15 @@ onMounted(async () => {
     // its own (`pictures` above).
     transformPasted: (slice, editorView) => {
       const threads = currentDocument.value?.comments
-      const moving = !!editorView.dragging?.move
-      const here = new Set(commentRanges(editorView.state.doc).map(range => range.id))
-      const kept = keepComments(
-        slice,
-        commentId => !!threadIn(threads, commentId) && (moving || !here.has(commentId))
-      )
+      const moving = !!editorView.dragging && (dropping ?? editorView.dragging.move)
+      dropping = null
+      const { doc } = editorView.state
+      const here = new Set([...commentRanges(doc), ...suggestionRanges(doc)].map(({ id }) => id))
+      const kept = keepMarkers(slice, (markerId, suggestion) => {
+        const thread = threadIn(threads, markerId)
+        const its = thread?.status === 'open' && !!thread.suggestion === suggestion
+        return its && (moving || !here.has(markerId))
+      })
       return mapHrefs(kept, href => documentLinks.pastedHref(href, props.documentId))
     },
     transformCopied: slice =>
@@ -1476,6 +1490,10 @@ onMounted(async () => {
     },
     attributes,
     handleDOMEvents: {
+      drop: (_editorView, event) => {
+        dropping = dropMoves(event)
+        return false
+      },
       blur: (editorView, event) => {
         editor.flush(id)
         textBar.value = null
