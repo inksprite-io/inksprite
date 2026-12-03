@@ -18,14 +18,14 @@ const WORDS = {
 	title: 'inksprite',
 	pitch: 'Write. Learn. Create.',
 	tagline: 'Keep your privacy. **Lose the censorship.**',
-	more: 'The **research and writing** app that gives you the tools to take',
-	more2: '**your ideas** and make them a reality.',
+	more: 'The **research and writing** app that gives you the tools',
+	more2: 'to make **your ideas** a reality.',
 	open: 'Start writing',
 	download: 'Download the desktop app',
 	join: 'inksprite is **free** and **open source**.',
 	screenshot: 'inksprite with a project’s outline, a document, and a chat beside it',
 	points: [
-		{ heading: 'AI, your way.', text: 'Write, edit, research, and brainstorm with any model. No censorship. No restrictions.' },
+		{ heading: 'AI, your way.', text: 'Write, edit, research, or brainstorm. No provider restrictions. No censorship.' },
 		{ heading: 'Powerful and extensible.', text: 'Write your own tools and skills. Connect to other apps.' },
 		{ heading: 'Real privacy.', text: 'Your work lives on your device, and doesn’t go anywhere unless you want it to.' },
 		{ heading: 'Open source.', text: 'Read the source. Tinker to your heart’s content.' },
@@ -120,7 +120,9 @@ const plain = (line: string) => line.replaceAll('**', '');
 									<h3>{label}</h3>
 									<p>
 										{lines.map((line) => (
-											<span>{pieces(line).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</span>
+											<>
+												<span>{pieces(line).map((piece, i) => (i % 2 ? <strong>{piece}</strong> : piece))}</span>{' '}
+											</>
 										))}
 									</p>
 								</div>
@@ -196,8 +198,8 @@ const plain = (line: string) => line.replaceAll('**', '');
 		white-space: nowrap;
 	}
 
-	/* The two buttons side by side, each column as wide as the wider button;
-	   on a phone, one over the other. */
+	/* The two buttons side by side, each column as wide as the wider button,
+	   and neither's words ever on two lines. */
 	.actions {
 		display: inline-grid;
 		grid-auto-flow: column;
@@ -208,13 +210,7 @@ const plain = (line: string) => line.replaceAll('**', '');
 	.actions .button {
 		padding: 1rem 2.25rem;
 		font-size: 1.1875rem;
-	}
-
-	@media (max-width: 30rem) {
-		.actions {
-			display: grid;
-			grid-auto-flow: row;
-		}
+		white-space: nowrap;
 	}
 
 	.shot {
@@ -237,8 +233,7 @@ const plain = (line: string) => line.replaceAll('**', '');
 		display: grid;
 	}
 
-	/* Four points two by two, each under a rule; one under another on a
-	   phone. */
+	/* Four points two by two, each under a rule. */
 	.points {
 		padding-block: 4.5rem 2rem;
 	}
@@ -268,16 +263,10 @@ const plain = (line: string) => line.replaceAll('**', '');
 		text-wrap: pretty;
 	}
 
-	@media (max-width: 36rem) {
-		.points ul {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 2rem;
-		}
-	}
-
 	/* A card a row: the words at its top left, a sentence a line, and a
 	   corner of the app peeking in on the right, its top level with the
-	   words'. On a phone, words over picture. */
+	   words'. The words' half is wide enough for each of the sentences that
+	   share a card to stay on a line of its own. */
 	.uses {
 		padding-block: 4rem 5rem;
 	}
@@ -293,7 +282,7 @@ const plain = (line: string) => line.replaceAll('**', '');
 
 	.uses a {
 		display: grid;
-		grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		column-gap: clamp(2rem, 5vw, 4rem);
 		overflow: hidden;
 		border: 1px solid var(--line);
@@ -370,7 +359,29 @@ const plain = (line: string) => line.replaceAll('**', '');
 		transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
 	}
 
-	@media (max-width: 48rem) {
+	/* The phone's layout, which a narrow window gets too: everything one
+	   under another. It starts where a card's sentences would no longer fit
+	   beside its picture, each on a line. */
+	@media (max-width: 62rem) {
+		.actions {
+			display: grid;
+			grid-auto-flow: row;
+			max-width: 22rem;
+			margin-inline: auto;
+		}
+
+		/* Smaller on the narrowest phones, where the longer of the two
+		   wouldn't fit on its line. */
+		.actions .button {
+			padding-inline: 1rem;
+			font-size: clamp(1rem, 5vw, 1.1875rem);
+		}
+
+		.points ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+
 		.uses a {
 			grid-template-columns: 1fr;
 		}
@@ -379,9 +390,20 @@ const plain = (line: string) => line.replaceAll('**', '');
 			padding: 2rem 2rem 0;
 		}
 
+		/* No taller in a wide window than on a big phone; its width is given,
+		   or the height's limit would narrow it too. */
 		.picture {
+			width: calc(100% - 2rem);
 			margin: 1.75rem 0 0 2rem;
 			aspect-ratio: 16 / 10;
+			max-height: 20rem;
+		}
+	}
+
+	/* Narrower than its sentences, a card runs them on as a paragraph. */
+	@media (max-width: 31rem) {
+		.uses p span {
+			display: inline;
 		}
 	}
 </style>
