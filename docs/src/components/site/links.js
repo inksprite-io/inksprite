@@ -27,5 +27,5 @@ export const FEATURES = [
 	{ label: 'Creative Writing', href: `${DOCS}/features/creative-writing/` },
 	{ label: 'Research and Learning', href: `${DOCS}/features/research/` },
 	{ label: 'Spec-Driven Development', href: `${DOCS}/features/coding-agents/` },
-	{ label: 'Roleplay and Tabletop Gaming', href: `${DOCS}/features/roleplay-and-games/` },
+	{ label: 'Roleplay and TTRPGs', href: `${DOCS}/features/roleplay-and-games/` },
 ];
