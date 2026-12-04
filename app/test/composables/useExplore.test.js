@@ -14,7 +14,7 @@ vi.mock('@/composables/useApplicationState.js', () => ({
   }),
 }))
 
-const { ASK_FROM_TOKENS, exploreNow, exploreQuestion, exploredName, tokenCount } = await import(
+const { ASK_FROM_TOKENS, exploreNow, exploreQuestion, exploredName } = await import(
   '@/composables/useExplore.js'
 )
 
@@ -27,15 +27,6 @@ const plan = (steps, documents, chars) => ({
 })
 
 describe('how much exploring reads', () => {
-  it('counts tokens the way the question says them', () => {
-    expect(tokenCount(812)).toBe('800')
-    expect(tokenCount(9_981)).toBe('10k')
-    expect(tokenCount(12)).toBe('100')
-    expect(tokenCount(12_400)).toBe('12k')
-    expect(tokenCount(1_520_000)).toBe('1.5M')
-    expect(tokenCount(2_000_000)).toBe('2M')
-  })
-
   it('asks what it would explore, and about how many tokens', () => {
     const notes = { id: 'n', path: 'Notes', type: 'folder', title: 'Notes', children: [] }
     expect(exploreQuestion(notes, plan(34, 60, 240_000))).toBe('Explore Notes/ (~60k tokens)?')

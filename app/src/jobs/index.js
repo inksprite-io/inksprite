@@ -62,7 +62,6 @@ import {
   structureMessages,
   structureOfLayout,
   unitsOf,
-  REQUEST_CHARS,
 } from './sections.js'
 
 export { startJob, pauseJob, cancelJob, resumeJob, isRunning, resolveWorkflow } from './runner.js'
@@ -214,14 +213,6 @@ async function sourceOf(document) {
   }
   return { lines: linesOfText(document.content || ''), placed: null }
 }
-
-/**
- * About how many requests a conversion of a text makes, for asking first.
- *
- * @param {string} text
- * @returns {number}
- */
-export const requestsFor = text => Math.max(1, Math.ceil(text.length / REQUEST_CHARS))
 
 /**
  * Plan a document's conversion and start it. The section tree comes from

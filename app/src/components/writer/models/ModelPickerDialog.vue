@@ -10,6 +10,7 @@
     @update:visible="open => open || emit('close')"
   >
     <ModelPicker
+      ref="picker"
       class="flex-1 min-h-0"
       :provider-id="choice.providerId"
       :model="choice.model"
@@ -32,7 +33,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 import Dialog from 'primevue/dialog'
 import { settingsLook } from '@/components/common/settingsLook.js'
 import Button from 'primevue/button'
@@ -40,17 +41,19 @@ import ModelPicker from './ModelPicker.vue'
 import { useConnections } from '@/composables/useConnections.js'
 
 /**
- * The model picker in a dialog, with Use: for a chat, from its model menu or
- * its settings, and for Convert. Opens on the model in use, or with none on
- * the writer's first connection.
+ * The model picker in a dialog, with Use, for Convert: from its model chip's
+ * Other models…, and from the chip's sliders on the model's settings. Opens
+ * on the model in use, or with none on the writer's first connection.
  *
  * @typedef {Object} Props
  * @property {string|null} [providerId] - The connection in use
  * @property {string|null} [model] - The model in use
+ * @property {boolean} [settings] - Whether it opens the model in use on its settings
  */
 const props = defineProps({
   providerId: { type: String, default: null },
   model: { type: String, default: null },
+  settings: { type: Boolean, default: false },
 })
 
 /** `use`: `{providerId, model}`, the model to take. `close`: put away. */
@@ -66,6 +69,15 @@ const onTheirs = Boolean(props.providerId) && theirs.some(one => one.id === prop
 const choice = ref({
   providerId: onTheirs ? props.providerId : (theirs[0]?.id ?? null),
   model: onTheirs ? props.model : null,
+})
+
+/** @type {import('vue').Ref<any>} */
+const picker = ref(null)
+
+onMounted(async () => {
+  if (!props.settings) return
+  await nextTick()
+  picker.value?.openChosen()
 })
 
 /** @param {{providerId: string|null, model: string|null}} picked */

@@ -9,6 +9,7 @@
 
 import ConfirmationEventBus from 'primevue/confirmationeventbus'
 import { exploreAndWait, exploreNode, planExploring } from '@/jobs/index.js'
+import { tokenCount, tokensIn } from '@/jobs/estimate.js'
 import { useApplicationState } from '@/composables/useApplicationState.js'
 
 /** @typedef {import('@/jobs/explore.js').PlannedExplore} PlannedExplore */
@@ -21,26 +22,12 @@ import { useApplicationState } from '@/composables/useApplicationState.js'
  */
 
 /**
- * A count of tokens as the question gives it, rounded as an estimate should
- * be: `800`, `12k`, `1.5M`.
- *
- * @param {number} tokens
- * @returns {string}
- */
-export function tokenCount(tokens) {
-  if (tokens >= 999_500) return `${(tokens / 1e6).toFixed(1).replace(/\.0$/, '')}M`
-  if (tokens >= 950) return `${Math.round(tokens / 1000)}k`
-  return String(Math.max(100, Math.round(tokens / 100) * 100))
-}
-
-/**
- * About how many tokens a plan sends: a token is about four characters of
- * English.
+ * About how many tokens a plan sends.
  *
  * @param {PlannedExplore} planned
  * @returns {number}
  */
-const tokensOf = planned => planned.chars / 4
+const tokensOf = planned => tokensIn(planned.chars)
 
 /**
  * What something explored is called in a question or a heading: a folder by
