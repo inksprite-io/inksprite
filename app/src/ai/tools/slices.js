@@ -27,7 +27,7 @@ export const READ_BUDGET = 40000
 const SLACK = 4000
 
 /** A page marker as `files/pdf.js` writes one: on a line of its own. */
-const PAGE_MARKER = /^\[p\.(\d+)\]$/gm
+export const PAGE_MARKER = /^\[p\.(\d+)\]$/gm
 
 /** A Markdown heading line. */
 const HEADING = /^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/gm

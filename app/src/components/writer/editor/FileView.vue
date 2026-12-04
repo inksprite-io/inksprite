@@ -130,7 +130,7 @@ import {
 import { renderMarkdown } from '@/utils/markdown.js'
 import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
 import { entryAsked, keepBookmarks, keepPlace, takeEntry } from '@/composables/useContents.js'
-import { pageAt } from '@/ai/tools/slices.js'
+import { pagedMatch } from '@/files/pdfFind.js'
 
 /**
  * A file document, shown as the file: the picture, the PDF's pages
@@ -306,23 +306,29 @@ const codeView = ref(null)
 
 /**
  * @type {import('vue').Ref<{
- *   showPage: (number: number) => void,
  *   showBookmark: (index: number) => void,
+ *   openFind: () => boolean,
+ *   showMatch: (text: string, options: import('@/editor/search.js').SearchOptions, page: number, nth: number) => void,
  * }|null>}
  */
 const pdfView = ref(null)
 
 // A match the project's search picked in this file, once there is a view to
-// show it: code opens its find on it, and a PDF shows the page its text has
-// it on. Anything else leaves it for the file's text, if that is opened.
+// show it, which opens its find on it: code by where the match comes among
+// the file's, and a PDF by the page its text has it on, and where it comes
+// among that page's. Anything else leaves it for the file's text, if that is
+// opened.
 watch(
   [kind, codeView, pdfView, goneTo],
   () => {
     const shows = kind.value === 'code' ? codeView.value : kind.value === 'pdf' && pdfView.value
     const match = shows ? takeUpMatch(props.documentId) : null
     if (!match) return
-    if (kind.value === 'code') codeView.value?.showMatch(match.query, match.options, match.index)
-    else pdfView.value?.showPage(pageAt(document.value?.content || '', match.at ?? 0) ?? 1)
+    const { query, options } = match
+    if (kind.value === 'code') return void codeView.value?.showMatch(query, options, match.index)
+    const text = document.value?.content || ''
+    const { page, nth } = pagedMatch(text, query, options, match.at ?? 0)
+    pdfView.value?.showMatch(query, options, page, nth)
   },
   { flush: 'post' }
 )
@@ -339,11 +345,12 @@ watch(
   { flush: 'post' }
 )
 
-/** Whether there is a find to open: in code, which has one of its own. */
-const findable = computed(() => kind.value === 'code')
+/** Whether there is a find to open: in code and in a PDF, which each have one of their own. */
+const findable = computed(() => kind.value === 'code' || kind.value === 'pdf')
 
-/** Open the code's find, where the file is shown as code. */
-const openFind = () => codeView.value?.openFind() ?? false
+/** Open the find of the view the file is shown in, where it has one. */
+const openFind = () =>
+  (kind.value === 'pdf' ? pdfView.value?.openFind() : codeView.value?.openFind()) ?? false
 
 defineExpose({ findable, openFind })
 </script>

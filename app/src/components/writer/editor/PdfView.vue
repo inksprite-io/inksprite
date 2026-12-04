@@ -1,29 +1,66 @@
 <template>
-  <div ref="scroller" class="pdf-view h-full w-full min-w-0 overflow-auto" data-pdf-view>
-    <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
-      <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
-    </div>
-    <div v-else ref="stack" class="flex flex-col items-center gap-4 px-4 py-4">
-      <div
-        v-for="page in pages"
-        :key="page.number"
-        :ref="el => sheet(page, el)"
-        class="relative bg-white shadow-md"
-        :style="{ width: `${page.width}px`, height: `${page.height}px` }"
-        :data-pdf-page="page.number"
-        :aria-label="`Page ${page.number}`"
-      >
-        <canvas class="block w-full h-full"></canvas>
-        <div class="textLayer"></div>
+  <!-- Escape among the pages puts the find away, as it does in the bar, and
+       goes no further: focus mode, which Escape also leaves, stays. -->
+  <div
+    ref="root"
+    class="pdf-view h-full w-full min-w-0 flex flex-col"
+    @keydown.esc="finding && ($event.stopPropagation(), closeFind())"
+  >
+    <!-- Find, over the pages rather than among them. -->
+    <FindBar
+      v-if="finding"
+      ref="findBar"
+      class="w-full"
+      :query="query"
+      :count="count"
+      :current="current"
+      :searching="reading"
+      refinable
+      :match-case="matchCase"
+      :whole-word="wholeWord"
+      @update:query="lookFor"
+      @update:match-case="refine({ matchCase: $event })"
+      @update:whole-word="refine({ wholeWord: $event })"
+      @next="step(1)"
+      @previous="step(-1)"
+      @close="closeFind"
+    />
+    <!-- A stop for the Tab key: the keys scroll the pages from it, and
+         Escape among them is heard. -->
+    <div
+      ref="scroller"
+      class="flex-1 min-h-0 w-full min-w-0 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
+      tabindex="0"
+      data-pdf-view
+    >
+      <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
+        <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
+      </div>
+      <div v-else ref="stack" class="flex flex-col items-center gap-4 px-4 py-4">
+        <div
+          v-for="page in pages"
+          :key="page.number"
+          :ref="el => sheet(page, el)"
+          class="relative bg-white shadow-md"
+          :style="{ width: `${page.width}px`, height: `${page.height}px` }"
+          :data-pdf-page="page.number"
+          :aria-label="`Page ${page.number}`"
+        >
+          <canvas class="block w-full h-full"></canvas>
+          <div class="textLayer"></div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-/* global AbortController, Blob, IntersectionObserver */
+/* global AbortController, Blob, CSS, Highlight, IntersectionObserver, performance */
 import { markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import FindBar from '@/components/common/FindBar.vue'
+import { useFindKey } from '@/composables/useFindKey.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'
+import { matchesIn, pageTextOf, patternOf, placeOf } from '@/files/pdfFind.js'
 import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
 
 /**
@@ -37,6 +74,12 @@ import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
  * The file's bookmarks are read once it is open and handed up (`outline`),
  * for the contents under the outline to list; `showBookmark` goes to one,
  * and `place` says which of them the reader is under as the pages scroll.
+ *
+ * Only the pages near the screen are in the page, so the browser's own find
+ * sees little of the file, and the view has one of its own (`files/pdfFind`):
+ * every page's text is read the first time the find is opened, from the page
+ * the reader is on round to the one before it, and what is found is marked
+ * over the pages drawn, as highlights on their text layers.
  *
  * The browser's own viewer would have done this for no code, but it brings
  * its whole interface along and takes no instruction to leave it behind
@@ -67,12 +110,17 @@ const emit = defineEmits(['outline', 'place'])
  * @property {HTMLElement|null} el
  * @property {{cancel(): void}|null} drawing - The render in flight, if any
  * @property {{cancel(): void}|null} text - The text layer in flight, if any
+ * @property {HTMLElement[]|null} runs - The text layer's elements once it is
+ *   drawn, one for each run of the page's text, in the page's order
  * @property {boolean} drawn
  */
 
 /** How far off screen a page is drawn ahead of time: one screen either way. */
 const AHEAD = '100% 0px'
 
+/** @type {import('vue').Ref<HTMLElement|null>} */
+const root = ref(null)
+/** @type {import('vue').Ref<HTMLElement|null>} */
 const scroller = ref(null)
 const stack = ref(null)
 /** @type {import('vue').Ref<Sheet[]>} */
@@ -139,10 +187,13 @@ const open = async () => {
       el: null,
       drawing: null,
       text: null,
+      runs: null,
       drawn: false,
     })
   }
   pages.value = sheets
+  texts = sheets.map(() => null)
+  found = sheets.map(() => [])
   layout(widthNow())
 }
 
@@ -190,9 +241,11 @@ const draw = async page => {
   try {
     await Promise.all([task.promise, text.render()])
     page.drawn = true
+    page.runs = markRaw(text.textDivs ?? [])
+    repaint()
   } catch (failure) {
     // A cancelled draw is the page scrolling away, not a fault.
-    if (!/cancel/i.test(String(failure?.name || failure))) console.error(failure)
+    if (!/cancel|abort/i.test(String(failure?.name || failure))) console.error(failure)
   } finally {
     if (page.drawing === task) page.drawing = null
     if (page.text === text) page.text = null
@@ -206,6 +259,8 @@ const clear = page => {
   page.drawing = null
   page.text = null
   page.drawn = false
+  if (page.runs) repaint()
+  page.runs = null
   const canvas = page.el?.querySelector('canvas')
   if (canvas) {
     canvas.width = 0
@@ -336,7 +391,12 @@ const showBookmark = index => {
   showWantedMark()
 }
 
-defineExpose({ showPage, showBookmark })
+/**
+ * Where a page's top is in the window.
+ *
+ * @param {number} at - The page's place in the file
+ */
+const topOf = at => pages.value[at]?.el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
 
 /**
  * Hands up which bookmark the reader is under as the pages scroll: the last
@@ -347,8 +407,6 @@ const following = placeFollower({
   under: line => {
     if (marks.length === 0) return null
     const sheets = pages.value
-    const topOf = (/** @type {number} */ at) =>
-      sheets[at].el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
     const under = placeAmong(sheets.length, topOf, line)
     if (under < 0) return -1
     const sheet = sheets[under]
@@ -380,6 +438,393 @@ const readOutline = async () => {
   following.moved()
 }
 
+/** The find's bar is showing. */
+const finding = ref(false)
+const query = ref('')
+const matchCase = ref(false)
+const wholeWord = ref(false)
+/** How many matches there are, in the pages read so far. */
+const count = ref(0)
+/** Which of them the reader is on, counted through the file, or -1 for none. */
+const current = ref(-1)
+/** Whether the pages' text is still being read. */
+const reading = ref(false)
+/** @type {import('vue').Ref<{ focus: () => void }|null>} */
+const findBar = ref(null)
+
+/**
+ * Each page's text as the find looks in it, by the page's place in the file;
+ * null until it is read.
+ *
+ * @type {Array<import('@/files/pdfFind.js').PageText|null>}
+ */
+let texts = []
+/** What the query finds on each page read. @type {import('@/editor/search.js').Match[][]} */
+let found = []
+/** The query as a pattern, while the find is looking for one. @type {RegExp|null} */
+let pattern = null
+/**
+ * The match the reader is on: its page, by its place in the file, and which
+ * of the page's matches it is.
+ *
+ * @type {{ page: number, index: number }|null}
+ */
+let on = null
+/**
+ * Where a search starts: a page, and how far into its text, or which of its
+ * matches.
+ *
+ * @type {{ page: number, from?: number, nth?: number }}
+ */
+let start = { page: 0, from: 0 }
+/** When a match was last gone to, in the page's own time. */
+let wentAt = 0
+/**
+ * How long after going to a match it is still brought into sight, in ms: its
+ * page is drawn a moment after it is gone to, and may be another height than
+ * it was laid out at.
+ */
+const SETTLE_MS = 1000
+
+/** What the highlights over the pages are called (see the styles below). */
+const FOUND = 'pdf-find-match'
+const ON = 'pdf-find-match-current'
+
+/** The page's highlight registry, where there is one. */
+const registry = () =>
+  typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight !== 'undefined'
+    ? CSS.highlights
+    : null
+
+/** A page with nothing on it to find: one that couldn't be read. */
+const NO_TEXT = pageTextOf([])
+
+/** The page at the top of the panel, by its place in the file. */
+const pageShowing = () => {
+  const panel = scroller.value
+  if (!panel) return 0
+  return Math.max(0, placeAmong(pages.value.length, topOf, panel.getBoundingClientRect().top + 1))
+}
+
+/**
+ * Read every page's text, from one page round to the one before it, once.
+ * What the query finds is counted page by page as they are read.
+ *
+ * @param {number} from - The page to start with, by its place in the file
+ */
+const readTexts = async from => {
+  const pdf = opened.value
+  if (!pdf || reading.value || texts.every(Boolean)) return
+  reading.value = true
+  const total = texts.length
+  for (let step = 0; step < total; step++) {
+    const at = (from + step) % total
+    if (texts[at]) continue
+    let text = NO_TEXT
+    try {
+      const source = await pdf.document.getPage(at + 1)
+      const viewport = source.getViewport({ scale: 1 })
+      const content = await source.getTextContent()
+      text = pageTextOf(/** @type {any[]} */ (content.items), item => {
+        // Where the run's line is, as the page is drawn: turned, if it is turned.
+        const [, down] = viewport.convertToViewportPoint(item.transform[4], item.transform[5])
+        return viewport.height > 0 ? Math.min(1, Math.max(0, down / viewport.height)) : 0
+      })
+    } catch (failure) {
+      if (!gone) console.error(failure)
+    }
+    if (gone) return
+    texts[at] = text
+    if (!pattern) continue
+    found[at] = matchesIn(text, pattern)
+    pick()
+    tally()
+    if (found[at].length > 0 && pages.value[at].runs) repaint()
+  }
+  reading.value = false
+}
+
+/** Count the matches, and which of them the reader is on. */
+const tally = () => {
+  let total = 0
+  let number = -1
+  found.forEach((list, at) => {
+    if (on?.page === at) number = total + on.index
+    total += list.length
+  })
+  count.value = total
+  current.value = number
+}
+
+/**
+ * Choose the match the reader is on, if none is: the first from where the
+ * search starts, round the file's end to where it started. Not while a page
+ * on the way is still to be read, since what it holds would come first.
+ */
+const pick = () => {
+  const total = texts.length
+  if (on || !pattern || total === 0) return
+  for (let step = 0; step <= total; step++) {
+    const at = (start.page + step) % total
+    if (!texts[at]) return
+    const list = found[at]
+    let index = 0
+    if (step === 0) {
+      const { from = 0, nth } = start
+      index =
+        nth === undefined
+          ? list.findIndex(match => match.from >= from)
+          : Math.min(nth, list.length - 1)
+    }
+    if (index < 0 || index >= list.length) continue
+    on = { page: at, index }
+    show()
+    return
+  }
+}
+
+/** Find the query in the pages read, and go to the first match from where the search starts. */
+const search = () => {
+  pattern = finding.value
+    ? patternOf(query.value, { matchCase: matchCase.value, wholeWord: wholeWord.value })
+    : null
+  const looked = pattern
+  found = texts.map(text => (text && looked ? matchesIn(text, looked) : []))
+  on = null
+  pick()
+  tally()
+  repaint()
+}
+
+/**
+ * Look for something, from the match the reader is on: as the query grows
+ * letter by letter the match stays theirs for as long as it still matches.
+ * With no match, from the page they are on.
+ *
+ * @param {string} text
+ */
+const lookFor = text => {
+  query.value = text
+  const match = on && found[on.page]?.[on.index]
+  start = on && match ? { page: on.page, from: match.from } : { page: pageShowing(), from: 0 }
+  search()
+}
+
+/**
+ * Look for the same thing another way.
+ * @param {{matchCase?: boolean, wholeWord?: boolean}} change
+ */
+const refine = change => {
+  if ('matchCase' in change) matchCase.value = !!change.matchCase
+  if ('wholeWord' in change) wholeWord.value = !!change.wholeWord
+  lookFor(query.value)
+}
+
+/**
+ * Go to the next match, or the one before, round the file's ends.
+ *
+ * @param {1|-1} by
+ */
+const step = by => {
+  if (!on) return
+  const total = found.length
+  let { page, index } = on
+  index += by
+  // Off its page's end: on to the nearest page that way with a match.
+  for (let turns = 0; (index < 0 || index >= found[page].length) && turns < total; turns++) {
+    page = (page + by + total) % total
+    index = by > 0 ? 0 : found[page].length - 1
+  }
+  if (index < 0 || index >= found[page].length) return
+  on = { page, index }
+  tally()
+  repaint()
+  show()
+}
+
+/**
+ * Bring the match the reader is on into sight, from where its line is on
+ * its page: the page itself may not be drawn yet.
+ */
+const show = () => {
+  const panel = scroller.value
+  const page = on && pages.value[on.page]
+  const text = on && texts[on.page]
+  if (!on || !panel || !page?.el || !text) return
+  const place = placeOf(text, found[on.page][on.index])
+  wentAt = performance.now()
+  const box = panel.getBoundingClientRect()
+  const at = page.el.getBoundingClientRect().top - box.top + (place?.down ?? 0) * page.height
+  const margin = Math.min(48, box.height / 4)
+  if (at >= margin && at <= box.height - margin) return
+  panel.scrollTop += at - box.height / 3
+}
+
+/**
+ * Bring a match drawn into sight, if it isn't.
+ *
+ * @param {Range} range
+ */
+const reveal = range => {
+  const panel = scroller.value
+  if (!panel) return
+  const rect = range.getBoundingClientRect()
+  const box = panel.getBoundingClientRect()
+  const margin = Math.min(48, box.height / 4)
+  if (rect.top >= box.top + margin && rect.bottom <= box.bottom - margin) return
+  panel.scrollTop += rect.top - box.top - box.height / 3
+}
+
+/**
+ * A match on a page that is drawn, as a range over the page's text layer.
+ *
+ * @param {number} at - The page's place in the file
+ * @param {number} index - Which of the page's matches
+ * @returns {Range|null} Null where the page isn't drawn
+ */
+const rangeOf = (at, index) => {
+  const runs = pages.value[at]?.runs
+  const text = texts[at]
+  const place = text && found[at]?.[index] ? placeOf(text, found[at][index]) : null
+  const first = place && runs?.[place.from.run]?.firstChild
+  const last = place && runs?.[place.to.run]?.firstChild
+  if (!place || !first || !last) return null
+  const range = document.createRange()
+  range.setStart(first, Math.min(place.from.offset, first.nodeValue?.length ?? 0))
+  range.setEnd(last, Math.min(place.to.offset, last.nodeValue?.length ?? 0))
+  return range
+}
+
+/** Mark every match on the pages drawn, and the one the reader is on apart. */
+const paint = () => {
+  const highlights = registry()
+  if (!finding.value || !pattern) {
+    highlights?.delete(FOUND)
+    highlights?.delete(ON)
+    return
+  }
+  const now = on ? rangeOf(on.page, on.index) : null
+  if (now && performance.now() - wentAt < SETTLE_MS) reveal(now)
+  if (!highlights) return
+  const all = new Highlight()
+  pages.value.forEach((page, at) => {
+    if (!page.runs) return
+    for (let index = 0; index < found[at].length; index++) {
+      const range = rangeOf(at, index)
+      if (range) all.add(range)
+    }
+  })
+  highlights.set(FOUND, all)
+  if (now) highlights.set(ON, new Highlight(now))
+  else highlights.delete(ON)
+}
+
+/** A painting is on its way. */
+let painting = false
+
+/** Paint once what has changed is in the page, however much of it changed. */
+const repaint = () => {
+  if (painting) return
+  painting = true
+  nextTick(() => {
+    painting = false
+    if (!gone) paint()
+  })
+}
+
+/**
+ * What is selected among the pages, if it is a few words on one line.
+ *
+ * @returns {string}
+ */
+const selectedWords = () => {
+  const selection = window.getSelection?.()
+  const anchor = selection?.anchorNode
+  if (!selection || !anchor || !scroller.value?.contains(anchor)) return ''
+  const selected = selection.toString()
+  return selected && !selected.includes('\n') && selected.length <= 200 ? selected : ''
+}
+
+/**
+ * Open the find, or go back to it, looking for what is selected if that is a
+ * few words on one line, and otherwise for what was looked for last.
+ *
+ * @returns {boolean} False before the file is open
+ */
+const openFind = () => {
+  if (!opened.value) return false
+  const selected = selectedWords()
+  if (selected) query.value = selected
+  // A match the reader has scrolled away from is theirs no longer.
+  const box = scroller.value?.getBoundingClientRect()
+  const sheet = on && pages.value[on.page]?.el?.getBoundingClientRect()
+  if (!box || !sheet || sheet.bottom < box.top || sheet.top > box.bottom) on = null
+  finding.value = true
+  readTexts(pageShowing())
+  lookFor(query.value)
+  nextTick(() => findBar.value?.focus())
+  return true
+}
+
+/**
+ * Put the find away, leaving the match the reader was on selected, and the
+ * keys with the pages.
+ */
+const closeFind = () => {
+  if (!finding.value) return
+  const range = on ? rangeOf(on.page, on.index) : null
+  finding.value = false
+  pattern = null
+  paint()
+  if (range) {
+    const selection = window.getSelection?.()
+    selection?.removeAllRanges()
+    selection?.addRange(range)
+  }
+  scroller.value?.focus({ preventScroll: true })
+}
+
+/**
+ * A match picked elsewhere, waiting for the file to be open.
+ *
+ * @type {{ text: string, options: import('@/editor/search.js').SearchOptions, page: number, nth: number }|null}
+ */
+let asked = null
+
+/** Open the find on the match asked for, once the file is open. */
+const showAsked = () => {
+  const total = pages.value.length
+  if (!asked || !opened.value || total === 0) return
+  const { text, options, page, nth } = asked
+  asked = null
+  query.value = text
+  matchCase.value = !!options.matchCase
+  wholeWord.value = !!options.wholeWord
+  finding.value = true
+  start = { page: Math.min(Math.max(page, 0), total - 1), nth }
+  readTexts(start.page)
+  search()
+}
+
+/**
+ * Open the find on a match picked elsewhere, the project's search: on its
+ * page, which shows at once, and on the match once the page's text is read.
+ * The focus stays where it is.
+ *
+ * @param {string} text
+ * @param {import('@/editor/search.js').SearchOptions} options
+ * @param {number} number - The match's page, counted from one
+ * @param {number} nth - How many of the page's matches come before it
+ */
+const showMatch = (text, options, number, nth) => {
+  showPage(number)
+  asked = { text, options, page: number - 1, nth }
+  showAsked()
+}
+
+useFindKey(() => root.value, openFind)
+defineExpose({ showPage, showBookmark, openFind, showMatch })
+
 onMounted(async () => {
   try {
     await open()
@@ -397,6 +842,7 @@ onMounted(async () => {
   if (gone) return
   showWanted()
   watchPages()
+  showAsked()
 })
 
 onBeforeUnmount(() => {
@@ -407,6 +853,8 @@ onBeforeUnmount(() => {
   watcher?.disconnect()
   sizer?.disconnect()
   for (const page of pages.value) clear(page)
+  registry()?.delete(FOUND)
+  registry()?.delete(ON)
   opened.value?.close()
   opened.value = null
 })
@@ -476,5 +924,14 @@ onBeforeUnmount(() => {
 }
 .pdf-view .textLayer.selecting .endOfContent {
   top: 0;
+}
+/* What the find matched, over the page's own text, and the match the reader
+   is on, stronger: the colours the editor's find marks in. A rule each,
+   since a browser without highlights throws out a rule that names one. */
+::highlight(pdf-find-match) {
+  background-color: rgb(250 204 21 / 0.4);
+}
+::highlight(pdf-find-match-current) {
+  background-color: rgb(249 115 22 / 0.6);
 }
 </style>

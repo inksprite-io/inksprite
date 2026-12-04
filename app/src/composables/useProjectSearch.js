@@ -13,8 +13,8 @@
  *
  * Going to a match is asked here and taken up by the view that shows its
  * document, as a comment is gone to (`useComments`): the editor, a plain
- * document's field and a file of code open their find on the query, on that
- * match; a PDF opens at the page the match is on. The going is made before
+ * document's field, a file of code and a PDF open their find on the query,
+ * on that match. The going is made before
  * the document opens, so a view made for it finds it waiting, and is taken
  * once, so a tab come back to later stays where the writer left it.
  *

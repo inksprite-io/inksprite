@@ -166,6 +166,8 @@ import { useScreenSize } from '@/composables/useScreenSize'
  * @property {string} query
  * @property {number} count - How many matches there are
  * @property {number} current - Which of them the writer is on, or -1 for none
+ * @property {boolean} [searching] - Whether the panel is still looking, so
+ *   that nothing found is not yet no results
  * @property {boolean} [refinable] - Whether the panel can match case and whole words
  * @property {boolean} [matchCase]
  * @property {boolean} [wholeWord]
@@ -176,6 +178,7 @@ const props = defineProps({
   query: { type: String, required: true },
   count: { type: Number, required: true },
   current: { type: Number, required: true },
+  searching: { type: Boolean, default: false },
   refinable: { type: Boolean, default: false },
   matchCase: { type: Boolean, default: false },
   wholeWord: { type: Boolean, default: false },
@@ -233,7 +236,7 @@ watch(
 const status = computed(() => {
   if (replacedAll.value !== null) return `Replaced ${replacedAll.value}`
   if (!props.query) return ''
-  if (props.count === 0) return 'No results'
+  if (props.count === 0) return props.searching ? '' : 'No results'
   return props.current < 0 ? `${props.count} found` : `${props.current + 1} of ${props.count}`
 })
 
