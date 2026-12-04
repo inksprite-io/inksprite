@@ -13,6 +13,9 @@
  * entry is asked here and taken up by the view that shows its document, as
  * a search's match is (`useProjectSearch`): on a phone the list and the
  * document are different views, and the document's is made by the going.
+ *
+ * Which entries the writer has folded is kept here too, for each document,
+ * while the app is open: the list is made again each time it shows.
  */
 
 import { reactive, readonly, ref, shallowReactive } from 'vue'
@@ -36,6 +39,17 @@ const bookmarks = shallowReactive(new Map())
 
 /** The entry each document's view is in, by its index; -1 above the first. @type {Map<string, number>} */
 const places = reactive(new Map())
+
+/**
+ * The entries folded in each document, by what each is folded by
+ * (`utils/contents.js`, `rowsOf`).
+ *
+ * @type {Map<string, Set<string>>}
+ */
+const folds = reactive(new Map())
+
+/** No entries: what is folded in a document nothing was ever folded in. @type {Set<string>} */
+const NONE = new Set()
 
 /** @type {import('vue').Ref<EntryAsked|null>} */
 const asked = ref(null)
@@ -92,10 +106,38 @@ export const takeEntry = documentId => {
   return now.index
 }
 
-/** Forget every document's contents and where the writer was. For tests. */
+/**
+ * The entries folded in a document, by their keys.
+ *
+ * @param {string} documentId
+ * @returns {Set<string>}
+ */
+export const foldedIn = documentId => folds.get(documentId) ?? NONE
+
+/**
+ * Fold entries of a document, or unfold them.
+ *
+ * @param {string} documentId
+ * @param {string[]} keys - What each is folded by
+ * @param {boolean} to - Folded, or not
+ */
+export const setFolded = (documentId, keys, to) => {
+  if (!folds.has(documentId)) {
+    if (!to) return
+    folds.set(documentId, new Set())
+  }
+  const folded = /** @type {Set<string>} */ (folds.get(documentId))
+  for (const key of keys) {
+    if (to) folded.add(key)
+    else folded.delete(key)
+  }
+}
+
+/** Forget every document's contents, what was folded and where the writer was. For tests. */
 export const clearContents = () => {
   bookmarks.clear()
   places.clear()
+  folds.clear()
   asked.value = null
 }
 

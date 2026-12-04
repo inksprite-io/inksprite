@@ -4,10 +4,16 @@ import {
   MOST_ENTRIES,
   MOST_TITLE,
   contentsOf,
+  keysUnder,
+  lookingFor,
+  piecesOf,
   placeAmong,
   placeFollower,
   placeIn,
   readingLine,
+  rowFor,
+  rowsFound,
+  rowsOf,
   sameContents,
 } from '@/utils/contents.js'
 
@@ -286,5 +292,231 @@ describe('placeFollower', () => {
     none.moved()
     frame()
     expect(gone).not.toHaveBeenCalled()
+  })
+})
+
+/**
+ * A rulebook's contents: two chapters, the first with a section that holds
+ * two more, and two sections of one name under different chapters.
+ */
+const RULES = contentsOf([
+  { title: 'Playing the Game', level: 1 },
+  { title: 'Actions', level: 2 },
+  { title: 'Bonus Actions', level: 3 },
+  { title: 'Reactions', level: 3 },
+  { title: 'Combat', level: 2 },
+  { title: 'Spells', level: 1 },
+  { title: 'Casting Spells', level: 2 },
+  { title: 'Actions', level: 2 },
+  { title: 'Glossary', level: 1 },
+])
+
+/** The titles of rows, each set in by its depth. */
+const drawn = rows => rows.map(row => `${'  '.repeat(row.depth)}${row.title}`)
+
+describe('rowsOf', () => {
+  it('shows every entry with nothing folded, and says which hold others', () => {
+    const rows = rowsOf(RULES)
+    expect(rows.map(row => row.index)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+    expect(rows.filter(row => row.holds).map(row => row.title)).toEqual([
+      'Playing the Game',
+      'Actions',
+      'Spells',
+    ])
+    expect(rows.every(row => row.open)).toBe(true)
+  })
+
+  it('leaves out what is under a folded entry, however far in, and shows what comes after', () => {
+    const [playing] = rowsOf(RULES)
+    const rows = rowsOf(RULES, new Set([playing.key]))
+    expect(drawn(rows)).toEqual([
+      'Playing the Game',
+      'Spells',
+      '  Casting Spells',
+      '  Actions',
+      'Glossary',
+    ])
+    expect(rows[0].open).toBe(false)
+    expect(rows.map(row => row.index)).toEqual([0, 5, 6, 7, 8])
+  })
+
+  it('folds an entry inside an open one, and keeps one folded inside a folded one', () => {
+    const all = rowsOf(RULES)
+    const actions = all[1].key
+    expect(drawn(rowsOf(RULES, new Set([actions]))).slice(0, 4)).toEqual([
+      'Playing the Game',
+      '  Actions',
+      '  Combat',
+      'Spells',
+    ])
+    // Folded with its holder, it is still folded when the holder is opened.
+    const both = new Set([all[0].key, actions])
+    expect(drawn(rowsOf(RULES, both))[1]).toBe('Spells')
+    both.delete(all[0].key)
+    expect(drawn(rowsOf(RULES, both)).slice(0, 3)).toEqual([
+      'Playing the Game',
+      '  Actions',
+      '  Combat',
+    ])
+  })
+
+  it('folds an entry by what it is called and under, so a heading written above it changes nothing', () => {
+    const [, actions] = rowsOf(RULES)
+    const longer = contentsOf([{ title: 'Legal Information', level: 1 }]).concat(RULES)
+    const rows = rowsOf(longer, new Set([actions.key]))
+    expect(drawn(rows).slice(0, 4)).toEqual([
+      'Legal Information',
+      'Playing the Game',
+      '  Actions',
+      '  Combat',
+    ])
+  })
+
+  it('tells two entries of one name apart by what holds them', () => {
+    const more = contentsOf([
+      { title: 'One', level: 1 },
+      { title: 'Notes', level: 2 },
+      { title: 'A', level: 3 },
+      { title: 'Two', level: 1 },
+      { title: 'Notes', level: 2 },
+      { title: 'B', level: 3 },
+    ])
+    const rows = rowsOf(more)
+    expect(rows[1].key).not.toBe(rows[4].key)
+    expect(drawn(rowsOf(more, new Set([rows[4].key])))).toEqual([
+      'One',
+      '  Notes',
+      '    A',
+      'Two',
+      '  Notes',
+    ])
+  })
+
+  it('gives an entry that holds none nothing to fold by', () => {
+    expect(rowsOf(RULES)[8]).toMatchObject({ title: 'Glossary', holds: false, key: '', open: true })
+  })
+
+  it('has no rows for no entries', () => {
+    expect(rowsOf([])).toEqual([])
+  })
+})
+
+describe('keysUnder', () => {
+  it('names an entry and everything in it that holds others', () => {
+    const rows = rowsOf(RULES)
+    expect(keysUnder(RULES, 0)).toEqual([rows[0].key, rows[1].key])
+    expect(keysUnder(RULES, 5)).toEqual([rows[5].key])
+  })
+
+  it('folds the whole of an entry: opened again, what it holds is folded', () => {
+    const folded = new Set(keysUnder(RULES, 0))
+    folded.delete(rowsOf(RULES)[0].key)
+    expect(drawn(rowsOf(RULES, folded)).slice(0, 4)).toEqual([
+      'Playing the Game',
+      '  Actions',
+      '  Combat',
+      'Spells',
+    ])
+  })
+
+  it('names nothing for an entry that holds none', () => {
+    expect(keysUnder(RULES, 8)).toEqual([])
+    expect(keysUnder(RULES, 40)).toEqual([])
+  })
+})
+
+describe('a search of the list', () => {
+  it('looks for nothing in a query that is only space', () => {
+    expect(lookingFor('')).toBeNull()
+    expect(lookingFor('   ')).toBeNull()
+  })
+
+  it('shows the entries found, in either case, each under the entries that hold it', () => {
+    const rows = rowsFound(RULES, lookingFor('actions'))
+    expect(drawn(rows)).toEqual([
+      'Playing the Game',
+      '  Actions',
+      '    Bonus Actions',
+      '    Reactions',
+      'Spells',
+      '  Actions',
+    ])
+    expect(rows.filter(row => row.aside).map(row => row.title)).toEqual([
+      'Playing the Game',
+      'Spells',
+    ])
+    expect(rows.map(row => row.index)).toEqual([0, 1, 2, 3, 5, 7])
+  })
+
+  it('shows a holder once, however many are found under it, and not one found itself as aside', () => {
+    const rows = rowsFound(RULES, lookingFor('s'))
+    expect(rows.filter(row => row.title === 'Playing the Game')).toHaveLength(1)
+    expect(rows.find(row => row.title === 'Spells').aside).toBeUndefined()
+  })
+
+  it('folds nothing, and offers nothing to fold', () => {
+    const rows = rowsFound(RULES, lookingFor('reactions'))
+    expect(drawn(rows)).toEqual(['Playing the Game', '  Actions', '    Reactions'])
+    expect(rows.some(row => row.holds)).toBe(false)
+  })
+
+  it('takes the words as they are typed, not as a pattern', () => {
+    const odd = contentsOf([
+      { title: 'Damage (1d6)', level: 1 },
+      { title: 'Damage 1d6', level: 1 },
+    ])
+    expect(drawn(rowsFound(odd, lookingFor('(1d6)')))).toEqual(['Damage (1d6)'])
+    expect(rowsFound(odd, lookingFor('.*'))).toEqual([])
+  })
+
+  it('finds nothing where nothing is called that', () => {
+    expect(rowsFound(RULES, lookingFor('dragons'))).toEqual([])
+  })
+})
+
+describe('piecesOf', () => {
+  it('is the title whole with nothing looked for', () => {
+    expect(piecesOf('Bonus Actions', null)).toEqual([{ text: 'Bonus Actions', found: false }])
+  })
+
+  it('sets apart each place the words are found, as the title has them', () => {
+    expect(piecesOf('Actions and Reactions', lookingFor('ACTION'))).toEqual([
+      { text: 'Action', found: true },
+      { text: 's and Re', found: false },
+      { text: 'action', found: true },
+      { text: 's', found: false },
+    ])
+  })
+
+  it('is the title whole where the words are not in it', () => {
+    expect(piecesOf('Combat', lookingFor('spell'))).toEqual([{ text: 'Combat', found: false }])
+  })
+})
+
+describe('rowFor', () => {
+  const shownIn = rows => new Set(rows.map(row => row.index))
+
+  it('is the entry itself where it shows', () => {
+    expect(rowFor(RULES, shownIn(rowsOf(RULES)), 3)).toBe(3)
+  })
+
+  it('is the folded entry that holds it, the nearest that shows', () => {
+    const all = rowsOf(RULES)
+    expect(rowFor(RULES, shownIn(rowsOf(RULES, new Set([all[1].key]))), 3)).toBe(1)
+    expect(rowFor(RULES, shownIn(rowsOf(RULES, new Set([all[0].key, all[1].key]))), 3)).toBe(0)
+  })
+
+  it('is no entry in a search that found nothing it is under', () => {
+    const found = shownIn(rowsFound(RULES, lookingFor('casting')))
+    expect(rowFor(RULES, found, 3)).toBe(-1)
+    expect(rowFor(RULES, found, 8)).toBe(-1)
+    // Under a holder the search shows, it is the holder.
+    expect(rowFor(RULES, found, 7)).toBe(5)
+  })
+
+  it('is no entry above the first, or past the last', () => {
+    const shown = shownIn(rowsOf(RULES))
+    expect(rowFor(RULES, shown, -1)).toBe(-1)
+    expect(rowFor(RULES, shown, 9)).toBe(-1)
   })
 })

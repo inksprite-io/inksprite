@@ -1,7 +1,8 @@
 /**
  * @module utils/contents
  * @description A document's contents as a list: its headings, or a PDF's
- * bookmarks, each set in under the one that holds it, and which of them the
+ * bookmarks, each set in under the one that holds it, the rows of it that
+ * show while some are folded or the list is searched, and which of them the
  * writer is in, followed as a view of the document scrolls.
  */
 
@@ -77,6 +78,174 @@ export function sameContents(a, b) {
   if (a === b) return true
   if (a.length !== b.length) return false
   return a.every((entry, at) => entry.title === b[at].title && entry.depth === b[at].depth)
+}
+
+/**
+ * A row of the list as it is drawn: an entry that shows.
+ *
+ * @typedef {Object} ContentsRow
+ * @property {number} index - Which of the document's entries it is
+ * @property {string} title
+ * @property {number} depth
+ * @property {boolean} holds - Whether entries are set in under it, to fold
+ * @property {boolean} open - Whether those show
+ * @property {string} key - What it is folded by; empty for one that holds none
+ * @property {boolean} [aside] - In a search: not found itself, and showing
+ *   for what was found under it
+ */
+
+/**
+ * What an entry that holds others is folded by: what it is called, under
+ * what its holders are called. Not its place in the list, which every
+ * heading written above it changes. Two of one name under one holder fold
+ * together.
+ *
+ * @param {string[]} path - The titles of its holders, outermost first, and its own
+ * @returns {string}
+ */
+const keyOf = path => path.join('\n')
+
+/**
+ * The rows of a list that show: every entry but those under a folded one.
+ *
+ * @param {ContentsEntry[]} entries - As `contentsOf` made them
+ * @param {{ has: (key: string) => boolean }} [folded] - The entries folded, by their keys
+ * @returns {ContentsRow[]}
+ */
+export function rowsOf(entries, folded = new Set()) {
+  /** @type {ContentsRow[]} */
+  const rows = []
+  /** @type {string[]} */
+  const path = []
+  /** How far in the folded entry is that what follows is under. */
+  let under = Infinity
+  entries.forEach(({ title, depth }, index) => {
+    path.length = depth
+    path.push(title)
+    if (depth > under) return
+    under = Infinity
+    const holds = (entries[index + 1]?.depth ?? 0) > depth
+    const key = holds ? keyOf(path) : ''
+    const open = !holds || !folded.has(key)
+    if (!open) under = depth
+    rows.push({ index, title, depth, holds, open, key })
+  })
+  return rows
+}
+
+/**
+ * What an entry and everything set in under it are folded by: for folding
+ * and unfolding the whole of it at once.
+ *
+ * @param {ContentsEntry[]} entries
+ * @param {number} index - The entry's place in the list
+ * @returns {string[]} The keys of those that hold others
+ */
+export function keysUnder(entries, index) {
+  /** @type {string[]} */
+  const keys = []
+  /** @type {string[]} */
+  const path = []
+  const top = entries[index]?.depth ?? 0
+  for (let at = 0; at < entries.length; at++) {
+    const { title, depth } = entries[at]
+    if (at > index && depth <= top) break
+    path.length = depth
+    path.push(title)
+    if (at >= index && (entries[at + 1]?.depth ?? 0) > depth) keys.push(keyOf(path))
+  }
+  return keys
+}
+
+/**
+ * What a search of the list looks for, as a pattern: the words as they are
+ * typed, in either case. Null for nothing but space.
+ *
+ * @param {string} query
+ * @returns {RegExp|null}
+ */
+export function lookingFor(query) {
+  const words = query.trim()
+  return words ? new RegExp(words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu') : null
+}
+
+/**
+ * The rows of a list that a search shows: the entries found, each under the
+ * entries that hold it, which show for it though they were not found.
+ * Nothing is folded in a search.
+ *
+ * @param {ContentsEntry[]} entries - As `contentsOf` made them
+ * @param {RegExp} pattern - From `lookingFor`
+ * @returns {ContentsRow[]}
+ */
+export function rowsFound(entries, pattern) {
+  /** @type {ContentsRow[]} */
+  const rows = []
+  /**
+   * The entries the one in hand is under, outermost first: each waits to
+   * show until something is found under it, and is null once it shows.
+   *
+   * @type {Array<ContentsRow|null>}
+   */
+  const over = []
+  entries.forEach(({ title, depth }, index) => {
+    over.length = Math.min(over.length, depth)
+    const row = { index, title, depth, holds: false, open: true, key: '' }
+    pattern.lastIndex = 0
+    if (!pattern.test(title)) return void over.push({ ...row, aside: true })
+    over.forEach((holder, at) => {
+      if (!holder) return
+      rows.push(holder)
+      over[at] = null
+    })
+    rows.push(row)
+    over.push(null)
+  })
+  return rows
+}
+
+/**
+ * A title in pieces, those a search found apart from the rest, for the
+ * found ones to be marked.
+ *
+ * @param {string} title
+ * @param {RegExp|null} pattern - From `lookingFor`; none, and the title is one piece
+ * @returns {Array<{ text: string, found: boolean }>}
+ */
+export function piecesOf(title, pattern) {
+  if (!pattern) return [{ text: title, found: false }]
+  /** @type {Array<{ text: string, found: boolean }>} */
+  const pieces = []
+  let from = 0
+  for (const hit of title.matchAll(pattern)) {
+    const at = hit.index ?? 0
+    if (!hit[0]) continue
+    if (at > from) pieces.push({ text: title.slice(from, at), found: false })
+    pieces.push({ text: hit[0], found: true })
+    from = at + hit[0].length
+  }
+  if (from < title.length) pieces.push({ text: title.slice(from), found: false })
+  return pieces
+}
+
+/**
+ * The entry whose row stands for an entry in a list where not every entry
+ * shows: itself, or the nearest entry holding it that shows.
+ *
+ * @param {ContentsEntry[]} entries
+ * @param {{ has: (index: number) => boolean }} shown - The entries that show, by their places in the list
+ * @param {number} index - The entry's place in the list
+ * @returns {number} That entry's place in the list, or -1 for none
+ */
+export function rowFor(entries, shown, index) {
+  if (index < 0 || index >= entries.length) return -1
+  let at = index
+  while (at >= 0 && !shown.has(at)) {
+    const { depth } = entries[at]
+    do at--
+    while (at >= 0 && entries[at].depth >= depth)
+  }
+  return at
 }
 
 /**

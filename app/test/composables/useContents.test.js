@@ -19,8 +19,17 @@ const { mockApi, mockEditor } = vi.hoisted(() => ({
 vi.mock('@/composables/useDocuments.js', () => ({ useDocuments: () => mockApi }))
 vi.mock('@/composables/useEditor.js', () => ({ useEditor: () => mockEditor }))
 
-const { clearContents, entryAsked, goToEntry, keepBookmarks, keepPlace, takeEntry, useContents } =
-  await import('@/composables/useContents.js')
+const {
+  clearContents,
+  entryAsked,
+  foldedIn,
+  goToEntry,
+  keepBookmarks,
+  keepPlace,
+  setFolded,
+  takeEntry,
+  useContents,
+} = await import('@/composables/useContents.js')
 const { clearFileViews, useFileView } = await import('@/composables/useFileView.js')
 const markdown = await import('@/editor/markdown.js')
 
@@ -171,6 +180,35 @@ describe('useContents', () => {
     it('shows the writer there at once', () => {
       goToEntry('chapter', 2)
       expect(useContents('s').placeOf('chapter')).toBe(2)
+    })
+  })
+
+  describe('what is folded', () => {
+    it('keeps the entries folded in each document, by what they are folded by', () => {
+      expect([...foldedIn('chapter')]).toEqual([])
+
+      setFolded('chapter', ['The vault', 'The vault\nGetting in'], true)
+      setFolded('paper', ['Introduction'], true)
+      expect([...foldedIn('chapter')]).toEqual(['The vault', 'The vault\nGetting in'])
+      expect([...foldedIn('paper')]).toEqual(['Introduction'])
+
+      setFolded('chapter', ['The vault'], false)
+      expect([...foldedIn('chapter')]).toEqual(['The vault\nGetting in'])
+    })
+
+    it('unfolds nothing in a document nothing was folded in', () => {
+      setFolded('chapter', ['The vault'], false)
+      expect(foldedIn('chapter').size).toBe(0)
+    })
+
+    it('says so to whoever is watching, a document folded in for the first time too', async () => {
+      const { computed } = await import('vue')
+      const count = computed(() => foldedIn('chapter').size)
+      expect(count.value).toBe(0)
+      setFolded('chapter', ['The vault'], true)
+      expect(count.value).toBe(1)
+      setFolded('chapter', ['Aftermath'], true)
+      expect(count.value).toBe(2)
     })
   })
 })
