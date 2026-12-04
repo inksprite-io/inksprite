@@ -85,11 +85,19 @@ import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
  * its whole interface along and takes no instruction to leave it behind
  * outside Chrome. WebKitGTK, on the desktop later, has no viewer at all.
  *
+ * A view is made each time its tab comes forward, so it starts where the
+ * last one over the file was left (`startAt`), and says where it is as it
+ * goes (`scroll`).
+ *
+ * @typedef {import('@/composables/useFileView.js').PagePlace} PagePlace
+ *
  * @typedef {Object} Props
  * @property {Blob} blob - The file
+ * @property {PagePlace|null} [startAt] - Where to start, as `scroll()` left it
  */
 const props = defineProps({
   blob: { type: Blob, required: true },
+  startAt: { type: Object, default: null },
 })
 
 /**
@@ -334,9 +342,10 @@ let markPlaces = /** @type {number[]} */ ([])
 
 /**
  * The place asked for, to show once the pages are laid out: a page, how far
- * down it, and the bookmark that is there if one was gone to.
+ * down it, how far under the panel's top to bring it, and the bookmark that
+ * is there if one was gone to.
  *
- * @type {{ number: number, down: number, mark: number }|null}
+ * @type {{ number: number, down: number, rest: number, mark: number }|null}
  */
 let wanted = null
 
@@ -346,13 +355,13 @@ const showWanted = () => {
   const page = pages.value[wanted.number - 1]
   const panel = scroller.value
   if (!page?.el || !panel) return
-  const { down, mark } = wanted
+  const { down, rest, mark } = wanted
   wanted = null
   panel.scrollTop +=
     page.el.getBoundingClientRect().top -
     panel.getBoundingClientRect().top +
     down * page.height -
-    REST
+    rest
   // The reader is under the bookmark gone to until they scroll away, though
   // the one after it may be on screen too.
   if (mark >= 0) following.restAt(mark)
@@ -364,7 +373,7 @@ const showWanted = () => {
  * @param {number} number
  */
 const showPage = number => {
-  wanted = { number, down: 0, mark: -1 }
+  wanted = { number, down: 0, rest: REST, mark: -1 }
   showWanted()
 }
 
@@ -375,7 +384,7 @@ let wantedMark = -1
 const showWantedMark = () => {
   const mark = marks[wantedMark]
   if (!mark) return
-  wanted = { number: mark.page, down: mark.down, mark: wantedMark }
+  wanted = { number: mark.page, down: mark.down, rest: REST, mark: wantedMark }
   wantedMark = -1
   showWanted()
 }
@@ -397,6 +406,40 @@ const showBookmark = index => {
  * @param {number} at - The page's place in the file
  */
 const topOf = at => pages.value[at]?.el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+
+/** The view has gone to where it starts, and what it says of its place is its own. */
+let started = false
+
+/**
+ * Start where the last view over the file was left, exactly, unless a place
+ * was asked for since: a bookmark, a page, a match.
+ */
+const startWhereLeft = () => {
+  const left = props.startAt
+  if (!wanted && left && pages.value[left.page - 1] && Number.isFinite(left.down)) {
+    wanted = { number: left.page, down: left.down, rest: 0, mark: -1 }
+  }
+  showWanted()
+  started = true
+}
+
+/**
+ * Where the view is scrolled to, for the next view over the file to start
+ * at: the page at the panel's top and how far down it, not an offset, since
+ * the next view may be another width.
+ *
+ * @returns {PagePlace|null} Null where there is no saying: before the view
+ *   has gone to where it starts, or while it is hidden
+ */
+const scroll = () => {
+  const panel = scroller.value
+  if (!started || !panel || panel.clientHeight === 0) return null
+  const top = panel.getBoundingClientRect().top
+  const at = Math.max(0, placeAmong(pages.value.length, topOf, top))
+  const sheet = pages.value[at]
+  if (!sheet?.el || sheet.height <= 0) return null
+  return { page: sheet.number, down: (top - topOf(at)) / sheet.height }
+}
 
 /**
  * Hands up which bookmark the reader is under as the pages scroll: the last
@@ -823,7 +866,7 @@ const showMatch = (text, options, number, nth) => {
 }
 
 useFindKey(() => root.value, openFind)
-defineExpose({ showPage, showBookmark, openFind, showMatch })
+defineExpose({ showPage, showBookmark, openFind, showMatch, scroll })
 
 onMounted(async () => {
   try {
@@ -840,7 +883,7 @@ onMounted(async () => {
   // The sheets are in the DOM once Vue has drawn the list.
   await new Promise(resolve => requestAnimationFrame(resolve))
   if (gone) return
-  showWanted()
+  startWhereLeft()
   watchPages()
   showAsked()
 })

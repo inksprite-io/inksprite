@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { useFileView, clearFileViews } from '@/composables/useFileView.js'
+import { useFileView, clearFileViews, placeLeft, rememberPlace } from '@/composables/useFileView.js'
 
 const documents = new Map()
 vi.mock('@/composables/useDocuments', () => ({
@@ -44,5 +44,23 @@ describe('useFileView', () => {
     item.command()
     expect(view.showsText('pdf_1')).toBe(true)
     expect(view.fileViewItem('pdf_1').label).toBe('Show the file')
+  })
+
+  it('keeps where each file’s view was left, the last place said', () => {
+    expect(placeLeft('pdf_1')).toBeNull()
+
+    rememberPlace('pdf_1', { page: 12, down: 0.4 })
+    rememberPlace('pdf_2', { page: 3, down: -0.02 })
+    expect(placeLeft('pdf_1')).toEqual({ page: 12, down: 0.4 })
+    expect(placeLeft('pdf_2')).toEqual({ page: 3, down: -0.02 })
+
+    rememberPlace('pdf_1', { page: 13, down: 0 })
+    expect(placeLeft('pdf_1')).toEqual({ page: 13, down: 0 })
+  })
+
+  it('forgets where the views were left when told to', () => {
+    rememberPlace('pdf_1', { page: 12, down: 0.4 })
+    clearFileViews()
+    expect(placeLeft('pdf_1')).toBeNull()
   })
 })

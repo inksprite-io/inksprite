@@ -24,6 +24,7 @@
       v-else-if="kind === 'pdf' && blob"
       ref="pdfView"
       :blob="blob"
+      :start-at="placeLeft(documentId)"
       data-file-pdf
       class="flex-1 min-h-0"
       @outline="keepBookmarks(documentId, $event)"
@@ -131,6 +132,7 @@ import { renderMarkdown } from '@/utils/markdown.js'
 import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
 import { entryAsked, keepBookmarks, keepPlace, takeEntry } from '@/composables/useContents.js'
 import { pagedMatch } from '@/files/pdfFind.js'
+import { placeLeft, rememberPlace } from '@/composables/useFileView.js'
 
 /**
  * A file document, shown as the file: the picture, the PDF's pages
@@ -142,7 +144,8 @@ import { pagedMatch } from '@/files/pdfFind.js'
  *
  * The bytes are read from the files table when the view is made and let go
  * when it is unmounted, along with the object URL that pointed the browser at
- * a picture.
+ * a picture. Where a PDF was scrolled to is kept then, and the next view
+ * over the file starts there: a tab comes back where it was left.
  *
  * @typedef {Object} Props
  * @property {string} storyId
@@ -288,14 +291,6 @@ const readPage = async file => {
   else unreadable.value = 'This page has no text to show.'
 }
 
-watch(() => props.documentId, load, { immediate: true })
-onBeforeUnmount(release)
-
-/** Hand the writer the file back, named as it came in. */
-const download = () => {
-  if (blob.value && document.value) downloadBlob(blob.value, filenameFor(document.value))
-}
-
 /**
  * @type {import('vue').Ref<{
  *   openFind: () => boolean,
@@ -309,9 +304,38 @@ const codeView = ref(null)
  *   showBookmark: (index: number) => void,
  *   openFind: () => boolean,
  *   showMatch: (text: string, options: import('@/editor/search.js').SearchOptions, page: number, nth: number) => void,
+ *   scroll: () => import('@/composables/useFileView.js').PagePlace|null,
  * }|null>}
  */
 const pdfView = ref(null)
+
+/**
+ * Keep where a file's view is scrolled to, as the view goes.
+ *
+ * @param {string} documentId - The file the view is over
+ */
+const leave = documentId => {
+  const at = pdfView.value?.scroll()
+  if (at) rememberPlace(documentId, at)
+}
+
+watch(
+  () => props.documentId,
+  (id, was) => {
+    if (was) leave(was)
+    load()
+  },
+  { immediate: true }
+)
+onBeforeUnmount(() => {
+  leave(props.documentId)
+  release()
+})
+
+/** Hand the writer the file back, named as it came in. */
+const download = () => {
+  if (blob.value && document.value) downloadBlob(blob.value, filenameFor(document.value))
+}
 
 // A match the project's search picked in this file, once there is a view to
 // show it, which opens its find on it: code by where the match comes among

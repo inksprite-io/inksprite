@@ -34,7 +34,14 @@ vi.mock('@/components/writer/editor/CodeView.vue', () => ({
 }))
 
 // The pages are pdf.js's business, tested on their own.
-const PdfView = { props: ['blob'], template: '<div data-pdf-stub :data-type="blob.type" />' }
+const PdfView = {
+  props: ['blob'],
+  setup(_, { expose }) {
+    expose({ scroll: () => null })
+    return {}
+  },
+  template: '<div data-pdf-stub :data-type="blob.type" />',
+}
 
 const mountView = documentId =>
   mount(FileView, {
@@ -347,7 +354,7 @@ describe('FileView', () => {
       props: ['blob'],
       emits: ['outline', 'place'],
       setup(_, { expose }) {
-        expose({ showPage: vi.fn(), showBookmark })
+        expose({ showPage: vi.fn(), showBookmark, scroll: () => null })
         return {}
       },
       template: '<div data-pdf-stub />',
