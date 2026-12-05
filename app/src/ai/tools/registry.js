@@ -112,6 +112,11 @@ import { toolOn } from './choice.js'
  *   turn: for one they should read in the tool's own words rather than have
  *   retold. The model is sent the result as ever, and the tool tells it the
  *   writer has it. Absent where nothing would show it.
+ * @property {(note: {_document: string, _path: string, _hash: string, _from: string}) => void} [wrote] -
+ *   Where a tool that changes a document says so as the notes its result
+ *   carries in the turn's trajectory, for the project block to tell the
+ *   model's own change from somebody else's (ai/context/reads.js). Supplied
+ *   by whoever runs the turn; absent where no trajectory is kept.
  * @property {() => true|string[]} [mayLeadHome] - Where on the writer's own
  *   computer and network a fetch may go: anywhere, or only to the sites
  *   they always allow (web/addresses.js)

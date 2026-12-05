@@ -1410,6 +1410,21 @@ describe('useAIChat', () => {
 
       expect(trajectory.find(item => item.role === 'tool')).not.toHaveProperty('_document')
     })
+
+    it('notes the document a call changed, and what it was before', async () => {
+      // The context builder goes on from the model's own change, so that it is
+      // not listed as somebody else's: the tool says what it changed.
+      const tools = await import('@/ai/tools/index.js')
+      const note = { _document: 'doc_log', _path: 'Game Log', _hash: 'after', _from: 'before' }
+      tools.executeTool.mockImplementationOnce(async (call, context) => {
+        context.wrote(note)
+        return { tool_call_id: 'call_1', content: '{"success":true}', result: { success: true } }
+      })
+
+      const trajectory = await trajectoryFor('append_document', { success: true })
+
+      expect(trajectory.find(item => item.role === 'tool')).toMatchObject(note)
+    })
   })
 
   describe('skills', () => {

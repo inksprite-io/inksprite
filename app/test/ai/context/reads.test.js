@@ -35,6 +35,46 @@ const turn = (id, reads, { kept = true, mark = 'documentCallsKept' } = {}) => ({
   },
 })
 
+/**
+ * An assistant turn whose calls were these, each the pair of entries `read`
+ * or `write` makes.
+ */
+const turnOf = (id, calls) => ({
+  id,
+  role: 'assistant',
+  content: 'Done.',
+  metadata: { callsKept: true, apiTrajectory: calls.flat() },
+})
+
+const call = (callId, name, args, notes) => [
+  {
+    role: 'assistant',
+    content: null,
+    tool_calls: [
+      { id: callId, type: 'function', function: { name, arguments: JSON.stringify(args) } },
+    ],
+  },
+  { role: 'tool', tool_call_id: callId, content: '{}', ...notes },
+]
+
+/** A read of a document that said `text`. */
+const read = (callId, doc, path, text) =>
+  call(callId, 'read_document', { path }, { _document: doc, _path: path, _hash: textHash(text) })
+
+/** The model's own change to a document, from `before` to `after`; from nothing, one it made. */
+const write = (callId, doc, path, before, after) =>
+  call(
+    callId,
+    before === null ? 'create_document' : 'append_document',
+    { path },
+    {
+      _document: doc,
+      _path: path,
+      _hash: textHash(after),
+      _from: before === null ? '' : textHash(before),
+    }
+  )
+
 const summary = id => ({
   id,
   role: 'assistant',
@@ -101,6 +141,13 @@ describe('readInView', () => {
     expect(readInView(chat, 'd1', { section: 'past' }, textHash('A queen.'))).toBe(false)
     expect(readInView(chat, 'd2', { section: 'past' }, textHash('A knight.'))).toBe(false)
   })
+
+  it('is not a change the model made, which sent no text', () => {
+    const made = [turnOf('m1', [write('c1', 'd1', 'Log', null, 'Day one.')])]
+
+    expect(readsInView(made)).toEqual([])
+    expect(readInView(made, 'd1', { path: 'Log' }, textHash('Day one.'))).toBe(false)
+  })
 })
 
 describe('changedSinceRead', () => {
@@ -146,5 +193,114 @@ describe('changedSinceRead', () => {
     const chat = [opening, turn('m1', [['c1', 'd1', 'Notes/Elara', 'Before.']]), summary('s')]
 
     expect(changedSinceRead(chat, () => null)).toEqual([])
+  })
+
+  describe("the model's own changes", () => {
+    const log = text => locateFrom({ d1: { path: 'Log', text } })
+
+    it('are not changes: a document it read and then added to', () => {
+      const chat = [
+        turnOf('m1', [
+          read('c1', 'd1', 'Log', 'Day one.'),
+          write('c2', 'd1', 'Log', 'Day one.', 'Day one. Day two.'),
+        ]),
+        turnOf('m2', [
+          write('c3', 'd1', 'Log', 'Day one. Day two.', 'Day one. Day two. Day three.'),
+        ]),
+      ]
+
+      expect(changedSinceRead(chat, log('Day one. Day two. Day three.'))).toEqual([])
+    })
+
+    it("leave the writer's change after them to be told", () => {
+      const chat = [
+        turnOf('m1', [
+          read('c1', 'd1', 'Log', 'Day one.'),
+          write('c2', 'd1', 'Log', 'Day one.', 'Day one. Day two.'),
+        ]),
+      ]
+
+      expect(changedSinceRead(chat, log('Day 1. Day two.'))).toEqual([
+        { path: 'Log', since: 'edited' },
+      ])
+    })
+
+    it("leave the writer's change before them to be told, until the document is read", () => {
+      // The writer changed the text between the read and the model's change.
+      const over = [
+        turnOf('m1', [read('c1', 'd1', 'Log', 'Day one.')]),
+        turnOf('m2', [write('c2', 'd1', 'Log', 'Day 1.', 'Day 1. Day two.')]),
+        turnOf('m3', [write('c3', 'd1', 'Log', 'Day 1. Day two.', 'Day 1. Day two. Day three.')]),
+      ]
+      expect(changedSinceRead(over, log('Day 1. Day two. Day three.'))).toEqual([
+        { path: 'Log', since: 'edited' },
+      ])
+
+      const reread = [
+        ...over,
+        turnOf('m4', [
+          read('c4', 'd1', 'Log', 'Day 1. Day two. Day three.'),
+          write(
+            'c5',
+            'd1',
+            'Log',
+            'Day 1. Day two. Day three.',
+            'Day 1. Day two. Day three. Day four.'
+          ),
+        ]),
+      ]
+      expect(changedSinceRead(reread, log('Day 1. Day two. Day three. Day four.'))).toEqual([])
+    })
+
+    it('start with a document it made', () => {
+      const chat = [
+        turnOf('m1', [write('c1', 'd1', 'Log', null, 'Day one.')]),
+        turnOf('m2', [write('c2', 'd1', 'Log', 'Day one.', 'Day one. Day two.')]),
+      ]
+
+      expect(changedSinceRead(chat, log('Day one. Day two.'))).toEqual([])
+      expect(changedSinceRead(chat, log('Day one. Day 2.'))).toEqual([
+        { path: 'Log', since: 'edited' },
+      ])
+    })
+
+    it('say nothing of a document it never had', () => {
+      const chat = [turnOf('m1', [write('c1', 'd1', 'Log', 'Day one.', 'Day one. Day two.')])]
+
+      expect(changedSinceRead(chat, log('Something else.'))).toEqual([])
+    })
+
+    it('go on from a document the writer attached', () => {
+      const chat = [
+        {
+          id: 'u1',
+          role: 'user',
+          content: 'Add today.',
+          segments: [
+            {
+              type: 'text',
+              text: 'Add today.',
+              attachments: [{ id: 'd1', path: 'Log', hash: textHash('Day one.') }],
+            },
+          ],
+        },
+        turnOf('m1', [write('c1', 'd1', 'Log', 'Day one.', 'Day one. Day two.')]),
+      ]
+
+      expect(changedSinceRead(chat, log('Day one. Day two.'))).toEqual([])
+    })
+
+    it('are had at the path they were made at', () => {
+      const chat = [
+        turnOf('m1', [
+          read('c1', 'd1', 'Log', 'Day one.'),
+          write('c2', 'd1', 'Journal', 'Day one.', 'Day one. Day two.'),
+        ]),
+      ]
+
+      expect(
+        changedSinceRead(chat, locateFrom({ d1: { path: 'Journal', text: 'Day one. Day two.' } }))
+      ).toEqual([])
+    })
   })
 })

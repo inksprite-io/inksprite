@@ -262,7 +262,14 @@ const pairOf = (tool, before, after, suggested = false) =>
  */
 function recording(context, api, document, tool, write, comments, suggested = false) {
   const before = api.currentContent(document.id)
-  api.fromOutside(document.id, 'model', write)
+  let from = ''
+  api.fromOutside(document.id, 'model', () => {
+    // Read here, once the editor has written out what the writer typed:
+    // that is theirs, and not what the model had.
+    from = keyNow(document.id)
+    write()
+  })
+  noteWrite(context, api, document, from)
   const pair = pairOf(tool, before, api.currentContent(document.id), suggested)
   if (pair) {
     record(context, {
@@ -406,6 +413,34 @@ function readBasis(document) {
  * @returns {string}
  */
 const readKey = document => textHash(readBasis(document))
+
+/**
+ * A document's key as it is stored now.
+ * @param {string} id
+ * @returns {string}
+ */
+const keyNow = id => readKey(useDocumentsStore().getDocument(id))
+
+/**
+ * Tell the turn its model changed a document itself, as the notes the call
+ * leaves on its result in the stored trajectory: a read's (see readNotes),
+ * and the document's key from before. The project block goes on from them,
+ * so the model's own change is not listed as one and somebody else's still
+ * is; see ai/context/reads.js.
+ *
+ * @param {ToolContext} context
+ * @param {DocumentsApi} api - As the chat reads it, for the path
+ * @param {Document} document - As it is now
+ * @param {string} from - Its key before the change; empty for one the call made
+ */
+function noteWrite(context, api, document, from) {
+  context?.wrote?.({
+    _document: document.id,
+    _path: pathOf(api, document),
+    _hash: keyNow(document.id),
+    _from: from,
+  })
+}
 
 /**
  * What a chat is called, for a suggestion its model made that another reader
@@ -1917,7 +1952,9 @@ export async function executeReplyComment(args, context) {
   const after = { ...thread, posts: [...thread.posts, postBy(context, said)] }
   /** @type {CommentChange[]} */
   const comments = [{ id: args.id, before: thread, after }]
+  const from = keyNow(document.id)
   api.changeThreads(document.id, comments, false)
+  noteWrite(context, api, document, from)
   record(context, {
     documentId: document.id,
     path: pathOf(api, document),
@@ -2000,7 +2037,9 @@ export async function executeResolveComment(args, context) {
   // Only the thread changes: its marker stays on its passage, undrawn, so
   // that the writer opening it again finds it where it was. So there is no
   // change to the text to propose, in a chat that asks first either.
+  const from = keyNow(document.id)
   api.changeThreads(document.id, comments, false)
+  noteWrite(context, api, document, from)
   record(context, {
     documentId: document.id,
     path: pathOf(api, document),
@@ -2541,6 +2580,7 @@ export async function executeCreateDocument(args, context) {
   }
 
   const document = api.createTextDocument(target.parentId, target.title, body, plainIf(plain))
+  noteWrite(context, api, api.get(document.id), '')
   record(context, {
     documentId: document.id,
     path: target.path,

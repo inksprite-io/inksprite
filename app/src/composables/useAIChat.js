@@ -1005,7 +1005,7 @@ function createAIChat(storyId, chatId) {
     // Whether the writer is asked before a document changes is theirs to
     // set, for each chat; read here so the tools need not know where it lives.
     const propose = applyEditsFor(currentChat()) === 'ask'
-    /** @type {{thinking: string, calls: import('../types/models.js').ConsultedCall[], shown?: import('../types/models.js').ShownResult}} */
+    /** @type {{thinking: string, calls: import('../types/models.js').ConsultedCall[], shown?: import('../types/models.js').ShownResult, wrote?: Record<string, string>}} */
     const record = { thinking: '', calls: [] }
 
     // Timed from here, after any wait on the writer, which is not the tool's.
@@ -1060,6 +1060,10 @@ function createAIChat(storyId, chatId) {
       show: shown => {
         record.shown = shown
       },
+      // Which document the call changed, and from what: see ai/context/reads.js.
+      wrote: note => {
+        record.wrote = note
+      },
       // A skill gets a `consult` that knows where it is standing, so the depth
       // is counted here rather than trusted to whoever passes it on.
       consult: (systemPrompt, toolNames, options = {}) =>
@@ -1094,6 +1098,7 @@ function createAIChat(storyId, chatId) {
     // or will not be: off with its preview, before anything is drawn.
     if (depth === 0) turn.appends?.ran(toolCall)
     if (record.shown) message._shown = record.shown
+    if (record.wrote) Object.assign(message, record.wrote)
     if (isSkill(name)) {
       message._consultation = {
         ...(record.thinking ? { thinking: record.thinking } : {}),

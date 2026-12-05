@@ -475,6 +475,7 @@
  * @property {string} [_document] - The document a read put in front of the model. Ours, not the API's, like `_path` and `_hash`: stripped before the message is sent. See ai/context/reads.js.
  * @property {string} [_path] - The path the document was read at
  * @property {string} [_hash] - A hash of the text the read saw, for telling whether the document has changed since
+ * @property {string} [_from] - On the result of a call that changed a document: a hash of the text from before, `_document`, `_path` and `_hash` being the document as the call left it. Empty for a document the call made.
  * @property {string} [_reasoning] - What the model thought during this iteration. Ours, not the API's: the service renames it to whatever the backend calls the field, or drops it. Intra-turn only, so it is never stored on a trajectory.
  * @property {Consultation} [_consultation] - On a skill's result: what the skill did on its way to the answer, for the turn to show. Ours, not the API's: stripped before the message is sent, like `_document`.
  * @property {ShownResult} [_shown] - On a tool's result: what it put in front of the writer as it is, shown where the call sits in the turn. Ours, not the API's, like `_document`. See `ToolContext.show`.

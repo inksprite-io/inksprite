@@ -18,6 +18,14 @@
  * A document the writer attached to a message is a read as well, of the whole
  * of it, noted on the message (ai/context/attachments.js).
  *
+ * A change the model makes to a document itself leaves the same notes on its
+ * call's result, and a fourth: a hash of the text from before. The model has
+ * the change in the conversation as it has the read, so the block goes on
+ * from it and lists only what somebody else changed: a log the model adds to
+ * every turn is not one it is told to read again every turn. A change made to
+ * a text the model had not seen (the writer's edit, and the model's over it)
+ * goes on from nothing, and the document stays listed until it is read.
+ *
  * A read a summary stands in for is not in view, and nothing here counts it.
  * A turn written before document calls stayed in the conversation is not
  * marked, and its reads are not in view either: none of them go back. A turn
@@ -41,6 +49,13 @@ import { attachmentsOf } from './attachments.js'
  * @property {Record<string, any>} args - What the read asked for
  * @property {true} [whole] - The whole document, whatever a read of it asks
  *   for: one the writer attached
+ *
+ * @typedef {Object} Write
+ * @property {string} id - The document the model changed
+ * @property {string} path - Its path once changed
+ * @property {string} hash - A hash of the text it had then
+ * @property {string} from - A hash of the text it had before; empty for a
+ *   document the call made
  *
  * @typedef {Object} Located
  * @property {string} path - Where the document is now
@@ -99,19 +114,20 @@ function parsedArgs(text) {
 }
 
 /**
- * The reads in these turns, in order: the results that say which document
- * they read, each with what its call asked for.
+ * What these turns have of the project's documents, in order: the results
+ * that say which document they read, each with what its call asked for, and
+ * those that say which the model changed.
  *
  * @param {Message[]} messages
- * @returns {Read[]}
+ * @returns {Array<Read|Write>}
  */
-function readsIn(messages) {
-  /** @type {Read[]} */
-  const reads = []
+function notesIn(messages) {
+  /** @type {Array<Read|Write>} */
+  const notes = []
   for (const message of messages) {
     // What the writer attached is a read too, of the whole document.
     for (const { id, path, hash } of attachmentsOf(message)) {
-      reads.push({ id, path, hash, args: {}, whole: true })
+      notes.push({ id, path, hash, args: {}, whole: true })
     }
     if (!keepsDocumentCalls(message)) continue
     const trajectory = message.metadata?.apiTrajectory || []
@@ -122,16 +138,28 @@ function readsIn(messages) {
     }
     for (const item of trajectory) {
       if (item?.role !== 'tool' || typeof item._document !== 'string') continue
-      reads.push({
-        id: item._document,
-        path: item._path || '',
-        hash: item._hash || '',
-        args: parsedArgs(calls.get(item.tool_call_id)?.function?.arguments),
-      })
+      const note = { id: item._document, path: item._path || '', hash: item._hash || '' }
+      notes.push(
+        typeof item._from === 'string'
+          ? { ...note, from: item._from }
+          : { ...note, args: parsedArgs(calls.get(item.tool_call_id)?.function?.arguments) }
+      )
     }
   }
-  return reads
+  return notes
 }
+
+/**
+ * @param {Read|Write} note
+ * @returns {note is Write}
+ */
+const isWrite = note => 'from' in note
+
+/**
+ * @param {Read|Write} note
+ * @returns {note is Read}
+ */
+const isRead = note => !isWrite(note)
 
 /**
  * The reads still in the conversation the model is sent: in marked turns that
@@ -141,7 +169,7 @@ function readsIn(messages) {
  * @returns {Read[]}
  */
 export function readsInView(messages) {
-  return readsIn(applyCompaction(messages || []))
+  return notesIn(applyCompaction(messages || [])).filter(isRead)
 }
 
 /**
@@ -181,35 +209,40 @@ export function readInView(messages, id, args, hash) {
 }
 
 /**
- * The documents read in view that have changed since the latest read of each,
- * by the path the model read them at: edited, moved, or gone.
+ * The documents read in view that have changed since the model last had each,
+ * by the path it had them at: edited, moved, or gone. It last had one at its
+ * latest read, or at a change it has made itself since, to the text it had.
  *
  * @param {Message[]} messages - The chat, in order, before compaction
  * @param {(id: string) => Located|null} locate - Where a document is now and
  *   what it says, or null when the chat can no longer see it
- * @returns {Array<{path: string, since: string}>} In the order they were
- *   last read
+ * @returns {Array<{path: string, since: string}>} In the order the model
+ *   last had them
  */
 export function changedSinceRead(messages, locate) {
-  /** @type {Map<string, Read>} */
+  /** @type {Map<string, Read|Write>} */
   const latest = new Map()
-  for (const read of readsInView(messages)) {
-    latest.delete(read.id)
-    latest.set(read.id, read)
+  for (const note of notesIn(applyCompaction(messages || []))) {
+    // The model's own change goes on from the text it had, which for a
+    // document it made is none. Made to any other, somebody's change came
+    // between, and the document stays as the model last had it.
+    if (isWrite(note) && (latest.get(note.id)?.hash ?? '') !== note.from) continue
+    latest.delete(note.id)
+    latest.set(note.id, note)
   }
 
   const changed = []
-  for (const read of latest.values()) {
-    const now = locate(read.id)
+  for (const had of latest.values()) {
+    const now = locate(had.id)
     if (!now) {
-      changed.push({ path: read.path, since: 'deleted or hidden' })
+      changed.push({ path: had.path, since: 'deleted or hidden' })
       continue
     }
-    const edited = textHash(now.text) !== read.hash
-    if (now.path !== read.path) {
-      changed.push({ path: read.path, since: `moved to ${now.path}${edited ? ' and edited' : ''}` })
+    const edited = textHash(now.text) !== had.hash
+    if (now.path !== had.path) {
+      changed.push({ path: had.path, since: `moved to ${now.path}${edited ? ' and edited' : ''}` })
     } else if (edited) {
-      changed.push({ path: read.path, since: 'edited' })
+      changed.push({ path: had.path, since: 'edited' })
     }
   }
   return changed
