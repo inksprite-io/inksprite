@@ -291,6 +291,17 @@ describe('comments', () => {
       expect(threads(document.id).cabcd1.quote).toBe('cold and narrow')
     })
 
+    it('puts a comment on words in a code block', async () => {
+      const document = text('Chapter 1', 'The prompt:\n\n```\nYou are an AI agent.\n```')
+      const result = await add('AI agent', 'Say what kind.')
+
+      expect(result.success).toBe(true)
+      expect(content(document.id)).toBe(
+        'The prompt:\n\n```\nYou are an {==AI agent==}{>>' + result.comment + '<<}.\n```'
+      )
+      expect(threads(document.id)[result.comment]).toMatchObject({ quote: 'AI agent' })
+    })
+
     it("refuses words that run into a link's address", async () => {
       text('Chapter 1', 'See [the map](https://example.com/map) here.')
       const result = await add('map) here', 'x')

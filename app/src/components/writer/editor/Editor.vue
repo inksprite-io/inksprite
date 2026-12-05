@@ -439,7 +439,8 @@ const pickComment = id => {
 /**
  * A new comment on the field's passage. Its marker goes on outside the undo
  * history: undone, it would leave its thread behind with nothing to be on,
- * and Resolve or Delete takes it off.
+ * and Resolve or Delete takes it off. None is made on a passage with nothing
+ * in it to carry the marker.
  *
  * @param {string} text
  */
@@ -449,8 +450,9 @@ const saveComment = text => {
   if (!view || !comment || comment.id) return
   const type = view.state.schema.marks.comment
   const id = newCommentId()
-  comments.begin(props.documentId, id, text, view.state.doc.textBetween(comment.from, comment.to))
   const tr = view.state.tr.addMark(comment.from, comment.to, type.create({ id }))
+  if (!tr.docChanged) return
+  comments.begin(props.documentId, id, text, view.state.doc.textBetween(comment.from, comment.to))
   // The caret after the passage, so what is selected is not offered again.
   tr.setSelection(TextSelection.create(tr.doc, comment.to)).setMeta('addToHistory', false)
   view.dispatch(tr)

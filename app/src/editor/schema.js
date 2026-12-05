@@ -53,10 +53,15 @@ function languageOf(dom) {
   return cls ? cls[1] : dom.getAttribute('data-params') || ''
 }
 
-/** @type {import('prosemirror-model').NodeSpec} */
+/**
+ * A code block. Its text is as written, with no marks but a comment's: code
+ * is commented on as any other words are.
+ *
+ * @type {import('prosemirror-model').NodeSpec}
+ */
 const code_block = {
   content: 'text*',
-  marks: '',
+  marks: 'comment',
   group: 'block',
   code: true,
   defining: true,

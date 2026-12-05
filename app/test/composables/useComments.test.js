@@ -830,6 +830,41 @@ describe('useComments', () => {
     expect(commentRanges(undone.doc).map(each => each.id)).toEqual([id])
   })
 
+  it('makes a new comment on words in a code block, which carry its marker', () => {
+    const document = text('Prompt', '```\nYou are an AI agent.\n```')
+    const editor = useEditor()
+    const state = editor.open(document.id, document.content)
+    const at = 1 + 'You are an '.length
+    editor.dispatch(document.id, withDraft(state.tr, { from: at, to: at + 'AI agent'.length }))
+    startDraft(document.id, 'AI agent')
+
+    const id = useComments(STORY).addDraft('Say what kind.')
+
+    const after = editor.stateOf(document.id)
+    const [range] = commentRanges(after.doc)
+    expect(range.id).toBe(id)
+    expect(after.doc.textBetween(range.from, range.to)).toBe('AI agent')
+    expect(serializeMarkdown(after.doc)).toBe(
+      '```\nYou are an {==AI agent==}{>>' + id + '<<}.\n```'
+    )
+    expect(thread(document.id, id).quote).toBe('AI agent')
+  })
+
+  it('makes no comment on a passage with nothing to carry its marker', () => {
+    const document = text('Chapter', 'One.\n\nTwo.')
+    const editor = useEditor()
+    const state = editor.open(document.id, document.content)
+    // From the end of one paragraph to the start of the next.
+    editor.dispatch(document.id, withDraft(state.tr, { from: 5, to: 7 }))
+    startDraft(document.id, '')
+
+    expect(useComments(STORY).addDraft('On nothing.')).toBe(null)
+
+    expect(store.getDocument(document.id).comments).toBeUndefined()
+    expect(commentDraft.value).toBe(null)
+    expect(draftRange(editor.stateOf(document.id))).toBe(null)
+  })
+
   it('keeps a preview tab its document was commented in, as writing in it does', () => {
     const document = text('Chapter', 'We had a cold and narrow attic.')
     const api = useDocuments(STORY)

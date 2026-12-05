@@ -59,7 +59,14 @@ import {
 } from 'prosemirror-markdown'
 import { formulaAt, trimTex } from '@/utils/tex.js'
 import { schema } from './schema.js'
-import { OPEN_MARKUP, closeMarkup, commentMarkupPlugin, settleComments } from './comments.js'
+import {
+  OPEN_MARKUP,
+  closeMarkup,
+  commentMarkupPlugin,
+  parseMarkup,
+  renderMarkup,
+  settleComments,
+} from './comments.js'
 import { SUGGESTION_MARKUP, closeSuggestion, suggestionMarkupPlugin } from './suggestions.js'
 
 /**
@@ -272,6 +279,46 @@ tokenHandlers.comment_close = (state, token) => {
   const mark = marks.find(m => m.type === schema.marks.comment && m.attrs.id === id)
   if (mark) state.closeMark(mark)
 }
+
+/**
+ * A code block read with the comments on its text. Nothing else in a code
+ * block is markup, and a comment's has to be, or a passage of code could
+ * not be commented on: it is read here as `parseMarkup` reads it everywhere
+ * the text is read without the editor, so the two never disagree on which
+ * words a comment is on.
+ *
+ * @param {(token: Token) => Record<string, unknown>|null} attrsOf
+ * @returns {(state: any, token: Token) => void}
+ */
+const codeHandler = attrsOf => (state, token) => {
+  state.openNode(schema.nodes.code_block, attrsOf(token))
+  const { text, runs } = parseMarkup(token.content.replace(/\n$/, ''))
+  if (runs.length === 0) state.addText(text)
+  else {
+    // The runs come in the order they start, the longer first, which is the
+    // order a passage's marks are in. Between two places where one starts or
+    // ends, the text is under those that have started and not ended.
+    const edges = [...new Set([0, text.length, ...runs.flatMap(run => [run.start, run.end])])]
+    edges.sort((a, b) => a - b)
+    /** @type {typeof runs} */
+    let over = []
+    let next = 0
+    for (let i = 0; i + 1 < edges.length; i++) {
+      const from = edges[i]
+      over = over.filter(run => run.end > from)
+      for (; next < runs.length && runs[next].start <= from; next++) {
+        if (runs[next].end > from) over.push(runs[next])
+      }
+      const marks = over.map(run => schema.marks.comment.create({ id: run.id }))
+      for (const mark of marks) state.openMark(mark)
+      state.addText(text.slice(from, edges[i + 1]))
+      for (const mark of marks) state.closeMark(mark)
+    }
+  }
+  state.closeNode()
+}
+tokenHandlers.fence = codeHandler(token => ({ params: token.info || '' }))
+tokenHandlers.code_block = codeHandler(() => null)
 
 /**
  * How much of the output the state keeps to look back on. Two characters would
@@ -536,6 +583,33 @@ function endsLine(parent, index) {
   return true
 }
 
+/**
+ * A code block as it is written: its text, with the markup of the comments
+ * on it. A comment's markup is on one line at a time, as it is on one
+ * paragraph at a time elsewhere, so that a line's start in a quote or a
+ * list, which is written before each line, is never inside it. The block
+ * itself where nothing in it is commented on.
+ *
+ * @param {Node} node
+ * @returns {Node}
+ */
+function withCommentMarkup(node) {
+  /** @type {import('./comments.js').Span[]} */
+  const spans = []
+  node.forEach((child, offset) => {
+    const ids = child.marks
+      .filter(mark => mark.type === schema.marks.comment)
+      .map(mark => mark.attrs.id)
+    let start = offset
+    for (const line of ids.length > 0 ? (child.text ?? '').split('\n') : []) {
+      for (const id of ids) spans.push({ id, start, end: start + line.length })
+      start += line.length + 1
+    }
+  })
+  if (spans.length === 0) return node
+  return node.type.create(node.attrs, schema.text(renderMarkup(node.textContent, spans)))
+}
+
 /** @typedef {(state: MarkdownSerializerState, node: Node, parent: Node, index: number) => void} BlockWriter */
 
 /**
@@ -586,6 +660,10 @@ export const serializer = new LinearSerializer(
 
     bullet_list(state, node) {
       state.renderList(node, '  ', () => '- ')
+    },
+
+    code_block(state, node, parent, index) {
+      nodes.code_block(state, withCommentMarkup(node), parent, index)
     },
 
     text(state, node, parent, index) {

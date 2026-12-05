@@ -179,6 +179,118 @@ describe('comments in markdown', () => {
   })
 })
 
+describe('comments in a code block', () => {
+  const CODE = '```\nYou are an {==AI agent==}{>>c7k2m1<<} in a writing app.\n```'
+
+  /** A code block of some text, with a comment on a stretch of it. */
+  const commented = (text, from, to, id = 'c7k2m1') => {
+    const mark = schema.marks.comment.create({ id })
+    return schema.node('doc', null, [
+      schema.node(
+        'code_block',
+        null,
+        [
+          text.slice(0, from) && schema.text(text.slice(0, from)),
+          schema.text(text.slice(from, to), [mark]),
+          text.slice(to) && schema.text(text.slice(to)),
+        ].filter(Boolean)
+      ),
+    ])
+  }
+
+  it('reads the markup as a mark on the code, and writes it back', () => {
+    const doc = parseMarkdown(CODE)
+    const block = doc.firstChild
+    expect(block.type.name).toBe('code_block')
+    expect(block.textContent).toBe('You are an AI agent in a writing app.')
+    expect(block.child(1).text).toBe('AI agent')
+    expect(block.child(1).marks.map(mark => mark.attrs.id)).toEqual(['c7k2m1'])
+    expect(() => doc.check()).not.toThrow()
+    expect(serializeMarkdown(doc)).toBe(CODE)
+  })
+
+  it('finds the comment where the text is read without the editor', () => {
+    expect(findComments(CODE)).toMatchObject([{ id: 'c7k2m1', text: 'AI agent' }])
+    expect(withoutComments(CODE)).toBe('```\nYou are an AI agent in a writing app.\n```')
+    expect(commentsInDoc(parseMarkdown(CODE))).toEqual(commentsInMarkdown(CODE))
+  })
+
+  it('keeps the language, and a block that was indented', () => {
+    const md = '```js\nconst {==answer==}{>>cabcd<<} = 42\n```'
+    expect(settleMarkdown(md)).toBe(md)
+    expect(parseMarkdown(md).firstChild.attrs.params).toBe('js')
+    expect(settleMarkdown('    const {==answer==}{>>cabcd<<} = 42')).toBe(
+      '```\nconst {==answer==}{>>cabcd<<} = 42\n```'
+    )
+  })
+
+  it('writes a comment over several lines a line at a time', () => {
+    const doc = commented('one\n  two\n\nthree', 1, 15)
+    const md = serializeMarkdown(doc)
+    expect(md).toBe(
+      '```\no{==ne==}{>>c7k2m1<<}\n{==  two==}{>>c7k2m1<<}\n\n{==thre==}{>>c7k2m1<<}e\n```'
+    )
+    const back = parseMarkdown(md)
+    expect(back.textContent).toBe(doc.textContent)
+    const ranges = commentRanges(back)
+    expect(ranges.map(range => back.textBetween(range.from, range.to))).toEqual([
+      'ne',
+      '  two',
+      'thre',
+    ])
+    expect(settleMarkdown(md)).toBe(md)
+  })
+
+  it('keeps a line start of a quote or a list out of the markup', () => {
+    for (const md of [
+      '> ```\n> {==one==}{>>cabcd<<}\n> {==two==}{>>cabcd<<}\n> ```',
+      '- item\n\n  ```\n  {==one==}{>>cabcd<<}\n  {==two==}{>>cabcd<<}\n  ```',
+    ]) {
+      expect(settleMarkdown(md)).toBe(md)
+      expect(findComments(md).map(run => run.text)).toEqual(['one', 'two'])
+    }
+  })
+
+  it('reads comments that overlap as the text outside the editor does', () => {
+    const md = '```\n{==one {==two==}{>>caaaa<<}==}{>>cbbbb<<} {==three==}{>>caaaa<<}\n```'
+    const doc = parseMarkdown(md)
+    expect(doc.firstChild.textContent).toBe('one two three')
+    expect(
+      commentRanges(doc).map(range => [range.id, doc.textBetween(range.from, range.to)])
+    ).toEqual([
+      ['cbbbb', 'one two'],
+      ['caaaa', 'two'],
+      ['caaaa', 'three'],
+    ])
+    expect(settleMarkdown(md)).toBe(md)
+  })
+
+  it('leaves half a comment in code as the characters it is', () => {
+    for (const text of ['a {==loose==} highlight', 'x = {>>cabcd<<}', '{== unclosed']) {
+      const md = '```\n' + text + '\n```'
+      const doc = parseMarkdown(md)
+      expect(doc.firstChild.textContent).toBe(text)
+      expect(commentRanges(doc)).toEqual([])
+      expect(serializeMarkdown(doc)).toBe(md)
+    }
+  })
+
+  it('takes a comment made on a paragraph into the code block it becomes', () => {
+    const state = createEditorState(MD)
+    const tr = state.tr.setBlockType(1, 1, schema.nodes.code_block)
+    expect(serializeMarkdown(tr.doc)).toBe(
+      '```\nWe had a {==cold and narrow==}{>>c7k2m1<<} attic.\n```'
+    )
+  })
+
+  it('places a comment the model makes on code', () => {
+    const plain = '```\nYou are an AI agent.\n```'
+    const at = plain.indexOf('AI agent')
+    const next = commentOn(plain, at, at + 'AI agent'.length, 'cabcd')
+    expect(commentsInDoc(parseMarkdown(next))).toEqual([{ id: 'cabcd', passage: 'AI agent' }])
+  })
+})
+
 describe('comment helpers', () => {
   it('finds every comment with where it sits', () => {
     const md = `${MD}\n\nAnd {==another==}{>>cabcd2: shorter<<}.`

@@ -623,7 +623,9 @@ export function useComments(storyId) {
    * Make the new comment: its thread, with what was said, and its marker on
    * the passage where the editor has it now. Outside the undo history, as a
    * comment made under the line was: undone, it would leave its thread with
-   * nothing to be on. The comment is current once made.
+   * nothing to be on. The comment is current once made. None is made on a
+   * passage with nothing in it to carry the marker, the break between two
+   * paragraphs: its thread would have nothing to be on from the start.
    *
    * @param {string} text
    * @returns {string|null} Its id; null when there was nothing to make it on
@@ -635,10 +637,13 @@ export function useComments(storyId) {
     draft.value = null
     if (!held || !state || !range || !text.trim()) return null
     const id = newCommentId()
-    begin(held.documentId, id, text, state.doc.textBetween(range.from, range.to))
     const type = state.schema.marks.comment
     const tr = withDraft(state.tr.addMark(range.from, range.to, type.create({ id })), null)
+    const marked = tr.docChanged
+    // The thread first, so the text's save finds a thread it places.
+    if (marked) begin(held.documentId, id, text, state.doc.textBetween(range.from, range.to))
     change(held.documentId, tr.setMeta('addToHistory', false))
+    if (!marked) return null
     goToComment(held.documentId, id)
     return id
   }
