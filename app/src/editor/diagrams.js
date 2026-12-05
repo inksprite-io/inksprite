@@ -33,8 +33,8 @@ import { NodeSelection, Plugin, PluginKey, Selection, TextSelection } from 'pros
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { Fragment } from 'prosemirror-model'
 import { watch } from 'vue'
-import { copyButton } from '@/utils/codeCopy.js'
 import { darkTheme, diagramsBack, drawDiagram, isDiagram } from '@/utils/diagrams.js'
+import { CodeBlockView, withLinesBeside } from './codeBlocks.js'
 import { placeFor } from './insert.js'
 import { schema } from './schema.js'
 
@@ -139,7 +139,8 @@ const caretIn = (state, pos, node, side) =>
   TextSelection.create(state.doc, side === 'start' ? pos + 1 : pos + 1 + node.content.size)
 
 /**
- * A diagram at the caret, with the caret at the end of its text.
+ * A diagram at the caret, with the caret at the end of its text, and a line
+ * to leave it by where there is none, as a code block gets.
  *
  * @type {Command}
  */
@@ -150,7 +151,7 @@ export const insertDiagram = (state, dispatch) => {
   if (dispatch) {
     const tr = state.tr.replaceWith(place.from, place.to, block)
     tr.setSelection(TextSelection.create(tr.doc, place.from + 1 + STARTER.length))
-    dispatch(tr.scrollIntoView())
+    dispatch(withLinesBeside(tr, place.from).scrollIntoView())
   }
   return true
 }
@@ -182,56 +183,6 @@ export const deleteDiagram = (state, dispatch) => {
     dispatch(tr.deleteSelection().scrollIntoView())
   }
   return true
-}
-
-/**
- * A code block that is no diagram, drawn as the schema draws one, with a Copy
- * button after its text (`utils/codeCopy.js`). Every code block's view is
- * asked for here, since a view is chosen by a node's type.
- *
- * The button is no part of the text: the caret can't go into it, Tab passes
- * it by, and pressing it leaves the selection and the focus where they were.
- */
-class CodeView {
-  /** @param {ProseNode} node */
-  constructor(node) {
-    this.dom = document.createElement('pre')
-    this.contentDOM = this.dom.appendChild(document.createElement('code'))
-    this.copy = this.dom.appendChild(copyButton())
-    this.copy.contentEditable = 'false'
-    this.copy.tabIndex = -1
-    this.copy.addEventListener('mousedown', event => event.preventDefault())
-    this.label(node)
-  }
-
-  /** @param {ProseNode} node */
-  label(node) {
-    if (node.attrs.params) this.dom.setAttribute('data-params', node.attrs.params)
-    else this.dom.removeAttribute('data-params')
-  }
-
-  /** @param {ProseNode} node */
-  update(node) {
-    // One that has become a diagram is drawn anew, as one.
-    if (node.type !== code_block || isDiagram(node.attrs.params)) return false
-    this.label(node)
-    return true
-  }
-
-  /** @param {Event} event */
-  stopEvent(event) {
-    return event.target instanceof Node && this.copy.contains(event.target)
-  }
-
-  /**
-   * The button's tick is the button's own, and nothing the text is read
-   * from again.
-   *
-   * @param {import('prosemirror-view').ViewMutationRecord} mutation
-   */
-  ignoreMutation(mutation) {
-    return this.copy.contains(mutation.target)
-  }
 }
 
 /** A diagram: its picture, and its text under it while it is open. */
@@ -435,7 +386,9 @@ export function diagramsPlugin() {
     props: {
       nodeViews: {
         code_block: (node, view, getPos) =>
-          isDiagramNode(node) ? new DiagramView(node, view, getPos) : new CodeView(node),
+          isDiagramNode(node)
+            ? new DiagramView(node, view, getPos)
+            : new CodeBlockView(node, view, getPos),
       },
       decorations(state) {
         const open = openDiagram(state)

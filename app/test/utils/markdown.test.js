@@ -2,7 +2,12 @@ import { describe, it, expect, beforeAll, vi } from 'vitest'
 import { fenceShut, renderMarkdown, stripMarkdown } from '../../src/utils/markdown'
 import { loadMath } from '../../src/utils/math'
 import { drawDiagram } from '../../src/utils/diagrams'
-import { COPY_BUTTON } from '../../src/utils/codeCopy'
+import { CODE_BUTTONS } from '../../src/utils/codeBlocks'
+
+/** A code block as it is rendered: its bar, naming its language if it has one, then its text. */
+const block = (code, language = '', named = language) =>
+  `<pre><div class="code-bar"${named ? ` data-language="${named}"` : ''}>${CODE_BUTTONS}</div>` +
+  `<code${language ? ` class="language-${language}"` : ''}>${code}\n</code></pre>\n`
 
 // Mermaid needs a browser's layout to draw: here it draws a box for anything
 // that names a kind of diagram, and reads nothing else.
@@ -53,18 +58,53 @@ describe('renderMarkdown', () => {
       // Already escaped by marked, and the one place raw-looking text is meant
       // to survive intact.
       expect(renderMarkdown('```\n<oracle>x</oracle>\n```')).toBe(
-        `<pre><code>&lt;oracle&gt;x&lt;/oracle&gt;\n</code>${COPY_BUTTON}</pre>\n`
+        block('&lt;oracle&gt;x&lt;/oracle&gt;')
       )
     })
 
-    it('gives a fenced block a Copy button that adds nothing to what it reads as', () => {
+    it('gives a fenced block a bar that adds nothing to what it reads as', () => {
       const template = document.createElement('template')
       template.innerHTML = renderMarkdown('```js\nconst a = 1\n```')
       const pre = template.content.querySelector('pre')
 
-      expect([...pre.children].map(child => child.tagName)).toEqual(['CODE', 'BUTTON'])
-      expect(pre.querySelector('button').getAttribute('aria-label')).toBe('Copy')
+      expect([...pre.children].map(child => child.tagName)).toEqual(['DIV', 'CODE'])
+      expect(
+        [...pre.querySelectorAll('button')].map(button => button.getAttribute('aria-label'))
+      ).toEqual(['Wrap lines', 'Copy'])
       expect(pre.textContent).toBe('const a = 1\n')
+    })
+
+    it('names a block’s language on its bar, by its name where it is one known here', () => {
+      const bar = markdown => {
+        const template = document.createElement('template')
+        template.innerHTML = renderMarkdown(markdown)
+        return template.content.querySelector('.code-bar')
+      }
+
+      expect(bar('```js\na\n```').getAttribute('data-language')).toBe('JavaScript')
+      expect(bar('```py title="a.py"\na\n```').getAttribute('data-language')).toBe('Python')
+      expect(bar('```brainfuck\n+\n```').getAttribute('data-language')).toBe('brainfuck')
+      expect(bar('```\na\n```').hasAttribute('data-language')).toBe(false)
+    })
+
+    it('writes a language out as text, whatever it spells', () => {
+      // Markup, and what `String.replace` reads as the text around a match.
+      // Fenced in tildes, which a backtick may follow.
+      for (const language of ['"><img/src=x>', "$'", '$`', '$&', 'a"onclick="x']) {
+        const html = renderMarkdown('~~~' + language + '\nsafe\n~~~')
+        const template = document.createElement('template')
+        template.innerHTML = html
+
+        const pre = template.content.querySelector('pre')
+        expect(template.content.children).toHaveLength(1)
+        expect(pre.querySelector('.code-bar').getAttribute('data-language')).toBe(language)
+        expect(pre.querySelector('.code-bar').getAttributeNames().sort()).toEqual([
+          'class',
+          'data-language',
+        ])
+        expect(template.content.querySelectorAll('img')).toHaveLength(0)
+        expect(pre.querySelector('code').textContent).toBe('safe\n')
+      }
     })
 
     it('has nothing to say about nothing', () => {
@@ -310,9 +350,7 @@ describe('renderMarkdown', () => {
 
     it('leaves code as code', () => {
       expect(renderMarkdown('Type `$x$` here.')).toBe('<p>Type <code>$x$</code> here.</p>\n')
-      expect(renderMarkdown('```\n$$x$$\n```')).toBe(
-        `<pre><code>$$x$$\n</code>${COPY_BUTTON}</pre>\n`
-      )
+      expect(renderMarkdown('```\n$$x$$\n```')).toBe(block('$$x$$'))
     })
 
     it('shows TeX it cannot read as it was written', () => {
@@ -357,7 +395,7 @@ describe('a diagram in a message', () => {
 
   it('is the code block it was written as until it is drawn, then its picture', async () => {
     const before = renderMarkdown(fenced(FLOW))
-    expect(before).toContain('<pre><code class="language-mermaid">')
+    expect(before).toContain('<code class="language-mermaid">')
     expect(before).not.toContain('<img')
 
     await drawDiagram(FLOW)
@@ -375,7 +413,7 @@ describe('a diagram in a message', () => {
 
     const html = renderMarkdown(`\`\`\`mermaid\n${open}`)
 
-    expect(html).toContain('<pre><code class="language-mermaid">')
+    expect(html).toContain('<code class="language-mermaid">')
     expect(html).not.toContain('<img')
   })
 
@@ -384,14 +422,12 @@ describe('a diagram in a message', () => {
 
     const html = renderMarkdown('```mermaid\nnot a diagram\n```')
 
-    expect(html).toBe(
-      `<pre><code class="language-mermaid">not a diagram\n</code>${COPY_BUTTON}</pre>\n`
-    )
+    expect(html).toBe(block('not a diagram', 'mermaid'))
   })
 
   it('leaves every other code block a code block', () => {
     expect(renderMarkdown('```js\nflowchart LR\n```')).toBe(
-      `<pre><code class="language-js">flowchart LR\n</code>${COPY_BUTTON}</pre>\n`
+      block('flowchart LR', 'js', 'JavaScript')
     )
   })
 })

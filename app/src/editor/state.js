@@ -48,6 +48,7 @@ import { commentDraftPlugin } from './commentDraft.js'
 import { figuresPlugin } from './pictures.js'
 import { streamingPlugin } from './streaming.js'
 import { diagramsPlugin, isDiagramNode } from './diagrams.js'
+import { clearEmptyCode, codeBlockRule, codeBlocksPlugin, leaveCode } from './codeBlocks.js'
 import { formulaRules, formulasPlugin, insertFormula } from './formulas.js'
 import { toggleList, toggleQuote } from './format.js'
 import { diffSequences } from '@/utils/diff.js'
@@ -92,7 +93,9 @@ const insertHardBreak = (state, dispatch) => {
  * header row, moves down one, or tries the list split, and falls through to a
  * paragraph split; Backspace undoes a typed shortcut before it deletes.
  * Shift-Enter leaves a table where it would break a line, since a cell has
- * only the one.
+ * only the one. Backspace and Delete make a line of an empty code block, and
+ * an arrow key leaves one that has no text beside it (see
+ * `editor/codeBlocks`).
  *
  * @type {Record<string, Command>}
  */
@@ -100,7 +103,14 @@ export const keys = {
   'Mod-z': undo,
   'Shift-Mod-z': redo,
   'Mod-y': redo,
-  Backspace: undoInputRule,
+  Backspace: chainCommands(undoInputRule, clearEmptyCode),
+  'Mod-Backspace': clearEmptyCode,
+  Delete: clearEmptyCode,
+  'Mod-Delete': clearEmptyCode,
+  ArrowUp: leaveCode('up'),
+  ArrowDown: leaveCode('down'),
+  ArrowLeft: leaveCode('left'),
+  ArrowRight: leaveCode('right'),
 
   'Mod-b': toggleMark(strong),
   'Mod-i': toggleMark(em),
@@ -209,7 +219,7 @@ export const rules = [
     (match, node) => node.childCount + node.attrs.order === Number(match[1])
   ),
   wrappingInputRule(/^\s*([-+*])\s$/, bullet_list),
-  textblockTypeInputRule(/^```$/, code_block),
+  codeBlockRule,
   horizontalRuleRule,
   markInputRule(/(?:^|\s)(\*\*(?!\s+\*\*)([^*]+)\*\*(?!\s+\*\*))$/, strong),
   markInputRule(/(?:^|\s)(__(?!\s+__)([^_]+)__(?!\s+__))$/, strong),
@@ -230,6 +240,7 @@ export function plugins() {
   return [
     formulasPlugin(),
     diagramsPlugin(),
+    codeBlocksPlugin(),
     inputRules({ rules }),
     cellPaste(),
     keymap(wholeTableKeys),

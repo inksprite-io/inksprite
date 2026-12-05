@@ -202,31 +202,12 @@ describe('a diagram in the editor', () => {
     )
   })
 
-  it('draws a code block of another language as a code block, its Copy button after its text', () => {
+  it('draws a code block of another language as a code block', () => {
     const editorView = viewOf('```js\nconst a = 1\n```')
     expect(editorView.dom.querySelector('.diagram-block')).toBeNull()
     const pre = /** @type {HTMLElement} */ (editorView.dom.querySelector('pre[data-params="js"]'))
-    expect([...pre.children].map(child => child.tagName)).toEqual(['CODE', 'BUTTON'])
-    expect(pre.textContent).toBe('const a = 1')
+    expect(pre.querySelector(':scope > code')?.textContent).toBe('const a = 1')
     expect(draws).not.toHaveBeenCalled()
-  })
-
-  it('keeps a code block’s Copy button out of its text', () => {
-    const editorView = viewOf('```js\nconst a = 1\n```\n\nAfter.')
-    const button = /** @type {HTMLButtonElement} */ (
-      editorView.dom.querySelector('pre > button.code-copy')
-    )
-    const before = editorView.state.selection
-
-    // No caret goes into it, and Tab passes it by.
-    expect([button.contentEditable, button.tabIndex]).toEqual(['false', -1])
-
-    // A press on it is the button's alone: the selection and the focus stay.
-    const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
-    button.dispatchEvent(press)
-    expect(press.defaultPrevented).toBe(true)
-    expect(editorView.state.selection.eq(before)).toBe(true)
-    expect(serializeMarkdown(editorView.state.doc)).toBe('```js\nconst a = 1\n```\n\nAfter.')
   })
 
   it('says what is wrong with text that can’t be drawn, and keeps the picture it had', async () => {

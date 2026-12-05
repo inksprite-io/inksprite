@@ -89,9 +89,9 @@ describe('insertCodeBlock', () => {
     expect(caretIn(state)).toBe('code_block')
   })
 
-  it('goes after a code block the caret is in', () => {
+  it('goes after a code block the caret is in, with a line after it to leave it by', () => {
     const state = run(at('```\nlet x\n```', 'let x'), insertCodeBlock)
-    expect(blocks(state)).toEqual(['code_block', 'code_block'])
-    expect(state.selection.$head.parent).toBe(state.doc.lastChild)
+    expect(blocks(state)).toEqual(['code_block', 'code_block', 'paragraph'])
+    expect(state.selection.$head.parent).toBe(state.doc.child(1))
   })
 })

@@ -48,7 +48,7 @@ import { useJobsStore } from './stores/jobsStore.js'
 import { useCardLibraryStore } from './stores/cardLibraryStore.js'
 import { decideExtensions } from './extensions/index.js'
 import { openLinkClicked } from './platform/open.js'
-import { useCodeCopy } from './composables/useCodeCopy.js'
+import { useCodeBlocks } from './composables/useCodeBlocks.js'
 import { onNotice } from './platform/windows.js'
 import { useSyncStore } from './stores/syncStore.js'
 import { useCloudSync } from './composables/useCloudSync.js'
@@ -83,8 +83,8 @@ decideExtensions()
 // the theme chosen.
 useTheme()
 
-// A code block's Copy button copies its code, wherever the block is drawn.
-useCodeCopy()
+// A code block's buttons, Wrap lines and Copy, wherever the block is drawn.
+useCodeBlocks()
 
 // In the desktop app, an update is looked for as it opens, and offered once
 // it is downloaded.

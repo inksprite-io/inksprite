@@ -103,10 +103,11 @@
   --code-text: var(--p-surface-200);
 }
 
-/* A code block. Its text scrolls inside it, and the block itself does not, so
-   that its Copy button stays in its corner. */
+/* A code block: its bar, then its text. Its lines wrap, as ProseMirror's own
+   style has them; with Wrap lines off they are kept as written, for what is
+   drawn in characters, and the text scrolls sideways inside the block, under
+   a bar that stays where it is. */
 .prose pre {
-  position: relative;
   padding: 0;
   color: var(--code-text);
   background-color: var(--code-ground);
@@ -114,8 +115,18 @@
 
 .prose pre > code {
   display: block;
+  padding: 0.85em 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.prose pre.code-nowrap > code {
   overflow-x: auto;
-  padding: 0.85em 1.15em;
+  white-space: pre;
+}
+
+.prose pre > .code-bar + code {
+  padding-top: 0.25rem;
 }
 
 /* Code in a sentence: on code's ground, in the weight of the words around
@@ -127,41 +138,93 @@
   background-color: var(--code-ground);
 }
 
-/* A code block's Copy button (see utils/codeCopy), in its corner: there while
-   the pointer is over the block, and always where nothing hovers. On the
-   block's own ground, so a line that runs under it is covered. */
-.code-copy {
+/* A code block's bar (see utils/codeBlocks): its language on the left, in
+   line with its text, and its buttons on the right. In the app's own type,
+   small and quiet, and no part of what is selected with the text. */
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.125rem;
+  padding: 0.25rem 0.375rem 0 1rem;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--code-text) 60%, var(--code-ground));
+  user-select: none;
+}
+
+/* The language of a block the app rendered, which is nothing to change. */
+.code-bar[data-language]::before {
+  content: attr(data-language);
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The language of a block in the editor, a menu: its name and a chevron,
+   which the menu itself is laid over, unseen. */
+.code-language {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  margin-right: auto;
+  padding: 0.25rem 0;
+  border-radius: 0.25rem;
+}
+
+.code-language > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.code-language > i {
+  font-size: 0.625rem;
+}
+
+.code-language > select {
   position: absolute;
-  top: 0.375rem;
-  right: 0.375rem;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.code-language > select:disabled {
+  cursor: default;
+}
+
+.code-language:has(> select:disabled) > i {
+  display: none;
+}
+
+.code-language:has(> select:enabled):hover,
+.code-button:hover {
+  color: var(--code-text);
+}
+
+.code-button {
   display: grid;
+  flex: none;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 9999px;
   font-size: 0.875rem;
-  color: color-mix(in srgb, var(--code-text) 60%, var(--code-ground));
-  background-color: var(--code-ground);
   cursor: pointer;
-  user-select: none;
-  opacity: 0;
-  transition: opacity 0.15s;
 }
 
-pre:hover > .code-copy,
-.code-copy:focus-visible {
-  opacity: 1;
+.code-button:hover {
+  background-color: color-mix(in srgb, var(--code-text) 10%, transparent);
 }
 
-.code-copy:hover {
+/* Wrap lines, while it is on. */
+.code-wrap[aria-pressed='true'] {
   color: var(--code-text);
-  background-color: color-mix(in srgb, var(--code-text) 10%, var(--code-ground));
-}
-
-@media (hover: none) {
-  .code-copy {
-    opacity: 1;
-  }
 }
 
 /* The text the link or comment field is on, while the focus is in the field

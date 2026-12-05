@@ -8,10 +8,13 @@
  * goes after the block the caret is in, or as far out as it can go from
  * there: after a table, not in its cell. The caret goes where the writing
  * goes on: a table's first cell, a code block, or a paragraph after a rule.
+ * A code block, which keeps every key typed in it, gets a line to leave it by
+ * where there is none (see `editor/codeBlocks`).
  */
 
 import { Fragment } from 'prosemirror-model'
 import { TextSelection } from 'prosemirror-state'
+import { withLinesBeside } from './codeBlocks.js'
 import { schema } from './schema.js'
 
 /**
@@ -53,14 +56,17 @@ export function placeFor(state, blocks) {
  *
  * @param {Fragment} blocks
  * @param {number} caret - From the start of the first block
+ * @param {(tr: import('prosemirror-state').Transaction, pos: number) => unknown} [then] -
+ *   What else the first block needs, given where it is
  * @returns {Command}
  */
-const insertBlocks = (blocks, caret) => (state, dispatch) => {
+const insertBlocks = (blocks, caret, then) => (state, dispatch) => {
   const place = placeFor(state, blocks)
   if (!place) return false
   if (dispatch) {
     const tr = state.tr.replaceWith(place.from, place.to, blocks)
     tr.setSelection(TextSelection.create(tr.doc, place.from + caret))
+    then?.(tr, place.from)
     dispatch(tr.scrollIntoView())
   }
   return true
@@ -94,9 +100,10 @@ export const insertRule = (state, dispatch) => {
 }
 
 /**
- * An empty code block, with the caret in it.
+ * An empty code block, with the caret in it, and a line to leave it by where
+ * there is none.
  *
  * @type {Command}
  */
 export const insertCodeBlock = (state, dispatch) =>
-  insertBlocks(Fragment.from(code_block.create()), 1)(state, dispatch)
+  insertBlocks(Fragment.from(code_block.create()), 1, withLinesBeside)(state, dispatch)

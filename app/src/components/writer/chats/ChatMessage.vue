@@ -1363,18 +1363,6 @@ const formattedThinkingTime = computed(() => {
   margin-bottom: 0;
 }
 
-/* Enable line wrapping in code blocks */
-.prose :deep(pre) {
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-}
-
-.prose :deep(pre code) {
-  white-space: pre-wrap;
-  word-wrap: break-word;
-}
-
 @keyframes td {
   0%,
   60%,

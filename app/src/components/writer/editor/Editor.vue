@@ -1721,14 +1721,6 @@ onBeforeUnmount(() => {
 .ProseMirror .figure {
   text-align: center;
 }
-/* A code block keeps its lines as written and scrolls sideways past the
-   column, where ProseMirror's own style would wrap them: wrapped, code is
-   hard to read and anything drawn in characters falls apart. Said of the
-   `div` so that it outweighs that style, whichever comes first. */
-div.ProseMirror pre {
-  overflow-x: auto;
-  white-space: pre;
-}
 /* A diagram (see editor/diagrams): its picture, in the middle of the column
    and no wider than it. Its text is out of sight until it is open, or while
    there is nothing drawn of it, or Mermaid can't read it, when what is wrong

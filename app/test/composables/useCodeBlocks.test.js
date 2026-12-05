@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
-import { useCodeCopy } from '@/composables/useCodeCopy.js'
-import { COPY_BUTTON } from '@/utils/codeCopy.js'
+import { useCodeBlocks } from '@/composables/useCodeBlocks.js'
+import { CODE_BUTTONS } from '@/utils/codeBlocks.js'
 
 const { toast } = vi.hoisted(() => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 vi.mock('@/composables/useToast.js', () => ({ useToast: () => toast }))
@@ -10,7 +10,7 @@ vi.mock('@/composables/useToast.js', () => ({ useToast: () => toast }))
 /** The app, as far as this goes: something mounted that uses it. */
 const App = defineComponent({
   setup() {
-    useCodeCopy()
+    useCodeBlocks()
     return () => h('div')
   },
 })
@@ -18,13 +18,16 @@ const App = defineComponent({
 /** A block somewhere in the page, as a chat or the editor draws one. */
 const blockOf = text => {
   const pre = document.createElement('pre')
+  pre.innerHTML = `<div class="code-bar">${CODE_BUTTONS}</div>`
   pre.appendChild(document.createElement('code')).textContent = text
-  pre.insertAdjacentHTML('beforeend', COPY_BUTTON)
   document.body.append(pre)
-  return /** @type {HTMLButtonElement} */ (pre.querySelector('button'))
+  return pre
 }
 
-describe('useCodeCopy', () => {
+const wrapOf = pre => /** @type {HTMLButtonElement} */ (pre.querySelector('.code-wrap'))
+const copyOf = pre => /** @type {HTMLButtonElement} */ (pre.querySelector('.code-copy'))
+
+describe('useCodeBlocks', () => {
   const writeText = vi.fn()
   /** @type {import('@vue/test-utils').VueWrapper|null} */
   let app = null
@@ -42,49 +45,68 @@ describe('useCodeCopy', () => {
     vi.restoreAllMocks()
   })
 
-  it('copies a block’s code when its button is pressed, and says so on the button alone', async () => {
-    const button = blockOf('const a = 1\n')
+  it('copies a block’s code when its Copy is pressed, and says so on the button alone', async () => {
+    const pre = blockOf('const a = 1\n')
 
-    button.click()
+    copyOf(pre).click()
     await flushPromises()
 
     expect(writeText).toHaveBeenCalledWith('const a = 1')
-    expect(button.getAttribute('aria-label')).toBe('Copied')
+    expect(copyOf(pre).getAttribute('aria-label')).toBe('Copied')
+    expect(pre.classList.contains('code-nowrap')).toBe(false)
     expect(toast.success).not.toHaveBeenCalled()
     expect(toast.error).not.toHaveBeenCalled()
   })
 
-  it('copies nothing for a click anywhere else', async () => {
-    const code = /** @type {HTMLElement} */ (blockOf('const a = 1').previousElementSibling)
+  it('keeps a block’s lines as written when its Wrap lines is pressed, and copies nothing', async () => {
+    const pre = blockOf('const a = 1')
+
+    wrapOf(pre).click()
+    await flushPromises()
+
+    expect(pre.classList.contains('code-nowrap')).toBe(true)
+    expect(wrapOf(pre).getAttribute('aria-pressed')).toBe('false')
+    expect(writeText).not.toHaveBeenCalled()
+
+    wrapOf(pre).click()
+    expect(pre.classList.contains('code-nowrap')).toBe(false)
+  })
+
+  it('does nothing for a click anywhere else', async () => {
+    const pre = blockOf('const a = 1')
+    const code = /** @type {HTMLElement} */ (pre.querySelector('code'))
 
     code.click()
     document.body.click()
     await flushPromises()
 
     expect(writeText).not.toHaveBeenCalled()
+    expect(pre.classList.contains('code-nowrap')).toBe(false)
   })
 
   it('says a copy couldn’t be made, and leaves the button as it was', async () => {
     writeText.mockRejectedValue(new Error('NotAllowedError'))
-    const button = blockOf('const a = 1')
+    const pre = blockOf('const a = 1')
 
-    button.click()
+    copyOf(pre).click()
     await flushPromises()
 
     expect(toast.error).toHaveBeenCalledWith(
       'Could not copy the code. The browser did not allow it here.'
     )
-    expect(button.getAttribute('aria-label')).toBe('Copy')
+    expect(copyOf(pre).getAttribute('aria-label')).toBe('Copy')
   })
 
   it('stops answering once what uses it is gone', async () => {
-    const button = blockOf('const a = 1')
+    const pre = blockOf('const a = 1')
     app?.unmount()
     app = null
 
-    button.click()
+    copyOf(pre).click()
+    wrapOf(pre).click()
     await flushPromises()
 
     expect(writeText).not.toHaveBeenCalled()
+    expect(pre.classList.contains('code-nowrap')).toBe(false)
   })
 })
