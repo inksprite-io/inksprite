@@ -52,22 +52,27 @@
 }
 
 .prose h2 {
-  font-size: 1.3em;
+  font-size: 1.4em;
 }
 
 .prose h3 {
   font-size: 1.125em;
 }
 
-/* The fifth and sixth headings, which the plugin leaves as text: smaller than
-   the text they head, and the sixth in the text's own colour. */
+.prose h4 {
+  font-size: 1.1em;
+}
+
+/* The fifth and sixth headings, which the plugin leaves as text: the size of
+   the text they head, and the sixth in the text's own colour, in italics. */
 .prose :is(h5, h6) {
-  font-size: 0.875em;
+  font-size: 1em;
   color: var(--tw-prose-headings);
 }
 
 .prose h6 {
   color: var(--tw-prose-body);
+  font-style: italic;
 }
 
 /* Their room is the fourth heading's. In the components layer, so that the
@@ -94,7 +99,7 @@
 }
 
 .dark {
-  --code-ground: var(--p-surface-800);
+  --code-ground: var(--p-surface-700);
   --code-text: var(--p-surface-200);
 }
 
