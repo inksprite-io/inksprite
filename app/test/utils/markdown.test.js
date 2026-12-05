@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, vi } from 'vitest'
 import { fenceShut, renderMarkdown, stripMarkdown } from '../../src/utils/markdown'
 import { loadMath } from '../../src/utils/math'
 import { drawDiagram } from '../../src/utils/diagrams'
+import { COPY_BUTTON } from '../../src/utils/codeCopy'
 
 // Mermaid needs a browser's layout to draw: here it draws a box for anything
 // that names a kind of diagram, and reads nothing else.
@@ -52,8 +53,18 @@ describe('renderMarkdown', () => {
       // Already escaped by marked, and the one place raw-looking text is meant
       // to survive intact.
       expect(renderMarkdown('```\n<oracle>x</oracle>\n```')).toBe(
-        '<pre><code>&lt;oracle&gt;x&lt;/oracle&gt;\n</code></pre>\n'
+        `<pre><code>&lt;oracle&gt;x&lt;/oracle&gt;\n</code>${COPY_BUTTON}</pre>\n`
       )
+    })
+
+    it('gives a fenced block a Copy button that adds nothing to what it reads as', () => {
+      const template = document.createElement('template')
+      template.innerHTML = renderMarkdown('```js\nconst a = 1\n```')
+      const pre = template.content.querySelector('pre')
+
+      expect([...pre.children].map(child => child.tagName)).toEqual(['CODE', 'BUTTON'])
+      expect(pre.querySelector('button').getAttribute('aria-label')).toBe('Copy')
+      expect(pre.textContent).toBe('const a = 1\n')
     })
 
     it('has nothing to say about nothing', () => {
@@ -299,7 +310,9 @@ describe('renderMarkdown', () => {
 
     it('leaves code as code', () => {
       expect(renderMarkdown('Type `$x$` here.')).toBe('<p>Type <code>$x$</code> here.</p>\n')
-      expect(renderMarkdown('```\n$$x$$\n```')).toBe('<pre><code>$$x$$\n</code></pre>\n')
+      expect(renderMarkdown('```\n$$x$$\n```')).toBe(
+        `<pre><code>$$x$$\n</code>${COPY_BUTTON}</pre>\n`
+      )
     })
 
     it('shows TeX it cannot read as it was written', () => {
@@ -371,12 +384,14 @@ describe('a diagram in a message', () => {
 
     const html = renderMarkdown('```mermaid\nnot a diagram\n```')
 
-    expect(html).toBe('<pre><code class="language-mermaid">not a diagram\n</code></pre>\n')
+    expect(html).toBe(
+      `<pre><code class="language-mermaid">not a diagram\n</code>${COPY_BUTTON}</pre>\n`
+    )
   })
 
-  it('leaves every other code block alone', () => {
+  it('leaves every other code block a code block', () => {
     expect(renderMarkdown('```js\nflowchart LR\n```')).toBe(
-      '<pre><code class="language-js">flowchart LR\n</code></pre>\n'
+      `<pre><code class="language-js">flowchart LR\n</code>${COPY_BUTTON}</pre>\n`
     )
   })
 })

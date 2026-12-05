@@ -29,7 +29,9 @@
  * A fenced block whose language is `mermaid` is a diagram, drawn by
  * `utils/diagrams.js` once its fence is shut: one still being written has no
  * end to draw to. Until it is drawn, and where Mermaid can't read it, it
- * stays the code block it was written as.
+ * stays the code block it was written as. A code block carries a Copy button
+ * (`utils/codeCopy.js`), the one element here that markdown didn't ask for:
+ * the same every time, with nothing of the text in it.
  *
  * Math is TeX, as models write it: `$$…$$` or `\[…\]` for a formula set on
  * its own, `$…$` or `\(…\)` for one in a sentence, found as a document finds
@@ -37,8 +39,9 @@
  * nothing to show, it stays as it was written.
  */
 
-import { Marked } from 'marked'
+import { Marked, Renderer } from 'marked'
 import he from 'he'
+import { COPY_BUTTON } from './codeCopy.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
@@ -141,6 +144,9 @@ export function fenceShut(raw) {
   return last.length >= fence.length && [...last].every(char => char === fence[0])
 }
 
+/** marked's own renderer, for what is written out as marked writes it. */
+const plain = new Renderer()
+
 /**
  * The one reader everything goes through.
  *
@@ -174,10 +180,13 @@ const reader = new Marked({
 
     // A diagram, once it is all there and has been drawn. Nothing of its
     // text goes into the page: only the picture's address and its size.
+    // Any other block is marked's own, with a Copy button after its text.
     code(token) {
-      if (!isDiagram(token.lang) || !fenceShut(token.raw)) return false
-      const drawn = diagramOf(token.text)
-      return drawn?.drawing ? `<p>${diagramHtml(drawn.drawing)}</p>\n` : false
+      if (isDiagram(token.lang) && fenceShut(token.raw)) {
+        const drawn = diagramOf(token.text)
+        if (drawn?.drawing) return `<p>${diagramHtml(drawn.drawing)}</p>\n`
+      }
+      return plain.code(token).replace('</code></pre>', `</code>${COPY_BUTTON}</pre>`)
     },
 
     link(token) {

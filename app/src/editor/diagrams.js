@@ -33,6 +33,7 @@ import { NodeSelection, Plugin, PluginKey, Selection, TextSelection } from 'pros
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { Fragment } from 'prosemirror-model'
 import { watch } from 'vue'
+import { copyButton } from '@/utils/codeCopy.js'
 import { darkTheme, diagramsBack, drawDiagram, isDiagram } from '@/utils/diagrams.js'
 import { placeFor } from './insert.js'
 import { schema } from './schema.js'
@@ -184,14 +185,22 @@ export const deleteDiagram = (state, dispatch) => {
 }
 
 /**
- * A code block that is no diagram, drawn as the schema draws one. Every code
- * block's view is asked for here, since a view is chosen by a node's type.
+ * A code block that is no diagram, drawn as the schema draws one, with a Copy
+ * button after its text (`utils/codeCopy.js`). Every code block's view is
+ * asked for here, since a view is chosen by a node's type.
+ *
+ * The button is no part of the text: the caret can't go into it, Tab passes
+ * it by, and pressing it leaves the selection and the focus where they were.
  */
 class CodeView {
   /** @param {ProseNode} node */
   constructor(node) {
     this.dom = document.createElement('pre')
     this.contentDOM = this.dom.appendChild(document.createElement('code'))
+    this.copy = this.dom.appendChild(copyButton())
+    this.copy.contentEditable = 'false'
+    this.copy.tabIndex = -1
+    this.copy.addEventListener('mousedown', event => event.preventDefault())
     this.label(node)
   }
 
@@ -207,6 +216,21 @@ class CodeView {
     if (node.type !== code_block || isDiagram(node.attrs.params)) return false
     this.label(node)
     return true
+  }
+
+  /** @param {Event} event */
+  stopEvent(event) {
+    return event.target instanceof Node && this.copy.contains(event.target)
+  }
+
+  /**
+   * The button's tick is the button's own, and nothing the text is read
+   * from again.
+   *
+   * @param {import('prosemirror-view').ViewMutationRecord} mutation
+   */
+  ignoreMutation(mutation) {
+    return this.copy.contains(mutation.target)
   }
 }
 
