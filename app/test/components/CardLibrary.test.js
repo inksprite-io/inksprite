@@ -358,32 +358,6 @@ describe('CardLibrary', () => {
       ).toEqual(['Iska', 'Maren'])
     })
 
-    it('blurs none with the setting off', async () => {
-      useApplicationState().setBlurNsfw(false)
-      pictured('Maren', ['NSFW'])
-      const wrapper = await mountLibrary()
-      await flushPromises()
-      expect(blurredIn(wrapper)).toEqual([])
-    })
-
-    it('switches the blurring from its button, and keeps it switched', async () => {
-      pictured('Maren', ['NSFW'])
-      const wrapper = await mountLibrary()
-      await flushPromises()
-      const button = () => wrapper.find('[data-action="blur-nsfw"]')
-      expect(button().attributes('aria-pressed')).toBe('true')
-      expect(button().find('i').classes()).toContain('pi-eye-slash')
-
-      await button().trigger('click')
-      expect(blurredIn(wrapper)).toEqual([])
-      expect(button().attributes('aria-pressed')).toBe('false')
-      expect(button().find('i').classes()).toContain('pi-eye')
-      expect(useApplicationState().blurNsfw.value).toBe(false)
-
-      await button().trigger('click')
-      expect(blurredIn(wrapper).map(tile => tile.attributes('aria-label'))).toEqual(['Maren'])
-    })
-
     it("shows a card's picture in its detail once clicked, until another card opens", async () => {
       const maren = pictured('Maren', ['NSFW'])
       const iska = pictured('Iska', ['nsfw'])

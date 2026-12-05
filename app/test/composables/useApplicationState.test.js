@@ -453,7 +453,6 @@ describe('useApplicationState', () => {
         askBeforeExploring: true,
         toolsOff: [],
         nsfwProfiles: true,
-        blurNsfw: true,
         roleplay: true,
         python: true,
         terminal: false,

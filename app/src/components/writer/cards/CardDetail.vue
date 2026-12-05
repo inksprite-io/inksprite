@@ -146,7 +146,6 @@ import SplitButton from 'primevue/splitbutton'
 import HeaderButton from '../layout/HeaderButton.vue'
 import { readCard } from '@/cards/card.js'
 import { isNsfw, plainText, tagLabel } from '@/cards/library.js'
-import { useApplicationState } from '@/composables/useApplicationState'
 import { useCardLibraryStore } from '@/stores/cardLibraryStore.js'
 
 /**
@@ -162,12 +161,14 @@ import { useCardLibraryStore } from '@/stores/cardLibraryStore.js'
  *   What can be done with it, the one it is usually opened for first
  * @property {Array<{storyId: string, name: string}>} [places] - The projects it is in
  * @property {boolean} [busy] - It is being written into a project
+ * @property {boolean} [blurNsfw] - The library blurs the pictures of NSFW cards
  */
 const props = defineProps({
   card: { type: Object, required: true },
   actions: { type: Array, default: () => [] },
   places: { type: Array, default: () => [] },
   busy: { type: Boolean, default: false },
+  blurNsfw: { type: Boolean, default: true },
 })
 
 defineEmits(['back', 'open-project', 'download', 'remove', 'tag'])
@@ -187,12 +188,10 @@ const read = ref(null)
 const notes = ref('')
 const imageUrl = ref('')
 
-const { blurNsfw } = useApplicationState()
-
 /** Shown for this card, though it is one whose picture is blurred. */
 const revealed = ref(false)
 
-const blurred = computed(() => blurNsfw.value && isNsfw(props.card) && !revealed.value)
+const blurred = computed(() => props.blurNsfw && isNsfw(props.card) && !revealed.value)
 
 const byline = computed(() => {
   const bits = []

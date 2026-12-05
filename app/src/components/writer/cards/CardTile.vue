@@ -53,7 +53,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useLongPress } from '@/composables/useLongPress.js'
-import { useApplicationState } from '@/composables/useApplicationState'
 import { useCardLibraryStore } from '@/stores/cardLibraryStore.js'
 import { isNsfw } from '@/cards/library.js'
 
@@ -62,16 +61,18 @@ import { isNsfw } from '@/cards/library.js'
  * and the name it is known by. Hovering shows what its creator wrote about
  * it, or the start of its description. A right-click, a finger held on it, or
  * the menu key asks for its menu, which the grid holds one of for them all.
- * A card tagged NSFW or NSFL has its picture blurred, unless the writer has
- * switched that off.
+ * A card tagged NSFW or NSFL has its picture blurred while the library
+ * blurs them.
  *
  * @typedef {Object} Props
  * @property {import('@/types/models.js').LibraryCard} card
  * @property {boolean} [menuOpen] - Its menu is showing, which its notes would sit under
+ * @property {boolean} [blurNsfw] - The library blurs the pictures of NSFW cards
  */
 const props = defineProps({
   card: { type: Object, required: true },
   menuOpen: { type: Boolean, default: false },
+  blurNsfw: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['open', 'menu'])
@@ -104,9 +105,7 @@ const onKeydown = event => {
 }
 
 const library = useCardLibraryStore()
-const { blurNsfw } = useApplicationState()
-
-const blurred = computed(() => blurNsfw.value && isNsfw(props.card))
+const blurred = computed(() => props.blurNsfw && isNsfw(props.card))
 
 /** The thumbnail, as a URL the page can show. */
 const url = ref('')

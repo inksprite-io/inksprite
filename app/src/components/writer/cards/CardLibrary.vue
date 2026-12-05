@@ -13,6 +13,7 @@
       :actions="actionsFor(selected)"
       :places="placesOf(selected)"
       :busy="busy"
+      :blur-nsfw="blurNsfw"
       @back="selectedId = null"
       @open-project="$emit('open-project', $event)"
       @download="download"
@@ -86,13 +87,14 @@
           data-card-order
         />
         <!-- Whether cards tagged NSFW or NSFL show their pictures: the eye shut
-             while they are blurred. Kept in the settings, for next time. -->
+             while they are blurred, as they are again each time the library
+             opens. -->
         <HeaderButton
-          :icon="appState.blurNsfw.value ? 'pi pi-eye-slash' : 'pi pi-eye'"
+          :icon="blurNsfw ? 'pi pi-eye-slash' : 'pi pi-eye'"
           label="Blur NSFW pictures"
-          :aria-pressed="appState.blurNsfw.value"
+          :aria-pressed="blurNsfw"
           data-action="blur-nsfw"
-          @click="appState.setBlurNsfw(!appState.blurNsfw.value)"
+          @click="blurNsfw = !blurNsfw"
         />
         <HeaderButton
           icon="pi pi-link"
@@ -150,6 +152,7 @@
             :key="card.id"
             :card="card"
             :menu-open="menuCardId === card.id"
+            :blur-nsfw="blurNsfw"
             @open="selectedId = $event"
             @menu="showMenu"
           />
@@ -228,8 +231,9 @@ import { downloadBlob } from '@/files/download.js'
  * The writer's character cards: a grid to browse, a search and the library's
  * tags to narrow it, and a card in full once clicked. Typing the start of a
  * tag in the search offers it as a filter. The order chosen is kept for next
- * time, and so is whether the pictures of NSFW cards are blurred, which a
- * button beside the search switches. Cards come in from the add button, from
+ * time. The pictures of NSFW cards are blurred until a button beside the
+ * search shows them, and blurred again whenever the library is opened: shown
+ * once, they are not shown again unasked. Cards come in from the add button, from
  * a link (a botbooru or Chub page, or the card's own address), or by dropping
  * files or a link on it. A card's menu, on a right-click or a long press,
  * offers what can be done with it, downloads it, or deletes it; its detail
@@ -285,6 +289,8 @@ const order = computed({
   },
   set: value => appState.setState(ORDER_KEY, value),
 })
+/** Whether the pictures of NSFW cards are blurred: on for every opening. */
+const blurNsfw = ref(true)
 /** @type {import('vue').Ref<string[]>} */
 const chosenTags = ref([])
 /** @type {import('vue').Ref<string|null>} */
