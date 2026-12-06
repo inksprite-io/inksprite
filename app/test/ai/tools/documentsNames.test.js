@@ -9,7 +9,7 @@ import {
   executeListDocuments,
   executeReadDocument,
   executeSearchDocuments,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { useChatsStore } from '@/stores/chatsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'

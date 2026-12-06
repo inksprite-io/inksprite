@@ -34,7 +34,7 @@
  * and `changes_since` with the revision it held still shows them.
  */
 
-import { documentForChat, pathInProject } from '@/ai/tools/documents.js'
+import { documentForChat, pathInProject } from '@/ai/tools/documents/index.js'
 import { postsOf, suggestedBy } from '@/ai/tools/commentReads.js'
 import { textHash } from '@/ai/context/reads.js'
 import { peopleOf } from '@/cloud/people.js'

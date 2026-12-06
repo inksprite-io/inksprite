@@ -62,7 +62,7 @@ import {
 } from '@/ai/commands.js'
 import { isAside } from '@/ai/asides.js'
 import { mentionsIn } from '@/ai/context/attachments.js'
-import { attachedDocuments } from '@/ai/tools/documents.js'
+import { attachedDocuments } from '@/ai/tools/documents/index.js'
 import { CommandError, SummaryCutShortError } from '@/utils/errors.js'
 import { groupTurns } from '@/utils/turns.js'
 import { KEPT_OPENING, compactionCover, isCompaction } from '@/ai/compaction.js'

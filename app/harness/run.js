@@ -272,7 +272,7 @@ async function resolvePrompt(ref) {
   if (!ref) {
     return {
       id: null,
-      source: `${CHAT_PROMPT_ID} (src/ai/prompts/chat.md)`,
+      source: `${CHAT_PROMPT_ID} (src/ai/prompts/profiles/default.md)`,
       content: DEFAULT_CHAT_PROMPT,
     }
   }

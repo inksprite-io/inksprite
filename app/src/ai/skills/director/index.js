@@ -21,13 +21,13 @@
  * than letting the role ask when it wanted one. `buildDirectionBlock` is still
  * how a direction is handed over, for the writer's own `/director`.
  *
- * What the Director is lives in its SKILL.md, beside this: its prompt, what the
+ * What the Director is lives in its SKILL.md, in ai/prompts/skills/director/: its prompt, what the
  * model is told about it, the tools it gets, and what the transcript it reads
  * calls the two voices at the table. This module is the part a file cannot
  * say — how it is asked, and what it answers with.
  */
 
-import skillFile from './SKILL.md?raw'
+import skillFile from '../../prompts/skills/director/SKILL.md?raw'
 import { readBuiltInSkill, toolDefinitionFor } from '../format.js'
 
 /** @typedef {import('../../tools/registry.js').ToolDefinition} ToolDefinition */

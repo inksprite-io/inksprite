@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { streamAppends } from '@/ai/tools/streamedAppends.js'
-import { appendTarget } from '@/ai/tools/documents.js'
+import { appendTarget } from '@/ai/tools/documents/index.js'
 import { clearEditor, useEditor } from '@/composables/useEditor.js'
 import { previewsOf } from '@/editor/streaming.js'
 
-vi.mock('@/ai/tools/documents.js', () => ({
+vi.mock('@/ai/tools/documents/index.js', () => ({
   appendTarget: vi.fn(),
   appendedText: text => (typeof text === 'string' ? text : ''),
 }))

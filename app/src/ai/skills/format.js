@@ -19,6 +19,7 @@
  * says what it is.
  */
 
+import { promptText } from '@/ai/prompts/text.js'
 import { dump, load } from 'js-yaml'
 
 /** @typedef {import('../tools/registry.js').ToolDefinition} ToolDefinition */
@@ -379,8 +380,7 @@ export function readBuiltInSkill(text) {
 /**
  * What the model is told about a skill whose answer is the reply.
  */
-export const HANDS_OVER_REPLY =
-  'What it writes is your reply, shown as it is written, and your turn ends there.'
+export const HANDS_OVER_REPLY = promptText('tools/skills/reply')
 
 /**
  * The tool the model calls a skill by.

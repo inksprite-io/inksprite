@@ -12,7 +12,7 @@ import {
   executeUpdateDocument,
   projectOverview,
   readNotes,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { changedSinceRead } from '@/ai/context/reads.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'

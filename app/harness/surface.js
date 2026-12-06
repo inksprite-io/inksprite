@@ -182,7 +182,7 @@ async function report(dir, rules) {
     .filter(file => /^run-\d+\.json$/.test(file))
     .sort((a, b) => Number(a.match(/\d+/)?.[0]) - Number(b.match(/\d+/)?.[0]))
 
-  // A built-in's source reads `builtin_chat (src/ai/prompts/chat.md)`; the
+  // A built-in's source reads `builtin_chat (src/ai/prompts/profiles/default.md)`; the
   // id is the label, and a file's name is its own.
   const label = meta.prompt?.source
     ? basename(meta.prompt.source.split(' ')[0])

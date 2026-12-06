@@ -14,7 +14,7 @@
  * left guessing why a skill they saved does nothing.
  *
  * One that joins the conversation has no runner here: the model loads it with
- * `use_skill` (../tools/useSkill.js), and the writer's command puts it in
+ * `use_skill` (../tools/skills/use_skill.js), and the writer's command puts it in
  * their turn (`savedPrompt` in ../commands.js).
  */
 

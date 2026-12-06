@@ -542,7 +542,7 @@
  * @property {string} [label] - The question, as the model reads it, when there was one. A direction the writer simply gave asked nothing.
  * @property {string} [detail] - The working, for the writer only, when it is something that happened rather than something derivable. What to show is `commandDetail` — the oracle's odds are read back off `param`.
  * @property {string} result - What came back, empty while a consulting command is still asking
- * @property {import('../ai/tools/rpg.js').DiceRoll} [roll] - `/roll` only: the dice behind the total, shown and sent while they still add up to `result`. See `rollOf` in ai/commands.js.
+ * @property {import('../ai/tools/rpg/index.js').DiceRoll} [roll] - `/roll` only: the dice behind the total, shown and sent while they still add up to `result`. See `rollOf` in ai/commands.js.
  * @property {boolean} [pending] - Set while a command that costs a model call is running
  * @property {string} [progress] - While it runs: how far one whose answer does not stream has got, as it said ("3 of 7 requests")
  * @property {string} [reasoning] - What it thought on the way to the answer, for the reader. Streamed in as it arrives.

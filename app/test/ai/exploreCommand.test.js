@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 
 const explore = vi.hoisted(() => ({ exploreFor: vi.fn() }))
-vi.mock('@/ai/tools/explore.js', async importOriginal => ({
+vi.mock('@/ai/tools/documents/explore.js', async importOriginal => ({
   ...(await importOriginal()),
   ...explore,
 }))

@@ -30,8 +30,8 @@ import { BUILT_IN_PROFILES, DEFAULT_PROFILE_ID } from '@/ai/profiles/index.js'
 import { DOCUMENTS_GROUP, SKILLS_GROUP, groupOn } from '@/ai/tools/choice.js'
 import { groupOfTool } from '@/ai/tools/index.js'
 import { serverTool } from '@/mcp/servers.js'
-import { WEB_GROUP } from '@/ai/tools/web.js'
-import { PYTHON_GROUP, pythonOffered } from '@/ai/tools/python.js'
+import { WEB_GROUP } from '@/ai/tools/web/index.js'
+import { PYTHON_GROUP, pythonOffered } from '@/ai/tools/python/run.js'
 import { serverGroup } from '@/mcp/names.js'
 
 /** @typedef {import('@/ai/tools/choice.js').ToolChoice} ToolChoice */

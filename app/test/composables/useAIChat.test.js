@@ -100,7 +100,7 @@ const mockDocuments = vi.hoisted(() => ({
 vi.mock('@/composables/useDocuments.js', () => ({ useDocuments: () => mockDocuments }))
 
 const mockApplyProposal = vi.hoisted(() => vi.fn())
-vi.mock('@/ai/tools/documents.js', async importOriginal => ({
+vi.mock('@/ai/tools/documents/index.js', async importOriginal => ({
   .../** @type {any} */ (await importOriginal()),
   applyProposal: mockApplyProposal,
 }))

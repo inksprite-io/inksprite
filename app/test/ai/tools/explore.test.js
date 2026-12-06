@@ -14,13 +14,13 @@ const documents = vi.hoisted(() => ({
   documentForChat: vi.fn(),
   executeListDocuments: vi.fn(),
 }))
-vi.mock('@/ai/tools/documents.js', async importOriginal => ({
+vi.mock('@/ai/tools/documents/index.js', async importOriginal => ({
   ...(await importOriginal()),
   ...documents,
 }))
 
 const { executeExploreDocuments, exploreFor, exploredText, outline } = await import(
-  '@/ai/tools/explore.js'
+  '@/ai/tools/documents/explore.js'
 )
 
 /** The tree as the tools see it: a path for each id, and a digest where there is one. */

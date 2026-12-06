@@ -43,7 +43,7 @@ vi.mock('@/stores/filesStore', () => ({
 }))
 
 import { EXPORT_MOST, LINK_NOTE, exportFor, plainName } from '@/apps/exports.js'
-import { projectOverview } from '@/ai/tools/documents.js'
+import { projectOverview } from '@/ai/tools/documents/index.js'
 import { STAMP_NOTE } from '@/files/exportStamp.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'

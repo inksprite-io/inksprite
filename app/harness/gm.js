@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url'
 import { resolveEndpoint } from './endpoints.js'
 import { complete } from './wire.js'
 import { executeTool, getToolDefinitionsFor } from '@/ai/tools/index.js'
-import { LIKELIHOOD_TARGETS, executeOracle } from '@/ai/tools/rpg.js'
+import { LIKELIHOOD_TARGETS, executeOracle } from '@/ai/tools/rpg/index.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 

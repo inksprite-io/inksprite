@@ -75,7 +75,7 @@ vi.mock('@/apps/projects.js', () => ({
 }))
 
 import { FILE, IMPORT_NOTE, importFor, receivedFor, titleFor } from '@/apps/imports.js'
-import { executeReadDocument, projectOverview } from '@/ai/tools/documents.js'
+import { executeReadDocument, projectOverview } from '@/ai/tools/documents/index.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'

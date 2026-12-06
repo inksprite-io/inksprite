@@ -245,10 +245,10 @@ import { useWebSearch } from '@/composables/useWebSearch.js'
 import { useReadingConfirm } from '@/composables/useReadingConfirm.js'
 import { OFF_ASK_ALWAYS, WEB_TOOL_LABELS, useToolSettings } from '@/composables/useToolSettings.js'
 import { serviceInUse } from '@/web/config.js'
-import { READ_WEB_PAGE } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE } from '@/ai/tools/web/index.js'
 import { hasPython } from '@/platform/python.js'
 import { hasTerminal } from '@/platform/terminal.js'
-import { PYTHON_GROUP, PYTHON_TIME_LIMITS } from '@/ai/tools/python.js'
+import { PYTHON_GROUP, PYTHON_TIME_LIMITS } from '@/ai/tools/python/run.js'
 
 /**
  * The extensions: parts of the app not every writer wants, each switched on
@@ -261,7 +261,7 @@ import { PYTHON_GROUP, PYTHON_TIME_LIMITS } from '@/ai/tools/python.js'
  * Settings › Connections, which lists them only while it is on. See `web/`.
  *
  * Python is the model running code, in the desktop app only, in the chats
- * that have it on among their tools. See `ai/tools/python.js`.
+ * that have it on among their tools. See `ai/tools/python/run.js`.
  *
  * Terminal is a shell of the writer's own in a tab of the chat panel, in the
  * desktop app only. Off, no new one is offered, and one open runs on until

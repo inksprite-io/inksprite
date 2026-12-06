@@ -17,7 +17,7 @@
  *   that fell out of the window would stop being followed — and carries the
  *   loads a summary stood in for to just under it (ai/context/build.js);
  * - `use_skill`, which says a skill is already loaded rather than sending its
- *   text again (ai/tools/useSkill.js);
+ *   text again (ai/tools/skills/use_skill.js);
  * - the chat's settings, which list what is loaded and let the writer drop it.
  *
  * Dropping a skill means it is not kept past a summary, and nothing else. Its

@@ -27,7 +27,7 @@ import {
   PROPOSED_NOTE,
   appendTarget,
   appendedText,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { useChatsStore } from '@/stores/chatsStore'
 import { useMessagesStore } from '@/stores/messagesStore'

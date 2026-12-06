@@ -1,0 +1,1 @@
+Create an empty folder to hold documents. Only when the project has nowhere sensible to put something — the folders the project has are usually the right ones, and a folder holding one note is worse than the note sitting where it belongs.

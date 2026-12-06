@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { diceToolDefinition, executeDiceTool } from '@/ai/tools/dice.js'
+import { diceToolDefinition, executeDiceTool } from '@/ai/tools/rpg/roll.js'
 
 describe('dice tool', () => {
   describe('diceToolDefinition', () => {

@@ -21,7 +21,7 @@ import { computed, reactive, toValue } from 'vue'
 import { needsApproval } from '@/mcp/servers.js'
 import { readingAllowed, savesWithoutAsking } from '@/web/config.js'
 import { addressFetched, addressKey, isLocalAddress, readingAsks, siteOf } from '@/web/addresses.js'
-import { READ_WEB_PAGE, SAVE_WEB_PAGE } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE, SAVE_WEB_PAGE } from '@/ai/tools/web/index.js'
 
 /**
  * `always` is the tool from now on; `always-server` is everything the server

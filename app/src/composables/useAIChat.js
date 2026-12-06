@@ -27,6 +27,7 @@
  * @typedef {import('../types/models.js').TurnUsage} TurnUsage
  */
 
+import { filled, partsOf, promptText } from '@/ai/prompts/text.js'
 import { computed, effectScope, ref, watch } from 'vue'
 import { useAIConfig } from './useAIConfig.js'
 import { describeFailure, useConnections } from './useConnections.js'
@@ -55,7 +56,7 @@ import {
   handsOverReply,
   drawsByChance,
 } from '@/ai/tools/index.js'
-import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web/index.js'
 import { inTurn, roomFor } from '@/ai/gate.js'
 import { traitsOf } from '@/ai/models.js'
 import { askApproval, asksFirst, denyWaiting, siteAsking } from './useToolApprovals.js'
@@ -68,17 +69,18 @@ import { SKILL_MAX_ROUNDS } from '@/ai/skills/index.js'
 import { USE_SKILL, loadedSkills } from '@/ai/skills/loads.js'
 import { DEFAULT_TRANSCRIPT_ROLES } from '@/ai/context/build.js'
 import { isAside, withoutAsides } from '@/ai/asides.js'
-import { readNotes, applyProposal } from '@/ai/tools/documents.js'
+import { readNotes, applyProposal } from '@/ai/tools/documents/index.js'
 import { streamAppends } from '@/ai/tools/streamedAppends.js'
 import { useDocuments } from './useDocuments.js'
 import { keepDecisions } from '@/utils/edits.js'
 import { refusedAnswer, splitOffered, trimRound, unofferedAnswer } from '@/ai/rounds.js'
 
-const TITLE_SYSTEM_PROMPT =
-  'You are a helpful assistant that creates short, descriptive titles for chat conversations.'
+/** What a chat's title is asked for with: `ai/prompts/jobs/title.md`. */
+const TITLE = partsOf(promptText('jobs/title'))
 
+/** @param {string} userMessage */
 const titleUserPrompt = userMessage =>
-  `Summarize the first message of this chat into a short title. It should be only a few words. Only return the title, with no explanation or context: ${userMessage}`
+  filled(/** @type {string} */ (TITLE.parts.get('request')), { message: userMessage })
 
 /**
  * Drop inline reasoning. Backends that stream reasoning in the content channel
@@ -2295,7 +2297,7 @@ function createAIChat(storyId, chatId) {
     try {
       /** @type {Array<{role: 'system'|'user'|'assistant', content: string}>} */
       const messages = [
-        { role: 'system', content: TITLE_SYSTEM_PROMPT },
+        { role: 'system', content: TITLE.body },
         { role: 'user', content: titleUserPrompt(userMessage) },
       ]
 

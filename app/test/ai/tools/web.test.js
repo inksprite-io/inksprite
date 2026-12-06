@@ -7,7 +7,9 @@ vi.mock('@/mcp/client.js', async importOriginal => ({
   callServerTool,
 }))
 
-const { executeReadWebPage, executeWebSearch, webSearchOffered } = await import('@/ai/tools/web.js')
+const { executeReadWebPage, executeWebSearch, webSearchOffered } = await import(
+  '@/ai/tools/web/index.js'
+)
 const { useApplicationState } = await import('@/composables/useApplicationState')
 const { setWebSearch } = await import('@/web/config.js')
 const { forgetPages } = await import('@/web/pages.js')

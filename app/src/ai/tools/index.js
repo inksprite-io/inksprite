@@ -40,7 +40,7 @@
  *
  * A skill that joins the conversation rather than running on its own is not a
  * tool of its own. The model loads every one of those through `use_skill`
- * (./useSkill.js), which is in the skills group too, so the group's switch
+ * (./skills/use_skill.js), which is in the skills group too, so the group's switch
  * covers it; each skill it offers keeps a switch of its own, by its name, as
  * if it were a tool.
  *
@@ -61,18 +61,18 @@
  *
  * ## Explore
  *
- * `explore_documents` (./explore.js) is a document tool, in the documents
+ * `explore_documents` (./documents/explore.js) is a document tool, in the documents
  * group. It is the one that runs a
  * job, and the turn waits on it; see jobs/explore.js.
  *
  * ## The web
  *
- * `web_search` and `read_web_page` (./web.js) are a group of their own,
+ * `web_search` and `read_web_page` (./web/) are a group of their own,
  * offered while a service is set up to search. See ../../web/config.js.
  *
  * ## Python
  *
- * `run_python` (./python.js) runs the model's code, or a script kept in the
+ * `run_python` (./python/run.js) runs the model's code, or a script kept in the
  * project, in the desktop app, in a session for each chat, with the project
  * read-only at `/project`. A group of its own, offered while the Python
  * extension is on.
@@ -87,8 +87,8 @@
  */
 
 import { toolRegistry } from './registry.js'
-import { diceToolDefinition, executeDiceTool } from './dice.js'
-import { generateNamesDefinition, executeGenerateNames } from './names.js'
+import { diceToolDefinition, executeDiceTool } from './rpg/roll.js'
+import { generateNamesDefinition, executeGenerateNames } from './rpg/names.js'
 import {
   readDocumentDefinition,
   executeReadDocument,
@@ -120,7 +120,7 @@ import {
   executeResolveComment,
   appendDocumentDefinition,
   executeAppendDocument,
-} from './documents.js'
+} from './documents/index.js'
 import {
   SKILL_MAX_ROUNDS,
   SKILL_MAX_DEPTH,
@@ -137,14 +137,19 @@ import {
   executeRollTable,
   drawTarotDefinition,
   executeDrawTarot,
-} from './rpg.js'
-import { USE_SKILL, executeUseSkill, loadableSkills, useSkillDefinition } from './useSkill.js'
+} from './rpg/index.js'
+import {
+  USE_SKILL,
+  executeUseSkill,
+  loadableSkills,
+  useSkillDefinition,
+} from './skills/use_skill.js'
 import {
   EXPLORE_DOCUMENTS,
   EXPLORE_TIMEOUT_MS,
   executeExploreDocuments,
   exploreDocumentsDefinition,
-} from './explore.js'
+} from './documents/explore.js'
 import { allServers, getServer, onServersChanged, reachable } from '../../mcp/servers.js'
 import { SKILLS_GROUP } from './choice.js'
 import { offEverywhere } from './everywhere.js'
@@ -163,7 +168,7 @@ import {
   webSearchDefinition,
   webSearchOffered,
   webToolOffered,
-} from './web.js'
+} from './web/index.js'
 import {
   PYTHON_GROUP,
   RUN_PYTHON,
@@ -171,7 +176,7 @@ import {
   pythonCallTimeout,
   pythonOffered,
   runPythonDefinition,
-} from './python.js'
+} from './python/run.js'
 
 /**
  * The group skills are registered in.

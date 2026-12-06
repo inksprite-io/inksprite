@@ -21,7 +21,7 @@
  * with its text readable.
  */
 
-import { newDocumentAt, pathInProject } from '@/ai/tools/documents.js'
+import { newDocumentAt, pathInProject } from '@/ai/tools/documents/index.js'
 import { useCardImport } from '@/composables/useCardImport.js'
 import { UNKNOWN_MIME, hasText, mimeOf, titleOf } from '@/files/inspect.js'
 import { awaitAppImport, takeAppImport } from '@/platform/apps.js'

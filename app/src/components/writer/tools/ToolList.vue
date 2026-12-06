@@ -69,7 +69,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useReadingConfirm } from '@/composables/useReadingConfirm.js'
-import { READ_WEB_PAGE } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE } from '@/ai/tools/web/index.js'
 import Select from 'primevue/select'
 import ToggleSwitch from 'primevue/toggleswitch'
 import ExpandableSection from '@/components/common/ExpandableSection.vue'

@@ -95,7 +95,7 @@ import { offeredToModel, runOnItsOwn, writerCalls } from './runner.js'
  *
  * `builtIn` says whether it ships with the app; one of the writer's has the
  * `id` their library keeps it under, and the `files` that came with it, which
- * a skill the model loads can point it to (see ../tools/useSkill.js).
+ * a skill the model loads can point it to (see ../tools/skills/use_skill.js).
  * `execute` is what the model's call runs,
  * and what it returns is the model's tool result, in whatever shape that skill
  * answers in. `ask` is what the writer's command runs, and what it answers is

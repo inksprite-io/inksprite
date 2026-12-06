@@ -73,7 +73,7 @@ const defaultState = {
     // and chat's tools are given them (composables/useToolChoices.js).
     pythonProfiles: null,
     // How long a run of Python may take, in seconds; 0 for as long as it
-    // takes. See PYTHON_TIME_LIMITS in ai/tools/python.js.
+    // takes. See PYTHON_TIME_LIMITS in ai/tools/python/run.js.
     pythonTimeLimit: 600,
     // The profiles chats start on: new chats in a project that hasn't chosen
     // its own, and chats on a character card. Null for the built-ins, Default

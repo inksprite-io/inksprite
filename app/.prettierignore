@@ -24,3 +24,5 @@ coverage/
 
 # Handlebars templates (not compatible with Prettier)
 *.hbs
+# What a model is sent: kept exactly as written
+src/ai/prompts/**/*.md

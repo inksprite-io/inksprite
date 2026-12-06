@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vite
 import { DOCUMENT_ROWS } from '@/ai/tools/choice.js'
 
 const documents = vi.hoisted(() => ({ documentsForChat: vi.fn(), documentForChat: vi.fn() }))
-vi.mock('@/ai/tools/documents.js', () => documents)
+vi.mock('@/ai/tools/documents/index.js', () => documents)
 const storage = vi.hoisted(() => ({ filePath: vi.fn() }))
 vi.mock('@/storage/index.js', () => ({ storage }))
 const onDemand = vi.hoisted(() => ({ fileElsewhere: vi.fn(), fetchElsewhere: vi.fn() }))
@@ -21,7 +21,7 @@ import {
   projectForPython,
   pythonCallTimeout,
   pythonOffered,
-} from '@/ai/tools/python.js'
+} from '@/ai/tools/python/run.js'
 import { toolRegistry } from '@/ai/tools/registry.js'
 import { useApplicationState } from '@/composables/useApplicationState'
 

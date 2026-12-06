@@ -12,7 +12,7 @@ import {
   executeUpdateDocument,
   settledSuggestions,
   SUGGESTED_NOTE,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import {
   SUGGESTIONS_MOST,
   asName,

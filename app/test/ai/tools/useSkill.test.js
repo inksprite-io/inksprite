@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { setLibrarySkills } from '@/ai/skills/index.js'
-import { executeUseSkill, useSkillDefinition, loadableSkills } from '@/ai/tools/useSkill.js'
+import { executeUseSkill, useSkillDefinition, loadableSkills } from '@/ai/tools/skills/use_skill.js'
 
 const stored = (id, front, body, files = []) => ({
   id,

@@ -20,7 +20,7 @@ vi.mock('@/stores/chatsStore.js', () => ({
 }))
 vi.mock('@/stores/messagesStore.js', () => ({ useMessagesStore: () => ({}) }))
 vi.mock('@/ai/context/build.js', () => ({ buildContext }))
-vi.mock('@/ai/tools/documents.js', () => ({
+vi.mock('@/ai/tools/documents/index.js', () => ({
   projectOverview,
   documentLocator,
   settledSuggestions,

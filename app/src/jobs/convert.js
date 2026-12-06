@@ -16,7 +16,7 @@
  * harness supplies its own.
  */
 
-import convertPrompt from '@/ai/prompts/convert.md?raw'
+import convertPrompt from '@/ai/prompts/jobs/convert.md?raw'
 import { indexOf, markdownSections } from '@/utils/sections.js'
 import {
   ancestorsOf,

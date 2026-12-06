@@ -3,7 +3,7 @@ import { setActivePinia, createPinia } from 'pinia'
 
 vi.mock('@/composables/useChats', () => ({ useChats: vi.fn() }))
 const explore = vi.hoisted(() => ({ exploreFor: vi.fn() }))
-vi.mock('@/ai/tools/explore.js', async importOriginal => ({
+vi.mock('@/ai/tools/documents/explore.js', async importOriginal => ({
   ...(await importOriginal()),
   ...explore,
 }))

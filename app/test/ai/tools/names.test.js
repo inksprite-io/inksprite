@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { generateNamesDefinition, executeGenerateNames } from '@/ai/tools/names.js'
+import { generateNamesDefinition, executeGenerateNames } from '@/ai/tools/rpg/names.js'
 import { FEMALE_FIRST_NAMES, MALE_FIRST_NAMES, SURNAMES } from '@/ai/tools/data/names.js'
 
 describe('generate_names', () => {

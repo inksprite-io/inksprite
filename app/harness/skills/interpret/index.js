@@ -19,7 +19,7 @@
  * it saves: a skill that has to choose to draw can choose not to, and
  * an `interpret` that answered out of its own head would look exactly like one
  * that had drawn. The draw is the point, so it is not the model's to skip.
- * (Importing ../../tools/rpg.js is not the cycle the other skills step around —
+ * (Importing @/ai/tools/rpg/index.js is not the cycle the other skills step around —
  * that one is ../../tools/index.js, which imports this module.)
  *
  * What it is lives in its SKILL.md, beside this; the draw is the part a file
@@ -28,7 +28,7 @@
 
 import skillFile from './SKILL.md?raw'
 import { readBuiltInSkill, toolDefinitionFor } from '@/ai/skills/format.js'
-import { drawCard } from '@/ai/tools/rpg.js'
+import { drawCard } from '@/ai/tools/rpg/index.js'
 
 /** @typedef {import('../../tools/registry.js').ToolDefinition} ToolDefinition */
 /** @typedef {import('../../tools/registry.js').ToolContext} ToolContext */
@@ -63,7 +63,7 @@ export const INTERPRET_SETTINGS = {}
  * A drawn card as the oracle is shown it: its name, and which way up. Upright
  * is said too, so the reader is never left to guess which way it came.
  *
- * @param {import('../../tools/rpg.js').DrawnCard} draw
+ * @param {import('@/ai/tools/rpg/index.js').DrawnCard} draw
  * @returns {string}
  */
 export function describeCard({ card, reversed }) {
@@ -82,7 +82,7 @@ export function describeCard({ card, reversed }) {
  * expected to be filled in would lose the question from every one of those.
  *
  * @param {string} question - What the caller wants an idea about
- * @param {import('../../tools/rpg.js').DrawnCard} draw - The card, and which way up
+ * @param {import('@/ai/tools/rpg/index.js').DrawnCard} draw - The card, and which way up
  * @param {string} [base] - What the role runs under; its own when not given
  * @returns {string}
  */

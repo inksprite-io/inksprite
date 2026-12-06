@@ -40,7 +40,7 @@ const FENCE = /^[ \t]{0,3}(```|~~~)/
  * @property {string} [range] - The first and last of that run
  * @property {number} [more] - Subsections left out of this tree for its size
  * @property {string} [about] - What is in it, in a line, where explore wrote
- *   one: see `withSectionLines` in ai/tools/documents.js
+ *   one: see `withSectionLines` in ai/tools/documents/describe.js
  */
 
 /**

@@ -68,7 +68,7 @@ import {
   executeReplyComment,
   executeResolveComment,
   projectOverview,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import * as platform from '@/platform/apps.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'

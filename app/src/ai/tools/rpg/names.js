@@ -11,10 +11,11 @@
  * a uniform sample where every name feels equally rare.
  */
 
-import { FEMALE_FIRST_NAMES, MALE_FIRST_NAMES, SURNAMES } from './data/names.js'
+import { defineTool } from '../defined.js'
+import { FEMALE_FIRST_NAMES, MALE_FIRST_NAMES, SURNAMES } from '../data/names.js'
 
-/** @typedef {import('./registry.js').ToolDefinition} ToolDefinition */
-/** @typedef {import('./data/names.js').WeightedName} WeightedName */
+/** @typedef {import('../registry.js').ToolDefinition} ToolDefinition */
+/** @typedef {import('../data/names.js').WeightedName} WeightedName */
 
 /** The two pools there are. See ./data/names.js for why there are two. */
 export const GENDERS = ['female', 'male']
@@ -52,31 +53,26 @@ const TOTALS = {
 }
 
 /** @type {ToolDefinition} */
-export const generateNamesDefinition = {
-  type: /** @type {const} */ ('function'),
-  function: {
-    name: 'generate_names',
-    description:
-      'Generate plausible modern American names for NPCs. Draws are weighted by real-world frequency, so most results are ordinary and a few are unusual. Use this when you need a name and have no reason to prefer a particular one — it beats reaching for the same handful of names repeatedly.',
-    parameters: {
-      type: 'object',
-      properties: {
-        gender: {
-          type: 'string',
-          enum: GENDERS,
-          description: 'Which first-name pool to draw from.',
-        },
-        count: {
-          type: 'integer',
-          minimum: 1,
-          maximum: MAX_NAMES,
-          description: `How many names to generate (1-${MAX_NAMES}). Defaults to 1.`,
-        },
+export const generateNamesDefinition = defineTool(
+  'tools/rpg/names',
+  'generate_names',
+  {
+    type: 'object',
+    properties: {
+      gender: {
+        type: 'string',
+        enum: GENDERS,
       },
-      required: ['gender'],
+      count: {
+        type: 'integer',
+        minimum: 1,
+        maximum: MAX_NAMES,
+      },
     },
+    required: ['gender'],
   },
-}
+  { MAX_NAMES }
+)
 
 /**
  * @param {{ gender?: string, count?: number }} args

@@ -46,7 +46,7 @@
  * project as it stands when it runs through an `ExploreReader`.
  */
 
-import explorePrompt from '@/ai/prompts/explore.md?raw'
+import explorePrompt from '@/ai/prompts/jobs/explore.md?raw'
 import { textHash } from '@/ai/context/reads.js'
 import { sectionsOfText } from '@/ai/tools/slices.js'
 import { linesOfText, planRequests, unitsOf } from './sections.js'

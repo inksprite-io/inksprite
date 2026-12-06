@@ -25,7 +25,7 @@
  * (`plainName`), and the answer's `file` has the real one.
  */
 
-import { documentForChat, documentsForChat } from '@/ai/tools/documents.js'
+import { documentForChat, documentsForChat } from '@/ai/tools/documents/index.js'
 import { fileOfExport } from '@/composables/useExport.js'
 import { useDocuments } from '@/composables/useDocuments.js'
 import { exportEntries } from '@/files/exportDocument.js'

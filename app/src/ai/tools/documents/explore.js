@@ -22,6 +22,7 @@
  * the answer into their turn.
  */
 
+import { defineTool } from '../defined.js'
 import { exploreNode } from '@/jobs/index.js'
 import { exploreNow, exploredName } from '@/composables/useExplore.js'
 import { sectionTree } from '@/utils/sections.js'
@@ -31,10 +32,10 @@ import {
   executeListDocuments,
   sectionLines,
   withSectionLines,
-} from './documents.js'
-import { sectionsOfText } from './slices.js'
+} from './index.js'
+import { sectionsOfText } from '../slices.js'
 
-/** @typedef {import('./registry.js').ToolContext} ToolContext */
+/** @typedef {import('../registry.js').ToolContext} ToolContext */
 
 /** The tool's name. */
 export const EXPLORE_DOCUMENTS = 'explore_documents'
@@ -45,25 +46,15 @@ export const EXPLORE_DOCUMENTS = 'explore_documents'
  */
 export const EXPLORE_TIMEOUT_MS = 3 * 60 * 60 * 1000
 
-/** @type {import('./registry.js').ToolDefinition} */
-export const exploreDocumentsDefinition = {
-  type: /** @type {const} */ ('function'),
-  function: {
-    name: EXPLORE_DOCUMENTS,
-    description:
-      'Explore a folder, a document, or the whole project, for a question that needs a wide look and when you do not know where to read. Another model reads the text and writes a paragraph on what was explored and a line on each document in it, saying what it is about, and on each long section of a document; it answers with the paragraph and the listing with those lines, or for one document its sections. Then read what they point you to. The lines are kept, and list_documents shows them from then on; what has not changed since is not read again, so exploring it again is quick. The user sees the answer as you do, so do not repeat it. A large one asks the user first. For one fact, search_documents is quicker.',
-    parameters: {
-      type: 'object',
-      properties: {
-        path: {
-          type: 'string',
-          description:
-            'The folder or document to explore, by its path from the project root. Default "/", the whole project.',
-        },
-      },
+/** @type {import('../registry.js').ToolDefinition} */
+export const exploreDocumentsDefinition = defineTool('tools/documents/explore', EXPLORE_DOCUMENTS, {
+  type: 'object',
+  properties: {
+    path: {
+      type: 'string',
     },
   },
-}
+})
 
 /**
  * What exploring answers with.

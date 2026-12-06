@@ -20,7 +20,7 @@
  * so a sentence written around it still reads and names the block by its path.
  *
  * Nothing here reaches a store: it is handed text and messages, and the copy
- * is taken by `attachedDocuments` in ai/tools/documents.js. See
+ * is taken by `attachedDocuments` in ai/tools/documents/read.js. See
  * .llm/attached_context_design.md.
  */
 

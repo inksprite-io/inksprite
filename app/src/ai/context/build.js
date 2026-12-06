@@ -79,7 +79,7 @@ export const DEFAULT_TRANSCRIPT_ROLES = { user: 'user', assistant: 'assistant' }
  * @property {string} storyId
  * @property {string} [chatId]
  * @property {string} systemPrompt
- * @property {import('@/ai/tools/documents.js').ProjectOverview|null} [project] -
+ * @property {import('@/ai/tools/documents/index.js').ProjectOverview|null} [project] -
  *   The project's name, overview and size, for the block. Supplied by the
  *   caller, so this module keeps taking everything it reads as an argument
  *   rather than reaching for a store. Absent means no block.
@@ -334,7 +334,7 @@ function renderLoads(read, history) {
  * appends anything else to the same message, which is exactly what a chat
  * running the Director does. Named, it can be pointed at instead of located.
  *
- * @param {import('@/ai/tools/documents.js').ProjectOverview|null} [project]
+ * @param {import('@/ai/tools/documents/index.js').ProjectOverview|null} [project]
  * @param {Array<{path: string, since: string}>} [changed] - Documents read in
  *   view that have changed since, by the path they were read at
  * @param {Array<{suggestion: string, path: string, accepted: boolean}>} [settled] -

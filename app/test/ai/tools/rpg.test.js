@@ -12,7 +12,7 @@ import {
   executeDrawTarot,
   MAX_TAROT_CARDS,
   TAROT_DECKS,
-} from '@/ai/tools/rpg.js'
+} from '@/ai/tools/rpg/index.js'
 import { getToolDefinitions } from '@/ai/tools/index.js'
 import { setTrialSkills } from '@/ai/skills/index.js'
 import { TRIAL_SKILLS } from '../../../harness/skills/trials.js'

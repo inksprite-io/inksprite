@@ -21,7 +21,7 @@
 import { useChats } from './useChats.js'
 import { useProfiles } from './useProfiles.js'
 import { attachingTurn } from '@/ai/context/attachments.js'
-import { attachedById } from '@/ai/tools/documents.js'
+import { attachedById } from '@/ai/tools/documents/index.js'
 import { cardsNamed, readCardChat } from '@/cards/chat.js'
 import { substitute } from '@/cards/macros.js'
 

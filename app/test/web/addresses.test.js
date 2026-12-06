@@ -14,7 +14,7 @@ import {
   seenIn,
   siteOf,
 } from '@/web/addresses.js'
-import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web/index.js'
 
 const args = value => JSON.stringify(value)
 

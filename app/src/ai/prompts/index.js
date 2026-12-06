@@ -9,12 +9,12 @@
  * live in the database (see stores/aiPromptStore.js), these do not.
  */
 
-import chatPrompt from './chat.md?raw'
-import roleplayPrompt from './roleplay.md?raw'
-import roleplayNsfwPrompt from './roleplay-nsfw.md?raw'
-import roleplayCompactionPrompt from './roleplay-compaction.md?raw'
-import roleplayNote from './roleplay-note.md?raw'
-import roleplayNsfwNote from './roleplay-nsfw-note.md?raw'
+import chatPrompt from './profiles/default.md?raw'
+import roleplayPrompt from './profiles/roleplay.md?raw'
+import roleplayNsfwPrompt from './profiles/roleplay-nsfw.md?raw'
+import roleplayCompactionPrompt from './skills/compact/roleplay.md?raw'
+import roleplayNote from './profiles/roleplay-note.md?raw'
+import roleplayNsfwNote from './profiles/roleplay-nsfw-note.md?raw'
 
 export const DEFAULT_CHAT_PROMPT = chatPrompt.trim()
 

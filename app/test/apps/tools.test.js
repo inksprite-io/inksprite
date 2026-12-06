@@ -86,7 +86,7 @@ vi.mock('@/apps/projects.js', () => projects)
 
 import { LIST_PROJECTS, callTool, toResult, toolsFor } from '@/apps/tools.js'
 import { stateAt } from '@/apps/revisions.js'
-import { executeReadDocument, projectOverview } from '@/ai/tools/documents.js'
+import { executeReadDocument, projectOverview } from '@/ai/tools/documents/index.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances } from '@/composables/useDocuments'
 import { clearEditor, useEditor } from '@/composables/useEditor.js'

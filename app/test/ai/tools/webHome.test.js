@@ -8,7 +8,7 @@ vi.mock('@/web/pages.js', async importOriginal => ({
 const allowSite = vi.hoisted(() => vi.fn())
 vi.mock('@/composables/useWebSearch.js', () => ({ useWebSearch: () => ({ allowSite }) }))
 
-const { executeReadWebPage } = await import('@/ai/tools/web.js')
+const { executeReadWebPage } = await import('@/ai/tools/web/index.js')
 const { setWebSearch } = await import('@/web/config.js')
 const { ServiceError } = await import('@/web/answers.js')
 

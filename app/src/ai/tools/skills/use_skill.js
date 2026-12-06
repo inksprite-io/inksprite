@@ -21,14 +21,15 @@
  * and says which.
  */
 
-import { allSkills, getSkill } from '../skills/index.js'
-import { fillArgument, loadedByModel } from '../skills/runner.js'
-import { USE_SKILL } from '../skills/loads.js'
+import { defineTool } from '../defined.js'
+import { allSkills, getSkill } from '../../skills/index.js'
+import { fillArgument, loadedByModel } from '../../skills/runner.js'
+import { USE_SKILL } from '../../skills/loads.js'
 
 /**
- * @typedef {import('./registry.js').ToolContext} ToolContext
- * @typedef {import('./registry.js').ToolDefinition} ToolDefinition
- * @typedef {import('../skills/index.js').Skill} Skill
+ * @typedef {import('../registry.js').ToolContext} ToolContext
+ * @typedef {import('../registry.js').ToolDefinition} ToolDefinition
+ * @typedef {import('../../skills/index.js').Skill} Skill
  */
 
 export { USE_SKILL }
@@ -50,33 +51,18 @@ export function loadableSkills() {
  */
 export function useSkillDefinition(skills) {
   const listed = skills.map(skill => `- ${skill.name}: ${skill.description}`)
-  return {
-    type: /** @type {const} */ ('function'),
-    function: {
-      name: USE_SKILL,
-      description: [
-        'Load a skill: instructions for a kind of work, which join this conversation and are followed from then on. Load one when the work in front of you is what it is for. A skill stays loaded, so load each one once.',
-        '',
-        'Skills:',
-        ...listed,
-      ].join('\n'),
-      parameters: {
-        type: 'object',
-        properties: {
-          name: {
-            type: 'string',
-            enum: skills.map(skill => skill.name),
-            description: 'The skill to load',
-          },
-          file: {
-            type: 'string',
-            description:
-              'One of the skill’s files, by the path its instructions give, to read instead of loading the skill',
-          },
-        },
-        required: ['name'],
-      },
+  const tool = defineTool('tools/skills/use_skill', USE_SKILL, {
+    type: 'object',
+    properties: {
+      name: { type: 'string', enum: skills.map(skill => skill.name) },
+      file: { type: 'string' },
     },
+    required: ['name'],
+  })
+  // Its file ends at "Skills:", and the skills there are go under it.
+  return {
+    ...tool,
+    function: { ...tool.function, description: [tool.function.description, ...listed].join('\n') },
   }
 }
 

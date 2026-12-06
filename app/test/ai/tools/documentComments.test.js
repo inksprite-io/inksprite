@@ -12,7 +12,7 @@ import {
   executeUpdateDocument,
   applyProposal,
   readNotes,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances, useDocuments } from '@/composables/useDocuments'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'

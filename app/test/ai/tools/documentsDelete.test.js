@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
-import { executeDeleteDocument, applyProposal, DELETE_PROPOSED_NOTE } from '@/ai/tools/documents.js'
+import {
+  executeDeleteDocument,
+  applyProposal,
+  DELETE_PROPOSED_NOTE,
+} from '@/ai/tools/documents/index.js'
 import { describeEdit } from '@/ai/tools/progress.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { clearDocumentInstances, useDocuments } from '@/composables/useDocuments'

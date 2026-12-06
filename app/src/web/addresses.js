@@ -40,7 +40,7 @@
 
 /**
  * The web tools, by the names the model calls them. Written out so that
- * nothing here depends on the tools themselves (ai/tools/web.js).
+ * nothing here depends on the tools themselves (ai/tools/web/).
  */
 const SEARCH = 'web_search'
 const READ = 'read_web_page'

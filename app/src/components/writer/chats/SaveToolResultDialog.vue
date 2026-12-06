@@ -64,7 +64,7 @@ import { isRepository } from '@/source/tree.js'
 import { localStorage } from '@/utils/localStorage.js'
 import { pagePart, savedContent, savedTitle, webPageOf, wholeRead } from '@/mcp/saved.js'
 import { wholePage } from '@/web/pages.js'
-import { WEB_TIMEOUT_MS } from '@/ai/tools/web.js'
+import { WEB_TIMEOUT_MS } from '@/ai/tools/web/index.js'
 
 /**
  * Keep a server's tool result in the project: a title, a folder, and the

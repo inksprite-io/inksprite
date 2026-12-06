@@ -101,19 +101,19 @@ import {
   MAX_TAROT_CARDS,
   TAROT_DECKS,
   TAROT_SPREAD,
-} from './tools/rpg.js'
-import { executeGenerateNames, GENDERS, MAX_NAMES } from './tools/names.js'
+} from './tools/rpg/index.js'
+import { executeGenerateNames, GENDERS, MAX_NAMES } from './tools/rpg/names.js'
 import { allSkills, onSkillsChanged } from './skills/index.js'
 import { fillArgument, loadedByModel } from './skills/runner.js'
 import { parseKeep } from './compaction.js'
 import { getServer, onServersChanged, promptCommands } from '../mcp/servers.js'
 import { describeFailure, getServerPrompt, promptText } from '../mcp/client.js'
 import { confirmExploring } from '../composables/useExplore.js'
-import { exploreFor, exploredText } from './tools/explore.js'
+import { exploreFor, exploredText } from './tools/documents/explore.js'
 
 /** @typedef {import('../types/models.js').ChatCommand} ChatCommand */
 /** @typedef {import('./tools/registry.js').ToolContext} ToolContext */
-/** @typedef {import('./tools/rpg.js').DiceRoll} DiceRoll */
+/** @typedef {import('./tools/rpg/index.js').DiceRoll} DiceRoll */
 
 /**
  * A command as the writer asked it: which one, what they said, and the setting
@@ -370,7 +370,7 @@ const TERM_LINE = /^(?:[^:]*:)?\s*([\d\s,~]+?)\s*(?:(?:→|->)\s*-?\d+)?$/
  * many as the notation's are dice it doesn't throw, and come back as none.
  *
  * @param {string[]} lines
- * @param {import('./tools/rpg.js').DiceNotation|null} notation
+ * @param {import('./tools/rpg/index.js').DiceNotation|null} notation
  * @returns {Record<string, number[]>|null}
  */
 function thrownIn(lines, notation) {
@@ -452,7 +452,7 @@ function readRoll(input, written, before) {
  * of each kind, each a face that kind has. In the notation's order, so the
  * record reads the same as one rolled.
  *
- * @param {{dice: import('./tools/rpg.js').DiceTerm[]}} notation
+ * @param {{dice: import('./tools/rpg/index.js').DiceTerm[]}} notation
  * @param {Record<string, number[]>} thrown
  * @returns {Record<string, number[]>|null}
  */
@@ -1619,7 +1619,7 @@ export function rollOf(command) {
  * and that is what it shows.
  *
  * @param {ChatCommand} command
- * @returns {import('./tools/rpg.js').WorkingPart[][]} A line of parts for each
+ * @returns {import('./tools/rpg/index.js').WorkingPart[][]} A line of parts for each
  */
 export function rollWorking(command) {
   if (definitionFor(command) !== COMMANDS.roll) return []

@@ -1,0 +1,1 @@
+Rename a document or folder, move it into another folder, or both. Give the path it has and the full path it should have. The folder it goes into has to exist already: create_folder adds one. A folder moves with everything in it. Links to it and from it are updated to match; the result lists the documents that changed (`linksUpdated`).

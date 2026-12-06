@@ -1,0 +1,1 @@
+Delete a document or folder, with everything in it: a folder's, or what a document holds. Once deleted it is in the project's trash, where the writer can restore it for 30 days. Delete only what the writer asks to go, or a document you made that is no longer wanted. A request to tidy or clean up names nothing to go: say what you would delete, and ask.

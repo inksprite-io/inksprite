@@ -12,10 +12,10 @@
  *   opened with extensions, and off otherwise.
  * - **Python** - Python the model runs code in, in the desktop app only, in
  *   chats on the profiles its settings list or that switch it on. Off until
- *   switched on: nothing before it was in use. See ai/tools/python.js.
+ *   switched on: nothing before it was in use. See ai/tools/python/run.js.
  * - **Web search** - The model searching the web and reading pages, through
  *   the service chosen here, whose key is in Settings › Connections. On
- *   unless switched off. See web/ and ai/tools/web.js.
+ *   unless switched off. See web/ and ai/tools/web/.
  * - **Terminal** - The writer's own shell in a tab of the chat panel, in the
  *   desktop app only. Off until switched on, and never decided from what is
  *   in use. See platform/terminal.js and composables/useTerminals.js.

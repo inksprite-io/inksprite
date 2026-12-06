@@ -8,7 +8,7 @@ import {
   executeSearchDocuments,
   executeCreateDocument,
   executeCreateFolder,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { writeRepository } from '@/source/write.js'
 import { readInView, textHash } from '@/ai/context/reads.js'
 import { useDocumentsStore } from '@/stores/documentsStore'

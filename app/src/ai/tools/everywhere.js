@@ -15,7 +15,7 @@
 import { useApplicationState } from '@/composables/useApplicationState.js'
 import { needsApproval, serverTool } from '@/mcp/servers.js'
 import { readingAllowed, savesWithoutAsking } from '@/web/config.js'
-import { READ_WEB_PAGE, SAVE_WEB_PAGE } from './web.js'
+import { READ_WEB_PAGE, SAVE_WEB_PAGE } from './web/index.js'
 
 /**
  * How a tool is set for the whole app: off, on, or for one that may ask the

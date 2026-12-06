@@ -36,8 +36,8 @@ vi.mock('@/stores/syncStore', () => ({
   useSyncStore: () => ({ trackChange: vi.fn(), trackDelete: vi.fn(), start: () => false }),
 }))
 
-const { executeSaveWebPage } = await import('@/ai/tools/web.js')
-const { projectOverview } = await import('@/ai/tools/documents.js')
+const { executeSaveWebPage } = await import('@/ai/tools/web/index.js')
+const { projectOverview } = await import('@/ai/tools/documents/index.js')
 const { useDocumentsStore } = await import('@/stores/documentsStore')
 const { clearDocumentInstances } = await import('@/composables/useDocuments')
 const { rootIdFor } = await import('@/stores/migrations/projectTree.js')

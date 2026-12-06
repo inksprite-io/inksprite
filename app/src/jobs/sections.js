@@ -14,7 +14,7 @@
  * each is set in and the page it is on, a text document's with neither.
  */
 
-import structurePrompt from '@/ai/prompts/structure.md?raw'
+import structurePrompt from '@/ai/prompts/jobs/structure.md?raw'
 
 /**
  * A line of the source, where it came from.

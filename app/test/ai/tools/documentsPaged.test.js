@@ -5,7 +5,7 @@ import {
   executeReadDocument,
   executeDescribeDocument,
   executeSearchDocuments,
-} from '@/ai/tools/documents.js'
+} from '@/ai/tools/documents/index.js'
 import { READ_BUDGET } from '@/ai/tools/slices.js'
 import { useDocumentsStore } from '@/stores/documentsStore'
 import { useChatsStore } from '@/stores/chatsStore'

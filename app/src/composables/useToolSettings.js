@@ -9,7 +9,7 @@
  */
 
 import { mayAsk, settingOf } from '@/ai/tools/everywhere.js'
-import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web.js'
+import { READ_WEB_PAGE, SAVE_WEB_PAGE, WEB_SEARCH } from '@/ai/tools/web/index.js'
 import { serverTool } from '@/mcp/servers.js'
 import { useApplicationState } from './useApplicationState.js'
 import { useMcpServers } from './useMcpServers.js'

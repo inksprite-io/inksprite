@@ -14,7 +14,7 @@
 import { partialFields } from '@/utils/partialJson.js'
 import { useEditor } from '@/composables/useEditor.js'
 import { dropPreviewText, setPreviewText } from '@/editor/streaming.js'
-import { appendTarget, appendedText } from './documents.js'
+import { appendTarget, appendedText } from './documents/index.js'
 
 const APPEND = 'append_document'
 

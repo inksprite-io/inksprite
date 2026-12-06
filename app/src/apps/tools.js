@@ -2,7 +2,7 @@
  * @module apps/tools
  * @description The tools a connected app is offered, and a call to one run.
  *
- * They are the document tools a chat's model has (`ai/tools/documents.js`),
+ * They are the document tools a chat's model has (`ai/tools/documents/`, `ai/tools/comments/`),
  * by their names, each taking the project as well, since an app has several
  * where a chat has one, and `list_projects` for what those are. An app is
  * offered all of them, or only those that read, where its connection only
@@ -69,8 +69,10 @@
  * writer's outside the projects ticked: their chats, their skills.
  */
 
+import { hasPromptText, partsOf, promptText } from '@/ai/prompts/text.js'
+import { defineTool, describedSchema } from '@/ai/tools/defined.js'
 import { toolRegistry } from '@/ai/tools/index.js'
-import { pathInProject } from '@/ai/tools/documents.js'
+import { pathInProject } from '@/ai/tools/documents/index.js'
 import { useEditor } from '@/composables/useEditor.js'
 import { findProject, inProject, projectsOf } from './projects.js'
 import { exportFor } from './exports.js'
@@ -122,12 +124,13 @@ import { changesSince, stateAt, unchangedAt, withRevision } from './revisions.js
  *   how the text was stored
  * @property {true} [suggest] - Its change can be suggested and not made: it
  *   takes `suggest`
- * @property {(chat: {description: string, parameters: Record<string, any>}) => {description?: string, parameters?: Record<string, any>}} [said] -
- *   What it says of itself to an app, where what it says to a chat's model
- *   wouldn't be true there: given the tool as the chat has it, the
- *   description or the parameters that differ
- * @property {{description: string, inputSchema: Record<string, any>}} [own] -
- *   For a tool that is an app's alone, and no chat's: what it says of itself
+ * @property {(chat: Record<string, any>) => Record<string, any>} [parameters] -
+ *   What it takes of an app, where that isn't what it takes of a chat: given
+ *   the chat's parameters, those an app is offered. Their words, and the
+ *   tool's where an app is told otherwise, are its file's, in
+ *   `ai/prompts/apps/tools/`
+ * @property {Record<string, any>} [own] - For a tool that is an app's alone,
+ *   and no chat's: what it takes, its words in `ai/prompts/apps/tools/`
  * @property {(app: AskingApp, asking: Asking, args: Record<string, any>) => Promise<Record<string, any>>} [run] -
  *   How one of an app's own is run, in the project the call names.
  *   `list_projects` names none, and `callTool` answers it before any is found
@@ -139,40 +142,21 @@ export const LIST_PROJECTS = 'list_projects'
 /** What comes before a document's id where a path goes: an exported file's stamp has the id. */
 const BY_ID = 'id:'
 
-/** The argument that has a change to a document's text suggested, not made. */
-const SUGGEST = {
-  type: 'boolean',
-  description:
-    'Suggest the change instead of making it, for when the user asks for suggestions: it is laid out in the document for them to accept or reject there, and changes nothing until they do.',
-}
-
 /** What a call is told when its `suggest` is neither true nor false. */
 const SUGGEST_IS_A_BOOLEAN =
   '"suggest" is true or false: true has the change suggested to the user, and false, or leaving it out, has it made. Nothing was changed.'
 
 /**
- * A text with a sentence taken out of it.
- * @param {string} text
- * @param {string} sentence
+ * What every tool takes of an app, `project`, and the three that change a
+ * document's text, `suggest`, are described as: `ai/prompts/apps/parameters.md`.
  */
-const without = (text, sentence) => text.replace(`${sentence} `, '').replace(sentence, '')
-
-/** What `edit_document` says of itself to an app, which may send several edits. */
-const EDIT_OUTSIDE =
-  "Change passages of a document, leaving the rest exactly as it is. Give a passage as it reads now (`old`) and what it should read instead (`new`); for several changes, give them as `edits`, which are made in order and all together or not at all. This is how to revise: it sends only what changes, so prefer it over update_document for anything short of a rewrite. A passage has to match the document exactly and exactly once, so quote it as read_document gave it and include enough of it to be unique; with `all`, every place it appears is changed, as for a term renamed. The writer's comment markup can be left out. A comment whose highlighted words an edit changes is resolved with it, and the result lists any it resolved; a comment whose words come through unchanged stays on them."
+const SHARED = partsOf(promptText('apps/parameters')).parts
 
 /** The argument every tool but `list_projects` takes of an app. */
-const PROJECT = {
-  type: 'string',
-  description:
-    'The project, by its name as list_projects gives it. Can be left out when there is only one.',
-}
+const PROJECT = { type: 'string', description: SHARED.get('project') }
 
-/** A document's path, or a folder's, for the tools of an app's own that take either. */
-const PATH_OR_FOLDER = {
-  type: 'string',
-  description: 'The document\'s path from the project root, or a folder\'s. Default "/".',
-}
+/** The argument that has a change to a document's text suggested, not made. */
+const SUGGEST = { type: 'boolean', description: SHARED.get('suggest') }
 
 /**
  * The tools an app can call, in the order it is told of them: those that
@@ -185,113 +169,45 @@ const PATH_OR_FOLDER = {
  * @type {ToolRow[]}
  */
 const TOOLS = [
-  {
-    name: LIST_PROJECTS,
-    own: {
-      description:
-        'The projects in inksprite you can work in, each with its name and what the user says it is about. Every other tool takes a project by its name, as `project`.',
-      inputSchema: { type: 'object', properties: {} },
-    },
-  },
-  {
-    name: 'list_documents',
-    said: ({ description }) => ({
-      description: description
-        .replace(
-          'a description written for you from its text by explore_documents',
-          'a description written from its text'
-        )
-        .replace('how many comments the user left on it', 'how many open comments are on it'),
-    }),
-  },
+  { name: LIST_PROJECTS, own: { type: 'object', properties: {} } },
+  { name: 'list_documents' },
   {
     name: 'read_document',
     revision: true,
-    said: ({ parameters }) => ({
-      description:
-        'Read a document. Its text comes after what is said about it, as it is written: Markdown. A document up to about 7,000 words comes whole; a longer one comes one slice at a time, with `next` for the offset to go on from and its top sections with their links. For a long document, look at its sections with describe_document first and read the ones you need with `section`, rather than paging through it. The open comments on what was read are listed after it, each with the passage it is on, and with them, under `suggestions`, the changes suggested there that the user has not yet accepted or rejected: each with its id, who suggested it, the words as they stand without it (`from`) and with it (`to`), and what has been said on it. Yours (`by` is `you`) are already made in the text you read; the others are not. Only the user accepts or rejects a suggestion: no tool does. The user may be writing in it: what a read gives is the text as it stood then, and its `revision`, which changes_since takes to say what has changed since. A source file in a repository comes with its line numbers, and is read by line with `line` and `until`.',
-      parameters: {
-        ...parameters,
-        properties: {
-          ...parameters.properties,
-          revision: {
-            type: 'string',
-            description:
-              'The revision you hold of the document, from an earlier read or write. When it is still at that revision, the answer says so and the text is not sent again.',
-          },
-        },
-      },
+    parameters: chat => ({
+      ...chat,
+      properties: { ...chat.properties, revision: { type: 'string' } },
     }),
   },
-  {
-    name: 'describe_document',
-    said: ({ description }) => ({
-      description: description.replace(
-        'Where explore_documents wrote a description of the document from its text',
-        'Where a description of the document has been written from its text'
-      ),
-    }),
-  },
+  { name: 'describe_document' },
   { name: 'search_documents' },
   {
     name: 'changes_since',
     own: {
-      description:
-        'What has changed in a document since a revision you hold: its text as a diff, what has been said on its comments, and which of your suggestions the user accepted or rejected, with what they said on them. Every read and write of a document answers with its `revision`; give the one you have. Use it when the user has had time with a document, in place of reading it again. Given a folder, or "/" for the whole project, it names the documents you have read that have changed since, each with the revision you had. Where no record is kept of a revision, it says so, and the document is to be read again.',
-      inputSchema: {
-        type: 'object',
-        properties: {
-          project: PROJECT,
-          path: PATH_OR_FOLDER,
-          revision: {
-            type: 'string',
-            description: 'The revision you hold of the document. Not needed for a folder.',
-          },
-        },
+      type: 'object',
+      properties: {
+        project: { type: 'string' },
+        path: { type: 'string' },
+        revision: { type: 'string' },
       },
     },
     run: (app, asking, args) => changesSince(app, asking, args),
   },
   {
     name: 'export_document',
-    own: {
-      description:
-        'Get a document, or a folder with everything in it, as files: for putting a finished design into a repository, or anywhere else on your side. Each text is Markdown as it stands, without comments or suggestions, stamped in its front matter with the document it came from; its `id` there reaches the document from any tool here, as the path `id:<that id>`. The answer is a link and the command that fetches it, to run in your shell where the files should go: the link works once, for five minutes. One document comes as its file. A folder ("/" is the whole project), or a document with pictures, comes as a tar archive of files and directories by the documents\' names, a folder as a directory of its name. A repository imported into the project is left out. Change documents here, not the exported files, and export again.',
-      inputSchema: { type: 'object', properties: { project: PROJECT, path: PATH_OR_FOLDER } },
-    },
+    own: { type: 'object', properties: { project: { type: 'string' }, path: { type: 'string' } } },
     run: (app, asking, args) => exportFor(app, asking, args),
   },
   { name: 'create_document', writes: true, adds: true, revision: true, text: true },
-  {
-    name: 'create_folder',
-    writes: true,
-    adds: true,
-    said: ({ description }) => ({
-      description: description.replace(
-        'the folders a project starts with are usually the right ones',
-        'the folders the project has are usually the right ones'
-      ),
-    }),
-  },
+  { name: 'create_folder', writes: true, adds: true },
   {
     name: 'import_document',
     writes: true,
     adds: true,
     own: {
-      description:
-        'Copy a file from your side into the project exactly as it is, without writing its text out. The answer is a link and a command to run in your shell, which sends the file and prints what it became. A Markdown (.md) or Word (.docx) file becomes a document to edit, and a plain text file (.txt) a document kept exactly as written. Anything else (a script, a table, a PDF, a picture) is kept as the file it is; read its text with read_document.',
-      inputSchema: {
-        type: 'object',
-        properties: {
-          project: PROJECT,
-          path: {
-            type: 'string',
-            description:
-              'Where it goes and what it is called: a folder that exists, then the file\'s name with its extension (e.g. "Research/Notes.md", "Prompts/system.txt"). A Markdown or Word file\'s document is named without the extension.',
-          },
-        },
-        required: ['path'],
-      },
+      type: 'object',
+      properties: { project: { type: 'string' }, path: { type: 'string' } },
+      required: ['path'],
     },
     run: (app, asking, args) => importFor(app, asking, args),
   },
@@ -302,100 +218,35 @@ const TOOLS = [
     revision: true,
     text: true,
     suggest: true,
-    said: ({ parameters }) => {
-      const { path, old, new: becomes } = parameters.properties
-      const all = {
-        type: 'boolean',
-        description:
-          'Change every place the passage appears, not only one: for a term renamed. Without it, a passage that appears more than once is refused.',
-      }
+    // Several passages in a call, and every place one appears.
+    parameters: chat => {
+      const { path, old, new: becomes } = chat.properties
+      const all = { type: 'boolean' }
       return {
-        description: EDIT_OUTSIDE,
-        parameters: {
-          type: 'object',
-          properties: {
-            path,
-            old,
-            new: becomes,
-            all,
-            edits: {
-              type: 'array',
-              description:
-                'Several changes in one call, in place of `old` and `new`: each made to the text the ones before it left, and all of them or none.',
-              items: {
-                type: 'object',
-                properties: { old, new: becomes, all },
-                required: ['old', 'new'],
-              },
+        type: 'object',
+        properties: {
+          path,
+          old,
+          new: becomes,
+          all,
+          edits: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: { old, new: becomes, all },
+              required: ['old', 'new'],
             },
           },
-          required: ['path'],
         },
+        required: ['path'],
       }
     },
   },
-  {
-    name: 'append_document',
-    writes: true,
-    adds: true,
-    revision: true,
-    text: true,
-    suggest: true,
-    said: ({ parameters }) => ({
-      parameters: {
-        ...parameters,
-        properties: {
-          ...parameters.properties,
-          text: { type: 'string', description: 'The text to add, in Markdown.' },
-        },
-      },
-    }),
-  },
-  {
-    name: 'move_document',
-    writes: true,
-    said: ({ description }) => ({
-      description: without(
-        description,
-        'When the writer approves changes first, the call proposes the move instead, and nothing moves until they accept it in the chat; the result says which it was.'
-      ),
-    }),
-  },
-  {
-    name: 'delete_document',
-    writes: true,
-    said: ({ description }) => ({
-      description: without(
-        description,
-        'When the writer approves changes first, the call proposes the delete instead, and nothing is deleted until they accept it in the chat; the result says which it was.'
-      ),
-    }),
-  },
-  {
-    name: 'list_comments',
-    // The comments there are the user's, inksprite's own assistant's and the
-    // app's: "by the writer and by you" is a chat's.
-    said: ({ description }) => ({
-      description: description
-        .replace(', by the writer and by you:', ':')
-        .replace(
-          '(`you`, `writer`, `model` for another chat, named under `chat`, or someone else by name)',
-          "(`you`, `writer` for the user, `model` for inksprite's own assistant, or someone else by name)"
-        ),
-    }),
-  },
-  {
-    name: 'add_comment',
-    writes: true,
-    adds: true,
-    revision: true,
-    said: ({ description }) => ({
-      description: description.replace(
-        'Anything else goes in the chat, or is the edit itself.',
-        'Anything else goes in what you tell the user, or is the edit itself.'
-      ),
-    }),
-  },
+  { name: 'append_document', writes: true, adds: true, revision: true, text: true, suggest: true },
+  { name: 'move_document', writes: true },
+  { name: 'delete_document', writes: true },
+  { name: 'list_comments' },
+  { name: 'add_comment', writes: true, adds: true, revision: true },
   { name: 'reply_comment', writes: true, adds: true, revision: true },
   { name: 'resolve_comment', writes: true, revision: true },
 ]
@@ -422,18 +273,27 @@ function outside(tool) {
   const annotations = tool.writes
     ? { readOnlyHint: false, destructiveHint: !tool.adds }
     : { readOnlyHint: true }
-  if (own) return { name, description: own.description, inputSchema: own.inputSchema, annotations }
+  const file = `apps/tools/${name}`
+  if (own) {
+    const defined = defineTool(file, name, own, {}, SHARED).function
+    return { name, description: defined.description, inputSchema: defined.parameters, annotations }
+  }
 
   const chat = toolRegistry.tools.get(name)?.definition.function
   if (!chat) return null
-  const said = tool.said?.({
-    description: chat.description,
-    parameters: /** @type {Record<string, any>} */ (chat.parameters),
-  })
-  const schema = /** @type {Record<string, any>} */ (said?.parameters ?? chat.parameters)
+  const chatSchema = /** @type {Record<string, any>} */ (chat.parameters)
+  // An app is told what the chat is, but where its file says otherwise.
+  const told = hasPromptText(file) ? partsOf(promptText(file)) : { body: '', parts: new Map() }
+  /** @type {Map<string, string>} */
+  const said = new Map()
+  for (const [key, property] of Object.entries(chatSchema.properties ?? {})) {
+    said.set(key, property.description)
+  }
+  for (const [key, text] of told.parts) said.set(key, text)
+  const schema = describedSchema(tool.parameters?.(chatSchema) ?? chatSchema, said, file)
   return {
     name,
-    description: said?.description ?? chat.description,
+    description: told.body || chat.description,
     inputSchema: {
       ...schema,
       properties: {

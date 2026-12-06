@@ -9,7 +9,7 @@ vi.mock('@/composables/useChats', () => ({ useChats: vi.fn() }))
 
 // The project's documents, by the path a mention names: what a turn attaches.
 const attachable = vi.hoisted(() => new Map())
-vi.mock('@/ai/tools/documents.js', async original => ({
+vi.mock('@/ai/tools/documents/index.js', async original => ({
   ...(await original()),
   attachedDocuments: vi.fn(async (_story, _chat, paths) =>
     paths.flatMap(path => (attachable.has(path) ? [attachable.get(path)] : []))

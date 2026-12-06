@@ -21,14 +21,15 @@
  * Design: `.llm/code_sandbox_design.md`.
  */
 
+import { defineTool } from '../defined.js'
 import { fetchElsewhere, fileElsewhere } from '@/cloud/onDemand.js'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { isUnreadText, showsAsText } from '@/files/inspect.js'
 import { hasPython, runPython } from '@/platform/python.js'
 import { storage } from '@/storage/index.js'
 import { useChatsStore } from '@/stores/chatsStore.js'
-import { documentForChat, documentsForChat } from './documents.js'
-import { toolRegistry } from './registry.js'
+import { documentForChat, documentsForChat } from '../documents/index.js'
+import { toolRegistry } from '../registry.js'
 
 /** @typedef {import('@/platform/python.js').PythonProjectEntry} PythonProjectEntry */
 /** @typedef {import('@/types/models.js').Document} Document */
@@ -84,31 +85,19 @@ export const PROJECT_FOLDER = '/project'
 
 /**
  * Tool definition in OpenAI format
- * @type {import('./registry.js').ToolDefinition}
+ * @type {import('../registry.js').ToolDefinition}
  */
-export const runPythonDefinition = {
-  type: /** @type {const} */ ('function'),
-  function: {
-    name: RUN_PYTHON,
-    description:
-      'Run Python code and get back what it printed and the value of its last line. Use it for anything that has to be worked out: arithmetic, probabilities, statistics, simulations, tables, dates. Run the numbers here rather than reasoning them out, and answer from what comes back. There is the standard library, numpy, pandas, pyarrow and duckdb, and nothing else, and no network. The project is at /project, read-only, by the paths list_documents gives: a text document as its Markdown, an imported file as the file itself (a CSV as the CSV, a Parquet file as the Parquet file). A file whose text was read out of it, such as a PDF, has that text beside it, at its path with .txt added, each PDF page under a [p.N] line. A document that holds others is a directory there, with the document in it under its own name, and a file’s text beside it in there too. A file not yet on this device is downloaded when it is read; an I/O error reading it means it couldn’t be. Read data from there rather than copying it into the code; make or change a document with the document tools. pandas reads a table of any size only if it fits in memory: for a large one, load only the columns you need (usecols for a CSV, columns for Parquet). A Parquet table too big for that can still be queried, with duckdb.sql, over one file or a glob of many, holding little of it in memory. Read a CSV with pandas, not duckdb, which here takes more than a minute a query on a few hundred megabytes. What a run defines (variables, functions, imports) stays for later runs in this chat, until a run is stopped. A run that goes past the time limit the writer set is stopped, and loses what it defined; memory is 4 GB at most, and what a run takes isn’t given back while Python is running, so from the first read of a large file load only the columns you need, and read in chunks if a read runs out of memory. When the cases are few enough to count, count them exactly (itertools.product, fractions.Fraction); otherwise simulate with numpy, and say how many trials. A script worth running again can be kept in the project: create_document with a title ending in .py keeps it as written, and file runs it.',
-    parameters: {
-      type: 'object',
-      properties: {
-        code: {
-          type: 'string',
-          description:
-            'Python 3 code. print() what you want to read; the value of the last line comes back too.',
-        },
-        file: {
-          type: 'string',
-          description:
-            'Instead of code: the path of a Python script in the project, as list_documents gives it (e.g. "Simulations/d20.py"), run as it is now.',
-        },
-      },
+export const runPythonDefinition = defineTool('tools/python/run', RUN_PYTHON, {
+  type: 'object',
+  properties: {
+    code: {
+      type: 'string',
+    },
+    file: {
+      type: 'string',
     },
   },
-}
+})
 
 /**
  * Whether Python is there to be offered: in the desktop app, with the AI on
@@ -211,7 +200,7 @@ function textBeside(document, path) {
  * is the one the tools give. A file's text is beside it unless a document
  * of the project is there.
  *
- * @param {import('./registry.js').ToolContext} [context]
+ * @param {import('../registry.js').ToolContext} [context]
  * @returns {Promise<PythonProjectEntry[]|null>}
  */
 export async function projectForPython(context) {
@@ -296,7 +285,7 @@ export async function fetchForPython(id) {
  * traceback calls it.
  *
  * @param {string} path - As list_documents gives it, or under `/project`
- * @param {import('./registry.js').ToolContext} context
+ * @param {import('../registry.js').ToolContext} context
  * @returns {Promise<{code: string, filename: string}|{error: string}>}
  */
 async function scriptAt(path, context) {
@@ -319,7 +308,7 @@ async function scriptAt(path, context) {
  * with the project at `/project`.
  *
  * @param {{code?: unknown, file?: unknown}} args
- * @param {import('./registry.js').ToolContext} [context]
+ * @param {import('../registry.js').ToolContext} [context]
  * @returns {Promise<PythonResult>}
  */
 export async function executeRunPython(args, context) {
