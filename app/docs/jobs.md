@@ -43,391 +43,406 @@
   - [Parameters][39]
 - [addUsage][40]
   - [Parameters][41]
-- [jobs/explore][42]
-- [SECTION_WORDS][43]
-- [SECTION_WORDS][44]
-- [SECTION_WORDS][45]
-- [ExploreNode][46]
-  - [Properties][47]
-- [Piece][48]
-- [ExploreWork][49]
-  - [Properties][50]
-- [ExplorePlan][51]
-  - [Properties][52]
-- [PlannedExplore][53]
-  - [Properties][54]
-- [ExploreReader][55]
-- [SECTIONS_MOST][56]
-- [SHORT_WORDS][57]
-- [PACK_MOST][58]
-- [DEFAULT_BUDGET][59]
-- [MOST_BUDGET][60]
-- [DIGEST_CHARS][61]
-- [OVERHEAD][62]
-- [CHARS_PER_TOKEN][63]
-- [KEPT_TOKENS][64]
-- [budgetFor][65]
-  - [Parameters][66]
-- [bases][67]
-- [documentBasis][68]
-  - [Parameters][69]
-- [folderBasis][70]
-  - [Parameters][71]
-- [basisOf][72]
-  - [Parameters][73]
-- [partsOf][74]
-  - [Parameters][75]
-- [partText][76]
-  - [Parameters][77]
-- [out][78]
-- [page][79]
-- [page][80]
-- [pagesOf][81]
-  - [Parameters][82]
-- [labelOf][83]
-  - [Parameters][84]
-- [isRead][85]
+- [jobs/estimate][42]
+- [CHARS_PER_TOKEN][43]
+- [CHARS_PER_TOKEN][44]
+- [SENT][45]
+- [NUMBERED][46]
+- [NUMBERED_BRIEF][47]
+- [WRITTEN][48]
+- [THOUGHT][49]
+- [tokensIn][50]
+  - [Parameters][51]
+- [conversionTokens][52]
+  - [Parameters][53]
+- [costOf][54]
+  - [Parameters][55]
+- [tokenCount][56]
+  - [Parameters][57]
+- [formatCost][58]
+  - [Parameters][59]
+- [jobs/explore][60]
+- [SECTION_WORDS][61]
+- [SECTION_WORDS][62]
+- [SECTION_WORDS][63]
+- [ExploreNode][64]
+  - [Properties][65]
+- [Piece][66]
+- [ExploreWork][67]
+  - [Properties][68]
+- [ExplorePlan][69]
+  - [Properties][70]
+- [PlannedExplore][71]
+  - [Properties][72]
+- [ExploreReader][73]
+- [SECTIONS_MOST][74]
+- [SHORT_WORDS][75]
+- [PACK_MOST][76]
+- [DEFAULT_BUDGET][77]
+- [MOST_BUDGET][78]
+- [DIGEST_CHARS][79]
+- [OVERHEAD][80]
+- [KEPT_TOKENS][81]
+- [budgetFor][82]
+  - [Parameters][83]
+- [bases][84]
+- [documentBasis][85]
   - [Parameters][86]
-- [fromWhatItHolds][87]
+- [folderBasis][87]
   - [Parameters][88]
-- [worthALine][89]
+- [basisOf][89]
   - [Parameters][90]
-- [longSections][91]
+- [partsOf][91]
   - [Parameters][92]
-- [sectionsOf][93]
+- [partText][93]
   - [Parameters][94]
-- [sectionsByPart][95]
-  - [Parameters][96]
-- [byPart][97]
-- [planExplore][98]
+- [out][95]
+- [page][96]
+- [page][97]
+- [pagesOf][98]
   - [Parameters][99]
-- [known][100]
-- [known][101]
-- [steps][102]
-  - [][103]
-  - [][104]
-- [work][105]
-- [answeredBy][106]
-- [nodes][107]
-- [nodes][108]
-- [index][109]
-  - [Parameters][110]
-- [index][111]
-  - [Parameters][112]
-- [below][113]
-  - [Parameters][114]
-- [all][115]
-- [][116]
-- [hasText][117]
-  - [Parameters][118]
-- [current][119]
-  - [Parameters][120]
-- [current][121]
-- [hashes][122]
-  - [Parameters][123]
-- [add][124]
-  - [Parameters][125]
-- [sizeOf][126]
+- [labelOf][100]
+  - [Parameters][101]
+- [isRead][102]
+  - [Parameters][103]
+- [fromWhatItHolds][104]
+  - [Parameters][105]
+- [worthALine][106]
+  - [Parameters][107]
+- [longSections][108]
+  - [Parameters][109]
+- [sectionsOf][110]
+  - [Parameters][111]
+- [sectionsByPart][112]
+  - [Parameters][113]
+- [byPart][114]
+- [planExplore][115]
+  - [Parameters][116]
+- [known][117]
+- [known][118]
+- [steps][119]
+  - [][120]
+  - [][121]
+- [work][122]
+- [answeredBy][123]
+- [nodes][124]
+- [nodes][125]
+- [index][126]
   - [Parameters][127]
-- [waitsOn][128]
+- [index][128]
   - [Parameters][129]
-- [gather][130]
+- [below][130]
   - [Parameters][131]
-- [waits][132]
-  - [Parameters][133]
-- [filter][134]
-- [sizeOfAll][135]
-  - [Parameters][136]
-- [groups][137]
-- [pack][138]
-  - [Parameters][139]
-- [group][140]
-- [inParts][141]
+- [all][132]
+- [][133]
+- [hasText][134]
+  - [Parameters][135]
+- [current][136]
+  - [Parameters][137]
+- [current][138]
+- [hashes][139]
+  - [Parameters][140]
+- [add][141]
   - [Parameters][142]
-- [plan][143]
+- [sizeOf][143]
   - [Parameters][144]
-- [plan][145]
-- [plan][146]
-- [plan][147]
-- [plan][148]
-- [pieces][149]
-- [packed][150]
-- [shortWithDigests][151]
-- [take][152]
+- [waitsOn][145]
+  - [Parameters][146]
+- [gather][147]
+  - [Parameters][148]
+- [waits][149]
+  - [Parameters][150]
+- [filter][151]
+- [sizeOfAll][152]
   - [Parameters][153]
-- [alone][154]
-  - [Parameters][155]
-- [headingPath][156]
-  - [Parameters][157]
-- [counted][158]
+- [groups][154]
+- [pack][155]
+  - [Parameters][156]
+- [group][157]
+- [inParts][158]
   - [Parameters][159]
-- [documentsUnder][160]
+- [plan][160]
   - [Parameters][161]
-- [documentBlock][162]
-  - [Parameters][163]
-- [descriptionBlock][164]
-  - [Parameters][165]
-- [whyLeft][166]
-  - [Parameters][167]
-- [SECTION_MARK][168]
-- [asking][169]
+- [plan][162]
+- [plan][163]
+- [plan][164]
+- [plan][165]
+- [pieces][166]
+- [packed][167]
+- [shortWithDigests][168]
+- [take][169]
   - [Parameters][170]
-- [SectionAsk][171]
-- [sectionsAskedFor][172]
-  - [Parameters][173]
-- [askedFor][174]
-  - [Parameters][175]
-- [partHeading][176]
-  - [Parameters][177]
-- [exploreMessages][178]
-  - [Parameters][179]
-- [blocks][180]
-- [left][181]
-- [cleanAnswer][182]
-  - [Parameters][183]
-- [headingKey][184]
-  - [Parameters][185]
-- [headingText][186]
+- [alone][171]
+  - [Parameters][172]
+- [headingPath][173]
+  - [Parameters][174]
+- [counted][175]
+  - [Parameters][176]
+- [documentsUnder][177]
+  - [Parameters][178]
+- [documentBlock][179]
+  - [Parameters][180]
+- [descriptionBlock][181]
+  - [Parameters][182]
+- [whyLeft][183]
+  - [Parameters][184]
+- [SECTION_MARK][185]
+- [asking][186]
   - [Parameters][187]
-- [LINE_MOST][188]
-- [digestOf][189]
+- [SectionAsk][188]
+- [sectionsAskedFor][189]
   - [Parameters][190]
-- [parseDigests][191]
+- [askedFor][191]
   - [Parameters][192]
-- [byLast][193]
-- [match][194]
-  - [Parameters][195]
-- [bodies][196]
-- [loose][197]
-- [at][198]
-- [found][199]
-- [found][200]
-- [found][201]
-- [partAnswer][202]
-  - [Parameters][203]
-- [jobs][204]
-- [CONVERT_WORKFLOW][205]
-- [STRUCTURE_STEP][206]
-- [ConversionPlan][207]
-  - [Properties][208]
-- [requestSteps][209]
-  - [Parameters][210]
-  - [][211]
-- [copyOf][212]
-  - [Parameters][213]
-- [headings][214]
-- [headings][215]
-- [sourceOf][216]
-  - [Parameters][217]
-- [requestsFor][218]
-  - [Parameters][219]
-- [startConversion][220]
-  - [Parameters][221]
-- [exploreNode][222]
-  - [Parameters][223]
-- [get][224]
-  - [Parameters][225]
-- [nodeOf][226]
+- [partHeading][193]
+  - [Parameters][194]
+- [exploreMessages][195]
+  - [Parameters][196]
+- [blocks][197]
+- [left][198]
+- [cleanAnswer][199]
+  - [Parameters][200]
+- [headingKey][201]
+  - [Parameters][202]
+- [headingText][203]
+  - [Parameters][204]
+- [LINE_MOST][205]
+- [digestOf][206]
+  - [Parameters][207]
+- [parseDigests][208]
+  - [Parameters][209]
+- [byLast][210]
+- [match][211]
+  - [Parameters][212]
+- [bodies][213]
+- [loose][214]
+- [at][215]
+- [found][216]
+- [found][217]
+- [found][218]
+- [partAnswer][219]
+  - [Parameters][220]
+- [jobs][221]
+- [CONVERT_WORKFLOW][222]
+- [STRUCTURE_STEP][223]
+- [ConversionPlan][224]
+  - [Properties][225]
+- [requestSteps][226]
   - [Parameters][227]
-- [read][228]
-- [lines][229]
-- [lines][230]
-- [lines][231]
-- [keep][232]
-  - [Parameters][233]
-- [planExploring][234]
-  - [Parameters][235]
-- [planExploring][236]
-  - [Parameters][237]
-- [exploreJob][238]
-  - [Parameters][239]
-- [exploreAndWait][240]
-  - [Parameters][241]
-- [currentDigests][242]
-  - [Parameters][243]
-- [dropJobsForStory][244]
-  - [Parameters][245]
-- [jobs/live][246]
-- [JobActivity][247]
-  - [Properties][248]
-- [activity][249]
-- [setActivity][250]
-  - [Parameters][251]
-- [addChars][252]
-  - [Parameters][253]
-- [clearActivity][254]
-  - [Parameters][255]
-- [jobs/runner][256]
-- [kinds][257]
-- [kinds][258]
-- [kinds][259]
-- [kinds][260]
-- [ResolvedModel][261]
-  - [Properties][262]
-- [JobKind][263]
-- [StepRun][264]
-  - [Properties][265]
-- [running][266]
-- [registerJobKind][267]
+  - [][228]
+- [copyOf][229]
+  - [Parameters][230]
+- [headings][231]
+- [headings][232]
+- [sourceOf][233]
+  - [Parameters][234]
+- [startConversion][235]
+  - [Parameters][236]
+- [exploreNode][237]
+  - [Parameters][238]
+- [get][239]
+  - [Parameters][240]
+- [nodeOf][241]
+  - [Parameters][242]
+- [read][243]
+- [lines][244]
+- [lines][245]
+- [lines][246]
+- [keep][247]
+  - [Parameters][248]
+- [planExploring][249]
+  - [Parameters][250]
+- [planExploring][251]
+  - [Parameters][252]
+- [exploreJob][253]
+  - [Parameters][254]
+- [exploreAndWait][255]
+  - [Parameters][256]
+- [currentDigests][257]
+  - [Parameters][258]
+- [dropJobsForStory][259]
+  - [Parameters][260]
+- [jobs/live][261]
+- [JobActivity][262]
+  - [Properties][263]
+- [activity][264]
+- [setActivity][265]
+  - [Parameters][266]
+- [addChars][267]
   - [Parameters][268]
-- [messageOf][269]
+- [clearActivity][269]
   - [Parameters][270]
-- [RETRY][271]
-- [TRANSIENT][272]
-- [isTransient][273]
-  - [Parameters][274]
-- [pause][275]
-  - [Parameters][276]
-- [MOST_STEPS_AT_ONCE][277]
-- [readySteps][278]
-  - [Parameters][279]
-- [roomOf][280]
-  - [Parameters][281]
-- [isRunning][282]
+- [jobs/runner][271]
+- [kinds][272]
+- [kinds][273]
+- [kinds][274]
+- [kinds][275]
+- [ResolvedModel][276]
+  - [Properties][277]
+- [JobKind][278]
+- [StepRun][279]
+  - [Properties][280]
+- [running][281]
+- [registerJobKind][282]
   - [Parameters][283]
-- [resolveWorkflow][284]
+- [messageOf][284]
   - [Parameters][285]
-- [settings][286]
-- [][287]
-- [chatModel][288]
+- [RETRY][286]
+- [TRANSIENT][287]
+- [isTransient][288]
   - [Parameters][289]
-- [resolveModel][290]
+- [pause][290]
   - [Parameters][291]
-- [resolveJob][292]
-  - [Parameters][293]
-- [startJob][294]
-  - [Parameters][295]
-- [][296]
-- [jobId][297]
-- [stopping][298]
-  - [Parameters][299]
-- [inFlight][300]
-- [failed][301]
-- [run][302]
-  - [Parameters][303]
-- [getJob][304]
-- [getJob][305]
-- [pauseJob][306]
-  - [Parameters][307]
-- [cancelJob][308]
-  - [Parameters][309]
-- [resumeJob][310]
-  - [Parameters][311]
-- [jobs/sections][312]
-- [SourceLine][313]
-  - [Properties][314]
-- [PlannedHeading][315]
-  - [Properties][316]
-- [Unit][317]
-  - [Properties][318]
-- [Request][319]
-  - [Properties][320]
-- [REQUEST_CHARS][321]
-- [STRUCTURE_CHARS][322]
-- [DEEPEST][323]
-- [linesOfLayout][324]
-  - [Parameters][325]
-- [linesOfText][326]
-  - [Parameters][327]
-- [bodySize][328]
-  - [Parameters][329]
-- [chars][330]
-- [wordsOfTitle][331]
-  - [Parameters][332]
-- [titleMatch][333]
-  - [Parameters][334]
-- [][335]
-- [wrappedLength][336]
-  - [Parameters][337]
-- [NUMBER][338]
-- [numbered][339]
+- [MOST_STEPS_AT_ONCE][292]
+- [readySteps][293]
+  - [Parameters][294]
+- [roomOf][295]
+  - [Parameters][296]
+- [isRunning][297]
+  - [Parameters][298]
+- [resolveWorkflow][299]
+  - [Parameters][300]
+- [settings][301]
+- [][302]
+- [chatModel][303]
+  - [Parameters][304]
+- [resolveModel][305]
+  - [Parameters][306]
+- [resolveJob][307]
+  - [Parameters][308]
+- [startJob][309]
+  - [Parameters][310]
+- [][311]
+- [jobId][312]
+- [stopping][313]
+  - [Parameters][314]
+- [inFlight][315]
+- [failed][316]
+- [run][317]
+  - [Parameters][318]
+- [getJob][319]
+- [getJob][320]
+- [pauseJob][321]
+  - [Parameters][322]
+- [cancelJob][323]
+  - [Parameters][324]
+- [resumeJob][325]
+  - [Parameters][326]
+- [jobs/sections][327]
+- [SourceLine][328]
+  - [Properties][329]
+- [PlannedHeading][330]
+  - [Properties][331]
+- [Unit][332]
+  - [Properties][333]
+- [Request][334]
+  - [Properties][335]
+- [REQUEST_CHARS][336]
+- [STRUCTURE_CHARS][337]
+- [DEEPEST][338]
+- [linesOfLayout][339]
   - [Parameters][340]
-- [numbered][341]
-- [LABEL][342]
-- [placeBookmarks][343]
+- [linesOfText][341]
+  - [Parameters][342]
+- [bodySize][343]
   - [Parameters][344]
-- [pageStart][345]
-- [pageEnd][346]
-- [][347]
-- [taken][348]
-- [printed][349]
-  - [Parameters][350]
-- [spans][351]
-- [max][352]
-- [byHeight][353]
-  - [Parameters][354]
-- [placed][355]
-- [placed][356]
-- [waiting][357]
-- [settle][358]
+- [chars][345]
+- [wordsOfTitle][346]
+  - [Parameters][347]
+- [titleMatch][348]
+  - [Parameters][349]
+- [][350]
+- [wrappedLength][351]
+  - [Parameters][352]
+- [NUMBER][353]
+- [numbered][354]
+  - [Parameters][355]
+- [numbered][356]
+- [LABEL][357]
+- [placeBookmarks][358]
   - [Parameters][359]
-- [runningKey][360]
-  - [Parameters][361]
-- [MARGIN][362]
-- [RUNNING_BUCKET][363]
-- [EDGE_SLACK][364]
-- [runningLines][365]
-  - [Parameters][366]
-- [runningAtEdge][367]
-  - [Parameters][368]
-- [edges][369]
-- [seen][370]
-- [line][371]
-- [SAME_SIZE][372]
-- [larger][373]
+- [pageStart][360]
+- [pageEnd][361]
+- [][362]
+- [taken][363]
+- [printed][364]
+  - [Parameters][365]
+- [spans][366]
+- [max][367]
+- [byHeight][368]
+  - [Parameters][369]
+- [placed][370]
+- [placed][371]
+- [waiting][372]
+- [settle][373]
   - [Parameters][374]
-- [outranks][375]
+- [runningKey][375]
   - [Parameters][376]
-- [setAlike][377]
-  - [Parameters][378]
-- [setAsHeading][379]
-  - [Parameters][380]
-- [nextWithText][381]
-  - [Parameters][382]
-- [previousWithText][383]
-  - [Parameters][384]
-- [styleHeadings][385]
-  - [Parameters][386]
-- [Open][387]
-- [open][388]
-- [sibling][389]
-- [Look][390]
-  - [Properties][391]
-- [lookOf][392]
+- [MARGIN][377]
+- [RUNNING_BUCKET][378]
+- [EDGE_SLACK][379]
+- [runningLines][380]
+  - [Parameters][381]
+- [runningAtEdge][382]
+  - [Parameters][383]
+- [edges][384]
+- [seen][385]
+- [line][386]
+- [SAME_SIZE][387]
+- [larger][388]
+  - [Parameters][389]
+- [outranks][390]
+  - [Parameters][391]
+- [setAlike][392]
   - [Parameters][393]
-- [sameLook][394]
+- [setAsHeading][394]
   - [Parameters][395]
-- [structureOfLayout][396]
+- [nextWithText][396]
   - [Parameters][397]
-- [structureMessages][398]
+- [previousWithText][398]
   - [Parameters][399]
-- [parseStructure][400]
+- [styleHeadings][400]
   - [Parameters][401]
-- [unitsOf][402]
-  - [Parameters][403]
-- [units][404]
-- [charsOf][405]
-  - [Parameters][406]
-- [cutPoint][407]
+- [Open][402]
+- [open][403]
+- [sibling][404]
+- [Look][405]
+  - [Properties][406]
+- [lookOf][407]
   - [Parameters][408]
-- [splitUnit][409]
+- [sameLook][409]
   - [Parameters][410]
-- [parts][411]
-- [planRequests][412]
-  - [Parameters][413]
-- [requests][414]
-- [headingLine][415]
+- [structureOfLayout][411]
+  - [Parameters][412]
+- [structureMessages][413]
+  - [Parameters][414]
+- [parseStructure][415]
   - [Parameters][416]
-- [requestText][417]
+- [unitsOf][417]
   - [Parameters][418]
-- [givenHeadings][419]
-  - [Parameters][420]
-- [unit][421]
-- [ancestorsOf][422]
+- [units][419]
+- [charsOf][420]
+  - [Parameters][421]
+- [cutPoint][422]
   - [Parameters][423]
-- [above][424]
-- [requestLabel][425]
-  - [Parameters][426]
+- [splitUnit][424]
+  - [Parameters][425]
+- [parts][426]
+- [planRequests][427]
+  - [Parameters][428]
+- [requests][429]
+- [headingLine][430]
+  - [Parameters][431]
+- [requestText][432]
+  - [Parameters][433]
+- [givenHeadings][434]
+  - [Parameters][435]
+- [unit][436]
+- [ancestorsOf][437]
+  - [Parameters][438]
+- [above][439]
+- [requestLabel][440]
+  - [Parameters][441]
 
 ## jobs/convert
 
@@ -468,13 +483,13 @@ The line under a table's header row.
 
 How far an answer's word count may stray from its text's before it is refused.
 
-Type: [number][427]
+Type: [number][442]
 
 ## COUNTED_FROM
 
 Below this many words a request is too short for the count to mean anything.
 
-Type: [number][427]
+Type: [number][442]
 
 ## unfence
 
@@ -482,9 +497,9 @@ Strip a code fence a model may have wrapped the whole answer in.
 
 ### Parameters
 
-- `answer` **[string][428]**&#x20;
+- `answer` **[string][443]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## conversionMessages
 
@@ -492,13 +507,13 @@ The messages that ask a model to convert one request.
 
 ### Parameters
 
-- `args` **[Object][429]**&#x20;
-  - `args.title` **[string][428]** The document's title, for the model's bearings
-  - `args.text` **[string][428]** The request's text, headings written in
-  - `args.above` **[Array][430]<[PlannedHeading][315]>** The headings the text sits under
-  - `args.continued` **[boolean][431]** Whether the text goes on from a section begun before it
+- `args` **[Object][444]**&#x20;
+  - `args.title` **[string][443]** The document's title, for the model's bearings
+  - `args.text` **[string][443]** The request's text, headings written in
+  - `args.above` **[Array][445]<[PlannedHeading][330]>** The headings the text sits under
+  - `args.continued` **[boolean][446]** Whether the text goes on from a section begun before it
 
-Returns **[Array][430]<{role: [string][428], content: [string][428]}>**&#x20;
+Returns **[Array][445]<{role: [string][443], content: [string][443]}>**&#x20;
 
 ## wordCount
 
@@ -507,9 +522,9 @@ pipes and a page's numbers count for nothing on either side.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
-Returns **[number][427]**&#x20;
+Returns **[number][442]**&#x20;
 
 ## withoutRepeats
 
@@ -521,19 +536,19 @@ that share a line or two word for word are not a passage given twice.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## firstAt
 
-Type: [Map][432]<[string][428], [number][427]>
+Type: [Map][447]<[string][443], [number][442]>
 
 ## REPEATED_RUN
 
 How many lines in a row have to repeat an earlier run to be a passage given twice.
 
-Type: [number][427]
+Type: [number][442]
 
 ## editDistance
 
@@ -541,8 +556,8 @@ How many single-character edits turn one string into another.
 
 ### Parameters
 
-- `a` **[string][428]**&#x20;
-- `b` **[string][428]**&#x20;
+- `a` **[string][443]**&#x20;
+- `b` **[string][443]**&#x20;
 
 ## headingMatch
 
@@ -552,8 +567,8 @@ a PDF that reads `ti` as `8` gives `Rou8nes` — or not the same heading.
 
 ### Parameters
 
-- `written` **[string][428]**&#x20;
-- `given` **[string][428]**&#x20;
+- `written` **[string][443]**&#x20;
+- `given` **[string][443]**&#x20;
 
 Returns **(`"same"` | `"near"` | null)**&#x20;
 
@@ -566,10 +581,10 @@ written in as Markdown, are left as they are.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
-- `given` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `text` **[string][443]**&#x20;
+- `given` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## fixHeadings
 
@@ -587,14 +602,14 @@ before the next one.
 
 ### Parameters
 
-- `markdown` **[string][428]**&#x20;
-- `given` **[Array][430]<[PlannedHeading][315]>**&#x20;
-- `floor` **[number][427]** The level an added heading must be below: 6,
+- `markdown` **[string][443]**&#x20;
+- `given` **[Array][445]<[PlannedHeading][330]>**&#x20;
+- `floor` **[number][442]** The level an added heading must be below: 6,
   where nothing may be added, as a conversion has it; lower lets a model
   add headings under the given ones
-- `empty` **[Array][430]<[boolean][431]>?** For each given heading, whether it has no text of its own (optional, default `[]`)
+- `empty` **[Array][445]<[boolean][446]>?** For each given heading, whether it has no text of its own (optional, default `[]`)
 
-Returns **{markdown: [string][428], missing: [Array][430]<[PlannedHeading][315]>}**&#x20;
+Returns **{markdown: [string][443], missing: [Array][445]<[PlannedHeading][330]>}**&#x20;
 
 ## checkConversion
 
@@ -605,13 +620,13 @@ made up.
 
 ### Parameters
 
-- `args` **[Object][429]**&#x20;
-  - `args.text` **[string][428]** What was sent
-  - `args.markdown` **[string][428]** The answer, headings put right
-  - `args.missing` **[Array][430]<[PlannedHeading][315]>** Given headings the answer lacks
-  - `args.finishReason` **([string][428] | null)?**&#x20;
+- `args` **[Object][444]**&#x20;
+  - `args.text` **[string][443]** What was sent
+  - `args.markdown` **[string][443]** The answer, headings put right
+  - `args.missing` **[Array][445]<[PlannedHeading][330]>** Given headings the answer lacks
+  - `args.finishReason` **([string][443] | null)?**&#x20;
 
-Returns **([string][428] | null)** What is wrong, or null when nothing is
+Returns **([string][443] | null)** What is wrong, or null when nothing is
 
 ## cellsOf
 
@@ -619,7 +634,7 @@ The columns of a table row.
 
 ### Parameters
 
-- `row` **[string][428]**&#x20;
+- `row` **[string][443]**&#x20;
 
 ## joinConverted
 
@@ -631,10 +646,10 @@ a model given a table's middle makes its first row the header.
 
 ### Parameters
 
-- `first` **[string][428]**&#x20;
-- `second` **[string][428]**&#x20;
+- `first` **[string][443]**&#x20;
+- `second` **[string][443]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## splitRequest
 
@@ -644,10 +659,10 @@ its middle. Null when there is nothing to cut.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `request` **[Request][319]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `request` **[Request][334]**&#x20;
 
-Returns **(\[[Request][319], [Request][319]] | null)**&#x20;
+Returns **(\[[Request][334], [Request][334]] | null)**&#x20;
 
 ## convertRequest
 
@@ -656,15 +671,15 @@ check fails — ask again as two halves, twice over at most.
 
 ### Parameters
 
-- `args` **[Object][429]**&#x20;
-  - `args.title` **[string][428]**&#x20;
-  - `args.lines` **[Array][430]<[SourceLine][313]>**&#x20;
-  - `args.headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
-  - `args.request` **[Request][319]**&#x20;
+- `args` **[Object][444]**&#x20;
+  - `args.title` **[string][443]**&#x20;
+  - `args.lines` **[Array][445]<[SourceLine][328]>**&#x20;
+  - `args.headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
+  - `args.request` **[Request][334]**&#x20;
   - `args.ask` &#x20;
   - `args.note` &#x20;
 
-- `depth` **[number][427]?** How many times this request has been halved already (optional, default `0`)
+- `depth` **[number][442]?** How many times this request has been halved already (optional, default `0`)
 
 ## assemble
 
@@ -673,9 +688,9 @@ links to its sections on top.
 
 ### Parameters
 
-- `outputs` **[Array][430]<[string][428]>** In request order
+- `outputs` **[Array][445]<[string][443]>** In request order
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## addUsage
 
@@ -685,6 +700,125 @@ Returns **[string][428]**&#x20;
 - `b` **any**&#x20;
 
 Returns **any**&#x20;
+
+## jobs/estimate
+
+About what a job comes to before it is asked for: the tokens
+a conversion reads and writes, and what they cost on a model whose price is
+known.
+
+A conversion's figures are measured, not reasoned out: 47 documents
+converted through the harness (`harness/convert.js`), 7.3 million
+characters in 410 requests, on one model thinking at the effort it thinks
+at untold. A conversion reads its text in requests that each carry the
+prompt and the headings written in, writes it back as Markdown a little
+longer than it came, and thinks nearly as much again as it writes. A text
+whose headings a model has to find, which is every text but a PDF with
+bookmarks, is read once more before that, with its lines numbered.
+
+Document by document the tokens written ran from two thirds of the figure
+here to half as much again, so what this gives is the size of the job, not
+its bill. Nothing has measured another effort, or another model's
+thinking, so a model that thinks is counted the same at every effort.
+
+## CHARS_PER_TOKEN
+
+Characters to a token, as the texts converted came to.
+
+Type: [number][442]
+
+## CHARS_PER_TOKEN
+
+Characters to a token, counted low: a PDF's text is noisy, and too much is refused.
+
+Type: [number][442]
+
+## SENT
+
+What the requests send for each token of the text: the prompt, and the headings written in.
+
+Type: [number][442]
+
+## NUMBERED
+
+What the request for the headings sends for each token of a text it reads whole: every line, numbered.
+
+Type: [number][442]
+
+## NUMBERED_BRIEF
+
+The same for a text past `STRUCTURE_CHARS`, which sends only the lines that could be headings.
+
+Type: [number][442]
+
+## WRITTEN
+
+What comes back for each token of the text: its Markdown.
+
+Type: [number][442]
+
+## THOUGHT
+
+What a model that thinks adds to that for each token of the text.
+
+Type: [number][442]
+
+## tokensIn
+
+About how many tokens a text comes to.
+
+### Parameters
+
+- `chars` **[number][442]** Its length
+
+Returns **[number][442]**&#x20;
+
+## conversionTokens
+
+About how many tokens a conversion of a text reads and writes, what the
+model thinks counted with what it writes, as it is billed. The headings
+are counted as found by a model: a PDF with bookmarks is read once, not
+twice.
+
+### Parameters
+
+- `chars` **[number][442]** The text's length
+- `thinks` **[boolean][446]?** Whether the model thinks as it converts (optional, default `false`)
+
+Returns **{read: [number][442], written: [number][442]}**&#x20;
+
+## costOf
+
+What tokens cost on a model, in dollars.
+
+### Parameters
+
+- `tokens` **{read: [number][442], written: [number][442]}**&#x20;
+- `pricing` **{prompt: [number][442], completion: [number][442]}** A token read, and
+  a token written, in dollars
+
+Returns **[number][442]**&#x20;
+
+## tokenCount
+
+A count of tokens rounded as an estimate should be: `800`, `12k`, `1.5M`.
+
+### Parameters
+
+- `tokens` **[number][442]**&#x20;
+
+Returns **[string][443]**&#x20;
+
+## formatCost
+
+An estimated cost, to two figures at most: `$0.42`, `$4.30`, `$13`,
+`$1,300`. `Free` for nothing, and `less than $0.01` for next to it.
+
+### Parameters
+
+- `dollars` **[number][442]**&#x20;
+
+Returns **[string][443]**&#x20;
 
 ## jobs/explore
 
@@ -735,37 +869,37 @@ project as it stands when it runs through an `ExploreReader`.
 
 ## SECTION_WORDS
 
-Type: [number][427]
+Type: [number][442]
 
 ## SECTION_WORDS
 
-Type: [number][427]
+Type: [number][442]
 
 ## SECTION_WORDS
 
 A section this long, its subsections with it, gets a line of its own on its
 document's digest. Shorter, it is quicker to read than to describe.
 
-Type: [number][427]
+Type: [number][442]
 
 ## ExploreNode
 
 A document or folder as explore sees it.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `id` **[string][428]**&#x20;
-- `path` **[string][428]** As the tools give it: `Notes/Elara`, and `/` for the project
-- `title` **[string][428]**&#x20;
+- `id` **[string][443]**&#x20;
+- `path` **[string][443]** As the tools give it: `Notes/Elara`, and `/` for the project
+- `title` **[string][443]**&#x20;
 - `type` **(`"folder"` | `"text"` | `"file"`)**&#x20;
-- `text` **[string][428]** What is read of it: a text's markdown, the text
+- `text` **[string][443]** What is read of it: a text's markdown, the text
   read out of a file; '' for a folder
-- `words` **[number][427]**&#x20;
-- `leftOut` **[string][428]?** Why it is not read, said in its folder's
+- `words` **[number][442]**&#x20;
+- `leftOut` **[string][443]?** Why it is not read, said in its folder's
   digest: `a codebase`, `a file with no text`
-- `children` **[Array][430]<[ExploreNode][46]>** The ones shown to the model, in the outline's
+- `children` **[Array][445]<[ExploreNode][64]>** The ones shown to the model, in the outline's
   order: a folder's, or a document's that holds others
 - `digest` **Digest?**&#x20;
 
@@ -774,75 +908,75 @@ Type: [Object][429]
 What a step puts together from: a digest made already, a short document's
 text, an earlier step's answer, or something not read, by name.
 
-Type: ({digest: [string][428]} | {text: [string][428]} | {step: [string][428]} | {left: [string][428]})
+Type: ({digest: [string][443]} | {text: [string][443]} | {step: [string][443]} | {left: [string][443]})
 
 ## ExploreWork
 
 One request of an explore job.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
 - `kind` **(`"read"` | `"part"` | `"gather"`)** Read documents whole, read part of
   one, or put together what was said of others
-- `reads` **[Array][430]<[string][428]>?** read: the documents whose text it sends
-- `whole` **[string][428]?** read: the folder read whole, when it is one
-- `of` **[string][428]?** part: the document it reads part of; gather: the
+- `reads` **[Array][445]<[string][443]>?** read: the documents whose text it sends
+- `whole` **[string][443]?** read: the folder read whole, when it is one
+- `of` **[string][443]?** part: the document it reads part of; gather: the
   document or folder it puts together
-- `from` **[number][427]?** part: its first line, of `linesOfText`
-- `to` **[number][427]?** part: its end, exclusive
-- `part` **[number][427]?** part, and a gather in parts: which, from 1
-- `parts` **[number][427]?** How many parts there are
-- `pieces` **[Array][430]<[Piece][48]>?** gather: what it reads
-- `answers` **Record<[string][428], [string][428]>** What it describes, by id, with
+- `from` **[number][442]?** part: its first line, of `linesOfText`
+- `to` **[number][442]?** part: its end, exclusive
+- `part` **[number][442]?** part, and a gather in parts: which, from 1
+- `parts` **[number][442]?** How many parts there are
+- `pieces` **[Array][445]<[Piece][66]>?** gather: what it reads
+- `answers` **Record<[string][443], [string][443]>** What it describes, by id, with
   what each digest is made from. Empty for a part, whose answer only goes
   into what is put together from it.
-- `drop` **[Array][430]<[string][428]>?** Short documents whose old digests go: they are
+- `drop` **[Array][445]<[string][443]>?** Short documents whose old digests go: they are
   read as part of their folder's now
-- `sections` **Record<[string][428], [Array][430]<[string][428]>>?** read and part: the long
+- `sections` **Record<[string][443], [Array][445]<[string][443]>>?** read and part: the long
   sections whose headings it reads, by link, by the document's id: each is
   asked for a line
-- `sectionsFrom` **[Array][430]<[string][428]>?** gather of a document read in parts:
+- `sectionsFrom` **[Array][445]<[string][443]>?** gather of a document read in parts:
   the parts whose answers hold its sections' lines
 
 ## ExplorePlan
 
 What an explore job is planned from.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `rootId` **[string][428]** What was explored: a folder, a document, or the
+- `rootId` **[string][443]** What was explored: a folder, a document, or the
   project's root
-- `budget` **[number][427]** How much text a request carries, in characters
-- `work` **Record<[string][428], [ExploreWork][49]>** By step id
+- `budget` **[number][442]** How much text a request carries, in characters
+- `work` **Record<[string][443], [ExploreWork][67]>** By step id
 
 ## PlannedExplore
 
 A plan, and what it will cost.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `plan` **[ExplorePlan][51]**&#x20;
-- `steps` **[Array][430]\<JobStep>**&#x20;
-- `documents` **[number][427]** How many documents it reads
-- `chars` **[number][427]** About how much text it sends, in all
+- `plan` **[ExplorePlan][69]**&#x20;
+- `steps` **[Array][445]\<JobStep>**&#x20;
+- `documents` **[number][442]** How many documents it reads
+- `chars` **[number][442]** About how much text it sends, in all
 
 ## ExploreReader
 
 What a step reads, as the project is when it runs.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ## SECTIONS_MOST
 
 The most sections of one document that get a line: the longest first.
 
-Type: [number][427]
+Type: [number][442]
 
 ## SHORT_WORDS
 
@@ -850,49 +984,43 @@ A document shorter than this has no digest of its own: its text is about as
 short as one would be, and it is read in its folder's. A note of a hundred
 words is worth a line of its own in the listing; a standup of forty is not.
 
-Type: [number][427]
+Type: [number][442]
 
 ## PACK_MOST
 
 How many documents one request describes at most, when several go together.
 
-Type: [number][427]
+Type: [number][442]
 
 ## DEFAULT_BUDGET
 
 What a request carries where nothing says how long a context the model has.
 
-Type: [number][427]
+Type: [number][442]
 
 ## MOST_BUDGET
 
 The most a request carries: past this a description gets worse rather than better.
 
-Type: [number][427]
+Type: [number][442]
 
 ## DIGEST_CHARS
 
 What a digest comes to, about, for planning what is put together from them.
 
-Type: [number][427]
+Type: [number][442]
 
 ## OVERHEAD
 
 What each document costs in a request beside its text: its tags and path.
 
-Type: [number][427]
-
-## CHARS_PER_TOKEN
-
-Characters to a token, counted low: a PDF's text is noisy, and too much is refused.
-
-Type: [number][427]
+Type: [number][442]
 
 ## KEPT_TOKENS
 
 Tokens kept for the prompt around the text and for the answer.
 
-Type: [number][427]
+Type: [number][442]
 
 ## budgetFor
 
@@ -903,9 +1031,9 @@ says.
 
 ### Parameters
 
-- `contextLength` **([number][427] | [undefined][433])** In tokens
+- `contextLength` **([number][442] | [undefined][448])** In tokens
 
-Returns **[number][427]**&#x20;
+Returns **[number][442]**&#x20;
 
 ## bases
 
@@ -913,7 +1041,7 @@ Documents' bases as last worked out, by id, with what they were worked out
 from. The listing asks after every digest on every turn, and a document
 whose text is the same string as before needs no hashing again.
 
-Type: [Map][432]<[string][428], {title: [string][428], text: [string][428], basis: [string][428]}>
+Type: [Map][447]<[string][443], {title: [string][443], text: [string][443], basis: [string][443]}>
 
 ## documentBasis
 
@@ -921,9 +1049,9 @@ What a document's digest is made from, hashed: its title and its text.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## folderBasis
 
@@ -933,10 +1061,10 @@ changed, added, hidden or taken out below changes it.
 
 ### Parameters
 
-- `folder` **[ExploreNode][46]**&#x20;
-- `known` **[Map][432]<[string][428], [string][428]>?** Folders worked out already (optional, default `new Map()`)
+- `folder` **[ExploreNode][64]**&#x20;
+- `known` **[Map][447]<[string][443], [string][443]>?** Folders worked out already (optional, default `new Map()`)
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## basisOf
 
@@ -944,10 +1072,10 @@ What a document's or a folder's digest is made from.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
-- `known` **[Map][432]<[string][428], [string][428]>?** Worked out already, by id
+- `node` **[ExploreNode][64]**&#x20;
+- `known` **[Map][447]<[string][443], [string][443]>?** Worked out already, by id
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## partsOf
 
@@ -958,10 +1086,10 @@ PDF's page markers out and keeps each line's page.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
-- `budget` **[number][427]**&#x20;
+- `text` **[string][443]**&#x20;
+- `budget` **[number][442]**&#x20;
 
-Returns **[Array][430]<{from: [number][427], to: [number][427], chars: [number][427]}>**&#x20;
+Returns **[Array][445]<{from: [number][442], to: [number][442], chars: [number][442]}>**&#x20;
 
 ## partText
 
@@ -970,22 +1098,22 @@ A part's text, with its page markers written back in where the page turns.
 ### Parameters
 
 - `lines` &#x20;
-- `from` **[number][427]**&#x20;
-- `to` **[number][427]**&#x20;
+- `from` **[number][442]**&#x20;
+- `to` **[number][442]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## out
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## page
 
-Type: ([number][427] | null)
+Type: ([number][442] | null)
 
 ## page
 
-Type: ([number][427] | null)
+Type: ([number][442] | null)
 
 ## pagesOf
 
@@ -994,10 +1122,10 @@ The pages a part runs over, as a label says them: `pp. 12–19`.
 ### Parameters
 
 - `lines` &#x20;
-- `from` **[number][427]**&#x20;
-- `to` **[number][427]**&#x20;
+- `from` **[number][442]**&#x20;
+- `to` **[number][442]**&#x20;
 
-Returns **[string][428]** '' for a text without pages
+Returns **[string][443]** '' for a text without pages
 
 ## labelOf
 
@@ -1006,13 +1134,13 @@ a slash.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## isRead
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## fromWhatItHolds
 
@@ -1021,13 +1149,13 @@ document's that holds others and has no text of its own.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## worthALine
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## longSections
 
@@ -1037,7 +1165,7 @@ nearly the whole document is left to the document's own line.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## sectionsOf
 
@@ -1046,9 +1174,9 @@ request to ask a line of each.
 
 ### Parameters
 
-- `docs` **[Array][430]<[ExploreNode][46]>**&#x20;
+- `docs` **[Array][445]<[ExploreNode][64]>**&#x20;
 
-Returns **(Record<[string][428], [Array][430]<[string][428]>> | [undefined][433])**&#x20;
+Returns **(Record<[string][443], [Array][445]<[string][443]>> | [undefined][448])**&#x20;
 
 ## sectionsByPart
 
@@ -1058,14 +1186,14 @@ in order.
 
 ### Parameters
 
-- `doc` **[ExploreNode][46]**&#x20;
-- `parts` **[Array][430]<{from: [number][427], to: [number][427]}>**&#x20;
+- `doc` **[ExploreNode][64]**&#x20;
+- `parts` **[Array][445]<{from: [number][442], to: [number][442]}>**&#x20;
 
-Returns **[Map][432]<[number][427], [Array][430]<[string][428]>>** The sections' links, by part
+Returns **[Map][447]<[number][442], [Array][445]<[string][443]>>** The sections' links, by part
 
 ## byPart
 
-Type: [Map][432]<[number][427], [Array][430]<[string][428]>>
+Type: [Map][447]<[number][442], [Array][445]<[string][443]>>
 
 ## planExplore
 
@@ -1076,22 +1204,22 @@ for; in a folder, one too short to need a line is read as it is.
 
 ### Parameters
 
-- `root` **[ExploreNode][46]**&#x20;
-- `budget` **[number][427]** How much text a request carries
+- `root` **[ExploreNode][64]**&#x20;
+- `budget` **[number][442]** How much text a request carries
 
-Returns **[PlannedExplore][53]**&#x20;
-
-## known
-
-Type: [Map][432]<[string][428], [string][428]>
+Returns **[PlannedExplore][71]**&#x20;
 
 ## known
 
-Type: [Map][432]<[string][428], [string][428]>
+Type: [Map][447]<[string][443], [string][443]>
+
+## known
+
+Type: [Map][447]<[string][443], [string][443]>
 
 ## steps
 
-Type: [Array][430]\<JobStep>
+Type: [Array][445]\<JobStep>
 
 ###
 
@@ -1103,7 +1231,7 @@ Type: const
 
 ## work
 
-Type: Record<[string][428], [ExploreWork][49]>
+Type: Record<[string][443], [ExploreWork][67]>
 
 ## answeredBy
 
@@ -1111,7 +1239,7 @@ The step that answers for each document or folder. @type {Map\<string, string>}
 
 ## nodes
 
-Type: [Map][432]<[string][428], [ExploreNode][46]>
+Type: [Map][447]<[string][443], [ExploreNode][64]>
 
 ## nodes
 
@@ -1119,7 +1247,7 @@ Type: [Map][432]<[string][428], [ExploreNode][46]>
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## index
 
@@ -1131,59 +1259,59 @@ Type: [Map][432]<[string][428], [ExploreNode][46]>
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## all
 
-Type: [Array][430]<[ExploreNode][46]>
+Type: [Array][445]<[ExploreNode][64]>
 
 ##
 
-Type: [ExploreNode][46]
+Type: [ExploreNode][64]
 
 ## hasText
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## current
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## current
 
-Type: [Array][430]<[Unit][317]>
+Type: [Array][445]<[Unit][332]>
 
 ## hashes
 
 ### Parameters
 
-- `answered` **[Array][430]<[ExploreNode][46]>**&#x20;
+- `answered` **[Array][445]<[ExploreNode][64]>**&#x20;
 
 ## add
 
 ### Parameters
 
-- `prefix` **[string][428]**&#x20;
-- `label` **[string][428]**&#x20;
-- `after` **[Array][430]<[string][428]>**&#x20;
-- `item` **[ExploreWork][49]**&#x20;
-- `sent` **[number][427]**&#x20;
+- `prefix` **[string][443]**&#x20;
+- `label` **[string][443]**&#x20;
+- `after` **[Array][445]<[string][443]>**&#x20;
+- `item` **[ExploreWork][67]**&#x20;
+- `sent` **[number][442]**&#x20;
 
 ## sizeOf
 
 ### Parameters
 
-- `piece` **[Piece][48]**&#x20;
+- `piece` **[Piece][66]**&#x20;
 
 ## waitsOn
 
 ### Parameters
 
-- `piece` **[Piece][48]**&#x20;
+- `piece` **[Piece][66]**&#x20;
 
 ## gather
 
@@ -1192,28 +1320,28 @@ will not all go in one request.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
-- `pieces` **[Array][430]<[Piece][48]>**&#x20;
-- `drop` **[Array][430]<[string][428]>?** (optional, default `[]`)
-- `sectionsFrom` **[Array][430]<[string][428]>?** For a document: the parts its sections' lines are in (optional, default `[]`)
+- `node` **[ExploreNode][64]**&#x20;
+- `pieces` **[Array][445]<[Piece][66]>**&#x20;
+- `drop` **[Array][445]<[string][443]>?** (optional, default `[]`)
+- `sectionsFrom` **[Array][445]<[string][443]>?** For a document: the parts its sections' lines are in (optional, default `[]`)
 
-Returns **[string][428]** The step that answers for it
+Returns **[string][443]** The step that answers for it
 
 ## waits
 
 ### Parameters
 
-- `some` **[Array][430]<[Piece][48]>**&#x20;
+- `some` **[Array][445]<[Piece][66]>**&#x20;
 
 ## filter
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## sizeOfAll
 
 ### Parameters
 
-- `some` **[Array][430]<[Piece][48]>**&#x20;
+- `some` **[Array][445]<[Piece][66]>**&#x20;
 
 ## groups
 
@@ -1223,11 +1351,11 @@ Read documents small enough to go together, several to a request.
 
 ### Parameters
 
-- `docs` **[Array][430]<[ExploreNode][46]>**&#x20;
+- `docs` **[Array][445]<[ExploreNode][64]>**&#x20;
 
 ## group
 
-Type: [Array][430]<[ExploreNode][46]>
+Type: [Array][445]<[ExploreNode][64]>
 
 ## inParts
 
@@ -1235,7 +1363,7 @@ Read a document too long for one request in parts, then put it together.
 
 ### Parameters
 
-- `doc` **[ExploreNode][46]**&#x20;
+- `doc` **[ExploreNode][64]**&#x20;
 
 ## plan
 
@@ -1243,41 +1371,41 @@ Plan a folder and what is under it.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
-Returns **[boolean][431]** Whether it has a digest, or will
-
-## plan
-
-Type: [ConversionPlan][207]
+Returns **[boolean][446]** Whether it has a digest, or will
 
 ## plan
 
-Type: [ConversionPlan][207]
+Type: [ConversionPlan][224]
 
 ## plan
 
-Type: [ConversionPlan][207]
+Type: [ConversionPlan][224]
+
+## plan
+
+Type: [ConversionPlan][224]
 
 ## plan
 
 ## pieces
 
-Type: [Array][430]<[Piece][48]>
+Type: [Array][445]<[Piece][66]>
 
 ## packed
 
-Type: [Array][430]<[ExploreNode][46]>
+Type: [Array][445]<[ExploreNode][64]>
 
 ## shortWithDigests
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## take
 
 ### Parameters
 
-- `child` **[ExploreNode][46]**&#x20;
+- `child` **[ExploreNode][64]**&#x20;
 
 ## alone
 
@@ -1285,7 +1413,7 @@ A document asked for, and what it holds, each described by itself.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## headingPath
 
@@ -1293,13 +1421,13 @@ A path as a heading writes it: a folder's with a slash, the project's as `/`.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## counted
 
 ### Parameters
 
-- `n` **[number][427]**&#x20;
+- `n` **[number][442]**&#x20;
 
 ## documentsUnder
 
@@ -1307,9 +1435,9 @@ How many documents are under a folder.
 
 ### Parameters
 
-- `folder` **[ExploreNode][46]**&#x20;
+- `folder` **[ExploreNode][64]**&#x20;
 
-Returns **[number][427]**&#x20;
+Returns **[number][442]**&#x20;
 
 ## documentBlock
 
@@ -1317,7 +1445,7 @@ A document's text, as a request sends it.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## descriptionBlock
 
@@ -1325,7 +1453,7 @@ A digest made already, as a request sends it.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## whyLeft
 
@@ -1333,13 +1461,13 @@ Why something is not read, as a request names it.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
 
 ## SECTION_MARK
 
 What joins a document's path to a section's title in a heading.
 
-Type: [string][428]
+Type: [string][443]
 
 ## asking
 
@@ -1347,14 +1475,14 @@ The headings an answer is to be given under, as the request asks for them.
 
 ### Parameters
 
-- `headings` **[Array][430]<[string][428]>**&#x20;
+- `headings` **[Array][445]<[string][443]>**&#x20;
 
 ## SectionAsk
 
 A section asked for a line: the document it is in, its link, and the
 heading it is answered under. Its id is the document's and its link.
 
-Type: {id: [string][428], path: [string][428], of: [string][428], link: [string][428]}
+Type: {id: [string][443], path: [string][443], of: [string][443], link: [string][443]}
 
 ## sectionsAskedFor
 
@@ -1363,10 +1491,10 @@ link is gone since it was planned is not asked.
 
 ### Parameters
 
-- `sections` **(Record<[string][428], [Array][430]<[string][428]>> | [undefined][433])**&#x20;
-- `read` **[ExploreReader][55]**&#x20;
+- `sections` **(Record<[string][443], [Array][445]<[string][443]>> | [undefined][448])**&#x20;
+- `read` **[ExploreReader][73]**&#x20;
 
-Returns **[Array][430]<[SectionAsk][171]>**&#x20;
+Returns **[Array][445]<[SectionAsk][188]>**&#x20;
 
 ## askedFor
 
@@ -1375,10 +1503,10 @@ is for. Documents and folders; the sections are `sectionsAskedFor`'s.
 
 ### Parameters
 
-- `work` **[ExploreWork][49]**&#x20;
-- `read` **[ExploreReader][55]**&#x20;
+- `work` **[ExploreWork][67]**&#x20;
+- `read` **[ExploreReader][73]**&#x20;
 
-Returns **[Array][430]<{id: [string][428], path: [string][428]}>**&#x20;
+Returns **[Array][445]<{id: [string][443], path: [string][443]}>**&#x20;
 
 ## partHeading
 
@@ -1386,8 +1514,8 @@ The heading a part, or a gather in parts, is answered under.
 
 ### Parameters
 
-- `node` **[ExploreNode][46]**&#x20;
-- `work` **[ExploreWork][49]**&#x20;
+- `node` **[ExploreNode][64]**&#x20;
+- `work` **[ExploreWork][67]**&#x20;
 
 ## exploreMessages
 
@@ -1397,18 +1525,18 @@ gone, or been hidden, since it was planned.
 
 ### Parameters
 
-- `work` **[ExploreWork][49]**&#x20;
-- `read` **[ExploreReader][55]**&#x20;
+- `work` **[ExploreWork][67]**&#x20;
+- `read` **[ExploreReader][73]**&#x20;
 
-Returns **([Array][430]<{role: [string][428], content: [string][428]}> | null)**&#x20;
+Returns **([Array][445]<{role: [string][443], content: [string][443]}> | null)**&#x20;
 
 ## blocks
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## left
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## cleanAnswer
 
@@ -1417,9 +1545,9 @@ the text, and a code fence around the whole.
 
 ### Parameters
 
-- `answer` **[string][428]**&#x20;
+- `answer` **[string][443]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## headingKey
 
@@ -1428,9 +1556,9 @@ taken away.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## headingText
 
@@ -1439,15 +1567,15 @@ on its own in bold.
 
 ### Parameters
 
-- `line` **[string][428]**&#x20;
+- `line` **[string][443]**&#x20;
 
-Returns **([string][428] | null)**&#x20;
+Returns **([string][443] | null)**&#x20;
 
 ## LINE_MOST
 
 The longest a line is kept, in characters; a longer one is cut at a word.
 
-Type: [number][427]
+Type: [number][442]
 
 ## digestOf
 
@@ -1456,9 +1584,9 @@ that wrote a single paragraph has its first sentence for the line.
 
 ### Parameters
 
-- `body` **[string][428]**&#x20;
+- `body` **[string][443]**&#x20;
 
-Returns **({line: [string][428], text: [string][428]} | null)**&#x20;
+Returns **({line: [string][443], text: [string][443]} | null)**&#x20;
 
 ## parseDigests
 
@@ -1471,46 +1599,46 @@ A section's heading is also found by its title alone.
 
 ### Parameters
 
-- `answer` **[string][428]**&#x20;
-- `asked` **[Array][430]<{id: [string][428], path: [string][428]}>**&#x20;
-- `$2` **[Object][429]** (optional, default `{}`)
+- `answer` **[string][443]**&#x20;
+- `asked` **[Array][445]<{id: [string][443], path: [string][443]}>**&#x20;
+- `$2` **[Object][444]** (optional, default `{}`)
   - `$2.alone` (optional, default `true`)
 
-Returns **[Map][432]<[string][428], {line: [string][428], text: [string][428]}>**&#x20;
+Returns **[Map][447]<[string][443], {line: [string][443], text: [string][443]}>**&#x20;
 
 ## byLast
 
-Type: [Map][432]<[string][428], [Array][430]<[string][428]>>
+Type: [Map][447]<[string][443], [Array][445]<[string][443]>>
 
 ## match
 
 ### Parameters
 
-- `heading` **[string][428]**&#x20;
+- `heading` **[string][443]**&#x20;
 
 ## bodies
 
-Type: [Map][432]<[string][428], [Array][430]<[string][428]>>
+Type: [Map][447]<[string][443], [Array][445]<[string][443]>>
 
 ## loose
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## at
 
-Type: ([string][428] | null)
+Type: ([string][443] | null)
 
 ## found
 
-Type: [Map][432]<[string][428], {line: [string][428], text: [string][428]}>
+Type: [Map][447]<[string][443], {line: [string][443], text: [string][443]}>
 
 ## found
 
-Type: [Array][430]<[number][427]>
+Type: [Array][445]<[number][442]>
 
 ## found
 
-Type: [Array][430]<[PlannedHeading][315]>
+Type: [Array][445]<[PlannedHeading][330]>
 
 ## partAnswer
 
@@ -1519,10 +1647,10 @@ for what is put together from it.
 
 ### Parameters
 
-- `answer` **[string][428]**&#x20;
-- `path` **[string][428]** What it is part of, as its heading names it
+- `answer` **[string][443]**&#x20;
+- `path` **[string][443]** What it is part of, as its heading names it
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## jobs
 
@@ -1549,24 +1677,24 @@ chat's.
 
 The workflow whose model converts documents; see `useApplicationState().workflows`.
 
-Type: [string][428]
+Type: [string][443]
 
 ## STRUCTURE_STEP
 
 The step that asks for a text's headings, when its PDF has no bookmarks.
 
-Type: [string][428]
+Type: [string][443]
 
 ## ConversionPlan
 
 What a conversion planned from: the source as lines, its headings once
 known, and the requests cut along them.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `title` **[string][428]** The source's title, for the model and for the copy's name
+- `title` **[string][443]** The source's title, for the model and for the copy's name
 
 ## requestSteps
 
@@ -1574,7 +1702,7 @@ The steps for a plan's requests.
 
 ### Parameters
 
-- `plan` **[ConversionPlan][207]**&#x20;
+- `plan` **[ConversionPlan][224]**&#x20;
 
 ###
 
@@ -1586,14 +1714,14 @@ The copy a conversion of a document wrote before, if it is still there.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
-- `sourceId` **[string][428]**&#x20;
+- `storyId` **[string][443]**&#x20;
+- `sourceId` **[string][443]**&#x20;
 
 ## headings
 
 ## headings
 
-Type: [Array][430]<[PlannedHeading][315]>
+Type: [Array][445]<[PlannedHeading][330]>
 
 ## sourceOf
 
@@ -1606,16 +1734,6 @@ below them — and the stored text otherwise.
 
 - `document` &#x20;
 
-## requestsFor
-
-About how many requests a conversion of a text makes, for asking first.
-
-### Parameters
-
-- `text` **[string][428]**&#x20;
-
-Returns **[number][427]**&#x20;
-
 ## startConversion
 
 Plan a document's conversion and start it. The section tree comes from
@@ -1624,12 +1742,12 @@ model for it, and the requests are planned when it answers.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
-- `documentId` **[string][428]**&#x20;
+- `storyId` **[string][443]**&#x20;
+- `documentId` **[string][443]**&#x20;
 
 <!---->
 
-- Throws **[Error][434]** When the document has no text to convert
+- Throws **[Error][449]** When the document has no text to convert
 
 ## exploreNode
 
@@ -1639,13 +1757,13 @@ file with no text named and not read. Null for one gone or hidden.
 
 ### Parameters
 
-- `id` **[string][428]**&#x20;
+- `id` **[string][443]**&#x20;
 
 ## get
 
 ### Parameters
 
-- `at` **[string][428]**&#x20;
+- `at` **[string][443]**&#x20;
 
 ## nodeOf
 
@@ -1657,22 +1775,22 @@ file with no text named and not read. Null for one gone or hidden.
 
 ## lines
 
-Type: [Map][432]<[string][428], [Map][432]<[string][428], [string][428]>>
+Type: [Map][447]<[string][443], [Map][447]<[string][443], [string][443]>>
 
 ## lines
 
-Type: [Array][430]<[SourceLine][313]>
+Type: [Array][445]<[SourceLine][328]>
 
 ## lines
 
-Type: [Array][430]<[SourceLine][313]>
+Type: [Array][445]<[SourceLine][328]>
 
 ## keep
 
 ### Parameters
 
 - `asks` &#x20;
-- `said` **[Map][432]<[string][428], {line: [string][428]}>**&#x20;
+- `said` **[Map][447]<[string][443], {line: [string][443]}>**&#x20;
 
 ## planExploring
 
@@ -1693,14 +1811,14 @@ chat that asks.
 
 ### Parameters
 
-- `id` **[string][428]**&#x20;
+- `id` **[string][443]**&#x20;
 - `preset` &#x20;
 
 <!---->
 
-- Throws **[Error][434]** When it is gone or hidden, or a chat on the preset could not run
+- Throws **[Error][449]** When it is gone or hidden, or a chat on the preset could not run
 
-Returns **[Promise][435]\<PlannedExploring>**&#x20;
+Returns **[Promise][450]\<PlannedExploring>**&#x20;
 
 ## exploreJob
 
@@ -1709,8 +1827,8 @@ model it was planned for, kept on the job.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
-- `id` **[string][428]** A folder, a document, or the project's root
+- `storyId` **[string][443]**&#x20;
+- `id` **[string][443]** A folder, a document, or the project's root
 - `planned` **PlannedExploring**&#x20;
 
 ## exploreAndWait
@@ -1722,10 +1840,10 @@ again goes on from there.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
-- `id` **[string][428]**&#x20;
+- `storyId` **[string][443]**&#x20;
+- `id` **[string][443]**&#x20;
 - `planned` **PlannedExploring** From `planExploring`
-- `$3` **[Object][429]** (optional, default `{}`)
+- `$3` **[Object][444]** (optional, default `{}`)
   - `$3.signal` &#x20;
   - `$3.progress` &#x20;
 
@@ -1738,7 +1856,7 @@ stands when this is called, and asked of as often as needed after.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
+- `storyId` **[string][443]**&#x20;
 
 ## dropJobsForStory
 
@@ -1748,9 +1866,9 @@ spent on a document that is going.
 
 ### Parameters
 
-- `storyId` **[string][428]**&#x20;
+- `storyId` **[string][443]**&#x20;
 
-Returns **[Promise][435]\<void>**&#x20;
+Returns **[Promise][450]\<void>**&#x20;
 
 ## jobs/live
 
@@ -1763,20 +1881,20 @@ for as long as the request is, and a reload starts it over.
 
 ## JobActivity
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
 - `phase` **(`"asking"` | `"checking"` | `"retrying"` | `"fallback"` | `"finishing"`)**&#x20;
-- `since` **[number][427]** When this phase began
-- `started` **[number][427]** When this run of the job began: the job's
+- `since` **[number][442]** When this phase began
+- `started` **[number][442]** When this run of the job began: the job's
   `elapsed` plus the time since is how long it has run in all
-- `detail` **[string][428]?** A line on what is being done: the step, a note from the kind
-- `chars` **[number][427]?** How much of the answer has come back so far
+- `detail` **[string][443]?** A line on what is being done: the step, a note from the kind
+- `chars` **[number][442]?** How much of the answer has come back so far
 
 ## activity
 
-Type: Record<[string][428], [JobActivity][247]>
+Type: Record<[string][443], [JobActivity][262]>
 
 ## setActivity
 
@@ -1784,9 +1902,9 @@ Say what a job is doing.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 - `phase` &#x20;
-- `detail` **[string][428]?**&#x20;
+- `detail` **[string][443]?**&#x20;
 
 ## addChars
 
@@ -1794,8 +1912,8 @@ Note how much of an answer has come back.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
-- `chars` **[number][427]** Added since the last note
+- `jobId` **[string][443]**&#x20;
+- `chars` **[number][442]** Added since the last note
 
 ## clearActivity
 
@@ -1803,7 +1921,7 @@ Forget what a job was doing: it stopped.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 
 ## jobs/runner
 
@@ -1836,31 +1954,31 @@ into its project as it goes, so while it runs the project is its window's
 
 ## kinds
 
-Type: [Map][432]<[string][428], [JobKind][263]>
+Type: [Map][447]<[string][443], [JobKind][278]>
 
 ## ResolvedModel
 
 The way to ask a model: its connection, the model, the providers allowed
 and ignored for it, and the settings its requests are sent with.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `model` **[string][428]**&#x20;
+- `model` **[string][443]**&#x20;
 - `overrides` **any?** On top of AI_DEFAULTS, as a preset's `generationOverrides`
 
 ## JobKind
 
 What a kind of job supplies.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ## StepRun
 
 What a step is given to run with.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
@@ -1876,8 +1994,8 @@ Teach the runner a kind of job.
 
 ### Parameters
 
-- `name` **[string][428]**&#x20;
-- `kind` **[JobKind][263]**&#x20;
+- `name` **[string][443]**&#x20;
+- `kind` **[JobKind][278]**&#x20;
 
 ## messageOf
 
@@ -1909,17 +2027,17 @@ Wait, or stop waiting when the job is paused.
 
 ### Parameters
 
-- `ms` **[number][427]**&#x20;
+- `ms` **[number][442]**&#x20;
 - `signal` **AbortSignal**&#x20;
 
-Returns **[Promise][435]\<void>**&#x20;
+Returns **[Promise][450]\<void>**&#x20;
 
 ## MOST_STEPS_AT_ONCE
 
 However many requests its connection takes, a job has at most this many
 steps asking at once: a pause throws away what is in flight.
 
-Type: [number][427]
+Type: [number][442]
 
 ## readySteps
 
@@ -1928,9 +2046,9 @@ A step that names nothing waits on the one before it.
 
 ### Parameters
 
-- `steps` **[Array][430]\<JobStep>**&#x20;
+- `steps` **[Array][445]\<JobStep>**&#x20;
 
-Returns **[Array][430]\<JobStep>**&#x20;
+Returns **[Array][445]\<JobStep>**&#x20;
 
 ## roomOf
 
@@ -1941,7 +2059,7 @@ resolved: the step that starts then says why.
 
 - `job` **Job**&#x20;
 
-Returns **[Promise][435]<[number][427]>**&#x20;
+Returns **[Promise][450]<[number][442]>**&#x20;
 
 ## isRunning
 
@@ -1960,13 +2078,13 @@ model's settings (`runOn` in useAIConfig), with the workflow's own effort.
 
 ### Parameters
 
-- `name` **[string][428]** A workflow in the application state's `workflows`
+- `name` **[string][443]** A workflow in the application state's `workflows`
 
 <!---->
 
-- Throws **(ProviderNotConfiguredError | [Error][434])**&#x20;
+- Throws **(ProviderNotConfiguredError | [Error][449])**&#x20;
 
-Returns **[ResolvedModel][261]**&#x20;
+Returns **[ResolvedModel][276]**&#x20;
 
 ## settings
 
@@ -1986,7 +2104,7 @@ the job goes on as it was planned whatever is done to them after.
 
 <!---->
 
-- Throws **(ProviderNotConfiguredError | [Error][434])** What a chat on it would fail with
+- Throws **(ProviderNotConfiguredError | [Error][449])** What a chat on it would fail with
 
 Returns **JobModel**&#x20;
 
@@ -2002,7 +2120,7 @@ The way to ask a model a job keeps, or an error saying it can't be.
 
 - Throws **ProviderNotConfiguredError** When its connection is gone
 
-Returns **[ResolvedModel][261]**&#x20;
+Returns **[ResolvedModel][276]**&#x20;
 
 ## resolveJob
 
@@ -2017,9 +2135,9 @@ unless the writer gave it a model of its own then.
 
 <!---->
 
-- Throws **(ProviderNotConfiguredError | [Error][434])**&#x20;
+- Throws **(ProviderNotConfiguredError | [Error][449])**&#x20;
 
-Returns **[ResolvedModel][261]**&#x20;
+Returns **[ResolvedModel][276]**&#x20;
 
 ## startJob
 
@@ -2027,14 +2145,14 @@ Run a job from where it stands until it is done or stopped.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 
 <!---->
 
-- Throws **[Error][434]** When the job's project is open in another window, or has
+- Throws **[Error][449]** When the job's project is open in another window, or has
   changed there since this window had it
 
-Returns **[Promise][435]\<void>**&#x20;
+Returns **[Promise][450]\<void>**&#x20;
 
 ##
 
@@ -2083,7 +2201,7 @@ Stop a running job after the request in flight, keeping its place.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 
 ## cancelJob
 
@@ -2091,9 +2209,9 @@ Stop a job for good. A job not running is closed where it stands.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 
-Returns **[Promise][435]\<void>**&#x20;
+Returns **[Promise][450]\<void>**&#x20;
 
 ## resumeJob
 
@@ -2101,9 +2219,9 @@ Take up a paused or failed job again. A failed step is tried again.
 
 ### Parameters
 
-- `jobId` **[string][428]**&#x20;
+- `jobId` **[string][443]**&#x20;
 
-Returns **[Promise][435]\<void>**&#x20;
+Returns **[Promise][450]\<void>**&#x20;
 
 ## jobs/sections
 
@@ -2124,29 +2242,29 @@ each is set in and the page it is on, a text document's with neither.
 
 A line of the source, where it came from.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `text` **[string][428]** '' for a paragraph break
-- `page` **([number][427] | null)** Counted from one; null for a text without pages
-- `size` **[number][427]** The size it is set in; 0 when unknown
-- `y` **[number][427]?** Its height on the page, for placing a bookmark that names no line
-- `bold` **[boolean][431]?** Set in a bold face throughout
+- `text` **[string][443]** '' for a paragraph break
+- `page` **([number][442] | null)** Counted from one; null for a text without pages
+- `size` **[number][442]** The size it is set in; 0 when unknown
+- `y` **[number][442]?** Its height on the page, for placing a bookmark that names no line
+- `bold` **[boolean][446]?** Set in a bold face throughout
 
 ## PlannedHeading
 
 A heading of the tree, placed on the source.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `title` **[string][428]**&#x20;
-- `level` **[number][427]** 1 to 6
-- `line` **[number][427]** The line it starts at: its own printed line, or
+- `title` **[string][443]**&#x20;
+- `level` **[number][442]** 1 to 6
+- `line` **[number][442]** The line it starts at: its own printed line, or
   the line it is placed before when the source does not print it
-- `consumed` **[number][427]** How many source lines are the printed
+- `consumed` **[number][442]** How many source lines are the printed
   heading, and so are not body text; 0 when it is not printed
 
 ## Unit
@@ -2154,44 +2272,44 @@ Type: [Object][429]
 A stretch of the source that is converted as one: a section's body, or
 part of one too long for a request.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `heading` **([number][427] | null)** Index into the headings; null for what comes before the first
-- `from` **[number][427]** First body line
-- `to` **[number][427]** Exclusive
-- `part` **[number][427]** 0 for the part that opens with the heading
+- `heading` **([number][442] | null)** Index into the headings; null for what comes before the first
+- `from` **[number][442]** First body line
+- `to` **[number][442]** Exclusive
+- `part` **[number][442]** 0 for the part that opens with the heading
 
 ## Request
 
 What one request converts.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `id` **[string][428]**&#x20;
-- `units` **[Array][430]<[Unit][317]>**&#x20;
+- `id` **[string][443]**&#x20;
+- `units` **[Array][445]<[Unit][332]>**&#x20;
 
 ## REQUEST_CHARS
 
 How much source one request carries, in characters: about six thousand
 tokens of English, which comes back as about as many.
 
-Type: [number][427]
+Type: [number][442]
 
 ## STRUCTURE_CHARS
 
 How much text the structure request reads whole; past it, only the lines that could be headings.
 
-Type: [number][427]
+Type: [number][442]
 
 ## DEEPEST
 
 The deepest a heading goes in Markdown.
 
-Type: [number][427]
+Type: [number][442]
 
 ## linesOfLayout
 
@@ -2202,7 +2320,7 @@ in the text; each line carries its page.
 
 - `layout` &#x20;
 
-Returns **[Array][430]<[SourceLine][313]>**&#x20;
+Returns **[Array][445]<[SourceLine][328]>**&#x20;
 
 ## linesOfText
 
@@ -2211,9 +2329,9 @@ The lines of a stored text. A PDF's text as the importer wrote it carries
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
-Returns **[Array][430]<[SourceLine][313]>**&#x20;
+Returns **[Array][445]<[SourceLine][328]>**&#x20;
 
 ## bodySize
 
@@ -2221,13 +2339,13 @@ The size the body is set in: the one most characters have.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
 
-Returns **[number][427]** 0 when the lines carry no sizes
+Returns **[number][442]** 0 when the lines carry no sizes
 
 ## chars
 
-Type: [Map][432]<[number][427], [number][427]>
+Type: [Map][447]<[number][442], [number][442]>
 
 ## wordsOfTitle
 
@@ -2236,9 +2354,9 @@ and digits only, lower case, accents aside.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
-Returns **[Array][430]<[string][428]>**&#x20;
+Returns **[Array][445]<[string][443]>**&#x20;
 
 ## titleMatch
 
@@ -2249,15 +2367,15 @@ that wraps, and null when it is not the heading.
 
 ### Parameters
 
-- `line` **[Array][430]<[string][428]>** The line's words
-- `title` **[Array][430]<[string][428]>** The title's words
-- `text` **[string][428]?** The line as printed, for telling a gloss from more words (optional, default `''`)
+- `line` **[Array][445]<[string][443]>** The line's words
+- `title` **[Array][445]<[string][443]>** The title's words
+- `text` **[string][443]?** The line as printed, for telling a gloss from more words (optional, default `''`)
 
 Returns **(`"whole"` | `"start"` | null)**&#x20;
 
 ##
 
-Type: [number][427]
+Type: [number][442]
 
 ## wrappedLength
 
@@ -2266,11 +2384,11 @@ several: the first, and each after it while the title goes on.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `at` **[number][427]**&#x20;
-- `title` **[Array][430]<[string][428]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `at` **[number][442]**&#x20;
+- `title` **[Array][445]<[string][443]>**&#x20;
 
-Returns **[number][427]**&#x20;
+Returns **[number][442]**&#x20;
 
 ## NUMBER
 
@@ -2285,13 +2403,13 @@ it by name.
 
 ### Parameters
 
-- `title` **[string][428]** The bookmark's
-- `above` **([string][428] | null)** A label line printed above the heading
-- `printed` **[string][428]** The heading's own printed line
+- `title` **[string][443]** The bookmark's
+- `above` **([string][443] | null)** A label line printed above the heading
+- `printed` **[string][443]** The heading's own printed line
 
 ## numbered
 
-Type: [Array][430]<[string][428]>
+Type: [Array][445]<[string][443]>
 
 ## LABEL
 
@@ -2318,22 +2436,22 @@ neighbours.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
 - `outline` &#x20;
 
-Returns **[Array][430]<[PlannedHeading][315]>**&#x20;
+Returns **[Array][445]<[PlannedHeading][330]>**&#x20;
 
 ## pageStart
 
-Type: [Map][432]<[number][427], [number][427]>
+Type: [Map][447]<[number][442], [number][442]>
 
 ## pageEnd
 
-Type: [Map][432]<[number][427], [number][427]>
+Type: [Map][447]<[number][442], [number][442]>
 
 ##
 
-Type: [number][427]
+Type: [number][442]
 
 ## taken
 
@@ -2347,18 +2465,18 @@ not list its bookmarks in the order the pages print them.
 
 ### Parameters
 
-- `index` **[number][427]**&#x20;
-- `floor` **[number][427]**&#x20;
+- `index` **[number][442]**&#x20;
+- `floor` **[number][442]**&#x20;
 
-Returns **([PlannedHeading][315] | null)**&#x20;
+Returns **([PlannedHeading][330] | null)**&#x20;
 
 ## spans
 
-Type: [Array][430]<\[[number][427], [number][427], [boolean][431]]>
+Type: [Array][445]<\[[number][442], [number][442], [boolean][446]]>
 
 ## max
 
-Type: \[[number][427], [number][427], [boolean][431]]
+Type: \[[number][442], [number][442], [boolean][446]]
 
 ## byHeight
 
@@ -2366,15 +2484,15 @@ An unprinted bookmark at the height it points to, between `low` and `high`.
 
 ### Parameters
 
-- `index` **[number][427]**&#x20;
-- `low` **[number][427]**&#x20;
-- `high` **[number][427]**&#x20;
+- `index` **[number][442]**&#x20;
+- `low` **[number][442]**&#x20;
+- `high` **[number][442]**&#x20;
 
-Returns **[PlannedHeading][315]**&#x20;
+Returns **[PlannedHeading][330]**&#x20;
 
 ## placed
 
-Type: [Array][430]<[PlannedHeading][315]>
+Type: [Array][445]<[PlannedHeading][330]>
 
 ## placed
 
@@ -2382,7 +2500,7 @@ The headings placed so far, each with the open headings above it then. @type {Ar
 
 ## waiting
 
-Type: [Array][430]<[number][427]>
+Type: [Array][445]<[number][442]>
 
 ## settle
 
@@ -2391,8 +2509,8 @@ printed one is at `high`, whose level is `level`.
 
 ### Parameters
 
-- `high` **[number][427]**&#x20;
-- `level` **[number][427]**&#x20;
+- `high` **[number][442]**&#x20;
+- `level` **[number][442]**&#x20;
 
 ## runningKey
 
@@ -2401,25 +2519,25 @@ mark, so `Chapter 3 · 41` and `Chapter 3 · 42` read the same.
 
 ### Parameters
 
-- `text` **[string][428]**&#x20;
+- `text` **[string][443]**&#x20;
 
 ## MARGIN
 
 How much of a page, top and bottom, a running header or footer sits in.
 
-Type: [number][427]
+Type: [number][442]
 
 ## RUNNING_BUCKET
 
 How near two lines' heights have to be to be the same place on the page.
 
-Type: [number][427]
+Type: [number][442]
 
 ## EDGE_SLACK
 
 How far inside the page's outermost text a line may sit and still be outermost.
 
-Type: [number][427]
+Type: [number][442]
 
 ## runningLines
 
@@ -2432,10 +2550,10 @@ breaks a table that runs over a page and reads as a heading.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `heights` **[Map][432]<[number][427], [number][427]>** Each page's height, by page number
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `heights` **[Map][447]<[number][442], [number][442]>** Each page's height, by page number
 
-Returns **[Set][436]<[number][427]>** The lines' indices
+Returns **[Set][451]<[number][442]>** The lines' indices
 
 ## runningAtEdge
 
@@ -2444,37 +2562,37 @@ page, top and bottom, that repeat.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `heights` **[Map][432]<[number][427], [number][427]>**&#x20;
-- `gone` **[Set][436]<[number][427]>** Lines already taken, as if not there
-- `threshold` **[number][427]** How many pages a line has to be on
-- `streaks` **[boolean][431]** Whether three numbered pages running are enough
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `heights` **[Map][447]<[number][442], [number][442]>**&#x20;
+- `gone` **[Set][451]<[number][442]>** Lines already taken, as if not there
+- `threshold` **[number][442]** How many pages a line has to be on
+- `streaks` **[boolean][446]** Whether three numbered pages running are enough
 
-Returns **[Array][430]<[number][427]>**&#x20;
+Returns **[Array][445]<[number][442]>**&#x20;
 
 ## edges
 
-Type: [Map][432]<[number][427], {top: [number][427], bottom: [number][427]}>
+Type: [Map][447]<[number][442], {top: [number][442], bottom: [number][442]}>
 
 ## seen
 
-Type: [Map][432]<[string][428], {pages: [Set][436]<[number][427]>, at: [Array][430]<[number][427]>, numbered: [boolean][431]}>
+Type: [Map][447]<[string][443], {pages: [Set][451]<[number][442]>, at: [Array][445]<[number][442]>, numbered: [boolean][446]}>
 
 ## line
 
-Type: [number][427]
+Type: [number][442]
 
 ## SAME_SIZE
 
 Sizes within this share of each other are one size; a glyph's height jitters.
 
-Type: [number][427]
+Type: [number][442]
 
 ## larger
 
 ### Parameters
 
-- `a` **[number][427]** @param {number} b
+- `a` **[number][442]** @param {number} b
 - `b` &#x20;
 
 ## outranks
@@ -2504,8 +2622,8 @@ caption, or a line of a table of contents.
 
 ### Parameters
 
-- `line` **([SourceLine][313] | [undefined][433])**&#x20;
-- `body` **[number][427]**&#x20;
+- `line` **([SourceLine][328] | [undefined][448])**&#x20;
+- `body` **[number][442]**&#x20;
 
 ## nextWithText
 
@@ -2513,8 +2631,8 @@ The next line with text after `at`, within a few.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `at` **[number][427]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `at` **[number][442]**&#x20;
 
 ## previousWithText
 
@@ -2522,8 +2640,8 @@ The previous line with text before `at`, within a few.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `at` **[number][427]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `at` **[number][442]**&#x20;
 
 ## styleHeadings
 
@@ -2542,34 +2660,34 @@ are bookmarks: that is the title page.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `marked` **[Array][430]<[PlannedHeading][315]>** The headings already placed, from bookmarks
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `marked` **[Array][445]<[PlannedHeading][330]>** The headings already placed, from bookmarks
 
-Returns **[Array][430]<[PlannedHeading][315]>** Every heading, the marked ones and these, in text order
+Returns **[Array][445]<[PlannedHeading][330]>** Every heading, the marked ones and these, in text order
 
 ## Open
 
-Type: {level: [number][427], look: [Look][390], fixed: [boolean][431]}
+Type: {level: [number][442], look: [Look][405], fixed: [boolean][446]}
 
 ## open
 
-Type: [Array][430]<[Open][387]>
+Type: [Array][445]<[Open][402]>
 
 ## sibling
 
-Type: ({entry: [Open][387], above: [Array][430]<[Open][387]>} | null)
+Type: ({entry: [Open][402], above: [Array][445]<[Open][402]>} | null)
 
 ## Look
 
 How a heading is set: its size, and the size of the text under it.
 
-Type: [Object][429]
+Type: [Object][444]
 
 ### Properties
 
-- `size` **[number][427]** Infinity for a bookmark the page does not print, above everything
-- `bold` **[boolean][431]** Set in a bold face
-- `under` **[number][427]** The size of the first text after it; NaN when there is none
+- `size` **[number][442]** Infinity for a bookmark the page does not print, above everything
+- `bold` **[boolean][446]** Set in a bold face
+- `under` **[number][442]** The size of the first text after it; NaN when there is none
 
 ## lookOf
 
@@ -2579,10 +2697,10 @@ two spells, two monsters — where size alone is not enough: a stat block's
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `heading` **[PlannedHeading][315]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `heading` **[PlannedHeading][330]**&#x20;
 
-Returns **[Look][390]**&#x20;
+Returns **[Look][405]**&#x20;
 
 ## sameLook
 
@@ -2590,8 +2708,8 @@ Whether two headings are set alike.
 
 ### Parameters
 
-- `a` **[Look][390]**&#x20;
-- `b` **[Look][390]**&#x20;
+- `a` **[Look][405]**&#x20;
+- `b` **[Look][405]**&#x20;
 
 ## structureOfLayout
 
@@ -2614,11 +2732,11 @@ or standing alone.
 
 ### Parameters
 
-- `args` **[Object][429]**&#x20;
-  - `args.title` **[string][428]**&#x20;
-  - `args.lines` **[Array][430]<[SourceLine][313]>**&#x20;
+- `args` **[Object][444]**&#x20;
+  - `args.title` **[string][443]**&#x20;
+  - `args.lines` **[Array][445]<[SourceLine][328]>**&#x20;
 
-Returns **[Array][430]<{role: [string][428], content: [string][428]}>**&#x20;
+Returns **[Array][445]<{role: [string][443], content: [string][443]}>**&#x20;
 
 ## parseStructure
 
@@ -2628,14 +2746,14 @@ wraps takes the lines its title runs over.
 
 ### Parameters
 
-- `answer` **[string][428]** One heading per line: `<line> <level> <title>`
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
+- `answer` **[string][443]** One heading per line: `<line> <level> <title>`
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
 
 <!---->
 
-- Throws **[Error][434]** When the answer names no headings the lines have
+- Throws **[Error][449]** When the answer names no headings the lines have
 
-Returns **[Array][430]<[PlannedHeading][315]>**&#x20;
+Returns **[Array][445]<[PlannedHeading][330]>**&#x20;
 
 ## unitsOf
 
@@ -2646,14 +2764,14 @@ is in the tree either way.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[Array][430]<[Unit][317]>**&#x20;
+Returns **[Array][445]<[Unit][332]>**&#x20;
 
 ## units
 
-Type: [Array][430]<[Unit][317]>
+Type: [Array][445]<[Unit][332]>
 
 ## charsOf
 
@@ -2661,9 +2779,9 @@ How many characters a run of lines is.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `from` **[number][427]**&#x20;
-- `to` **[number][427]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `from` **[number][442]**&#x20;
+- `to` **[number][442]**&#x20;
 
 ## cutPoint
 
@@ -2673,12 +2791,12 @@ break, else at a line.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `from` **[number][427]**&#x20;
-- `to` **[number][427]**&#x20;
-- `budget` **[number][427]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `from` **[number][442]**&#x20;
+- `to` **[number][442]**&#x20;
+- `budget` **[number][442]**&#x20;
 
-Returns **[number][427]** The first line of the second piece
+Returns **[number][442]** The first line of the second piece
 
 ## splitUnit
 
@@ -2686,15 +2804,15 @@ Split a unit too long for one request into parts that fit.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `unit` **[Unit][317]**&#x20;
-- `budget` **[number][427]**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `unit` **[Unit][332]**&#x20;
+- `budget` **[number][442]**&#x20;
 
-Returns **[Array][430]<[Unit][317]>**&#x20;
+Returns **[Array][445]<[Unit][332]>**&#x20;
 
 ## parts
 
-Type: [Array][430]<[Unit][317]>
+Type: [Array][445]<[Unit][332]>
 
 ## planRequests
 
@@ -2704,15 +2822,15 @@ of its own.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `units` **[Array][430]<[Unit][317]>**&#x20;
-- `budget` **[number][427]?** (optional, default `REQUEST_CHARS`)
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `units` **[Array][445]<[Unit][332]>**&#x20;
+- `budget` **[number][442]?** (optional, default `REQUEST_CHARS`)
 
-Returns **[Array][430]<[Request][319]>**&#x20;
+Returns **[Array][445]<[Request][334]>**&#x20;
 
 ## requests
 
-Type: [Array][430]<[Request][319]>
+Type: [Array][445]<[Request][334]>
 
 ## headingLine
 
@@ -2720,7 +2838,7 @@ A heading as Markdown.
 
 ### Parameters
 
-- `heading` **[PlannedHeading][315]**&#x20;
+- `heading` **[PlannedHeading][330]**&#x20;
 
 ## requestText
 
@@ -2730,11 +2848,11 @@ page markers — a table that runs over a page arrives in one piece.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `request` **[Request][319]**&#x20;
-- `headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `request` **[Request][334]**&#x20;
+- `headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 ## givenHeadings
 
@@ -2742,14 +2860,14 @@ The headings a request's answer must carry, in order.
 
 ### Parameters
 
-- `request` **[Request][319]**&#x20;
-- `headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `request` **[Request][334]**&#x20;
+- `headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[Array][430]<[PlannedHeading][315]>**&#x20;
+Returns **[Array][445]<[PlannedHeading][330]>**&#x20;
 
 ## unit
 
-Type: [number][427]
+Type: [number][442]
 
 ## ancestorsOf
 
@@ -2759,14 +2877,14 @@ a subsection on its own, reads in its place.
 
 ### Parameters
 
-- `request` **[Request][319]**&#x20;
-- `headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `request` **[Request][334]**&#x20;
+- `headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[Array][430]<[PlannedHeading][315]>**&#x20;
+Returns **[Array][445]<[PlannedHeading][330]>**&#x20;
 
 ## above
 
-Type: [Array][430]<[PlannedHeading][315]>
+Type: [Array][445]<[PlannedHeading][330]>
 
 ## requestLabel
 
@@ -2775,11 +2893,11 @@ more it carries, and its pages when it has them.
 
 ### Parameters
 
-- `lines` **[Array][430]<[SourceLine][313]>**&#x20;
-- `request` **[Request][319]**&#x20;
-- `headings` **[Array][430]<[PlannedHeading][315]>**&#x20;
+- `lines` **[Array][445]<[SourceLine][328]>**&#x20;
+- `request` **[Request][334]**&#x20;
+- `headings` **[Array][445]<[PlannedHeading][330]>**&#x20;
 
-Returns **[string][428]**&#x20;
+Returns **[string][443]**&#x20;
 
 [1]: #jobsconvert
 [2]: #heading
@@ -2822,398 +2940,413 @@ Returns **[string][428]**&#x20;
 [39]: #parameters-13
 [40]: #addusage
 [41]: #parameters-14
-[42]: #jobsexplore
-[43]: #section_words
-[44]: #section_words-1
-[45]: #section_words-2
-[46]: #explorenode
-[47]: #properties
-[48]: #piece
-[49]: #explorework
-[50]: #properties-1
-[51]: #exploreplan
-[52]: #properties-2
-[53]: #plannedexplore
-[54]: #properties-3
-[55]: #explorereader
-[56]: #sections_most
-[57]: #short_words
-[58]: #pack_most
-[59]: #default_budget
-[60]: #most_budget
-[61]: #digest_chars
-[62]: #overhead
-[63]: #chars_per_token
-[64]: #kept_tokens
-[65]: #budgetfor
-[66]: #parameters-15
-[67]: #bases
-[68]: #documentbasis
-[69]: #parameters-16
-[70]: #folderbasis
-[71]: #parameters-17
-[72]: #basisof
-[73]: #parameters-18
-[74]: #partsof
-[75]: #parameters-19
-[76]: #parttext
-[77]: #parameters-20
-[78]: #out
-[79]: #page
-[80]: #page-1
-[81]: #pagesof
-[82]: #parameters-21
-[83]: #labelof
-[84]: #parameters-22
-[85]: #isread
-[86]: #parameters-23
-[87]: #fromwhatitholds
-[88]: #parameters-24
-[89]: #worthaline
-[90]: #parameters-25
-[91]: #longsections
-[92]: #parameters-26
-[93]: #sectionsof
-[94]: #parameters-27
-[95]: #sectionsbypart
-[96]: #parameters-28
-[97]: #bypart
-[98]: #planexplore
-[99]: #parameters-29
-[100]: #known
-[101]: #known-1
-[102]: #steps
-[103]: #
-[104]: #-1
-[105]: #work
-[106]: #answeredby
-[107]: #nodes
-[108]: #nodes-1
-[109]: #index
-[110]: #parameters-30
-[111]: #index-1
-[112]: #parameters-31
-[113]: #below
-[114]: #parameters-32
-[115]: #all
-[116]: #-2
-[117]: #hastext
-[118]: #parameters-33
-[119]: #current
-[120]: #parameters-34
-[121]: #current-1
-[122]: #hashes
-[123]: #parameters-35
-[124]: #add
-[125]: #parameters-36
-[126]: #sizeof
-[127]: #parameters-37
-[128]: #waitson
-[129]: #parameters-38
-[130]: #gather
-[131]: #parameters-39
-[132]: #waits
-[133]: #parameters-40
-[134]: #filter
-[135]: #sizeofall
-[136]: #parameters-41
-[137]: #groups
-[138]: #pack
-[139]: #parameters-42
-[140]: #group
-[141]: #inparts
-[142]: #parameters-43
-[143]: #plan
-[144]: #parameters-44
-[145]: #plan-1
-[146]: #plan-2
-[147]: #plan-3
-[148]: #plan-4
-[149]: #pieces
-[150]: #packed
-[151]: #shortwithdigests
-[152]: #take
-[153]: #parameters-45
-[154]: #alone
-[155]: #parameters-46
-[156]: #headingpath
-[157]: #parameters-47
-[158]: #counted
+[42]: #jobsestimate
+[43]: #chars_per_token
+[44]: #chars_per_token-1
+[45]: #sent
+[46]: #numbered
+[47]: #numbered_brief
+[48]: #written
+[49]: #thought
+[50]: #tokensin
+[51]: #parameters-15
+[52]: #conversiontokens
+[53]: #parameters-16
+[54]: #costof
+[55]: #parameters-17
+[56]: #tokencount
+[57]: #parameters-18
+[58]: #formatcost
+[59]: #parameters-19
+[60]: #jobsexplore
+[61]: #section_words
+[62]: #section_words-1
+[63]: #section_words-2
+[64]: #explorenode
+[65]: #properties
+[66]: #piece
+[67]: #explorework
+[68]: #properties-1
+[69]: #exploreplan
+[70]: #properties-2
+[71]: #plannedexplore
+[72]: #properties-3
+[73]: #explorereader
+[74]: #sections_most
+[75]: #short_words
+[76]: #pack_most
+[77]: #default_budget
+[78]: #most_budget
+[79]: #digest_chars
+[80]: #overhead
+[81]: #kept_tokens
+[82]: #budgetfor
+[83]: #parameters-20
+[84]: #bases
+[85]: #documentbasis
+[86]: #parameters-21
+[87]: #folderbasis
+[88]: #parameters-22
+[89]: #basisof
+[90]: #parameters-23
+[91]: #partsof
+[92]: #parameters-24
+[93]: #parttext
+[94]: #parameters-25
+[95]: #out
+[96]: #page
+[97]: #page-1
+[98]: #pagesof
+[99]: #parameters-26
+[100]: #labelof
+[101]: #parameters-27
+[102]: #isread
+[103]: #parameters-28
+[104]: #fromwhatitholds
+[105]: #parameters-29
+[106]: #worthaline
+[107]: #parameters-30
+[108]: #longsections
+[109]: #parameters-31
+[110]: #sectionsof
+[111]: #parameters-32
+[112]: #sectionsbypart
+[113]: #parameters-33
+[114]: #bypart
+[115]: #planexplore
+[116]: #parameters-34
+[117]: #known
+[118]: #known-1
+[119]: #steps
+[120]: #
+[121]: #-1
+[122]: #work
+[123]: #answeredby
+[124]: #nodes
+[125]: #nodes-1
+[126]: #index
+[127]: #parameters-35
+[128]: #index-1
+[129]: #parameters-36
+[130]: #below
+[131]: #parameters-37
+[132]: #all
+[133]: #-2
+[134]: #hastext
+[135]: #parameters-38
+[136]: #current
+[137]: #parameters-39
+[138]: #current-1
+[139]: #hashes
+[140]: #parameters-40
+[141]: #add
+[142]: #parameters-41
+[143]: #sizeof
+[144]: #parameters-42
+[145]: #waitson
+[146]: #parameters-43
+[147]: #gather
+[148]: #parameters-44
+[149]: #waits
+[150]: #parameters-45
+[151]: #filter
+[152]: #sizeofall
+[153]: #parameters-46
+[154]: #groups
+[155]: #pack
+[156]: #parameters-47
+[157]: #group
+[158]: #inparts
 [159]: #parameters-48
-[160]: #documentsunder
+[160]: #plan
 [161]: #parameters-49
-[162]: #documentblock
-[163]: #parameters-50
-[164]: #descriptionblock
-[165]: #parameters-51
-[166]: #whyleft
-[167]: #parameters-52
-[168]: #section_mark
-[169]: #asking
-[170]: #parameters-53
-[171]: #sectionask
-[172]: #sectionsaskedfor
-[173]: #parameters-54
-[174]: #askedfor
-[175]: #parameters-55
-[176]: #partheading
-[177]: #parameters-56
-[178]: #exploremessages
-[179]: #parameters-57
-[180]: #blocks
-[181]: #left
-[182]: #cleananswer
-[183]: #parameters-58
-[184]: #headingkey
-[185]: #parameters-59
-[186]: #headingtext
-[187]: #parameters-60
-[188]: #line_most
-[189]: #digestof
-[190]: #parameters-61
-[191]: #parsedigests
-[192]: #parameters-62
-[193]: #bylast
-[194]: #match
-[195]: #parameters-63
-[196]: #bodies
-[197]: #loose
-[198]: #at
-[199]: #found
-[200]: #found-1
-[201]: #found-2
-[202]: #partanswer
-[203]: #parameters-64
-[204]: #jobs
-[205]: #convert_workflow
-[206]: #structure_step
-[207]: #conversionplan
-[208]: #properties-4
-[209]: #requeststeps
-[210]: #parameters-65
-[211]: #-3
-[212]: #copyof
-[213]: #parameters-66
-[214]: #headings
-[215]: #headings-1
-[216]: #sourceof
-[217]: #parameters-67
-[218]: #requestsfor
-[219]: #parameters-68
-[220]: #startconversion
-[221]: #parameters-69
-[222]: #explorenode-1
-[223]: #parameters-70
-[224]: #get
-[225]: #parameters-71
-[226]: #nodeof
-[227]: #parameters-72
-[228]: #read
-[229]: #lines
-[230]: #lines-1
-[231]: #lines-2
-[232]: #keep
-[233]: #parameters-73
-[234]: #planexploring
-[235]: #parameters-74
-[236]: #planexploring-1
-[237]: #parameters-75
-[238]: #explorejob
-[239]: #parameters-76
-[240]: #exploreandwait
-[241]: #parameters-77
-[242]: #currentdigests
-[243]: #parameters-78
-[244]: #dropjobsforstory
-[245]: #parameters-79
-[246]: #jobslive
-[247]: #jobactivity
-[248]: #properties-5
-[249]: #activity
-[250]: #setactivity
-[251]: #parameters-80
-[252]: #addchars
-[253]: #parameters-81
-[254]: #clearactivity
-[255]: #parameters-82
-[256]: #jobsrunner
-[257]: #kinds
-[258]: #kinds-1
-[259]: #kinds-2
-[260]: #kinds-3
-[261]: #resolvedmodel
-[262]: #properties-6
-[263]: #jobkind
-[264]: #steprun
-[265]: #properties-7
-[266]: #running
-[267]: #registerjobkind
-[268]: #parameters-83
-[269]: #messageof
-[270]: #parameters-84
-[271]: #retry
-[272]: #transient
-[273]: #istransient
-[274]: #parameters-85
-[275]: #pause
-[276]: #parameters-86
-[277]: #most_steps_at_once
-[278]: #readysteps
-[279]: #parameters-87
-[280]: #roomof
-[281]: #parameters-88
-[282]: #isrunning
-[283]: #parameters-89
-[284]: #resolveworkflow
-[285]: #parameters-90
-[286]: #settings
-[287]: #-4
-[288]: #chatmodel
-[289]: #parameters-91
-[290]: #resolvemodel
-[291]: #parameters-92
-[292]: #resolvejob
-[293]: #parameters-93
-[294]: #startjob
-[295]: #parameters-94
-[296]: #-5
-[297]: #jobid
-[298]: #stopping
-[299]: #parameters-95
-[300]: #inflight
-[301]: #failed
-[302]: #run
-[303]: #parameters-96
-[304]: #getjob
-[305]: #getjob-1
-[306]: #pausejob
-[307]: #parameters-97
-[308]: #canceljob
-[309]: #parameters-98
-[310]: #resumejob
-[311]: #parameters-99
-[312]: #jobssections
-[313]: #sourceline
-[314]: #properties-8
-[315]: #plannedheading
-[316]: #properties-9
-[317]: #unit
-[318]: #properties-10
-[319]: #request
-[320]: #properties-11
-[321]: #request_chars
-[322]: #structure_chars
-[323]: #deepest
-[324]: #linesoflayout
-[325]: #parameters-100
-[326]: #linesoftext
-[327]: #parameters-101
-[328]: #bodysize
-[329]: #parameters-102
-[330]: #chars
-[331]: #wordsoftitle
-[332]: #parameters-103
-[333]: #titlematch
-[334]: #parameters-104
-[335]: #-6
-[336]: #wrappedlength
-[337]: #parameters-105
-[338]: #number
-[339]: #numbered
-[340]: #parameters-106
-[341]: #numbered-1
-[342]: #label
-[343]: #placebookmarks
-[344]: #parameters-107
-[345]: #pagestart
-[346]: #pageend
-[347]: #-7
-[348]: #taken
-[349]: #printed
-[350]: #parameters-108
-[351]: #spans
-[352]: #max
-[353]: #byheight
-[354]: #parameters-109
-[355]: #placed
-[356]: #placed-1
-[357]: #waiting
-[358]: #settle
-[359]: #parameters-110
-[360]: #runningkey
-[361]: #parameters-111
-[362]: #margin
-[363]: #running_bucket
-[364]: #edge_slack
-[365]: #runninglines
-[366]: #parameters-112
-[367]: #runningatedge
-[368]: #parameters-113
-[369]: #edges
-[370]: #seen
-[371]: #line
-[372]: #same_size
-[373]: #larger
+[162]: #plan-1
+[163]: #plan-2
+[164]: #plan-3
+[165]: #plan-4
+[166]: #pieces
+[167]: #packed
+[168]: #shortwithdigests
+[169]: #take
+[170]: #parameters-50
+[171]: #alone
+[172]: #parameters-51
+[173]: #headingpath
+[174]: #parameters-52
+[175]: #counted
+[176]: #parameters-53
+[177]: #documentsunder
+[178]: #parameters-54
+[179]: #documentblock
+[180]: #parameters-55
+[181]: #descriptionblock
+[182]: #parameters-56
+[183]: #whyleft
+[184]: #parameters-57
+[185]: #section_mark
+[186]: #asking
+[187]: #parameters-58
+[188]: #sectionask
+[189]: #sectionsaskedfor
+[190]: #parameters-59
+[191]: #askedfor
+[192]: #parameters-60
+[193]: #partheading
+[194]: #parameters-61
+[195]: #exploremessages
+[196]: #parameters-62
+[197]: #blocks
+[198]: #left
+[199]: #cleananswer
+[200]: #parameters-63
+[201]: #headingkey
+[202]: #parameters-64
+[203]: #headingtext
+[204]: #parameters-65
+[205]: #line_most
+[206]: #digestof
+[207]: #parameters-66
+[208]: #parsedigests
+[209]: #parameters-67
+[210]: #bylast
+[211]: #match
+[212]: #parameters-68
+[213]: #bodies
+[214]: #loose
+[215]: #at
+[216]: #found
+[217]: #found-1
+[218]: #found-2
+[219]: #partanswer
+[220]: #parameters-69
+[221]: #jobs
+[222]: #convert_workflow
+[223]: #structure_step
+[224]: #conversionplan
+[225]: #properties-4
+[226]: #requeststeps
+[227]: #parameters-70
+[228]: #-3
+[229]: #copyof
+[230]: #parameters-71
+[231]: #headings
+[232]: #headings-1
+[233]: #sourceof
+[234]: #parameters-72
+[235]: #startconversion
+[236]: #parameters-73
+[237]: #explorenode-1
+[238]: #parameters-74
+[239]: #get
+[240]: #parameters-75
+[241]: #nodeof
+[242]: #parameters-76
+[243]: #read
+[244]: #lines
+[245]: #lines-1
+[246]: #lines-2
+[247]: #keep
+[248]: #parameters-77
+[249]: #planexploring
+[250]: #parameters-78
+[251]: #planexploring-1
+[252]: #parameters-79
+[253]: #explorejob
+[254]: #parameters-80
+[255]: #exploreandwait
+[256]: #parameters-81
+[257]: #currentdigests
+[258]: #parameters-82
+[259]: #dropjobsforstory
+[260]: #parameters-83
+[261]: #jobslive
+[262]: #jobactivity
+[263]: #properties-5
+[264]: #activity
+[265]: #setactivity
+[266]: #parameters-84
+[267]: #addchars
+[268]: #parameters-85
+[269]: #clearactivity
+[270]: #parameters-86
+[271]: #jobsrunner
+[272]: #kinds
+[273]: #kinds-1
+[274]: #kinds-2
+[275]: #kinds-3
+[276]: #resolvedmodel
+[277]: #properties-6
+[278]: #jobkind
+[279]: #steprun
+[280]: #properties-7
+[281]: #running
+[282]: #registerjobkind
+[283]: #parameters-87
+[284]: #messageof
+[285]: #parameters-88
+[286]: #retry
+[287]: #transient
+[288]: #istransient
+[289]: #parameters-89
+[290]: #pause
+[291]: #parameters-90
+[292]: #most_steps_at_once
+[293]: #readysteps
+[294]: #parameters-91
+[295]: #roomof
+[296]: #parameters-92
+[297]: #isrunning
+[298]: #parameters-93
+[299]: #resolveworkflow
+[300]: #parameters-94
+[301]: #settings
+[302]: #-4
+[303]: #chatmodel
+[304]: #parameters-95
+[305]: #resolvemodel
+[306]: #parameters-96
+[307]: #resolvejob
+[308]: #parameters-97
+[309]: #startjob
+[310]: #parameters-98
+[311]: #-5
+[312]: #jobid
+[313]: #stopping
+[314]: #parameters-99
+[315]: #inflight
+[316]: #failed
+[317]: #run
+[318]: #parameters-100
+[319]: #getjob
+[320]: #getjob-1
+[321]: #pausejob
+[322]: #parameters-101
+[323]: #canceljob
+[324]: #parameters-102
+[325]: #resumejob
+[326]: #parameters-103
+[327]: #jobssections
+[328]: #sourceline
+[329]: #properties-8
+[330]: #plannedheading
+[331]: #properties-9
+[332]: #unit
+[333]: #properties-10
+[334]: #request
+[335]: #properties-11
+[336]: #request_chars
+[337]: #structure_chars
+[338]: #deepest
+[339]: #linesoflayout
+[340]: #parameters-104
+[341]: #linesoftext
+[342]: #parameters-105
+[343]: #bodysize
+[344]: #parameters-106
+[345]: #chars
+[346]: #wordsoftitle
+[347]: #parameters-107
+[348]: #titlematch
+[349]: #parameters-108
+[350]: #-6
+[351]: #wrappedlength
+[352]: #parameters-109
+[353]: #number
+[354]: #numbered-1
+[355]: #parameters-110
+[356]: #numbered-2
+[357]: #label
+[358]: #placebookmarks
+[359]: #parameters-111
+[360]: #pagestart
+[361]: #pageend
+[362]: #-7
+[363]: #taken
+[364]: #printed
+[365]: #parameters-112
+[366]: #spans
+[367]: #max
+[368]: #byheight
+[369]: #parameters-113
+[370]: #placed
+[371]: #placed-1
+[372]: #waiting
+[373]: #settle
 [374]: #parameters-114
-[375]: #outranks
+[375]: #runningkey
 [376]: #parameters-115
-[377]: #setalike
-[378]: #parameters-116
-[379]: #setasheading
-[380]: #parameters-117
-[381]: #nextwithtext
-[382]: #parameters-118
-[383]: #previouswithtext
-[384]: #parameters-119
-[385]: #styleheadings
-[386]: #parameters-120
-[387]: #open
-[388]: #open-1
-[389]: #sibling
-[390]: #look
-[391]: #properties-12
-[392]: #lookof
-[393]: #parameters-121
-[394]: #samelook
-[395]: #parameters-122
-[396]: #structureoflayout
-[397]: #parameters-123
-[398]: #structuremessages
-[399]: #parameters-124
-[400]: #parsestructure
-[401]: #parameters-125
-[402]: #unitsof
-[403]: #parameters-126
-[404]: #units
-[405]: #charsof
-[406]: #parameters-127
-[407]: #cutpoint
-[408]: #parameters-128
-[409]: #splitunit
-[410]: #parameters-129
-[411]: #parts
-[412]: #planrequests
-[413]: #parameters-130
-[414]: #requests
-[415]: #headingline
-[416]: #parameters-131
-[417]: #requesttext
-[418]: #parameters-132
-[419]: #givenheadings
-[420]: #parameters-133
-[421]: #unit-1
-[422]: #ancestorsof
-[423]: #parameters-134
-[424]: #above
-[425]: #requestlabel
-[426]: #parameters-135
-[427]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[428]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[429]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[430]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[431]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[432]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[433]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[434]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[435]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[436]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[377]: #margin
+[378]: #running_bucket
+[379]: #edge_slack
+[380]: #runninglines
+[381]: #parameters-116
+[382]: #runningatedge
+[383]: #parameters-117
+[384]: #edges
+[385]: #seen
+[386]: #line
+[387]: #same_size
+[388]: #larger
+[389]: #parameters-118
+[390]: #outranks
+[391]: #parameters-119
+[392]: #setalike
+[393]: #parameters-120
+[394]: #setasheading
+[395]: #parameters-121
+[396]: #nextwithtext
+[397]: #parameters-122
+[398]: #previouswithtext
+[399]: #parameters-123
+[400]: #styleheadings
+[401]: #parameters-124
+[402]: #open
+[403]: #open-1
+[404]: #sibling
+[405]: #look
+[406]: #properties-12
+[407]: #lookof
+[408]: #parameters-125
+[409]: #samelook
+[410]: #parameters-126
+[411]: #structureoflayout
+[412]: #parameters-127
+[413]: #structuremessages
+[414]: #parameters-128
+[415]: #parsestructure
+[416]: #parameters-129
+[417]: #unitsof
+[418]: #parameters-130
+[419]: #units
+[420]: #charsof
+[421]: #parameters-131
+[422]: #cutpoint
+[423]: #parameters-132
+[424]: #splitunit
+[425]: #parameters-133
+[426]: #parts
+[427]: #planrequests
+[428]: #parameters-134
+[429]: #requests
+[430]: #headingline
+[431]: #parameters-135
+[432]: #requesttext
+[433]: #parameters-136
+[434]: #givenheadings
+[435]: #parameters-137
+[436]: #unit-1
+[437]: #ancestorsof
+[438]: #parameters-138
+[439]: #above
+[440]: #requestlabel
+[441]: #parameters-139
+[442]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[443]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[444]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[445]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[446]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[447]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[448]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[449]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[450]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[451]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set

@@ -761,6 +761,7 @@ Type: [Object][131]
 - `_document` **[string][132]?** The document a read put in front of the model. Ours, not the API's, like `_path` and `_hash`: stripped before the message is sent. See ai/context/reads.js.
 - `_path` **[string][132]?** The path the document was read at
 - `_hash` **[string][132]?** A hash of the text the read saw, for telling whether the document has changed since
+- `_from` **[string][132]?** On the result of a call that changed a document: a hash of the text from before, `_document`, `_path` and `_hash` being the document as the call left it. Empty for a document the call made.
 - `_reasoning` **[string][132]?** What the model thought during this iteration. Ours, not the API's: the service renames it to whatever the backend calls the field, or drops it. Intra-turn only, so it is never stored on a trajectory.
 - `_consultation` **Consultation?** On a skill's result: what the skill did on its way to the answer, for the turn to show. Ours, not the API's: stripped before the message is sent, like `_document`.
 - `_shown` **[ShownResult][57]?** On a tool's result: what it put in front of the writer as it is, shown where the call sits in the turn. Ours, not the API's, like `_document`. See `ToolContext.show`.
@@ -932,8 +933,14 @@ Type: [Object][131]
 ### Properties
 
 - `status` **(`"open"` | `"resolved"`)** Resolved by the writer or the model.
-  An open thread whose marker has left the text is stale: its passage was
-  deleted. A marker in the text makes its thread open, whatever this says.
+  It alone says whether a comment is open: a resolved one's marker stays on
+  its words, and says only where it is. An open thread whose marker has
+  left the text is stale: its passage was deleted.
+- `gone` **[boolean][134]?** On a comment resolved because a change took
+  its words out of the text (an edit, a suggestion accepted), and not where
+  it stands: it is open again once its marker is back in the text (the
+  change undone, a version restored), as a settled suggestion is with its
+  marks back
 - `quote` **[string][132]** The passage as markdown, as it last read: what it
   was on, once it is gone, and what Reopen looks for
 - `before` **[string][132]?** The words just before the passage, as they last read

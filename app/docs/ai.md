@@ -195,1735 +195,1859 @@
 - [TAROT_DECK_NAMES][191]
 - [parseTarotAsk][192]
   - [Parameters][193]
-- [TABLE_TOKEN][194]
-- [parseTable][195]
-  - [Parameters][196]
-- [options][197]
-- [tableLabel][198]
-  - [Parameters][199]
-- [EXPLORE][200]
-- [WRITTEN][201]
-- [skillCommand][202]
-  - [Parameters][203]
-- [needsItsArgument][204]
+- [cardsIn][194]
+  - [Parameters][195]
+- [TABLE_TOKEN][196]
+- [parseTable][197]
+  - [Parameters][198]
+- [options][199]
+- [tableLabel][200]
+  - [Parameters][201]
+- [EXPLORE][202]
+- [WRITTEN][203]
+- [skillCommand][204]
   - [Parameters][205]
-- [savedPrompt][206]
+- [needsItsArgument][206]
   - [Parameters][207]
-- [][208]
-- [][209]
-- [COMMANDS][210]
-- [fromSkills][211]
-- [][212]
-- [serverPromptCommand][213]
-  - [Parameters][214]
-- [][215]
-- [fromServers][216]
+- [savedPrompt][208]
+  - [Parameters][209]
+- [][210]
+- [][211]
+- [COMMANDS][212]
+- [fromSkills][213]
+- [][214]
+- [serverPromptCommand][215]
+  - [Parameters][216]
 - [][217]
-- [CHARACTER][218]
-- [unknownCommand][219]
-  - [Parameters][220]
-- [CommandEntry][221]
-  - [Properties][222]
-- [listCommands][223]
-- [matchCommands][224]
-  - [Parameters][225]
-- [TYPING_NAME][226]
-- [commandAtCaret][227]
-  - [Parameters][228]
-- [definitionFor][229]
+- [fromServers][218]
+- [][219]
+- [CHARACTER][220]
+- [unknownCommand][221]
+  - [Parameters][222]
+- [CommandEntry][223]
+  - [Properties][224]
+- [listCommands][225]
+- [matchCommands][226]
+  - [Parameters][227]
+- [TYPING_NAME][228]
+- [commandAtCaret][229]
   - [Parameters][230]
-- [COMMAND_LINE][231]
-- [parseCommand][232]
-  - [Parameters][233]
-- [formatCommand][234]
+- [definitionFor][231]
+  - [Parameters][232]
+- [COMMAND_LINE][233]
+- [parseCommand][234]
   - [Parameters][235]
-- [ANSWER_LINE][236]
-- [formatSegment][237]
-  - [Parameters][238]
-- [answerText][239]
+- [formatCommand][236]
+  - [Parameters][237]
+- [ANSWER_LINE][238]
+- [formatSegment][239]
   - [Parameters][240]
-- [answeredCommand][241]
+- [answerText][241]
   - [Parameters][242]
-- [formatTurn][243]
+- [answeredCommand][243]
   - [Parameters][244]
-- [formatAnswered][245]
+- [formatTurn][245]
   - [Parameters][246]
-- [splitAnswered][247]
+- [formatAnswered][247]
   - [Parameters][248]
-- [splitInput][249]
+- [splitAnswered][249]
   - [Parameters][250]
-- [segments][251]
-- [said][252]
-- [said][253]
+- [splitInput][251]
+  - [Parameters][252]
+- [segments][253]
 - [said][254]
-- [][255]
-- [][256]
+- [said][255]
+- [said][256]
 - [][257]
-- [withParam][258]
-  - [Parameters][259]
-- [][260]
-- [storedParam][261]
-  - [Parameters][262]
-- [wordsOf][263]
+- [][258]
+- [][259]
+- [withParam][260]
+  - [Parameters][261]
+- [][262]
+- [storedParam][263]
   - [Parameters][264]
-- [sayValue][265]
+- [wordsOf][265]
   - [Parameters][266]
-- [checkParam][267]
+- [sayValue][267]
   - [Parameters][268]
-- [commandSwitchedOff][269]
+- [checkParam][269]
   - [Parameters][270]
-- [runCommand][271]
+- [commandSwitchedOff][271]
   - [Parameters][272]
-- [renderCommand][273]
+- [runCommand][273]
   - [Parameters][274]
-- [rollOf][275]
+- [renderCommand][275]
   - [Parameters][276]
-- [rollWorking][277]
+- [rollOf][277]
   - [Parameters][278]
-- [saidUnder][279]
+- [rollWorking][279]
   - [Parameters][280]
-- [commandTag][281]
+- [saidUnder][281]
   - [Parameters][282]
-- [commandDetail][283]
+- [commandTag][283]
   - [Parameters][284]
-- [commandLabel][285]
+- [commandDetail][285]
   - [Parameters][286]
-- [commandIsCharacter][287]
+- [commandLabel][287]
   - [Parameters][288]
-- [commandSpeaks][289]
+- [commandResult][289]
   - [Parameters][290]
-- [commandIsPrompt][291]
+- [commandIsCharacter][291]
   - [Parameters][292]
-- [commandIsAside][293]
+- [commandSpeaks][293]
   - [Parameters][294]
-- [commandIsWhole][295]
+- [commandIsPrompt][295]
   - [Parameters][296]
-- [commandForks][297]
+- [commandIsAside][297]
   - [Parameters][298]
-- [forkAsked][299]
+- [commandIsWhole][299]
   - [Parameters][300]
-- [commandConsults][301]
+- [commandForks][301]
   - [Parameters][302]
-- [commandTakesTurn][303]
+- [forkAsked][303]
   - [Parameters][304]
-- [assembleTurn][305]
+- [commandConsults][305]
   - [Parameters][306]
-- [inspectCommand][307]
+- [commandTakesTurn][307]
   - [Parameters][308]
-- [askedCommand][309]
+- [assembleTurn][309]
   - [Parameters][310]
-- [pendingCommand][311]
+- [inspectCommand][311]
   - [Parameters][312]
-- [commandWritesProse][313]
+- [askedCommand][313]
   - [Parameters][314]
-- [segmentProse][315]
+- [pendingCommand][315]
   - [Parameters][316]
-- [pendingSegment][317]
+- [commandWritesProse][317]
   - [Parameters][318]
-- [commandRepeatable][319]
+- [segmentProse][319]
   - [Parameters][320]
-- [mcp/servers][321]
-- [servers][322]
-- [servers][323]
-- [servers][324]
-- [servers][325]
-- [listeners][326]
-- [listeners][327]
-- [setServers][328]
-  - [Parameters][329]
-- [onServersChanged][330]
-  - [Parameters][331]
-- [allServers][332]
-- [getServer][333]
-  - [Parameters][334]
-- [reachable][335]
-  - [Parameters][336]
-- [keyLeftOut][337]
-  - [Parameters][338]
-- [missingHeaders][339]
-  - [Parameters][340]
-- [serverTool][341]
-  - [Parameters][342]
-- [requiredArguments][343]
-  - [Parameters][344]
-- [PromptCommand][345]
-  - [Parameters][346]
-  - [Properties][347]
-- [promptCommands][348]
-- [needsApproval][349]
-  - [Parameters][350]
-- [mcp/client][351]
-- [fetch][352]
-- [fetch][353]
-- [fetch][354]
-- [fetch][355]
-- [CLIENT_INFO][356]
-- [MAX_PAGES][357]
-- [loadSdk][358]
-- [loadSdk][359]
-- [connections][360]
-- [connectionKey][361]
-  - [Parameters][362]
-- [statusOf][363]
-  - [Parameters][364]
-- [open][365]
-  - [Parameters][366]
-- [open][367]
-  - [Parameters][368]
-- [open][369]
-  - [Parameters][370]
-- [connect][371]
-  - [Parameters][372]
-- [LEADS_TIMEOUT_MS][373]
-- [whereItLeads][374]
-  - [Parameters][375]
-- [onSameSite][376]
-  - [Parameters][377]
-- [wasRedirected][378]
-  - [Parameters][379]
-- [redirectTargetIn][380]
-  - [Parameters][381]
-- [connection][382]
-  - [Parameters][383]
-- [disconnect][384]
-  - [Parameters][385]
-- [everyPage][386]
+- [pendingSegment][321]
+  - [Parameters][322]
+- [commandRepeatable][323]
+  - [Parameters][324]
+- [ai/tools/rpg][325]
+- [][326]
+- [][327]
+- [][328]
+- [][329]
+- [][330]
+- [ai/tools/rpg/dice][331]
+- [LIKELIHOOD_TARGETS][332]
+- [LIKELIHOOD_TARGETS][333]
+- [rollDie][334]
+  - [Parameters][335]
+- [rollD100][336]
+- [MAX_DICE][337]
+- [DICE_AT][338]
+- [KEPT_AT][339]
+- [KEPT_DICE][340]
+- [NUMBER_AT][341]
+- [WORD_AT][342]
+- [SIGNS][343]
+- [DiceTerm][344]
+  - [Properties][345]
+- [NotationError][346]
+- [NotationError][347]
+- [DiceNotation][348]
+  - [Properties][349]
+- [parseDice][350]
+  - [Parameters][351]
+- [spaced][352]
+- [take][353]
+  - [Parameters][354]
+- [take][355]
+  - [Parameters][356]
+- [takeChar][357]
+  - [Parameters][358]
+- [unreadable][359]
+- [signAt][360]
+  - [Parameters][361]
+- [sum][362]
+  - [Parameters][363]
+- [product][364]
+  - [Parameters][365]
+- [operand][366]
+- [toLowerCase][367]
+- [diceTerm][368]
+  - [Parameters][369]
+- [DiceRoll][370]
+  - [Properties][371]
+- [facesByTerm][372]
+  - [Parameters][373]
+- [facesByTerm][374]
+- [taken][375]
+- [faces][376]
+- [countedAt][377]
+  - [Parameters][378]
+- [facesKept][379]
+  - [Parameters][380]
+- [valueOf][381]
+  - [Parameters][382]
+- [rollFrom][383]
+  - [Parameters][384]
+- [kept][385]
+- [rollDice][386]
   - [Parameters][387]
-- [items][388]
-- [listServer][389]
-  - [Parameters][390]
-- [callServerTool][391]
-  - [Parameters][392]
-- [getServerPrompt][393]
+- [workingOf][388]
+  - [Parameters][389]
+- [workingOf][390]
+  - [Parameters][391]
+- [line][392]
+- [write][393]
   - [Parameters][394]
-- [promptText][395]
+- [workingText][395]
   - [Parameters][396]
-- [SIGN_IN_NEEDED][397]
-- [wantsSignIn][398]
-  - [Parameters][399]
-- [answeredOtherwise][400]
-  - [Parameters][401]
-- [leadsElsewhere][402]
-  - [Parameters][403]
-- [describeFailure][404]
-  - [Parameters][405]
-- [resultForModel][406]
+- [sameThrow][397]
+  - [Parameters][398]
+- [sorted][399]
+  - [Parameters][400]
+- [interpretRoll][401]
+  - [Parameters][402]
+- [ai/tools/rpg/oracle][403]
+- [oracleDefinition][404]
+- [oracleDefinition][405]
+- [executeOracle][406]
   - [Parameters][407]
-- [MOST_ANSWER][408]
-- [withinLimit][409]
-  - [Parameters][410]
-- [mcp/auth][411]
-- [CALLBACK_PATH][412]
-- [CALLBACK_PATH][413]
-- [CALLBACK_PATH][414]
-- [CALLBACK_PATH][415]
-- [PUBLIC_ORIGIN][416]
-- [CLIENT_METADATA_URL][417]
-- [SIGN_IN_CHANNEL][418]
-- [AUTH_KEY][419]
-- [PENDING_KEY][420]
-- [SIGN_IN_TTL_MS][421]
-- [AuthRecord][422]
-  - [Properties][423]
-- [storage][424]
-- [storage][425]
-- [useAuthStorage][426]
-  - [Parameters][427]
-- [records][428]
-- [recordOf][429]
-  - [Parameters][430]
-- [updateRecord][431]
-  - [Parameters][432]
-- [issuerKey][433]
-  - [Parameters][434]
-- [signedIn][435]
-  - [Parameters][436]
-- [signOut][437]
-  - [Parameters][438]
-- [appOrigin][439]
-- [callbackUrl][440]
-- [clientMetadata][441]
-  - [Parameters][442]
-- [randomState][443]
-- [rememberSignIn][444]
-  - [Parameters][445]
-- [takeSignIn][446]
-  - [Parameters][447]
-- [authProvider][448]
+- [ai/tools/rpg/table][408]
+- [MAX_TABLE_OPTIONS][409]
+- [MAX_TABLE_OPTIONS][410]
+- [rollTableDefinition][411]
+- [executeRollTable][412]
+  - [Parameters][413]
+- [ai/tools/rpg/tarot][414]
+- [TAROT_DECKS][415]
+- [TAROT_DECKS][416]
+- [DEFAULT_TAROT_DECK][417]
+- [TAROT_SPREAD][418]
+- [MAX_TAROT_CARDS][419]
+- [drawTarot][420]
+  - [Parameters][421]
+- [drawn][422]
+- [drawTarotDefinition][423]
+- [executeDrawTarot][424]
+  - [Parameters][425]
+- [DrawnCard][426]
+  - [Properties][427]
+- [drawCard][428]
+- [ai/tools/names][429]
+- [GENDERS][430]
+- [GENDERS][431]
+- [GENDERS][432]
+- [MAX_NAMES][433]
+- [pickWeighted][434]
+  - [Parameters][435]
+- [sumWeights][436]
+  - [Parameters][437]
+- [generateNamesDefinition][438]
+- [executeGenerateNames][439]
+  - [Parameters][440]
+- [mcp/servers][441]
+- [servers][442]
+- [servers][443]
+- [servers][444]
+- [servers][445]
+- [listeners][446]
+- [listeners][447]
+- [setServers][448]
   - [Parameters][449]
-- [startSignIn][450]
+- [onServersChanged][450]
   - [Parameters][451]
-- [SignInError][452]
-  - [Parameters][453]
-- [finishSignIn][454]
-  - [Parameters][455]
-- [composables/useExplore][456]
-- [tokenCount][457]
+- [allServers][452]
+- [getServer][453]
+  - [Parameters][454]
+- [reachable][455]
+  - [Parameters][456]
+- [keyLeftOut][457]
   - [Parameters][458]
-- [tokenCount][459]
+- [missingHeaders][459]
   - [Parameters][460]
-- [ExploreDecision][461]
-- [tokensOf][462]
-  - [Parameters][463]
-- [exploredName][464]
-  - [Parameters][465]
-- [exploreQuestion][466]
-  - [Parameters][467]
-- [askInDialog][468]
-  - [Parameters][469]
-- [confirmExploring][470]
-  - [Parameters][471]
-- [ASK_FROM_TOKENS][472]
-- [ExploredOutcome][473]
-- [exploreNow][474]
-  - [Parameters][475]
-- [ai/compaction][476]
-- [COMPACT_COMMAND][477]
-- [COMPACT_COMMAND][478]
-- [DEFAULT_KEEP][479]
-- [KEPT_OPENING][480]
-- [openingKept][481]
+- [serverTool][461]
+  - [Parameters][462]
+- [requiredArguments][463]
+  - [Parameters][464]
+- [PromptCommand][465]
+  - [Parameters][466]
+  - [Properties][467]
+- [promptCommands][468]
+- [needsApproval][469]
+  - [Parameters][470]
+- [mcp/client][471]
+- [fetch][472]
+- [fetch][473]
+- [fetch][474]
+- [fetch][475]
+- [CLIENT_INFO][476]
+- [MAX_PAGES][477]
+- [loadSdk][478]
+- [loadSdk][479]
+- [connections][480]
+- [connectionKey][481]
   - [Parameters][482]
-- [parseKeep][483]
+- [statusOf][483]
   - [Parameters][484]
-- [isCompacting][485]
+- [open][485]
   - [Parameters][486]
-- [isCompaction][487]
+- [open][487]
   - [Parameters][488]
-- [compactionCover][489]
+- [open][489]
   - [Parameters][490]
-- [covered][491]
-- [applyCompaction][492]
-  - [Parameters][493]
-- [firstSummarizable][494]
+- [connect][491]
+  - [Parameters][492]
+- [LEADS_TIMEOUT_MS][493]
+- [whereItLeads][494]
   - [Parameters][495]
-- [ai/complete][496]
-- [complete][497]
-  - [Parameters][498]
-- [complete][499]
-  - [Parameters][500]
-- [Completion][501]
-  - [Properties][502]
-- [ask][503]
-  - [Parameters][504]
-- [headers][505]
-  - [headers][506]
-- [headers][507]
-  - [headers][508]
-- [headers][509]
-  - [headers][510]
-- [finishReason][511]
-- [ai/context/attachments][512]
-- [Attachment][513]
-  - [Properties][514]
-- [MENTION][515]
-- [mentionsIn][516]
-  - [Parameters][517]
-- [onlyAttaches][518]
-  - [Parameters][519]
-- [mentionOf][520]
+- [onSameSite][496]
+  - [Parameters][497]
+- [wasRedirected][498]
+  - [Parameters][499]
+- [redirectTargetIn][500]
+  - [Parameters][501]
+- [connection][502]
+  - [Parameters][503]
+- [disconnect][504]
+  - [Parameters][505]
+- [everyPage][506]
+  - [Parameters][507]
+- [items][508]
+- [listServer][509]
+  - [Parameters][510]
+- [callServerTool][511]
+  - [Parameters][512]
+- [getServerPrompt][513]
+  - [Parameters][514]
+- [promptText][515]
+  - [Parameters][516]
+- [promptText][517]
+  - [Parameters][518]
+- [SIGN_IN_NEEDED][519]
+- [wantsSignIn][520]
   - [Parameters][521]
-- [attachingTurn][522]
+- [answeredOtherwise][522]
   - [Parameters][523]
-- [withoutSigils][524]
+- [leadsElsewhere][524]
   - [Parameters][525]
-- [attachmentsOf][526]
+- [describeFailure][526]
   - [Parameters][527]
-- [attached][528]
-- [attached][529]
-- [renderAttachments][530]
-  - [Parameters][531]
-- [withAttachments][532]
-  - [Parameters][533]
-- [ai/context/build][534]
-- [DEFAULT_TRANSCRIPT_ROLES][535]
-- [Stores][536]
-  - [Properties][537]
-- [buildContext][538]
-  - [Parameters][539]
-- [messages][540]
-- [renderAuthorsNote][541]
-  - [Parameters][542]
-- [renderTranscript][543]
-  - [Parameters][544]
-- [renderLoads][545]
-  - [Parameters][546]
-- [renderProjectState][547]
-  - [Parameters][548]
-- [settledSince][549]
-  - [Parameters][550]
-- [mergeAdjacentTurns][551]
+- [resultForModel][528]
+  - [Parameters][529]
+- [MOST_ANSWER][530]
+- [withinLimit][531]
+  - [Parameters][532]
+- [mcp/auth][533]
+- [CALLBACK_PATH][534]
+- [CALLBACK_PATH][535]
+- [CALLBACK_PATH][536]
+- [CALLBACK_PATH][537]
+- [PUBLIC_ORIGIN][538]
+- [CLIENT_METADATA_URL][539]
+- [SIGN_IN_CHANNEL][540]
+- [AUTH_KEY][541]
+- [PENDING_KEY][542]
+- [SIGN_IN_TTL_MS][543]
+- [AuthRecord][544]
+  - [Properties][545]
+- [storage][546]
+- [storage][547]
+- [useAuthStorage][548]
+  - [Parameters][549]
+- [records][550]
+- [recordOf][551]
   - [Parameters][552]
-- [attachProjectState][553]
+- [updateRecord][553]
   - [Parameters][554]
-- [expandMessage][555]
+- [issuerKey][555]
   - [Parameters][556]
-- [carriedMessages][557]
+- [signedIn][557]
   - [Parameters][558]
-- [replayedCalls][559]
+- [signOut][559]
   - [Parameters][560]
-- [chatMessages][561]
-  - [Parameters][562]
-- [ai/context/reads][563]
-- [Located][564]
-  - [Properties][565]
-- [keepsEveryCall][566]
+- [appOrigin][561]
+- [callbackUrl][562]
+- [clientMetadata][563]
+  - [Parameters][564]
+- [randomState][565]
+- [rememberSignIn][566]
   - [Parameters][567]
-- [keepsDocumentCalls][568]
+- [takeSignIn][568]
   - [Parameters][569]
-- [textHash][570]
+- [authProvider][570]
   - [Parameters][571]
-- [parsedArgs][572]
+- [startSignIn][572]
   - [Parameters][573]
-- [readsIn][574]
+- [SignInError][574]
   - [Parameters][575]
-- [reads][576]
-- [calls][577]
-- [calls][578]
-- [readsInView][579]
+- [finishSignIn][576]
+  - [Parameters][577]
+- [composables/useExplore][578]
+- [tokensOf][579]
   - [Parameters][580]
-- [partOf][581]
+- [tokensOf][581]
   - [Parameters][582]
-- [readInView][583]
-  - [Parameters][584]
-- [changedSinceRead][585]
-  - [Parameters][586]
-- [latest][587]
-- [AISamplerParameters][588]
-  - [Properties][589]
-- [REASONING_EFFORT_OPTIONS][590]
-- [DEFAULT_PRESET_ID][591]
-- [AI_DEFAULTS][592]
-- [resolveAISettings][593]
-  - [Parameters][594]
-- [resolveAISettings][595]
-  - [Parameters][596]
-- [mergeAISettings][597]
-  - [Parameters][598]
-- [TITLE_DEFAULTS][599]
-- [ai/gate][600]
-- [RATE_RETRIES][601]
-- [RATE_RETRIES][602]
-- [Urgency][603]
-- [FIRST_WAIT_MS][604]
-- [LONGEST_WAIT_MS][605]
-- [AT_HOME][606]
-- [RateLimitedError][607]
+- [ExploreDecision][583]
+- [exploredName][584]
+  - [Parameters][585]
+- [exploreQuestion][586]
+  - [Parameters][587]
+- [askInDialog][588]
+  - [Parameters][589]
+- [confirmExploring][590]
+  - [Parameters][591]
+- [ASK_FROM_TOKENS][592]
+- [ExploredOutcome][593]
+- [exploreNow][594]
+  - [Parameters][595]
+- [ai/tools/explore][596]
+- [EXPLORE_DOCUMENTS][597]
+- [EXPLORE_DOCUMENTS][598]
+- [EXPLORE_TIMEOUT_MS][599]
+- [exploreDocumentsDefinition][600]
+- [Explored][601]
+  - [Properties][602]
+- [linedOnly][603]
+  - [Parameters][604]
+- [exploreFor][605]
+  - [Parameters][606]
+- [executeExploreDocuments][607]
   - [Parameters][608]
-- [RATE_LIMITED][609]
-- [retryAfterOf][610]
-  - [Parameters][611]
-- [isAtHome][612]
-  - [Parameters][613]
-- [defaultRoom][614]
-  - [Parameters][615]
-- [roomFor][616]
-  - [Parameters][617]
-- [Waiting][618]
-  - [Properties][619]
-- [Lane][620]
-  - [Properties][621]
-- [lanes][622]
-- [laneOf][623]
-  - [Parameters][624]
-- [hasPlace][625]
-  - [Parameters][626]
-- [wake][627]
-  - [Parameters][628]
-- [take][629]
+- [outline][609]
+  - [Parameters][610]
+- [exploredText][611]
+  - [Parameters][612]
+- [ai/compaction][613]
+- [COMPACT_COMMAND][614]
+- [COMPACT_COMMAND][615]
+- [DEFAULT_KEEP][616]
+- [KEPT_OPENING][617]
+- [openingKept][618]
+  - [Parameters][619]
+- [parseKeep][620]
+  - [Parameters][621]
+- [isCompacting][622]
+  - [Parameters][623]
+- [isCompaction][624]
+  - [Parameters][625]
+- [compactionCover][626]
+  - [Parameters][627]
+- [covered][628]
+- [applyCompaction][629]
   - [Parameters][630]
-- [take][631]
+- [firstSummarizable][631]
   - [Parameters][632]
-- [waiting][633]
-- [settle][634]
+- [ai/complete][633]
+- [complete][634]
   - [Parameters][635]
-- [throughGate][636]
+- [complete][636]
   - [Parameters][637]
-- [inTurn][638]
-  - [Parameters][639]
-- [queued][640]
-- [resetGate][641]
-- [ai][642]
-- [ai/llamacpp][643]
-- [propsAddress][644]
-  - [Parameters][645]
-- [propsAddress][646]
-  - [Parameters][647]
-- [ServerProps][648]
-  - [Properties][649]
-- [count][650]
-  - [Parameters][651]
-- [askProps][652]
-  - [Parameters][653]
-- [found][654]
-- [found][655]
-- [found][656]
-- [found][657]
-- [forgetProps][658]
-- [ai/models][659]
-- [SAMPLER_NAMES][660]
-- [SAMPLER_NAMES][661]
-- [AIModel][662]
-  - [Properties][663]
-- [openRouterTraits][664]
-  - [Parameters][665]
-- [traits][666]
-- [traits][667]
-- [levels][668]
-- [nanoGptTraits][669]
+- [Completion][638]
+  - [Properties][639]
+- [ask][640]
+  - [Parameters][641]
+- [headers][642]
+  - [headers][643]
+- [headers][644]
+  - [headers][645]
+- [headers][646]
+  - [headers][647]
+- [finishReason][648]
+- [ai/context/attachments][649]
+- [Attachment][650]
+  - [Properties][651]
+- [MENTION][652]
+- [mentionsIn][653]
+  - [Parameters][654]
+- [onlyAttaches][655]
+  - [Parameters][656]
+- [mentionOf][657]
+  - [Parameters][658]
+- [attachingTurn][659]
+  - [Parameters][660]
+- [withoutSigils][661]
+  - [Parameters][662]
+- [attachmentsOf][663]
+  - [Parameters][664]
+- [attached][665]
+- [attached][666]
+- [renderAttachments][667]
+  - [Parameters][668]
+- [withAttachments][669]
   - [Parameters][670]
-- [NanoGptProvider][671]
-  - [Properties][672]
-- [NanoGptProviders][673]
+- [ai/context/build][671]
+- [DEFAULT_TRANSCRIPT_ROLES][672]
+- [Stores][673]
   - [Properties][674]
-- [nanoGptProvidersOf][675]
+- [buildContext][675]
   - [Parameters][676]
-- [provider][677]
-- [defaultsOf][678]
+- [messages][677]
+- [renderAuthorsNote][678]
   - [Parameters][679]
-- [defaults][680]
-- [isFree][681]
-  - [Parameters][682]
-- [entriesOf][683]
-  - [Parameters][684]
-- [byName][685]
-  - [Parameters][686]
-- [parseModelsResponse][687]
-  - [Parameters][688]
-- [entry][689]
-- [entry][690]
-- [entry][691]
-- [listHeaders][692]
+- [renderTranscript][680]
+  - [Parameters][681]
+- [renderLoads][682]
+  - [Parameters][683]
+- [renderProjectState][684]
+  - [Parameters][685]
+- [settledSince][686]
+  - [Parameters][687]
+- [mergeAdjacentTurns][688]
+  - [Parameters][689]
+- [attachProjectState][690]
+  - [Parameters][691]
+- [expandMessage][692]
   - [Parameters][693]
-- [catalogs][694]
-- [describesModels][695]
-  - [Parameters][696]
-- [byId][697]
-  - [Parameters][698]
-- [listModels][699]
-  - [Parameters][700]
-- [pricesAddress][701]
-- [priceList][702]
-- [pricesOf][703]
+- [carriedMessages][694]
+  - [Parameters][695]
+- [replayedCalls][696]
+  - [Parameters][697]
+- [chatMessages][698]
+  - [Parameters][699]
+- [ai/context/reads][700]
+- [Located][701]
+  - [Properties][702]
+- [keepsEveryCall][703]
   - [Parameters][704]
-- [withPrices][705]
+- [keepsDocumentCalls][705]
   - [Parameters][706]
-- [traitsOf][707]
+- [textHash][707]
   - [Parameters][708]
-- [contextOf][709]
+- [parsedArgs][709]
   - [Parameters][710]
-- [OPENAI_VOICES][711]
-- [OPENAI_INPUT_LIMIT][712]
-- [openAIVoices][713]
-  - [Parameters][714]
-- [listSpeechModels][715]
-  - [Parameters][716]
-- [listNanoGptSpeech][717]
-  - [Parameters][718]
-- [ai/prices][719]
-- [PRICES_PATH][720]
-- [MAKERS][721]
-- [][722]
-- [SOURCE][723]
-- [KEPT][724]
-- [MakerPrices][725]
-- [plainModelId][726]
-  - [Parameters][727]
-- [pricingOf][728]
-  - [Parameters][729]
-- [makerPrices][730]
-  - [Parameters][731]
-- [prices][732]
-- [priceListResponse][733]
-  - [Parameters][734]
-- [ai/profiles][735]
-- [ChatProfile][736]
-  - [Properties][737]
-- [ROLEPLAY_SETTINGS][738]
-- [BUILT_IN_PROFILES][739]
-- [isBuiltInProfileId][740]
-  - [Parameters][741]
-- [getBuiltInProfile][742]
-  - [Parameters][743]
-- [DEFAULT_PROFILE_ID][744]
-- [settingsForNewChat][745]
-  - [Parameters][746]
-- [keptOpeningOf][747]
-  - [Parameters][748]
-- [STAMPED_SETTINGS][749]
-- [settingsForProfileSwitch][750]
-  - [Parameters][751]
-- [noteOnProfile][752]
+- [notesIn][711]
+  - [Parameters][712]
+- [notes][713]
+- [calls][714]
+- [calls][715]
+- [isWrite][716]
+  - [Parameters][717]
+- [isRead][718]
+  - [Parameters][719]
+- [readsInView][720]
+  - [Parameters][721]
+- [partOf][722]
+  - [Parameters][723]
+- [readInView][724]
+  - [Parameters][725]
+- [reads][726]
+- [changedSinceRead][727]
+  - [Parameters][728]
+- [latest][729]
+- [AISamplerParameters][730]
+  - [Properties][731]
+- [REASONING_EFFORT_OPTIONS][732]
+- [DEFAULT_PRESET_ID][733]
+- [AI_DEFAULTS][734]
+- [resolveAISettings][735]
+  - [Parameters][736]
+- [resolveAISettings][737]
+  - [Parameters][738]
+- [mergeAISettings][739]
+  - [Parameters][740]
+- [TITLE_DEFAULTS][741]
+- [ai/gate][742]
+- [RATE_RETRIES][743]
+- [RATE_RETRIES][744]
+- [Urgency][745]
+- [FIRST_WAIT_MS][746]
+- [LONGEST_WAIT_MS][747]
+- [AT_HOME][748]
+- [RateLimitedError][749]
+  - [Parameters][750]
+- [RATE_LIMITED][751]
+- [retryAfterOf][752]
   - [Parameters][753]
-- [ai/prompts][754]
-- [DEFAULT_ROLEPLAY_NSFW_PROMPT][755]
-- [ROLEPLAY_COMPACTION_PROMPT][756]
-- [DEFAULT_ROLEPLAY_NOTE][757]
-- [DEFAULT_ROLEPLAY_NSFW_NOTE][758]
-- [BuiltInPrompt][759]
-  - [Properties][760]
-- [BUILT_IN_PROMPTS][761]
-- [isBuiltInPromptId][762]
-  - [Parameters][763]
-- [getBuiltInPrompt][764]
-  - [Parameters][765]
-- [DEFAULT_PROMPT_ID][766]
-- [ai/providers][767]
-- [ProviderType][768]
-  - [Properties][769]
-- [SignIn][770]
-  - [Properties][771]
-- [ProviderKind][772]
-- [PROVIDER_TYPES][773]
-- [BUILT_IN_PROVIDERS][774]
-- [DEFAULT_SPEECH_PROVIDER_ID][775]
-- [ConnectionKind][776]
-  - [Properties][777]
-- [BUILT_IN_KINDS][778]
-- [CONNECTION_KINDS][779]
-  - [][780]
-  - [][781]
-- [connectionKind][782]
+- [isAtHome][754]
+  - [Parameters][755]
+- [defaultRoom][756]
+  - [Parameters][757]
+- [roomFor][758]
+  - [Parameters][759]
+- [Waiting][760]
+  - [Properties][761]
+- [Lane][762]
+  - [Properties][763]
+- [lanes][764]
+- [laneOf][765]
+  - [Parameters][766]
+- [hasPlace][767]
+  - [Parameters][768]
+- [wake][769]
+  - [Parameters][770]
+- [waiting][771]
+- [settle][772]
+  - [Parameters][773]
+- [throughGate][774]
+  - [Parameters][775]
+- [inTurn][776]
+  - [Parameters][777]
+- [queued][778]
+- [resetGate][779]
+- [ai][780]
+- [ai/llamacpp][781]
+- [propsAddress][782]
   - [Parameters][783]
-- [connectionKind][784]
-- [kindOf][785]
-  - [Parameters][786]
-- [untouchedBuiltIn][787]
-  - [Parameters][788]
-- [inMenuOrder][789]
-  - [Parameters][790]
-- [typeOf][791]
-  - [Parameters][792]
-- [providerDoes][793]
-  - [Parameters][794]
-- [DEFAULT_PROVIDER_TYPE][795]
-- [providerLabel][796]
-  - [Parameters][797]
-- [knownAddress][798]
-  - [Parameters][799]
-- [needsEndpoint][800]
-  - [Parameters][801]
-- [needsKey][802]
+- [propsAddress][784]
+  - [Parameters][785]
+- [ServerProps][786]
+  - [Properties][787]
+- [count][788]
+  - [Parameters][789]
+- [askProps][790]
+  - [Parameters][791]
+- [found][792]
+- [found][793]
+- [found][794]
+- [found][795]
+- [forgetProps][796]
+- [ai/models][797]
+- [SAMPLER_NAMES][798]
+- [SAMPLER_NAMES][799]
+- [AIModel][800]
+  - [Properties][801]
+- [openRouterTraits][802]
   - [Parameters][803]
-- [connectionGap][804]
-  - [Parameters][805]
-- [presetProblem][806]
-  - [Parameters][807]
-- [canListModels][808]
-  - [Parameters][809]
-- [listsPublicly][810]
-  - [Parameters][811]
-- [signInOf][812]
-  - [Parameters][813]
-- [creditsPage][814]
-  - [Parameters][815]
-- [speaksOpenRouterReasoning][816]
+- [traits][804]
+- [traits][805]
+- [levels][806]
+- [nanoGptTraits][807]
+  - [Parameters][808]
+- [NanoGptProvider][809]
+  - [Properties][810]
+- [NanoGptProviders][811]
+  - [Properties][812]
+- [nanoGptProvidersOf][813]
+  - [Parameters][814]
+- [provider][815]
+- [defaultsOf][816]
   - [Parameters][817]
-- [servesChat][818]
-  - [Parameters][819]
-- [takesReasoningEffort][820]
-  - [Parameters][821]
-- [takesChatTemplateKwargs][822]
-  - [Parameters][823]
-- [ai/recommended][824]
-- [RecommendedModel][825]
-  - [Properties][826]
-- [RECOMMENDED][827]
-- [recommendedFor][828]
-  - [Parameters][829]
-- [recommendedRouting][830]
+- [defaults][818]
+- [isFree][819]
+  - [Parameters][820]
+- [entriesOf][821]
+  - [Parameters][822]
+- [byName][823]
+  - [Parameters][824]
+- [parseModelsResponse][825]
+  - [Parameters][826]
+- [entry][827]
+- [entry][828]
+- [entry][829]
+- [listHeaders][830]
   - [Parameters][831]
-- [ai/rounds][832]
-- [ROUND_LIMIT][833]
-- [ROUND_LIMIT][834]
-- [ROUND_LIMIT][835]
-- [asked][836]
-  - [Parameters][837]
-- [trimRound][838]
-  - [Parameters][839]
-- [run][840]
-- [over][841]
-- [refusedAnswer][842]
-  - [Parameters][843]
-- [splitOffered][844]
-  - [Parameters][845]
-- [offered][846]
-- [unoffered][847]
-- [unofferedAnswer][848]
-  - [Parameters][849]
-- [ai/routing][850]
-- [OpenRouterRouting][851]
-  - [Properties][852]
-- [ModelUpstreams][853]
-  - [Properties][854]
-- [ROUTING_DEFAULTS][855]
-- [QUANTIZATIONS][856]
-- [toSlugList][857]
-  - [Parameters][858]
-- [resolveRouting][859]
-  - [Parameters][860]
-- [isRoutingOverridden][861]
-  - [Parameters][862]
-- [CLOSED_VENDORS][863]
-- [isClosedWeights][864]
+- [catalogs][832]
+- [describesModels][833]
+  - [Parameters][834]
+- [byId][835]
+  - [Parameters][836]
+- [listModels][837]
+  - [Parameters][838]
+- [pricesAddress][839]
+- [priceList][840]
+- [pricesOf][841]
+  - [Parameters][842]
+- [withPrices][843]
+  - [Parameters][844]
+- [traitsOf][845]
+  - [Parameters][846]
+- [contextOf][847]
+  - [Parameters][848]
+- [OPENAI_VOICES][849]
+- [OPENAI_INPUT_LIMIT][850]
+- [openAIVoices][851]
+  - [Parameters][852]
+- [listSpeechModels][853]
+  - [Parameters][854]
+- [listNanoGptSpeech][855]
+  - [Parameters][856]
+- [ai/prices][857]
+- [PRICES_PATH][858]
+- [MAKERS][859]
+- [][860]
+- [SOURCE][861]
+- [KEPT][862]
+- [MakerPrices][863]
+- [plainModelId][864]
   - [Parameters][865]
-- [routingFilterOf][866]
+- [pricingOf][866]
   - [Parameters][867]
-- [buildProviderRouting][868]
+- [makerPrices][868]
   - [Parameters][869]
-- [field][870]
-- [ai/skills/bundle][871]
-- [MOST_BUNDLE][872]
-- [MAX_FILE_BYTES][873]
-- [MAX_FILE_BYTES][874]
-- [BundleEntry][875]
-  - [Properties][876]
-- [FoundSkill][877]
-  - [Properties][878]
-- [isNoise][879]
-  - [Parameters][880]
-- [folderOf][881]
-  - [Parameters][882]
-- [nameOf][883]
+- [prices][870]
+- [priceListResponse][871]
+  - [Parameters][872]
+- [ai/profiles][873]
+- [ChatProfile][874]
+  - [Properties][875]
+- [ROLEPLAY_SETTINGS][876]
+- [BUILT_IN_PROFILES][877]
+- [isBuiltInProfileId][878]
+  - [Parameters][879]
+- [getBuiltInProfile][880]
+  - [Parameters][881]
+- [DEFAULT_PROFILE_ID][882]
+- [settingsForNewChat][883]
   - [Parameters][884]
-- [nameOf][885]
+- [keptOpeningOf][885]
   - [Parameters][886]
-- [textOf][887]
-  - [Parameters][888]
-- [entriesFromZip][889]
-  - [Parameters][890]
-- [entriesFromFiles][891]
-  - [Parameters][892]
-- [entries][893]
-- [entries][894]
-- [webkitRelativePath][895]
-- [namedAfterFile][896]
-  - [Parameters][897]
-- [findSkills][898]
-  - [Parameters][899]
-- [ownerOf][900]
-  - [Parameters][901]
-- [stray][902]
-- [zipSkills][903]
-  - [Parameters][904]
-- [zipSkills][905]
-- [contents][906]
-- [zipBlob][907]
-  - [Parameters][908]
-- [ai/skills/compact][909]
-- [COMPACT][910]
-- [COMPACT][911]
-- [COMPACT_SETTINGS][912]
-- [buildCompactPrompt][913]
+- [STAMPED_SETTINGS][887]
+- [settingsForProfileSwitch][888]
+  - [Parameters][889]
+- [noteOnProfile][890]
+  - [Parameters][891]
+- [ai/prompts][892]
+- [DEFAULT_ROLEPLAY_NSFW_PROMPT][893]
+- [DEFAULT_ROLEPLAY_NOTE][894]
+- [DEFAULT_ROLEPLAY_NSFW_NOTE][895]
+- [BuiltInPrompt][896]
+  - [Properties][897]
+- [BUILT_IN_PROMPTS][898]
+- [isBuiltInPromptId][899]
+  - [Parameters][900]
+- [getBuiltInPrompt][901]
+  - [Parameters][902]
+- [DEFAULT_PROMPT_ID][903]
+- [ai/prompts/text][904]
+- [FILES][905]
+- [FILES][906]
+- [glob][907]
+- [glob][908]
+- [hasPromptText][909]
+  - [Parameters][910]
+- [filled][911]
+  - [Parameters][912]
+- [partsOf][913]
   - [Parameters][914]
-- [IN_PLACE_OF_A_TURN][915]
-- [askCompact][916]
+- [parts][915]
+- [forConnection][916]
   - [Parameters][917]
-- [unwrapSummary][918]
-  - [Parameters][919]
-- [ai/skills/consultations][920]
-- [ANSWER_FIELDS][921]
-- [ANSWER_FIELDS][922]
-- [ANSWER_FIELDS][923]
-- [ANSWER_FIELDS][924]
-- [ConsultationView][925]
-  - [Properties][926]
-- [CallView][927]
+- [ai/providers][918]
+- [ProviderType][919]
+  - [Properties][920]
+- [SignIn][921]
+  - [Properties][922]
+- [ProviderKind][923]
+- [PROVIDER_TYPES][924]
+- [BUILT_IN_PROVIDERS][925]
+- [DEFAULT_SPEECH_PROVIDER_ID][926]
+- [ConnectionKind][927]
   - [Properties][928]
-- [SET_ASIDE][929]
-- [isConsultation][930]
-  - [Parameters][931]
-- [parsed][932]
-  - [Parameters][933]
-- [parsed][934]
-  - [Parameters][935]
-- [askedIn][936]
+- [BUILT_IN_KINDS][929]
+- [CONNECTION_KINDS][930]
+  - [][931]
+  - [][932]
+- [connectionKind][933]
+  - [Parameters][934]
+- [connectionKind][935]
+- [kindOf][936]
   - [Parameters][937]
-- [consultationView][938]
+- [untouchedBuiltIn][938]
   - [Parameters][939]
-- [consultationsIn][940]
+- [inMenuOrder][940]
   - [Parameters][941]
-- [results][942]
-- [results][943]
-- [results][944]
-- [fromDirectorNote][945]
-  - [Parameters][946]
-- [ai/skills/director][947]
-- [DIRECTOR][948]
-- [DIRECTOR][949]
-- [DIRECTOR][950]
-- [DIRECTOR_TOOLS][951]
-- [DIRECTOR_SETTINGS][952]
-- [directorDefinition][953]
-- [executeDirector][954]
-  - [Parameters][955]
-- [buildDirectionBlock][956]
-  - [Parameters][957]
-- [ai/skills/form][958]
-- [SkillForm][959]
-  - [Properties][960]
-- [FRONT_BLOCK][961]
-- [shown][962]
-  - [Parameters][963]
-- [shown][964]
-- [TITLE][965]
-- [titleIn][966]
-  - [Parameters][967]
-- [meta][968]
-- [formFromText][969]
+- [typeOf][942]
+  - [Parameters][943]
+- [providerDoes][944]
+  - [Parameters][945]
+- [DEFAULT_PROVIDER_TYPE][946]
+- [providerLabel][947]
+  - [Parameters][948]
+- [knownAddress][949]
+  - [Parameters][950]
+- [needsEndpoint][951]
+  - [Parameters][952]
+- [needsKey][953]
+  - [Parameters][954]
+- [connectionGap][955]
+  - [Parameters][956]
+- [presetProblem][957]
+  - [Parameters][958]
+- [canListModels][959]
+  - [Parameters][960]
+- [listsPublicly][961]
+  - [Parameters][962]
+- [signInOf][963]
+  - [Parameters][964]
+- [creditsPage][965]
+  - [Parameters][966]
+- [speaksOpenRouterReasoning][967]
+  - [Parameters][968]
+- [servesChat][969]
   - [Parameters][970]
-- [nameFromTitle][971]
+- [takesReasoningEffort][971]
   - [Parameters][972]
-- [withTitle][973]
+- [takesChatTemplateKwargs][973]
   - [Parameters][974]
-- [][975]
-- [textFromForm][976]
-  - [Parameters][977]
-- [withName][978]
-  - [Parameters][979]
-- [ai/skills/format][980]
-- [FRONTMATTER][981]
-- [FRONTMATTER][982]
-- [FRONTMATTER][983]
-- [SkillOutput][984]
-- [SkillDefinition][985]
-  - [Properties][986]
-- [NAME][987]
-- [MAX_NAME][988]
-- [MAX_NAME][989]
-- [ARGUMENT][990]
-- [OUTPUTS][991]
-- [FIELDS][992]
-- [listOf][993]
+- [ai/recommended][975]
+- [RecommendedModel][976]
+  - [Properties][977]
+- [RECOMMENDED][978]
+- [recommendedFor][979]
+  - [Parameters][980]
+- [recommendedRouting][981]
+  - [Parameters][982]
+- [ai/rounds][983]
+- [ROUND_LIMIT][984]
+- [ROUND_LIMIT][985]
+- [ROUND_LIMIT][986]
+- [asked][987]
+  - [Parameters][988]
+- [trimRound][989]
+  - [Parameters][990]
+- [run][991]
+- [over][992]
+- [refusedAnswer][993]
   - [Parameters][994]
-- [yamlProblem][995]
+- [splitOffered][995]
   - [Parameters][996]
-- [splitSkill][997]
-  - [Parameters][998]
-- [][999]
-- [joinSkill][1000]
-  - [Parameters][1001]
-- [NEEDS_DESCRIPTION][1002]
-- [NEEDS_INSTRUCTIONS][1003]
-- [nameError][1004]
-  - [Parameters][1005]
-- [parseSkill][1006]
-  - [Parameters][1007]
-- [errors][1008]
-- [passed][1009]
-- [][1010]
-- [][1011]
-- [][1012]
-- [][1013]
-- [][1014]
-- [readable][1015]
-- [readable][1016]
-  - [Parameters][1017]
-- [][1018]
-- [][1019]
-- [outputKnown][1020]
-- [readBuiltInSkill][1021]
-  - [Parameters][1022]
-- [HANDS_OVER_REPLY][1023]
-- [toolDefinitionFor][1024]
-  - [Parameters][1025]
-- [][1026]
-- [ai/skills][1027]
-- [SKILL_MAX_ROUNDS][1028]
-- [SKILL_MAX_ROUNDS][1029]
-- [SKILL_MAX_ROUNDS][1030]
-- [SKILL_MAX_DEPTH][1031]
-- [BUILT_IN_SKILLS][1032]
-- [library][1033]
-- [trials][1034]
-- [fromLibrary][1035]
-  - [Parameters][1036]
-- [made][1037]
-- [made][1038]
-- [made][1039]
-- [setLibrarySkills][1040]
+- [offered][997]
+- [unoffered][998]
+- [unofferedAnswer][999]
+  - [Parameters][1000]
+- [ai/routing][1001]
+- [OpenRouterRouting][1002]
+  - [Properties][1003]
+- [ModelUpstreams][1004]
+  - [Properties][1005]
+- [ROUTING_DEFAULTS][1006]
+- [QUANTIZATIONS][1007]
+- [toSlugList][1008]
+  - [Parameters][1009]
+- [resolveRouting][1010]
+  - [Parameters][1011]
+- [isRoutingOverridden][1012]
+  - [Parameters][1013]
+- [CLOSED_VENDORS][1014]
+- [isClosedWeights][1015]
+  - [Parameters][1016]
+- [routingFilterOf][1017]
+  - [Parameters][1018]
+- [buildProviderRouting][1019]
+  - [Parameters][1020]
+- [field][1021]
+- [ai/skills/bundle][1022]
+- [MOST_BUNDLE][1023]
+- [MAX_FILE_BYTES][1024]
+- [MAX_FILE_BYTES][1025]
+- [BundleEntry][1026]
+  - [Properties][1027]
+- [FoundSkill][1028]
+  - [Properties][1029]
+- [isNoise][1030]
+  - [Parameters][1031]
+- [folderOf][1032]
+  - [Parameters][1033]
+- [nameOf][1034]
+  - [Parameters][1035]
+- [nameOf][1036]
+  - [Parameters][1037]
+- [textOf][1038]
+  - [Parameters][1039]
+- [entriesFromZip][1040]
   - [Parameters][1041]
-- [setTrialSkills][1042]
+- [entriesFromFiles][1042]
   - [Parameters][1043]
-- [builtInSkills][1044]
-- [onSkillsChanged][1045]
-  - [Parameters][1046]
-- [allSkills][1047]
-- [librarySkills][1048]
-- [getSkill][1049]
+- [entries][1044]
+- [entries][1045]
+- [webkitRelativePath][1046]
+- [namedAfterFile][1047]
+  - [Parameters][1048]
+- [findSkills][1049]
   - [Parameters][1050]
-- [skillLabel][1051]
+- [ownerOf][1051]
   - [Parameters][1052]
-- [skillPrompt][1053]
-  - [Parameters][1054]
-- [ownPrompt][1055]
-  - [Parameters][1056]
-- [ai/skills/loads][1057]
-- [USE_SKILL][1058]
-- [USE_SKILL][1059]
-- [USE_SKILL][1060]
-- [Load][1061]
-  - [Properties][1062]
-- [skillCalls][1063]
-  - [Parameters][1064]
-- [loadsIn][1065]
-  - [Parameters][1066]
-- [loads][1067]
-- [][1068]
-- [loadedText][1069]
+- [stray][1053]
+- [zipSkills][1054]
+  - [Parameters][1055]
+- [zipSkills][1056]
+- [contents][1057]
+- [zipBlob][1058]
+  - [Parameters][1059]
+- [ai/skills/compact][1060]
+- [COMPACT][1061]
+- [COMPACT][1062]
+- [COMPACT_SETTINGS][1063]
+- [buildCompactPrompt][1064]
+  - [Parameters][1065]
+- [IN_PLACE_OF_A_TURN][1066]
+- [askCompact][1067]
+  - [Parameters][1068]
+- [unwrapSummary][1069]
   - [Parameters][1070]
-- [loaded][1071]
-- [loadedSkills][1072]
-  - [Parameters][1073]
-- [droppedSkills][1074]
-  - [Parameters][1075]
-- [carriedLoads][1076]
-  - [Parameters][1077]
-- [carried][1078]
-- [droppedFrom][1079]
-  - [Parameters][1080]
-- [][1081]
-- [ai/skills/runner][1082]
-- [fillArgument][1083]
+- [ai/skills/consultations][1071]
+- [ANSWER_FIELDS][1072]
+- [ANSWER_FIELDS][1073]
+- [ANSWER_FIELDS][1074]
+- [ANSWER_FIELDS][1075]
+- [ConsultationView][1076]
+  - [Properties][1077]
+- [CallView][1078]
+  - [Properties][1079]
+- [SET_ASIDE][1080]
+- [isConsultation][1081]
+  - [Parameters][1082]
+- [parsed][1083]
   - [Parameters][1084]
-- [fillArgument][1085]
+- [parsed][1085]
   - [Parameters][1086]
-- [fillArgument][1087]
+- [askedIn][1087]
   - [Parameters][1088]
-- [offeredToModel][1089]
+- [consultationView][1089]
   - [Parameters][1090]
-- [loadedByModel][1091]
+- [consultationsIn][1091]
   - [Parameters][1092]
-- [writerCalls][1093]
-  - [Parameters][1094]
-- [waitingOn][1095]
-  - [Parameters][1096]
-- [runOnItsOwn][1097]
-  - [Parameters][1098]
-- [ai/suggestions][1099]
-- [SONNET][1100]
-- [SONNET][1101]
-- [NANOGPT_SONNET][1102]
-- [FREE_FIRST][1103]
-- [OPENAI_FIRST][1104]
-- [newest][1105]
+- [results][1093]
+- [results][1094]
+- [results][1095]
+- [fromDirectorNote][1096]
+  - [Parameters][1097]
+- [ai/skills/director][1098]
+- [DIRECTOR][1099]
+- [DIRECTOR][1100]
+- [DIRECTOR][1101]
+- [DIRECTOR_TOOLS][1102]
+- [DIRECTOR_SETTINGS][1103]
+- [directorDefinition][1104]
+- [executeDirector][1105]
   - [Parameters][1106]
-- [suggestModel][1107]
+- [buildDirectionBlock][1107]
   - [Parameters][1108]
-- [ai/tools/choice][1109]
-- [ToolChoice][1110]
+- [ai/skills/form][1109]
+- [SkillForm][1110]
   - [Properties][1111]
-- [toggled][1112]
-  - [Parameters][1113]
-- [toolsSwitchedOff][1114]
-  - [Parameters][1115]
-- [groupOn][1116]
-  - [Parameters][1117]
-- [DOCUMENTS_GROUP][1118]
-- [SKILLS_GROUP][1119]
-- [SKILLS_GROUP][1120]
-- [DOCUMENT_ROWS][1121]
-- [rowOf][1122]
+- [FRONT_BLOCK][1112]
+- [shown][1113]
+  - [Parameters][1114]
+- [shown][1115]
+- [TITLE][1116]
+- [titleIn][1117]
+  - [Parameters][1118]
+- [meta][1119]
+- [formFromText][1120]
+  - [Parameters][1121]
+- [nameFromTitle][1122]
   - [Parameters][1123]
-- [rowOn][1124]
+- [withTitle][1124]
   - [Parameters][1125]
-- [named][1126]
-  - [Parameters][1127]
-- [switchRow][1128]
-  - [Parameters][1129]
-- [toolOn][1130]
-  - [Parameters][1131]
-- [switchGroups][1132]
-  - [Parameters][1133]
-- [switchTool][1134]
-  - [Parameters][1135]
-- [copyChoice][1136]
-  - [Parameters][1137]
-- [copy][1138]
-- [ai/tools/commentReads][1139]
-- [PASSAGE_LIMIT][1140]
-- [clipped][1141]
-  - [Parameters][1142]
-- [ownSuggestions][1143]
-  - [Parameters][1144]
-- [seenText][1145]
-  - [Parameters][1146]
-- [placedAsRead][1147]
-  - [Parameters][1148]
-- [][1149]
-- [SPEAKERS][1150]
-- [asName][1151]
+- [][1126]
+- [textFromForm][1127]
+  - [Parameters][1128]
+- [withName][1129]
+  - [Parameters][1130]
+- [ai/skills/format][1131]
+- [FRONTMATTER][1132]
+- [FRONTMATTER][1133]
+- [FRONTMATTER][1134]
+- [SkillOutput][1135]
+- [SkillDefinition][1136]
+  - [Properties][1137]
+- [NAME][1138]
+- [MAX_NAME][1139]
+- [MAX_NAME][1140]
+- [ARGUMENT][1141]
+- [OUTPUTS][1142]
+- [FIELDS][1143]
+- [listOf][1144]
+  - [Parameters][1145]
+- [yamlProblem][1146]
+  - [Parameters][1147]
+- [splitSkill][1148]
+  - [Parameters][1149]
+- [][1150]
+- [joinSkill][1151]
   - [Parameters][1152]
-- [postsOf][1153]
-  - [Parameters][1154]
-- [commentsBetween][1155]
+- [NEEDS_DESCRIPTION][1153]
+- [NEEDS_INSTRUCTIONS][1154]
+- [nameError][1155]
   - [Parameters][1156]
-- [SUGGESTIONS_MOST][1157]
-- [PlacedSuggestion][1158]
-  - [Properties][1159]
-- [WORDY][1160]
-- [wholeWords][1161]
-  - [Parameters][1162]
+- [parseSkill][1157]
+  - [Parameters][1158]
+- [errors][1159]
+- [passed][1160]
+- [][1161]
+- [][1162]
 - [][1163]
-- [suggestionsAsRead][1164]
-  - [Parameters][1165]
-- [][1166]
-- [placed][1167]
-- [suggestedBy][1168]
-  - [Parameters][1169]
-- [suggestionListed][1170]
-  - [Parameters][1171]
-- [thread][1172]
-- [thread][1173]
-- [thread][1174]
-- [suggestionsBetween][1175]
+- [][1164]
+- [][1165]
+- [readable][1166]
+- [readable][1167]
+  - [Parameters][1168]
+- [][1169]
+- [][1170]
+- [outputKnown][1171]
+- [readBuiltInSkill][1172]
+  - [Parameters][1173]
+- [HANDS_OVER_REPLY][1174]
+- [toolDefinitionFor][1175]
   - [Parameters][1176]
-- [ai/tools/data/names][1177]
-- [WeightedName][1178]
-- [FEMALE_FIRST_NAMES][1179]
-- [MALE_FIRST_NAMES][1180]
-- [SURNAMES][1181]
-- [ai/tools/data/tarot][1182]
-- [MAJOR_ARCANA][1183]
-- [SUITS][1184]
-- [RANKS][1185]
-- [MINOR_ARCANA][1186]
-- [TAROT_DECK][1187]
-- [ai/tools/dice][1188]
-- [diceToolDefinition][1189]
-  - [][1190]
-- [executeDiceTool][1191]
+- [][1177]
+- [ai/skills][1178]
+- [SKILL_MAX_ROUNDS][1179]
+- [SKILL_MAX_ROUNDS][1180]
+- [SKILL_MAX_ROUNDS][1181]
+- [SKILL_MAX_DEPTH][1182]
+- [BUILT_IN_SKILLS][1183]
+- [library][1184]
+- [trials][1185]
+- [fromLibrary][1186]
+  - [Parameters][1187]
+- [made][1188]
+- [made][1189]
+- [made][1190]
+- [setLibrarySkills][1191]
   - [Parameters][1192]
-- [ai/tools/documents][1193]
-- [byConnectedApp][1194]
-  - [Parameters][1195]
-- [noDocument][1196]
+- [setTrialSkills][1193]
+  - [Parameters][1194]
+- [builtInSkills][1195]
+- [onSkillsChanged][1196]
   - [Parameters][1197]
-- [namedElsewhere][1198]
-  - [Parameters][1199]
-- [goesByThatName][1200]
+- [allSkills][1198]
+- [librarySkills][1199]
+- [getSkill][1200]
   - [Parameters][1201]
-- [norm][1202]
+- [skillLabel][1202]
   - [Parameters][1203]
-- [norm][1204]
+- [skillPrompt][1204]
   - [Parameters][1205]
-- [norm][1206]
+- [ownPrompt][1206]
   - [Parameters][1207]
-- [norm][1208]
-  - [Parameters][1209]
-- [norm][1210]
-  - [Parameters][1211]
-- [norm][1212]
-  - [Parameters][1213]
-- [record][1214]
+- [ai/skills/loads][1208]
+- [USE_SKILL][1209]
+- [USE_SKILL][1210]
+- [USE_SKILL][1211]
+- [Load][1212]
+  - [Properties][1213]
+- [skillCalls][1214]
   - [Parameters][1215]
-- [record][1216]
+- [loadsIn][1216]
   - [Parameters][1217]
-- [fileIsNotWritten][1218]
-  - [Parameters][1219]
-- [PROPOSED_NOTE][1220]
-- [propose][1221]
-  - [Parameters][1222]
-- [pairOf][1223]
+- [loads][1218]
+- [][1219]
+- [loadedText][1220]
+  - [Parameters][1221]
+- [loaded][1222]
+- [loadedSkills][1223]
   - [Parameters][1224]
-- [recording][1225]
+- [droppedSkills][1225]
   - [Parameters][1226]
-- [readerView][1227]
+- [carriedLoads][1227]
   - [Parameters][1228]
-- [][1229]
-- [readBasis][1230]
+- [carried][1229]
+- [droppedFrom][1230]
   - [Parameters][1231]
-- [readKey][1232]
-  - [Parameters][1233]
-- [chatTitle][1234]
-  - [Parameters][1235]
-- [chatTitleFor][1236]
-  - [Parameters][1237]
-- [collectDocuments][1238]
-  - [Parameters][1239]
-- [][1240]
-- [allDocuments][1241]
-  - [Parameters][1242]
-- [visibleDocuments][1243]
-  - [Parameters][1244]
-- [pathOf][1245]
-  - [Parameters][1246]
-- [documentForChat][1247]
-  - [Parameters][1248]
-- [documentsForChat][1249]
-  - [Parameters][1250]
-- [findByPath][1251]
-  - [Parameters][1252]
-- [resolveNewPath][1253]
-  - [Parameters][1254]
-- [ProjectOverview][1255]
-  - [Properties][1256]
-- [sizeOf][1257]
-  - [Parameters][1258]
-- [entriesBelow][1259]
-  - [Parameters][1260]
-- [][1261]
-- [][1262]
-- [holdsNote][1263]
-  - [Parameters][1264]
-- [projectOverview][1265]
-  - [Parameters][1266]
-- [LISTING_LIMIT][1267]
-- [ABOUT_MOST][1268]
-- [aboutLine][1269]
+- [][1232]
+- [ai/skills/overrides][1233]
+- [SkillOverride][1234]
+  - [Properties][1235]
+- [SKILL_OVERRIDES][1236]
+- [shippedSkills][1237]
+  - [Parameters][1238]
+- [ai/skills/runner][1239]
+- [fillArgument][1240]
+  - [Parameters][1241]
+- [fillArgument][1242]
+  - [Parameters][1243]
+- [fillArgument][1244]
+  - [Parameters][1245]
+- [offeredToModel][1246]
+  - [Parameters][1247]
+- [loadedByModel][1248]
+  - [Parameters][1249]
+- [writerCalls][1250]
+  - [Parameters][1251]
+- [waitingOn][1252]
+  - [Parameters][1253]
+- [runOnItsOwn][1254]
+  - [Parameters][1255]
+- [ai/suggestions][1256]
+- [SONNET][1257]
+- [SONNET][1258]
+- [NANOGPT_SONNET][1259]
+- [FREE_FIRST][1260]
+- [OPENAI_FIRST][1261]
+- [newest][1262]
+  - [Parameters][1263]
+- [suggestModel][1264]
+  - [Parameters][1265]
+- [ai/tools/choice][1266]
+- [ToolChoice][1267]
+  - [Properties][1268]
+- [toggled][1269]
   - [Parameters][1270]
-- [listDocumentsDefinition][1271]
-  - [][1272]
-- [counted][1273]
+- [toolsSwitchedOff][1271]
+  - [Parameters][1272]
+- [groupOn][1273]
   - [Parameters][1274]
-- [fileKind][1275]
-  - [Parameters][1276]
-- [listingLine][1277]
-  - [Parameters][1278]
-- [executeListDocuments][1279]
+- [DOCUMENTS_GROUP][1275]
+- [SKILLS_GROUP][1276]
+- [SKILLS_GROUP][1277]
+- [DOCUMENT_ROWS][1278]
+- [rowOf][1279]
   - [Parameters][1280]
-- [folded][1281]
-- [inside][1282]
-- [inside][1283]
-- [inside][1284]
-  - [Parameters][1285]
-- [readDocumentDefinition][1286]
-  - [][1287]
-- [LINE_LIMIT][1288]
-- [leftOut][1289]
+- [rowOn][1281]
+  - [Parameters][1282]
+- [named][1283]
+  - [Parameters][1284]
+- [switchRow][1285]
+  - [Parameters][1286]
+- [toolOn][1287]
+  - [Parameters][1288]
+- [switchGroups][1289]
   - [Parameters][1290]
-- [][1291]
-- [NOT_BY_LINE][1292]
-- [][1293]
-- [PAGE_FIRST][1294]
-- [][1295]
-- [ONLY_BY_LINE][1296]
-- [][1297]
-- [readSource][1298]
+- [switchTool][1291]
+  - [Parameters][1292]
+- [copyChoice][1293]
+  - [Parameters][1294]
+- [copy][1295]
+- [ai/tools/commentReads][1296]
+- [PASSAGE_LIMIT][1297]
+- [clipped][1298]
   - [Parameters][1299]
-- [][1300]
-- [unreadNote][1301]
-  - [Parameters][1302]
-- [attachedDocuments][1303]
-  - [Parameters][1304]
-- [attachedById][1305]
-  - [Parameters][1306]
-- [copiesOf][1307]
-  - [Parameters][1308]
-- [executeReadDocument][1309]
-  - [Parameters][1310]
-- [withComments][1311]
-  - [Parameters][1312]
-- [MAP_NODES][1313]
-- [describeDocumentDefinition][1314]
-  - [][1315]
-- [executeDescribeDocument][1316]
-  - [Parameters][1317]
-- [digestAbout][1318]
+- [ownSuggestions][1300]
+  - [Parameters][1301]
+- [seenText][1302]
+  - [Parameters][1303]
+- [placedAsRead][1304]
+  - [Parameters][1305]
+- [][1306]
+- [SPEAKERS][1307]
+- [asName][1308]
+  - [Parameters][1309]
+- [postsOf][1310]
+  - [Parameters][1311]
+- [commentsBetween][1312]
+  - [Parameters][1313]
+- [SUGGESTIONS_MOST][1314]
+- [PlacedSuggestion][1315]
+  - [Properties][1316]
+- [WORDY][1317]
+- [wholeWords][1318]
   - [Parameters][1319]
-- [sectionLines][1320]
-  - [Parameters][1321]
-- [withSectionLines][1322]
-  - [Parameters][1323]
-- [SUBTREE_LIMIT][1324]
-- [readNotes][1325]
+- [][1320]
+- [suggestionsAsRead][1321]
+  - [Parameters][1322]
+- [][1323]
+- [placed][1324]
+- [suggestedBy][1325]
   - [Parameters][1326]
-- [documentLocator][1327]
+- [suggestionListed][1327]
   - [Parameters][1328]
-- [resolving][1329]
-  - [Parameters][1330]
-- [resolving][1331]
-  - [Parameters][1332]
-- [resolving][1333]
-  - [Parameters][1334]
-- [resolving][1335]
-  - [Parameters][1336]
-- [resolvedNote][1337]
-  - [Parameters][1338]
-- [commentable][1339]
-  - [Parameters][1340]
-- [listCommentsDefinition][1341]
-  - [][1342]
-- [executeListComments][1343]
-  - [Parameters][1344]
-- [documents][1345]
-- [suggestions][1346]
-- [postBy][1347]
-  - [Parameters][1348]
-- [addCommentDefinition][1349]
-  - [][1350]
-- [executeAddComment][1351]
-  - [Parameters][1352]
-- [comments][1353]
-- [comments][1354]
-- [replyCommentDefinition][1355]
-  - [][1356]
-- [executeReplyComment][1357]
-  - [Parameters][1358]
-- [noComment][1359]
-  - [Parameters][1360]
-- [resolveCommentDefinition][1361]
-  - [][1362]
-- [executeResolveComment][1363]
-  - [Parameters][1364]
-- [searchDocumentsDefinition][1365]
-  - [][1366]
-- [SEARCH_LIMIT][1367]
-- [LINES_PER_FILE][1368]
-- [linesSaying][1369]
-  - [Parameters][1370]
-- [isUnder][1371]
-  - [Parameters][1372]
-- [snippetsOf][1373]
-  - [Parameters][1374]
-- [snippets][1375]
-- [countOf][1376]
+- [thread][1329]
+- [thread][1330]
+- [thread][1331]
+- [suggestionsBetween][1332]
+  - [Parameters][1333]
+- [ai/tools/data/names][1334]
+- [WeightedName][1335]
+- [FEMALE_FIRST_NAMES][1336]
+- [MALE_FIRST_NAMES][1337]
+- [SURNAMES][1338]
+- [ai/tools/data/tarot][1339]
+- [MAJOR_ARCANA][1340]
+- [SUITS][1341]
+- [RANKS][1342]
+- [MINOR_ARCANA][1343]
+- [TAROT_DECK][1344]
+- [ai/tools/defined][1345]
+- [describedSchema][1346]
+  - [Parameters][1347]
+- [describedSchema][1348]
+  - [Parameters][1349]
+- [defineTool][1350]
+  - [Parameters][1351]
+- [used][1352]
+- [][1353]
+- [ai/tools/everywhere][1354]
+- [ToolSetting][1355]
+- [offEverywhere][1356]
+  - [Parameters][1357]
+- [mayAsk][1358]
+  - [Parameters][1359]
+- [settingOf][1360]
+  - [Parameters][1361]
+- [ai/tools][1362]
+- [Adding New Tools][1363]
+  - [Examples][1364]
+- [TOOL_GROUP_LABELS][1365]
+- [SKILL_TIMEOUT_MS][1366]
+- [builtInTools][1367]
+- [][1368]
+- [registerBuiltInTools][1369]
+- [libraryTools][1370]
+- [][1371]
+- [registerLibraryTools][1372]
+- [SERVER_TOOL_TIMEOUT_MS][1373]
+- [serverTools][1374]
+- [][1375]
+- [serverToolDefinition][1376]
   - [Parameters][1377]
-- [findIn][1378]
-  - [Parameters][1379]
-- [RUN][1380]
-- [looseMatch][1381]
-  - [Parameters][1382]
-- [spelledIn][1383]
-  - [Parameters][1384]
-- [findLoosely][1385]
-  - [Parameters][1386]
-- [passagesOf][1387]
-  - [Parameters][1388]
-- [first][1389]
-- [INDEX_LINE][1390]
-- [SCAN_LIMIT][1391]
-- [SECTIONS_PER_DOCUMENT][1392]
-- [TITLED_LIMIT][1393]
-- [titledSections][1394]
-  - [Parameters][1395]
-- [executeSearchDocuments][1396]
-  - [Parameters][1397]
-- [Hit][1398]
-  - [Properties][1399]
-- [][1400]
-- [][1401]
-- [][1402]
-- [matchedBy][1403]
-- [hitOn][1404]
-  - [Parameters][1405]
-- [plainIf][1406]
-  - [Parameters][1407]
-- [createDocumentDefinition][1408]
-  - [][1409]
-- [executeCreateDocument][1410]
-  - [Parameters][1411]
-- [createFolderDefinition][1412]
-  - [][1413]
-- [executeCreateFolder][1414]
-  - [Parameters][1415]
-- [folderToKeepIn][1416]
+- [inputSchema][1378]
+- [][1379]
+- [runServerTool][1380]
+  - [Parameters][1381]
+- [registerServerTools][1382]
+- [KEPT_GROUP][1383]
+- [keptInConversation][1384]
+  - [Parameters][1385]
+- [offersDocuments][1386]
+  - [Parameters][1387]
+- [getToolTimeout][1388]
+  - [Parameters][1389]
+- [getToolDefinitions][1390]
+- [groupOfTool][1391]
+  - [Parameters][1392]
+- [groupAvailable][1393]
+  - [Parameters][1394]
+- [getEnabledToolDefinitions][1395]
+  - [Parameters][1396]
+- [getToolDefinitionsFor][1397]
+  - [Parameters][1398]
+- [isSkill][1399]
+  - [Parameters][1400]
+- [drawsByChance][1401]
+  - [Parameters][1402]
+- [toolGroupOf][1403]
+  - [Parameters][1404]
+- [handsOverReply][1405]
+  - [Parameters][1406]
+- [getToolGroups][1407]
+- [labels][1408]
+- [hasTool][1409]
+  - [Parameters][1410]
+- [executeTool][1411]
+  - [Parameters][1412]
+- [hasTools][1413]
+- [ai/tools/dice][1414]
+- [diceToolDefinition][1415]
+- [executeDiceTool][1416]
   - [Parameters][1417]
-- [keptFrom][1418]
-  - [Parameters][1419]
-- [pathInProject][1420]
-  - [Parameters][1421]
-- [newDocumentAt][1422]
-  - [Parameters][1423]
-- [SUGGESTED_NOTE][1424]
-- [suggests][1425]
-  - [Parameters][1426]
-- [changesSeen][1427]
+- [ai/tools/documents][1418]
+- [][1419]
+- [][1420]
+- [][1421]
+- [][1422]
+- [][1423]
+- [][1424]
+- [][1425]
+- [ai/tools/documents/project][1426]
+- [byConnectedApp][1427]
   - [Parameters][1428]
-- [SeenText][1429]
-- [seenToChange][1430]
-  - [Parameters][1431]
-- [SeenChange][1432]
-  - [Properties][1433]
-- [changeSeen][1434]
-  - [Parameters][1435]
-- [suggestionThreads][1436]
-  - [Parameters][1437]
-- [next][1438]
-- [saying][1439]
+- [noDocument][1429]
+  - [Parameters][1430]
+- [namedElsewhere][1431]
+  - [Parameters][1432]
+- [goesByThatName][1433]
+  - [Parameters][1434]
+- [norm][1435]
+  - [Parameters][1436]
+- [norm][1437]
+  - [Parameters][1438]
+- [norm][1439]
   - [Parameters][1440]
-- [joined][1441]
-- [withdrawn][1442]
-- [suggested][1443]
-- [answerSeen][1444]
-  - [Parameters][1445]
-- [settledSuggestions][1446]
-  - [Parameters][1447]
-- [updateDocumentDefinition][1448]
-  - [][1449]
-- [executeUpdateDocument][1450]
-  - [Parameters][1451]
-- [moveDocumentDefinition][1452]
-  - [][1453]
-- [executeMoveDocument][1454]
+- [norm][1441]
+  - [Parameters][1442]
+- [norm][1443]
+  - [Parameters][1444]
+- [norm][1445]
+  - [Parameters][1446]
+- [record][1447]
+  - [Parameters][1448]
+- [record][1449]
+  - [Parameters][1450]
+- [fileIsNotWritten][1451]
+  - [Parameters][1452]
+- [PROPOSED_NOTE][1453]
+- [propose][1454]
   - [Parameters][1455]
-- [moveProposedNote][1456]
+- [pairOf][1456]
   - [Parameters][1457]
-- [placeToMoveTo][1458]
+- [recording][1458]
   - [Parameters][1459]
-- [moveTo][1460]
+- [readerView][1460]
   - [Parameters][1461]
-- [DELETE_PROPOSED_NOTE][1462]
-- [deleteDocumentDefinition][1463]
-  - [][1464]
-- [executeDeleteDocument][1465]
+- [][1462]
+- [readBasis][1463]
+  - [Parameters][1464]
+- [readKey][1465]
   - [Parameters][1466]
-- [][1467]
-- [editDocumentDefinition][1468]
-  - [][1469]
-- [squash][1470]
-  - [Parameters][1471]
-- [nearestContext][1472]
-  - [Parameters][1473]
-- [][1474]
-- [MissWording][1475]
-- [missedQuote][1476]
-  - [Parameters][1477]
-- [PassageEdit][1478]
-- [NO_PASSAGE][1479]
-- [editsOf][1480]
+- [keyNow][1467]
+  - [Parameters][1468]
+- [noteWrite][1469]
+  - [Parameters][1470]
+- [chatTitle][1471]
+  - [Parameters][1472]
+- [chatTitleFor][1473]
+  - [Parameters][1474]
+- [collectDocuments][1475]
+  - [Parameters][1476]
+- [][1477]
+- [allDocuments][1478]
+  - [Parameters][1479]
+- [visibleDocuments][1480]
   - [Parameters][1481]
-- [edits][1482]
-- [placesOf][1483]
-  - [Parameters][1484]
-- [places][1485]
-- [TextChange][1486]
-- [passageChanged][1487]
-  - [Parameters][1488]
-- [placesChanged][1489]
-  - [Parameters][1490]
-- [changedAt][1491]
-  - [Parameters][1492]
-- [pieces][1493]
-- [editsMade][1494]
+- [pathOf][1482]
+  - [Parameters][1483]
+- [documentForChat][1484]
+  - [Parameters][1485]
+- [documentsForChat][1486]
+  - [Parameters][1487]
+- [findByPath][1488]
+  - [Parameters][1489]
+- [resolveNewPath][1490]
+  - [Parameters][1491]
+- [ProjectOverview][1492]
+  - [Properties][1493]
+- [sizeOf][1494]
   - [Parameters][1495]
-- [][1496]
-- [only][1497]
-- [resolved][1498]
+- [entriesBelow][1496]
+  - [Parameters][1497]
+- [][1498]
 - [][1499]
-- [executeEditDocument][1500]
+- [holdsNote][1500]
   - [Parameters][1501]
-- [editDocument][1502]
+- [projectOverview][1502]
   - [Parameters][1503]
-- [appendDocumentDefinition][1504]
-  - [][1505]
-- [executeAppendDocument][1506]
-  - [Parameters][1507]
-- [appendTarget][1508]
-  - [Parameters][1509]
-- [appendedText][1510]
-  - [Parameters][1511]
-- [applyProposal][1512]
-  - [Parameters][1513]
-- [ai/tools/everywhere][1514]
-- [ToolSetting][1515]
-- [offEverywhere][1516]
+- [ai/tools/documents/list][1504]
+- [LISTING_LIMIT][1505]
+- [LISTING_LIMIT][1506]
+- [LISTING_LIMIT][1507]
+- [LISTING_LIMIT][1508]
+- [LISTING_LIMIT][1509]
+- [ABOUT_MOST][1510]
+- [aboutLine][1511]
+  - [Parameters][1512]
+- [listDocumentsDefinition][1513]
+- [fileKind][1514]
+  - [Parameters][1515]
+- [listingLine][1516]
   - [Parameters][1517]
-- [mayAsk][1518]
+- [executeListDocuments][1518]
   - [Parameters][1519]
-- [settingOf][1520]
-  - [Parameters][1521]
-- [ai/tools/explore][1522]
-- [EXPLORE_DOCUMENTS][1523]
-- [EXPLORE_DOCUMENTS][1524]
-- [EXPLORE_TIMEOUT_MS][1525]
-- [exploreDocumentsDefinition][1526]
-  - [][1527]
-- [Explored][1528]
-  - [Properties][1529]
-- [linedOnly][1530]
+- [folded][1520]
+- [inside][1521]
+- [inside][1522]
+- [inside][1523]
+  - [Parameters][1524]
+- [ai/tools/documents/common][1525]
+- [counted][1526]
+  - [Parameters][1527]
+- [counted][1528]
+  - [Parameters][1529]
+- [counted][1530]
   - [Parameters][1531]
-- [exploreFor][1532]
+- [plainIf][1532]
   - [Parameters][1533]
-- [executeExploreDocuments][1534]
+- [placeToMoveTo][1534]
   - [Parameters][1535]
-- [outline][1536]
+- [moveTo][1536]
   - [Parameters][1537]
-- [exploredText][1538]
+- [squash][1538]
   - [Parameters][1539]
-- [ai/tools][1540]
-- [Adding New Tools][1541]
-  - [Examples][1542]
-- [TOOL_GROUP_LABELS][1543]
-- [SKILL_TIMEOUT_MS][1544]
-- [builtInTools][1545]
-- [][1546]
-- [registerBuiltInTools][1547]
-- [libraryTools][1548]
-- [][1549]
-- [registerLibraryTools][1550]
-- [SERVER_TOOL_TIMEOUT_MS][1551]
-- [serverTools][1552]
-- [][1553]
-- [serverToolDefinition][1554]
-  - [Parameters][1555]
-- [inputSchema][1556]
-- [][1557]
-- [runServerTool][1558]
-  - [Parameters][1559]
-- [registerServerTools][1560]
-- [KEPT_GROUP][1561]
-- [keptInConversation][1562]
+- [nearestContext][1540]
+  - [Parameters][1541]
+- [][1542]
+- [ai/tools/documents/read][1543]
+- [readDocumentDefinition][1544]
+- [readDocumentDefinition][1545]
+- [readDocumentDefinition][1546]
+- [readDocumentDefinition][1547]
+- [readDocumentDefinition][1548]
+- [LINE_LIMIT][1549]
+- [leftOut][1550]
+  - [Parameters][1551]
+- [][1552]
+- [NOT_BY_LINE][1553]
+- [][1554]
+- [PAGE_FIRST][1555]
+- [][1556]
+- [ONLY_BY_LINE][1557]
+- [][1558]
+- [readSource][1559]
+  - [Parameters][1560]
+- [][1561]
+- [unreadNote][1562]
   - [Parameters][1563]
-- [offersDocuments][1564]
+- [attachedDocuments][1564]
   - [Parameters][1565]
-- [getToolTimeout][1566]
+- [attachedById][1566]
   - [Parameters][1567]
-- [getToolDefinitions][1568]
-- [groupOfTool][1569]
-  - [Parameters][1570]
-- [groupAvailable][1571]
-  - [Parameters][1572]
-- [getEnabledToolDefinitions][1573]
-  - [Parameters][1574]
-- [getToolDefinitionsFor][1575]
-  - [Parameters][1576]
-- [isSkill][1577]
-  - [Parameters][1578]
-- [drawsByChance][1579]
-  - [Parameters][1580]
-- [toolGroupOf][1581]
-  - [Parameters][1582]
-- [handsOverReply][1583]
-  - [Parameters][1584]
-- [getToolGroups][1585]
-- [labels][1586]
-- [hasTool][1587]
-  - [Parameters][1588]
-- [executeTool][1589]
+- [copiesOf][1568]
+  - [Parameters][1569]
+- [executeReadDocument][1570]
+  - [Parameters][1571]
+- [withComments][1572]
+  - [Parameters][1573]
+- [MAP_NODES][1574]
+- [ai/tools/documents/describe][1575]
+- [describeDocumentDefinition][1576]
+- [describeDocumentDefinition][1577]
+- [describeDocumentDefinition][1578]
+- [describeDocumentDefinition][1579]
+- [executeDescribeDocument][1580]
+  - [Parameters][1581]
+- [digestAbout][1582]
+  - [Parameters][1583]
+- [sectionLines][1584]
+  - [Parameters][1585]
+- [withSectionLines][1586]
+  - [Parameters][1587]
+- [SUBTREE_LIMIT][1588]
+- [readNotes][1589]
   - [Parameters][1590]
-- [hasTools][1591]
-- [mcp/names][1592]
-- [SERVER_GROUP_PREFIX][1593]
-- [MAX_PREFIX][1594]
-- [serverGroup][1595]
-  - [Parameters][1596]
-- [serverOfGroup][1597]
-  - [Parameters][1598]
-- [slug][1599]
-  - [Parameters][1600]
-- [serverPrefix][1601]
-  - [Parameters][1602]
-- [exposedNames][1603]
-  - [Parameters][1604]
-- [names][1605]
-- [ai/tools/names][1606]
-- [GENDERS][1607]
-- [GENDERS][1608]
-- [GENDERS][1609]
-- [MAX_NAMES][1610]
-- [pickWeighted][1611]
-  - [Parameters][1612]
-- [sumWeights][1613]
-  - [Parameters][1614]
-- [generateNamesDefinition][1615]
-  - [][1616]
-- [executeGenerateNames][1617]
-  - [Parameters][1618]
-- [ai/tools/progress][1619]
-- [ToolProgress][1620]
-  - [Properties][1621]
-- [WRITING_TOOLS][1622]
-- [SUGGESTING][1623]
-- [Wording][1624]
-  - [Properties][1625]
-- [writesProse][1626]
-  - [Parameters][1627]
-- [NAMED_TOOLS][1628]
-- [describeEdit][1629]
-  - [Parameters][1630]
-- [describeProgress][1631]
-  - [Parameters][1632]
-- [ROUND_VERBS][1633]
-- [WHOLE_PROJECT][1634]
-- [PATH_NOUNS][1635]
-- [objectOf][1636]
+- [documentLocator][1591]
+  - [Parameters][1592]
+- [ai/tools/comments/list][1593]
+- [listCommentsDefinition][1594]
+- [listCommentsDefinition][1595]
+- [listCommentsDefinition][1596]
+- [listCommentsDefinition][1597]
+- [executeListComments][1598]
+  - [Parameters][1599]
+- [documents][1600]
+- [suggestions][1601]
+- [ai/tools/comments/add][1602]
+- [addCommentDefinition][1603]
+- [addCommentDefinition][1604]
+- [addCommentDefinition][1605]
+- [addCommentDefinition][1606]
+- [executeAddComment][1607]
+  - [Parameters][1608]
+- [comments][1609]
+- [comments][1610]
+- [ai/tools/comments/reply][1611]
+- [replyCommentDefinition][1612]
+- [replyCommentDefinition][1613]
+- [replyCommentDefinition][1614]
+- [replyCommentDefinition][1615]
+- [executeReplyComment][1616]
+  - [Parameters][1617]
+- [ai/tools/comments/resolve][1618]
+- [resolveCommentDefinition][1619]
+- [resolveCommentDefinition][1620]
+- [resolveCommentDefinition][1621]
+- [executeResolveComment][1622]
+  - [Parameters][1623]
+- [ai/tools/documents/search][1624]
+- [searchDocumentsDefinition][1625]
+- [searchDocumentsDefinition][1626]
+- [searchDocumentsDefinition][1627]
+- [searchDocumentsDefinition][1628]
+- [searchDocumentsDefinition][1629]
+- [SEARCH_LIMIT][1630]
+- [LINES_PER_FILE][1631]
+- [linesSaying][1632]
+  - [Parameters][1633]
+- [isUnder][1634]
+  - [Parameters][1635]
+- [snippetsOf][1636]
   - [Parameters][1637]
-- [addressed][1638]
-  - [Parameters][1639]
-- [describeRound][1640]
-  - [Parameters][1641]
-- [describeRound][1642]
-  - [Parameters][1643]
-- [ai/tools/python][1644]
-- [PYTHON_GROUP][1645]
-- [PYTHON_GROUP][1646]
-- [PYTHON_GROUP][1647]
-- [RUN_PYTHON][1648]
-- [PYTHON_TIME_LIMITS][1649]
-- [START_MS][1650]
-- [pythonTimeLimit][1651]
-- [pythonCallTimeout][1652]
-- [RESTARTED][1653]
-- [PROJECT_FOLDER][1654]
-- [runPythonDefinition][1655]
-  - [][1656]
-- [pythonOffered][1657]
-- [PythonResult][1658]
-  - [Properties][1659]
-- [seesProject][1660]
-  - [Parameters][1661]
-- [TEXT_BESIDE][1662]
-- [entryOf][1663]
-  - [Parameters][1664]
-- [textBeside][1665]
-  - [Parameters][1666]
-- [projectForPython][1667]
+- [snippets][1638]
+- [countOf][1639]
+  - [Parameters][1640]
+- [findIn][1641]
+  - [Parameters][1642]
+- [RUN][1643]
+- [looseMatch][1644]
+  - [Parameters][1645]
+- [spelledIn][1646]
+  - [Parameters][1647]
+- [findLoosely][1648]
+  - [Parameters][1649]
+- [passagesOf][1650]
+  - [Parameters][1651]
+- [first][1652]
+- [INDEX_LINE][1653]
+- [SCAN_LIMIT][1654]
+- [SECTIONS_PER_DOCUMENT][1655]
+- [TITLED_LIMIT][1656]
+- [titledSections][1657]
+  - [Parameters][1658]
+- [executeSearchDocuments][1659]
+  - [Parameters][1660]
+- [Hit][1661]
+  - [Properties][1662]
+- [][1663]
+- [][1664]
+- [][1665]
+- [matchedBy][1666]
+- [hitOn][1667]
   - [Parameters][1668]
-- [pathNote][1669]
-  - [Parameters][1670]
-- [][1671]
-- [fetchForPython][1672]
-  - [Parameters][1673]
-- [scriptAt][1674]
-  - [Parameters][1675]
-- [executeRunPython][1676]
-  - [Parameters][1677]
-- [script][1678]
-- [ai/tools/registry][1679]
-- [ToolDefinition][1680]
-  - [Properties][1681]
-- [ToolCall][1682]
-  - [Properties][1683]
-- [ToolResult][1684]
-  - [Properties][1685]
-- [ToolContext][1686]
-  - [Properties][1687]
-- [RegisteredTool][1688]
-  - [Properties][1689]
-- [ToolGroup][1690]
-  - [Properties][1691]
-- [ToolRegistry][1692]
-  - [tools][1693]
-  - [register][1694]
-    - [Parameters][1695]
-  - [unregister][1696]
-    - [Parameters][1697]
-  - [has][1698]
-    - [Parameters][1699]
-  - [timeoutFor][1700]
-    - [Parameters][1701]
-  - [groupOf][1702]
-    - [Parameters][1703]
-  - [getDefinitions][1704]
-  - [getEnabledDefinitions][1705]
-    - [Parameters][1706]
-  - [getDefinitionsFor][1707]
-    - [Parameters][1708]
-  - [getGroups][1709]
-    - [Parameters][1710]
-  - [execute][1711]
-    - [Parameters][1712]
-  - [hasTools][1713]
-- [ai/tools/rpg][1714]
-- [LIKELIHOOD_TARGETS][1715]
-- [LIKELIHOOD_TARGETS][1716]
-- [rollDie][1717]
-  - [Parameters][1718]
-- [rollD100][1719]
-- [MAX_DICE][1720]
-- [DICE_AT][1721]
-- [KEPT_AT][1722]
-- [KEPT_DICE][1723]
-- [NUMBER_AT][1724]
-- [WORD_AT][1725]
-- [SIGNS][1726]
-- [DiceTerm][1727]
-  - [Properties][1728]
-- [NotationError][1729]
-- [NotationError][1730]
-- [DiceNotation][1731]
-  - [Properties][1732]
-- [parseDice][1733]
-  - [Parameters][1734]
-- [spaced][1735]
-- [takeChar][1736]
-  - [Parameters][1737]
-- [unreadable][1738]
-- [signAt][1739]
-  - [Parameters][1740]
-- [sum][1741]
-  - [Parameters][1742]
-- [product][1743]
-  - [Parameters][1744]
-- [operand][1745]
-- [toLowerCase][1746]
-- [diceTerm][1747]
-  - [Parameters][1748]
-- [DiceRoll][1749]
-  - [Properties][1750]
-- [facesByTerm][1751]
-  - [Parameters][1752]
-- [facesByTerm][1753]
-- [taken][1754]
-- [faces][1755]
-- [countedAt][1756]
-  - [Parameters][1757]
-- [facesKept][1758]
-  - [Parameters][1759]
-- [valueOf][1760]
-  - [Parameters][1761]
-- [rollFrom][1762]
+- [ai/tools/documents/create][1669]
+- [createDocumentDefinition][1670]
+- [createDocumentDefinition][1671]
+- [createDocumentDefinition][1672]
+- [executeCreateDocument][1673]
+  - [Parameters][1674]
+- [ai/tools/documents/folder][1675]
+- [createFolderDefinition][1676]
+- [createFolderDefinition][1677]
+- [createFolderDefinition][1678]
+- [executeCreateFolder][1679]
+  - [Parameters][1680]
+- [ai/tools/documents/kept][1681]
+- [folderToKeepIn][1682]
+  - [Parameters][1683]
+- [folderToKeepIn][1684]
+  - [Parameters][1685]
+- [keptFrom][1686]
+  - [Parameters][1687]
+- [pathInProject][1688]
+  - [Parameters][1689]
+- [newDocumentAt][1690]
+  - [Parameters][1691]
+- [ai/tools/documents/suggestions][1692]
+- [SUGGESTED_NOTE][1693]
+- [SUGGESTED_NOTE][1694]
+- [SUGGESTED_NOTE][1695]
+- [SUGGESTED_NOTE][1696]
+- [SUGGESTED_NOTE][1697]
+- [SUGGESTED_NOTE][1698]
+- [SUGGESTED_NOTE][1699]
+- [SUGGESTED_NOTE][1700]
+- [SUGGESTED_NOTE][1701]
+- [suggests][1702]
+  - [Parameters][1703]
+- [changesSeen][1704]
+  - [Parameters][1705]
+- [SeenText][1706]
+- [seenToChange][1707]
+  - [Parameters][1708]
+- [SeenChange][1709]
+  - [Properties][1710]
+- [changeSeen][1711]
+  - [Parameters][1712]
+- [suggestionThreads][1713]
+  - [Parameters][1714]
+- [next][1715]
+- [saying][1716]
+  - [Parameters][1717]
+- [joined][1718]
+- [withdrawn][1719]
+- [suggested][1720]
+- [answerSeen][1721]
+  - [Parameters][1722]
+- [settledSuggestions][1723]
+  - [Parameters][1724]
+- [ai/tools/documents/update][1725]
+- [updateDocumentDefinition][1726]
+- [updateDocumentDefinition][1727]
+- [updateDocumentDefinition][1728]
+- [executeUpdateDocument][1729]
+  - [Parameters][1730]
+- [ai/tools/documents/move][1731]
+- [moveDocumentDefinition][1732]
+- [moveDocumentDefinition][1733]
+- [moveDocumentDefinition][1734]
+- [executeMoveDocument][1735]
+  - [Parameters][1736]
+- [moveProposedNote][1737]
+  - [Parameters][1738]
+- [ai/tools/documents/delete][1739]
+- [DELETE_PROPOSED_NOTE][1740]
+- [DELETE_PROPOSED_NOTE][1741]
+- [DELETE_PROPOSED_NOTE][1742]
+- [DELETE_PROPOSED_NOTE][1743]
+- [deleteDocumentDefinition][1744]
+- [executeDeleteDocument][1745]
+  - [Parameters][1746]
+- [][1747]
+- [ai/tools/documents/edit][1748]
+- [editDocumentDefinition][1749]
+- [editDocumentDefinition][1750]
+- [editDocumentDefinition][1751]
+- [editDocumentDefinition][1752]
+- [editDocumentDefinition][1753]
+- [MissWording][1754]
+- [missedQuote][1755]
+  - [Parameters][1756]
+- [PassageEdit][1757]
+- [NO_PASSAGE][1758]
+- [editsOf][1759]
+  - [Parameters][1760]
+- [edits][1761]
+- [placesOf][1762]
   - [Parameters][1763]
-- [kept][1764]
-- [rollDice][1765]
-  - [Parameters][1766]
-- [workingOf][1767]
-  - [Parameters][1768]
-- [workingOf][1769]
-  - [Parameters][1770]
-- [line][1771]
-- [write][1772]
-  - [Parameters][1773]
-- [workingText][1774]
-  - [Parameters][1775]
-- [sameThrow][1776]
-  - [Parameters][1777]
-- [sorted][1778]
-  - [Parameters][1779]
-- [interpretRoll][1780]
-  - [Parameters][1781]
-- [oracleDefinition][1782]
-  - [][1783]
-- [executeOracle][1784]
+- [places][1764]
+- [TextChange][1765]
+- [passageChanged][1766]
+  - [Parameters][1767]
+- [placesChanged][1768]
+  - [Parameters][1769]
+- [changedAt][1770]
+  - [Parameters][1771]
+- [pieces][1772]
+- [editsMade][1773]
+  - [Parameters][1774]
+- [][1775]
+- [only][1776]
+- [resolved][1777]
+- [][1778]
+- [executeEditDocument][1779]
+  - [Parameters][1780]
+- [editDocument][1781]
+  - [Parameters][1782]
+- [ai/tools/comments/common][1783]
+- [resolving][1784]
   - [Parameters][1785]
-- [MAX_TABLE_OPTIONS][1786]
-- [rollTableDefinition][1787]
-  - [][1788]
-- [executeRollTable][1789]
-  - [Parameters][1790]
-- [TAROT_DECKS][1791]
-- [DEFAULT_TAROT_DECK][1792]
-- [TAROT_SPREAD][1793]
-- [MAX_TAROT_CARDS][1794]
-- [drawTarot][1795]
-  - [Parameters][1796]
-- [drawn][1797]
-- [drawTarotDefinition][1798]
-  - [][1799]
-- [executeDrawTarot][1800]
+- [resolving][1786]
+  - [Parameters][1787]
+- [resolving][1788]
+  - [Parameters][1789]
+- [resolving][1790]
+  - [Parameters][1791]
+- [resolving][1792]
+  - [Parameters][1793]
+- [resolving][1794]
+  - [Parameters][1795]
+- [resolving][1796]
+  - [Parameters][1797]
+- [resolvedNote][1798]
+  - [Parameters][1799]
+- [commentable][1800]
   - [Parameters][1801]
-- [DrawnCard][1802]
-  - [Properties][1803]
-- [drawCard][1804]
-- [ai/tools/slices][1805]
-- [READ_BUDGET][1806]
-- [SLACK][1807]
-- [PAGE_MARKER][1808]
-- [HEADING][1809]
-- [isLong][1810]
+- [postBy][1802]
+  - [Parameters][1803]
+- [noComment][1804]
+  - [Parameters][1805]
+- [ai/tools/documents/append][1806]
+- [appendDocumentDefinition][1807]
+- [appendDocumentDefinition][1808]
+- [appendDocumentDefinition][1809]
+- [executeAppendDocument][1810]
   - [Parameters][1811]
-- [Slice][1812]
-  - [Properties][1813]
-- [sliceAt][1814]
+- [appendTarget][1812]
+  - [Parameters][1813]
+- [appendedText][1814]
   - [Parameters][1815]
-- [offsetOfPage][1816]
-  - [Parameters][1817]
-- [pageAt][1818]
-  - [Parameters][1819]
-- [Heading][1820]
-  - [Properties][1821]
-- [CHAPTER][1822]
-- [NUMBERED][1823]
-- [CONTENTS_LINE][1824]
-- [MAP_LIMIT][1825]
-- [headingsOf][1826]
-  - [Parameters][1827]
-- [][1828]
-- [marked][1829]
-- [numberedHeadings][1830]
-  - [Parameters][1831]
-- [trimMap][1832]
-  - [Parameters][1833]
-- [Section][1834]
-  - [Properties][1835]
-- [sectionOf][1836]
+- [ai/tools/documents/proposals][1816]
+- [applyProposal][1817]
+  - [Parameters][1818]
+- [applyProposal][1819]
+  - [Parameters][1820]
+- [ai/tools/useSkill][1821]
+- [loadableSkills][1822]
+- [useSkillDefinition][1823]
+  - [Parameters][1824]
+- [inFolder][1825]
+  - [Parameters][1826]
+- [skillWithFile][1827]
+  - [Parameters][1828]
+- [executeUseSkill][1829]
+  - [Parameters][1830]
+- [mcp/names][1831]
+- [SERVER_GROUP_PREFIX][1832]
+- [MAX_PREFIX][1833]
+- [serverGroup][1834]
+  - [Parameters][1835]
+- [serverOfGroup][1836]
   - [Parameters][1837]
-- [wordsIn][1838]
+- [slug][1838]
   - [Parameters][1839]
-- [sectionsOfText][1840]
+- [serverPrefix][1840]
   - [Parameters][1841]
-- [ai/tools/streamedAppends][1842]
-- [Streamed][1843]
-  - [Properties][1844]
-- [StreamedAppends][1845]
-- [streamAppends][1846]
-  - [Parameters][1847]
-- [running][1848]
-- [show][1849]
-  - [Parameters][1850]
-- [stop][1851]
-  - [Parameters][1852]
-- [begin][1853]
-  - [Parameters][1854]
-- [streamed][1855]
-- [][1856]
-- [ai/tools/useSkill][1857]
-- [loadableSkills][1858]
-- [useSkillDefinition][1859]
+- [exposedNames][1842]
+  - [Parameters][1843]
+- [names][1844]
+- [ai/tools/web][1845]
+- [ai/tools/web/common][1846]
+- [WEB_GROUP][1847]
+- [WEB_SEARCH][1848]
+- [READ_WEB_PAGE][1849]
+- [SAVE_WEB_PAGE][1850]
+- [WEB_TIMEOUT_MS][1851]
+- [SAVE_TIMEOUT_MS][1852]
+- [NOT_SET_UP][1853]
+- [webSearchOffered][1854]
+- [webToolOffered][1855]
+  - [Parameters][1856]
+- [MOST_HOME_STEPS][1857]
+- [LOCAL_OFF][1858]
+- [whereverAllowed][1859]
   - [Parameters][1860]
 - [][1861]
-- [inFolder][1862]
-  - [Parameters][1863]
-- [skillWithFile][1864]
-  - [Parameters][1865]
-- [executeUseSkill][1866]
+- [ai/tools/web/search][1862]
+- [executeWebSearch][1863]
+  - [Parameters][1864]
+- [ai/tools/web/read][1865]
+- [executeReadWebPage][1866]
   - [Parameters][1867]
-- [ai/tools/web][1868]
-- [WEB_GROUP][1869]
-- [WEB_SEARCH][1870]
-- [READ_WEB_PAGE][1871]
-- [SAVE_WEB_PAGE][1872]
-- [WEB_TIMEOUT_MS][1873]
-- [SAVE_TIMEOUT_MS][1874]
-- [NOT_SET_UP][1875]
-- [webSearchOffered][1876]
-- [webToolOffered][1877]
-  - [Parameters][1878]
-- [][1879]
-- [][1880]
-- [MOST_HOME_STEPS][1881]
-- [LOCAL_OFF][1882]
-- [whereverAllowed][1883]
-  - [Parameters][1884]
-- [][1885]
-- [executeWebSearch][1886]
-  - [Parameters][1887]
-- [executeReadWebPage][1888]
+- [ai/tools/web/save][1868]
+- [namesFile][1869]
+  - [Parameters][1870]
+- [executeSaveWebPage][1871]
+  - [Parameters][1872]
+- [ai/tools/python][1873]
+- [PYTHON_GROUP][1874]
+- [PYTHON_GROUP][1875]
+- [PYTHON_GROUP][1876]
+- [RUN_PYTHON][1877]
+- [PYTHON_TIME_LIMITS][1878]
+- [START_MS][1879]
+- [pythonTimeLimit][1880]
+- [pythonCallTimeout][1881]
+- [RESTARTED][1882]
+- [PROJECT_FOLDER][1883]
+- [runPythonDefinition][1884]
+- [pythonOffered][1885]
+- [PythonResult][1886]
+  - [Properties][1887]
+- [seesProject][1888]
   - [Parameters][1889]
-- [][1890]
-- [namesFile][1891]
+- [TEXT_BESIDE][1890]
+- [entryOf][1891]
   - [Parameters][1892]
-- [executeSaveWebPage][1893]
+- [textBeside][1893]
   - [Parameters][1894]
-- [ai/wire][1895]
-- [joinUrl][1896]
-  - [Parameters][1897]
-- [joinUrl][1898]
-  - [Parameters][1899]
-- [baseUrl][1900]
+- [projectForPython][1895]
+  - [Parameters][1896]
+- [pathNote][1897]
+  - [Parameters][1898]
+- [][1899]
+- [fetchForPython][1900]
   - [Parameters][1901]
-- [modelsUrl][1902]
+- [scriptAt][1902]
   - [Parameters][1903]
-- [audioModelsUrl][1904]
+- [executeRunPython][1904]
   - [Parameters][1905]
-- [chatCompletionsUrl][1906]
-  - [Parameters][1907]
-- [attributionHeaders][1908]
-  - [Parameters][1909]
-- [withCacheControl][1910]
-  - [Parameters][1911]
-- [withSupportedReasoning][1912]
-  - [Parameters][1913]
-- [withoutPrivateFields][1914]
+- [script][1906]
+- [ai/tools/progress][1907]
+- [ToolProgress][1908]
+  - [Properties][1909]
+- [WRITING_TOOLS][1910]
+- [SUGGESTING][1911]
+- [Wording][1912]
+  - [Properties][1913]
+- [writesProse][1914]
   - [Parameters][1915]
-- [toWireMessages][1916]
-  - [Parameters][1917]
-- [reasoningFields][1918]
-  - [Parameters][1919]
-- [buildCompletionBody][1920]
-  - [Parameters][1921]
-- [body][1922]
+- [NAMED_TOOLS][1916]
+- [describeEdit][1917]
+  - [Parameters][1918]
+- [describeProgress][1919]
+  - [Parameters][1920]
+- [ROUND_VERBS][1921]
+- [WHOLE_PROJECT][1922]
+- [PATH_NOUNS][1923]
+- [objectOf][1924]
+  - [Parameters][1925]
+- [addressed][1926]
+  - [Parameters][1927]
+- [describeRound][1928]
+  - [Parameters][1929]
+- [describeRound][1930]
+  - [Parameters][1931]
+- [ai/tools/registry][1932]
+- [ToolDefinition][1933]
+  - [Properties][1934]
+- [ToolCall][1935]
+  - [Properties][1936]
+- [ToolResult][1937]
+  - [Properties][1938]
+- [ToolContext][1939]
+  - [Properties][1940]
+- [RegisteredTool][1941]
+  - [Properties][1942]
+- [ToolGroup][1943]
+  - [Properties][1944]
+- [ToolRegistry][1945]
+  - [tools][1946]
+  - [register][1947]
+    - [Parameters][1948]
+  - [unregister][1949]
+    - [Parameters][1950]
+  - [has][1951]
+    - [Parameters][1952]
+  - [timeoutFor][1953]
+    - [Parameters][1954]
+  - [groupOf][1955]
+    - [Parameters][1956]
+  - [getDefinitions][1957]
+  - [getEnabledDefinitions][1958]
+    - [Parameters][1959]
+  - [getDefinitionsFor][1960]
+    - [Parameters][1961]
+  - [getGroups][1962]
+    - [Parameters][1963]
+  - [execute][1964]
+    - [Parameters][1965]
+  - [hasTools][1966]
+- [ai/tools/slices][1967]
+- [READ_BUDGET][1968]
+- [SLACK][1969]
+- [PAGE_MARKER][1970]
+- [HEADING][1971]
+- [isLong][1972]
+  - [Parameters][1973]
+- [Slice][1974]
+  - [Properties][1975]
+- [sliceAt][1976]
+  - [Parameters][1977]
+- [offsetOfPage][1978]
+  - [Parameters][1979]
+- [pageAt][1980]
+  - [Parameters][1981]
+- [Heading][1982]
+  - [Properties][1983]
+- [CHAPTER][1984]
+- [NUMBERED][1985]
+- [CONTENTS_LINE][1986]
+- [MAP_LIMIT][1987]
+- [headingsOf][1988]
+  - [Parameters][1989]
+- [][1990]
+- [marked][1991]
+- [numberedHeadings][1992]
+  - [Parameters][1993]
+- [trimMap][1994]
+  - [Parameters][1995]
+- [Section][1996]
+  - [Properties][1997]
+- [sectionOf][1998]
+  - [Parameters][1999]
+- [wordsIn][2000]
+  - [Parameters][2001]
+- [sectionsOfText][2002]
+  - [Parameters][2003]
+- [ai/tools/streamedAppends][2004]
+- [Streamed][2005]
+  - [Properties][2006]
+- [StreamedAppends][2007]
+- [streamAppends][2008]
+  - [Parameters][2009]
+- [running][2010]
+- [show][2011]
+  - [Parameters][2012]
+- [stop][2013]
+  - [Parameters][2014]
+- [begin][2015]
+  - [Parameters][2016]
+- [streamed][2017]
+- [][2018]
+- [ai/wire][2019]
+- [joinUrl][2020]
+  - [Parameters][2021]
+- [joinUrl][2022]
+  - [Parameters][2023]
+- [baseUrl][2024]
+  - [Parameters][2025]
+- [modelsUrl][2026]
+  - [Parameters][2027]
+- [audioModelsUrl][2028]
+  - [Parameters][2029]
+- [chatCompletionsUrl][2030]
+  - [Parameters][2031]
+- [attributionHeaders][2032]
+  - [Parameters][2033]
+- [withCacheControl][2034]
+  - [Parameters][2035]
+- [withSupportedReasoning][2036]
+  - [Parameters][2037]
+- [withoutPrivateFields][2038]
+  - [Parameters][2039]
+- [toWireMessages][2040]
+  - [Parameters][2041]
+- [reasoningFields][2042]
+  - [Parameters][2043]
+- [buildCompletionBody][2044]
+  - [Parameters][2045]
+- [body][2046]
 
 ## ai/anthropic
 
@@ -1953,13 +2077,13 @@ The SDK is loaded the first time a connection to Anthropic is used.
 
 ## THINKING_FORMAT
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## THINKING_FORMAT
 
 What OpenRouter calls Anthropic's thinking, and so what it is called here.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## BINDING_BETA
 
@@ -1968,19 +2092,19 @@ changed since: compaction, an edited message, the project block moving to
 the latest turn. Dropping it costs the model that reasoning; refusing it
 would cost the writer the turn.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## FALLBACK_BETA
 
 Lets a request name `fallbacks: 'default'`: the model's own choice of who answers when it declines.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## LISTED_FALLBACKS_BETA
 
 Makes the Models API say which models a model falls back to.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## BUDGETS
 
@@ -1990,21 +2114,21 @@ Thinking budgets for a model that takes a budget rather than an effort level.
 
 What a model can do, as the Models API describes it.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]**&#x20;
-- `name` **[string][1923]** Its display name
-- `maxTokens` **[number][1925]?** The longest answer it can give
-- `thinking` **({adaptive: [boolean][1926], enabled: [boolean][1926], disabled: [boolean][1926]} | null)** Which kinds of thinking it takes: `adaptive` decides how much for itself,
+- `id` **[string][2047]**&#x20;
+- `name` **[string][2047]** Its display name
+- `maxTokens` **[number][2049]?** The longest answer it can give
+- `thinking` **({adaptive: [boolean][2050], enabled: [boolean][2050], disabled: [boolean][2050]} | null)** Which kinds of thinking it takes: `adaptive` decides how much for itself,
   `enabled` takes a budget, `disabled` is not thinking at all. Null for a
   model that doesn't think.
-- `effort` **[Array][1927]<[string][1923]>** The effort levels it takes, lowest first
-- `samplers` **[boolean][1926]** Whether it takes a temperature, a top-p or a
+- `effort` **[Array][2051]<[string][2047]>** The effort levels it takes, lowest first
+- `samplers` **[boolean][2050]** Whether it takes a temperature, a top-p or a
   top-k. The Models API doesn't say; the models that take a thinking budget
   are the ones that still take them, and only while not thinking.
-- `fallbacks` **[boolean][1926]** Whether it has models to fall back on when it declines
+- `fallbacks` **[boolean][2050]** Whether it has models to fall back on when it declines
 
 ## ASSUMED
 
@@ -2020,10 +2144,10 @@ The index of the last item that passes, or -1.
 
 ### Parameters
 
-- `items` **[Array][1927]\<T>**&#x20;
+- `items` **[Array][2051]\<T>**&#x20;
 - `passes` &#x20;
 
-Returns **[number][1925]**&#x20;
+Returns **[number][2049]**&#x20;
 
 ## modelInfo
 
@@ -2031,7 +2155,7 @@ Read a model as the Models API lists it.
 
 ### Parameters
 
-- `model` **Record<[string][1923], any>** One entry of `/v1/models`
+- `model` **Record<[string][2047], any>** One entry of `/v1/models`
 
 Returns **[ModelInfo][8]**&#x20;
 
@@ -2042,9 +2166,9 @@ that moved from another provider can carry ids with dots and colons in them.
 
 ### Parameters
 
-- `id` **[string][1923]?**&#x20;
+- `id` **[string][2047]?**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## toolInput
 
@@ -2054,9 +2178,9 @@ told it called with.
 
 ### Parameters
 
-- `args` **[string][1923]?**&#x20;
+- `args` **[string][2047]?**&#x20;
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
 
 ## thinkingBlocks
 
@@ -2065,17 +2189,17 @@ format: another model's reasoning means nothing to Claude.
 
 ### Parameters
 
-- `details` **[Array][1927]\<ReasoningDetail>?**&#x20;
+- `details` **[Array][2051]\<ReasoningDetail>?**&#x20;
 
 ## blocks
 
 ## blocks
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## blocks
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## interleave
 
@@ -2086,33 +2210,33 @@ entries along the reasoning, not the answer) go first, where thinking was.
 ### Parameters
 
 - `thinking` &#x20;
-- `others` **[Array][1927]\<Record<[string][1923], any>>** The text and tool calls, in order
+- `others` **[Array][2051]\<Record<[string][2047], any>>** The text and tool calls, in order
 
-Returns **[Array][1927]\<Record<[string][1923], any>>**&#x20;
+Returns **[Array][2051]\<Record<[string][2047], any>>**&#x20;
 
 ## unplaced
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## out
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## out
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## out
 
-Type: [Array][1927]\<ChatMessage>
+Type: [Array][2051]\<ChatMessage>
 
 ## out
 
-Type: [Array][1927]<[ConsultationView][925]>
+Type: [Array][2051]<[ConsultationView][1076]>
 
 ## out
 
-Type: [Array][1927]<[Document][1928]>
+Type: [Array][2051]<[Document][2052]>
 
 ## markCached
 
@@ -2121,7 +2245,7 @@ can't carry the mark, so it goes on the last one that can.
 
 ### Parameters
 
-- `blocks` **[Array][1927]\<Record<[string][1923], any>>**&#x20;
+- `blocks` **[Array][2051]\<Record<[string][2047], any>>**&#x20;
 
 ## toAnthropicMessages
 
@@ -2141,23 +2265,23 @@ reads the rounds before at the cached price.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Record<[string][1923], any>>** The conversation, in the app's shape
-- `$1` **[Object][1924]** (optional, default `{}`)
+- `messages` **[Array][2051]\<Record<[string][2047], any>>** The conversation, in the app's shape
+- `$1` **[Object][2048]** (optional, default `{}`)
   - `$1.thinking` (optional, default `true`)
 
-Returns **{system: [Array][1927]\<Record<[string][1923], any>>, messages: [Array][1927]\<Record<[string][1923], any>>}**&#x20;
+Returns **{system: [Array][2051]\<Record<[string][2047], any>>, messages: [Array][2051]\<Record<[string][2047], any>>}**&#x20;
 
 ## system
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
 ## result
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 ## result
 
-Type: [PythonResult][1658]
+Type: [PythonResult][1886]
 
 ## claudeTraits
 
@@ -2191,13 +2315,13 @@ that takes a budget instead.
 
 - `settings` **AISettings** Fitted to the model
 - `info` **Omit<[ModelInfo][8], (`"id"` | `"name"`)>**&#x20;
-- `maxTokens` **[number][1925]** The answer's cap, which a budget must stay under
+- `maxTokens` **[number][2049]** The answer's cap, which a budget must stay under
 
 ## effort
 
 ### Parameters
 
-- `effort` **[string][1923]**&#x20;
+- `effort` **[string][2047]**&#x20;
 
 ##
 
@@ -2212,19 +2336,19 @@ and a temperature rather than a top-p when both are set.
 
 ### Parameters
 
-- `args` **[Object][1924]**&#x20;
-  - `args.messages` **[Array][1927]\<Record<[string][1923], any>>** The conversation, in the app's shape
-  - `args.model` **[string][1923]**&#x20;
+- `args` **[Object][2048]**&#x20;
+  - `args.messages` **[Array][2051]\<Record<[string][2047], any>>** The conversation, in the app's shape
+  - `args.model` **[string][2047]**&#x20;
   - `args.info` **Omit<[ModelInfo][8], (`"id"` | `"name"`)>** What the model can do
   - `args.settings` **AISettings** Already resolved over AI_DEFAULTS
-  - `args.tools` **[Array][1927]<[ToolDefinition][1680]>?**&#x20;
+  - `args.tools` **[Array][2051]<[ToolDefinition][1933]>?**&#x20;
   - `args.toolChoice` **(`"auto"` | `"none"`)?**&#x20;
 
-Returns **{params: Record<[string][1923], any>, betas: [Array][1927]<[string][1923]>, askedForEffort: [boolean][1926]}**&#x20;
+Returns **{params: Record<[string][2047], any>, betas: [Array][2051]<[string][2047]>, askedForEffort: [boolean][2050]}**&#x20;
 
 ## params
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 ## params
 
@@ -2232,7 +2356,7 @@ Type: any
 
 ## betas
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## finishReasonOf
 
@@ -2240,9 +2364,9 @@ What ended an answer, in the words the rest of the app uses for it.
 
 ### Parameters
 
-- `reason` **([string][1923] | null)** Anthropic's `stop_reason`
+- `reason` **([string][2047] | null)** Anthropic's `stop_reason`
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## RefusalError
 
@@ -2252,7 +2376,7 @@ Said when the model declines and nothing answered in its place.
 
 ### Parameters
 
-- `category` **([string][1923] | null)?** What Anthropic says it declined over
+- `category` **([string][2047] | null)?** What Anthropic says it declined over
 
 ## createStreamReader
 
@@ -2271,36 +2395,36 @@ thinking and its tool calls are let go, since nothing can hand them back.
 ### Parameters
 
 - `onChunk` &#x20;
-- `$1` **[Object][1924]** (optional, default `{}`)
+- `$1` **[Object][2048]** (optional, default `{}`)
   - `$1.showReasoning` (optional, default `true`)
 
 ## usage
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 ## usage
 
 ## stopReason
 
-Type: ([string][1923] | null)
+Type: ([string][2047] | null)
 
 ## stopDetails
 
-Type: (Record<[string][1923], any> | null)
+Type: (Record<[string][2047], any> | null)
 
 ## servedBy
 
-Type: ([string][1923] | null)
+Type: ([string][2047] | null)
 
 ## push
 
 ### Parameters
 
-- `event` **Record<[string][1923], any>**&#x20;
+- `event` **Record<[string][2047], any>**&#x20;
 
 ## block
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 ## finish
 
@@ -2310,11 +2434,11 @@ The answer, whole.
 
 ## toolCalls
 
-Type: [Array][1927]<[ToolCall][1682]>
+Type: [Array][2051]<[ToolCall][1935]>
 
 ## reasoningDetails
 
-Type: [Array][1927]\<ReasoningDetail>
+Type: [Array][2051]\<ReasoningDetail>
 
 ## type
 
@@ -2341,11 +2465,11 @@ What the API said went wrong, without the SDK's status-and-JSON wrapping.
 
 - `error` **any**&#x20;
 
-Returns **[Error][1929]**&#x20;
+Returns **[Error][2053]**&#x20;
 
 ## described
 
-Type: [Map][1930]<[string][1923], [Promise][1931]<([ModelInfo][8] | null)>>
+Type: [Map][2054]<[string][2047], [Promise][2055]<([ModelInfo][8] | null)>>
 
 ## listAnthropicModels
 
@@ -2356,11 +2480,11 @@ them. What each can do is kept for the requests that follow.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[Promise][1931]<[Array][1927]<{id: [string][1923], name: [string][1923]}>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<{id: [string][2047], name: [string][2047]}>>**&#x20;
 
 ## models
 
-Type: [Array][1927]<{id: [string][1923], name: [string][1923], traits: [ModelTraits][111]}>
+Type: [Array][2051]<{id: [string][2047], name: [string][2047], traits: [ModelTraits][111]}>
 
 ##
 
@@ -2373,9 +2497,9 @@ What the model can do, asked once a page.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `model` **[string][1923]**&#x20;
+- `model` **[string][2047]**&#x20;
 
-Returns **[Promise][1931]<([ModelInfo][8] | null)>** Null when the Models API doesn't know it
+Returns **[Promise][2055]<([ModelInfo][8] | null)>** Null when the Models API doesn't know it
 
 ##
 
@@ -2383,11 +2507,11 @@ Type: any
 
 ## get
 
-Type: [Promise][1931]<([ModelInfo][8] | null)>
+Type: [Promise][2055]<([ModelInfo][8] | null)>
 
 ## get
 
-Type: [Headers][1932]
+Type: [Headers][2056]
 
 ## streamAnthropic
 
@@ -2395,19 +2519,19 @@ One streamed answer from Claude.
 
 ### Parameters
 
-- `args` **[Object][1924]**&#x20;
+- `args` **[Object][2048]**&#x20;
   - `args.provider` **AIProvider**&#x20;
-  - `args.model` **[string][1923]**&#x20;
-  - `args.messages` **[Array][1927]\<Record<[string][1923], any>>** The conversation, in the app's shape
+  - `args.model` **[string][2047]**&#x20;
+  - `args.messages` **[Array][2051]\<Record<[string][2047], any>>** The conversation, in the app's shape
   - `args.settings` **AISettings** Already resolved over AI_DEFAULTS
-  - `args.tools` **[Array][1927]<[ToolDefinition][1680]>?**&#x20;
+  - `args.tools` **[Array][2051]<[ToolDefinition][1933]>?**&#x20;
   - `args.toolChoice` **(`"auto"` | `"none"`)?**&#x20;
   - `args.signal` **AbortSignal?**&#x20;
   - `args.onChunk` &#x20;
 
 <!---->
 
-- Throws **[Error][1929]** What the API said, a [RefusalError][54], or the signal's
+- Throws **[Error][2053]** What the API said, a [RefusalError][54], or the signal's
   reason when it is stopped
 
 ##
@@ -2455,9 +2579,9 @@ Whether a message is an aside: the question, or its answer.
 
 ### Parameters
 
-- `message` **(Message | null | [undefined][1933])**&#x20;
+- `message` **(Message | null | [undefined][2057])**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## withoutAsides
 
@@ -2469,11 +2593,11 @@ A reader of the transcript is never answering one, and keeps none.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<T>** In order
-- `$1` **[Object][1924]** (optional, default `{}`)
+- `messages` **[Array][2051]\<T>** In order
+- `$1` **[Object][2048]** (optional, default `{}`)
   - `$1.answering` (optional, default `false`)
 
-Returns **[Array][1927]\<T>**&#x20;
+Returns **[Array][2051]\<T>**&#x20;
 
 ## read
 
@@ -2484,7 +2608,7 @@ Returns **[Array][1927]\<T>**&#x20;
 
 ### read
 
-Type: {skill: [SkillDefinition][985]}
+Type: {skill: [SkillDefinition][1136]}
 
 ## read
 
@@ -2496,7 +2620,7 @@ The text as the model reads it: without the comments, the names in.
 
 ### read
 
-Type: {skill: [SkillDefinition][985]}
+Type: {skill: [SkillDefinition][1136]}
 
 ## lastAside
 
@@ -2505,9 +2629,9 @@ its answer as far as it has got.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** In order
+- `messages` **[Array][2051]\<Message>** In order
 
-Returns **[number][1925]** The question's place, or the length of the conversation
+Returns **[number][2049]** The question's place, or the length of the conversation
 when it does not end in an aside
 
 ## intoConversation
@@ -2565,28 +2689,28 @@ The effort levels, lowest first.
 What a provider's list says about one of its models. A field the list says
 nothing about is absent.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `samplers` **[Array][1927]\<Sampler>?** The samplers it takes
+- `samplers` **[Array][2051]\<Sampler>?** The samplers it takes
 - `reasoning` **([ReasoningTraits][113] | null)?** How it reasons; null for a
   model that doesn't
-- `contextLength` **[number][1925]?** How many tokens it reads and writes in
+- `contextLength` **[number][2049]?** How many tokens it reads and writes in
   one request, its answer among them
-- `tools` **[boolean][1926]?** Whether it can call tools, where the list says
-- `defaults` **Partial\<Record\<Sampler, [number][1925]>>?** The samplers its
+- `tools` **[boolean][2050]?** Whether it can call tools, where the list says
+- `defaults` **Partial\<Record\<Sampler, [number][2049]>>?** The samplers its
   makers say it runs best at, where the list says: what its settings start
   from, under the writer's changes
 
 ## ReasoningTraits
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `optional` **[boolean][1926]** Whether it can be asked not to reason
-- `levels` **[Array][1927]\<ReasoningEffort>** The effort levels it takes, lowest
+- `optional` **[boolean][2050]** Whether it can be asked not to reason
+- `levels` **[Array][2051]\<ReasoningEffort>** The effort levels it takes, lowest
   first. None for reasoning that is only on or off.
 - `defaultLevel` **ReasoningEffort?** The level it reasons at untold
 
@@ -2594,23 +2718,23 @@ Type: [Object][1924]
 
 What a request on this connection and model can carry.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
 - `samplers` **ReadonlySet\<Sampler>** The samplers it takes
-- `samplersWhileThinking` **[boolean][1926]** Whether it takes them while it
+- `samplersWhileThinking` **[boolean][2050]** Whether it takes them while it
   reasons. Older Claude models take a temperature only when not thinking.
-- `efforts` **[Array][1927]\<ReasoningEffort>** What Reasoning effort offers, in the
+- `efforts` **[Array][2051]\<ReasoningEffort>** What Reasoning effort offers, in the
   menu's order. None when a request says nothing of reasoning; one when
   there is nothing to choose.
 - `defaultEffort` **ReasoningEffort?** The level it reasons at untold
-- `reasons` **[boolean][1926]** Whether the model may reason at all
-- `reasoningDisplay` **[boolean][1926]** Whether the provider can be asked to
+- `reasons` **[boolean][2050]** Whether the model may reason at all
+- `reasoningDisplay` **[boolean][2050]** Whether the provider can be asked to
   keep the reasoning to itself, which is what Show reasoning does
-- `names` **Partial\<Record\<Sampler, [string][1923]>>** The key a server reads a
+- `names` **Partial\<Record\<Sampler, [string][2047]>>** The key a server reads a
   sampler under, where it isn't OpenAI's name for it
-- `tools` **[boolean][1926]** Whether it can call tools: unless its list says
+- `tools` **[boolean][2050]** Whether it can call tools: unless its list says
   it can't
 
 ##
@@ -2619,7 +2743,7 @@ Type: const
 
 ## ALL_SAMPLERS
 
-Type: [Array][1927]\<Sampler>
+Type: [Array][2051]\<Sampler>
 
 ## UNDESCRIBED_EFFORTS
 
@@ -2627,7 +2751,7 @@ What a model nobody has described is offered: everything there was before.
 
 ## UNDESCRIBED_EFFORTS
 
-Type: [Array][1927]\<ReasoningEffort>
+Type: [Array][2051]\<ReasoningEffort>
 
 ## OPENAI_SAMPLING_MODELS
 
@@ -2639,7 +2763,7 @@ model released since is taken to be like the newest ones.
 
 ## OPENAI_SAMPLERS
 
-Type: [Array][1927]\<Sampler>
+Type: [Array][2051]\<Sampler>
 
 ## server
 
@@ -2672,7 +2796,7 @@ connection names, or the built-in it is.
 
 - `provider` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## capabilitiesOf
 
@@ -2681,14 +2805,14 @@ What a request on this connection and model can carry.
 ### Parameters
 
 - `provider` &#x20;
-- `model` **[string][1923]?**&#x20;
+- `model` **[string][2047]?**&#x20;
 - `traits` **[ModelTraits][111]?** What the provider's list says of the model
 
 Returns **[Capabilities][115]**&#x20;
 
 ##
 
-Type: [Array][1927]\<ReasoningEffort>
+Type: [Array][2051]\<ReasoningEffort>
 
 ## fitEffort
 
@@ -2711,9 +2835,9 @@ Returns **ReasoningEffort**&#x20;
 
 ### Parameters
 
-- `effort` **[string][1923]**&#x20;
+- `effort` **[string][2047]**&#x20;
 
-Returns **[number][1925]** Its place among the levels, or -1 for Disabled and Enabled
+Returns **[number][2049]** Its place among the levels, or -1 for Disabled and Enabled
 
 ##
 
@@ -2742,7 +2866,7 @@ it pairs with on a model that takes only one of the two.
 - `sampler` **Sampler**&#x20;
 - `settings` **AISettings**&#x20;
 
-Returns **(Sampler | [undefined][1933])**&#x20;
+Returns **(Sampler | [undefined][2057])**&#x20;
 
 ## isSet
 
@@ -2751,7 +2875,7 @@ Returns **(Sampler | [undefined][1933])**&#x20;
 - `sampler` **Sampler**&#x20;
 - `settings` **AISettings**&#x20;
 
-Returns **[boolean][1926]** Whether it is moved off the value that leaves it out
+Returns **[boolean][2050]** Whether it is moved off the value that leaves it out
 
 ## fitSettings
 
@@ -2869,23 +2993,23 @@ The likelihoods `/oracle` accepts, for anything that wants to list them.
 A command as the writer asked it: which one, what they said, and the setting
 they put in parentheses if it takes one.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]**&#x20;
-- `input` **[string][1923]** Everything after the name, verbatim
+- `name` **[string][2047]**&#x20;
+- `input` **[string][2047]** Everything after the name, verbatim
 - `character` **`true`?** On a record from when `@name` at the start
   of a line was somebody speaking: this is somebody rather than something.
   Nothing typed now is read as one.
-- `param` **[string][1923]?** The parenthesised setting, resolved to its
+- `param` **[string][2047]?** The parenthesised setting, resolved to its
   default by `inspectCommand` when the writer left it out
 
 ## DEFAULT_LIKELIHOOD
 
 What `/oracle` assumes when the writer does not say.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## likelihoodSaid
 
@@ -2897,9 +3021,9 @@ other bucket already reads as English once the underscore is a space.
 
 ### Parameters
 
-- `value` **[string][1923]**&#x20;
+- `value` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## likelihoodLabel
 
@@ -2907,19 +3031,19 @@ A likelihood as it reads beside the question.
 
 ### Parameters
 
-- `value` **[string][1923]**&#x20;
+- `value` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## CommandParameter
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]** What it is, for the error when it is wrong
-- `default` **[string][1923]?** What it means when it is left out
-- `send` **[boolean][1926]?** Whether the model should be told what it was
+- `name` **[string][2047]** What it is, for the error when it is wrong
+- `default` **[string][2047]?** What it means when it is left out
+- `send` **[boolean][2050]?** Whether the model should be told what it was
   asked under. For a parameter that is a judgement about the fiction rather
   than a setting on a tool: how surprising an answer is changes how it should
   be narrated. Only when the writer chose one — the default is the absence of
@@ -2927,50 +3051,50 @@ Type: [Object][1924]
 
 ## CommandDefinition
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `usage` **[string][1923]** How to type it, for the error when it is typed wrong
-- `description` **[string][1923]** What it does, in a line, for the menu the
+- `usage` **[string][2047]** How to type it, for the error when it is typed wrong
+- `description` **[string][2047]** What it does, in a line, for the menu the
   writer picks it from. Written for the writer, in any kind of chat: most of
   these came from the table, and none of them is only for it.
 - `param` **[CommandParameter][160]?** What goes in the parentheses, for the
   commands that have a second thing to say. Validated here rather than in
   `check`, so every command spells its choices the same way.
-- `consults` **[boolean][1926]?** Whether running it costs a model call. One
+- `consults` **[boolean][2050]?** Whether running it costs a model call. One
   that does cannot be run before its record is written — the writer would
   watch an empty box — so it is written pending and filled in.
-- `ownTurn` **[boolean][1926]?** Whether its record is a message of its own
+- `ownTurn` **[boolean][2050]?** Whether its record is a message of its own
   rather than a piece of the writer's turn. Almost nothing is: an answer the
   writer asked for is theirs to bring to the turn, whatever answered, and a
   voice that is not the Game Master's in the slot the Game Master narrates
   from is the one thing a model reliably copies. `/compact` is the exception
   because a summary is not a turn at all — it stands in for the conversation
   the turns were part of.
-- `speaks` **[boolean][1926]?** Whether its record is the writer saying
+- `speaks` **[boolean][2050]?** Whether its record is the writer saying
   something, which asks for a reply the way a character's line does and a
   roll does not. A saved prompt.
-- `derived` **[boolean][1926]?** Whether its answer follows from what it was
+- `derived` **[boolean][2050]?** Whether its answer follows from what it was
   given and nothing else, so the turn written out for an edit carries no
   answer under it and the edit fills it in again. `/director`'s answer is
   the sentence itself and needs no saying; a saved prompt's is its skill's
   instructions with the sentence put in.
-- `repeatable` **[boolean][1926]?** Whether asking again could answer
+- `repeatable` **[boolean][2050]?** Whether asking again could answer
   differently: a draw, or an inference. Those are the ones worth a retry, and
   the ones an edit must not quietly re-ask — a writer fixing a typo in a
   question is not asking for new dice. `/director` is neither: its answer is
   the sentence it was given, so editing it simply runs it again.
-- `tag` **[string][1923]?** The tag its record renders under, when the name
+- `tag` **[string][2047]?** The tag its record renders under, when the name
   the writer types is the wrong word for the thing it produced. `/compact`
   is an instruction; what lands in the conversation is a summary.
-- `whole` **[boolean][1926]?** Whether it is a message of its own: the whole of
+- `whole` **[boolean][2050]?** Whether it is a message of its own: the whole of
   it after the name, lines and all, is its input
-- `aside` **[boolean][1926]?** Whether it is asked on the side, which the model
+- `aside` **[boolean][2050]?** Whether it is asked on the side, which the model
   answers and then forgets along with the answer. See ai/asides.js.
-- `forks` **[boolean][1926]?** Whether it goes on in a copy of the chat: the
+- `forks` **[boolean][2050]?** Whether it goes on in a copy of the chat: the
   chat makes the fork and sends its message there, so it is never run here
-- `retired` **[string][1923]?** Why it no longer runs, for one taken out
+- `retired` **[string][2047]?** Why it no longer runs, for one taken out
   whose records still read. See `commandSwitchedOff`.
 
 ## compactNote
@@ -2985,10 +3109,10 @@ re-summarising anything. See composables/useChatCommands.js.
 
 ### Parameters
 
-- `instructions` **[string][1923]** What the writer asked this one to favour, if anything
-- `kept` **[number][1925]**&#x20;
+- `instructions` **[string][2047]** What the writer asked this one to favour, if anything
+- `kept` **[number][2049]**&#x20;
 
-Returns **{detail: [string][1923], keep: [number][1925]}**&#x20;
+Returns **{detail: [string][2047], keep: [number][2049]}**&#x20;
 
 ## parseNameAsk
 
@@ -3001,9 +3125,9 @@ live where the setting lives.
 
 ### Parameters
 
-- `param` **[string][1923]?** What the writer put in the parentheses
+- `param` **[string][2047]?** What the writer put in the parentheses
 
-Returns **({gender: [string][1923], count: [number][1925]} | {error: [string][1923]})**&#x20;
+Returns **({gender: [string][2047], count: [number][2049]} | {error: [string][2047]})**&#x20;
 
 ## DICE_TERM
 
@@ -3038,9 +3162,9 @@ arithmetic.
 
 ### Parameters
 
-- `input` **[string][1923]**&#x20;
+- `input` **[string][2047]**&#x20;
 
-Returns **({notation: [string][1923], question: [string][1923]} | {error: [string][1923]})**&#x20;
+Returns **({notation: [string][2047], question: [string][2047]} | {error: [string][2047]})**&#x20;
 
 ## DICE_LINE
 
@@ -3069,14 +3193,14 @@ many as the notation's are dice it doesn't throw, and come back as none.
 
 ### Parameters
 
-- `lines` **[Array][1927]<[string][1923]>**&#x20;
+- `lines` **[Array][2051]<[string][2047]>**&#x20;
 - `notation` &#x20;
 
-Returns **(Record<[string][1923], [Array][1927]<[number][1925]>> | null)**&#x20;
+Returns **(Record<[string][2047], [Array][2051]<[number][2049]>> | null)**&#x20;
 
 ## thrown
 
-Type: Record<[string][1923], [Array][1927]<[number][1925]>>
+Type: Record<[string][2047], [Array][2051]<[number][2049]>>
 
 ## exec
 
@@ -3099,8 +3223,8 @@ Anything that is not dice and a total is taken as written.
 
 ### Parameters
 
-- `input` **[string][1923]** What followed `/roll`
-- `written` **[string][1923]** The answer under it, out of its quotes
+- `input` **[string][2047]** What followed `/roll`
+- `written` **[string][2047]** The answer under it, out of its quotes
 - `before` **ChatCommand?** The record the line had before this edit
 
 ## diceAsThrown
@@ -3112,29 +3236,29 @@ record reads the same as one rolled.
 ### Parameters
 
 - `notation` &#x20;
-- `thrown` **Record<[string][1923], [Array][1927]<[number][1925]>>**&#x20;
+- `thrown` **Record<[string][2047], [Array][2051]<[number][2049]>>**&#x20;
 
-Returns **(Record<[string][1923], [Array][1927]<[number][1925]>> | null)**&#x20;
+Returns **(Record<[string][2047], [Array][2051]<[number][2049]>> | null)**&#x20;
 
 ## sides
 
-Type: Record<[string][1923], [number][1925]>
+Type: Record<[string][2047], [number][2049]>
 
 ## counts
 
-Type: Record<[string][1923], [number][1925]>
+Type: Record<[string][2047], [number][2049]>
 
 ## dice
 
-Type: Record<[string][1923], [Array][1927]<[number][1925]>>
+Type: Record<[string][2047], [Array][2051]<[number][2049]>>
 
 ## dice
 
-Type: [Array][1927]<[DiceTerm][1727]>
+Type: [Array][2051]<[DiceTerm][344]>
 
 ## dice
 
-Type: Record<[string][1923], [Array][1927]<[number][1925]>>
+Type: Record<[string][2047], [Array][2051]<[number][2049]>>
 
 ## TAROT_DECK_NAMES
 
@@ -3154,9 +3278,21 @@ making the writer remember which comes first. Either can be left out.
 
 ### Parameters
 
-- `param` **[string][1923]?** What the writer put in the parentheses
+- `param` **[string][2047]?** What the writer put in the parentheses
 
-Returns **({count: [number][1925], deck: [string][1923]} | {error: [string][1923]})**&#x20;
+Returns **({count: [number][2049], deck: [string][2047]} | {error: [string][2047]})**&#x20;
+
+## cardsIn
+
+The cards a draw came to, out of their quotes. A result that is anything
+but quoted names, as the writer may have written it, is shown as it
+stands.
+
+### Parameters
+
+- `result` **[string][2047]**&#x20;
+
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## TABLE_TOKEN
 
@@ -3176,13 +3312,13 @@ change the odds the writer wrote.
 
 ### Parameters
 
-- `input` **[string][1923]** What the writer typed after the name
+- `input` **[string][2047]** What the writer typed after the name
 
-Returns **({options: [Array][1927]<[string][1923]>} | {error: [string][1923]})**&#x20;
+Returns **({options: [Array][2051]<[string][2047]>} | {error: [string][2047]})**&#x20;
 
 ## options
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## tableLabel
 
@@ -3192,9 +3328,9 @@ because a label is not the place a mistake gets reported.
 
 ### Parameters
 
-- `input` **[string][1923]**&#x20;
+- `input` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## EXPLORE
 
@@ -3215,7 +3351,7 @@ skill — the ones that run a tool and no model, and `/director`, which runs
 nothing at all. The skills' commands are made from the skills; see
 `skillCommand`.
 
-Type: Record<[string][1923], [CommandDefinition][162]>
+Type: Record<[string][2047], [CommandDefinition][162]>
 
 ## skillCommand
 
@@ -3304,7 +3440,7 @@ the model's to ask.
 The skills' part is made again whenever the writer's library changes, in
 place, so everything holding this table sees the change.
 
-Type: Record<[string][1923], [CommandDefinition][162]>
+Type: Record<[string][2047], [CommandDefinition][162]>
 
 ## fromSkills
 
@@ -3312,7 +3448,7 @@ The commands the skills gave, as last made.
 
 ##
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## serverPromptCommand
 
@@ -3328,7 +3464,7 @@ prompt that takes none gets it after its text, as a saved prompt does.
 
 ### Parameters
 
-- `$0` **[Object][1924]**&#x20;
+- `$0` **[Object][2048]**&#x20;
   - `$0.name` &#x20;
   - `$0.server` &#x20;
   - `$0.prompt` &#x20;
@@ -3346,7 +3482,7 @@ The commands the servers' prompts gave, as last made.
 
 ##
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## CHARACTER
 
@@ -3376,16 +3512,16 @@ What there is, for the error when the writer asks for something else.
 
 A command as the `/` menu lists it.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]** What follows the slash
-- `usage` **[string][1923]** How to type it, name and all
-- `description` **[string][1923]** What it does, in a line
-- `consults` **[boolean][1926]** Whether it calls the model, and so takes
+- `name` **[string][2047]** What follows the slash
+- `usage` **[string][2047]** How to type it, name and all
+- `description` **[string][2047]** What it does, in a line
+- `consults` **[boolean][2050]** Whether it calls the model, and so takes
   seconds where the rest take none
-- `takesParam` **[boolean][1926]** Whether it has a setting in parentheses.
+- `takesParam` **[boolean][2050]** Whether it has a setting in parentheses.
   Completing one stops at the name, so the writer can open them or not.
 
 ## listCommands
@@ -3395,7 +3531,7 @@ Every command the writer can type, in alphabetical order, for the menu.
 Only the `/` ones. `@` has no list to offer, for the reason there is none to
 check a name against: most of the cast never gets a note.
 
-Returns **[Array][1927]<[CommandEntry][221]>**&#x20;
+Returns **[Array][2051]<[CommandEntry][223]>**&#x20;
 
 ## matchCommands
 
@@ -3407,9 +3543,9 @@ are.
 
 ### Parameters
 
-- `typed` **[string][1923]** The name so far, without its slash
+- `typed` **[string][2047]** The name so far, without its slash
 
-Returns **[Array][1927]<[CommandEntry][221]>**&#x20;
+Returns **[Array][2051]<[CommandEntry][223]>**&#x20;
 
 ## TYPING_NAME
 
@@ -3428,10 +3564,10 @@ caret is inside replaces all of it rather than leaving its tail.
 
 ### Parameters
 
-- `text` **[string][1923]** The whole draft
-- `caret` **[number][1925]** Where the caret is in it
+- `text` **[string][2047]** The whole draft
+- `caret` **[number][2049]** Where the caret is in it
 
-Returns **({start: [number][1925], end: [number][1925], typed: [string][1923]} | null)**&#x20;
+Returns **({start: [number][2049], end: [number][2049], typed: [string][2047]} | null)**&#x20;
 
 ## definitionFor
 
@@ -3468,7 +3604,7 @@ back null, so the caller can send it as the message it is.
 
 ### Parameters
 
-- `input` **[string][1923]** What the writer typed
+- `input` **[string][2047]** What the writer typed
 
 Returns **([CommandInput][153] | null)**&#x20;
 
@@ -3493,7 +3629,7 @@ model is sent the same words.
   - `asked.input` &#x20;
   - `asked.character` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ANSWER_LINE
 
@@ -3515,7 +3651,7 @@ a direction and a character's line would only be saying it twice.
 
 - `segment` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## answerText
 
@@ -3529,7 +3665,7 @@ untouched, so a die changed and the total left alone is still a change.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## answeredCommand
 
@@ -3554,7 +3690,7 @@ them to change.
 
 - `segments` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## formatAnswered
 
@@ -3572,7 +3708,7 @@ would make them write out again.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## splitAnswered
 
@@ -3586,7 +3722,7 @@ answer, which asks it again.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
 ## splitInput
 
@@ -3605,17 +3741,17 @@ turn keeps the answers it already had — and how the writer overrules one.
 
 ### Parameters
 
-- `input` **[string][1923]** Everything the writer submitted
+- `input` **[string][2047]** Everything the writer submitted
 
 ## segments
 
 ## said
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## said
 
-Type: [Array][1927]\<ChatMessage>
+Type: [Array][2051]\<ChatMessage>
 
 ## said
 
@@ -3661,10 +3797,10 @@ typed too, for `checkParam` to say so.
 
 ### Parameters
 
-- `spec` **([CommandParameter][160] | [undefined][1933])**&#x20;
-- `written` **[string][1923]**&#x20;
+- `spec` **([CommandParameter][160] | [undefined][2057])**&#x20;
+- `written` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## wordsOf
 
@@ -3673,9 +3809,9 @@ A choice's words, the one way: `Very-Unlikely` and `very_unlikely` are both
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## sayValue
 
@@ -3684,9 +3820,9 @@ A value as the writer types it.
 ### Parameters
 
 - `spec` **[CommandParameter][160]**&#x20;
-- `value` **[string][1923]**&#x20;
+- `value` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## checkParam
 
@@ -3699,7 +3835,7 @@ What is wrong with the parentheses, if anything.
   - `parsed.name` &#x20;
   - `parsed.param` &#x20;
 
-Returns **([string][1923] | [undefined][1933])**&#x20;
+Returns **([string][2047] | [undefined][2057])**&#x20;
 
 ## commandSwitchedOff
 
@@ -3710,7 +3846,7 @@ retired, as `/aside` is. Nothing when it can.
 
 - `command` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## runCommand
 
@@ -3724,11 +3860,11 @@ arguments change shape later.
 ### Parameters
 
 - `parsed` **[CommandInput][153]**&#x20;
-- `context` **[ToolContext][1686]?** What a consulting command needs to
+- `context` **[ToolContext][1939]?** What a consulting command needs to
   reach a model. Supplied by whoever is running the chat, the same way a
   skill's is — see ai/tools/registry.js. (optional, default `{}`)
 
-Returns **[Promise][1931]<(ChatCommand | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<(ChatCommand | {error: [string][2047]})>**&#x20;
 
 ## renderCommand
 
@@ -3742,7 +3878,7 @@ model can tell which words are the fiction's and which are the writer's.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## rollOf
 
@@ -3756,7 +3892,7 @@ edit drops them as it is saved; this holds wherever a record is read.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **([DiceRoll][1749] | null)**&#x20;
+Returns **([DiceRoll][370] | null)**&#x20;
 
 ## rollWorking
 
@@ -3787,7 +3923,7 @@ needs escaping.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## commandTag
 
@@ -3801,7 +3937,7 @@ is only ever called what they are called.
 
 - `command` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## commandDetail
 
@@ -3816,7 +3952,7 @@ notation. Everything else has already written its own note.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## commandLabel
 
@@ -3827,7 +3963,18 @@ less what `commandDetail` already put up beside the name.
 
 - `command` **ChatCommand**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
+
+## commandResult
+
+What a record shows as its answer: the result, as `shown` reads it where
+it does, the oracle's from a capital and a draw's a card to a line.
+
+### Parameters
+
+- `command` **ChatCommand**&#x20;
+
+Returns **[string][2047]**&#x20;
 
 ## commandIsCharacter
 
@@ -3841,7 +3988,7 @@ later must not turn a record written today into something it never was.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandSpeaks
 
@@ -3853,7 +4000,7 @@ something before there is a turn to take, and ask for nothing.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandIsPrompt
 
@@ -3865,7 +4012,7 @@ is one after its skill has gone.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandIsAside
 
@@ -3876,7 +4023,7 @@ is answered. See ai/asides.js.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandIsWhole
 
@@ -3886,7 +4033,7 @@ Whether it is a message of its own, its input everything after its name.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandForks
 
@@ -3896,7 +4043,7 @@ Whether it goes on in a copy of the chat. See `forkAsked`.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## forkAsked
 
@@ -3908,9 +4055,9 @@ refuses.
 
 ### Parameters
 
-- `text` **[string][1923]** Everything the writer submitted
+- `text` **[string][2047]** Everything the writer submitted
 
-Returns **({message: [string][1923]} | null)**&#x20;
+Returns **({message: [string][2047]} | null)**&#x20;
 
 ## commandConsults
 
@@ -3920,7 +4067,7 @@ Whether running this costs a model call, and so whose turn it lands in.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## commandTakesTurn
 
@@ -3934,7 +4081,7 @@ not the same question as whose turn it is.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## assembleTurn
 
@@ -3950,7 +4097,7 @@ rule expandMessage follows.
 
 - `segments` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## inspectCommand
 
@@ -4007,7 +4154,7 @@ of progress. See composables/useChatCommands.js.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## segmentProse
 
@@ -4019,7 +4166,7 @@ not in prose, and reads as nothing here.
 
 - `segment` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## pendingSegment
 
@@ -4042,7 +4189,684 @@ flag above.
 
 - `command` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
+
+## ai/tools/rpg
+
+Lightweight oracle tools, of the kind a solo game keeps beside
+its dice.
+
+- `oracle(question, likelihood)` answers yes/no questions about the fiction
+  by rolling d100 against a target derived from the likelihood bucket, and
+  answers in the four words the fiction can use: "yes", "no", or either of
+  those made exceptional. The roll, the target and the bucket are how it got
+  there, not part of the answer, and a model handed them starts narrating
+  the arithmetic. Random events belong to the `interpret` skill, which the
+  Game Master calls when it wants one — the oracle firing one off the back
+  of a doubles roll made a yes/no question answer something else.
+
+- `drawCard()` turns over one card from the whole tarot deck, upright or
+  reversed. It is not a tool: the card is a prompt to be read, and a model
+  that reads it in the same breath as it narrates spends the turn arguing
+  with it. The `interpret` skill draws it out of sight and hands back only
+  what it made of it. See ../skills/interpret.
+
+- `roll_table(options)` picks one entry from a table the model supplies, for
+  the ad-hoc tables a GM improvises at the table.
+
+- `rollDice(notation)` rolls dice notation — `3d6+2` — and says what each
+  die came up as well as the total. The one roll behind both `/roll` and the
+  model's `roll_dice` (see ./dice.js), so the writer and the model read their
+  dice the same way.
+
+- `draw_tarot(count, deck)` turns over cards from a shuffled deck — three
+  from the Major Arcana unless asked otherwise. The same draw the writer
+  makes with `/tarot`. Unlike `drawCard`, the model is handed the cards
+  themselves: a spread is something it asked for, to read as it chooses,
+  where the `interpret` card answers a question it put to someone else.
+
+##
+
+##
+
+##
+
+##
+
+##
+
+## ai/tools/rpg/dice
+
+Dice: an expression read, rolled and shown with its working, for `roll_dice`, `/roll` and the oracle.
+
+## LIKELIHOOD_TARGETS
+
+## LIKELIHOOD_TARGETS
+
+Type: Record<[string][2047], [number][2049]>
+
+## rollDie
+
+### Parameters
+
+- `sides` **[number][2049]**&#x20;
+
+Returns **[number][2049]** 1–`sides` inclusive
+
+## rollD100
+
+Returns **[number][2049]** 1–100 inclusive
+
+## MAX_DICE
+
+Ceilings on what a line of notation can ask for. Not a rule about play —
+nothing at a table needs two hundred dice, and a mistyped `3d600000` should
+come back as a mistake rather than as a number nobody wanted.
+
+Type: [number][2049]
+
+## DICE_AT
+
+Dice, and any run of advantage and burden letters after them, at the point
+the notation is read to: `3d6a`, `3d20b2`. A run, so dice carrying both are
+read as one term to refuse.
+
+## KEPT_AT
+
+`min(2d20)`, `max(2d20)`: dice of which only one counts.
+
+## KEPT_DICE
+
+What `min()` and `max()` take: dice of one kind, with no letters.
+
+## NUMBER_AT
+
+A whole number, and not the start of a word, so `3a` is said to be wrong as
+it was written. `x` multiplies, so it may follow one.
+
+## WORD_AT
+
+What isn't dice or a number: a word, which is said back as it is.
+
+## SIGNS
+
+The signs that join terms, and what each does: `x` and `×` multiply too.
+
+Type: Record<[string][2047], (`"+"` | `"-"` | `"*"` | `"/"`)>
+
+## DiceTerm
+
+Dice of one kind in the notation, and which of them count: all of them, or
+only so many of the lowest or the highest.
+
+Type: [Object][2048]
+
+### Properties
+
+- `written` **[string][2047]** The term as written, to name its line of working
+- `count` **[number][2049]** Every die thrown, the ones to be dropped too
+- `sides` **[number][2049]**&#x20;
+- `keep` **(`"min"` | `"max"`)?** Whether the lowest or the highest count
+- `kept` **[number][2049]?** How many of them count, beside `keep`
+
+## NotationError
+
+**Extends Error**
+
+The notation as it was read, a part at a time: dice, a number, a minus in
+front of something, or two parts joined by a sign.
+
+## NotationError
+
+**Extends Error**
+
+What is wrong with notation, said to whoever wrote it.
+
+## DiceNotation
+
+Notation that has been read: the dice it throws, in the order written, and
+how they make the total.
+
+Type: [Object][2048]
+
+### Properties
+
+- `notation` **[string][2047]** As written
+- `dice` **[Array][2051]<[DiceTerm][344]>**&#x20;
+- `tree` **DiceNode**&#x20;
+
+## parseDice
+
+Read dice notation without rolling it.
+
+Separate from the roll because the two questions are asked at different
+times: whether a line is dice at all can be answered while the writer is
+still typing it, or when they edit one they already rolled, and neither
+moment wants a new result. See ../commands.js.
+
+`3d6+2`, `d20`, `2d6+1d4+1`: dice and whole numbers, added and subtracted,
+dice as well as numbers, so `2d6-2d6` is one pair of dice against another.
+`*` (or `x`) multiplies, as in `5d4*10`, and `/` divides by a whole number,
+rounding down, as in `8d6/2`. Dividing only by a number, because dividing by
+dice is not a roll anyone makes, and dice can come to nothing.
+
+Spaces say how far a sign reaches. `3d6+1` is one roll at a table, so
+`3d6+1 * 4` multiplies all of it, as the player means, where `3d6 + 1 * 4`
+multiplies only the 1. Signs written alike, all spaced or none, go by
+arithmetic's order, so `3d6+1*4` multiplies only the 1 too. Brackets say
+otherwise: `(3d6 + 1) * 4`.
+
+`min(2d20)+1` and `max(2d20)+1` count only the lowest or the highest of the
+dice in them: disadvantage and advantage. Dice of one kind, because the
+higher of a d20 and a d4 is not a roll anyone makes.
+
+`3d6a` is three dice with an advantage die: one more is thrown and the lowest
+dropped. `3d20b` is three with a burden die: one more, and the highest
+dropped. A number says how many, as in `3d6a2`. Dice carry one or the other,
+because whether the two cancel is for the game to say.
+
+Spaces are not read anywhere else, so `3d6 B2` is `3d6b2`.
+
+### Parameters
+
+- `notation` **[string][2047]** What the writer typed
+
+Returns **([DiceNotation][348] | {error: [string][2047]})**&#x20;
+
+## spaced
+
+Type: [Array][2051]<[boolean][2050]>
+
+## take
+
+### Parameters
+
+- `pattern` **[RegExp][2058]** Sticky, so it matches where reading has got to
+
+## take
+
+Wait for a place on a connection: until it is no longer cooling off after
+a refusal, and fewer requests are out than it takes. Someone waiting now
+goes before a job; otherwise in the order they came.
+
+### Parameters
+
+- `lane` **[Lane][762]**&#x20;
+- `urgency` **[Urgency][745]**&#x20;
+- `signal` **(AbortSignal | [undefined][2057])**&#x20;
+
+## takeChar
+
+### Parameters
+
+- `char` **[string][2047]**&#x20;
+
+## unreadable
+
+What is wrong where a term should be, or where one ended.
+
+## signAt
+
+The sign where reading has got to, if it is one of these and spaced as
+asked.
+
+### Parameters
+
+- `signs` **[string][2047]**&#x20;
+- `loose` **[boolean][2050]** Whether a space is written beside it
+
+## sum
+
+Terms added and taken away: those joined by spaced signs, each of them
+whatever is written without, or those joined by signs without spaces.
+
+### Parameters
+
+- `loose` **[boolean][2050]**&#x20;
+
+Returns **DiceNode**&#x20;
+
+## product
+
+Terms multiplied and divided, before they are added.
+
+### Parameters
+
+- `loose` **[boolean][2050]**&#x20;
+
+Returns **DiceNode**&#x20;
+
+## operand
+
+Returns **DiceNode**&#x20;
+
+## toLowerCase
+
+Type: (`"min"` | `"max"`)
+
+## diceTerm
+
+Dice as written, read: how many, how many sides, and any advantage or burden
+dice, which add to what is thrown and say which count.
+
+### Parameters
+
+- `written` **[string][2047]** The term, for saying what is wrong with it
+- `count` **[string][2047]** The number before the `d`, if any
+- `sides` **[string][2047]**&#x20;
+- `letters` **[string][2047]** Any run of `a` and `b` after it, with their numbers
+
+Returns **[DiceTerm][344]**&#x20;
+
+## DiceRoll
+
+A roll as `roll_dice` answers it, and as `/roll` keeps it.
+
+The dice go with the total, kept apart by kind, because how a roll reads is
+often in the dice rather than the sum: the lower of two d20s, doubles, the
+highest of three. A flat list of numbers cannot say which were the d4s.
+
+Where dice were dropped, the ones that count go too. A game that counts
+successes has no use for the total, and a reader told which three of four dice
+stand has no sorting to get wrong.
+
+Each term's dice are the next so many of their kind, in the order the
+notation throws them, so the dice by kind say which term threw which: see
+`workingOf`, which shows them term by term.
+
+Type: [Object][2048]
+
+### Properties
+
+- `roll` **[string][2047]** The notation, as written
+- `dice` **Record<[string][2047], [Array][2051]<[number][2049]>>** What each die came up, by kind:
+  `{d6: [4, 2, 5], d4: [3]}`. Every die thrown, the ones dropped too, in the
+  notation's order.
+- `kept` **Record<[string][2047], [Array][2051]<[number][2049]>>?** The dice that count, by kind and
+  in the same order, where any were dropped
+- `modifier` **[number][2049]?** Rolls from before dice could be multiplied:
+  the numbers added and taken away, summed. No longer written, as `(2d6+1)*2`
+  has nothing it could say
+- `total` **[number][2049]**&#x20;
+
+## facesByTerm
+
+Where each of the notation's dice terms is among the dice of its kind: the
+next so many, in the order written.
+
+Null where the dice are not as many as the notation throws, as in a roll
+saved by a version that read the notation another way.
+
+### Parameters
+
+- `asked` **[DiceNotation][348]**&#x20;
+- `dice` **Record<[string][2047], [Array][2051]<[number][2049]>>** What the dice came up, by kind
+
+Returns **([Map][2054]<[DiceTerm][344], [Array][2051]<[number][2049]>> | null)**&#x20;
+
+## facesByTerm
+
+Type: [Map][2054]<[DiceTerm][344], [Array][2051]<[number][2049]>>
+
+## taken
+
+Type: Record<[string][2047], [number][2049]>
+
+## faces
+
+Type: [Map][2054]<[DiceTerm][344], [Array][2051]<[number][2049]>>
+
+## countedAt
+
+Which of a term's dice count, by where they fall among them.
+
+### Parameters
+
+- `term` **[DiceTerm][344]**&#x20;
+  - `term.keep` &#x20;
+  - `term.kept` &#x20;
+
+- `faces` **[Array][2051]<[number][2049]>** What the term's dice came up
+
+Returns **[Set][2059]<[number][2049]>**&#x20;
+
+## facesKept
+
+The faces of a term that count, in the order they were thrown.
+
+### Parameters
+
+- `term` **[DiceTerm][344]**&#x20;
+- `faces` **[Array][2051]<[number][2049]>**&#x20;
+
+Returns **[Array][2051]<[number][2049]>**&#x20;
+
+## valueOf
+
+What the notation comes to, given what each dice term counts for.
+
+Division rounds down, as the games that halve damage say to.
+
+### Parameters
+
+- `node` **DiceNode**&#x20;
+- `counted` &#x20;
+
+Returns **[number][2049]**&#x20;
+
+## rollFrom
+
+The roll the notation makes of the dice: each term's dice taken in turn from
+their kind, those that count worked through the notation's arithmetic.
+
+Apart from the throw because a roll the writer edits is worked out again from
+the dice they wrote. See ../commands.js.
+
+### Parameters
+
+- `asked` **[DiceNotation][348]** The notation, read
+- `dice` **Record<[string][2047], [Array][2051]<[number][2049]>>** What the dice came up, by kind, as
+  many of each as the notation throws
+
+Returns **[DiceRoll][370]**&#x20;
+
+## kept
+
+Type: Record<[string][2047], [Array][2051]<[number][2049]>>
+
+## rollDice
+
+Roll what the notation asks for.
+
+### Parameters
+
+- `notation` **[string][2047]** What the writer typed
+
+Returns **([DiceRoll][370] | {error: [string][2047]})**&#x20;
+
+## workingOf
+
+A piece of a line of working: some of its text, or the dice a term dropped,
+which are drawn struck through.
+
+### Parameters
+
+- `roll` &#x20;
+
+## workingOf
+
+A roll's dice as they are read: a line for each term, the dice it dropped
+first, lowest first and struck through, then those that count as they fell,
+as in `3d6a2: ~~1, 2~~, 6, 4, 2 → 12`. Each term on a line of its own, so
+which die went with which is plain where the dice by kind run two d20 terms
+together.
+
+Only the dice, which nothing else on screen says: the arithmetic is the
+notation's, above them, and the total is below. A line is named by its term
+only where there are others, and says what its dice come to only where more
+than one counts and the term isn't the whole roll. Nothing for a lone die,
+which the total already is, nor for a roll whose dice this notation doesn't
+throw.
+
+### Parameters
+
+- `roll` **[DiceRoll][370]**&#x20;
+
+## line
+
+Type: [Array][2051]\<WorkingPart>
+
+## write
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+## workingText
+
+The working as text, for the model, a copy and the writer's edit: a line
+for each term, the dice that were dropped struck through as Markdown strikes,
+`~~1, 2~~`, which is how dice bots have long shown them.
+
+### Parameters
+
+- `lines` &#x20;
+
+Returns **[string][2047]**&#x20;
+
+## sameThrow
+
+Whether two throws are the same dice for the notation: each term's faces the
+same, in whatever order. The working shows a term's dropped dice first, so
+dice read back from it can be the same throw written in another order.
+
+### Parameters
+
+- `asked` **[DiceNotation][348]**&#x20;
+- `one` **Record<[string][2047], [Array][2051]<[number][2049]>>** Dice by kind
+- `other` **Record<[string][2047], [Array][2051]<[number][2049]>>**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## sorted
+
+### Parameters
+
+- `faces` **[Array][2051]<[number][2049]>**&#x20;
+
+## interpretRoll
+
+### Parameters
+
+- `roll` **[number][2049]**&#x20;
+- `target` **[number][2049]**&#x20;
+
+## ai/tools/rpg/oracle
+
+`oracle`: a yes-or-no question asked of the dice, at a likelihood.
+
+## oracleDefinition
+
+## oracleDefinition
+
+Type: [ToolDefinition][1933]
+
+## executeOracle
+
+The answer, and nothing else.
+
+A string rather than an object, because there is one thing to say and the
+fiction can use all four values as written. What it used to return — the
+question echoed back, the bucket, the target, the raw d100 — was the working
+rather than the answer, and a model given the working narrates it: the
+player hears about a 73 against a target of 65.
+
+### Parameters
+
+- `args` **{question: [string][2047], likelihood: [string][2047]}**&#x20;
+
+Returns **[Promise][2055]<(`"yes"` | `"no"` | `"exceptional yes"` | `"exceptional no"` | {error: [string][2047]})>**&#x20;
+
+## ai/tools/rpg/table
+
+`roll_table`: one of a list of options, picked at random.
+
+## MAX_TABLE_OPTIONS
+
+Type: [number][2049]
+
+## MAX_TABLE_OPTIONS
+
+Guard against a table so long it is obviously a mistake — a model looping on
+generation, say — rather than a real one a GM would write.
+
+Type: [number][2049]
+
+## rollTableDefinition
+
+Type: [ToolDefinition][1933]
+
+## executeRollTable
+
+### Parameters
+
+- `args` &#x20;
+
+## ai/tools/rpg/tarot
+
+`draw_tarot`: cards drawn from a shuffled deck.
+
+## TAROT_DECKS
+
+## TAROT_DECKS
+
+The decks a draw can come from, by the name the writer asks for them under.
+
+The Major Arcana is the default because its twenty-two cards are the ones
+that carry an archetype each — The Tower, The Lovers, Death — and a draw
+from all seventy-eight is mostly pips. The full deck is there for a reading
+that wants them.
+
+## DEFAULT_TAROT_DECK
+
+The deck a draw comes from when the writer does not say.
+
+Type: [string][2047]
+
+## TAROT_SPREAD
+
+How many cards a draw turns over when the writer does not say: a past, present and future.
+
+Type: [number][2049]
+
+## MAX_TAROT_CARDS
+
+The most a draw can ask for. The Celtic Cross is ten, and nothing anyone
+reads is bigger; a number past it is a typo.
+
+Type: [number][2049]
+
+## drawTarot
+
+Cards off the top of a shuffled deck, in the order they came.
+
+Without replacement, because there is one of each: The Tower turning up
+twice is not a stronger omen but a mistake. The cards are not interpreted
+here: they mean nothing until somebody reads them against the scene in
+front of them, the writer or the model that drew them.
+
+### Parameters
+
+- `count` **[number][2049]?** How many to turn over (optional, default `TAROT_SPREAD`)
+- `cards` (optional, default `TAROT_DECKS[DEFAULT_TAROT_DECK]`)
+
+Returns **[Array][2051]<[string][2047]>**&#x20;
+
+## drawn
+
+Type: [Array][2051]<[string][2047]>
+
+## drawTarotDefinition
+
+Type: [ToolDefinition][1933]
+
+## executeDrawTarot
+
+The cards, in the order they came, and nothing else.
+
+The question is not echoed: like the oracle's, the model already knows what
+it asked, and the cards are the answer to it. Count and deck are checked
+here rather than trusted to the schema, which a model does not always keep
+to; a count sent as "3" is read as the number it says.
+
+### Parameters
+
+- `args` &#x20;
+
+Returns **[Promise][2055]<([Array][2051]<[string][2047]> | {error: [string][2047]})>**&#x20;
+
+## DrawnCard
+
+Type: [Object][2048]
+
+### Properties
+
+- `card` **[string][2047]** Its name, as TAROT_DECK has it
+- `reversed` **[boolean][2050]** Whether it came up upside down
+
+## drawCard
+
+One card from the whole deck, and which way up it came: what the
+`interpret` skill reads against the story.
+
+The card means nothing on its own — that is the point of it. It is a nudge
+out of whatever the writer of the scene would have reached for next, and it
+only becomes anything once someone reads it against the fiction in front of
+them. Which is why nothing here interprets it and no model is handed it raw.
+
+The whole deck rather than the Major Arcana a writer's spread starts from:
+one card is asked to answer every question in a game, and twenty-two
+archetypes come round again within an evening, where the minor cards bring
+the everyday — a quarrel, a windfall, a rival — with a suit to say what
+kind. Reversed half the time, as a reader lays them: the card's meaning
+blocked or turned inward, and twice the answers from the same deck.
+
+Returns **[DrawnCard][426]**&#x20;
+
+## ai/tools/names
+
+Generates plausible modern American names for NPCs.
+
+The pools are pre-filtered to one demographic slice (white / English) — see
+./data/names.js. Gender and count are the only inputs; widening that would
+mean shipping more of the source data.
+
+Draws are weighted, so a scene full of generated NPCs reads like a real
+roster — mostly familiar names with the occasional unusual one — rather than
+a uniform sample where every name feels equally rare.
+
+## GENDERS
+
+## GENDERS
+
+## GENDERS
+
+The two pools there are. See ./data/names.js for why there are two.
+
+## MAX_NAMES
+
+Enough for a tavern's worth of NPCs; past this the model is looping.
+
+Type: [number][2049]
+
+## pickWeighted
+
+Draw one entry, weighted. Builds no lookup table: the pools are sorted by
+descending weight, so the common names that dominate the mass are found in
+the first handful of steps.
+
+### Parameters
+
+- `pool` **[Array][2051]<[WeightedName][1335]>** \[name, weight] pairs, heaviest first
+- `total` **[number][2049]** Sum of the pool's weights
+
+Returns **[string][2047]**&#x20;
+
+## sumWeights
+
+### Parameters
+
+- `pool` **[Array][2051]<[WeightedName][1335]>**&#x20;
+
+## generateNamesDefinition
+
+Type: [ToolDefinition][1933]
+
+## executeGenerateNames
+
+### Parameters
+
+- `args` &#x20;
 
 ## mcp/servers
 
@@ -4066,7 +4890,7 @@ the profiles that offer only some, Roleplay and Blank.
 
 ## servers
 
-Type: [Array][1927]\<McpServer>
+Type: [Array][2051]\<McpServer>
 
 ## listeners
 
@@ -4078,7 +4902,7 @@ Replace the servers with these, and tell everything made from them.
 
 ### Parameters
 
-- `stored` **[Array][1927]\<McpServer>**&#x20;
+- `stored` **[Array][2051]\<McpServer>**&#x20;
 
 ## onServersChanged
 
@@ -4090,15 +4914,15 @@ Be told whenever the servers change.
 
 ## allServers
 
-Returns **[Array][1927]\<McpServer>** Every server, in the order they were added
+Returns **[Array][2051]\<McpServer>** Every server, in the order they were added
 
 ## getServer
 
 ### Parameters
 
-- `id` **[string][1923]**&#x20;
+- `id` **[string][2047]**&#x20;
 
-Returns **(McpServer | [undefined][1933])**&#x20;
+Returns **(McpServer | [undefined][2057])**&#x20;
 
 ## reachable
 
@@ -4111,7 +4935,7 @@ anything until the writer enters it again.
 
 - `server` **McpServer**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## keyLeftOut
 
@@ -4122,7 +4946,7 @@ one that was part of its address.
 
 - `server` **Pick\<McpServer, (`"headers"` | `"url"`)>**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## missingHeaders
 
@@ -4133,7 +4957,7 @@ was restored from, and not sent until the writer enters it again.
 
 - `server` **Pick\<McpServer, `"headers"`>**&#x20;
 
-Returns **[Array][1927]<[string][1923]>** Their names
+Returns **[Array][2051]<[string][2047]>** Their names
 
 ## serverTool
 
@@ -4141,7 +4965,7 @@ The server a tool the model calls belongs to, and the tool.
 
 ### Parameters
 
-- `exposed` **[string][1923]** The name the model called
+- `exposed` **[string][2047]** The name the model called
 
 Returns **({server: McpServer, tool: McpTool} | null)**&#x20;
 
@@ -4153,7 +4977,7 @@ How many of a prompt's arguments the writer has to fill in.
 
 - `prompt` **McpPrompt**&#x20;
 
-Returns **[number][1925]**&#x20;
+Returns **[number][2049]**&#x20;
 
 ## PromptCommand
 
@@ -4165,7 +4989,7 @@ one filled in is listed with its server and not offered. One that needs
 none takes the text, if any, as its first argument, or after it when it
 has none at all.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Parameters
 
@@ -4174,18 +4998,18 @@ Type: [Object][1924]
 
 ### Properties
 
-- `name` **[string][1923]** What the writer types after the slash: `<prefix>:<prompt>`
+- `name` **[string][2047]** What the writer types after the slash: `<prefix>:<prompt>`
 - `server` **McpServer**&#x20;
 - `prompt` **McpPrompt**&#x20;
 
-Returns **([PromptCommand][345] | null)**&#x20;
+Returns **([PromptCommand][465] | null)**&#x20;
 
 ## promptCommands
 
 Every server prompt the writer can type, in the order the servers were
 added.
 
-Returns **[Array][1927]<[PromptCommand][345]>**&#x20;
+Returns **[Array][2051]<[PromptCommand][465]>**&#x20;
 
 ## needsApproval
 
@@ -4197,9 +5021,9 @@ what it is held to: the writer can have one that says it only reads ask.
 
 ### Parameters
 
-- `exposed` **[string][1923]**&#x20;
+- `exposed` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## mcp/client
 
@@ -4240,7 +5064,7 @@ Who the app says it is, to the server.
 
 How many pages of tools or prompts are read before giving up.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## loadSdk
 
@@ -4253,7 +5077,7 @@ The SDK, loaded the first time anything here is used.
 Open connections, by server id, with what they were opened with, so a
 server whose address or headers changed gets a new one.
 
-Type: [Map][1930]<[string][1923], {key: [string][1923], client: [Promise][1931]\<Client>}>
+Type: [Map][2054]<[string][2047], {key: [string][2047], client: [Promise][2055]\<Client>}>
 
 ## connectionKey
 
@@ -4263,7 +5087,7 @@ What a connection depends on.
 
 - `server` **Pick\<McpServer, (`"url"` | `"headers"`)>**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## statusOf
 
@@ -4273,7 +5097,7 @@ The HTTP status an SDK error carries, if it carries one.
 
 - `error` **any**&#x20;
 
-Returns **([number][1925] | [undefined][1933])**&#x20;
+Returns **([number][2049] | [undefined][2057])**&#x20;
 
 ## open
 
@@ -4284,7 +5108,7 @@ server says it does not take the newer one.
 
 - `server` **Pick\<McpServer, (`"url"` | `"headers"`)>**&#x20;
 
-Returns **[Promise][1931]\<Client>**&#x20;
+Returns **[Promise][2055]\<Client>**&#x20;
 
 ## open
 
@@ -4304,7 +5128,7 @@ what has to be said about the text itself rather than read from it.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `chat` &#x20;
 
 ## connect
@@ -4314,13 +5138,13 @@ does not take the newer one.
 
 ### Parameters
 
-- `at` **[URL][1934]**&#x20;
+- `at` **[URL][2060]**&#x20;
 
 ## LEADS_TIMEOUT_MS
 
 How long an address is given to say where it leads, in ms.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## whereItLeads
 
@@ -4330,9 +5154,9 @@ to learns nothing.
 
 ### Parameters
 
-- `address` **[URL][1934]**&#x20;
+- `address` **[URL][2060]**&#x20;
 
-Returns **[Promise][1931]<([URL][1934] | null)>** Null when it leads nowhere else, or doesn't say
+Returns **[Promise][2055]<([URL][2060] | null)>** Null when it leads nowhere else, or doesn't say
 
 ## onSameSite
 
@@ -4341,10 +5165,10 @@ scheme, host and port, or the https form of an http address.
 
 ### Parameters
 
-- `from` **[URL][1934]**&#x20;
-- `to` **[URL][1934]**&#x20;
+- `from` **[URL][2060]**&#x20;
+- `to` **[URL][2060]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## wasRedirected
 
@@ -4355,7 +5179,7 @@ followed, as the SDK words it.
 
 - `error` **any**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## redirectTargetIn
 
@@ -4365,7 +5189,7 @@ Where the SDK's message says a redirect led, when it knew.
 
 - `error` **any**&#x20;
 
-Returns **([string][1923] | [undefined][1933])**&#x20;
+Returns **([string][2047] | [undefined][2057])**&#x20;
 
 ## connection
 
@@ -4375,7 +5199,7 @@ The open connection to a server, opening one if there is none.
 
 - `server` **McpServer**&#x20;
 
-Returns **[Promise][1931]\<Client>**&#x20;
+Returns **[Promise][2055]\<Client>**&#x20;
 
 ## disconnect
 
@@ -4383,7 +5207,7 @@ Close a server's connection, if it has one.
 
 ### Parameters
 
-- `serverId` **[string][1923]**&#x20;
+- `serverId` **[string][2047]**&#x20;
 
 ## everyPage
 
@@ -4392,13 +5216,13 @@ Every page of a listing.
 ### Parameters
 
 - `list` &#x20;
-- `key` **[string][1923]** Which field of a page holds the items
+- `key` **[string][2047]** Which field of a page holds the items
 
-Returns **[Promise][1931]<[Array][1927]\<T>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]\<T>>**&#x20;
 
 ## items
 
-Type: [Array][1927]\<T>
+Type: [Array][2051]\<T>
 
 ## listServer
 
@@ -4412,7 +5236,7 @@ server that may never be saved.
 
 - `server` **Pick\<McpServer, (`"url"` | `"headers"`)>**&#x20;
 
-Returns **[Promise][1931]<{serverName: [string][1923], instructions: [string][1923], tools: [Array][1927]\<Omit\<McpTool, `"exposed"`>>, prompts: [Array][1927]\<McpPrompt>}>**&#x20;
+Returns **[Promise][2055]<{serverName: [string][2047], instructions: [string][2047], tools: [Array][2051]\<Omit\<McpTool, `"exposed"`>>, prompts: [Array][2051]\<McpPrompt>}>**&#x20;
 
 ## callServerTool
 
@@ -4421,15 +5245,15 @@ Call one of a server's tools.
 ### Parameters
 
 - `server` **McpServer**&#x20;
-- `name` **[string][1923]** The server's name for the tool
-- `args` **Record<[string][1923], any>**&#x20;
-- `options` **[Object][1924]?** (optional, default `{}`)
+- `name` **[string][2047]** The server's name for the tool
+- `args` **Record<[string][2047], any>**&#x20;
+- `options` **[Object][2048]?** (optional, default `{}`)
   - `options.signal` **AbortSignal?** Stops the call, and tells the server so
-  - `options.timeout` **[number][1925]?** How long to wait, in milliseconds. The
+  - `options.timeout` **[number][2049]?** How long to wait, in milliseconds. The
     SDK's own limit is a minute, and gives up on a call the caller is still
     willing to wait for.
 
-Returns **[Promise][1931]\<any>** The server's CallToolResult
+Returns **[Promise][2055]\<any>** The server's CallToolResult
 
 ## getServerPrompt
 
@@ -4438,10 +5262,10 @@ Ask a server for one of its prompts, filled in with these arguments.
 ### Parameters
 
 - `server` **McpServer**&#x20;
-- `name` **[string][1923]** The server's name for the prompt
-- `args` **Record<[string][1923], [string][1923]>**&#x20;
+- `name` **[string][2047]** The server's name for the prompt
+- `args` **Record<[string][2047], [string][2047]>**&#x20;
 
-Returns **[Promise][1931]\<any>** The server's GetPromptResult
+Returns **[Promise][2055]\<any>** The server's GetPromptResult
 
 ## promptText
 
@@ -4452,13 +5276,27 @@ after another, with a note for anything that is not text.
 
 - `result` **any** A GetPromptResult
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
+
+## promptText
+
+A prompt file's text, trimmed.
+
+### Parameters
+
+- `path` **[string][2047]** From this folder, without `.md`: `tools/documents/read`
+
+<!---->
+
+- Throws **[Error][2053]** When there is no such file
+
+Returns **[string][2047]**&#x20;
 
 ## SIGN_IN_NEEDED
 
 What a failure that wants the writer to sign in says.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## wantsSignIn
 
@@ -4469,7 +5307,7 @@ screen can offer to.
 
 - `error` **any**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## answeredOtherwise
 
@@ -4481,7 +5319,7 @@ expect or as the whole list of what its schema found wrong.
 
 - `error` **any**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## leadsElsewhere
 
@@ -4492,7 +5330,7 @@ followed: the key a writer gave one server would go to whichever it named.
 
 - `error` **any**&#x20;
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## describeFailure
 
@@ -4502,7 +5340,7 @@ Why a server could not be reached or listed, for the writer.
 
 - `error` **any**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## resultForModel
 
@@ -4514,7 +5352,7 @@ server marked as an error goes back as one.
 
 - `result` **any** A CallToolResult
 
-Returns **([string][1923] | {error: [string][1923]})**&#x20;
+Returns **([string][2047] | {error: [string][2047]})**&#x20;
 
 ## MOST_ANSWER
 
@@ -4522,7 +5360,7 @@ The most of a server's answer the model is handed, in characters: some
 twenty-five thousand tokens. A server answers with whatever it likes, and
 every character of it is paid for on each turn from then on.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## withinLimit
 
@@ -4532,10 +5370,10 @@ less at a time rather than taking the cut for the end.
 
 ### Parameters
 
-- `read` **([string][1923] | {error: [string][1923]})** As `resultForModel` gave it
-- `most` **[number][1925]?** (optional, default `MOST_ANSWER`)
+- `read` **([string][2047] | {error: [string][2047]})** As `resultForModel` gave it
+- `most` **[number][2049]?** (optional, default `MOST_ANSWER`)
 
-Returns **([string][1923] | {error: [string][1923]})**&#x20;
+Returns **([string][2047] | {error: [string][2047]})**&#x20;
 
 ## mcp/auth
 
@@ -4568,21 +5406,21 @@ Settings, with a click, which is also what lets the app open a tab at all.
 
 ## CALLBACK_PATH
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## CALLBACK_PATH
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## CALLBACK_PATH
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## CALLBACK_PATH
 
 Where an authorization server sends the writer back.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## PUBLIC_ORIGIN
 
@@ -4599,19 +5437,19 @@ The document, which is the app's client ID wherever it is accepted.
 
 The channel a finished sign-in is announced on, to the tab that asked for it.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## AUTH_KEY
 
 What is kept for each server, by its address.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## PENDING_KEY
 
 Sign-ins under way, by their state.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## SIGN_IN_TTL_MS
 
@@ -4621,15 +5459,15 @@ How long a sign-in may take before its state is forgotten.
 
 What is kept for one server.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `clients` **Record<[string][1923], any>?** Client information, by issuer
-- `tokens` **Record<[string][1923], any>?** Tokens, by issuer
-- `latest` **[string][1923]?** The issuer whose tokens were saved last: the
+- `clients` **Record<[string][2047], any>?** Client information, by issuer
+- `tokens` **Record<[string][2047], any>?** Tokens, by issuer
+- `latest` **[string][2047]?** The issuer whose tokens were saved last: the
   ones a request is sent with, when the transport does not say which
-- `verifier` **[string][1923]?** The PKCE verifier of the sign-in under way
+- `verifier` **[string][2047]?** The PKCE verifier of the sign-in under way
 - `discovery` **OAuthDiscoveryState?** Where its authorization server
   was found, so the way back need not look again
 
@@ -4651,21 +5489,21 @@ Keep sign-ins somewhere else: for a test, which has no browser.
 
 ## records
 
-Returns **Record<[string][1923], [AuthRecord][422]>**&#x20;
+Returns **Record<[string][2047], [AuthRecord][544]>**&#x20;
 
 ## recordOf
 
 ### Parameters
 
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 
-Returns **[AuthRecord][422]**&#x20;
+Returns **[AuthRecord][544]**&#x20;
 
 ## updateRecord
 
 ### Parameters
 
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 - `change` &#x20;
 
 ## issuerKey
@@ -4676,7 +5514,7 @@ The key credentials are kept under for an authorization server.
 
 - `ctx` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## signedIn
 
@@ -4684,9 +5522,9 @@ Whether the writer has signed in to the server at this address.
 
 ### Parameters
 
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## signOut
 
@@ -4695,7 +5533,7 @@ registered as.
 
 ### Parameters
 
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 
 ## appOrigin
 
@@ -4713,7 +5551,7 @@ with. The same as the metadata document says.
 
 ### Parameters
 
-- `redirect` **[string][1923]**&#x20;
+- `redirect` **[string][2047]**&#x20;
 
 Returns **OAuthClientMetadata**&#x20;
 
@@ -4728,8 +5566,8 @@ were started and never finished.
 
 ### Parameters
 
-- `state` **[string][1923]**&#x20;
-- `url` **[string][1923]**&#x20;
+- `state` **[string][2047]**&#x20;
+- `url` **[string][2047]**&#x20;
 
 ## takeSignIn
 
@@ -4738,9 +5576,9 @@ answer it came back with.
 
 ### Parameters
 
-- `state` **[string][1923]**&#x20;
+- `state` **[string][2047]**&#x20;
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## authProvider
 
@@ -4748,8 +5586,8 @@ The SDK's view of a server's sign-in.
 
 ### Parameters
 
-- `url` **[string][1923]** The server's address
-- `$1` **[Object][1924]** (optional, default `{}`)
+- `url` **[string][2047]** The server's address
+- `$1` **[Object][2048]** (optional, default `{}`)
   - `$1.onRedirect` (optional, default `()=>{}`)
 
 Returns **OAuthClientProvider**&#x20;
@@ -4761,10 +5599,10 @@ ID, and hand over the address to sign in at.
 
 ### Parameters
 
-- `url` **[string][1923]** The server's address
+- `url` **[string][2047]** The server's address
 - `onRedirect` &#x20;
 
-Returns **[Promise][1931]<(`"AUTHORIZED"` | `"REDIRECT"`)>** AUTHORIZED when it was already
+Returns **[Promise][2055]<(`"AUTHORIZED"` | `"REDIRECT"`)>** AUTHORIZED when it was already
 signed in, or a refresh was enough
 
 ## SignInError
@@ -4776,8 +5614,8 @@ known, so the tab waiting on it can be told.
 
 ### Parameters
 
-- `message` **[string][1923]** What the writer should be told
-- `url` **([string][1923] | null)** The server, when the state named one
+- `message` **[string][2047]** What the writer should be told
+- `url` **([string][2047] | null)** The server, when the state named one
 
 ## finishSignIn
 
@@ -4793,9 +5631,9 @@ the writer cancelled is over too, and the tab waiting on it should hear so.
 
 <!---->
 
-- Throws **[SignInError][452]** With what the writer should be told
+- Throws **[SignInError][574]** With what the writer should be told
 
-Returns **[Promise][1931]<{url: [string][1923]}>**&#x20;
+Returns **[Promise][2055]<{url: [string][2047]}>**&#x20;
 
 ## composables/useExplore
 
@@ -4805,22 +5643,21 @@ the chat waits, on the chat's model. The writer is asked first only when it
 reads a lot, until they say to always allow it (Settings › System › Chats).
 See `jobs/explore.js` for what is made.
 
-## tokenCount
+## tokensOf
 
 ### Parameters
 
-- `tokens` &#x20;
+- `planned` &#x20;
 
-## tokenCount
+## tokensOf
 
-A count of tokens as the question gives it, rounded as an estimate should
-be: `800`, `12k`, `1.5M`.
+About how many tokens a plan sends.
 
 ### Parameters
 
-- `tokens` **[number][1925]**&#x20;
+- `planned` **PlannedExplore**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[number][2049]**&#x20;
 
 ## ExploreDecision
 
@@ -4828,17 +5665,6 @@ The writer's answer to a question about exploring: `always` is yes, and
 stop asking.
 
 Type: (`"allow"` | `"always"` | `"deny"`)
-
-## tokensOf
-
-About how many tokens a plan sends: a token is about four characters of
-English.
-
-### Parameters
-
-- `planned` **PlannedExplore**&#x20;
-
-Returns **[number][1925]**&#x20;
 
 ## exploredName
 
@@ -4849,7 +5675,7 @@ its path and a slash, a document by its path, and the root as the project.
 
 - `node` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## exploreQuestion
 
@@ -4861,7 +5687,7 @@ the part the writer weighs. `Explore Notes/ (~60k tokens)?`
 - `node` &#x20;
 - `planned` **PlannedExplore**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## askInDialog
 
@@ -4870,9 +5696,9 @@ as the confirm service does, the question its heading.
 
 ### Parameters
 
-- `question` **[string][1923]**&#x20;
+- `question` **[string][2047]**&#x20;
 
-Returns **[Promise][1931]<[boolean][1926]>**&#x20;
+Returns **[Promise][2055]<[boolean][2050]>**&#x20;
 
 ## confirmExploring
 
@@ -4881,9 +5707,9 @@ Ask about exploring in the app's dialog, from anywhere: for the writer's
 
 ### Parameters
 
-- `question` **[string][1923]** `exploreQuestion`'s
+- `question` **[string][2047]** `exploreQuestion`'s
 
-Returns **[Promise][1931]<[ExploreDecision][461]>**&#x20;
+Returns **[Promise][2055]<[ExploreDecision][583]>**&#x20;
 
 ## ASK_FROM_TOKENS
 
@@ -4891,13 +5717,13 @@ More than this many tokens is asked about before it is explored: more
 than a few requests, or a bill worth knowing about before it is run up. A
 lorebook's folder is well under it, and a shelf of books well over.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## ExploredOutcome
 
 What came of exploring from a chat.
 
-Type: ({done: `true`} | {declined: `true`} | {error: [string][1923]})
+Type: ({done: `true`} | {declined: `true`} | {error: [string][2047]})
 
 ## exploreNow
 
@@ -4910,9 +5736,9 @@ off.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `id` **[string][1923]**&#x20;
-- `$2` **[Object][1924]** (optional, default `{}`)
+- `storyId` **[string][2047]**&#x20;
+- `id` **[string][2047]**&#x20;
+- `$2` **[Object][2048]** (optional, default `{}`)
   - `$2.signal` &#x20;
   - `$2.progress` &#x20;
   - `$2.approve` &#x20;
@@ -4920,9 +5746,118 @@ off.
 
 <!---->
 
-- Throws **[Error][1929]** When it is gone or hidden, or the chat's model can't be asked
+- Throws **[Error][2053]** When it is gone or hidden, or the chat's model can't be asked
 
-Returns **[Promise][1931]<[ExploredOutcome][473]>**&#x20;
+Returns **[Promise][2055]<[ExploredOutcome][593]>**&#x20;
+
+## ai/tools/explore
+
+`explore_documents`: the model asking for a folder, a
+document, or the whole project to be explored, and waiting for it.
+
+Explore is a finding aid (see `jobs/explore.js`): a paragraph on what was
+explored and a line on each document in it, written by another request
+from their text, for the model to know where to read. So the answer is
+that paragraph and the listing with its lines, which is small, and the
+model reads what they point to; it is not handed the text. For one
+document it is the paragraph and the document's sections, with a line on
+each long one, as `describe_document` gives them. What is
+current is not read again, so a second call over the same folder answers
+at once.
+
+The writer reads the answer as it is, in the turn where the call was made
+(`ToolContext.show`), and the model is told so: it says what it makes of
+it rather than repeating it. One that reads a lot asks the writer first,
+with its size. It runs on the model the chat runs on (`ToolContext.preset`).
+
+The writer's `/explore` runs the same thing (`exploreFor`), and writes
+the answer into their turn.
+
+## EXPLORE_DOCUMENTS
+
+Type: [string][2047]
+
+## EXPLORE_DOCUMENTS
+
+The tool's name.
+
+Type: [string][2047]
+
+## EXPLORE_TIMEOUT_MS
+
+How long a call may take: a shelf of books is an hour of requests on a
+model at home, and the wait to be allowed is in it too.
+
+## exploreDocumentsDefinition
+
+## Explored
+
+What exploring answers with.
+
+Type: [Object][2048]
+
+### Properties
+
+- `path` **[string][2047]** What was explored, as the tools give it: a folder's with a slash
+- `name` **[string][2047]** What it is called in a heading: `Notes/`, `the project`
+- `about` **[string][2047]** Explore's paragraph on it
+- `listing` **[string][2047]?** For a folder: what it holds, with each line
+
+## linedOnly
+
+The sections that have a line, and the ones they are in: the rest of the
+tree is `describe_document`'s to give.
+
+### Parameters
+
+- `nodes` &#x20;
+
+## exploreFor
+
+Explore something and say what it holds: for the model's call and the
+writer's command alike, each with its own way of asking first.
+
+### Parameters
+
+- `asked` **[string][2047]** The path, as typed or called; empty for the project
+- `context` **[ToolContext][1939]**&#x20;
+
+Returns **[Promise][2055]<([Explored][601] | {declined: `true`} | {error: [string][2047]})>**&#x20;
+
+## executeExploreDocuments
+
+The model's call: explore, show the writer what came of it, and answer
+with the same.
+
+### Parameters
+
+- `args` &#x20;
+- `context` **[ToolContext][1939]?** (optional, default `{}`)
+
+Returns **[Promise][2055]\<Record<[string][2047], any>>**&#x20;
+
+## outline
+
+A document's sections as plain lines, indented by depth: each title, and
+the line on it where there is one.
+
+### Parameters
+
+- `nodes` &#x20;
+- `depth` **[number][2049]?** (optional, default `0`)
+
+Returns **[string][2047]**&#x20;
+
+## exploredText
+
+What the writer's `/explore` puts in their turn: the paragraph, and what
+a folder holds or a document's sections under it, as the model reads it.
+
+### Parameters
+
+- `explored` **[Explored][601]**&#x20;
+
+Returns **[string][2047]**&#x20;
 
 ## ai/compaction
 
@@ -4989,13 +5924,13 @@ it imports none of them.
 
 ## COMPACT_COMMAND
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## COMPACT_COMMAND
 
 The command that writes one, and the tag its record is stored under.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## DEFAULT_KEEP
 
@@ -5005,7 +5940,7 @@ None. A compaction folds in everything, and the writer who wants the scene
 being played to stay verbatim asks for it: `/compact(4)` keeps two exchanges
 under the summary.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## KEPT_OPENING
 
@@ -5025,7 +5960,7 @@ A summary says how much it kept (`metadata.opening`), where that is not
 one, so that what it stands for is read off the conversation alone and
 stays what it was if the chat moves to another profile.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## openingKept
 
@@ -5033,9 +5968,9 @@ How much of the top a summary left standing.
 
 ### Parameters
 
-- `summary` **(Message | [undefined][1933])**&#x20;
+- `summary` **(Message | [undefined][2057])**&#x20;
 
-Returns **[number][1925]**&#x20;
+Returns **[number][2049]**&#x20;
 
 ## parseKeep
 
@@ -5043,9 +5978,9 @@ How many turns a compaction was asked to sit above.
 
 ### Parameters
 
-- `raw` **([string][1923] | [number][1925])?** What the writer typed, if they typed one
+- `raw` **([string][2047] | [number][2049])?** What the writer typed, if they typed one
 
-Returns **([number][1925] | null)** The count, or null if what they typed is not one
+Returns **([number][2049] | null)** The count, or null if what they typed is not one
 
 ## isCompacting
 
@@ -5059,7 +5994,7 @@ halfway never finished streaming either.
 
 - `message` **Message**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## isCompaction
 
@@ -5073,7 +6008,7 @@ lose the conversation to a failed request.
 
 - `message` **Message**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## compactionCover
 
@@ -5087,13 +6022,13 @@ things up in it.
 
 ### Parameters
 
-- `history` **[Array][1927]\<Message>** The conversation in order
+- `history` **[Array][2051]\<Message>** The conversation in order
 
-Returns **[Set][1935]<[number][1925]>** Empty when nothing has been compacted
+Returns **[Set][2059]<[number][2049]>** Empty when nothing has been compacted
 
 ## covered
 
-Type: [Set][1935]<[number][1925]>
+Type: [Set][2059]<[number][2049]>
 
 ## applyCompaction
 
@@ -5101,9 +6036,9 @@ The conversation as its summaries leave it: what the model is sent.
 
 ### Parameters
 
-- `history` **[Array][1927]\<Message>** The conversation in order
+- `history` **[Array][2051]\<Message>** The conversation in order
 
-Returns **[Array][1927]\<Message>** A new array, or the same one when nothing is compacted
+Returns **[Array][2051]\<Message>** A new array, or the same one when nothing is compacted
 
 ## firstSummarizable
 
@@ -5118,10 +6053,10 @@ on, so it is offered from here down.
 
 ### Parameters
 
-- `history` **[Array][1927]\<Message>** The conversation in order
-- `opening` **[number][1925]?** How much of the top the chat keeps (optional, default `KEPT_OPENING`)
+- `history` **[Array][2051]\<Message>** The conversation in order
+- `opening` **[number][2049]?** How much of the top the chat keeps (optional, default `KEPT_OPENING`)
 
-Returns **[number][1925]** An index; the length of the history or more when there is nowhere
+Returns **[number][2049]** An index; the length of the history or more when there is nowhere
 
 ## ai/complete
 
@@ -5145,28 +6080,28 @@ Ask a model once and wait for all of its answer.
 
 ### Parameters
 
-- `args` **[Object][1924]**&#x20;
+- `args` **[Object][2048]**&#x20;
   - `args.provider` **AIProvider**&#x20;
-  - `args.model` **[string][1923]**&#x20;
-  - `args.messages` **[Array][1927]<{role: [string][1923], content: [string][1923]}>**&#x20;
+  - `args.model` **[string][2047]**&#x20;
+  - `args.messages` **[Array][2051]<{role: [string][2047], content: [string][2047]}>**&#x20;
   - `args.signal` **AbortSignal?**&#x20;
 
 <!---->
 
-- Throws **[Error][1929]** When the provider refuses, fails mid-stream, or the request is aborted
+- Throws **[Error][2053]** When the provider refuses, fails mid-stream, or the request is aborted
 
-Returns **[Promise][1931]<[Completion][501]>**&#x20;
+Returns **[Promise][2055]<[Completion][638]>**&#x20;
 
 ## Completion
 
 What came back.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `content` **[string][1923]** The model's answer, whole
-- `finishReason` **([string][1923] | null)** What ended the answer: `stop`, `length`, or a provider's word
+- `content` **[string][2047]** The model's answer, whole
+- `finishReason` **([string][2047] | null)** What ended the answer: `stop`, `length`, or a provider's word
 
 ## ask
 
@@ -5174,7 +6109,7 @@ The request itself, read to the end of its stream.
 
 ### Parameters
 
-- `$0` **[Object][1924]**&#x20;
+- `$0` **[Object][2048]**&#x20;
   - `$0.provider` &#x20;
   - `$0.model` &#x20;
   - `$0.upstreams` &#x20;
@@ -5183,35 +6118,35 @@ The request itself, read to the end of its stream.
   - `$0.signal` &#x20;
   - `$0.onChunk` &#x20;
 
-Returns **[Promise][1931]<[Completion][501]>**&#x20;
+Returns **[Promise][2055]<[Completion][638]>**&#x20;
 
 ## headers
 
-Type: Record<[string][1923], [string][1923]>
+Type: Record<[string][2047], [string][2047]>
 
 ### headers
 
-Type: [Headers][1932]
+Type: [Headers][2056]
 
 ## headers
 
-Type: Record<[string][1923], [string][1923]>
+Type: Record<[string][2047], [string][2047]>
 
 ### headers
 
-Type: [Headers][1932]
+Type: [Headers][2056]
 
 ## headers
 
-Type: Record<[string][1923], [string][1923]>
+Type: Record<[string][2047], [string][2047]>
 
 ### headers
 
-Type: [Headers][1932]
+Type: [Headers][2056]
 
 ## finishReason
 
-Type: ([string][1923] | null)
+Type: ([string][2047] | null)
 
 ## ai/context/attachments
 
@@ -5235,19 +6170,19 @@ the mention in their words as the plain link it would be without the `@`,
 so a sentence written around it still reads and names the block by its path.
 
 Nothing here reaches a store: it is handed text and messages, and the copy
-is taken by `attachedDocuments` in ai/tools/documents.js. See
+is taken by `attachedDocuments` in ai/tools/documents/read.js. See
 .llm/attached_context_design.md.
 
 ## Attachment
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]** The document
-- `path` **[string][1923]** Its path when it was attached, as the tools give it
-- `hash` **[string][1923]** A hash of the text it had then, as a read's
-- `text` **[string][1923]** What it said then, as the chat reads it; a line
+- `id` **[string][2047]** The document
+- `path` **[string][2047]** Its path when it was attached, as the tools give it
+- `hash` **[string][2047]** A hash of the text it had then, as a read's
+- `text` **[string][2047]** What it said then, as the chat reads it; a line
   on why not, for a file with no text
 
 ## MENTION
@@ -5262,9 +6197,9 @@ An `@` at the end of a word is part of the word, an address or a handle.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **[Array][1927]<{at: [number][1925], path: [string][1923]}>**&#x20;
+Returns **[Array][2051]<{at: [number][2049], path: [string][2047]}>**&#x20;
 
 ## onlyAttaches
 
@@ -5273,9 +6208,9 @@ a card's chat opens with.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## mentionOf
 
@@ -5284,10 +6219,10 @@ from the top of the project.
 
 ### Parameters
 
-- `words` **[string][1923]**&#x20;
-- `path` **[string][1923]** As the tools give it
+- `words` **[string][2047]**&#x20;
+- `path` **[string][2047]** As the tools give it
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## attachingTurn
 
@@ -5296,7 +6231,7 @@ mention to a line: what a chat on a card opens with, ahead of its greeting.
 
 ### Parameters
 
-- `attachments` **[Array][1927]<[Attachment][513]>**&#x20;
+- `attachments` **[Array][2051]<[Attachment][650]>**&#x20;
 
 ## withoutSigils
 
@@ -5304,9 +6239,9 @@ A text with each mention as the plain link it is without its `@`.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## attachmentsOf
 
@@ -5315,13 +6250,13 @@ the writer's turn, each document once.
 
 ### Parameters
 
-- `message` **(Message | [undefined][1933] | null)**&#x20;
+- `message` **(Message | [undefined][2057] | null)**&#x20;
 
-Returns **[Array][1927]<[Attachment][513]>**&#x20;
+Returns **[Array][2051]<[Attachment][650]>**&#x20;
 
 ## attached
 
-Type: [Map][1930]<[string][1923], [Attachment][513]>
+Type: [Map][2054]<[string][2047], [Attachment][650]>
 
 ## attached
 
@@ -5332,9 +6267,9 @@ path every tool takes.
 
 ### Parameters
 
-- `attachments` **[Array][1927]<[Attachment][513]>**&#x20;
+- `attachments` **[Array][2051]<[Attachment][650]>**&#x20;
 
-Returns **[string][1923]** Empty for none
+Returns **[string][2047]** Empty for none
 
 ## withAttachments
 
@@ -5346,7 +6281,7 @@ message that attached nothing.
 
 - `message` **Message**&#x20;
 
-Returns **{content: [string][1923], lead: [number][1925]}** `lead` is how much of the
+Returns **{content: [string][2047], lead: [number][2049]}** `lead` is how much of the
 content, from its start, is the documents
 
 ## ai/context/build
@@ -5413,39 +6348,39 @@ Type: TranscriptRoles
 
 ## Stores
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **[string][1923]?**&#x20;
-- `systemPrompt` **[string][1923]**&#x20;
-- `note` **[string][1923]?** The chat's author's note: the writer's standing
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **[string][2047]?**&#x20;
+- `systemPrompt` **[string][2047]**&#x20;
+- `note` **[string][2047]?** The chat's author's note: the writer's standing
   instructions, sent after the project block and ahead of what they said.
   Not read in a transcript — a skill reading the conversation is not the
   one the note is addressed to. See `renderAuthorsNote`.
 - `transcript` **TranscriptRoles?** Set to hand the conversation over
   as a transcript inside one user message, under these names, rather than as
   messages. For a reader that is not a party to it.
-- `ask` **[string][1923]?** Something asked of the chat's own model at the
+- `ask` **[string][2047]?** Something asked of the chat's own model at the
   end of the conversation as it reads it, in place of a turn: a summary. The
   conversation goes as the turn sends it, calls and attached documents and
   all, so the request shares the turn's cached prefix, and this follows as
   the writer's last word. No project block and no author's note go with it:
   they are for a turn. See `askInThread` in composables/useAIChat.js.
-- `before` **[string][1923]?** Read the conversation as it stood before this
+- `before` **[string][2047]?** Read the conversation as it stood before this
   message, which is not in it. For a request that is itself a message in the
   chat: what it says cannot be part of what it read, and asking it again
   later must read the same conversation it read the first time.
-- `past` **[number][1925]?** With `before`: read this many messages past it
+- `past` **[number][2049]?** With `before`: read this many messages past it
   as well. Compaction's. A summary sits above the turns that were kept when
   it was asked for, and it read those too — so asked again, it reads the same
   conversation, and not the one that has carried on since.
-- `settled` **[Array][1927]<{suggestion: [string][1923], path: [string][1923], accepted: [boolean][1926], at: [number][1925]}>?** The chat's suggestions the writer has accepted or rejected, when. The
+- `settled` **[Array][2051]<{suggestion: [string][2047], path: [string][2047], accepted: [boolean][2050], at: [number][2049]}>?** The chat's suggestions the writer has accepted or rejected, when. The
   block says those settled since the model's last answer began, so it is
   told of each once. See `settledSuggestions`.
-- `user` **[string][1923]** What to call the writer's turns
-- `assistant` **[string][1923]** What to call the assistant's
+- `user` **[string][2047]** What to call the writer's turns
+- `assistant` **[string][2047]** What to call the assistant's
 - `documentsStore` **any**&#x20;
 - `chatsStore` **any**&#x20;
 - `messagesStore` **any**&#x20;
@@ -5454,7 +6389,7 @@ Type: [Object][1924]
 
 ### Parameters
 
-- `stores` **[Stores][536]**&#x20;
+- `stores` **[Stores][673]**&#x20;
 - `opts` **BuildOptions**&#x20;
   - `opts.storyId` &#x20;
   - `opts.chatId` &#x20;
@@ -5470,11 +6405,11 @@ Type: [Object][1924]
   - `opts.names` &#x20;
   - `opts.settled` (optional, default `[]`)
 
-Returns **[Promise][1931]<{messages: [Array][1927]\<ChatMessage>}>**&#x20;
+Returns **[Promise][2055]<{messages: [Array][2051]\<ChatMessage>}>**&#x20;
 
 ## messages
 
-Type: [Array][1927]\<ChatMessage>
+Type: [Array][2051]\<ChatMessage>
 
 ## renderAuthorsNote
 
@@ -5493,9 +6428,9 @@ shown are called the same thing.
 
 ### Parameters
 
-- `note` **[string][1923]?**&#x20;
+- `note` **[string][2047]?**&#x20;
 
-Returns **[string][1923]** Empty when there is no note
+Returns **[string][2047]** Empty when there is no note
 
 ## renderTranscript
 
@@ -5519,10 +6454,10 @@ another one out in plain text.
 
 ### Parameters
 
-- `history` **[Array][1927]\<any>**&#x20;
+- `history` **[Array][2051]\<any>**&#x20;
 - `roles` **TranscriptRoles**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## renderLoads
 
@@ -5535,10 +6470,10 @@ transcript goes here as well.
 
 ### Parameters
 
-- `read` **[Array][1927]\<any>** The conversation before compaction
-- `history` **[Array][1927]\<any>** What the transcript shows of it
+- `read` **[Array][2051]\<any>** The conversation before compaction
+- `history` **[Array][2051]\<any>** What the transcript shows of it
 
-Returns **[string][1923]** Empty when nothing is loaded
+Returns **[string][2047]** Empty when nothing is loaded
 
 ## renderProjectState
 
@@ -5562,12 +6497,12 @@ running the Director does. Named, it can be pointed at instead of located.
 ### Parameters
 
 - `project` &#x20;
-- `changed` **[Array][1927]<{path: [string][1923], since: [string][1923]}>?** Documents read in
+- `changed` **[Array][2051]<{path: [string][2047], since: [string][2047]}>?** Documents read in
   view that have changed since, by the path they were read at (optional, default `[]`)
-- `settled` **[Array][1927]<{suggestion: [string][1923], path: [string][1923], accepted: [boolean][1926]}>?** The model's suggestions the writer accepted or rejected since it last
+- `settled` **[Array][2051]<{suggestion: [string][2047], path: [string][2047], accepted: [boolean][2050]}>?** The model's suggestions the writer accepted or rejected since it last
   answered (optional, default `[]`)
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## settledSince
 
@@ -5578,9 +6513,9 @@ was answering is told of on the next turn, and one told of is not again.
 ### Parameters
 
 - `settled` &#x20;
-- `read` **[Array][1927]\<any>** The conversation, without the answer being written
+- `read` **[Array][2051]\<any>** The conversation, without the answer being written
 
-Returns **[Array][1927]<{suggestion: [string][1923], path: [string][1923], accepted: [boolean][1926]}>**&#x20;
+Returns **[Array][2051]<{suggestion: [string][2047], path: [string][2047], accepted: [boolean][2050]}>**&#x20;
 
 ## mergeAdjacentTurns
 
@@ -5600,9 +6535,9 @@ ever contains.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<ChatMessage>**&#x20;
+- `messages` **[Array][2051]\<ChatMessage>**&#x20;
 
-Returns **[Array][1927]\<ChatMessage>** The same array, mutated and returned for chaining
+Returns **[Array][2051]\<ChatMessage>** The same array, mutated and returned for chaining
 
 ## attachProjectState
 
@@ -5619,8 +6554,8 @@ alternate, and render a non-alternating array wrong or drop a turn outright.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<ChatMessage>**&#x20;
-- `block` **[string][1923]**&#x20;
+- `messages` **[Array][2051]\<ChatMessage>**&#x20;
+- `block` **[string][2047]**&#x20;
 
 ## expandMessage
 
@@ -5638,7 +6573,7 @@ reads.
 ### Parameters
 
 - `msg` **any**&#x20;
-- `out` **[Array][1927]\<ChatMessage>**&#x20;
+- `out` **[Array][2051]\<ChatMessage>**&#x20;
 - `replays` &#x20;
 
 ## carriedMessages
@@ -5651,7 +6586,7 @@ their turn.
 
 - `carried` &#x20;
 
-Returns **[Array][1927]\<ChatMessage>**&#x20;
+Returns **[Array][2051]\<ChatMessage>**&#x20;
 
 ## replayedCalls
 
@@ -5667,10 +6602,10 @@ which no model minds.
 
 ### Parameters
 
-- `trajectory` **([Array][1927]\<any> | [undefined][1933])**&#x20;
+- `trajectory` **([Array][2051]\<any> | [undefined][2057])**&#x20;
 - `replays` &#x20;
 
-Returns **[Array][1927]\<ChatMessage>**&#x20;
+Returns **[Array][2051]\<ChatMessage>**&#x20;
 
 ## chatMessages
 
@@ -5687,13 +6622,13 @@ covers, which compaction leaves out.
 
 ### Parameters
 
-- `stores` **[Stores][536]**&#x20;
-- `chatId` **[string][1923]**&#x20;
-- `$2` **[Object][1924]** (optional, default `{}`)
+- `stores` **[Stores][673]**&#x20;
+- `chatId` **[string][2047]**&#x20;
+- `$2` **[Object][2048]** (optional, default `{}`)
   - `$2.before` &#x20;
   - `$2.past` (optional, default `0`)
 
-Returns **[Array][1927]\<any>**&#x20;
+Returns **[Array][2051]\<any>**&#x20;
 
 ## ai/context/reads
 
@@ -5715,6 +6650,14 @@ things read them:
 A document the writer attached to a message is a read as well, of the whole
 of it, noted on the message (ai/context/attachments.js).
 
+A change the model makes to a document itself leaves the same notes on its
+call's result, and a fourth: a hash of the text from before. The model has
+the change in the conversation as it has the read, so the block goes on
+from it and lists only what somebody else changed: a log the model adds to
+every turn is not one it is told to read again every turn. A change made to
+a text the model had not seen (the writer's edit, and the model's over it)
+goes on from nothing, and the document stays listed until it is read.
+
 A read a summary stands in for is not in view, and nothing here counts it.
 A turn written before document calls stayed in the conversation is not
 marked, and its reads are not in view either: none of them go back. A turn
@@ -5726,18 +6669,23 @@ them. See .llm/project_context_design.md.
 
 ## Located
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]** The document read
-- `path` **[string][1923]** Its path when it was read
-- `hash` **[string][1923]** A hash of the text it had then
-- `args` **Record<[string][1923], any>** What the read asked for
+- `id` **[string][2047]** The document read
+- `path` **[string][2047]** Its path when it was read
+- `hash` **[string][2047]** A hash of the text it had then
+- `args` **Record<[string][2047], any>** What the read asked for
 - `whole` **`true`?** The whole document, whatever a read of it asks
   for: one the writer attached
-- `path` **[string][1923]** Where the document is now
-- `text` **[string][1923]** What it says now
+- `id` **[string][2047]** The document the model changed
+- `path` **[string][2047]** Its path once changed
+- `hash` **[string][2047]** A hash of the text it had then
+- `from` **[string][2047]** A hash of the text it had before; empty for a
+  document the call made
+- `path` **[string][2047]** Where the document is now
+- `text` **[string][2047]** What it says now
 
 ## keepsEveryCall
 
@@ -5748,7 +6696,7 @@ written since they began to, which says so on its metadata.
 
 - `message` **Message**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## keepsDocumentCalls
 
@@ -5759,7 +6707,7 @@ keeps every call, and one written while only the document calls went back.
 
 - `message` **Message**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## textHash
 
@@ -5768,40 +6716,53 @@ read. FNV-1a: not for security, only for telling two texts apart.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## parsedArgs
 
 ### Parameters
 
-- `text` **([string][1923] | [undefined][1933])**&#x20;
+- `text` **([string][2047] | [undefined][2057])**&#x20;
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
 
-## readsIn
+## notesIn
 
-The reads in these turns, in order: the results that say which document
-they read, each with what its call asked for.
+What these turns have of the project's documents, in order: the results
+that say which document they read, each with what its call asked for, and
+those that say which the model changed.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>**&#x20;
+- `messages` **[Array][2051]\<Message>**&#x20;
 
-Returns **[Array][1927]\<Read>**&#x20;
+Returns **[Array][2051]<(Read | Write)>**&#x20;
 
-## reads
+## notes
 
-Type: [Array][1927]\<Read>
+Type: [Array][2051]<(Read | Write)>
 
 ## calls
 
-Type: [Map][1930]<[string][1923], any>
+Type: [Map][2054]<[string][2047], any>
 
 ## calls
 
 The round's, by their place in it. @type {Map\<number, Streamed>}
+
+## isWrite
+
+### Parameters
+
+- `note` **(Read | Write)**&#x20;
+
+## isRead
+
+### Parameters
+
+- `note` **(Read | Write)**&#x20;
 
 ## readsInView
 
@@ -5810,9 +6771,9 @@ no summary stands in for.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order, before compaction
+- `messages` **[Array][2051]\<Message>** The chat, in order, before compaction
 
-Returns **[Array][1927]\<Read>**&#x20;
+Returns **[Array][2051]\<Read>**&#x20;
 
 ## partOf
 
@@ -5821,9 +6782,9 @@ the same text that took the same part read the same thing.
 
 ### Parameters
 
-- `args` **Record<[string][1923], any>**&#x20;
+- `args` **Record<[string][2047], any>**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## readInView
 
@@ -5832,29 +6793,34 @@ did: the same document, the same part of it, and the same text.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order, before compaction
-- `id` **[string][1923]** The document
-- `args` **Record<[string][1923], any>** What the read asks for
-- `hash` **[string][1923]** A hash of the document's text now
+- `messages` **[Array][2051]\<Message>** The chat, in order, before compaction
+- `id` **[string][2047]** The document
+- `args` **Record<[string][2047], any>** What the read asks for
+- `hash` **[string][2047]** A hash of the document's text now
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
+
+## reads
+
+The reads of it since the model last changed it itself. @type {Read\[]}
 
 ## changedSinceRead
 
-The documents read in view that have changed since the latest read of each,
-by the path the model read them at: edited, moved, or gone.
+The documents read in view that have changed since the model last had each,
+by the path it had them at: edited, moved, or gone. It last had one at its
+latest read, or at a change it has made itself since, to the text it had.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order, before compaction
+- `messages` **[Array][2051]\<Message>** The chat, in order, before compaction
 - `locate` &#x20;
 
-Returns **[Array][1927]<{path: [string][1923], since: [string][1923]}>** In the order they were
-last read
+Returns **[Array][2051]<{path: [string][2047], since: [string][2047]}>** In the order the model
+last had them
 
 ## latest
 
-Type: [Map][1930]<[string][1923], Read>
+Type: [Map][2054]<[string][2047], (Read | Write)>
 
 ## AISamplerParameters
 
@@ -5865,24 +6831,24 @@ presets, profile overrides). The UI is gone; values are now defined
 here. Edit this file to tune them. Future advanced settings could
 re-expose a subset.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `maxTokens` **[number][1925]** Max response tokens. 0 = let provider decide.
-- `seed` **[number][1925]** Deterministic seed. 0 = disabled.
+- `maxTokens` **[number][2049]** Max response tokens. 0 = let provider decide.
+- `seed` **[number][2049]** Deterministic seed. 0 = disabled.
 - `reasoningEffort` **(`"disabled"` | `"enabled"` | `"minimal"` | `"low"` | `"medium"` | `"high"` | `"xhigh"` | `"max"`)** How hard the model thinks. `enabled` asks for thinking without naming a level, for models whose thinking is a switch rather than a dial. A model is sent the nearest it takes (see ai/capabilities.js).
-- `showModelReasoning` **[boolean][1926]** Whether to surface reasoning tokens.
-- `maxToolRounds` **[number][1925]** How many rounds of tool calls a turn may make before it has to answer. 0 = no limit. See runCompletionLoop in composables/useAIChat.js.
-- `parameters` **[AISamplerParameters][588]** Sampler parameters. Fields with sentinel values are omitted from requests.
-- `temperature` **[number][1925]** 1.0 = omitted.
-- `topP` **[number][1925]** 1.0 = omitted.
-- `minP` **[number][1925]** 0 = omitted.
-- `topA` **[number][1925]** 0 = omitted.
-- `topK` **[number][1925]** 0 = omitted.
-- `frequencyPenalty` **[number][1925]** 0 = omitted.
-- `presencePenalty` **[number][1925]** 0 = omitted.
-- `repetitionPenalty` **[number][1925]** 1.0 = omitted.
+- `showModelReasoning` **[boolean][2050]** Whether to surface reasoning tokens.
+- `maxToolRounds` **[number][2049]** How many rounds of tool calls a turn may make before it has to answer. 0 = no limit. See runCompletionLoop in composables/useAIChat.js.
+- `parameters` **[AISamplerParameters][730]** Sampler parameters. Fields with sentinel values are omitted from requests.
+- `temperature` **[number][2049]** 1.0 = omitted.
+- `topP` **[number][2049]** 1.0 = omitted.
+- `minP` **[number][2049]** 0 = omitted.
+- `topA` **[number][2049]** 0 = omitted.
+- `topK` **[number][2049]** 0 = omitted.
+- `frequencyPenalty` **[number][2049]** 0 = omitted.
+- `presencePenalty` **[number][2049]** 0 = omitted.
+- `repetitionPenalty` **[number][2049]** 1.0 = omitted.
 
 ## REASONING_EFFORT_OPTIONS
 
@@ -5897,7 +6863,7 @@ deleted: the one in use until the writer picks another. Stored under the
 legacy "chat" id, so installs from before presets collapsed into one keep
 theirs.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## AI_DEFAULTS
 
@@ -5926,7 +6892,7 @@ settings, then the model's, then the writer's changes.
 ### Parameters
 
 - `overrides` **AISettingsOverrides?**&#x20;
-- `modelDefaults` **Partial<[AISamplerParameters][588]>?** The samplers the
+- `modelDefaults` **Partial<[AISamplerParameters][730]>?** The samplers the
   model's makers say it runs best at
 
 Returns **AIDefaults**&#x20;
@@ -5948,7 +6914,7 @@ saying something about temperature, not about top-k.
 - `base` **AISettingsOverrides?**&#x20;
 - `over` **AISettingsOverrides?** Wins where the two overlap
 
-Returns **(AISettingsOverrides | [undefined][1933])**&#x20;
+Returns **(AISettingsOverrides | [undefined][2057])**&#x20;
 
 ## TITLE_DEFAULTS
 
@@ -5991,13 +6957,13 @@ Kept for the page: a reload starts every connection afresh.
 
 ## RATE_RETRIES
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## RATE_RETRIES
 
 How many times a request the service refused for its rate is asked again.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## Urgency
 
@@ -6010,7 +6976,7 @@ Type: (`"now"` | `"later"`)
 
 How long to wait the first time a service refuses without saying how long, in ms; doubling after.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## LONGEST_WAIT_MS
 
@@ -6018,7 +6984,7 @@ The longest a request waits to be asked again. A service that says to wait
 longer than this has run out for the day, or the hour, and the writer is
 better told than kept waiting.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## AT_HOME
 
@@ -6034,14 +7000,14 @@ said.
 
 ### Parameters
 
-- `message` **[string][1923]**&#x20;
-- `retryAfter` **[number][1925]?** In ms
+- `message` **[string][2047]**&#x20;
+- `retryAfter` **[number][2049]?** In ms
 
 ## RATE_LIMITED
 
 What a rate-limited request says when it gives up.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## retryAfterOf
 
@@ -6050,9 +7016,9 @@ date.
 
 ### Parameters
 
-- `headers` **([Headers][1932] | Record<[string][1923], [string][1923]> | null | [undefined][1933])**&#x20;
+- `headers` **([Headers][2056] | Record<[string][2047], [string][2047]> | null | [undefined][2057])**&#x20;
 
-Returns **([number][1925] | [undefined][1933])** In ms
+Returns **([number][2049] | [undefined][2057])** In ms
 
 ## isAtHome
 
@@ -6061,9 +7027,9 @@ or a name only the local network knows.
 
 ### Parameters
 
-- `address` **([string][1923] | [undefined][1933])**&#x20;
+- `address` **([string][2047] | [undefined][2057])**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## defaultRoom
 
@@ -6075,9 +7041,9 @@ for; and for any other server, one at home and as many as asked elsewhere.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `slots` **[number][1925]?** What llama.cpp said, when it has
+- `slots` **[number][2049]?** What llama.cpp said, when it has
 
-Returns **[number][1925]** Infinity for no limit
+Returns **[number][2049]** Infinity for no limit
 
 ## roomFor
 
@@ -6088,48 +7054,48 @@ else what it takes by default.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[Promise][1931]<[number][1925]>** Infinity for no limit
+Returns **[Promise][2055]<[number][2049]>** Infinity for no limit
 
 ## Waiting
 
 A request waiting for its place.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `urgency` **[Urgency][603]**&#x20;
+- `urgency` **[Urgency][745]**&#x20;
 
 ## Lane
 
 A connection, as this page is asking it.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `room` **[number][1925]** How many it takes at once, as last worked out
-- `busy` **[number][1925]** Places taken: requests sent and not yet answered in full
-- `eased` **[number][1925]** How many at once since it was last refused for
+- `room` **[number][2049]** How many it takes at once, as last worked out
+- `busy` **[number][2049]** Places taken: requests sent and not yet answered in full
+- `eased` **[number][2049]** How many at once since it was last refused for
   its rate, rising by one with each answer; Infinity once back to its room
-- `until` **[number][1925]** When it may be asked again after a refusal, in ms since the epoch
-- `waiting` **[Array][1927]<[Waiting][618]>** Those waiting now first, then jobs, each in the order they came
+- `until` **[number][2049]** When it may be asked again after a refusal, in ms since the epoch
+- `waiting` **[Array][2051]<[Waiting][760]>** Those waiting now first, then jobs, each in the order they came
 
 ## lanes
 
-Type: [Map][1930]<[string][1923], [Lane][620]>
+Type: [Map][2054]<[string][2047], [Lane][762]>
 
 ## laneOf
 
 ### Parameters
 
-- `id` **[string][1923]**&#x20;
+- `id` **[string][2047]**&#x20;
 
 ## hasPlace
 
 ### Parameters
 
-- `lane` **[Lane][620]**&#x20;
+- `lane` **[Lane][762]**&#x20;
 
 ## wake
 
@@ -6140,29 +7106,11 @@ woken when the wait is over.
 
 ### Parameters
 
-- `lane` **[Lane][620]**&#x20;
-
-## take
-
-Wait for a place on a connection: until it is no longer cooling off after
-a refusal, and fewer requests are out than it takes. Someone waiting now
-goes before a job; otherwise in the order they came.
-
-### Parameters
-
-- `lane` **[Lane][620]**&#x20;
-- `urgency` **[Urgency][603]**&#x20;
-- `signal` **(AbortSignal | [undefined][1933])**&#x20;
-
-## take
-
-### Parameters
-
-- `pattern` **[RegExp][1936]** Sticky, so it matches where reading has got to
+- `lane` **[Lane][762]**&#x20;
 
 ## waiting
 
-Type: [Waiting][618]
+Type: [Waiting][760]
 
 ## settle
 
@@ -6183,13 +7131,13 @@ anything else is passed on as it is.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `$1` **[Object][1924]** (optional, default `{}`)
+- `$1` **[Object][2048]** (optional, default `{}`)
   - `$1.urgency` (optional, default `'now'`)
   - `$1.signal` &#x20;
 
 - `send` &#x20;
 
-Returns **[Promise][1931]\<T>**&#x20;
+Returns **[Promise][2055]\<T>**&#x20;
 
 ## inTurn
 
@@ -6197,7 +7145,7 @@ Run calls at most so many at a time, each starting as one before it ends.
 
 ### Parameters
 
-- `room` **[number][1925]** Infinity for all at once
+- `room` **[number][2049]** Infinity for all at once
 
 ## queued
 
@@ -6244,20 +7192,20 @@ Where a server says what it has.
 
 ### Parameters
 
-- `endpoint` **([string][1923] | [undefined][1933])** The connection's, ending in `/v1` as often as not
+- `endpoint` **([string][2047] | [undefined][2057])** The connection's, ending in `/v1` as often as not
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## ServerProps
 
 What a server said of itself; a field it said nothing of is absent.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `slots` **[number][1925]?** How many requests it answers at once
-- `context` **[number][1925]?** How many tokens a slot holds, prompt and answer
+- `slots` **[number][2049]?** How many requests it answers at once
+- `context` **[number][2049]?** How many tokens a slot holds, prompt and answer
 
 ## count
 
@@ -6273,23 +7221,23 @@ What a llama.cpp server says it has.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[Promise][1931]<[ServerProps][648]>**&#x20;
+Returns **[Promise][2055]<[ServerProps][786]>**&#x20;
 
 ## found
 
-Type: [ServerProps][648]
+Type: [ServerProps][786]
 
 ## found
 
-Type: [Map][1930]<[string][1923], [FoundSkill][877]>
+Type: [Map][2054]<[string][2047], [FoundSkill][1028]>
 
 ## found
 
-Type: [Array][1927]<{line: [number][1925], text: [string][1923]}>
+Type: [Array][2051]<{line: [number][2049], text: [string][2047]}>
 
 ## found
 
-Type: [Array][1927]<[Heading][1809]>
+Type: [Array][2051]<[Heading][1971]>
 
 ## forgetProps
 
@@ -6316,26 +7264,26 @@ read with, and what voices each has where that can be known
 
 ## SAMPLER_NAMES
 
-Type: Record<[string][1923], Sampler>
+Type: Record<[string][2047], Sampler>
 
 ## AIModel
 
 One model a connection serves.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]**&#x20;
-- `name` **[string][1923]**&#x20;
+- `id` **[string][2047]**&#x20;
+- `name` **[string][2047]**&#x20;
 - `traits` **[ModelTraits][111]?** What the list says it can do, where it says
-- `voices` **[Array][1927]<[string][1923]>?** A speech model's voices, where its connection
+- `voices` **[Array][2051]<[string][2047]>?** A speech model's voices, where its connection
   says which; otherwise they are asked of the server (`tts/client.js`)
-- `inputLimit` **[number][1925]?** The most a speech model reads in one
+- `inputLimit` **[number][2049]?** The most a speech model reads in one
   request, in characters, where that is known
-- `free` **[boolean][1926]?** OpenRouter: it costs nothing, and counts
+- `free` **[boolean][2050]?** OpenRouter: it costs nothing, and counts
   against the account's free requests
-- `pricing` **{prompt: [number][1925], completion: [number][1925]}?** What a token
+- `pricing` **{prompt: [number][2049], completion: [number][2049]}?** What a token
   costs, in dollars, read and written: OpenRouter's and NanoGPT's lists
   say, and for Anthropic's and OpenAI's, OpenRouter's public list
 
@@ -6351,7 +7299,7 @@ instead, and OpenRouter sets the budget from an effort for it.
 
 ### Parameters
 
-- `model` **Record<[string][1923], any>** One entry of OpenRouter's `/models`
+- `model` **Record<[string][2047], any>** One entry of OpenRouter's `/models`
 
 Returns **[ModelTraits][111]**&#x20;
 
@@ -6377,7 +7325,7 @@ them is described no further than OpenRouter's undescribed ones.
 
 ### Parameters
 
-- `model` **Record<[string][1923], any>** One entry of NanoGPT's
+- `model` **Record<[string][2047], any>** One entry of NanoGPT's
   `/models?detailed=true`
 
 Returns **[ModelTraits][111]**&#x20;
@@ -6387,14 +7335,14 @@ Returns **[ModelTraits][111]**&#x20;
 One of the providers NanoGPT serves a model from, as a model's settings
 offer it.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `slug` **[string][1923]** Its id, as NanoGPT's `provider.only` takes it
-- `name` **[string][1923]**&#x20;
-- `zdr` **[boolean][1926]** Whether NanoGPT classes it as keeping nothing
-- `pricing` **{prompt: [number][1925], completion: [number][1925]}?** Dollars per
+- `slug` **[string][2047]** Its id, as NanoGPT's `provider.only` takes it
+- `name` **[string][2047]**&#x20;
+- `zdr` **[boolean][2050]** Whether NanoGPT classes it as keeping nothing
+- `pricing` **{prompt: [number][2049], completion: [number][2049]}?** Dollars per
   token, NanoGPT's fee for choosing it included
 
 ## NanoGptProviders
@@ -6402,12 +7350,12 @@ Type: [Object][1924]
 Whether NanoGPT lets a model's providers be chosen, and the ones serving it
 now.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `selectable` **[boolean][1926]**&#x20;
-- `providers` **[Array][1927]<[NanoGptProvider][671]>** By name
+- `selectable` **[boolean][2050]**&#x20;
+- `providers` **[Array][2051]<[NanoGptProvider][809]>** By name
 
 ## nanoGptProvidersOf
 
@@ -6420,11 +7368,11 @@ it would only fail.
 
 - `data` **any**&#x20;
 
-Returns **[NanoGptProviders][673]**&#x20;
+Returns **[NanoGptProviders][811]**&#x20;
 
 ## provider
 
-Type: [NanoGptProvider][671]
+Type: [NanoGptProvider][809]
 
 ## defaultsOf
 
@@ -6436,11 +7384,11 @@ until the writer changes them.
 
 - `listed` **any** The model's `default_parameters`
 
-Returns **(Partial\<Record\<Sampler, [number][1925]>> | [undefined][1933])**&#x20;
+Returns **(Partial\<Record\<Sampler, [number][2049]>> | [undefined][2057])**&#x20;
 
 ## defaults
 
-Type: Partial\<Record\<Sampler, [number][1925]>>
+Type: Partial\<Record\<Sampler, [number][2049]>>
 
 ## isFree
 
@@ -6450,7 +7398,7 @@ Whether OpenRouter charges nothing for a model, in or out.
 
 - `pricing` **any** The model's `pricing`, prices as strings
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## entriesOf
 
@@ -6458,21 +7406,21 @@ The entries of a `/models` answer, as the service gave them.
 
 ### Parameters
 
-- `response` **[Response][1937]**&#x20;
+- `response` **[Response][2061]**&#x20;
 
 <!---->
 
-- Throws **[Error][1929]** When the provider refused, or answered with no list
+- Throws **[Error][2053]** When the provider refused, or answered with no list
 
-Returns **[Promise][1931]<[Array][1927]\<Record<[string][1923], any>>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]\<Record<[string][2047], any>>>**&#x20;
 
 ## byName
 
 ### Parameters
 
-- `models` **[Array][1927]<[AIModel][662]>**&#x20;
+- `models` **[Array][2051]<[AIModel][800]>**&#x20;
 
-Returns **[Array][1927]<[AIModel][662]>**&#x20;
+Returns **[Array][2051]<[AIModel][800]>**&#x20;
 
 ## parseModelsResponse
 
@@ -6480,26 +7428,26 @@ The models in a `/models` answer that a chat can use, by name.
 
 ### Parameters
 
-- `response` **[Response][1937]**&#x20;
+- `response` **[Response][2061]**&#x20;
 - `provider` **AIProvider** Whose list it is
 
 <!---->
 
-- Throws **[Error][1929]** When the provider refused, or answered with no list
+- Throws **[Error][2053]** When the provider refused, or answered with no list
 
-Returns **[Promise][1931]<[Array][1927]<[AIModel][662]>>**&#x20;
-
-## entry
-
-Type: [AIModel][662]
+Returns **[Promise][2055]<[Array][2051]<[AIModel][800]>>**&#x20;
 
 ## entry
 
-Type: [AIModel][662]
+Type: [AIModel][800]
 
 ## entry
 
-Type: [AIModel][662]
+Type: [AIModel][800]
+
+## entry
+
+Type: [AIModel][800]
 
 ## listHeaders
 
@@ -6507,11 +7455,11 @@ Type: [AIModel][662]
 
 - `provider` **AIProvider**&#x20;
 
-Returns **Record<[string][1923], [string][1923]>**&#x20;
+Returns **Record<[string][2047], [string][2047]>**&#x20;
 
 ## catalogs
 
-Type: [Map][1930]<[string][1923], [Promise][1931]<[Map][1930]<[string][1923], [AIModel][662]>>>
+Type: [Map][2054]<[string][2047], [Promise][2055]<[Map][2054]<[string][2047], [AIModel][800]>>>
 
 ## describesModels
 
@@ -6520,17 +7468,17 @@ and so is asked by a request no picker has asked yet.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## byId
 
 ### Parameters
 
-- `models` **[Array][1927]<[AIModel][662]>**&#x20;
+- `models` **[Array][2051]<[AIModel][800]>**&#x20;
 
-Returns **[Map][1930]<[string][1923], [AIModel][662]>**&#x20;
+Returns **[Map][2054]<[string][2047], [AIModel][800]>**&#x20;
 
 ## listModels
 
@@ -6542,16 +7490,16 @@ Ask a connection what it serves.
 
 <!---->
 
-- Throws **[Error][1929]** When it can't be reached or refuses
+- Throws **[Error][2053]** When it can't be reached or refuses
 
-Returns **[Promise][1931]<[Array][1927]<[AIModel][662]>>** Those a chat can use, by name
+Returns **[Promise][2055]<[Array][2051]<[AIModel][800]>>** Those a chat can use, by name
 
 ## pricesAddress
 
 Where the makers' prices are asked for: the site the page came from, and
 for the desktop app, which came from no site, the site itself.
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## priceList
 
@@ -6565,7 +7513,7 @@ public list, and the app asks the site (./prices.js).
 
 - `maker` **(`"anthropic"` | `"openai"`)**&#x20;
 
-Returns **[Promise][1931]<[Map][1930]<[string][1923], {prompt: [number][1925], completion: [number][1925]}>>**&#x20;
+Returns **[Promise][2055]<[Map][2054]<[string][2047], {prompt: [number][2049], completion: [number][2049]}>>**&#x20;
 
 ## withPrices
 
@@ -6575,9 +7523,9 @@ Without the list, they are as they came.
 ### Parameters
 
 - `maker` **(`"anthropic"` | `"openai"`)**&#x20;
-- `models` **[Array][1927]<[AIModel][662]>**&#x20;
+- `models` **[Array][2051]<[AIModel][800]>**&#x20;
 
-Returns **[Promise][1931]<[Array][1927]<[AIModel][662]>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<[AIModel][800]>>**&#x20;
 
 ## traitsOf
 
@@ -6589,9 +7537,9 @@ couldn't be had is nothing known, and is asked for again next time.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `model` **[string][1923]?**&#x20;
+- `model` **[string][2047]?**&#x20;
 
-Returns **[Promise][1931]<([ModelTraits][111] | [undefined][1933])>**&#x20;
+Returns **[Promise][2055]<([ModelTraits][111] | [undefined][2057])>**&#x20;
 
 ## contextOf
 
@@ -6602,9 +7550,9 @@ says each of its slots holds. Nothing for any other.
 ### Parameters
 
 - `provider` **AIProvider**&#x20;
-- `model` **[string][1923]?**&#x20;
+- `model` **[string][2047]?**&#x20;
 
-Returns **[Promise][1931]<([number][1925] | [undefined][1933])>**&#x20;
+Returns **[Promise][2055]<([number][2049] | [undefined][2057])>**&#x20;
 
 ## OPENAI_VOICES
 
@@ -6616,15 +7564,15 @@ are newer, and `gpt-4o-mini-tts` alone has them.
 
 The most OpenAI's speech endpoint reads in one request, in characters.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## openAIVoices
 
 ### Parameters
 
-- `id` **[string][1923]**&#x20;
+- `id` **[string][2047]**&#x20;
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## listSpeechModels
 
@@ -6642,9 +7590,9 @@ being OpenAI's for clients that ask for those; only `kokoro` is shown.
 
 <!---->
 
-- Throws **[Error][1929]** When it can't be reached or refuses
+- Throws **[Error][2053]** When it can't be reached or refuses
 
-Returns **[Promise][1931]<[Array][1927]<[AIModel][662]>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<[AIModel][800]>>**&#x20;
 
 ## listNanoGptSpeech
 
@@ -6655,7 +7603,7 @@ reads at once where its list says.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[Promise][1931]<[Array][1927]<[AIModel][662]>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<[AIModel][800]>>**&#x20;
 
 ## ai/prices
 
@@ -6677,7 +7625,7 @@ and the dev server (`vite.config.js`) run it as it is.
 
 Where the site answers with the prices, as `makerPrices` gives them.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## MAKERS
 
@@ -6691,17 +7639,17 @@ Type: const
 
 OpenRouter's public list of models, which needs no key.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## KEPT
 
 How long the site keeps what it read, and goes on answering with it while it reads again.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## MakerPrices
 
-Type: Record<[string][1923], Record<[string][1923], Pricing>>
+Type: Record<[string][2047], Record<[string][2047], Pricing>>
 
 ## plainModelId
 
@@ -6711,9 +7659,9 @@ Anthropic's `claude-sonnet-4-5-20250929` and OpenRouter's
 
 ### Parameters
 
-- `id` **[string][1923]**&#x20;
+- `id` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## pricingOf
 
@@ -6723,10 +7671,10 @@ doesn't say.
 ### Parameters
 
 - `pricing` **any** The model's `pricing`
-- `per` **[number][1925]?** How many tokens the list prices: OpenRouter's one,
+- `per` **[number][2049]?** How many tokens the list prices: OpenRouter's one,
   as strings, NanoGPT's a million, as numbers (optional, default `1`)
 
-Returns **(Pricing | [undefined][1933])**&#x20;
+Returns **(Pricing | [undefined][2057])**&#x20;
 
 ## makerPrices
 
@@ -6735,13 +7683,13 @@ it has for a model, its batch prices aside.
 
 ### Parameters
 
-- `entries` **[Array][1927]\<Record<[string][1923], any>>** The list's models
+- `entries` **[Array][2051]\<Record<[string][2047], any>>** The list's models
 
-Returns **[MakerPrices][725]**&#x20;
+Returns **[MakerPrices][863]**&#x20;
 
 ## prices
 
-Type: [MakerPrices][725]
+Type: [MakerPrices][863]
 
 ## priceListResponse
 
@@ -6754,7 +7702,7 @@ OpenRouter can't be read, an error nothing keeps.
 
 - `ask` (optional, default `fetch`)
 
-Returns **[Promise][1931]<[Response][1937]>**&#x20;
+Returns **[Promise][2055]<[Response][2061]>**&#x20;
 
 ## ai/profiles
 
@@ -6805,46 +7753,46 @@ The settings a profile stamps onto a chat. Every field is one the chat
 already has, so applying a profile is an object spread and nothing downstream
 learns a new word.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `prompt` **[string][1923]** The system prompt, sent ahead of the conversation
-- `disabledTools` **[Array][1927]<[string][1923]>?** Its chats' tools off, by name. See
+- `prompt` **[string][2047]** The system prompt, sent ahead of the conversation
+- `disabledTools` **[Array][2051]<[string][2047]>?** Its chats' tools off, by name. See
   ai/tools/choice.js, with the two below.
-- `disabledToolGroups` **[Array][1927]<[string][1923]>?** Its chats' groups of tools off
+- `disabledToolGroups` **[Array][2051]<[string][2047]>?** Its chats' groups of tools off
 - `toolsOff` **`true`?** Its chats' tools off as a whole, each switch
   kept as it is
-- `onlyToolGroups` **[Array][1927]<[string][1923]>?** The groups its chats may have on at
+- `onlyToolGroups` **[Array][2051]<[string][2047]>?** The groups its chats may have on at
   all, for one that offers only some: anything added later stays off.
   Absent means every group.
-- `rules` **[string][1923]?** The author's note a chat on this profile starts
+- `rules` **[string][2047]?** The author's note a chat on this profile starts
   with: standing instructions, sent in the writer's latest message ahead of
   what they said. See `renderAuthorsNote` in ai/context/build.js.
-- `keptOpening` **[number][1925]?** How many messages at the top of a chat on
+- `keptOpening` **[number][2049]?** How many messages at the top of a chat on
   it a summary leaves standing. Absent means one. Not the writer's to set,
   and read from the profile, never copied onto a chat. See ai/compaction.js.
-- `presetId` **[string][1923]?** Legacy: the preset its chats started on,
+- `presetId` **[string][2047]?** Legacy: the preset its chats started on,
   before a model's settings were found by the model. Read once, to give the
   profile that model (composables/useChatPresets.js), and never written.
-- `providerId` **[string][1923]?** The connection a chat on this profile
+- `providerId` **[string][2047]?** The connection a chat on this profile
   starts on, with `model`: the last picked in a chat on it. Absent on one
   never picked on, whose chats start on what new chats start on.
-- `model` **[string][1923]?** The model a chat on this profile starts on.
-- `reasoningEffort` **([string][1923] | null)?** How hard the model thinks in a
+- `model` **[string][2047]?** The model a chat on this profile starts on.
+- `reasoningEffort` **([string][2047] | null)?** How hard the model thinks in a
   chat started on it, as last picked in one. Absent means the app's.
 - `applyEdits` **(`"auto"` | `"ask"`)?** Whether a chat started on it has its
   edits wait for the writer, as last picked in one. Absent means the app's
   choice from before chats had their own.
-- `id` **[string][1923]** Stable identifier, prefixed so it cannot collide with a stored profile
-- `name` **[string][1923]** Display name
+- `id` **[string][2047]** Stable identifier, prefixed so it cannot collide with a stored profile
+- `name` **[string][2047]** Display name
 - `settings` **ProfileSettings**&#x20;
-- `nsfw` **[boolean][1926]?** Written for explicit content: offered, in place
+- `nsfw` **[boolean][2050]?** Written for explicit content: offered, in place
   of its general counterpart, only once the writer switches NSFW profiles on
   in the settings. See composables/useProfiles.js.
-- `roleplay` **[boolean][1926]?** Part of the Roleplay extension: offered only
+- `roleplay` **[boolean][2050]?** Part of the Roleplay extension: offered only
   while it is on. A chat already on one runs on it either way. See extensions/.
-- `generalId` **[string][1923]?** For an NSFW one, that counterpart: the same
+- `generalId` **[string][2047]?** For an NSFW one, that counterpart: the same
   thing without the opt-ins
 
 ## ROLEPLAY_SETTINGS
@@ -6870,14 +7818,16 @@ The groups it had off before it offered only some stay off, for an app
 from before that reads them alone.
 
 And what a played-out scene is made of is the scenes and the lines, not what
-was decided and what is left to do. See ai/skills/compact.
+was decided and what is left to do: each Roleplay profile words Compact its
+own way, in ai/skills/compact/overrides/<its id>/SKILL.md, which
+`shippedSkills` reads.
 
 A summary leaves the first two messages standing, which is how a scene
 opens however it was started. See `KEPT_OPENING` in ai/compaction.js.
 
 ## BUILT_IN_PROFILES
 
-Type: [Array][1927]<[ChatProfile][736]>
+Type: [Array][2051]<[ChatProfile][874]>
 
 ## isBuiltInProfileId
 
@@ -6886,9 +7836,9 @@ stored one.
 
 ### Parameters
 
-- `id` **([string][1923] | null | [undefined][1933])** Profile ID to test
+- `id` **([string][2047] | null | [undefined][2057])** Profile ID to test
 
-Returns **[boolean][1926]** True for built-in IDs
+Returns **[boolean][2050]** True for built-in IDs
 
 ## getBuiltInProfile
 
@@ -6896,9 +7846,9 @@ The built-in profile with this ID, if there is one.
 
 ### Parameters
 
-- `id` **([string][1923] | null | [undefined][1933])** Profile ID to look up
+- `id` **([string][2047] | null | [undefined][2057])** Profile ID to look up
 
-Returns **([ChatProfile][736] | null)** The profile, or null if the ID names none
+Returns **([ChatProfile][874] | null)** The profile, or null if the ID names none
 
 ## DEFAULT_PROFILE_ID
 
@@ -6921,7 +7871,7 @@ database, and this module is the built-ins and nothing else. See
 
 - `profile` &#x20;
 
-Returns **[Object][1924]** Settings to copy onto the chat
+Returns **[Object][2048]** Settings to copy onto the chat
 
 ## keptOpeningOf
 
@@ -6932,7 +7882,7 @@ standing.
 
 - `profile` &#x20;
 
-Returns **[number][1925]**&#x20;
+Returns **[number][2049]**&#x20;
 
 ## STAMPED_SETTINGS
 
@@ -6950,7 +7900,7 @@ the tools back, and Chat names none.
 
 - `profile` &#x20;
 
-Returns **[Object][1924]** Updates for the chat
+Returns **[Object][2048]** Updates for the chat
 
 ## noteOnProfile
 
@@ -6965,10 +7915,10 @@ without the opt-ins, and switched back keeps them.
 
 ### Parameters
 
-- `note` **([string][1923] | [undefined][1933])** The chat's
-- `profile` **({id: [string][1923]} | null | [undefined][1933])** The one it runs on
+- `note` **([string][2047] | [undefined][2057])** The chat's
+- `profile` **({id: [string][2047]} | null | [undefined][2057])** The one it runs on
 
-Returns **([string][1923] | [undefined][1933])**&#x20;
+Returns **([string][2047] | [undefined][2057])**&#x20;
 
 ## ai/prompts
 
@@ -6985,15 +7935,6 @@ live in the database (see stores/aiPromptStore.js), these do not.
 Roleplay, with the opt-ins: lines and veils, consent, and explicit content
 when the writer has asked for it. A file of its own rather than Roleplay's
 with more on the end, so each reads as the whole of what its model is told.
-
-## ROLEPLAY_COMPACTION_PROMPT
-
-What a roleplay chat's compaction runs under.
-
-Not a prompt in the library — it is the Compact skill's, reworded by the
-Roleplay profile. The default compaction asks what was decided and what is left to
-do, which is the right question for an editorial chat and throws away
-exactly what a played-out scene is made of.
 
 ## DEFAULT_ROLEPLAY_NOTE
 
@@ -7016,17 +7957,17 @@ saved as a profile of their own, for every chat they start.
 
 A prompt that ships with the app.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]** Stable identifier, prefixed so it cannot collide with a stored prompt
-- `name` **[string][1923]** Display name
-- `content` **[string][1923]** The prompt text
+- `id` **[string][2047]** Stable identifier, prefixed so it cannot collide with a stored prompt
+- `name` **[string][2047]** Display name
+- `content` **[string][2047]** The prompt text
 
 ## BUILT_IN_PROMPTS
 
-Type: [Array][1927]<[BuiltInPrompt][759]>
+Type: [Array][2051]<[BuiltInPrompt][896]>
 
 ## isBuiltInPromptId
 
@@ -7034,9 +7975,9 @@ Whether an ID refers to a built-in prompt rather than a stored one.
 
 ### Parameters
 
-- `id` **([string][1923] | null | [undefined][1933])** Prompt ID to test
+- `id` **([string][2047] | null | [undefined][2057])** Prompt ID to test
 
-Returns **[boolean][1926]** True for built-in IDs
+Returns **[boolean][2050]** True for built-in IDs
 
 ## getBuiltInPrompt
 
@@ -7044,9 +7985,9 @@ The built-in prompt with this ID, if there is one.
 
 ### Parameters
 
-- `id` **([string][1923] | null | [undefined][1933])** Prompt ID to look up
+- `id` **([string][2047] | null | [undefined][2057])** Prompt ID to look up
 
-Returns **([BuiltInPrompt][759] | null)** The prompt, or null if the ID is not a built-in
+Returns **([BuiltInPrompt][896] | null)** The prompt, or null if the ID is not a built-in
 
 ## DEFAULT_PROMPT_ID
 
@@ -7054,6 +7995,93 @@ The prompt a chat falls back to when it has not chosen one.
 
 Adventure is a prompt in the library like any other, not a mode: pick it on
 a chat and the assistant runs a game instead of an editorial conversation.
+
+## ai/prompts/text
+
+The words a model is sent, read from the Markdown files
+beside this one: a profile's prompt, a job's, a tool's description and its
+parameters', and what a connected app is told. The code says what a tool
+takes and what it does; these files say what the model is told of it.
+
+A file is sent as it is written, trimmed. Two forms are read out of one:
+
+- **Parts.** A tool's file is its description, then a `## name` heading for
+  each parameter with that parameter's description under it. A parameter of
+  a list's items is `## list.name`.
+- **Values.** `{{name}}` in a file is filled in from the code, for a number
+  the code also uses: a limit, a default.
+
+A connected app's instructions mark a line that is only for a connection
+that writes with `<!-- writes -->` at its end, and one only for a
+connection that reads with `<!-- reads -->`.
+
+## FILES
+
+Every prompt file, by its path from this folder, as written.
+
+## FILES
+
+Every override, by its path from this folder.
+
+## glob
+
+Type: Record<[string][2047], [string][2047]>
+
+## glob
+
+Type: Record<[string][2047], [string][2047]>
+
+## hasPromptText
+
+Whether there is a prompt file at a path.
+
+### Parameters
+
+- `path` **[string][2047]** From this folder, without `.md`
+
+Returns **[boolean][2050]**&#x20;
+
+## filled
+
+A text with its `{{name}}`s filled in.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `values` **Record<[string][2047], ([string][2047] | [number][2049])>**&#x20;
+
+<!---->
+
+- Throws **[Error][2053]** When the text names a value it wasn't given
+
+Returns **[string][2047]**&#x20;
+
+## partsOf
+
+A file read as its parts: what comes before the first `## ` heading, and
+the text under each heading, by the heading.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+Returns **{body: [string][2047], parts: [Map][2054]<[string][2047], [string][2047]>}**&#x20;
+
+## parts
+
+Type: [Map][2054]<[string][2047], [string][2047]>
+
+## forConnection
+
+The lines of a text for a connection that writes or one that only reads:
+a line marked for the other is left out, and the marks go.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `writes` **[boolean][2050]**&#x20;
+
+Returns **[string][2047]**&#x20;
 
 ## ai/providers
 
@@ -7075,29 +8103,29 @@ only in where they look.
 
 ## ProviderType
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]** Stored on providers, so renaming one orphans every
+- `id` **[string][2047]** Stored on providers, so renaming one orphans every
   connection saved under it
-- `label` **[string][1923]** The short name, for a line that already says
+- `label` **[string][2047]** The short name, for a line that already says
   what it is naming
-- `menu` **[string][1923]** The name in the type menu, which has room to say more
-- `address` **[string][1923]?** Where the API lives, for a hosted service
+- `menu` **[string][2047]** The name in the type menu, which has room to say more
+- `address` **[string][2047]?** Where the API lives, for a hosted service
   whose address is known without asking. A type without one is a server
   someone runs, and is told where it is.
-- `key` **[boolean][1926]?** Whether nothing gets through without an API key
-- `hidden` **[boolean][1926]?** Left out of the type menu and the built-in
+- `key` **[boolean][2050]?** Whether nothing gets through without an API key
+- `hidden` **[boolean][2050]?** Left out of the type menu and the built-in
   connections: known here, but not offered yet
-- `notChat` **[RegExp][1936]?** The models in the service's list that a chat
+- `notChat` **[RegExp][2058]?** The models in the service's list that a chat
   cannot use (embeddings, speech, pictures, and OpenAI's that answer only its
   Responses API), which a model picker leaves out
-- `does` **ReadonlyArray<[ProviderKind][772]>?** What a connection of this
+- `does` **ReadonlyArray<[ProviderKind][923]>?** What a connection of this
   type can be asked for; a chat alone when absent
-- `signIn` **[SignIn][770]?** Where the writer signs in to have a key made
+- `signIn` **[SignIn][921]?** Where the writer signs in to have a key made
   for them, for a service that offers it
-- `credits` **[string][1923]?** Where an account buys more, for a service
+- `credits` **[string][2047]?** Where an account buys more, for a service
   that answers 402 when it has run out
 
 ## SignIn
@@ -7106,13 +8134,13 @@ A service's sign-in, OAuth with PKCE as OpenRouter has it: the writer is
 sent to `authorize` with a challenge, comes back with a code, and the code
 is traded at `exchange` for an API key (`composables/useSignIn.js`).
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `authorize` **[string][1923]** Where the writer is sent
-- `exchange` **[string][1923]** Where the code is traded for a key
-- `params` **Record<[string][1923], [string][1923]>?** What else the sign-in is told
+- `authorize` **[string][2047]** Where the writer is sent
+- `exchange` **[string][2047]** Where the code is traded for a key
+- `params` **Record<[string][2047], [string][2047]>?** What else the sign-in is told
 
 ## ProviderKind
 
@@ -7125,7 +8153,7 @@ Type: (`"chat"` | `"speech"`)
 
 Every connection type, in the order the settings menu offers them.
 
-Type: [Array][1927]<[ProviderType][768]>
+Type: [Array][2051]<[ProviderType][919]>
 
 ## BUILT_IN_PROVIDERS
 
@@ -7143,7 +8171,7 @@ and `does` what it can be asked for, where that is less than its type's.
 
 The connection narration speaks through until the writer picks another.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## ConnectionKind
 
@@ -7153,26 +8181,26 @@ Each built-in connection was one of these, and the first connection of a
 kind still takes its id, so presets made for it, and every device of the
 writer's, find it there.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]**&#x20;
-- `name` **[string][1923]** What a connection of it is called to start with
-- `endpoint` **[string][1923]?** Where a server of it listens when started
+- `id` **[string][2047]**&#x20;
+- `name` **[string][2047]** What a connection of it is called to start with
+- `endpoint` **[string][2047]?** Where a server of it listens when started
   without being told, or where a hosted service's API is, for the row
-- `server` **[string][1923]?** The server behind a generic connection, for
+- `server` **[string][2047]?** The server behind a generic connection, for
   what it takes (ai/capabilities.js)
-- `does` **ReadonlyArray<[ProviderKind][772]>** What it can be asked for
-- `builtInId` **[string][1923]?** The built-in connection it was
+- `does` **ReadonlyArray<[ProviderKind][923]>** What it can be asked for
+- `builtInId` **[string][2047]?** The built-in connection it was
 
 ## BUILT_IN_KINDS
 
-Type: ReadonlyArray<[ConnectionKind][776]>
+Type: ReadonlyArray<[ConnectionKind][927]>
 
 ## CONNECTION_KINDS
 
-Type: ReadonlyArray<[ConnectionKind][776]>
+Type: ReadonlyArray<[ConnectionKind][927]>
 
 ###
 
@@ -7188,13 +8216,13 @@ A kind by its id.
 
 ### Parameters
 
-- `id` **([string][1923] | null | [undefined][1933])**&#x20;
+- `id` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **([ConnectionKind][776] | [undefined][1933])**&#x20;
+Returns **([ConnectionKind][927] | [undefined][2057])**&#x20;
 
 ## connectionKind
 
-Type: [ConnectionKind][776]
+Type: [ConnectionKind][927]
 
 ## kindOf
 
@@ -7205,7 +8233,7 @@ its type, and an OpenAI-compatible server for anything else.
 
 - `provider` &#x20;
 
-Returns **[ConnectionKind][776]**&#x20;
+Returns **[ConnectionKind][927]**&#x20;
 
 ## untouchedBuiltIn
 
@@ -7218,7 +8246,7 @@ devices still make them. Neither sync nor a settings file carries one.
 
 - `provider` **any**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## inMenuOrder
 
@@ -7229,17 +8257,17 @@ install that made it then can't delete it.
 
 ### Parameters
 
-- `providers` **[Array][1927]\<T>**&#x20;
+- `providers` **[Array][2051]\<T>**&#x20;
 
-Returns **[Array][1927]\<T>**&#x20;
+Returns **[Array][2051]\<T>**&#x20;
 
 ## typeOf
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **([ProviderType][768] | [undefined][1933])**&#x20;
+Returns **([ProviderType][919] | [undefined][2057])**&#x20;
 
 ## providerDoes
 
@@ -7250,15 +8278,15 @@ narration.
 ### Parameters
 
 - `provider` &#x20;
-- `kind` **[ProviderKind][772]**&#x20;
+- `kind` **[ProviderKind][923]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## DEFAULT_PROVIDER_TYPE
 
 The type a connection falls back to when it does not say, or says something unknown.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## providerLabel
 
@@ -7270,9 +8298,9 @@ front of it looks broken when it is merely unfamiliar.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## knownAddress
 
@@ -7281,9 +8309,9 @@ whose address is on the connection.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **([string][1923] | [undefined][1933])**&#x20;
+Returns **([string][2047] | [undefined][2057])**&#x20;
 
 ## needsEndpoint
 
@@ -7296,9 +8324,9 @@ types one at a time and forgetting the next one.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## needsKey
 
@@ -7308,9 +8336,9 @@ default.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## connectionGap
 
@@ -7337,7 +8365,7 @@ above its box.
 - `preset` &#x20;
 - `findProvider` &#x20;
 
-Returns **([Error][1929] | null)**&#x20;
+Returns **([Error][2053] | null)**&#x20;
 
 ## canListModels
 
@@ -7349,7 +8377,7 @@ whose lists are public.
 
 - `provider` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## listsPublicly
 
@@ -7358,9 +8386,9 @@ so says nothing of whether a key is good.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## signInOf
 
@@ -7369,9 +8397,9 @@ for one that offers no sign-in.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **([SignIn][770] | [undefined][1933])**&#x20;
+Returns **([SignIn][921] | [undefined][2057])**&#x20;
 
 ## creditsPage
 
@@ -7380,9 +8408,9 @@ that doesn't sell by the request.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **([string][1923] | [undefined][1933])**&#x20;
+Returns **([string][2047] | [undefined][2057])**&#x20;
 
 ## speaksOpenRouterReasoning
 
@@ -7392,9 +8420,9 @@ NanoGPT took the same shape.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## servesChat
 
@@ -7404,10 +8432,10 @@ and picture models too, which answer a chat with an error.
 
 ### Parameters
 
-- `type` **([string][1923] | [undefined][1933])**&#x20;
-- `id` **[string][1923]** The model's id, as the service lists it
+- `type` **([string][2047] | [undefined][2057])**&#x20;
+- `id` **[string][2047]** The model's id, as the service lists it
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## takesReasoningEffort
 
@@ -7421,9 +8449,9 @@ its own default instead, which works on every one of them.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## takesChatTemplateKwargs
 
@@ -7438,9 +8466,9 @@ not a field the server has to recognise, so nothing 400s over it.
 
 ### Parameters
 
-- `type` **[string][1923]?**&#x20;
+- `type` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## ai/recommended
 
@@ -7456,19 +8484,19 @@ Design: `.llm/ai_setup_design.md`, "Step 3: models".
 
 ## RecommendedModel
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `model` **[string][1923]** The model's id on the connection
-- `free` **[boolean][1926]?** The one for an account that has never bought credits
+- `model` **[string][2047]** The model's id on the connection
+- `free` **[boolean][2050]?** The one for an account that has never bought credits
 
 ## RECOMMENDED
 
 Recommended, by connection kind: OpenRouter's, and the same families on
 NanoGPT, which routes them its own way.
 
-Type: Readonly\<Record<[string][1923], ReadonlyArray<[RecommendedModel][825]>>>
+Type: Readonly\<Record<[string][2047], ReadonlyArray<[RecommendedModel][976]>>>
 
 ## recommendedFor
 
@@ -7476,9 +8504,9 @@ The recommended models of a connection kind.
 
 ### Parameters
 
-- `kindId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `kindId` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **ReadonlyArray<[RecommendedModel][825]>**&#x20;
+Returns **ReadonlyArray<[RecommendedModel][976]>**&#x20;
 
 ## recommendedRouting
 
@@ -7486,8 +8514,8 @@ The routing a recommended model comes with, or undefined for any other.
 
 ### Parameters
 
-- `kindId` **([string][1923] | null | [undefined][1933])**&#x20;
-- `model` **[string][1923]**&#x20;
+- `kindId` **([string][2047] | null | [undefined][2057])**&#x20;
+- `model` **[string][2047]**&#x20;
 
 ## ai/rounds
 
@@ -7521,18 +8549,18 @@ holds, ran every search. Each such call is answered with an error of its own.
 
 ## ROUND_LIMIT
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## ROUND_LIMIT
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## ROUND_LIMIT
 
 The most calls one round runs. More than a model reading a handful of papers
 at once needs, and far fewer than a response that has come apart asks for.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## asked
 
@@ -7541,9 +8569,9 @@ spaced.
 
 ### Parameters
 
-- `call` **[ToolCall][1682]**&#x20;
+- `call` **[ToolCall][1935]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## trimRound
 
@@ -7552,18 +8580,18 @@ leaves out in all.
 
 ### Parameters
 
-- `calls` **[Array][1927]<[ToolCall][1682]>** What the model asked for, in order
-- `options` **[Object][1924]?** (optional, default `{}`)
-  - `options.limit` **[number][1925]?** (optional, default `ROUND_LIMIT`)
+- `calls` **[Array][2051]<[ToolCall][1935]>** What the model asked for, in order
+- `options` **[Object][2048]?** (optional, default `{}`)
+  - `options.limit` **[number][2049]?** (optional, default `ROUND_LIMIT`)
   - `options.draws` (optional, default `()=>false`)
 
 ## run
 
-Type: [Array][1927]<[ToolCall][1682]>
+Type: [Array][2051]<[ToolCall][1935]>
 
 ## over
 
-Type: [Array][1927]<[ToolCall][1682]>
+Type: [Array][2051]<[ToolCall][1935]>
 
 ## refusedAnswer
 
@@ -7571,11 +8599,11 @@ The answer to the first call a round left out, which speaks for all of them.
 
 ### Parameters
 
-- `call` **[ToolCall][1682]**&#x20;
-- `left` **[number][1925]** How many calls the round left out, this one included
-- `limit` **[number][1925]?** (optional, default `ROUND_LIMIT`)
+- `call` **[ToolCall][1935]**&#x20;
+- `left` **[number][2049]** How many calls the round left out, this one included
+- `limit` **[number][2049]?** (optional, default `ROUND_LIMIT`)
 
-Returns **{role: `"tool"`, tool_call_id: [string][1923], content: [string][1923]}**&#x20;
+Returns **{role: `"tool"`, tool_call_id: [string][2047], content: [string][2047]}**&#x20;
 
 ## splitOffered
 
@@ -7584,18 +8612,18 @@ rest, which are answered without running.
 
 ### Parameters
 
-- `calls` **[Array][1927]<[ToolCall][1682]>**&#x20;
-- `tools` **[Array][1927]<[ToolDefinition][1680]>** What the request that asked for them offered
+- `calls` **[Array][2051]<[ToolCall][1935]>**&#x20;
+- `tools` **[Array][2051]<[ToolDefinition][1933]>** What the request that asked for them offered
 
-Returns **{offered: [Array][1927]<[ToolCall][1682]>, unoffered: [Array][1927]<[ToolCall][1682]>}**&#x20;
+Returns **{offered: [Array][2051]<[ToolCall][1935]>, unoffered: [Array][2051]<[ToolCall][1935]>}**&#x20;
 
 ## offered
 
-Type: [Array][1927]<[ToolCall][1682]>
+Type: [Array][2051]<[ToolCall][1935]>
 
 ## unoffered
 
-Type: [Array][1927]<[ToolCall][1682]>
+Type: [Array][2051]<[ToolCall][1935]>
 
 ## unofferedAnswer
 
@@ -7603,14 +8631,14 @@ The answer to a call to a tool the request did not offer.
 
 ### Parameters
 
-- `call` **[ToolCall][1682]**&#x20;
+- `call` **[ToolCall][1935]**&#x20;
 
-Returns **{role: `"tool"`, tool_call_id: [string][1923], content: [string][1923]}**&#x20;
+Returns **{role: `"tool"`, tool_call_id: [string][2047], content: [string][2047]}**&#x20;
 
 ## ai/routing
 
-- **See**: [https://openrouter.ai/docs/guides/routing/provider-selection][1938]
-- **See**: [https://docs.nano-gpt.com/api-reference/miscellaneous/provider-selection][1939]
+- **See**: [https://openrouter.ai/docs/guides/routing/provider-selection][2062]
+- **See**: [https://docs.nano-gpt.com/api-reference/miscellaneous/provider-selection][2063]
 
 OpenRouter provider routing — which upstream provider is allowed
 to serve a request, and which ones are disqualified — and NanoGPT's one
@@ -7636,15 +8664,15 @@ subscription, so they go only where the writer chose some.
 
 ## OpenRouterRouting
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `ignore` **[Array][1927]<[string][1923]>** Provider slugs never routed to.
+- `ignore` **[Array][2051]<[string][2047]>** Provider slugs never routed to.
 - `dataCollection` **(`"allow"` | `"deny"`)** Whether providers that may store prompts are eligible.
-- `zdr` **[boolean][1926]** Restrict routing to zero-data-retention endpoints.
-- `quantizations` **[Array][1927]<[string][1923]>** Quantization levels eligible to serve. Empty = any.
-- `allowFallbacks` **[boolean][1926]** Whether OpenRouter may fall back past the allowed set.
+- `zdr` **[boolean][2050]** Restrict routing to zero-data-retention endpoints.
+- `quantizations` **[Array][2051]<[string][2047]>** Quantization levels eligible to serve. Empty = any.
+- `allowFallbacks` **[boolean][2050]** Whether OpenRouter may fall back past the allowed set.
 
 ## ModelUpstreams
 
@@ -7652,13 +8680,13 @@ What a preset says of the upstreams for its model, on top of the
 connection's policy. A preset is one, and so is a workflow on a model of its
 own. Either list may come from a backup, so junk in them is dropped.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `allowedProviders` **[Array][1927]<[string][1923]>?** The model's preferred providers, tried first and in this order; empty or absent prefers none
-- `fallbacks` **[boolean][1926]?** Whether any other provider that passes the connection's floor may serve once the preferred ones can't. Absent, as on a list from before it was asked, the preferred are the only ones
-- `ignoredProviders` **[Array][1927]<[string][1923]>?** Never routed to for the model, besides the connection's `ignore`
+- `allowedProviders` **[Array][2051]<[string][2047]>?** The model's preferred providers, tried first and in this order; empty or absent prefers none
+- `fallbacks` **[boolean][2050]?** Whether any other provider that passes the connection's floor may serve once the preferred ones can't. Absent, as on a list from before it was asked, the preferred are the only ones
+- `ignoredProviders` **[Array][2051]<[string][2047]>?** Never routed to for the model, besides the connection's `ignore`
 
 ## ROUTING_DEFAULTS
 
@@ -7682,14 +8710,14 @@ tool call, hundreds of times over (harness/findings.md). A writer can take it
 off the list like any other. The fallback switch stays neutral: permissive
 means "don't constrain", and is left out of the request.
 
-Type: [OpenRouterRouting][851]
+Type: [OpenRouterRouting][1002]
 
 ## QUANTIZATIONS
 
 Quantization levels OpenRouter can filter on, ordered from most to least
 lossy so the list reads as a precision ladder.
 
-Type: [Array][1927]<{value: [string][1923], label: [string][1923]}>
+Type: [Array][2051]<{value: [string][2047], label: [string][2047]}>
 
 ## toSlugList
 
@@ -7701,7 +8729,7 @@ malformed allowed list would silently narrow routing to nothing.
 
 - `value` **unknown**&#x20;
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## resolveRouting
 
@@ -7717,9 +8745,9 @@ whole policy on every change, so a writer who turned the floor off has
 
 ### Parameters
 
-- `routing` **Partial<[OpenRouterRouting][851]>?**&#x20;
+- `routing` **Partial<[OpenRouterRouting][1002]>?**&#x20;
 
-Returns **[OpenRouterRouting][851]**&#x20;
+Returns **[OpenRouterRouting][1002]**&#x20;
 
 ## isRoutingOverridden
 
@@ -7728,10 +8756,10 @@ affordance in the settings UI.
 
 ### Parameters
 
-- `routing` **(Partial<[OpenRouterRouting][851]> | [undefined][1933])**&#x20;
+- `routing` **(Partial<[OpenRouterRouting][1002]> | [undefined][2057])**&#x20;
 - `key` &#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## CLOSED_VENDORS
 
@@ -7743,9 +8771,9 @@ Whether a model id names closed weights, which no quantization applies to.
 
 ### Parameters
 
-- `model` **[string][1923]?**&#x20;
+- `model` **[string][2047]?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## routingFilterOf
 
@@ -7799,14 +8827,14 @@ all; so for those the floor is left out, and the rest of the policy holds.
 ### Parameters
 
 - `provider` &#x20;
-- `model` **[string][1923]?** The model asked for, to tell closed weights from open
-- `upstreams` **[ModelUpstreams][853]?** The preset's allowed and ignored providers
+- `model` **[string][2047]?** The model asked for, to tell closed weights from open
+- `upstreams` **[ModelUpstreams][1004]?** The preset's allowed and ignored providers
 
-Returns **([Object][1924] | [undefined][1933])** The `provider` field, or undefined to omit it
+Returns **([Object][2048] | [undefined][2057])** The `provider` field, or undefined to omit it
 
 ## field
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 ## ai/skills/bundle
 
@@ -7842,25 +8870,25 @@ The largest file that comes along: instructions, not a library.
 
 A file in what was handed over, by where it was.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `path` **[string][1923]** Folders separated by `/`
-- `bytes` **[Uint8Array][1940]**&#x20;
+- `path` **[string][2047]** Folders separated by `/`
+- `bytes` **[Uint8Array][2064]**&#x20;
 
 ## FoundSkill
 
 A skill found in what was handed over.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `path` **[string][1923]** Where its SKILL.md, or its one file, was
-- `text` **[string][1923]** The SKILL.md
-- `files` **[Array][1927]\<SkillFile>** The text in its folder, by where it sits in it
-- `dropped` **[Array][1927]<[string][1923]>** What in its folder was left behind, and why
+- `path` **[string][2047]** Where its SKILL.md, or its one file, was
+- `text` **[string][2047]** The SKILL.md
+- `files` **[Array][2051]\<SkillFile>** The text in its folder, by where it sits in it
+- `dropped` **[Array][2051]<[string][2047]>** What in its folder was left behind, and why
 
 ## isNoise
 
@@ -7869,21 +8897,21 @@ version-control folder, the macOS resource forks a zip made there carries.
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## folderOf
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
 ## nameOf
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
 ## nameOf
 
@@ -7892,15 +8920,15 @@ make it two, and not a name that means a folder already.
 
 ### Parameters
 
-- `title` **[string][1923]**&#x20;
+- `title` **[string][2047]**&#x20;
 
 ## textOf
 
 ### Parameters
 
-- `bytes` **[Uint8Array][1940]**&#x20;
+- `bytes` **[Uint8Array][2064]**&#x20;
 
-Returns **([string][1923] | null)** The text, or null when it is not UTF-8
+Returns **([string][2047] | null)** The text, or null when it is not UTF-8
 
 ## entriesFromZip
 
@@ -7908,9 +8936,9 @@ The files in a `.zip`.
 
 ### Parameters
 
-- `bytes` **[Uint8Array][1940]**&#x20;
+- `bytes` **[Uint8Array][2064]**&#x20;
 
-Returns **[Array][1927]<[BundleEntry][875]>**&#x20;
+Returns **[Array][2051]<[BundleEntry][1026]>**&#x20;
 
 ## entriesFromFiles
 
@@ -7921,15 +8949,15 @@ contents are read in place of them.
 
 - `chosen` **Iterable\<File>**&#x20;
 
-Returns **[Promise][1931]<[Array][1927]<[BundleEntry][875]>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<[BundleEntry][1026]>>**&#x20;
 
 ## entries
 
-Type: [Array][1927]<[BundleEntry][875]>
+Type: [Array][2051]<[BundleEntry][1026]>
 
 ## entries
 
-Type: [Array][1927]<{document: [Document][1928], depth: [number][1925]}>
+Type: [Array][2051]<{document: [Document][2052], depth: [number][2049]}>
 
 ## webkitRelativePath
 
@@ -7944,10 +8972,10 @@ put one in.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## findSkills
 
@@ -7960,19 +8988,19 @@ skill's folder is not part of one, and is named in `stray`.
 
 ### Parameters
 
-- `entries` **[Array][1927]<[BundleEntry][875]>**&#x20;
+- `entries` **[Array][2051]<[BundleEntry][1026]>**&#x20;
 
-Returns **{skills: [Array][1927]<[FoundSkill][877]>, stray: [Array][1927]<[string][1923]>}**&#x20;
+Returns **{skills: [Array][2051]<[FoundSkill][1028]>, stray: [Array][2051]<[string][2047]>}**&#x20;
 
 ## ownerOf
 
 ### Parameters
 
-- `path` **[string][1923]** The skill folder a file is in, deepest first, or null
+- `path` **[string][2047]** The skill folder a file is in, deepest first, or null
 
 ## stray
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## zipSkills
 
@@ -7983,15 +9011,15 @@ files that came with it.
 
 - `skills` &#x20;
 
-Returns **[Uint8Array][1940]**&#x20;
+Returns **[Uint8Array][2064]**&#x20;
 
 ## zipSkills
 
-Type: [Uint8Array][1940]<[ArrayBuffer][1941]>
+Type: [Uint8Array][2064]<[ArrayBuffer][2065]>
 
 ## contents
 
-Type: Record<[string][1923], [Uint8Array][1940]>
+Type: Record<[string][2047], [Uint8Array][2064]>
 
 ## zipBlob
 
@@ -8001,7 +9029,7 @@ Skills as a `.zip` to hand the browser to save. See `zipSkills`.
 
 - `skills` &#x20;
 
-Returns **[Blob][1942]**&#x20;
+Returns **[Blob][2066]**&#x20;
 
 ## ai/skills/compact
 
@@ -8015,7 +9043,8 @@ request is sampled, and what the writer asked this one to favour.
 What it is lives in its SKILL.md, beside this. Its prompt is the one most
 worth rewording by profile: what an editorial chat needs kept (what was
 decided, what is left to do) throws away exactly what a played-out scene is
-made of, which is why the Roleplay profile carries a wording of its own.
+made of, which is why the Roleplay profiles carry a wording of their own, in
+`overrides/<profile id>/SKILL.md` (see ../overrides.js).
 
 ## COMPACT
 
@@ -8047,10 +9076,10 @@ under it.
 
 ### Parameters
 
-- `instructions` **[string][1923]?** What the writer asked this one to favour
-- `base` **[string][1923]?** The wording; the skill's own when not given
+- `instructions` **[string][2047]?** What the writer asked this one to favour
+- `base` **[string][2047]?** The wording; the skill's own when not given
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## IN_PLACE_OF_A_TURN
 
@@ -8061,7 +9090,7 @@ says to stay in it, so this says the one thing the wording does not: that
 what is wanted is not the next turn. In brackets, as the app's other words
 to a model in the writer's place are.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## askCompact
 
@@ -8081,12 +9110,12 @@ leaves them out.
 
 ### Parameters
 
-- `instructions` **[string][1923]** What the writer asked this one to favour, if anything
-- `context` **[ToolContext][1686]?** (optional, default `{}`)
-- `$2` **[Object][1924]** (optional, default `{}`)
+- `instructions` **[string][2047]** What the writer asked this one to favour, if anything
+- `context` **[ToolContext][1939]?** (optional, default `{}`)
+- `$2` **[Object][2048]** (optional, default `{}`)
   - `$2.past` &#x20;
 
-Returns **[Promise][1931]<({answer: [string][1923]} | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<({answer: [string][2047]} | {error: [string][2047]})>**&#x20;
 
 ## unwrapSummary
 
@@ -8100,9 +9129,9 @@ summary wrapped twice.
 
 ### Parameters
 
-- `summary` **[string][1923]**&#x20;
+- `summary` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ai/skills/consultations
 
@@ -8134,33 +9163,33 @@ The fields a skill's answer is found under, by skill.
 
 One consultation, ready to show.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]** The call's id, for a key
-- `label` **[string][1923]** The skill, as the writer calls it
-- `asked` **[string][1923]** What it was asked, or nothing for one that reads
+- `id` **[string][2047]** The call's id, for a key
+- `label` **[string][2047]** The skill, as the writer calls it
+- `asked` **[string][2047]** What it was asked, or nothing for one that reads
   the turn it is in
-- `answer` **[string][1923]** What it answered, as prose
-- `error` **[string][1923]** Why there is no answer, when there is none
-- `thinking` **[string][1923]** What it thought on the way
-- `pending` **[boolean][1926]** It has not answered yet
-- `reply` **[boolean][1926]** Its answer is the turn's reply, shown below as the reply
-- `calls` **[Array][1927]<[CallView][927]>** The tools it called, in order
+- `answer` **[string][2047]** What it answered, as prose
+- `error` **[string][2047]** Why there is no answer, when there is none
+- `thinking` **[string][2047]** What it thought on the way
+- `pending` **[boolean][2050]** It has not answered yet
+- `reply` **[boolean][2050]** Its answer is the turn's reply, shown below as the reply
+- `calls` **[Array][2051]<[CallView][1078]>** The tools it called, in order
 
 ## CallView
 
 One tool a skill called.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]**&#x20;
-- `args` **[string][1923]** What it was asked, compactly
-- `result` **[string][1923]** What it answered, prettified and cut short
-- `skill` **([ConsultationView][925] | null)** When the tool was itself a skill:
+- `name` **[string][2047]**&#x20;
+- `args` **[string][2047]** What it was asked, compactly
+- `result` **[string][2047]** What it answered, prettified and cut short
+- `skill` **([ConsultationView][1076] | null)** When the tool was itself a skill:
   that one's block, to show inside this one
 
 ## SET_ASIDE
@@ -8180,16 +9209,16 @@ it gets.
 
 ### Parameters
 
-- `name` **[string][1923]**&#x20;
-- `result` **(ApiMessage | [undefined][1933])?**&#x20;
+- `name` **[string][2047]**&#x20;
+- `result` **(ApiMessage | [undefined][2057])?**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## parsed
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
 Returns **any**&#x20;
 
@@ -8197,7 +9226,7 @@ Returns **any**&#x20;
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
 Returns **any**&#x20;
 
@@ -8208,9 +9237,9 @@ one that takes one, since its name says nothing the block does not.
 
 ### Parameters
 
-- `args` **[string][1923]** As the model wrote them
+- `args` **[string][2047]** As the model wrote them
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## consultationView
 
@@ -8218,14 +9247,14 @@ A skill's call as a block, from the call and what came back.
 
 ### Parameters
 
-- `$0` **[Object][1924]**&#x20;
+- `$0` **[Object][2048]**&#x20;
   - `$0.id` (optional, default `''`)
   - `$0.name` &#x20;
   - `$0.arguments` &#x20;
   - `$0.result` &#x20;
   - `$0.consultation` &#x20;
 
-Returns **[ConsultationView][925]**&#x20;
+Returns **[ConsultationView][1076]**&#x20;
 
 ## consultationsIn
 
@@ -8234,22 +9263,22 @@ trajectory has, answered, and then the ones still running.
 
 ### Parameters
 
-- `trajectory` **([Array][1927]\<ApiMessage> | [undefined][1933])** The turn's record of its calls
+- `trajectory` **([Array][2051]\<ApiMessage> | [undefined][2057])** The turn's record of its calls
 - `pending` &#x20;
 
-Returns **[Array][1927]<[ConsultationView][925]>**&#x20;
+Returns **[Array][2051]<[ConsultationView][1076]>**&#x20;
 
 ## results
 
-Type: [Map][1930]<[string][1923], ApiMessage>
+Type: [Map][2054]<[string][2047], ApiMessage>
 
 ## results
 
-Type: [Map][1930]<[string][1923], ApiMessage>
+Type: [Map][2054]<[string][2047], ApiMessage>
 
 ## results
 
-Type: [Array][1927]<[Hit][1398]>
+Type: [Array][2051]<[Hit][1661]>
 
 ## fromDirectorNote
 
@@ -8260,7 +9289,7 @@ ahead of the assistant rather than leaving the call to the model.
 
 - `note` **DirectorNote**&#x20;
 
-Returns **[ConsultationView][925]**&#x20;
+Returns **[ConsultationView][1076]**&#x20;
 
 ## ai/skills/director
 
@@ -8330,7 +9359,7 @@ table, not that the Director should go back to guessing.
 Names, not definitions, so this module imports nothing from ../tools — which
 imports this one. The caller resolves them.
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## DIRECTOR_SETTINGS
 
@@ -8363,10 +9392,10 @@ What the model calls it by: its SKILL.md's description, and no parameters.
 
 ### Parameters
 
-- `_args` **[Object][1924]** The Director takes no arguments; it reads the turn it is in
-- `context` **[ToolContext][1686]?** (optional, default `{}`)
+- `_args` **[Object][2048]** The Director takes no arguments; it reads the turn it is in
+- `context` **[ToolContext][1939]?** (optional, default `{}`)
 
-Returns **[Promise][1931]<({direction: [string][1923]} | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<({direction: [string][2047]} | {error: [string][2047]})>**&#x20;
 
 ## buildDirectionBlock
 
@@ -8388,9 +9417,9 @@ kept for the reader — a Game Master handed the working narrates the working.
 
 ### Parameters
 
-- `direction` **[string][1923]** What the Director said
+- `direction` **[string][2047]** What the Director said
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ai/skills/form
 
@@ -8416,15 +9445,15 @@ afresh, and a comment in it goes.
 
 What the settings edit of a skill.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]** As the writer wrote it: a title, or the name
+- `name` **[string][2047]** As the writer wrote it: a title, or the name
   itself
-- `description` **[string][1923]** What it does and when to use it, which
+- `description` **[string][2047]** What it does and when to use it, which
   the model reads
-- `body` **[string][1923]** Its instructions
+- `body` **[string][2047]** Its instructions
 
 ## FRONT_BLOCK
 
@@ -8438,17 +9467,17 @@ A field as the form shows it: text, or what YAML read a bare word as.
 
 - `value` **unknown**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## shown
 
-Type: ([string][1923] | null)
+Type: ([string][2047] | null)
 
 ## TITLE
 
 Where a file keeps what the writer called its skill.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## titleIn
 
@@ -8456,13 +9485,13 @@ What a file's frontmatter says the writer called its skill, when it does.
 
 ### Parameters
 
-- `front` **Record<[string][1923], unknown>**&#x20;
+- `front` **Record<[string][2047], unknown>**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## meta
 
-Type: Record<[string][1923], unknown>
+Type: Record<[string][2047], unknown>
 
 ## formFromText
 
@@ -8471,9 +9500,9 @@ has none, and says why: it is put right in the file.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
 
-Returns **({form: [SkillForm][959]} | {error: [string][1923]})**&#x20;
+Returns **({form: [SkillForm][1110]} | {error: [string][2047]})**&#x20;
 
 ## nameFromTitle
 
@@ -8483,9 +9512,9 @@ written that way already is itself.
 
 ### Parameters
 
-- `written` **[string][1923]**&#x20;
+- `written` **[string][2047]**&#x20;
 
-Returns **[string][1923]** Nothing when there is no name in it
+Returns **[string][2047]** Nothing when there is no name in it
 
 ## withTitle
 
@@ -8494,14 +9523,14 @@ What was written is kept only where the name does not already say it.
 
 ### Parameters
 
-- `front` **Record<[string][1923], unknown>**&#x20;
-- `title` **[string][1923]** Nothing, for a name that says it all
+- `front` **Record<[string][2047], unknown>**&#x20;
+- `title` **[string][2047]** Nothing, for a name that says it all
 
-Returns **Record<[string][1923], unknown>**&#x20;
+Returns **Record<[string][2047], unknown>**&#x20;
 
 ##
 
-Type: Record<[string][1923], unknown>
+Type: Record<[string][2047], unknown>
 
 ## textFromForm
 
@@ -8509,10 +9538,10 @@ The SKILL.md with the three fields as given, and the rest of it as it was.
 
 ### Parameters
 
-- `form` **[SkillForm][959]**&#x20;
-- `text` **[string][1923]?** The file as it stands; none for a new skill (optional, default `''`)
+- `form` **[SkillForm][1110]**&#x20;
+- `text` **[string][2047]?** The file as it stands; none for a new skill (optional, default `''`)
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## withName
 
@@ -8523,10 +9552,10 @@ read is left as it is.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `name` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
+- `name` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ai/skills/format
 
@@ -8572,36 +9601,36 @@ Type: (`"result"` | `"reply"` | `"summary"` | `"edit"`)
 
 A skill, as read from its file.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]** What the writer types after the slash, and the
+- `name` **[string][2047]** What the writer types after the slash, and the
   model's name for the tool
-- `title` **[string][1923]** What the writer called it, where that is more
+- `title` **[string][2047]** What the writer called it, where that is more
   than its name can hold: "Short Story Editor" for `short-story-editor`.
   Nothing when the name is all there is.
-- `description` **[string][1923]** What it does and when to use it. The model
+- `description` **[string][2047]** What it does and when to use it. The model
   reads this to decide whether to call it.
-- `summary` **[string][1923]** What it does, in a line, for the writer: the
+- `summary` **[string][2047]** What it does, in a line, for the writer: the
   command menu and the chat's settings. The description when the file gives
   no line of its own.
-- `model` **[boolean][1926]** Whether the model may call it
-- `user` **[boolean][1926]** Whether the writer may
-- `fork` **[boolean][1926]** Whether it runs on its own, as an inference of its
+- `model` **[boolean][2050]** Whether the model may call it
+- `user` **[boolean][2050]** Whether the writer may
+- `fork` **[boolean][2050]** Whether it runs on its own, as an inference of its
   own under its own prompt, rather than joining its caller's conversation
-- `output` **[SkillOutput][984]** Where its answer goes, when it runs on its own
-- `argument` **([string][1923] | null)** The name of its one argument, when it names
+- `output` **[SkillOutput][1135]** Where its answer goes, when it runs on its own
+- `argument` **([string][2047] | null)** The name of its one argument, when it names
   one. A named argument is required.
-- `argumentHint` **[string][1923]** What the writer is shown after the name
-- `argumentDescription` **[string][1923]** What the model is told about the argument
-- `tools` **[Array][1927]<[string][1923]>** The tools it is given, when it runs on its own
+- `argumentHint` **[string][2047]** What the writer is shown after the name
+- `argumentDescription` **[string][2047]** What the model is told about the argument
+- `tools` **[Array][2051]<[string][2047]>** The tools it is given, when it runs on its own
 - `speakers` **(TranscriptRoles | null)** What the conversation it reads
   calls its two voices, when it says; the transcript's own names otherwise
-- `body` **[string][1923]** Its instructions: the prompt it runs under, or the
+- `body` **[string][2047]** Its instructions: the prompt it runs under, or the
   text an inline skill brings to its caller
-- `license` **[string][1923]?**&#x20;
-- `compatibility` **[string][1923]?**&#x20;
+- `license` **[string][2047]?**&#x20;
+- `compatibility` **[string][2047]?**&#x20;
 
 ## NAME
 
@@ -8613,13 +9642,13 @@ would take more; this is the part both agree on.
 
 The longest name and description the standard allows.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## MAX_NAME
 
 The longest a function name may be.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## ARGUMENT
 
@@ -8643,7 +9672,7 @@ A space- or comma-separated string, or a list, as a list.
 
 - `value` **unknown**&#x20;
 
-Returns **([Array][1927]<[string][1923]> | null)** Null when it is neither
+Returns **([Array][2051]<[string][2047]> | null)** Null when it is neither
 
 ## yamlProblem
 
@@ -8654,7 +9683,7 @@ with the lines around the fault drawn out under it.
 
 - `error` **any**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## splitSkill
 
@@ -8664,13 +9693,13 @@ into, and the body. Nothing about what the fields mean — that is
 
 ### Parameters
 
-- `text` **[string][1923]** The whole file
+- `text` **[string][2047]** The whole file
 
-Returns **({front: Record<[string][1923], unknown>, body: [string][1923]} | {error: [string][1923]})**&#x20;
+Returns **({front: Record<[string][2047], unknown>, body: [string][2047]} | {error: [string][2047]})**&#x20;
 
 ##
 
-Type: Record<[string][1923], unknown>
+Type: Record<[string][2047], unknown>
 
 ## joinSkill
 
@@ -8679,22 +9708,22 @@ dashes, and the body under them.
 
 ### Parameters
 
-- `front` **Record<[string][1923], unknown>**&#x20;
-- `body` **[string][1923]**&#x20;
+- `front` **Record<[string][2047], unknown>**&#x20;
+- `body` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## NEEDS_DESCRIPTION
 
 What a skill with no description is told.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## NEEDS_INSTRUCTIONS
 
 What a skill with no instructions is told.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## nameError
 
@@ -8702,9 +9731,9 @@ What is wrong with a skill's name as a name, whatever else has it.
 
 ### Parameters
 
-- `name` **[string][1923]** Trimmed
+- `name` **[string][2047]** Trimmed
 
-Returns **[string][1923]** Nothing for a good one
+Returns **[string][2047]** Nothing for a good one
 
 ## parseSkill
 
@@ -8722,13 +9751,13 @@ only a skill that ships with the app is held to.
 
 ### Parameters
 
-- `text` **[string][1923]** The whole file
+- `text` **[string][2047]** The whole file
 
-Returns **({skill: [SkillDefinition][985], ignored: [Array][1927]<[string][1923]>, unusable: [Array][1927]<[string][1923]>} | {errors: [Array][1927]<[string][1923]>})**&#x20;
+Returns **({skill: [SkillDefinition][1136], ignored: [Array][2051]<[string][2047]>, unusable: [Array][2051]<[string][2047]>} | {errors: [Array][2051]<[string][2047]>})**&#x20;
 
 ## errors
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## passed
 
@@ -8736,27 +9765,27 @@ What was passed over, by its field, and why. @type {Map\<string, string>}
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ##
 
-Type: [boolean][1926]
+Type: [boolean][2050]
 
 ## readable
 
-Type: Record<[string][1923], unknown>
+Type: Record<[string][2047], unknown>
 
 ## readable
 
@@ -8771,23 +9800,23 @@ the body of a long file is read rarely.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 - `names` &#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **[Document][1928]**&#x20;
-
-##
-
-Type: [string][1923]
+Returns **[Document][2052]**&#x20;
 
 ##
 
-Type: [SkillOutput][984]
+Type: [string][2047]
+
+##
+
+Type: [SkillOutput][1135]
 
 ## outputKnown
 
-Type: [SkillOutput][984]
+Type: [SkillOutput][1135]
 
 ## readBuiltInSkill
 
@@ -8799,15 +9828,13 @@ that ships it fails to load where a test will see it.
 
 ### Parameters
 
-- `text` **[string][1923]** The SKILL.md
+- `text` **[string][2047]** The SKILL.md
 
-Returns **[SkillDefinition][985]**&#x20;
+Returns **[SkillDefinition][1136]**&#x20;
 
 ## HANDS_OVER_REPLY
 
 What the model is told about a skill whose answer is the reply.
-
-Type: [string][1923]
 
 ## toolDefinitionFor
 
@@ -8824,9 +9851,9 @@ its answer here.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
+- `skill` **[SkillDefinition][1136]**&#x20;
 
-Returns **[ToolDefinition][1680]**&#x20;
+Returns **[ToolDefinition][1933]**&#x20;
 
 ##
 
@@ -8910,14 +9937,14 @@ reason a profile made today is not stranded on today's wording. See
 
 ## SKILL_MAX_ROUNDS
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SKILL_MAX_ROUNDS
 
 A skill the app can run: what its file says, and the code for what a file
 cannot.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SKILL_MAX_ROUNDS
 
@@ -8928,7 +9955,7 @@ is the budget for its whole conversation with itself: enough to ask, look,
 and answer, and not enough to run a scene. A skill that spends it without
 answering is treated as having said nothing.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SKILL_MAX_DEPTH
 
@@ -8945,7 +9972,7 @@ own depth is a model choosing how long the writer waits.
 The limit lives at the point tools are resolved (see getToolDefinitionsFor),
 so it holds whatever a skill's list asks for.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## BUILT_IN_SKILLS
 
@@ -8959,7 +9986,7 @@ executeDirector }` back at the head of this list brings it back. The
 writer's own `/director`, which asks no model, is a command of its own and
 stays.
 
-Type: [Array][1927]\<Skill>
+Type: [Array][2051]\<Skill>
 
 ## library
 
@@ -8971,14 +9998,14 @@ Set by the store that keeps the library (`setLibrarySkills`) rather than
 read from it, so nothing here knows there is a database, and a test can
 hand it a library of its own.
 
-Type: [Array][1927]\<Skill>
+Type: [Array][2051]\<Skill>
 
 ## trials
 
 The skills the harness is tuning, which it sets beside the built-ins while
 it runs (`setTrialSkills`). The app sets none.
 
-Type: [Array][1927]\<Skill>
+Type: [Array][2051]\<Skill>
 
 ## fromLibrary
 
@@ -9004,7 +10031,7 @@ Type: Skill
 
 ## made
 
-Type: [Array][1927]\<Skill>
+Type: [Array][2051]\<Skill>
 
 ## made
 
@@ -9028,14 +10055,14 @@ as a change to the library does. Only the harness calls this; see
 
 ### Parameters
 
-- `skills` **[Array][1927]\<Skill>**&#x20;
+- `skills` **[Array][2051]\<Skill>**&#x20;
 
 ## builtInSkills
 
 The skills that come with the code rather than from the library: the
 built-ins, and the harness's while it runs.
 
-Returns **[Array][1927]\<Skill>**&#x20;
+Returns **[Array][2051]\<Skill>**&#x20;
 
 ## onSkillsChanged
 
@@ -9049,19 +10076,19 @@ Be told whenever the library changes.
 
 Every skill there is: the built-ins, then the writer's own.
 
-Returns **[Array][1927]\<Skill>**&#x20;
+Returns **[Array][2051]\<Skill>**&#x20;
 
 ## librarySkills
 
 The writer's own skills, as the registry has them now.
 
-Returns **[Array][1927]\<Skill>**&#x20;
+Returns **[Array][2051]\<Skill>**&#x20;
 
 ## getSkill
 
 ### Parameters
 
-- `name` **[string][1923]**&#x20;
+- `name` **[string][2047]**&#x20;
 
 Returns **(Skill | null)**&#x20;
 
@@ -9074,7 +10101,7 @@ word. `house-style` is House style.
 
 - `skill` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## skillPrompt
 
@@ -9086,10 +10113,10 @@ wording of nothing but space is no wording at all.
 
 ### Parameters
 
-- `name` **[string][1923]** The skill's
+- `name` **[string][2047]** The skill's
 - `settings` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ownPrompt
 
@@ -9098,9 +10125,9 @@ instructions.
 
 ### Parameters
 
-- `name` **[string][1923]** The skill's
+- `name` **[string][2047]** The skill's
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## ai/skills/loads
 
@@ -9121,7 +10148,7 @@ Three things read this:
   that fell out of the window would stop being followed — and carries the
   loads a summary stood in for to just under it (ai/context/build.js);
 - `use_skill`, which says a skill is already loaded rather than sending its
-  text again (ai/tools/useSkill.js);
+  text again (ai/tools/skills/use_skill.js);
 - the chat's settings, which list what is loaded and let the writer drop it.
 
 Dropping a skill means it is not kept past a summary, and nothing else. Its
@@ -9138,13 +10165,13 @@ in them.
 
 ## USE_SKILL
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## USE_SKILL
 
 The tool the model loads a skill with.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## USE_SKILL
 
@@ -9152,17 +10179,17 @@ Type: [string][1923]
 
 One load of a skill, where it happened.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `name` **[string][1923]** The skill
-- `messageId` **[string][1923]** The message holding the record
+- `name` **[string][2047]** The skill
+- `messageId` **[string][2047]** The message holding the record
 - `by` **(`"model"` | `"writer"`)** Who loaded it
-- `dropped` **[boolean][1926]** The writer dropped it
-- `call` **[ToolCall][1682]?** The model's call, for a load it made
+- `dropped` **[boolean][2050]** The writer dropped it
+- `call` **[ToolCall][1935]?** The model's call, for a load it made
 - `result` **ApiMessage?** What the call returned
-- `index` **[number][1925]?** Which of the writer's segments, for a load they made
+- `index` **[number][2049]?** Which of the writer's segments, for a load they made
 - `command` **ChatCommand?** The command they typed
 
 ## skillCalls
@@ -9184,11 +10211,11 @@ not a load, and nor is one that failed or found the skill already loaded.
 
 - `message` **Message**&#x20;
 
-Returns **[Array][1927]<[Load][1061]>**&#x20;
+Returns **[Array][2051]<[Load][1212]>**&#x20;
 
 ## loads
 
-Type: [Array][1927]<[Load][1061]>
+Type: [Array][2051]<[Load][1212]>
 
 ##
 
@@ -9207,7 +10234,7 @@ the skill that writes the scene too.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order, before compaction
+- `messages` **[Array][2051]\<Message>** The chat, in order, before compaction
 
 ## loaded
 
@@ -9218,9 +10245,9 @@ dropped one is loaded until a summary stands in for where it was loaded.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order
+- `messages` **[Array][2051]\<Message>** The chat, in order
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## droppedSkills
 
@@ -9230,9 +10257,9 @@ kept.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order
+- `messages` **[Array][2051]\<Message>** The chat, in order
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## carriedLoads
 
@@ -9243,13 +10270,13 @@ where it is.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<Message>** The chat, in order, before compaction
+- `messages` **[Array][2051]\<Message>** The chat, in order, before compaction
 
-Returns **[Array][1927]<[Load][1061]>** In the order they were loaded
+Returns **[Array][2051]<[Load][1212]>** In the order they were loaded
 
 ## carried
 
-Type: [Map][1930]<[string][1923], [Load][1061]>
+Type: [Map][2054]<[string][2047], [Load][1212]>
 
 ## droppedFrom
 
@@ -9259,13 +10286,65 @@ kept past a summary. Null when the message has none to drop.
 ### Parameters
 
 - `message` **Message**&#x20;
-- `name` **[string][1923]** The skill
+- `name` **[string][2047]** The skill
 
-Returns **({metadata: Record<[string][1923], any>} | {segments: [Array][1927]\<MessageSegment>} | null)**&#x20;
+Returns **({metadata: Record<[string][2047], any>} | {segments: [Array][2051]\<MessageSegment>} | null)**&#x20;
 
 ##
 
 Type: const
+
+## ai/skills/overrides
+
+What a built-in profile words a built-in skill as, in place
+of the skill's own file: a SKILL.md of the profile's, kept beside the
+skill's under its profile's id,
+
+    ai/skills/compact/SKILL.md
+    ai/skills/compact/overrides/builtin_profile_roleplay/SKILL.md
+
+so that whoever opens a skill sees that a profile reads it otherwise, and
+what it reads. An override is a whole copy of the skill's file, to be read
+on its own; only its instructions differ, and a test holds the rest to the
+skill's.
+
+This is what a profile ships with. The writer's own wording of a skill for
+a profile, in Settings › Skills, is the writer's data and goes over it,
+and a reset goes back to it (`ProfileSettings.skills`, `skillPrompt` in
+./index.js). A profile made from a chat on one takes its wordings with it.
+
+## SkillOverride
+
+One override, read.
+
+Type: [Object][2048]
+
+### Properties
+
+- `skill` **[string][2047]** The skill it words otherwise
+- `profile` **[string][2047]** The built-in profile that reads it so
+- `front` **Record<[string][2047], unknown>** Its frontmatter, as the skill's own
+- `body` **[string][2047]** Its instructions
+
+## SKILL_OVERRIDES
+
+Every override that ships.
+
+Type: [Array][2051]<[SkillOverride][1234]>
+
+- Throws **[Error][2053]** For one that doesn't read, which is a bug in the app
+
+## shippedSkills
+
+What a built-in profile ships with of the skills: each skill it words
+otherwise, by the skill's name, as `ProfileSettings.skills` holds it.
+
+### Parameters
+
+- `profileId` **[string][2047]**&#x20;
+
+Returns **(Record<[string][2047], {prompt: [string][2047]}> | [undefined][2057])** Nothing for a profile
+that words none otherwise
 
 ## ai/skills/runner
 
@@ -9283,7 +10362,7 @@ to put it in (step 8 of `.llm/skills_design.md`). They are kept, and
 left guessing why a skill they saved does nothing.
 
 One that joins the conversation has no runner here: the model loads it with
-`use_skill` (../tools/useSkill.js), and the writer's command puts it in
+`use_skill` (../tools/skills/use_skill.js), and the writer's command puts it in
 their turn (`savedPrompt` in ../commands.js).
 
 ## fillArgument
@@ -9313,11 +10392,11 @@ typed, nothing is added.
 
 ### Parameters
 
-- `text` **[string][1923]** The instructions
-- `argument` **([string][1923] | null)** The name the skill gives its argument, if any
-- `input` **[string][1923]?** What was typed after the name
+- `text` **[string][2047]** The instructions
+- `argument` **([string][2047] | null)** The name the skill gives its argument, if any
+- `input` **[string][2047]?** What was typed after the name
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## offeredToModel
 
@@ -9327,9 +10406,9 @@ hands over to it, and ends with what it writes.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
+- `skill` **[SkillDefinition][1136]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## loadedByModel
 
@@ -9339,9 +10418,9 @@ conversation and that the model may call.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
+- `skill` **[SkillDefinition][1136]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## writerCalls
 
@@ -9355,7 +10434,7 @@ How the writer can call this skill yet, if they can.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
+- `skill` **[SkillDefinition][1136]**&#x20;
 
 Returns **(`"ask"` | `"prompt"` | null)**&#x20;
 
@@ -9366,9 +10445,9 @@ of it works now.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
+- `skill` **[SkillDefinition][1136]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## runOnItsOwn
 
@@ -9378,11 +10457,11 @@ conversation, with the tools and the speakers its file names.
 
 ### Parameters
 
-- `skill` **[SkillDefinition][985]**&#x20;
-- `input` **[string][1923]** Its argument, as typed or as the model gave it
-- `context` **[ToolContext][1686]?** (optional, default `{}`)
+- `skill` **[SkillDefinition][1136]**&#x20;
+- `input` **[string][2047]** Its argument, as typed or as the model gave it
+- `context` **[ToolContext][1939]?** (optional, default `{}`)
 
-Returns **[Promise][1931]<({answer: [string][1923]} | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<({answer: [string][2047]} | {error: [string][2047]})>**&#x20;
 
 ## ai/suggestions
 
@@ -9394,19 +10473,19 @@ Design: `.llm/ai_setup_design.md`, "Step 2: setup".
 
 ## SONNET
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## SONNET
 
 OpenRouter's alias for its newest Sonnet, which the Default preset runs on.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## NANOGPT_SONNET
 
 NanoGPT's.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## FREE_FIRST
 
@@ -9422,9 +10501,9 @@ The newest of these, by the numbers in their ids.
 
 ### Parameters
 
-- `models` **[Array][1927]<[AIModel][662]>**&#x20;
+- `models` **[Array][2051]<[AIModel][800]>**&#x20;
 
-Returns **([AIModel][662] | [undefined][1933])**&#x20;
+Returns **([AIModel][800] | [undefined][2057])**&#x20;
 
 ## suggestModel
 
@@ -9439,12 +10518,12 @@ The model to start a connection on, or null for one with none.
 
 ### Parameters
 
-- `kindId` **[string][1923]** The connection's kind (`ai/providers.js`)
-- `models` **[Array][1927]<[AIModel][662]>** What it serves
-- `$2` **[Object][1924]** (optional, default `{}`)
+- `kindId` **[string][2047]** The connection's kind (`ai/providers.js`)
+- `models` **[Array][2051]<[AIModel][800]>** What it serves
+- `$2` **[Object][2048]** (optional, default `{}`)
   - `$2.freeTier` (optional, default `false`)
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## ai/tools/choice
 
@@ -9478,16 +10557,16 @@ see `getEnabledToolDefinitions` in ./index.js.
 
 ## ToolChoice
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `disabledTools` **[Array][1927]<[string][1923]>?** Tools off, by name: the documents'
+- `disabledTools` **[Array][2051]<[string][2047]>?** Tools off, by name: the documents'
   of a row that is off, every one of them, and the skills that are off.
   Any other name is from before the rest were switched for the whole app,
   and says nothing
-- `disabledToolGroups` **[Array][1927]<[string][1923]>?** Groups off, by id
-- `onlyToolGroups` **[Array][1927]<[string][1923]>?** The groups that may be on at all,
+- `disabledToolGroups` **[Array][2051]<[string][2047]>?** Groups off, by id
+- `onlyToolGroups` **[Array][2051]<[string][2047]>?** The groups that may be on at all,
   for a choice that offers only some. Absent means every group.
 - `toolsOff` **`true`?** Every tool off, whatever each is switched to
 
@@ -9495,11 +10574,11 @@ Type: [Object][1924]
 
 ### Parameters
 
-- `list` **([Array][1927]<[string][1923]> | [undefined][1933])**&#x20;
-- `item` **[string][1923]**&#x20;
-- `present` **[boolean][1926]**&#x20;
+- `list` **([Array][2051]<[string][2047]> | [undefined][2057])**&#x20;
+- `item` **[string][2047]**&#x20;
+- `present` **[boolean][2050]**&#x20;
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## toolsSwitchedOff
 
@@ -9507,9 +10586,9 @@ Whether every tool is off, whatever each is switched to.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## groupOn
 
@@ -9518,22 +10597,22 @@ as a whole leave as it is.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
-- `group` **[string][1923]**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
+- `group` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## DOCUMENTS_GROUP
 
 The documents' group, whose tools go by row.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## SKILLS_GROUP
 
 The skills' group, each switched by its name.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## SKILLS_GROUP
 
@@ -9564,16 +10643,16 @@ and commenting are off wherever reading is.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
 - `id` **(`"read"` | `"edit"` | `"comment"`)**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## named
 
 ### Parameters
 
-- `one` **[string][1923]**&#x20;
+- `one` **[string][2047]**&#x20;
 
 ## switchRow
 
@@ -9583,11 +10662,11 @@ them with it.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
 - `id` **(`"read"` | `"edit"` | `"comment"`)**&#x20;
-- `on` **[boolean][1926]**&#x20;
+- `on` **[boolean][2050]**&#x20;
 
-Returns **[ToolChoice][1110]**&#x20;
+Returns **[ToolChoice][1267]**&#x20;
 
 ## toolOn
 
@@ -9597,11 +10676,11 @@ group is: it is switched for the whole app (./everywhere.js).
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
-- `name` **[string][1923]**&#x20;
-- `group` **([string][1923] | [undefined][1933])** The tool's; undefined for one in none
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
+- `name` **[string][2047]**&#x20;
+- `group` **([string][2047] | [undefined][2057])** The tool's; undefined for one in none
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## switchGroups
 
@@ -9610,11 +10689,11 @@ left as they were, so they come back as they were with them.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
-- `groups` **[Array][1927]<[string][1923]>**&#x20;
-- `on` **[boolean][1926]**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
+- `groups` **[Array][2051]<[string][2047]>**&#x20;
+- `on` **[boolean][2050]**&#x20;
 
-Returns **[ToolChoice][1110]**&#x20;
+Returns **[ToolChoice][1267]**&#x20;
 
 ## switchTool
 
@@ -9623,11 +10702,11 @@ it is: a skill in a group that is off stays off either way.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
-- `name` **[string][1923]**&#x20;
-- `on` **[boolean][1926]**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
+- `name` **[string][2047]**&#x20;
+- `on` **[boolean][2050]**&#x20;
 
-Returns **[ToolChoice][1110]**&#x20;
+Returns **[ToolChoice][1267]**&#x20;
 
 ## copyChoice
 
@@ -9637,13 +10716,13 @@ every group goes on offering every group.
 
 ### Parameters
 
-- `choice` **([ToolChoice][1110] | null | [undefined][1933])**&#x20;
+- `choice` **([ToolChoice][1267] | null | [undefined][2057])**&#x20;
 
-Returns **[ToolChoice][1110]**&#x20;
+Returns **[ToolChoice][1267]**&#x20;
 
 ## copy
 
-Type: [ToolChoice][1110]
+Type: [ToolChoice][1267]
 
 ## ai/tools/commentReads
 
@@ -9665,7 +10744,7 @@ pair of passages found in the reader's text, and what was said on it.
 
 A passage longer than this is shown by its two ends in a read's list.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## clipped
 
@@ -9673,7 +10752,7 @@ Words as a list gives them: a long run by its two ends.
 
 ### Parameters
 
-- `words` **[string][1923]**&#x20;
+- `words` **[string][2047]**&#x20;
 
 ## ownSuggestions
 
@@ -9683,9 +10762,9 @@ model made that are still open.
 ### Parameters
 
 - `threads` &#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **[Array][1927]<[string][1923]>**&#x20;
+Returns **[Array][2051]<[string][2047]>**&#x20;
 
 ## seenText
 
@@ -9695,10 +10774,10 @@ own pending suggestions made, everyone else's not. A plain one holds none.
 ### Parameters
 
 - `document` &#x20;
-- `content` **[string][1923]** Its text, the store's or the editor's
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `content` **[string][2047]** Its text, the store's or the editor's
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## placedAsRead
 
@@ -9710,11 +10789,11 @@ names filled in.
 
 - `stored` &#x20;
 - `names` &#x20;
-- `chatId` **([string][1923] | null)?** (optional, default `null`)
+- `chatId` **([string][2047] | null)?** (optional, default `null`)
 
 ##
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SPEAKERS
 
@@ -9730,9 +10809,9 @@ said to be a name: a commenter called "writer" is not the writer.
 
 ### Parameters
 
-- `name` **[string][1923]**&#x20;
+- `name` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## postsOf
 
@@ -9755,36 +10834,36 @@ of its words, and its posts.
 
 ### Parameters
 
-- `$0` **[Object][1924]**&#x20;
+- `$0` **[Object][2048]**&#x20;
   - `$0.text` &#x20;
   - `$0.placed` &#x20;
 
 - `names` &#x20;
-- `from` **[number][1925]**&#x20;
-- `to` **[number][1925]**&#x20;
+- `from` **[number][2049]**&#x20;
+- `to` **[number][2049]**&#x20;
 - `people` (optional, default `null`)
 
 ## SUGGESTIONS_MOST
 
 How many of a document's waiting suggestions one read tells of.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## PlacedSuggestion
 
 A suggestion still waiting on the writer, as one reader is told of it:
 the change it makes to the text that reader has, and where.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]**&#x20;
-- `own` **[boolean][1926]** The reader's: made in the text it reads
-- `from` **[string][1923]** The words without it, enough of them to be found
-- `to` **[string][1923]** The words with it
-- `start` **[number][1925]** Where it is in the text as read
-- `end` **[number][1925]**&#x20;
+- `id` **[string][2047]**&#x20;
+- `own` **[boolean][2050]** The reader's: made in the text it reads
+- `from` **[string][2047]** The words without it, enough of them to be found
+- `to` **[string][2047]** The words with it
+- `start` **[number][2049]** Where it is in the text as read
+- `end` **[number][2049]**&#x20;
 
 ## WORDY
 
@@ -9799,14 +10878,14 @@ and "wir").
 
 ### Parameters
 
-- `pair` **{old: [string][1923], new: [string][1923], at: [number][1925]}** With where it starts
-- `before` **[string][1923]** The text `pair.old` is in, there
+- `pair` **{old: [string][2047], new: [string][2047], at: [number][2049]}** With where it starts
+- `before` **[string][2047]** The text `pair.old` is in, there
 
-Returns **{old: [string][1923], new: [string][1923], at: [number][1925]}**&#x20;
+Returns **{old: [string][2047], new: [string][2047], at: [number][2049]}**&#x20;
 
 ##
 
-Type: ([string][1923] | [undefined][1933])
+Type: ([string][2047] | [undefined][2057])
 
 ## suggestionsAsRead
 
@@ -9824,18 +10903,18 @@ has the first.
 
 - `stored` &#x20;
 - `names` &#x20;
-- `chatId` **([string][1923] | null)?** (optional, default `null`)
+- `chatId` **([string][2047] | null)?** (optional, default `null`)
 
-Returns **{placed: [Array][1927]<[PlacedSuggestion][1158]>, more: [number][1925]}** `more` is how many
+Returns **{placed: [Array][2051]<[PlacedSuggestion][1315]>, more: [number][2049]}** `more` is how many
 past `SUGGESTIONS_MOST` are left out
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## placed
 
-Type: [Array][1927]<[PlacedSuggestion][1158]>
+Type: [Array][2051]<[PlacedSuggestion][1315]>
 
 ## suggestedBy
 
@@ -9846,9 +10925,9 @@ by name, or `writer`; and `model` for the assistant in another chat.
 ### Parameters
 
 - `suggestion` &#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])** The reader's
+- `chatId` **([string][2047] | null | [undefined][2057])** The reader's
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## suggestionListed
 
@@ -9857,14 +10936,14 @@ words without it and with it, and what has been said on it.
 
 ### Parameters
 
-- `suggestion` **[PlacedSuggestion][1158]**&#x20;
+- `suggestion` **[PlacedSuggestion][1315]**&#x20;
   - `suggestion.id` &#x20;
   - `suggestion.thread` &#x20;
   - `suggestion.from` &#x20;
   - `suggestion.to` &#x20;
 
-- `reader` **[Object][1924]**&#x20;
-  - `reader.chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `reader` **[Object][2048]**&#x20;
+  - `reader.chatId` **([string][2047] | null | [undefined][2057])**&#x20;
   - `reader.names` &#x20;
   - `reader.people` &#x20;
   - `reader.chatTitle` &#x20;
@@ -9886,9 +10965,9 @@ read lists them after its comments.
 
 ### Parameters
 
-- `placed` **[Array][1927]<[PlacedSuggestion][1158]>**&#x20;
-- `from` **[number][1925]**&#x20;
-- `to` **[number][1925]**&#x20;
+- `placed` **[Array][2051]<[PlacedSuggestion][1315]>**&#x20;
+- `from` **[number][2049]**&#x20;
+- `to` **[number][2049]**&#x20;
 - `reader` &#x20;
 
 ## ai/tools/data/names
@@ -9909,19 +10988,19 @@ repository.
 
 ## WeightedName
 
-Type: \[[string][1923], [number][1925]]
+Type: \[[string][2047], [number][2049]]
 
 ## FEMALE_FIRST_NAMES
 
-Type: [Array][1927]<[WeightedName][1178]>
+Type: [Array][2051]<[WeightedName][1335]>
 
 ## MALE_FIRST_NAMES
 
-Type: [Array][1927]<[WeightedName][1178]>
+Type: [Array][2051]<[WeightedName][1335]>
 
 ## SURNAMES
 
-Type: [Array][1927]<[WeightedName][1178]>
+Type: [Array][2051]<[WeightedName][1335]>
 
 ## ai/tools/data/tarot
 
@@ -9944,13 +11023,519 @@ only by suit and rank are fifty-six chances to misspell one.
 
 The whole deck, Major Arcana first.
 
+## ai/tools/defined
+
+A tool's definition, as the model is sent it: what it takes,
+from the code, and what it is told of it, from the tool's prompt file
+(`ai/prompts/tools/<group>/<tool>.md`; see ai/prompts/text.js).
+
+The code gives each parameter its type, and which are required; the file
+gives the tool's description, and a description for every parameter. A
+parameter the file doesn't describe, or one it describes that the code
+doesn't take, is refused as the module loads, so neither goes unnoticed.
+
+## describedSchema
+
+### Parameters
+
+- `schema` &#x20;
+- `parts` &#x20;
+- `file` &#x20;
+- `prefix` (optional, default `''`)
+- `used` (optional, default `new Set()`)
+
+## describedSchema
+
+A schema with each of its parameters' descriptions put in from the parts of
+a file, a list's items' as `list.name`.
+
+### Parameters
+
+- `schema` **Record<[string][2047], any>** An object's schema, without descriptions
+- `parts` **[Map][2054]<[string][2047], [string][2047]>** The file's, by heading
+- `file` **[string][2047]** Its path, to name in what goes wrong
+- `prefix` **[string][2047]?** For a list's items: the list's name and a dot (optional, default `''`)
+- `used` **[Set][2059]<[string][2047]>?** The headings taken, to say which were not (optional, default `new Set()`)
+
+Returns **Record<[string][2047], any>**&#x20;
+
+## defineTool
+
+A tool's definition: its name, its description and its parameters, each
+described as its prompt file says.
+
+### Parameters
+
+- `file` **[string][2047]** The tool's prompt file, from ai/prompts without
+  `.md`: `tools/documents/read`
+- `name` **[string][2047]** What the model calls it
+- `parameters` **Record<[string][2047], any>** Its parameters' schema, without
+  descriptions
+- `values` **Record<[string][2047], ([string][2047] | [number][2049])>?** What the file's
+  `{{name}}`s are filled in with (optional, default `{}`)
+- `shared` **[Map][2054]<[string][2047], [string][2047]>?** Parameters described elsewhere,
+  for those the file says nothing of: what every tool of a connected app
+  takes (optional, default `new Map()`)
+
+<!---->
+
+- Throws **[Error][2053]** When the file and the parameters don't agree
+
+Returns **[ToolDefinition][1933]**&#x20;
+
+## used
+
+Type: [Set][2059]<[string][2047]>
+
+##
+
+Type: const
+
+## ai/tools/everywhere
+
+The tools switched for the whole app, where a profile
+switches only the group they are in: every tool but the documents' and the
+skills (./choice.js).
+
+A tool is on wherever its group is, unless it is off here; and one that
+may ask the writer first is asked about, or always allowed, here too. Each
+is kept with what it is a tool of, so it goes where that goes: a server's
+on the server's own row, by the tool's own name, and the app's own (the
+web's, Python's, the RPG's) in the app's settings. What the web's ask
+about is the web search's to say (web/config.js).
+
+## ToolSetting
+
+How a tool is set for the whole app: off, on, or for one that may ask the
+writer before it runs, asking first or always allowed.
+
+Type: (`"off"` | `"on"` | `"ask"` | `"always"`)
+
+## offEverywhere
+
+Whether a tool is switched off for the whole app.
+
+### Parameters
+
+- `name` **[string][2047]** The tool, as the model calls it
+
+Returns **[boolean][2050]**&#x20;
+
+## mayAsk
+
+Whether a tool is one that may ask the writer before it runs: a server's,
+and the web's two that fetch an address the model names.
+
+### Parameters
+
+- `name` **[string][2047]**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## settingOf
+
+How a tool is set for the whole app.
+
+### Parameters
+
+- `name` **[string][2047]** The tool, as the model calls it
+
+Returns **[ToolSetting][1355]**&#x20;
+
+## ai/tools
+
+Tool registry and exports for AI tools.
+Tools allow the model to perform actions and get results during chat.
+
+## Adding New Tools
+
+To add a new tool:
+
+1.  Create a new file in this directory (e.g., `myTool.js`)
+2.  Export the tool definition and execute function
+3.  Import and register it in this file
+
+### Examples
+
+```javascript
+// In myTool.js
+export const myToolDefinition = {
+  type: 'function',
+  function: {
+    name: 'my_tool',
+    description: 'Does something useful',
+    parameters: { type: 'object', properties: { ... }, required: [...] }
+  }
+}
+export async function executeMyTool(args) { ... }
+
+// In index.js
+import { myToolDefinition, executeMyTool } from './myTool.js'
+toolRegistry.register('my_tool', myToolDefinition, executeMyTool)
+
+## Skills
+
+A skill is a tool whose work is another inference — a role the model hands
+the turn to and gets an answer back from. They live in ../skills and are
+registered here like anything else, because to the model that is all they
+are: a tool it calls. Every skill the model may call is registered, from the
+registry rather than by name; see ../skills/index.js.
+
+A skill can have tools of its own, drawn from the ones registered here —
+another skill among them, up to SKILL_MAX_DEPTH. It names them and
+getToolDefinitionsFor hands back the definitions.
+
+A skill that joins the conversation rather than running on its own is not a
+tool of its own. The model loads every one of those through `use_skill`
+(./skills/use_skill.js), which is in the skills group too, so the group's switch
+covers it; each skill it offers keeps a switch of its own, by its name, as
+if it were a tool.
+
+## Which are offered
+
+Every group is switched the same way, on a profile and on a chat started
+from it: on unless switched off, so something added later is on wherever
+nothing said otherwise, except in a profile written to offer only some
+(Blank and Roleplay). See ./choice.js. A group that can't be offered here
+isn't, whatever the switches say: the web without a service set up, and
+Python outside the desktop app or without its extension.
+
+## Tools from MCP servers
+
+Each server the writer connected is a group of its own, its tools named
+`<prefix>__<tool>` (see ../../mcp/names.js) and registered from what the
+server offered when it was last listed. See ../../mcp/servers.js.
+
+## Explore
+
+`explore_documents` (./documents/explore.js) is a document tool, in the documents
+group. It is the one that runs a
+job, and the turn waits on it; see jobs/explore.js.
+
+## The web
+
+`web_search` and `read_web_page` (./web/) are a group of their own,
+offered while a service is set up to search. See ../../web/config.js.
+
+## Python
+
+`run_python` (./python/run.js) runs the model's code, or a script kept in the
+project, in the desktop app, in a session for each chat, with the project
+read-only at `/project`. A group of its own, offered while the Python
+extension is on.
+
+## Calls still being written
+
+A call's arguments stream in a token at a time. `./progress.js` says what
+one in flight is doing, for the chat to show the prose growing, and
+`./streamedAppends.js` shows an `append_document` call's text at the end of
+its document while the editor has it open (../../editor/streaming.js). The
+text is written only when the call runs.
+```
+
+## TOOL_GROUP_LABELS
+
+The app's own tool groups, in the order they are listed, a server's coming
+after Python. The keys are stored on chats and profiles that switch a group
+off, so renaming one orphans that setting — change the label, not the key.
+
+Type: Record<[string][2047], [string][2047]>
+
+## SKILL_TIMEOUT_MS
+
+How long a skill may take. It runs whole inferences rather than a lookup, and
+with tools of its own it runs up to SKILL_MAX_ROUNDS of them, so the limit
+that suits a document read would cut off every call on a slow model.
+
+## builtInTools
+
+The built-in skills registered as tools, as last made.
+
+##
+
+Type: [Array][2051]<[string][2047]>
+
+## registerBuiltInTools
+
+Register every built-in skill the model may call, as the tool its SKILL.md
+describes, and the harness's while it runs (`setTrialSkills` in
+../skills). None of the app's own is one yet: Compact is the writer's.
+
+One already registered is left where it is, so a change to the library does
+not move the built-ins in the list the model is offered.
+
+## libraryTools
+
+The tools the writer's own skills are registered under, as last made.
+
+##
+
+Type: [Array][2051]<[string][2047]>
+
+## registerLibraryTools
+
+Register the writer's own skills the model may call, in place of whatever
+was registered for them before: their library changes while the app runs.
+One that would take a name another tool already answers to is left out
+rather than allowed to replace it.
+
+And `use_skill`, when there is a skill to load with it, listing them all.
+
+## SERVER_TOOL_TIMEOUT_MS
+
+How long a server's tool may take. It is someone else's service, doing who
+knows what — a search, a page fetched and summarised — and the limit that
+suits a document read would cut most of them off.
+
+Type: [number][2049]
+
+## serverTools
+
+The tools the servers are registered under, as last made.
+
+##
+
+Type: [Array][2051]<[string][2047]>
+
+## serverToolDefinition
+
+A server's tool as the model is told of it: the description the server
+gave, which is what the writer was shown when they added it, and its input
+schema as the parameters.
+
+### Parameters
+
+- `tool` &#x20;
+
+## inputSchema
+
+Type: Record<[string][2047], any>
+
+##
+
+Type: const
+
+## runServerTool
+
+Run a server's tool: its answer as the model reads it, or what went wrong,
+said the way the writer would be told.
+
+### Parameters
+
+- `serverId` **[string][2047]**&#x20;
+- `name` **[string][2047]** The server's name for the tool
+- `args` **Record<[string][2047], any>**&#x20;
+- `signal` **AbortSignal?** The call's, which the server is told of
+
+Returns **[Promise][2055]<([string][2047] | {error: [string][2047]})>**&#x20;
+
+## registerServerTools
+
+Register every connected server's tools, in place of whatever was
+registered for them before. A tool whose name another tool already answers
+to is left out rather than allowed to replace it.
+
+## KEPT_GROUP
+
+The group whose calls went back with the conversation before every call
+did. A turn written then still sends these, and only these; one written
+since sends every call it made. See ai/context/build.js.
+
+Type: [string][2047]
+
+## keptInConversation
+
+Whether a call to this tool goes back from a turn written while only the
+document calls did, until a summary stands in for it.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]**&#x20;
+
+## offersDocuments
+
+Whether a chat is offered any of the document tools, by its own switches.
+One that is reaches the project, and every turn of it carries the project
+block; see composables/useAIContext.js.
+
+### Parameters
+
+- `choice` &#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## getToolTimeout
+
+The time limit a tool has asked for, if it has asked for one.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **([number][2049] | [undefined][2057])** Milliseconds, Infinity for none, or undefined to
+use the caller's default
+
+## getToolDefinitions
+
+Get tool definitions for API requests
+
+## groupOfTool
+
+The group a tool is registered in: undefined for what is no tool here.
+
+### Parameters
+
+- `name` **[string][2047]**&#x20;
+
+Returns **([string][2047] | [undefined][2057])**&#x20;
+
+## groupAvailable
+
+Whether a group can be offered here at all, whatever a chat's switches
+say: the web while its extension is on and a service is set up to search,
+Python while its extension is on in the desktop app. A server's tools are registered only
+while it can be reached, and every other group always can be.
+
+### Parameters
+
+- `group` **([string][2047] | [undefined][2057])**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## getEnabledToolDefinitions
+
+Tool definitions minus whatever a chat has switched off (./choice.js),
+whatever is off for the whole app (./everywhere.js), and any group that
+can't be offered here.
+
+A skill the model loads is switched off by its name, like any tool, and
+that takes it out of `use_skill`'s list; with none left, `use_skill` goes.
+
+### Parameters
+
+- `choice` &#x20;
+
+## getToolDefinitionsFor
+
+Definitions for a named set of tools — what a skill gets to work with.
+
+A skill's tools belong to its role, the way its prompt does, so this takes
+the names as given. The chat's own selection is deliberately not consulted:
+those switches say what the assistant the writer is talking to may do, and
+the Director is not that assistant. Reading them here would mean switching
+off RPG Tools quietly put the Director back to guessing at the outcomes
+its advice turns on, with nothing to say it had.
+
+Skills are the exception, and only because of how deep they already are.
+Every skill runs inside the turn that called it, sharing its budget and its
+clock, so a skill reaching a skill is a nesting a model would be choosing the
+depth of. SKILL_MAX_DEPTH is where that stops: at the last permitted depth
+the skills are dropped from the names and everything else is offered as
+asked. A role naming a skill it cannot have loses that one tool, not its
+turn.
+
+### Parameters
+
+- `names` **[Array][2051]<[string][2047]>** Tool names the skill's role needs
+- `depth` **[number][2049]?** How many skills deep the caller already is. The
+  turn itself is 0, so a skill's own tools resolve at 1 by default. (optional, default `1`)
+
+## isSkill
+
+Whether this name belongs to a skill — a tool whose work is another
+inference, rather than a lookup or a roll.
+
+getToolDefinitionsFor asks, because a skill is the one kind of tool whose
+cost is another turn of the loop it is already inside. See SKILL_MAX_DEPTH.
+`use_skill` is in the skills group and is not one: it hands back text, and
+runs nothing.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]**&#x20;
+
+## drawsByChance
+
+Whether a call to this tool is a draw: dice, the oracle, a table, tarot or
+names, every tool in the RPG group. Asked for twice in one round, such a
+call is two draws rather than a repeat. See ai/rounds.js.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]**&#x20;
+
+## toolGroupOf
+
+The group a tool is in: for the switch over a skill, which is its group's.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **([string][2047] | [undefined][2057])** Undefined if no tool has that name
+
+## handsOverReply
+
+Whether calling this tool hands the turn's reply to it: a skill whose answer
+is the reply. The turn runs it, puts what it writes in front of the writer
+as the answer, and ends there — the model that called it does not get the
+text back to rewrite. See runCompletionLoop in composables/useAIChat.js.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]**&#x20;
+
+## getToolGroups
+
+Registered tools arranged into groups, for the settings UI: where each
+comes from, the documents first, then the web, Python and each server, then
+the skills and the RPG tools. Only the groups that can be offered here.
+
+## labels
+
+Type: Record<[string][2047], [string][2047]>
+
+## hasTool
+
+Whether the model has a tool by this name: for keeping a skill of the
+writer's from taking one.
+
+### Parameters
+
+- `name` **[string][2047]**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## executeTool
+
+Execute a tool call
+
+### Parameters
+
+- `toolCall` &#x20;
+- `context` &#x20;
+
+## hasTools
+
+Check if any tools are available
+
+Returns **[boolean][2050]** True if tools are registered
+
 ## ai/tools/dice
 
 The model's dice: `roll_dice`, the same roll as the writer's
 `/roll`, read the same way. It answers with the roll itself — its working,
 the dice by kind, those that count if any were dropped, and the total — where
 `/roll` writes the same working as lines in the writer's turn. See
-`DiceRoll` and `workingOf` in ./rpg.js.
+`DiceRoll` and `workingOf` in ./dice.js.
 
 `min()` and `max()` still roll, but the description leaves them out, so the
 model has one way to write advantage.
@@ -9958,10 +11543,6 @@ model has one way to write advantage.
 ## diceToolDefinition
 
 Tool definition in OpenAI format
-
-###
-
-Type: const
 
 ## executeDiceTool
 
@@ -9972,7 +11553,7 @@ which term threw which.
 
 ### Parameters
 
-- `args` **{dice: [string][1923]}** Tool arguments
+- `args` **{dice: [string][2047]}** Tool arguments
 
 ## ai/tools/documents
 
@@ -10029,6 +11610,24 @@ reads the text as it stands. A suggestion is recorded with the turn as any
 write is, so rewinding past the turn takes it back, or puts back the one it
 went into as it was.
 
+##
+
+##
+
+##
+
+##
+
+##
+
+##
+
+##
+
+## ai/tools/documents/project
+
+The project as the document tools see it: a chat's view of the tree, a document found by its path, what the writer attached to a message, and the project block's overview. See ./index.js.
+
 ## byConnectedApp
 
 Whether a call is a connected app's, and not a chat's model's: its posts
@@ -10037,9 +11636,9 @@ skills, which are no part of the projects opened to it.
 
 ### Parameters
 
-- `context` **([ToolContext][1686] | null | [undefined][1933])**&#x20;
+- `context` **([ToolContext][1939] | null | [undefined][2057])**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## noDocument
 
@@ -10051,12 +11650,12 @@ it says where (see `namedElsewhere`).
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
-- `named` **[Array][1927]<[string][1923]>?** Paths of what goes by that name elsewhere (optional, default `[]`)
-- `context` **([ToolContext][1686] | null)?** Whose call it is. A connected app
+- `path` **[string][2047]**&#x20;
+- `named` **[Array][2051]<[string][2047]>?** Paths of what goes by that name elsewhere (optional, default `[]`)
+- `context` **([ToolContext][1939] | null)?** Whose call it is. A connected app
   has no skills to load, and is not told the name of one of the writer's. (optional, default `null`)
 
-Returns **{error: [string][1923]}**&#x20;
+Returns **{error: [string][2047]}**&#x20;
 
 ## namedElsewhere
 
@@ -10072,26 +11671,20 @@ folders can hold one name, and the path is the address.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
 - `sees` &#x20;
 - `kind` (optional, default `()=>true`)
 
-Returns **[Array][1927]<[string][1923]>** A few paths, those nearest the top first
+Returns **[Array][2051]<[string][2047]>** A few paths, those nearest the top first
 
 ## goesByThatName
 
 ### Parameters
 
-- `named` **[Array][1927]<[string][1923]>** Paths from `namedElsewhere`
+- `named` **[Array][2051]<[string][2047]>** Paths from `namedElsewhere`
 
-Returns **[string][1923]** A sentence saying where they are, or nothing
-
-## norm
-
-### Parameters
-
-- `s` &#x20;
+Returns **[string][2047]** A sentence saying where they are, or nothing
 
 ## norm
 
@@ -10121,7 +11714,13 @@ Returns **[string][1923]** A sentence saying where they are, or nothing
 
 ### Parameters
 
-- `s` **[string][1923]**&#x20;
+- `s` &#x20;
+
+## norm
+
+### Parameters
+
+- `s` **[string][2047]**&#x20;
 
 ## record
 
@@ -10138,7 +11737,7 @@ still writing can be told apart from the turn's own copy.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `edit` **Omit\<DocumentEdit, `"id"`>**&#x20;
 
 ## fileIsNotWritten
@@ -10151,15 +11750,15 @@ the listing's and can change; what it says is the file's.
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## PROPOSED_NOTE
 
 What the model is told when a change waits on the writer.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## propose
 
@@ -10167,7 +11766,7 @@ Record a change as proposed rather than making it, and say so.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `edit` **Omit\<DocumentEdit, (`"id"` | `"status"`)>** With the tool's own arguments as `old` and `new`
 
 ## pairOf
@@ -10178,10 +11777,10 @@ suggestion's is found where it is, whatever tool made it.
 
 ### Parameters
 
-- `tool` **[string][1923]**&#x20;
-- `before` **[string][1923]**&#x20;
-- `after` **[string][1923]**&#x20;
-- `suggested` **[boolean][1926]?** (optional, default `false`)
+- `tool` **[string][2047]**&#x20;
+- `before` **[string][2047]**&#x20;
+- `after` **[string][2047]**&#x20;
+- `suggested` **[boolean][2050]?** (optional, default `false`)
 
 ## recording
 
@@ -10190,13 +11789,13 @@ with the comment threads it changed beside the text.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `tool` **[string][1923]**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `tool` **[string][2047]**&#x20;
 - `write` &#x20;
 - `comments` &#x20;
-- `suggested` **[boolean][1926]?** Whether the write was a suggestion (optional, default `false`)
+- `suggested` **[boolean][2050]?** Whether the write was a suggestion (optional, default `false`)
 
 ## readerView
 
@@ -10212,13 +11811,13 @@ the model is shown; writes go to the tree as it is.
 
 - `api` **DocumentsApi**&#x20;
 - `names` &#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
 
 Returns **DocumentsApi**&#x20;
 
 ##
 
-Type: ([Document][1928] | [undefined][1933])
+Type: ([Document][2052] | [undefined][2057])
 
 ## readBasis
 
@@ -10229,17 +11828,42 @@ note, and by the project block from `documentLocator`'s text.
 
 ### Parameters
 
-- `document` **([Document][1928] | [undefined][1933])** As stored
+- `document` **([Document][2052] | [undefined][2057])** As stored
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## readKey
 
 ### Parameters
 
-- `document` **([Document][1928] | [undefined][1933])** As stored
+- `document` **([Document][2052] | [undefined][2057])** As stored
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
+
+## keyNow
+
+A document's key as it is stored now.
+
+### Parameters
+
+- `id` **[string][2047]**&#x20;
+
+Returns **[string][2047]**&#x20;
+
+## noteWrite
+
+Tell the turn its model changed a document itself, as the notes the call
+leaves on its result in the stored trajectory: a read's (see readNotes),
+and the document's key from before. The project block goes on from them,
+so the model's own change is not listed as one and somebody else's still
+is; see ai/context/reads.js.
+
+### Parameters
+
+- `context` **[ToolContext][1939]**&#x20;
+- `api` **DocumentsApi** As the chat reads it, for the path
+- `document` **[Document][2052]** As it is now
+- `from` **[string][2047]** Its key before the change; empty for one the call made
 
 ## chatTitle
 
@@ -10248,9 +11872,9 @@ is told of. Nothing for a connected app's, which has its own name.
 
 ### Parameters
 
-- `chatId` **[string][1923]**&#x20;
+- `chatId` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## chatTitleFor
 
@@ -10261,7 +11885,7 @@ among them.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## collectDocuments
 
@@ -10275,14 +11899,14 @@ A name the model can read but not resolve would be a trap.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `include` &#x20;
 
-Returns **[Array][1927]<[Document][1928]>**&#x20;
+Returns **[Array][2051]<[Document][2052]>**&#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## allDocuments
 
@@ -10294,9 +11918,9 @@ tree has to be consulted, which is whether a path is free.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 
-Returns **[Array][1927]<[Document][1928]>**&#x20;
+Returns **[Array][2051]<[Document][2052]>**&#x20;
 
 ## visibleDocuments
 
@@ -10305,10 +11929,10 @@ The project as the model in one chat may see it.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `sees` &#x20;
 
-Returns **[Array][1927]<[Document][1928]>**&#x20;
+Returns **[Array][2051]<[Document][2052]>**&#x20;
 
 ## pathOf
 
@@ -10327,9 +11951,9 @@ level. One name for the root, and it is the one the model is shown.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## documentForChat
 
@@ -10339,11 +11963,11 @@ when the chat sees nothing there.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
-- `path` **[string][1923]** `/` for the project
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
+- `path` **[string][2047]** `/` for the project
 
-Returns **[Promise][1931]<({document: [Document][1928], path: [string][1923]} | null)>**&#x20;
+Returns **[Promise][2055]<({document: [Document][2052], path: [string][2047]} | null)>**&#x20;
 
 ## documentsForChat
 
@@ -10353,10 +11977,10 @@ module of its own. The project itself first.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
 
-Returns **[Promise][1931]<[Array][1927]<{document: [Document][1928], path: [string][1923], titles: [Array][1927]<[string][1923]>}>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<{document: [Document][2052], path: [string][2047], titles: [Array][2051]<[string][2047]>}>>**&#x20;
 
 ## findByPath
 
@@ -10379,11 +12003,11 @@ calls: to it, a hidden path is not there.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
 - `sees` &#x20;
 
-Returns **([Document][1928] | null)**&#x20;
+Returns **([Document][2052] | null)**&#x20;
 
 ## resolveNewPath
 
@@ -10412,25 +12036,25 @@ parent its document is in now as `stayingIn`.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
 - `sees` &#x20;
-- `$4` **[Object][1924]** (optional, default `{}`)
+- `$4` **[Object][2048]** (optional, default `{}`)
   - `$4.stayingIn` &#x20;
 
-Returns **({parentId: [string][1923], title: [string][1923], path: [string][1923]} | {error: [string][1923]})**&#x20;
+Returns **({parentId: [string][2047], title: [string][2047], path: [string][2047]} | {error: [string][2047]})**&#x20;
 
 ## ProjectOverview
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `project` **[string][1923]** The project's name
-- `summary` **[string][1923]?** The story's overview, when someone wrote one
-- `about` **[string][1923]?** What explore said the project holds, when no
+- `project` **[string][2047]** The project's name
+- `summary` **[string][2047]?** The story's overview, when someone wrote one
+- `about` **[string][2047]?** What explore said the project holds, when no
   one wrote an overview
-- `size` **{documents: [number][1925], folders: [number][1925]}** How much of it the
+- `size` **{documents: [number][2049], folders: [number][2049]}** How much of it the
   chat can see, so the model knows there is more than the block shows
 
 ## sizeOf
@@ -10444,7 +12068,7 @@ says how many of the writer's comments it holds, when it holds any.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 - `get` &#x20;
 
 ## entriesBelow
@@ -10457,18 +12081,18 @@ folder and show one thing in it.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `parentId` **[string][1923]**&#x20;
+- `parentId` **[string][2047]**&#x20;
 - `sees` &#x20;
 
-Returns **[Array][1927]<{document: [Document][1928], depth: [number][1925]}>**&#x20;
+Returns **[Array][2051]<{document: [Document][2052], depth: [number][2049]}>**&#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ##
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## holdsNote
 
@@ -10479,7 +12103,7 @@ holds nothing the chat can see.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 - `sees` &#x20;
 
 ## projectOverview
@@ -10494,22 +12118,42 @@ request; the model lists the project when it needs to.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `chat` **(ChatMarks | null)?** The chat it is for, whose marks say what it sees
 
-Returns **[Promise][1931]<([ProjectOverview][1255] | null)>**&#x20;
+Returns **[Promise][2055]<([ProjectOverview][1492] | null)>**&#x20;
+
+## ai/tools/documents/list
+
+`list_documents`: what the project holds, by full path.
+
+## LISTING_LIMIT
+
+Type: [number][2049]
+
+## LISTING_LIMIT
+
+Type: [number][2049]
+
+## LISTING_LIMIT
+
+Type: [number][2049]
+
+## LISTING_LIMIT
+
+Type: [number][2049]
 
 ## LISTING_LIMIT
 
 How many entries a listing shows before it lists less deep.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## ABOUT_MOST
 
 The longest a listing's line on what something is about runs, in characters.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## aboutLine
 
@@ -10518,24 +12162,14 @@ writer's summary, or else of explore's digest while it is current.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 - `current` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## listDocumentsDefinition
 
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## counted
-
-### Parameters
-
-- `n` **[number][1925]**&#x20;
+Type: [ToolDefinition][1933]
 
 ## fileKind
 
@@ -10544,9 +12178,9 @@ title lost its extension at import, and a link to the file needs it.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## listingLine
 
@@ -10555,11 +12189,11 @@ One entry of a listing, as a line: its path, and what can be said of it.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `hidden` **([number][1925] | null)** For a folder, or a document that holds others,
+- `document` **[Document][2052]**&#x20;
+- `hidden` **([number][2049] | null)** For a folder, or a document that holds others,
   listed without what is in it, how many entries are under it
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## executeListDocuments
 
@@ -10575,21 +12209,21 @@ is under it is not.
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
-Returns **[Promise][1931]<([string][1923] | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<([string][2047] | {error: [string][2047]})>**&#x20;
 
 ## folded
 
-Type: [Map][1930]<[string][1923], [number][1925]>
+Type: [Map][2054]<[string][2047], [number][2049]>
 
 ## inside
 
-Type: ({id: [string][1923], depth: [number][1925]} | null)
+Type: ({id: [string][2047], depth: [number][2049]} | null)
 
 ## inside
 
-Type: [Array][1927]<[Document][1928]>
+Type: [Array][2051]<[Document][2052]>
 
 ## inside
 
@@ -10599,19 +12233,112 @@ Where a document that holds others is, under its own name in its directory.
 
 - `path` &#x20;
 
+## ai/tools/documents/common
+
+What several of the document tools share.
+
+## counted
+
+### Parameters
+
+- `n` &#x20;
+
+## counted
+
+### Parameters
+
+- `n` &#x20;
+
+## counted
+
+### Parameters
+
+- `n` **[number][2049]**&#x20;
+
+## plainIf
+
+What a new document is made with when it is to be kept as written.
+
+### Parameters
+
+- `plain` **[boolean][2050]**&#x20;
+
+Returns **Partial<[Document][2052]>**&#x20;
+
+## placeToMoveTo
+
+Where a document would go, and under what name, or why it can't.
+
+### Parameters
+
+- `api` **DocumentsApi**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `to` **([string][2047] | [undefined][2057])** The full path it should have
+- `sees` &#x20;
+
+Returns **({parentId: [string][2047], title: [string][2047], path: [string][2047]} | {error: [string][2047]})**&#x20;
+
+## moveTo
+
+Move a document to a place `placeToMoveTo` gave. The links to it, and from
+it, still go where they went: those that would not are written again, and
+which documents changed comes back.
+
+### Parameters
+
+- `api` **DocumentsApi**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `target` **{parentId: [string][2047], title: [string][2047]}**&#x20;
+
+Returns **{relinked: [Array][2051]<[string][2047]>}**&#x20;
+
+## squash
+
+Whitespace as one space, for telling a wrong quote from a wrongly spaced one.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+## nearestContext
+
+The lines of a document most like the passage that was not found, for a
+model to see what it misquoted. Likeness is shared word bigrams against the
+passage's first line; the window is that line with one either side.
+
+### Parameters
+
+- `content` **[string][2047]**&#x20;
+- `passage` **[string][2047]**&#x20;
+
+Returns **[string][2047]** A few lines of the document, or its opening when nothing is alike
+
+##
+
+Type: [string][2047]
+
+## ai/tools/documents/read
+
+`read_document`: a document's text, whole, a slice or a section at a time, or by line.
+
 ## readDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## readDocumentDefinition
 
-###
+## readDocumentDefinition
 
-Type: const
+## readDocumentDefinition
+
+## readDocumentDefinition
+
+Type: [ToolDefinition][1933]
 
 ## LINE_LIMIT
 
 How long a line of code a read shows before it is cut.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## leftOut
 
@@ -10624,12 +12351,12 @@ top, which is where a read starts anyway.
 
 ### Parameters
 
-- `args` **Record<[string][1923], any>**&#x20;
-- `groups` **[Array][1927]<\[[Array][1927]<[string][1923]>, [string][1923]]>**&#x20;
+- `args` **Record<[string][2047], any>**&#x20;
+- `groups` **[Array][2051]<\[[Array][2051]<[string][2047]>, [string][2047]]>**&#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## NOT_BY_LINE
 
@@ -10637,7 +12364,7 @@ What a read by line leaves out, and why.
 
 ##
 
-Type: \[[Array][1927]<[string][1923]>, [string][1923]]
+Type: \[[Array][2051]<[string][2047]>, [string][2047]]
 
 ## PAGE_FIRST
 
@@ -10645,7 +12372,7 @@ What a read by page leaves out, and why: the page says where to start.
 
 ##
 
-Type: \[[Array][1927]<[string][1923]>, [string][1923]]
+Type: \[[Array][2051]<[string][2047]>, [string][2047]]
 
 ## ONLY_BY_LINE
 
@@ -10653,7 +12380,7 @@ What a read of anything but a source file leaves out, and why.
 
 ##
 
-Type: \[[Array][1927]<[string][1923]>, [string][1923]]
+Type: \[[Array][2051]<[string][2047]>, [string][2047]]
 
 ## readSource
 
@@ -10664,15 +12391,15 @@ numbers on each line are what make that possible without counting.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `base` **Record<[string][1923], any>** What every read answers with
+- `document` **[Document][2052]**&#x20;
+- `base` **Record<[string][2047], any>** What every read answers with
 - `args` &#x20;
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## unreadNote
 
@@ -10681,9 +12408,9 @@ itself: so it can tell a scan from a document that is empty.
 
 ### Parameters
 
-- `document` **[Document][1928]** A file
+- `document` **[Document][2052]** A file
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## attachedDocuments
 
@@ -10698,9 +12425,9 @@ and a document named twice is attached once.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
-- `paths` **[Array][1927]<[string][1923]>** From the top of the project, as a chat's links
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
+- `paths` **[Array][2051]<[string][2047]>** From the top of the project, as a chat's links
   are written; a heading after a `#` is let go
 
 ## attachedById
@@ -10710,9 +12437,9 @@ on a card opens with. One the chat cannot see is left out.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
-- `ids` **[Array][1927]<[string][1923]>**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
+- `ids` **[Array][2051]<[string][2047]>**&#x20;
 
 ## copiesOf
 
@@ -10720,43 +12447,49 @@ on a card opens with. One the chat cannot see is left out.
 
 - `api` **DocumentsApi** As the chat reads the tree
 - `stored` **DocumentsApi** The tree as it is
-- `documents` **[Array][1927]<([Document][1928] | null | [undefined][1933])>**&#x20;
+- `documents` **[Array][2051]<([Document][2052] | null | [undefined][2057])>**&#x20;
 
 ## executeReadDocument
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## withComments
 
 ### Parameters
 
 - `result` **T**&#x20;
-- `from` **[number][1925]**&#x20;
-- `to` **[number][1925]**&#x20;
+- `from` **[number][2049]**&#x20;
+- `to` **[number][2049]**&#x20;
 
 ## MAP_NODES
 
 How many sections a read shows at most, beside its text; describe_document shows more.
 
-Type: [number][1925]
+Type: [number][2049]
+
+## ai/tools/documents/describe
+
+`describe_document`: a document's sections, for reading by section.
 
 ## describeDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## describeDocumentDefinition
 
-###
+## describeDocumentDefinition
 
-Type: const
+## describeDocumentDefinition
+
+Type: [ToolDefinition][1933]
 
 ## executeDescribeDocument
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## digestAbout
 
@@ -10766,11 +12499,11 @@ does where the model wrote only the one.
 
 ### Parameters
 
-- `$0` **[Object][1924]**&#x20;
+- `$0` **[Object][2048]**&#x20;
   - `$0.line` &#x20;
   - `$0.text` &#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## sectionLines
 
@@ -10780,7 +12513,7 @@ The lines explore wrote of a document's long sections, by link.
 
 - `digest` &#x20;
 
-Returns **[Map][1930]<[string][1923], [string][1923]>**&#x20;
+Returns **[Map][2054]<[string][2047], [string][2047]>**&#x20;
 
 ## withSectionLines
 
@@ -10790,13 +12523,13 @@ one: what is in it, for telling which to read.
 ### Parameters
 
 - `nodes` &#x20;
-- `lines` **[Map][1930]<[string][1923], [string][1923]>** By link
+- `lines` **[Map][2054]<[string][2047], [string][2047]>** By link
 
 ## SUBTREE_LIMIT
 
 How many nodes the subsections of one section list: a run of every spell is the answer.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## readNotes
 
@@ -10808,10 +12541,10 @@ starts with an underscore is.
 
 ### Parameters
 
-- `toolName` **[string][1923]**&#x20;
+- `toolName` **[string][2047]**&#x20;
 - `result` **any** The tool's own return value, before it was serialized
 
-Returns **({\_document: [string][1923], \_path: [string][1923], \_hash: [string][1923]} | null)** Null for
+Returns **({\_document: [string][2047], \_path: [string][2047], \_hash: [string][2047]} | null)** Null for
 a call that read no document
 
 ## documentLocator
@@ -10822,134 +12555,80 @@ see: deleted, or hidden from it.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `chat` **(ChatMarks | null)?**&#x20;
 
-## resolving
+## ai/tools/comments/list
 
-### Parameters
-
-- `api` &#x20;
-- `documentId` &#x20;
-- `ids` &#x20;
-
-## resolving
-
-### Parameters
-
-- `api` &#x20;
-- `documentId` &#x20;
-- `ids` &#x20;
-
-## resolving
-
-### Parameters
-
-- `api` &#x20;
-- `documentId` &#x20;
-- `ids` &#x20;
-
-## resolving
-
-A document's threads marked resolved, as the changes to record: those it
-has of these ids that are not resolved already.
-
-### Parameters
-
-- `api` **DocumentsApi**&#x20;
-- `documentId` **[string][1923]**&#x20;
-- `ids` **[Array][1927]<[string][1923]>**&#x20;
-
-Returns **[Array][1927]\<CommentChange>**&#x20;
-
-## resolvedNote
-
-The comments an edit resolved, for the model to see what went with the old
-words: each by its id, with what its first post said.
-
-### Parameters
-
-- `changes` **[Array][1927]\<CommentChange>**&#x20;
-- `names` &#x20;
-
-## commentable
-
-A text document a comment tool can work on, or what to tell the model.
-
-### Parameters
-
-- `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
-- `sees` &#x20;
-- `context` **[ToolContext][1686]** Whose call it is
-
-Returns **({document: [Document][1928]} | {error: [string][1923]})**&#x20;
+`list_comments`: the open comments, and the suggestions waiting.
 
 ## listCommentsDefinition
 
-Type: [ToolDefinition][1680]
+## listCommentsDefinition
 
-###
+## listCommentsDefinition
 
-Type: const
+## listCommentsDefinition
+
+Type: [ToolDefinition][1933]
 
 ## executeListComments
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## documents
 
-Type: [Array][1927]<[Document][1928]>
+Type: [Array][2051]<[Document][2052]>
 
 ## suggestions
 
-Type: [Array][1927]\<Record<[string][1923], any>>
+Type: [Array][2051]\<Record<[string][2047], any>>
 
-## postBy
+## ai/tools/comments/add
 
-A post as a tool's caller makes one: the model's, under the name of who is
-asking where that isn't the chat's own model (a connected app, by its
-connection's name).
-
-### Parameters
-
-- `context` **[ToolContext][1686]**&#x20;
-- `said` **[string][1923]**&#x20;
+`add_comment`: a comment on a passage.
 
 ## addCommentDefinition
 
-Type: [ToolDefinition][1680]
+## addCommentDefinition
 
-###
+## addCommentDefinition
 
-Type: const
+## addCommentDefinition
+
+Type: [ToolDefinition][1933]
 
 ## executeAddComment
 
 ### Parameters
 
-- `args` **{path: [string][1923], passage: [string][1923], text: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047], passage: [string][2047], text: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## comments
 
-Type: [Array][1927]\<CommentChange>
+Type: [Array][2051]\<CommentChange>
 
 ## comments
 
-Type: [Array][1927]\<CommentChange>
+Type: [Array][2051]\<CommentChange>
+
+## ai/tools/comments/reply
+
+`reply_comment`: an answer on a comment, where it is.
 
 ## replyCommentDefinition
 
-Type: [ToolDefinition][1680]
+## replyCommentDefinition
 
-###
+## replyCommentDefinition
 
-Type: const
+## replyCommentDefinition
+
+Type: [ToolDefinition][1933]
 
 ## executeReplyComment
 
@@ -10961,51 +12640,55 @@ what it changed.
 
 ### Parameters
 
-- `args` **{path: [string][1923], id: [string][1923], text: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047], id: [string][2047], text: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
-## noComment
+## ai/tools/comments/resolve
 
-What the model is told when it names a comment that is not there.
-
-### Parameters
-
-- `args` **{path: [string][1923], id: [string][1923]}**&#x20;
+`resolve_comment`: a comment taken off, its passage left as it is.
 
 ## resolveCommentDefinition
 
-Type: [ToolDefinition][1680]
+## resolveCommentDefinition
 
-###
+## resolveCommentDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeResolveComment
 
 ### Parameters
 
-- `args` **{path: [string][1923], id: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047], id: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+
+## ai/tools/documents/search
+
+`search_documents`: where a word or phrase is said, across titles and text.
 
 ## searchDocumentsDefinition
 
-Type: [ToolDefinition][1680]
+## searchDocumentsDefinition
 
-###
+## searchDocumentsDefinition
 
-Type: const
+## searchDocumentsDefinition
+
+## searchDocumentsDefinition
+
+Type: [ToolDefinition][1933]
 
 ## SEARCH_LIMIT
 
 How many documents a search reports, and how many passages from each.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## LINES_PER_FILE
 
 How many lines of one source file a search shows, and how much of each.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## linesSaying
 
@@ -11015,10 +12698,10 @@ run together with the next the way a passage of prose is.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `needle` **[string][1923]** Lowercased
+- `text` **[string][2047]**&#x20;
+- `needle` **[string][2047]** Lowercased
 
-Returns **[Array][1927]<{line: [number][1925], text: [string][1923]}>**&#x20;
+Returns **[Array][2051]<{line: [number][2049], text: [string][2047]}>**&#x20;
 
 ## isUnder
 
@@ -11027,8 +12710,8 @@ Whether a document is under a folder, at any depth.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `folderId` **[string][1923]**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `folderId` **[string][2047]**&#x20;
 
 ## snippetsOf
 
@@ -11036,14 +12719,14 @@ The passages around each place a document says something, up to a few.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `needle` **[string][1923]** Lowercased
+- `text` **[string][2047]**&#x20;
+- `needle` **[string][2047]** Lowercased
 
-Returns **[Array][1927]<{at: [number][1925], text: [string][1923]}>** Each with the offset of the hit it is around
+Returns **[Array][2051]<{at: [number][2049], text: [string][2047]}>** Each with the offset of the hit it is around
 
 ## snippets
 
-Type: [Array][1927]<{at: [number][1925], text: [string][1923]}>
+Type: [Array][2051]<{at: [number][2049], text: [string][2047]}>
 
 ## countOf
 
@@ -11051,8 +12734,8 @@ How many times a document says something, across its text.
 
 ### Parameters
 
-- `lower` **[string][1923]** The text, lowercased
-- `needle` **[string][1923]** Lowercased
+- `lower` **[string][2047]** The text, lowercased
+- `needle` **[string][2047]** Lowercased
 
 ## findIn
 
@@ -11060,10 +12743,10 @@ A document searched for one needle: where it says it, and how often.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `needle` **[string][1923]** Lowercased
+- `document` **[Document][2052]**&#x20;
+- `needle` **[string][2047]** Lowercased
 
-Returns **({matches: [number][1925], snippets: [Array][1927]<{at: [number][1925], text: [string][1923]}>, inTitle: [boolean][1926]} | null)** Null when the document does not say it anywhere
+Returns **({matches: [number][2049], snippets: [Array][2051]<{at: [number][2049], text: [string][2047]}>, inTitle: [boolean][2050]} | null)** Null when the document does not say it anywhere
 
 ## RUN
 
@@ -11078,9 +12761,9 @@ without them. Null when that is no different from the words as given.
 
 ### Parameters
 
-- `words` **[string][1923]** Lowercased
+- `words` **[string][2047]** Lowercased
 
-Returns **([RegExp][1936] | [string][1923] | null)**&#x20;
+Returns **([RegExp][2058] | [string][2047] | null)**&#x20;
 
 ## spelledIn
 
@@ -11089,10 +12772,10 @@ what a loose match found in its text or its title. Null when it has neither.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `term` **([string][1923] | [RegExp][1936])** Lowercased
+- `document` **[Document][2052]**&#x20;
+- `term` **([string][2047] | [RegExp][2058])** Lowercased
 
-Returns **([string][1923] | null)**&#x20;
+Returns **([string][2047] | null)**&#x20;
 
 ## findLoosely
 
@@ -11100,8 +12783,8 @@ A document searched for words, however it writes them.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `term` **([string][1923] | [RegExp][1936])** Lowercased
+- `document` **[Document][2052]**&#x20;
+- `term` **([string][2047] | [RegExp][2058])** Lowercased
 
 ## passagesOf
 
@@ -11116,13 +12799,13 @@ the document around an offset.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `snippets` **[Array][1927]<{at: [number][1925], text: [string][1923]}>**&#x20;
-- `needle` **[string][1923]?** Lowercased, for finding a passage in each section
+- `document` **[Document][2052]**&#x20;
+- `snippets` **[Array][2051]<{at: [number][2049], text: [string][2047]}>**&#x20;
+- `needle` **[string][2047]?** Lowercased, for finding a passage in each section
 
 ## first
 
-Type: [Map][1930]<[number][1925], [number][1925]>
+Type: [Map][2054]<[number][2049], [number][2049]>
 
 ## INDEX_LINE
 
@@ -11132,19 +12815,19 @@ A line of a converted document's index: a link to one of its sections.
 
 How many hits in one document a search looks through for their sections.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SECTIONS_PER_DOCUMENT
 
 How many sections of one document a search shows a passage from.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## TITLED_LIMIT
 
 How many sections titled with the words a search lists per document.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## titledSections
 
@@ -11155,48 +12838,48 @@ that mentions it.
 
 ### Parameters
 
-- `document` **[Document][1928]**&#x20;
-- `needle` **[string][1923]** Lowercased
+- `document` **[Document][2052]**&#x20;
+- `needle` **[string][2047]** Lowercased
 
-Returns **{titled: [Array][1927]<{section: [string][1923], in: [string][1923], words: [number][1925]}>, exact: [boolean][1926]}**&#x20;
+Returns **{titled: [Array][2051]<{section: [string][2047], in: [string][2047], words: [number][2049]}>, exact: [boolean][2050]}**&#x20;
 
 ## executeSearchDocuments
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## Hit
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `id` **[string][1923]**&#x20;
-- `title` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
-- `matches` **[number][1925]**&#x20;
-- `hits` **[Array][1927]<{line: [number][1925], text: [string][1923]}>?** In a source file, the lines
+- `id` **[string][2047]**&#x20;
+- `title` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
+- `matches` **[number][2049]**&#x20;
+- `hits` **[Array][2051]<{line: [number][2049], text: [string][2047]}>?** In a source file, the lines
   that say it, in place of passages
-- `titled` **[Array][1927]<{section: [string][1923], in: [string][1923], words: [number][1925]}>?** Sections named with the words
-- `inSections` **[number][1925]?** How many sections have the words, when more than are shown
-- `exact` **[boolean][1926]?** Whether a section is named exactly that; for ranking, not sent
-- `words` **[number][1925]?** How long the document is, for deciding whether to read it whole
-- `pages` **[number][1925]?**&#x20;
-- `lines` **[number][1925]?** A source file's length, in place of words
-- `missing` **[string][1923]?** The one word of the query it lacks, when no document had them all
-- `rank` **[number][1925]?** How many documents have the word it lacks; for ranking, not sent
+- `titled` **[Array][2051]<{section: [string][2047], in: [string][2047], words: [number][2049]}>?** Sections named with the words
+- `inSections` **[number][2049]?** How many sections have the words, when more than are shown
+- `exact` **[boolean][2050]?** Whether a section is named exactly that; for ranking, not sent
+- `words` **[number][2049]?** How long the document is, for deciding whether to read it whole
+- `pages` **[number][2049]?**&#x20;
+- `lines` **[number][2049]?** A source file's length, in place of words
+- `missing` **[string][2047]?** The one word of the query it lacks, when no document had them all
+- `rank` **[number][2049]?** How many documents have the word it lacks; for ranking, not sent
 
 ##
 
-Type: [Document][1928]
+Type: [Document][2052]
 
 ##
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## matchedBy
 
@@ -11209,47 +12892,56 @@ which is the one that says most about why it matched.
 
 ### Parameters
 
-- `index` **[number][1925]**&#x20;
+- `index` **[number][2049]**&#x20;
 
-## plainIf
+## ai/tools/documents/create
 
-What a new document is made with when it is to be kept as written.
-
-### Parameters
-
-- `plain` **[boolean][1926]**&#x20;
-
-Returns **Partial<[Document][1928]>**&#x20;
+`create_document`: a new document at a path whose folder is there.
 
 ## createDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## createDocumentDefinition
 
-###
+## createDocumentDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeCreateDocument
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+
+## ai/tools/documents/folder
+
+`create_folder`: a new, empty folder.
 
 ## createFolderDefinition
 
-Type: [ToolDefinition][1680]
+## createFolderDefinition
 
-###
+## createFolderDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeCreateFolder
 
 ### Parameters
 
-- `args` **{path: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+
+## ai/tools/documents/kept
+
+A place for what is kept from the web, for `save_web_page`.
+
+## folderToKeepIn
+
+### Parameters
+
+- `context` &#x20;
+- `path` &#x20;
 
 ## folderToKeepIn
 
@@ -11260,10 +12952,10 @@ does for create_document.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
-- `path` **([string][1923] | [undefined][1933])**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+- `path` **([string][2047] | [undefined][2057])**&#x20;
 
-Returns **[Promise][1931]<({id: [string][1923], path: [string][1923]} | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<({id: [string][2047], path: [string][2047]} | {error: [string][2047]})>**&#x20;
 
 ## keptFrom
 
@@ -11272,10 +12964,10 @@ was kept from, when the chat can see it there.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
-- `url` **[string][1923]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+- `url` **[string][2047]**&#x20;
 
-Returns **[Promise][1931]<([string][1923] | null)>** Its path
+Returns **[Promise][2055]<([string][2047] | null)>** Its path
 
 ## pathInProject
 
@@ -11287,10 +12979,10 @@ nobody's: its path would say where it is and what it is called.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
-- `id` **[string][1923]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+- `id` **[string][2047]**&#x20;
 
-Returns **[Promise][1931]<[string][1923]>** '' when it is not there
+Returns **[Promise][2055]<[string][2047]>** '' when it is not there
 
 ## newDocumentAt
 
@@ -11300,16 +12992,52 @@ and a name nothing there has. For a tool kept in a module of its own.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[Promise][1931]<({parentId: [string][1923], title: [string][1923], path: [string][1923]} | {error: [string][1923]})>**&#x20;
+Returns **[Promise][2055]<({parentId: [string][2047], title: [string][2047], path: [string][2047]} | {error: [string][2047]})>**&#x20;
+
+## ai/tools/documents/suggestions
+
+Suggestions: a change made to a document's text as the chat sees it, laid out in the text for the writer to accept or reject.
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
+
+## SUGGESTED_NOTE
+
+Type: [string][2047]
 
 ## SUGGESTED_NOTE
 
 What the model is told when its change waits on the writer in the text.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## suggests
 
@@ -11320,10 +13048,10 @@ proposed in the chat.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
-- `document` **[Document][1928]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+- `document` **[Document][2052]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## changesSeen
 
@@ -11334,11 +13062,11 @@ text's.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## SeenText
 
@@ -11346,33 +13074,33 @@ A document's text as the chat's model sees it, to change: as stored,
 read; the chat's own pending suggestions in it; and the text with those
 made and every other not, without the comments' markup.
 
-Type: {before: [Node][1943], own: [Array][1927]<[string][1923]>, text: [string][1923]}
+Type: {before: [Node][2067], own: [Array][2051]<[string][2047]>, text: [string][2047]}
 
 ## seenToChange
 
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `chatId` **([string][1923] | [undefined][1933])**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `chatId` **([string][2047] | [undefined][2057])**&#x20;
 
-Returns **[SeenText][1145]**&#x20;
+Returns **[SeenText][1302]**&#x20;
 
 ## SeenChange
 
 What a change to the text as the chat sees it came to.
 
-Type: [Object][1924]
+Type: [Object][2048]
 
 ### Properties
 
-- `changed` **[boolean][1926]** False when the text already read so
-- `suggesting` **[boolean][1926]**&#x20;
-- `suggested` **[Array][1927]<[string][1923]>** The suggestions it made or went into
-- `joined` **[Array][1927]<{id: [string][1923], into: [string][1923]}>** Those of the chat's
+- `changed` **[boolean][2050]** False when the text already read so
+- `suggesting` **[boolean][2050]**&#x20;
+- `suggested` **[Array][2051]<[string][2047]>** The suggestions it made or went into
+- `joined` **[Array][2051]<{id: [string][2047], into: [string][2047]}>** Those of the chat's
   own it joined to an older one
-- `withdrawn` **[Array][1927]<[string][1923]>** Those of the chat's own it took back
-- `resolved` **[Array][1927]\<CommentChange>** The comments whose passages a
+- `withdrawn` **[Array][2051]<[string][2047]>** Those of the chat's own it took back
+- `resolved` **[Array][2051]\<CommentChange>** The comments whose passages a
   change made at once took
 
 ## changeSeen
@@ -11387,17 +13115,17 @@ with the turn, threads and all, so rewinding takes it back.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `tool` **[string][1923]**&#x20;
-- `seen` **[SeenText][1145]**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `tool` **[string][2047]**&#x20;
+- `seen` **[SeenText][1302]**&#x20;
   - `seen.before` &#x20;
   - `seen.own` &#x20;
 
-- `written` **[string][1923]**&#x20;
+- `written` **[string][2047]**&#x20;
 
-Returns **([SeenChange][1432] | {error: [string][1923]})**&#x20;
+Returns **([SeenChange][1709] | {error: [string][2047]})**&#x20;
 
 ## suggestionThreads
 
@@ -11408,42 +13136,42 @@ that one's thread and itself gone; and one it took back, closed.
 
 ### Parameters
 
-- `threads` **Record<[string][1923], CommentThread>**&#x20;
-- `doc` **[Node][1943]** With the change made
-- `into` **Record<[string][1923], [string][1923]>**&#x20;
-- `own` **[Array][1927]<[string][1923]>** Oldest first
-- `ids` **[Array][1927]<[string][1923]>** Those the change made, in the text's order
-- `$5` **[Object][1924]**&#x20;
+- `threads` **Record<[string][2047], CommentThread>**&#x20;
+- `doc` **[Node][2067]** With the change made
+- `into` **Record<[string][2047], [string][2047]>**&#x20;
+- `own` **[Array][2051]<[string][2047]>** Oldest first
+- `ids` **[Array][2051]<[string][2047]>** Those the change made, in the text's order
+- `$5` **[Object][2048]**&#x20;
   - `$5.suggesting` &#x20;
   - `$5.chat` &#x20;
   - `$5.name` &#x20;
 
-Returns **{changes: [Array][1927]\<CommentChange>, suggested: [Array][1927]<[string][1923]>, joined: [Array][1927]<{id: [string][1923], into: [string][1923]}>, withdrawn: [Array][1927]<[string][1923]>}**&#x20;
+Returns **{changes: [Array][2051]\<CommentChange>, suggested: [Array][2051]<[string][2047]>, joined: [Array][2051]<{id: [string][2047], into: [string][2047]}>, withdrawn: [Array][2051]<[string][2047]>}**&#x20;
 
 ## next
 
-Type: [Map][1930]<[string][1923], (CommentThread | null)>
+Type: [Map][2054]<[string][2047], (CommentThread | null)>
 
 ## saying
 
 ### Parameters
 
 - `thread` **CommentThread**&#x20;
-- `each` **[string][1923]**&#x20;
+- `each` **[string][2047]**&#x20;
 
 Returns **CommentThread**&#x20;
 
 ## joined
 
-Type: [Array][1927]<{id: [string][1923], into: [string][1923]}>
+Type: [Array][2051]<{id: [string][2047], into: [string][2047]}>
 
 ## withdrawn
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## suggested
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## answerSeen
 
@@ -11452,12 +13180,12 @@ What the model is told of a change it made to the text as it sees it.
 ### Parameters
 
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `change` **[SeenChange][1432]**&#x20;
+- `document` **[Document][2052]**&#x20;
+- `change` **[SeenChange][1709]**&#x20;
 - `names` &#x20;
-- `counts` **Record<[string][1923], [number][1925]>** What a write made at once says it wrote
+- `counts` **Record<[string][2047], [number][2049]>** What a write made at once says it wrote
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
 
 ## settledSuggestions
 
@@ -11466,40 +13194,48 @@ be told on its next turn: each with the document it was in, and when.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `chat` &#x20;
 
-Returns **[Promise][1931]<[Array][1927]<{suggestion: [string][1923], path: [string][1923], accepted: [boolean][1926], at: [number][1925]}>>**&#x20;
+Returns **[Promise][2055]<[Array][2051]<{suggestion: [string][2047], path: [string][2047], accepted: [boolean][2050], at: [number][2049]}>>**&#x20;
+
+## ai/tools/documents/update
+
+`update_document`: a document's whole body, rewritten.
 
 ## updateDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## updateDocumentDefinition
 
-###
+## updateDocumentDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeUpdateDocument
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
+
+## ai/tools/documents/move
+
+`move_document`: a document or a folder renamed, moved, or both.
 
 ## moveDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## moveDocumentDefinition
 
-###
+## moveDocumentDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeMoveDocument
 
 ### Parameters
 
-- `args` **{path: [string][1923], to: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047], to: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## moveProposedNote
 
@@ -11508,35 +13244,23 @@ still is, since the next call in the turn has to name it there.
 
 ### Parameters
 
-- `from` **[string][1923]**&#x20;
+- `from` **[string][2047]**&#x20;
 
-## placeToMoveTo
+## ai/tools/documents/delete
 
-Where a document would go, and under what name, or why it can't.
+`delete_document`: a document or a folder, to the trash.
 
-### Parameters
+## DELETE_PROPOSED_NOTE
 
-- `api` **DocumentsApi**&#x20;
-- `storyId` **[string][1923]**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `to` **([string][1923] | [undefined][1933])** The full path it should have
-- `sees` &#x20;
+Type: [string][2047]
 
-Returns **({parentId: [string][1923], title: [string][1923], path: [string][1923]} | {error: [string][1923]})**&#x20;
+## DELETE_PROPOSED_NOTE
 
-## moveTo
+Type: [string][2047]
 
-Move a document to a place `placeToMoveTo` gave. The links to it, and from
-it, still go where they went: those that would not are written again, and
-which documents changed comes back.
+## DELETE_PROPOSED_NOTE
 
-### Parameters
-
-- `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
-- `target` **{parentId: [string][1923], title: [string][1923]}**&#x20;
-
-Returns **{relinked: [Array][1927]<[string][1923]>}**&#x20;
+Type: [string][2047]
 
 ## DELETE_PROPOSED_NOTE
 
@@ -11546,15 +13270,11 @@ that it goes to the trash, the model told the writer it was in the trash.
 This one was not enough either until the description said a delete can wait
 on the writer too.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## deleteDocumentDefinition
 
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeDeleteDocument
 
@@ -11565,12 +13285,24 @@ past the turn brings it back from the trash.
 
 ### Parameters
 
-- `args` **{path: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
+
+## ai/tools/documents/edit
+
+`edit_document`: passages of a document replaced, the rest left as it is.
+
+## editDocumentDefinition
+
+## editDocumentDefinition
+
+## editDocumentDefinition
+
+## editDocumentDefinition
 
 ## editDocumentDefinition
 
@@ -11579,36 +13311,7 @@ takes more than that, several changes as `edits` and `all` for every place
 a passage appears (`editsOf`), which a caller that pays a round trip for
 each call is offered: a connected app (`apps/tools.js`).
 
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## squash
-
-Whitespace as one space, for telling a wrong quote from a wrongly spaced one.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-## nearestContext
-
-The lines of a document most like the passage that was not found, for a
-model to see what it misquoted. Likeness is shared word bigrams against the
-passage's first line; the window is that line with one either side.
-
-### Parameters
-
-- `content` **[string][1923]**&#x20;
-- `passage` **[string][1923]**&#x20;
-
-Returns **[string][1923]** A few lines of the document, or its opening when nothing is alike
-
-##
-
-Type: [string][1923]
+Type: [ToolDefinition][1933]
 
 ## MissWording
 
@@ -11617,7 +13320,7 @@ what a call with one `old` and `new` is told, for which each is empty:
 which edit, that the ones before it had been made to the text it was
 looked for in, that `all` changes every place, and that none was made.
 
-Type: {which: [string][1923], after: [string][1923], orAll: [string][1923], none: [string][1923]}
+Type: {which: [string][2047], after: [string][2047], orAll: [string][2047], none: [string][2047]}
 
 ## missedQuote
 
@@ -11625,12 +13328,12 @@ What the model is told when its quote is not in the text once.
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
-- `content` **[string][1923]** The text as the model sees it
-- `quoted` **[string][1923]** As the model gave it
-- `plainQuote` **[string][1923]** Without any markup
-- `count` **[number][1925]**&#x20;
-- `said` **[MissWording][1475]**&#x20;
+- `path` **[string][2047]**&#x20;
+- `content` **[string][2047]** The text as the model sees it
+- `quoted` **[string][2047]** As the model gave it
+- `plainQuote` **[string][2047]** Without any markup
+- `count` **[number][2049]**&#x20;
+- `said` **[MissWording][1754]**&#x20;
   - `said.which` &#x20;
   - `said.after` &#x20;
   - `said.orAll` &#x20;
@@ -11641,13 +13344,13 @@ What the model is told when its quote is not in the text once.
 One change to a passage, as a call asks for it: the passage as it reads
 now, what it becomes, and whether every place it appears is meant.
 
-Type: {old: [string][1923], new: [string][1923], all: [boolean][1926]}
+Type: {old: [string][2047], new: [string][2047], all: [boolean][2050]}
 
 ## NO_PASSAGE
 
 What a call is told when it names no passage.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## editsOf
 
@@ -11657,14 +13360,14 @@ for itself or the call with `all` for every one.
 
 ### Parameters
 
-- `args` **Record<[string][1923], any>**&#x20;
+- `args` **Record<[string][2047], any>**&#x20;
 
-Returns **({edits: [Array][1927]<[PassageEdit][1478]>, listed: [boolean][1926]} | {error: [string][1923]})** The
+Returns **({edits: [Array][2051]<[PassageEdit][1757]>, listed: [boolean][2050]} | {error: [string][2047]})** The
 changes, and whether they came as a list
 
 ## edits
 
-Type: [Array][1927]<[PassageEdit][1478]>
+Type: [Array][2051]<[PassageEdit][1757]>
 
 ## placesOf
 
@@ -11673,21 +13376,21 @@ a passage is counted at.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `passage` **[string][1923]**&#x20;
+- `text` **[string][2047]**&#x20;
+- `passage` **[string][2047]**&#x20;
 
-Returns **[Array][1927]<[number][1925]>**&#x20;
+Returns **[Array][2051]<[number][2049]>**&#x20;
 
 ## places
 
-Type: [Array][1927]<[number][1925]>
+Type: [Array][2051]<[number][2049]>
 
 ## TextChange
 
 A change to a document's text, comments and all: the stretch of it that
 goes, what goes there, and the comments whose words went with it.
 
-Type: {from: [number][1925], to: [number][1925], new: [string][1923], resolved: [Array][1927]<[string][1923]>}
+Type: {from: [number][2049], to: [number][2049], new: [string][2047], resolved: [Array][2051]<[string][2047]>}
 
 ## passageChanged
 
@@ -11704,12 +13407,12 @@ be in the document once as it is written, markup and all.
 
 ### Parameters
 
-- `text` **[string][1923]** The document's text, comments and all
+- `text` **[string][2047]** The document's text, comments and all
 - `names` &#x20;
-- `quote` **[string][1923]** The passage, without any markup
-- `written` **[string][1923]** What it becomes, without any
+- `quote` **[string][2047]** The passage, without any markup
+- `written` **[string][2047]** What it becomes, without any
 
-Returns **([TextChange][1486] | {count: [number][1925]})** The change to make, or how many
+Returns **([TextChange][1765] | {count: [number][2049]})** The change to make, or how many
 times the passage is there when that is not once
 
 ## placesChanged
@@ -11724,14 +13427,14 @@ comments (`editPlacesAroundComments`), reading the text once for them all.
 
 ### Parameters
 
-- `text` **[string][1923]** The document's text, comments and all
+- `text` **[string][2047]** The document's text, comments and all
 - `names` &#x20;
-- `places` **[Array][1927]<[number][1925]>** Where the passage is, in the text as the model
+- `places` **[Array][2051]<[number][2049]>** Where the passage is, in the text as the model
   reads it, in order
-- `length` **[number][1925]** How long it is there
-- `written` **[string][1923]** What it becomes, without any markup
+- `length` **[number][2049]** How long it is there
+- `written` **[string][2047]** What it becomes, without any markup
 
-Returns **{text: [string][1923], resolved: [Array][1927]<[string][1923]>}** The text with every place
+Returns **{text: [string][2047], resolved: [Array][2051]<[string][2047]>}** The text with every place
 changed, and the comments resolved
 
 ## changedAt
@@ -11741,16 +13444,16 @@ in one pass.
 
 ### Parameters
 
-- `text` **[string][1923]**&#x20;
-- `places` **[Array][1927]<[number][1925]>** Where each stretch starts, in order
-- `length` **[number][1925]**&#x20;
-- `written` **[string][1923]** What each becomes
+- `text` **[string][2047]**&#x20;
+- `places` **[Array][2051]<[number][2049]>** Where each stretch starts, in order
+- `length` **[number][2049]**&#x20;
+- `written` **[string][2047]** What each becomes
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## pieces
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ## editsMade
 
@@ -11761,33 +13464,33 @@ write, so the edits are made together or not at all.
 
 ### Parameters
 
-- `before` **[string][1923]** The document's text, as stored or as the chat
+- `before` **[string][2047]** The document's text, as stored or as the chat
   sees it
-- `asked` **{edits: [Array][1927]<[PassageEdit][1478]>, listed: [boolean][1926]}**&#x20;
+- `asked` **{edits: [Array][2051]<[PassageEdit][1757]>, listed: [boolean][2050]}**&#x20;
   - `asked.edits` &#x20;
   - `asked.listed` &#x20;
 
-- `how` **[Object][1924]**&#x20;
-  - `how.path` **[string][1923]** As the model gave it
-  - `how.seen` **[boolean][1926]** Whether the text is the document as the chat
+- `how` **[Object][2048]**&#x20;
+  - `how.path` **[string][2047]** As the model gave it
+  - `how.seen` **[boolean][2050]** Whether the text is the document as the chat
     sees it, in which a quote may carry a suggestion's markup
   - `how.names` &#x20;
 
 ##
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## only
 
-Type: ({old: [string][1923], new: [string][1923]} | null)
+Type: ({old: [string][2047], new: [string][2047]} | null)
 
 ## resolved
 
-Type: [Array][1927]<[string][1923]>
+Type: [Array][2051]<[string][2047]>
 
 ##
 
-Type: [TextChange][1486]
+Type: [TextChange][1765]
 
 ## executeEditDocument
 
@@ -11798,7 +13501,7 @@ at all, and with `all`, every place a passage appears.
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## editDocument
 
@@ -11811,29 +13514,148 @@ words it took.
 
 ### Parameters
 
-- `context` **[ToolContext][1686]**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 - `api` **DocumentsApi**&#x20;
-- `document` **[Document][1928]**&#x20;
+- `document` **[Document][2052]**&#x20;
 - `names` &#x20;
-- `path` **[string][1923]** As the model gave it
-- `asked` **{edits: [Array][1927]<[PassageEdit][1478]>, listed: [boolean][1926]}**&#x20;
+- `path` **[string][2047]** As the model gave it
+- `asked` **{edits: [Array][2051]<[PassageEdit][1757]>, listed: [boolean][2050]}**&#x20;
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
+
+## ai/tools/comments/common
+
+What the comment tools share: comments on passages, the writer's and the model's.
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+### Parameters
+
+- `api` &#x20;
+- `documentId` &#x20;
+- `ids` &#x20;
+- `how` &#x20;
+
+## resolving
+
+A document's threads marked resolved, as the changes to record: those it
+has of these ids that are not resolved already.
+
+### Parameters
+
+- `api` **DocumentsApi**&#x20;
+- `documentId` **[string][2047]**&#x20;
+- `ids` **[Array][2051]<[string][2047]>**&#x20;
+- `how` &#x20;
+
+Returns **[Array][2051]\<CommentChange>**&#x20;
+
+## resolvedNote
+
+The comments an edit resolved, for the model to see what went with the old
+words: each by its id, with what its first post said.
+
+### Parameters
+
+- `changes` **[Array][2051]\<CommentChange>**&#x20;
+- `names` &#x20;
+
+## commentable
+
+A text document a comment tool can work on, or what to tell the model.
+
+### Parameters
+
+- `api` **DocumentsApi**&#x20;
+- `storyId` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
+- `sees` &#x20;
+- `context` **[ToolContext][1939]** Whose call it is
+
+Returns **({document: [Document][2052]} | {error: [string][2047]})**&#x20;
+
+## postBy
+
+A post as a tool's caller makes one: the model's, under the name of who is
+asking where that isn't the chat's own model (a connected app, by its
+connection's name).
+
+### Parameters
+
+- `context` **[ToolContext][1939]**&#x20;
+- `said` **[string][2047]**&#x20;
+
+## noComment
+
+What the model is told when it names a comment that is not there.
+
+### Parameters
+
+- `args` **{path: [string][2047], id: [string][2047]}**&#x20;
+
+## ai/tools/documents/append
+
+`append_document`: text added to the end of a document.
 
 ## appendDocumentDefinition
 
-Type: [ToolDefinition][1680]
+## appendDocumentDefinition
 
-###
+## appendDocumentDefinition
 
-Type: const
+Type: [ToolDefinition][1933]
 
 ## executeAppendDocument
 
 ### Parameters
 
-- `args` **{path: [string][1923], text: [string][1923]}**&#x20;
-- `context` **[ToolContext][1686]**&#x20;
+- `args` **{path: [string][2047], text: [string][2047]}**&#x20;
+- `context` **[ToolContext][1939]**&#x20;
 
 ## appendTarget
 
@@ -11845,12 +13667,12 @@ for a preview.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
-- `chatId` **([string][1923] | [undefined][1933])**&#x20;
-- `path` **[string][1923]** Whole, as the call has it
-- `propose` **[boolean][1926]?** The chat asks before changing documents (optional, default `false`)
+- `storyId` **[string][2047]**&#x20;
+- `chatId` **([string][2047] | [undefined][2057])**&#x20;
+- `path` **[string][2047]** Whole, as the call has it
+- `propose` **[boolean][2050]?** The chat asks before changing documents (optional, default `false`)
 
-Returns **[Promise][1931]<({documentId: [string][1923], suggested: [boolean][1926]} | null)>**&#x20;
+Returns **[Promise][2055]<({documentId: [string][2047], suggested: [boolean][2050]} | null)>**&#x20;
 
 ## appendedText
 
@@ -11862,7 +13684,18 @@ chat that asks first make.
 
 - `text` **unknown**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
+
+## ai/tools/documents/proposals
+
+What the writer's Accept runs, for a change a chat that asks first proposed.
+
+## applyProposal
+
+### Parameters
+
+- `storyId` &#x20;
+- `edit` &#x20;
 
 ## applyProposal
 
@@ -11876,2203 +13709,10 @@ told.
 
 ### Parameters
 
-- `storyId` **[string][1923]**&#x20;
+- `storyId` **[string][2047]**&#x20;
 - `edit` **DocumentEdit** As proposed
 
-Returns **[Promise][1931]<({documentId: [string][1923], path: [string][1923], old: [string][1923], new: [string][1923]} | {error: [string][1923]})>**&#x20;
-
-## ai/tools/everywhere
-
-The tools switched for the whole app, where a profile
-switches only the group they are in: every tool but the documents' and the
-skills (./choice.js).
-
-A tool is on wherever its group is, unless it is off here; and one that
-may ask the writer first is asked about, or always allowed, here too. Each
-is kept with what it is a tool of, so it goes where that goes: a server's
-on the server's own row, by the tool's own name, and the app's own (the
-web's, Python's, the RPG's) in the app's settings. What the web's ask
-about is the web search's to say (web/config.js).
-
-## ToolSetting
-
-How a tool is set for the whole app: off, on, or for one that may ask the
-writer before it runs, asking first or always allowed.
-
-Type: (`"off"` | `"on"` | `"ask"` | `"always"`)
-
-## offEverywhere
-
-Whether a tool is switched off for the whole app.
-
-### Parameters
-
-- `name` **[string][1923]** The tool, as the model calls it
-
-Returns **[boolean][1926]**&#x20;
-
-## mayAsk
-
-Whether a tool is one that may ask the writer before it runs: a server's,
-and the web's two that fetch an address the model names.
-
-### Parameters
-
-- `name` **[string][1923]**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## settingOf
-
-How a tool is set for the whole app.
-
-### Parameters
-
-- `name` **[string][1923]** The tool, as the model calls it
-
-Returns **[ToolSetting][1515]**&#x20;
-
-## ai/tools/explore
-
-`explore_documents`: the model asking for a folder, a
-document, or the whole project to be explored, and waiting for it.
-
-Explore is a finding aid (see `jobs/explore.js`): a paragraph on what was
-explored and a line on each document in it, written by another request
-from their text, for the model to know where to read. So the answer is
-that paragraph and the listing with its lines, which is small, and the
-model reads what they point to; it is not handed the text. For one
-document it is the paragraph and the document's sections, with a line on
-each long one, as `describe_document` gives them. What is
-current is not read again, so a second call over the same folder answers
-at once.
-
-The writer reads the answer as it is, in the turn where the call was made
-(`ToolContext.show`), and the model is told so: it says what it makes of
-it rather than repeating it. One that reads a lot asks the writer first,
-with its size. It runs on the model the chat runs on (`ToolContext.preset`).
-
-The writer's `/explore` runs the same thing (`exploreFor`), and writes
-the answer into their turn.
-
-## EXPLORE_DOCUMENTS
-
-Type: [string][1923]
-
-## EXPLORE_DOCUMENTS
-
-The tool's name.
-
-Type: [string][1923]
-
-## EXPLORE_TIMEOUT_MS
-
-How long a call may take: a shelf of books is an hour of requests on a
-model at home, and the wait to be allowed is in it too.
-
-## exploreDocumentsDefinition
-
-###
-
-Type: const
-
-## Explored
-
-What exploring answers with.
-
-Type: [Object][1924]
-
-### Properties
-
-- `path` **[string][1923]** What was explored, as the tools give it: a folder's with a slash
-- `name` **[string][1923]** What it is called in a heading: `Notes/`, `the project`
-- `about` **[string][1923]** Explore's paragraph on it
-- `listing` **[string][1923]?** For a folder: what it holds, with each line
-
-## linedOnly
-
-The sections that have a line, and the ones they are in: the rest of the
-tree is `describe_document`'s to give.
-
-### Parameters
-
-- `nodes` &#x20;
-
-## exploreFor
-
-Explore something and say what it holds: for the model's call and the
-writer's command alike, each with its own way of asking first.
-
-### Parameters
-
-- `asked` **[string][1923]** The path, as typed or called; empty for the project
-- `context` **[ToolContext][1686]**&#x20;
-
-Returns **[Promise][1931]<([Explored][1528] | {declined: `true`} | {error: [string][1923]})>**&#x20;
-
-## executeExploreDocuments
-
-The model's call: explore, show the writer what came of it, and answer
-with the same.
-
-### Parameters
-
-- `args` &#x20;
-- `context` **[ToolContext][1686]?** (optional, default `{}`)
-
-Returns **[Promise][1931]\<Record<[string][1923], any>>**&#x20;
-
-## outline
-
-A document's sections as plain lines, indented by depth: each title, and
-the line on it where there is one.
-
-### Parameters
-
-- `nodes` &#x20;
-- `depth` **[number][1925]?** (optional, default `0`)
-
-Returns **[string][1923]**&#x20;
-
-## exploredText
-
-What the writer's `/explore` puts in their turn: the paragraph, and what
-a folder holds or a document's sections under it, as the model reads it.
-
-### Parameters
-
-- `explored` **[Explored][1528]**&#x20;
-
-Returns **[string][1923]**&#x20;
-
-## ai/tools
-
-Tool registry and exports for AI tools.
-Tools allow the model to perform actions and get results during chat.
-
-## Adding New Tools
-
-To add a new tool:
-
-1.  Create a new file in this directory (e.g., `myTool.js`)
-2.  Export the tool definition and execute function
-3.  Import and register it in this file
-
-### Examples
-
-```javascript
-// In myTool.js
-export const myToolDefinition = {
-  type: 'function',
-  function: {
-    name: 'my_tool',
-    description: 'Does something useful',
-    parameters: { type: 'object', properties: { ... }, required: [...] }
-  }
-}
-export async function executeMyTool(args) { ... }
-
-// In index.js
-import { myToolDefinition, executeMyTool } from './myTool.js'
-toolRegistry.register('my_tool', myToolDefinition, executeMyTool)
-
-## Skills
-
-A skill is a tool whose work is another inference — a role the model hands
-the turn to and gets an answer back from. They live in ../skills and are
-registered here like anything else, because to the model that is all they
-are: a tool it calls. Every skill the model may call is registered, from the
-registry rather than by name; see ../skills/index.js.
-
-A skill can have tools of its own, drawn from the ones registered here —
-another skill among them, up to SKILL_MAX_DEPTH. It names them and
-getToolDefinitionsFor hands back the definitions.
-
-A skill that joins the conversation rather than running on its own is not a
-tool of its own. The model loads every one of those through `use_skill`
-(./useSkill.js), which is in the skills group too, so the group's switch
-covers it; each skill it offers keeps a switch of its own, by its name, as
-if it were a tool.
-
-## Which are offered
-
-Every group is switched the same way, on a profile and on a chat started
-from it: on unless switched off, so something added later is on wherever
-nothing said otherwise, except in a profile written to offer only some
-(Blank and Roleplay). See ./choice.js. A group that can't be offered here
-isn't, whatever the switches say: the web without a service set up, and
-Python outside the desktop app or without its extension.
-
-## Tools from MCP servers
-
-Each server the writer connected is a group of its own, its tools named
-`<prefix>__<tool>` (see ../../mcp/names.js) and registered from what the
-server offered when it was last listed. See ../../mcp/servers.js.
-
-## Explore
-
-`explore_documents` (./explore.js) is a document tool, in the documents
-group. It is the one that runs a
-job, and the turn waits on it; see jobs/explore.js.
-
-## The web
-
-`web_search` and `read_web_page` (./web.js) are a group of their own,
-offered while a service is set up to search. See ../../web/config.js.
-
-## Python
-
-`run_python` (./python.js) runs the model's code, or a script kept in the
-project, in the desktop app, in a session for each chat, with the project
-read-only at `/project`. A group of its own, offered while the Python
-extension is on.
-
-## Calls still being written
-
-A call's arguments stream in a token at a time. `./progress.js` says what
-one in flight is doing, for the chat to show the prose growing, and
-`./streamedAppends.js` shows an `append_document` call's text at the end of
-its document while the editor has it open (../../editor/streaming.js). The
-text is written only when the call runs.
-```
-
-## TOOL_GROUP_LABELS
-
-The app's own tool groups, in the order they are listed, a server's coming
-after Python. The keys are stored on chats and profiles that switch a group
-off, so renaming one orphans that setting — change the label, not the key.
-
-Type: Record<[string][1923], [string][1923]>
-
-## SKILL_TIMEOUT_MS
-
-How long a skill may take. It runs whole inferences rather than a lookup, and
-with tools of its own it runs up to SKILL_MAX_ROUNDS of them, so the limit
-that suits a document read would cut off every call on a slow model.
-
-## builtInTools
-
-The built-in skills registered as tools, as last made.
-
-##
-
-Type: [Array][1927]<[string][1923]>
-
-## registerBuiltInTools
-
-Register every built-in skill the model may call, as the tool its SKILL.md
-describes, and the harness's while it runs (`setTrialSkills` in
-../skills). None of the app's own is one yet: Compact is the writer's.
-
-One already registered is left where it is, so a change to the library does
-not move the built-ins in the list the model is offered.
-
-## libraryTools
-
-The tools the writer's own skills are registered under, as last made.
-
-##
-
-Type: [Array][1927]<[string][1923]>
-
-## registerLibraryTools
-
-Register the writer's own skills the model may call, in place of whatever
-was registered for them before: their library changes while the app runs.
-One that would take a name another tool already answers to is left out
-rather than allowed to replace it.
-
-And `use_skill`, when there is a skill to load with it, listing them all.
-
-## SERVER_TOOL_TIMEOUT_MS
-
-How long a server's tool may take. It is someone else's service, doing who
-knows what — a search, a page fetched and summarised — and the limit that
-suits a document read would cut most of them off.
-
-Type: [number][1925]
-
-## serverTools
-
-The tools the servers are registered under, as last made.
-
-##
-
-Type: [Array][1927]<[string][1923]>
-
-## serverToolDefinition
-
-A server's tool as the model is told of it: the description the server
-gave, which is what the writer was shown when they added it, and its input
-schema as the parameters.
-
-### Parameters
-
-- `tool` &#x20;
-
-## inputSchema
-
-Type: Record<[string][1923], any>
-
-##
-
-Type: const
-
-## runServerTool
-
-Run a server's tool: its answer as the model reads it, or what went wrong,
-said the way the writer would be told.
-
-### Parameters
-
-- `serverId` **[string][1923]**&#x20;
-- `name` **[string][1923]** The server's name for the tool
-- `args` **Record<[string][1923], any>**&#x20;
-- `signal` **AbortSignal?** The call's, which the server is told of
-
-Returns **[Promise][1931]<([string][1923] | {error: [string][1923]})>**&#x20;
-
-## registerServerTools
-
-Register every connected server's tools, in place of whatever was
-registered for them before. A tool whose name another tool already answers
-to is left out rather than allowed to replace it.
-
-## KEPT_GROUP
-
-The group whose calls went back with the conversation before every call
-did. A turn written then still sends these, and only these; one written
-since sends every call it made. See ai/context/build.js.
-
-Type: [string][1923]
-
-## keptInConversation
-
-Whether a call to this tool goes back from a turn written while only the
-document calls did, until a summary stands in for it.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]**&#x20;
-
-## offersDocuments
-
-Whether a chat is offered any of the document tools, by its own switches.
-One that is reaches the project, and every turn of it carries the project
-block; see composables/useAIContext.js.
-
-### Parameters
-
-- `choice` &#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## getToolTimeout
-
-The time limit a tool has asked for, if it has asked for one.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **([number][1925] | [undefined][1933])** Milliseconds, Infinity for none, or undefined to
-use the caller's default
-
-## getToolDefinitions
-
-Get tool definitions for API requests
-
-## groupOfTool
-
-The group a tool is registered in: undefined for what is no tool here.
-
-### Parameters
-
-- `name` **[string][1923]**&#x20;
-
-Returns **([string][1923] | [undefined][1933])**&#x20;
-
-## groupAvailable
-
-Whether a group can be offered here at all, whatever a chat's switches
-say: the web while its extension is on and a service is set up to search,
-Python while its extension is on in the desktop app. A server's tools are registered only
-while it can be reached, and every other group always can be.
-
-### Parameters
-
-- `group` **([string][1923] | [undefined][1933])**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## getEnabledToolDefinitions
-
-Tool definitions minus whatever a chat has switched off (./choice.js),
-whatever is off for the whole app (./everywhere.js), and any group that
-can't be offered here.
-
-A skill the model loads is switched off by its name, like any tool, and
-that takes it out of `use_skill`'s list; with none left, `use_skill` goes.
-
-### Parameters
-
-- `choice` &#x20;
-
-## getToolDefinitionsFor
-
-Definitions for a named set of tools — what a skill gets to work with.
-
-A skill's tools belong to its role, the way its prompt does, so this takes
-the names as given. The chat's own selection is deliberately not consulted:
-those switches say what the assistant the writer is talking to may do, and
-the Director is not that assistant. Reading them here would mean switching
-off RPG Tools quietly put the Director back to guessing at the outcomes
-its advice turns on, with nothing to say it had.
-
-Skills are the exception, and only because of how deep they already are.
-Every skill runs inside the turn that called it, sharing its budget and its
-clock, so a skill reaching a skill is a nesting a model would be choosing the
-depth of. SKILL_MAX_DEPTH is where that stops: at the last permitted depth
-the skills are dropped from the names and everything else is offered as
-asked. A role naming a skill it cannot have loses that one tool, not its
-turn.
-
-### Parameters
-
-- `names` **[Array][1927]<[string][1923]>** Tool names the skill's role needs
-- `depth` **[number][1925]?** How many skills deep the caller already is. The
-  turn itself is 0, so a skill's own tools resolve at 1 by default. (optional, default `1`)
-
-## isSkill
-
-Whether this name belongs to a skill — a tool whose work is another
-inference, rather than a lookup or a roll.
-
-getToolDefinitionsFor asks, because a skill is the one kind of tool whose
-cost is another turn of the loop it is already inside. See SKILL_MAX_DEPTH.
-`use_skill` is in the skills group and is not one: it hands back text, and
-runs nothing.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]**&#x20;
-
-## drawsByChance
-
-Whether a call to this tool is a draw: dice, the oracle, a table, tarot or
-names, every tool in the RPG group. Asked for twice in one round, such a
-call is two draws rather than a repeat. See ai/rounds.js.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]**&#x20;
-
-## toolGroupOf
-
-The group a tool is in: for the switch over a skill, which is its group's.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **([string][1923] | [undefined][1933])** Undefined if no tool has that name
-
-## handsOverReply
-
-Whether calling this tool hands the turn's reply to it: a skill whose answer
-is the reply. The turn runs it, puts what it writes in front of the writer
-as the answer, and ends there — the model that called it does not get the
-text back to rewrite. See runCompletionLoop in composables/useAIChat.js.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]**&#x20;
-
-## getToolGroups
-
-Registered tools arranged into groups, for the settings UI: where each
-comes from, the documents first, then the web, Python and each server, then
-the skills and the RPG tools. Only the groups that can be offered here.
-
-## labels
-
-Type: Record<[string][1923], [string][1923]>
-
-## hasTool
-
-Whether the model has a tool by this name: for keeping a skill of the
-writer's from taking one.
-
-### Parameters
-
-- `name` **[string][1923]**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## executeTool
-
-Execute a tool call
-
-### Parameters
-
-- `toolCall` &#x20;
-- `context` &#x20;
-
-## hasTools
-
-Check if any tools are available
-
-Returns **[boolean][1926]** True if tools are registered
-
-## mcp/names
-
-What a server's tools are called to the model, and the group
-they are switched by.
-
-A server's tools reach the model as `<prefix>__<tool>`, the way Claude Code
-names them, cut to what a function name may be: 64 characters of letters,
-digits, `_` and `-`. The prefix is made from the server's name once, when
-it is added, and kept: a chat's switches and a turn's record name tools by
-these names, and a rename that changed them would orphan both.
-
-## SERVER_GROUP_PREFIX
-
-What a server's tool group is keyed by, before the server's id.
-
-Type: [string][1923]
-
-## MAX_PREFIX
-
-The longest a prefix is made, leaving the tool most of the name.
-
-Type: [number][1925]
-
-## serverGroup
-
-The group a server's tools are registered under.
-
-### Parameters
-
-- `serverId` **[string][1923]**&#x20;
-
-Returns **[string][1923]**&#x20;
-
-## serverOfGroup
-
-Whether a group is a server's, and which.
-
-### Parameters
-
-- `group` **([string][1923] | [undefined][1933])**&#x20;
-
-Returns **([string][1923] | null)** The server's id, or null for a group of the app's own
-
-## slug
-
-Text as a function name may hold it: letters, digits, `_` and `-`, with a
-run of anything else as one `_`.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-Returns **[string][1923]**&#x20;
-
-## serverPrefix
-
-The prefix for a server being added, from its name, unlike any other
-server's.
-
-### Parameters
-
-- `name` **[string][1923]** What the writer called it
-- `taken` **[Array][1927]<[string][1923]>?** The other servers' prefixes (optional, default `[]`)
-
-Returns **[string][1923]**&#x20;
-
-## exposedNames
-
-The names a server's tools reach the model by, in the order given. A name
-that would come out the same as one already taken, or one before it, once
-cut to length, gets a number.
-
-### Parameters
-
-- `prefix` **[string][1923]** The server's
-- `tools` **[Array][1927]<[string][1923]>** The tools' own names
-- `taken` **[Array][1927]<[string][1923]>?** Names its other tools already have (optional, default `[]`)
-
-Returns **[Array][1927]<[string][1923]>**&#x20;
-
-## names
-
-Type: [Array][1927]<[string][1923]>
-
-## ai/tools/names
-
-Generates plausible modern American names for NPCs.
-
-The pools are pre-filtered to one demographic slice (white / English) — see
-./data/names.js. Gender and count are the only inputs; widening that would
-mean shipping more of the source data.
-
-Draws are weighted, so a scene full of generated NPCs reads like a real
-roster — mostly familiar names with the occasional unusual one — rather than
-a uniform sample where every name feels equally rare.
-
-## GENDERS
-
-## GENDERS
-
-## GENDERS
-
-The two pools there are. See ./data/names.js for why there are two.
-
-## MAX_NAMES
-
-Enough for a tavern's worth of NPCs; past this the model is looping.
-
-Type: [number][1925]
-
-## pickWeighted
-
-Draw one entry, weighted. Builds no lookup table: the pools are sorted by
-descending weight, so the common names that dominate the mass are found in
-the first handful of steps.
-
-### Parameters
-
-- `pool` **[Array][1927]<[WeightedName][1178]>** \[name, weight] pairs, heaviest first
-- `total` **[number][1925]** Sum of the pool's weights
-
-Returns **[string][1923]**&#x20;
-
-## sumWeights
-
-### Parameters
-
-- `pool` **[Array][1927]<[WeightedName][1178]>**&#x20;
-
-## generateNamesDefinition
-
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## executeGenerateNames
-
-### Parameters
-
-- `args` &#x20;
-
-## ai/tools/progress
-
-What a tool call in flight is doing, for the chat to show
-while the model is still writing the call.
-
-A model writing prose into a tool call is silent for as long as the prose
-takes, because the words go into the call's arguments rather than the
-message. This reads the arguments as they arrive — the path first, since it
-is short and comes early, then the passage being written — so the writer
-watches the chapter grow instead of a spinner.
-
-## ToolProgress
-
-Type: [Object][1924]
-
-### Properties
-
-- `verb` **[string][1923]** What the call is doing, as a heading: "Editing"
-- `path` **[string][1923]?** The document it is doing it to, once known
-- `old` **[string][1923]?** For an edit, the passage being replaced
-- `prose` **[string][1923]?** The text being written, as far as it has got
-
-## WRITING_TOOLS
-
-Which argument each writing tool's prose arrives in, and how to say it.
-
-Type: Record<[string][1923], {verb: [string][1923], prose: [string][1923]}>
-
-## SUGGESTING
-
-How the tools that change a document's text read in a chat whose edits
-are suggested rather than made: present and past.
-
-Type: Record<[string][1923], \[[string][1923], [string][1923]]>
-
-## Wording
-
-Type: [Object][1924]
-
-### Properties
-
-- `suggesting` **[boolean][1926]?** The chat suggests its edits to the text
-  rather than making them: it asks first, with suggestions on
-
-## writesProse
-
-Whether a tool's call carries prose worth watching as it is written: the
-chat shows those calls growing, and says the rest in the turn's status line.
-
-### Parameters
-
-- `name` **[string][1923]**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## NAMED_TOOLS
-
-Tools whose call reads better as what it does than as a call, and the word
-for it. Each takes a path, which the chip shows after the verb.
-
-Type: Record<[string][1923], [string][1923]>
-
-## describeEdit
-
-Describe a change a turn recorded, the way a call in flight is described,
-for the chat to show it with its Accept and Reject.
-
-A proposal is shown as the passages the model wrote. One that was accepted
-carries the pair as it was applied, widened with whatever finds it in the
-document again, and is shown cut back to what changed.
-
-### Parameters
-
-- `edit` &#x20;
-
-Returns **[ToolProgress][1620]**&#x20;
-
-## describeProgress
-
-Describe a call from its name and however much of its arguments has come.
-
-### Parameters
-
-- `name` **[string][1923]** Tool name
-- `argumentsText` **([string][1923] | null | [undefined][1933])** The arguments JSON so far
-- `wording` **[Wording][1624]?** (optional, default `{}`)
-  - `wording.suggesting` (optional, default `false`)
-
-Returns **[ToolProgress][1620]**&#x20;
-
-## ROUND_VERBS
-
-How a round's calls read in the status line under a turn: while they run,
-and once they have and the model is taking in what they returned. Present
-and past, so the line can say which of the two the wait is.
-
-Type: Record<[string][1923], \[[string][1923], [string][1923]]>
-
-## WHOLE_PROJECT
-
-Tools whose call with no path, or the root's, is about the whole project.
-
-## PATH_NOUNS
-
-What most calls do to: a document, and the tools that take a path.
-
-## objectOf
-
-What a call was about, short: the last part of its path or its address, or
-what it searched for.
-
-### Parameters
-
-- `args` **Record<[string][1923], [string][1923]>**&#x20;
-
-Returns **[string][1923]**&#x20;
-
-## addressed
-
-An address, short: the last part of its path, or its site.
-
-### Parameters
-
-- `url` **[string][1923]** As much of it as has come
-
-Returns **[string][1923]**&#x20;
-
-## describeRound
-
-A call as the status line needs it: which tool, and however much of its
-arguments has come.
-
-### Parameters
-
-- `calls` &#x20;
-- `done` &#x20;
-- `$2` **[Object][1924]** (optional, default `{}`)
-  - `$2.suggesting` (optional, default `false`)
-
-## describeRound
-
-Say what a round of calls is doing, or did, in a few words: "Reading
-Chapter 3", "Read 2 documents", "Ran 3 tools".
-
-### Parameters
-
-- `calls` **[Array][1927]\<RoundCall>** The round's calls
-- `done` **[boolean][1926]** Whether they have run, rather than are running
-- `wording` **[Wording][1624]?** (optional, default `{}`)
-  - `wording.suggesting` (optional, default `false`)
-
-Returns **[string][1923]**&#x20;
-
-## ai/tools/python
-
-`run_python`: Python the model runs code in, to work out sums,
-odds, statistics, simulations and tables rather than do them in its head.
-
-In the desktop app only, in a session for each chat that keeps what its
-runs define, fenced from the writer's data and the network
-(platform/python.js, and `app/electron/src/sandbox.js` behind it). The
-standard library, numpy, pandas, pyarrow and duckdb, and nothing else.
-
-The chat's project is at `/project`, read-only, as the chat's model sees
-it and only when it sees it at all (`projectForPython`): the code reads a
-table from there rather than having it copied into the code. A file's text,
-a PDF's, is beside it, and a file still only on the sync server is fetched
-when the code reads it. A script kept in the project is run by its path
-(`file`).
-
-Offered while the Python extension is on, to a chat that has its group on,
-as every group is (./choice.js). See `pythonOffered`.
-
-Design: `.llm/code_sandbox_design.md`.
-
-## PYTHON_GROUP
-
-Type: [string][1923]
-
-## PYTHON_GROUP
-
-Type: [string][1923]
-
-## PYTHON_GROUP
-
-The group the tool is switched by, and the extension's id.
-
-Type: [string][1923]
-
-## RUN_PYTHON
-
-The tool's name.
-
-Type: [string][1923]
-
-## PYTHON_TIME_LIMITS
-
-The time limits a writer can give a run, in seconds; 0 is none. Research
-runs long, so the default is generous, and the chat's Stop stops a run
-whatever its limit.
-
-## START_MS
-
-What the call adds to the run's limit: Python starting, with time to spare.
-
-Type: [number][1925]
-
-## pythonTimeLimit
-
-How long a run may take, as the writer set it, or null for as long as it
-takes.
-
-Returns **([number][1925] | null)** Milliseconds
-
-## pythonCallTimeout
-
-How long a call may take: the run's limit and Python starting. The run is
-stopped at its own limit first, and says so. Infinity for none.
-
-Returns **[number][1925]**&#x20;
-
-## RESTARTED
-
-What the model is told when Python had to start again.
-
-Type: [string][1923]
-
-## PROJECT_FOLDER
-
-Where Python finds the project.
-
-Type: [string][1923]
-
-## runPythonDefinition
-
-Tool definition in OpenAI format
-
-###
-
-Type: const
-
-## pythonOffered
-
-Whether Python is there to be offered: in the desktop app, with the AI on
-and the extension switched on.
-
-Returns **[boolean][1926]**&#x20;
-
-## PythonResult
-
-What a run comes back to the model as: only the parts there are.
-
-Type: [Object][1924]
-
-### Properties
-
-- `stdout` **[string][1923]?**&#x20;
-- `stderr` **[string][1923]?**&#x20;
-- `value` **[string][1923]?** The `repr` of the last line's value
-- `error` **[string][1923]?** The traceback, or why the run was stopped
-- `restarted` **[string][1923]?** Said when what earlier runs defined is gone
-- `note` **[string][1923]?** Where a path of the project the code was refused
-  is, when it took it as the tools give it
-
-## seesProject
-
-Whether a chat's model sees the project: whether it is offered any of the
-document tools. Python sees what the model would, and nothing when the
-model sees nothing.
-
-### Parameters
-
-- `chatId` **([string][1923] | null | [undefined][1933])**&#x20;
-
-## TEXT_BESIDE
-
-What is added to a file's path for the text read out of it.
-
-Type: [string][1923]
-
-## entryOf
-
-What a document is to Python: its text, or the file it was imported as,
-where that is on the disk, or by its size where it is still only on the
-sync server, to be fetched when it is read; a file of text whose bytes
-aren't here, its text. Null for a file that is none of these.
-
-### Parameters
-
-- `document` **[Document][1928]**&#x20;
-- `path` **[string][1923]**&#x20;
-
-Returns **[Promise][1931]<(PythonProjectEntry | null)>**&#x20;
-
-## textBeside
-
-The text read out of an imported file that isn't text itself, a PDF's
-page by page, as Python finds it beside the file; null for one with none.
-
-### Parameters
-
-- `document` **[Document][1928]**&#x20;
-- `path` **[string][1923]** The file's
-
-Returns **(PythonProjectEntry | null)**&#x20;
-
-## projectForPython
-
-The project as a chat's Python reads it at `/project`: what the chat's
-model sees of it, by the same paths, or null when it sees none of it. A
-document that holds others is a directory there, as it is in the library,
-with the document in it under its own name, so that every path below it
-is the one the tools give. A file's text is beside it unless a document
-of the project is there.
-
-### Parameters
-
-- `context` &#x20;
-
-Returns **[Promise][1931]<([Array][1927]\<PythonProjectEntry> | null)>**&#x20;
-
-## pathNote
-
-Where a path of the project is that the code was refused, as no file or
-as a directory, when it took a document's path as the tools give it: one
-that holds others is a directory here, with the document, and the text
-read out of it, in it under its own name; and a text has no extension.
-Null when the run names no such path.
-
-### Parameters
-
-- `error` **[string][1923]** The run's traceback, or what it printed
-- `project` **[Array][1927]\<PythonProjectEntry>**&#x20;
-
-Returns **([string][1923] | null)**&#x20;
-
-##
-
-Type: [string][1923]
-
-## fetchForPython
-
-Bring a file of the project still only on the sync server into the
-library, as a run reads it, and say where it is there: null when it
-couldn't be fetched.
-
-### Parameters
-
-- `id` **[string][1923]** The file document's
-
-Returns **[Promise][1931]<([string][1923] | null)>**&#x20;
-
-## scriptAt
-
-The script a run names: its text as the chat reads it, and what its
-traceback calls it.
-
-### Parameters
-
-- `path` **[string][1923]** As list_documents gives it, or under `/project`
-- `context` &#x20;
-
-Returns **[Promise][1931]<({code: [string][1923], filename: [string][1923]} | {error: [string][1923]})>**&#x20;
-
-## executeRunPython
-
-Run the model's code, or a script of the project's, in the chat's Python,
-with the project at `/project`.
-
-### Parameters
-
-- `args` &#x20;
-- `context` &#x20;
-
-Returns **[Promise][1931]<[PythonResult][1658]>**&#x20;
-
-## script
-
-## ai/tools/registry
-
-Tool registry for managing AI tools that can be called by the model.
-Tools are registered with their OpenAI-format definitions and execute functions.
-
-## ToolDefinition
-
-Tool definition in OpenAI format
-
-Type: [Object][1924]
-
-### Properties
-
-- `type` **`"function"`** Tool type (always 'function')
-- `function` **[Object][1924]** Function definition
-  - `function.name` **[string][1923]** Function name
-  - `function.description` **[string][1923]** Function description
-  - `function.parameters` **[Object][1924]** JSON Schema for parameters
-
-## ToolCall
-
-Tool call from the model
-
-Type: [Object][1924]
-
-### Properties
-
-- `id` **[string][1923]** Unique call ID
-- `type` **`"function"`** Call type (always 'function')
-- `function` **[Object][1924]** Function call details
-  - `function.name` **[string][1923]** Function name
-  - `function.arguments` **[string][1923]** JSON string of arguments
-
-## ToolResult
-
-Tool execution result
-
-Type: [Object][1924]
-
-### Properties
-
-- `tool_call_id` **[string][1923]** The ID of the tool call this responds to
-- `content` **[string][1923]** JSON string result
-- `result` **any?** What the tool returned, before it was serialized.
-  For callers that need a field out of it and should not have to parse back
-  what was just stringified. Absent when the call never reached the tool.
-
-## ToolContext
-
-Context passed to tool execution
-
-Type: [Object][1924]
-
-### Properties
-
-- `storyId` **[string][1923]?** Current story ID
-- `documentId` **[string][1923]?** The document the editor is showing
-- `chatId` **[string][1923]?** Current chat ID
-- `postsAs` **[string][1923]?** The name the comments and suggestions a call
-  makes are under, where the caller isn't the chat's own model: a
-  connected app's (apps/tools.js). Absent in a chat, whose model's carry
-  no name. A call that has one is told nothing of the writer's chats or
-  skills: not a chat's title, nor a skill's name.
-- `propose` **[boolean][1926]?** Whether a tool that would change a document
-  proposes the change to the writer instead of making it. The chat's
-  setting, read by whoever runs the turn.
-- `opening` **[number][1925]?** How many messages at the top of the chat a
-  summary leaves standing, where its profile keeps more than one. See
-  ai/compaction.js.
-- `signal` **AbortSignal?** Aborted when the call is stopped: its
-  time is up, or the turn it is part of was stopped. A tool with something
-  slow to wait on — a request, a server — hands it on; one that doesn't is
-  given up on all the same, and whatever it does after goes unread. A
-  skill's `consult` carries it already.
-
-## RegisteredTool
-
-Registered tool
-
-Type: [Object][1924]
-
-### Properties
-
-- `definition` **[ToolDefinition][1680]** OpenAI-format tool definition
-- `group` **[string][1923]** Group id this tool belongs to
-
-## ToolGroup
-
-A group of related tools, toggled together in the UI.
-
-Type: [Object][1924]
-
-### Properties
-
-- `id` **[string][1923]** Stable id, stored on chats that disable the group
-- `label` **[string][1923]** Display name
-- `definitions` **[Array][1927]<[ToolDefinition][1680]>** Members, in registration order
-
-## ToolRegistry
-
-Tool registry for managing AI tools
-
-### tools
-
-Type: [Map][1930]<[string][1923], [RegisteredTool][1688]>
-
-### register
-
-Register a tool
-
-#### Parameters
-
-- `name` **[string][1923]** Tool name
-- `definition` **[ToolDefinition][1680]** OpenAI-format tool definition
-- `execute` &#x20;
-- `group` **[string][1923]** Group id (see TOOL_GROUP_LABELS in ./index.js)
-- `timeoutMs` &#x20;
-
-### unregister
-
-Take a tool away. For the ones that come and go while the app runs: the
-writer's own skills, as their library changes.
-
-#### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]** Whether there was one to take away
-
-### has
-
-Whether a tool is registered under this name.
-
-#### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **[boolean][1926]**&#x20;
-
-### timeoutFor
-
-How long this tool may take, if it has said: as it says now, for one whose
-limit the writer sets.
-
-#### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **([number][1925] | [undefined][1933])** Milliseconds, Infinity for no limit, or
-undefined to use the caller's default
-
-### groupOf
-
-The group a tool was registered in.
-
-#### Parameters
-
-- `name` **[string][1923]** Tool name
-
-Returns **([string][1923] | [undefined][1933])** The group id, or undefined if nothing is registered under that name
-
-### getDefinitions
-
-Get all tool definitions for API requests
-
-Returns **[Array][1927]<[ToolDefinition][1680]>** Array of tool definitions
-
-### getEnabledDefinitions
-
-Tool definitions minus anything the caller has switched off: a tool on
-by the choice's rule (./choice.js), which names what is off, so a tool
-registered later reaches existing chats instead of going silently
-missing.
-
-#### Parameters
-
-- `choice` (optional, default `{}`)
-
-Returns **[Array][1927]<[ToolDefinition][1680]>**&#x20;
-
-### getDefinitionsFor
-
-Definitions for a named set of tools.
-
-For a caller that wants particular tools rather than everything on offer —
-a skill, which asks for the few its role needs by name. Nothing is
-withheld here: what a skill may reach for is the skill's own business, and
-the selection a chat carries is about the assistant the writer is talking
-to.
-
-A name that matches nothing is dropped rather than raised, so a skill
-naming a tool that has since been renamed loses that tool instead of
-failing the turn that called it.
-
-#### Parameters
-
-- `names` **[Array][1927]<[string][1923]>** Tool names, in the order they should be offered
-
-Returns **[Array][1927]<[ToolDefinition][1680]>**&#x20;
-
-### getGroups
-
-Registered tools by group, for building a grouped UI.
-
-#### Parameters
-
-- `labels` **Record<[string][1923], [string][1923]>** group id to display name
-
-Returns **[Array][1927]<[ToolGroup][1690]>** Groups in the order their labels are declared
-
-### execute
-
-Execute a tool call
-
-#### Parameters
-
-- `toolCall` **[ToolCall][1682]** The tool call to execute
-- `context` **[ToolContext][1686]?** Execution context (optional, default `{}`)
-
-Returns **[Promise][1931]<[ToolResult][1684]>** Tool result
-
-### hasTools
-
-Check if registry has any tools
-
-Returns **[boolean][1926]** True if tools are registered
-
-## ai/tools/rpg
-
-Lightweight oracle tools, of the kind a solo game keeps beside
-its dice.
-
-- `oracle(question, likelihood)` answers yes/no questions about the fiction
-  by rolling d100 against a target derived from the likelihood bucket, and
-  answers in the four words the fiction can use: "yes", "no", or either of
-  those made exceptional. The roll, the target and the bucket are how it got
-  there, not part of the answer, and a model handed them starts narrating
-  the arithmetic. Random events belong to the `interpret` skill, which the
-  Game Master calls when it wants one — the oracle firing one off the back
-  of a doubles roll made a yes/no question answer something else.
-
-- `drawCard()` turns over one card from the whole tarot deck, upright or
-  reversed. It is not a tool: the card is a prompt to be read, and a model
-  that reads it in the same breath as it narrates spends the turn arguing
-  with it. The `interpret` skill draws it out of sight and hands back only
-  what it made of it. See ../skills/interpret.
-
-- `roll_table(options)` picks one entry from a table the model supplies, for
-  the ad-hoc tables a GM improvises at the table.
-
-- `rollDice(notation)` rolls dice notation — `3d6+2` — and says what each
-  die came up as well as the total. The one roll behind both `/roll` and the
-  model's `roll_dice` (see ./dice.js), so the writer and the model read their
-  dice the same way.
-
-- `draw_tarot(count, deck)` turns over cards from a shuffled deck — three
-  from the Major Arcana unless asked otherwise. The same draw the writer
-  makes with `/tarot`. Unlike `drawCard`, the model is handed the cards
-  themselves: a spread is something it asked for, to read as it chooses,
-  where the `interpret` card answers a question it put to someone else.
-
-## LIKELIHOOD_TARGETS
-
-## LIKELIHOOD_TARGETS
-
-Type: Record<[string][1923], [number][1925]>
-
-## rollDie
-
-### Parameters
-
-- `sides` **[number][1925]**&#x20;
-
-Returns **[number][1925]** 1–`sides` inclusive
-
-## rollD100
-
-Returns **[number][1925]** 1–100 inclusive
-
-## MAX_DICE
-
-Ceilings on what a line of notation can ask for. Not a rule about play —
-nothing at a table needs two hundred dice, and a mistyped `3d600000` should
-come back as a mistake rather than as a number nobody wanted.
-
-Type: [number][1925]
-
-## DICE_AT
-
-Dice, and any run of advantage and burden letters after them, at the point
-the notation is read to: `3d6a`, `3d20b2`. A run, so dice carrying both are
-read as one term to refuse.
-
-## KEPT_AT
-
-`min(2d20)`, `max(2d20)`: dice of which only one counts.
-
-## KEPT_DICE
-
-What `min()` and `max()` take: dice of one kind, with no letters.
-
-## NUMBER_AT
-
-A whole number, and not the start of a word, so `3a` is said to be wrong as
-it was written. `x` multiplies, so it may follow one.
-
-## WORD_AT
-
-What isn't dice or a number: a word, which is said back as it is.
-
-## SIGNS
-
-The signs that join terms, and what each does: `x` and `×` multiply too.
-
-Type: Record<[string][1923], (`"+"` | `"-"` | `"*"` | `"/"`)>
-
-## DiceTerm
-
-Dice of one kind in the notation, and which of them count: all of them, or
-only so many of the lowest or the highest.
-
-Type: [Object][1924]
-
-### Properties
-
-- `written` **[string][1923]** The term as written, to name its line of working
-- `count` **[number][1925]** Every die thrown, the ones to be dropped too
-- `sides` **[number][1925]**&#x20;
-- `keep` **(`"min"` | `"max"`)?** Whether the lowest or the highest count
-- `kept` **[number][1925]?** How many of them count, beside `keep`
-
-## NotationError
-
-**Extends Error**
-
-The notation as it was read, a part at a time: dice, a number, a minus in
-front of something, or two parts joined by a sign.
-
-## NotationError
-
-**Extends Error**
-
-What is wrong with notation, said to whoever wrote it.
-
-## DiceNotation
-
-Notation that has been read: the dice it throws, in the order written, and
-how they make the total.
-
-Type: [Object][1924]
-
-### Properties
-
-- `notation` **[string][1923]** As written
-- `dice` **[Array][1927]<[DiceTerm][1727]>**&#x20;
-- `tree` **DiceNode**&#x20;
-
-## parseDice
-
-Read dice notation without rolling it.
-
-Separate from the roll because the two questions are asked at different
-times: whether a line is dice at all can be answered while the writer is
-still typing it, or when they edit one they already rolled, and neither
-moment wants a new result. See ../commands.js.
-
-`3d6+2`, `d20`, `2d6+1d4+1`: dice and whole numbers, added and subtracted,
-dice as well as numbers, so `2d6-2d6` is one pair of dice against another.
-`*` (or `x`) multiplies, as in `5d4*10`, and `/` divides by a whole number,
-rounding down, as in `8d6/2`. Dividing only by a number, because dividing by
-dice is not a roll anyone makes, and dice can come to nothing.
-
-Spaces say how far a sign reaches. `3d6+1` is one roll at a table, so
-`3d6+1 * 4` multiplies all of it, as the player means, where `3d6 + 1 * 4`
-multiplies only the 1. Signs written alike, all spaced or none, go by
-arithmetic's order, so `3d6+1*4` multiplies only the 1 too. Brackets say
-otherwise: `(3d6 + 1) * 4`.
-
-`min(2d20)+1` and `max(2d20)+1` count only the lowest or the highest of the
-dice in them: disadvantage and advantage. Dice of one kind, because the
-higher of a d20 and a d4 is not a roll anyone makes.
-
-`3d6a` is three dice with an advantage die: one more is thrown and the lowest
-dropped. `3d20b` is three with a burden die: one more, and the highest
-dropped. A number says how many, as in `3d6a2`. Dice carry one or the other,
-because whether the two cancel is for the game to say.
-
-Spaces are not read anywhere else, so `3d6 B2` is `3d6b2`.
-
-### Parameters
-
-- `notation` **[string][1923]** What the writer typed
-
-Returns **([DiceNotation][1731] | {error: [string][1923]})**&#x20;
-
-## spaced
-
-Type: [Array][1927]<[boolean][1926]>
-
-## takeChar
-
-### Parameters
-
-- `char` **[string][1923]**&#x20;
-
-## unreadable
-
-What is wrong where a term should be, or where one ended.
-
-## signAt
-
-The sign where reading has got to, if it is one of these and spaced as
-asked.
-
-### Parameters
-
-- `signs` **[string][1923]**&#x20;
-- `loose` **[boolean][1926]** Whether a space is written beside it
-
-## sum
-
-Terms added and taken away: those joined by spaced signs, each of them
-whatever is written without, or those joined by signs without spaces.
-
-### Parameters
-
-- `loose` **[boolean][1926]**&#x20;
-
-Returns **DiceNode**&#x20;
-
-## product
-
-Terms multiplied and divided, before they are added.
-
-### Parameters
-
-- `loose` **[boolean][1926]**&#x20;
-
-Returns **DiceNode**&#x20;
-
-## operand
-
-Returns **DiceNode**&#x20;
-
-## toLowerCase
-
-Type: (`"min"` | `"max"`)
-
-## diceTerm
-
-Dice as written, read: how many, how many sides, and any advantage or burden
-dice, which add to what is thrown and say which count.
-
-### Parameters
-
-- `written` **[string][1923]** The term, for saying what is wrong with it
-- `count` **[string][1923]** The number before the `d`, if any
-- `sides` **[string][1923]**&#x20;
-- `letters` **[string][1923]** Any run of `a` and `b` after it, with their numbers
-
-Returns **[DiceTerm][1727]**&#x20;
-
-## DiceRoll
-
-A roll as `roll_dice` answers it, and as `/roll` keeps it.
-
-The dice go with the total, kept apart by kind, because how a roll reads is
-often in the dice rather than the sum: the lower of two d20s, doubles, the
-highest of three. A flat list of numbers cannot say which were the d4s.
-
-Where dice were dropped, the ones that count go too. A game that counts
-successes has no use for the total, and a reader told which three of four dice
-stand has no sorting to get wrong.
-
-Each term's dice are the next so many of their kind, in the order the
-notation throws them, so the dice by kind say which term threw which: see
-`workingOf`, which shows them term by term.
-
-Type: [Object][1924]
-
-### Properties
-
-- `roll` **[string][1923]** The notation, as written
-- `dice` **Record<[string][1923], [Array][1927]<[number][1925]>>** What each die came up, by kind:
-  `{d6: [4, 2, 5], d4: [3]}`. Every die thrown, the ones dropped too, in the
-  notation's order.
-- `kept` **Record<[string][1923], [Array][1927]<[number][1925]>>?** The dice that count, by kind and
-  in the same order, where any were dropped
-- `modifier` **[number][1925]?** Rolls from before dice could be multiplied:
-  the numbers added and taken away, summed. No longer written, as `(2d6+1)*2`
-  has nothing it could say
-- `total` **[number][1925]**&#x20;
-
-## facesByTerm
-
-Where each of the notation's dice terms is among the dice of its kind: the
-next so many, in the order written.
-
-Null where the dice are not as many as the notation throws, as in a roll
-saved by a version that read the notation another way.
-
-### Parameters
-
-- `asked` **[DiceNotation][1731]**&#x20;
-- `dice` **Record<[string][1923], [Array][1927]<[number][1925]>>** What the dice came up, by kind
-
-Returns **([Map][1930]<[DiceTerm][1727], [Array][1927]<[number][1925]>> | null)**&#x20;
-
-## facesByTerm
-
-Type: [Map][1930]<[DiceTerm][1727], [Array][1927]<[number][1925]>>
-
-## taken
-
-Type: Record<[string][1923], [number][1925]>
-
-## faces
-
-Type: [Map][1930]<[DiceTerm][1727], [Array][1927]<[number][1925]>>
-
-## countedAt
-
-Which of a term's dice count, by where they fall among them.
-
-### Parameters
-
-- `term` **[DiceTerm][1727]**&#x20;
-  - `term.keep` &#x20;
-  - `term.kept` &#x20;
-
-- `faces` **[Array][1927]<[number][1925]>** What the term's dice came up
-
-Returns **[Set][1935]<[number][1925]>**&#x20;
-
-## facesKept
-
-The faces of a term that count, in the order they were thrown.
-
-### Parameters
-
-- `term` **[DiceTerm][1727]**&#x20;
-- `faces` **[Array][1927]<[number][1925]>**&#x20;
-
-Returns **[Array][1927]<[number][1925]>**&#x20;
-
-## valueOf
-
-What the notation comes to, given what each dice term counts for.
-
-Division rounds down, as the games that halve damage say to.
-
-### Parameters
-
-- `node` **DiceNode**&#x20;
-- `counted` &#x20;
-
-Returns **[number][1925]**&#x20;
-
-## rollFrom
-
-The roll the notation makes of the dice: each term's dice taken in turn from
-their kind, those that count worked through the notation's arithmetic.
-
-Apart from the throw because a roll the writer edits is worked out again from
-the dice they wrote. See ../commands.js.
-
-### Parameters
-
-- `asked` **[DiceNotation][1731]** The notation, read
-- `dice` **Record<[string][1923], [Array][1927]<[number][1925]>>** What the dice came up, by kind, as
-  many of each as the notation throws
-
-Returns **[DiceRoll][1749]**&#x20;
-
-## kept
-
-Type: Record<[string][1923], [Array][1927]<[number][1925]>>
-
-## rollDice
-
-Roll what the notation asks for.
-
-### Parameters
-
-- `notation` **[string][1923]** What the writer typed
-
-Returns **([DiceRoll][1749] | {error: [string][1923]})**&#x20;
-
-## workingOf
-
-A piece of a line of working: some of its text, or the dice a term dropped,
-which are drawn struck through.
-
-### Parameters
-
-- `roll` &#x20;
-
-## workingOf
-
-A roll's dice as they are read: a line for each term, the dice it dropped
-first, lowest first and struck through, then those that count as they fell,
-as in `3d6a2: ~~1, 2~~, 6, 4, 2 → 12`. Each term on a line of its own, so
-which die went with which is plain where the dice by kind run two d20 terms
-together.
-
-Only the dice, which nothing else on screen says: the arithmetic is the
-notation's, above them, and the total is below. A line is named by its term
-only where there are others, and says what its dice come to only where more
-than one counts and the term isn't the whole roll. Nothing for a lone die,
-which the total already is, nor for a roll whose dice this notation doesn't
-throw.
-
-### Parameters
-
-- `roll` **[DiceRoll][1749]**&#x20;
-
-## line
-
-Type: [Array][1927]\<WorkingPart>
-
-## write
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-## workingText
-
-The working as text, for the model, a copy and the writer's edit: a line
-for each term, the dice that were dropped struck through as Markdown strikes,
-`~~1, 2~~`, which is how dice bots have long shown them.
-
-### Parameters
-
-- `lines` &#x20;
-
-Returns **[string][1923]**&#x20;
-
-## sameThrow
-
-Whether two throws are the same dice for the notation: each term's faces the
-same, in whatever order. The working shows a term's dropped dice first, so
-dice read back from it can be the same throw written in another order.
-
-### Parameters
-
-- `asked` **[DiceNotation][1731]**&#x20;
-- `one` **Record<[string][1923], [Array][1927]<[number][1925]>>** Dice by kind
-- `other` **Record<[string][1923], [Array][1927]<[number][1925]>>**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## sorted
-
-### Parameters
-
-- `faces` **[Array][1927]<[number][1925]>**&#x20;
-
-## interpretRoll
-
-### Parameters
-
-- `roll` **[number][1925]**&#x20;
-- `target` **[number][1925]**&#x20;
-
-## oracleDefinition
-
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## executeOracle
-
-The answer, and nothing else.
-
-A string rather than an object, because there is one thing to say and the
-fiction can use all four values as written. What it used to return — the
-question echoed back, the bucket, the target, the raw d100 — was the working
-rather than the answer, and a model given the working narrates it: the
-player hears about a 73 against a target of 65.
-
-### Parameters
-
-- `args` **{question: [string][1923], likelihood: [string][1923]}**&#x20;
-
-Returns **[Promise][1931]<(`"yes"` | `"no"` | `"exceptional yes"` | `"exceptional no"` | {error: [string][1923]})>**&#x20;
-
-## MAX_TABLE_OPTIONS
-
-Guard against a table so long it is obviously a mistake — a model looping on
-generation, say — rather than a real one a GM would write.
-
-Type: [number][1925]
-
-## rollTableDefinition
-
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## executeRollTable
-
-### Parameters
-
-- `args` &#x20;
-
-## TAROT_DECKS
-
-The decks a draw can come from, by the name the writer asks for them under.
-
-The Major Arcana is the default because its twenty-two cards are the ones
-that carry an archetype each — The Tower, The Lovers, Death — and a draw
-from all seventy-eight is mostly pips. The full deck is there for a reading
-that wants them.
-
-## DEFAULT_TAROT_DECK
-
-The deck a draw comes from when the writer does not say.
-
-Type: [string][1923]
-
-## TAROT_SPREAD
-
-How many cards a draw turns over when the writer does not say: a past, present and future.
-
-Type: [number][1925]
-
-## MAX_TAROT_CARDS
-
-The most a draw can ask for. The Celtic Cross is ten, and nothing anyone
-reads is bigger; a number past it is a typo.
-
-Type: [number][1925]
-
-## drawTarot
-
-Cards off the top of a shuffled deck, in the order they came.
-
-Without replacement, because there is one of each: The Tower turning up
-twice is not a stronger omen but a mistake. The cards are not interpreted
-here: they mean nothing until somebody reads them against the scene in
-front of them, the writer or the model that drew them.
-
-### Parameters
-
-- `count` **[number][1925]?** How many to turn over (optional, default `TAROT_SPREAD`)
-- `cards` (optional, default `TAROT_DECKS[DEFAULT_TAROT_DECK]`)
-
-Returns **[Array][1927]<[string][1923]>**&#x20;
-
-## drawn
-
-Type: [Array][1927]<[string][1923]>
-
-## drawTarotDefinition
-
-Type: [ToolDefinition][1680]
-
-###
-
-Type: const
-
-## executeDrawTarot
-
-The cards, in the order they came, and nothing else.
-
-The question is not echoed: like the oracle's, the model already knows what
-it asked, and the cards are the answer to it. Count and deck are checked
-here rather than trusted to the schema, which a model does not always keep
-to; a count sent as "3" is read as the number it says.
-
-### Parameters
-
-- `args` &#x20;
-
-Returns **[Promise][1931]<([Array][1927]<[string][1923]> | {error: [string][1923]})>**&#x20;
-
-## DrawnCard
-
-Type: [Object][1924]
-
-### Properties
-
-- `card` **[string][1923]** Its name, as TAROT_DECK has it
-- `reversed` **[boolean][1926]** Whether it came up upside down
-
-## drawCard
-
-One card from the whole deck, and which way up it came: what the
-`interpret` skill reads against the story.
-
-The card means nothing on its own — that is the point of it. It is a nudge
-out of whatever the writer of the scene would have reached for next, and it
-only becomes anything once someone reads it against the fiction in front of
-them. Which is why nothing here interprets it and no model is handed it raw.
-
-The whole deck rather than the Major Arcana a writer's spread starts from:
-one card is asked to answer every question in a game, and twenty-two
-archetypes come round again within an evening, where the minor cards bring
-the everyday — a quarrel, a windfall, a rival — with a suit to say what
-kind. Reversed half the time, as a reader lays them: the card's meaning
-blocked or turned inward, and twice the answers from the same deck.
-
-Returns **[DrawnCard][1802]**&#x20;
-
-## ai/tools/slices
-
-A long document, read a slice at a time.
-
-A read has a budget, and a document longer than it comes back one slice at
-a time: a bounded run of text with the offset it started at, the offset to
-go on from, and how long the whole is. The offset is the one unit that
-works for every document — a novel with no headings, a paper with pages, a
-saved page with sections — and everything else here is a way of naming an
-offset: a page, for a PDF whose text carries `[p.N]` markers; a heading,
-for Markdown that has them. Neither decides how much is read. A slice ends
-at a paragraph break where it can, so what the model sees reads as prose.
-
-Nothing here knows about documents or tools; it takes text and numbers.
-
-## READ_BUDGET
-
-How much of a document one read returns, in characters: about ten thousand
-tokens of English prose. A document up to this long is read whole; a
-longer one is read in slices and cannot be kept.
-
-Type: [number][1925]
-
-## SLACK
-
-How far back from the budget a slice may stop to end at a paragraph.
-
-Type: [number][1925]
-
-## PAGE_MARKER
-
-A page marker as `files/pdf.js` writes one: on a line of its own.
-
-## HEADING
-
-A Markdown heading line.
-
-## isLong
-
-Whether a document is too long for one read.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-Returns **[boolean][1926]**&#x20;
-
-## Slice
-
-One slice of a text, starting at an offset.
-
-Type: [Object][1924]
-
-### Properties
-
-- `text` **[string][1923]**&#x20;
-- `from` **[number][1925]** Where it starts, as an offset into the whole
-- `to` **[number][1925]** Where it ends, exclusive
-- `length` **[number][1925]** The whole text's length
-- `next` **([number][1925] | null)** Where the next slice starts, or null at the end
-
-## sliceAt
-
-The slice of a text that starts at `from` and fits the budget.
-
-The end is pulled back to the last paragraph break in the final stretch of
-the budget, so a slice does not stop mid-sentence unless the text has no
-breaks to stop at. An offset past the end gives an empty slice at the end.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-- `from` **[number][1925]?** (optional, default `0`)
-- `budget` **[number][1925]?** (optional, default `READ_BUDGET`)
-
-Returns **[Slice][1812]**&#x20;
-
-## offsetOfPage
-
-The offset a page starts at: its marker line, so the slice opens with the
-page's number. Null when the text has no such page.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-- `page` **[number][1925]** Counted from one
-
-Returns **([number][1925] | null)**&#x20;
-
-## pageAt
-
-The page an offset falls on: the last marker at or before it. Null when
-the text has no page markers before that point.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-- `offset` **[number][1925]**&#x20;
-
-Returns **([number][1925] | null)**&#x20;
-
-## Heading
-
-A heading in a text, with where it is.
-
-Type: [Object][1924]
-
-### Properties
-
-- `title` **[string][1923]**&#x20;
-- `level` **[number][1925]** 1 for `#` or a chapter, 2 for `##` or `4.1`, and so on
-- `offset` **[number][1925]** Where its line starts
-- `number` **[string][1923]?** Its number, `4` or `4.1.1`, for a numbered heading
-- `page` **([number][1925] | null)?** For a text with pages, the page it is on
-
-## CHAPTER
-
-A chapter as a PDF's text has it: `Chapter 4` on a line, its title on the next.
-
-## NUMBERED
-
-A numbered heading on a line of its own: `4.1 Early Results`, `4.1.1 Sampling`.
-
-## CONTENTS_LINE
-
-A line from a table of contents or a list of figures rather than a heading:
-dot leaders, or a page number at the end.
-
-## MAP_LIMIT
-
-How many headings the map carries at most; a long map is its own cost.
-
-Type: [number][1925]
-
-## headingsOf
-
-The headings a text has, in order, each with its offset.
-
-A map of the document for a model deciding where to read, presented as
-what it is: the heading lines the text happens to have. Markdown headings
-where the text has them; otherwise the numbered headings a paper or a
-dissertation carries in its extracted text — `Chapter 4` with its title on
-the next line, `4.1 Early Results` on a line of its own — with the
-table of contents and the list of figures left out, since those name the
-headings without being them. A text with neither gets an empty map, and
-the offsets still work.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-- `limit` **[number][1925]?** At most this many (optional, default `MAP_LIMIT`)
-
-Returns **[Array][1927]<[Heading][1809]>**&#x20;
-
-##
-
-Type: [Heading][1809]
-
-## marked
-
-Type: [Array][1927]<[Heading][1809]>
-
-## numberedHeadings
-
-The numbered headings of a text whose structure is in its numbers.
-
-Everything before the first `Chapter N` line is front matter — the
-contents, the list of figures — and its numbered lines are skipped, which
-is what keeps a figure caption's entry out of the map. A number seen twice
-keeps its first place: a running header repeats a section's line at the
-top of every page, and the first is the section.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-Returns **[Array][1927]<[Heading][1809]>** In order of offset
-
-## trimMap
-
-A map cut to size: the chapters and sections whole, then the subsections
-as far as the limit allows, in document order.
-
-### Parameters
-
-- `headings` **[Array][1927]<[Heading][1809]>**&#x20;
-- `limit` **[number][1925]**&#x20;
-
-Returns **[Array][1927]<[Heading][1809]>**&#x20;
-
-## Section
-
-A section of a text: a heading, and where the next heading at its level or
-above begins.
-
-Type: [Object][1924]
-
-### Properties
-
-- `heading` **[Heading][1809]**&#x20;
-- `until` **[number][1925]** The offset the section runs to, exclusive
-
-## sectionOf
-
-The section a reference names: a heading's number (`4`, `4.1`, `Chapter 4`)
-or a piece of its title, case aside. Null when nothing matches.
-
-### Parameters
-
-- `headings` **[Array][1927]<[Heading][1809]>**&#x20;
-- `reference` **[string][1923]**&#x20;
-- `length` **[number][1925]** The whole text's length, for the last section
-
-Returns **([Section][1834] | null)**&#x20;
-
-## wordsIn
-
-A count of words, the way the listing counts them, for saying how long a
-slice or a whole is in the unit the listing uses.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-Returns **[number][1925]**&#x20;
-
-## sectionsOfText
-
-A text's sections, each with the link it is read by: its Markdown
-headings, the way `utils/sections.js` reads them — or, for a PDF's text as
-the importer wrote it, which has pages and keeps its structure in its
-numbers, its numbered headings, `4.1 Early Results` read as a section
-titled with its number.
-
-### Parameters
-
-- `text` **[string][1923]**&#x20;
-
-## ai/tools/streamedAppends
-
-A turn's append_document calls shown in their documents as
-the model writes them.
-
-A call's arguments come a token at a time. Once its path has come whole,
-the document is looked up as the tool will look it up, and from then on,
-while the editor has that document open, the text as far as it has come is
-shown at its end (`editor/streaming`). Nothing is written until the call
-runs. Its preview ends once it has run, whatever it did; with the round,
-for a call the round leaves out; and with the turn, however that ends.
-
-## Streamed
-
-One call being shown.
-
-Type: [Object][1924]
-
-### Properties
-
-- `id` **[string][1923]** Its preview's
-- `target` **({documentId: [string][1923], suggested: [boolean][1926]} | null | [undefined][1933])** Where it goes; undefined while that is looked up, null where it is not shown
-- `text` **[string][1923]** As far as it has come, as the tool will write it
-- `ended` **[boolean][1926]**&#x20;
-
-## StreamedAppends
-
-Type: [Object][1924]
-
-## streamAppends
-
-Show a turn's appends as they are written.
-
-### Parameters
-
-- `turn` **[Object][1924]**&#x20;
-  - `turn.storyId` **([string][1923] | null | [undefined][1933])**&#x20;
-  - `turn.chatId` **[string][1923]?**&#x20;
-  - `turn.propose` **[boolean][1926]?** The chat asks before changing documents (optional, default `false`)
-
-Returns **[StreamedAppends][1845]**&#x20;
-
-## running
-
-The round's that will run, by the call. @type {Map\<object, Streamed>}
-
-## show
-
-### Parameters
-
-- `streamed` **[Streamed][1843]**&#x20;
-
-## stop
-
-### Parameters
-
-- `streamed` **[Streamed][1843]**&#x20;
-
-## begin
-
-### Parameters
-
-- `path` **[string][1923]**&#x20;
-
-Returns **[Streamed][1843]**&#x20;
-
-## streamed
-
-Type: [Streamed][1843]
-
-##
-
-Type: [string][1923]
+Returns **[Promise][2055]<({documentId: [string][2047], path: [string][2047], old: [string][2047], new: [string][2047]} | {error: [string][2047]})>**&#x20;
 
 ## ai/tools/useSkill
 
@@ -14100,7 +13740,7 @@ and says which.
 
 The skills the model may load, as the registry has them now.
 
-Returns **[Array][1927]\<Skill>**&#x20;
+Returns **[Array][2051]\<Skill>**&#x20;
 
 ## useSkillDefinition
 
@@ -14108,13 +13748,9 @@ The tool, offering these skills.
 
 ### Parameters
 
-- `skills` **[Array][1927]\<Skill>** The ones it may load here
+- `skills` **[Array][2051]\<Skill>** The ones it may load here
 
-Returns **[ToolDefinition][1680]**&#x20;
-
-##
-
-Type: const
+Returns **[ToolDefinition][1933]**&#x20;
 
 ## inFolder
 
@@ -14123,9 +13759,9 @@ relative to the skill's folder, with nothing in front.
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## skillWithFile
 
@@ -14134,18 +13770,102 @@ one: a path a skill's instructions give, asked for as a document.
 
 ### Parameters
 
-- `path` **[string][1923]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **([string][1923] | null)** The skill's name
+Returns **([string][2047] | null)** The skill's name
 
 ## executeUseSkill
 
 ### Parameters
 
 - `args` &#x20;
-- `context` **[ToolContext][1686]?** (optional, default `{}`)
+- `context` **[ToolContext][1939]?** (optional, default `{}`)
 
-Returns **[Promise][1931]<[Object][1924]>**&#x20;
+Returns **[Promise][2055]<[Object][2048]>**&#x20;
+
+## mcp/names
+
+What a server's tools are called to the model, and the group
+they are switched by.
+
+A server's tools reach the model as `<prefix>__<tool>`, the way Claude Code
+names them, cut to what a function name may be: 64 characters of letters,
+digits, `_` and `-`. The prefix is made from the server's name once, when
+it is added, and kept: a chat's switches and a turn's record name tools by
+these names, and a rename that changed them would orphan both.
+
+## SERVER_GROUP_PREFIX
+
+What a server's tool group is keyed by, before the server's id.
+
+Type: [string][2047]
+
+## MAX_PREFIX
+
+The longest a prefix is made, leaving the tool most of the name.
+
+Type: [number][2049]
+
+## serverGroup
+
+The group a server's tools are registered under.
+
+### Parameters
+
+- `serverId` **[string][2047]**&#x20;
+
+Returns **[string][2047]**&#x20;
+
+## serverOfGroup
+
+Whether a group is a server's, and which.
+
+### Parameters
+
+- `group` **([string][2047] | [undefined][2057])**&#x20;
+
+Returns **([string][2047] | null)** The server's id, or null for a group of the app's own
+
+## slug
+
+Text as a function name may hold it: letters, digits, `_` and `-`, with a
+run of anything else as one `_`.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+Returns **[string][2047]**&#x20;
+
+## serverPrefix
+
+The prefix for a server being added, from its name, unlike any other
+server's.
+
+### Parameters
+
+- `name` **[string][2047]** What the writer called it
+- `taken` **[Array][2051]<[string][2047]>?** The other servers' prefixes (optional, default `[]`)
+
+Returns **[string][2047]**&#x20;
+
+## exposedNames
+
+The names a server's tools reach the model by, in the order given. A name
+that would come out the same as one already taken, or one before it, once
+cut to length, gets a number.
+
+### Parameters
+
+- `prefix` **[string][2047]** The server's
+- `tools` **[Array][2051]<[string][2047]>** The tools' own names
+- `taken` **[Array][2051]<[string][2047]>?** Names its other tools already have (optional, default `[]`)
+
+Returns **[Array][2051]<[string][2047]>**&#x20;
+
+## names
+
+Type: [Array][2051]<[string][2047]>
 
 ## ai/tools/web
 
@@ -14163,42 +13883,46 @@ A page or a file worth more than the conversation is kept in the project by
 app can fetch it (web/keep.js). The writer is asked first, unless they said
 not to be (`savesWithoutAsking`).
 
+## ai/tools/web/common
+
+What the web tools share: their names, their limits, and when they are offered.
+
 ## WEB_GROUP
 
 The group the web tools are switched by.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## WEB_SEARCH
 
 The search's name.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## READ_WEB_PAGE
 
 The page read's name, which Save to project keeps a result of.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## SAVE_WEB_PAGE
 
 The page save's name, which asks the writer before it runs.
 
-Type: [string][1923]
+Type: [string][2047]
 
 ## WEB_TIMEOUT_MS
 
 How long a web call may take: a page read through a service can take thirty seconds.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## SAVE_TIMEOUT_MS
 
 How long a save may take: a big PDF is a long download, and its text is
 read out before it lands.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## NOT_SET_UP
 
@@ -14210,7 +13934,7 @@ Whether the web tools can be offered: the Web search extension is on, as
 it is unless the writer switched it off, and something here reads a page,
 a service set up to search or, in the desktop app, the app itself.
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## webToolOffered
 
@@ -14219,23 +13943,15 @@ search only with a service to search, the rest wherever a page is read.
 
 ### Parameters
 
-- `name` **[string][1923]**&#x20;
+- `name` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
-
-##
-
-Type: const
-
-##
-
-Type: const
+Returns **[boolean][2050]**&#x20;
 
 ## MOST_HOME_STEPS
 
 How many places at home one read is asked about, a redirect leading to the next.
 
-Type: [number][1925]
+Type: [number][2049]
 
 ## LOCAL_OFF
 
@@ -14252,14 +13968,18 @@ is for the address's site, as it is for a page read.
 ### Parameters
 
 - `context` &#x20;
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 - `fetching` &#x20;
 
-Returns **[Promise][1931]\<T>**&#x20;
+Returns **[Promise][2055]\<T>**&#x20;
 
 ##
 
 Type: any
+
+## ai/tools/web/search
+
+`web_search`: the web searched through the service the writer set up.
 
 ## executeWebSearch
 
@@ -14270,7 +13990,11 @@ Search the web.
 - `args` &#x20;
 - `context` &#x20;
 
-Returns **[Promise][1931]<[object][1924]>**&#x20;
+Returns **[Promise][2055]<[object][2048]>**&#x20;
+
+## ai/tools/web/read
+
+`read_web_page`: a page read, a slice at a time.
 
 ## executeReadWebPage
 
@@ -14281,11 +14005,11 @@ Read a web page, or the slice of it from `from`.
 - `args` &#x20;
 - `context` &#x20;
 
-Returns **[Promise][1931]<[object][1924]>**&#x20;
+Returns **[Promise][2055]<[object][2048]>**&#x20;
 
-##
+## ai/tools/web/save
 
-Type: const
+`save_web_page`: a page or a file from the web kept in the project.
 
 ## namesFile
 
@@ -14294,9 +14018,9 @@ PDF kept in a browser is kept as its text, and the answer says so.
 
 ### Parameters
 
-- `url` **[string][1923]**&#x20;
+- `url` **[string][2047]**&#x20;
 
-Returns **[boolean][1926]**&#x20;
+Returns **[boolean][2050]**&#x20;
 
 ## executeSaveWebPage
 
@@ -14317,7 +14041,920 @@ every one, and it is theirs.
 - `args` &#x20;
 - `context` &#x20;
 
-Returns **[Promise][1931]<[object][1924]>**&#x20;
+Returns **[Promise][2055]<[object][2048]>**&#x20;
+
+## ai/tools/python
+
+`run_python`: Python the model runs code in, to work out sums,
+odds, statistics, simulations and tables rather than do them in its head.
+
+In the desktop app only, in a session for each chat that keeps what its
+runs define, fenced from the writer's data and the network
+(platform/python.js, and `app/electron/src/sandbox.js` behind it). The
+standard library, numpy, pandas, pyarrow and duckdb, and nothing else.
+
+The chat's project is at `/project`, read-only, as the chat's model sees
+it and only when it sees it at all (`projectForPython`): the code reads a
+table from there rather than having it copied into the code. A file's text,
+a PDF's, is beside it, and a file still only on the sync server is fetched
+when the code reads it. A script kept in the project is run by its path
+(`file`).
+
+Offered while the Python extension is on, to a chat that has its group on,
+as every group is (./choice.js). See `pythonOffered`.
+
+Design: `.llm/code_sandbox_design.md`.
+
+## PYTHON_GROUP
+
+Type: [string][2047]
+
+## PYTHON_GROUP
+
+Type: [string][2047]
+
+## PYTHON_GROUP
+
+The group the tool is switched by, and the extension's id.
+
+Type: [string][2047]
+
+## RUN_PYTHON
+
+The tool's name.
+
+Type: [string][2047]
+
+## PYTHON_TIME_LIMITS
+
+The time limits a writer can give a run, in seconds; 0 is none. Research
+runs long, so the default is generous, and the chat's Stop stops a run
+whatever its limit.
+
+## START_MS
+
+What the call adds to the run's limit: Python starting, with time to spare.
+
+Type: [number][2049]
+
+## pythonTimeLimit
+
+How long a run may take, as the writer set it, or null for as long as it
+takes.
+
+Returns **([number][2049] | null)** Milliseconds
+
+## pythonCallTimeout
+
+How long a call may take: the run's limit and Python starting. The run is
+stopped at its own limit first, and says so. Infinity for none.
+
+Returns **[number][2049]**&#x20;
+
+## RESTARTED
+
+What the model is told when Python had to start again.
+
+Type: [string][2047]
+
+## PROJECT_FOLDER
+
+Where Python finds the project.
+
+Type: [string][2047]
+
+## runPythonDefinition
+
+Tool definition in OpenAI format
+
+## pythonOffered
+
+Whether Python is there to be offered: in the desktop app, with the AI on
+and the extension switched on.
+
+Returns **[boolean][2050]**&#x20;
+
+## PythonResult
+
+What a run comes back to the model as: only the parts there are.
+
+Type: [Object][2048]
+
+### Properties
+
+- `stdout` **[string][2047]?**&#x20;
+- `stderr` **[string][2047]?**&#x20;
+- `value` **[string][2047]?** The `repr` of the last line's value
+- `error` **[string][2047]?** The traceback, or why the run was stopped
+- `restarted` **[string][2047]?** Said when what earlier runs defined is gone
+- `note` **[string][2047]?** Where a path of the project the code was refused
+  is, when it took it as the tools give it
+
+## seesProject
+
+Whether a chat's model sees the project: whether it is offered any of the
+document tools. Python sees what the model would, and nothing when the
+model sees nothing.
+
+### Parameters
+
+- `chatId` **([string][2047] | null | [undefined][2057])**&#x20;
+
+## TEXT_BESIDE
+
+What is added to a file's path for the text read out of it.
+
+Type: [string][2047]
+
+## entryOf
+
+What a document is to Python: its text, or the file it was imported as,
+where that is on the disk, or by its size where it is still only on the
+sync server, to be fetched when it is read; a file of text whose bytes
+aren't here, its text. Null for a file that is none of these.
+
+### Parameters
+
+- `document` **[Document][2052]**&#x20;
+- `path` **[string][2047]**&#x20;
+
+Returns **[Promise][2055]<(PythonProjectEntry | null)>**&#x20;
+
+## textBeside
+
+The text read out of an imported file that isn't text itself, a PDF's
+page by page, as Python finds it beside the file; null for one with none.
+
+### Parameters
+
+- `document` **[Document][2052]**&#x20;
+- `path` **[string][2047]** The file's
+
+Returns **(PythonProjectEntry | null)**&#x20;
+
+## projectForPython
+
+The project as a chat's Python reads it at `/project`: what the chat's
+model sees of it, by the same paths, or null when it sees none of it. A
+document that holds others is a directory there, as it is in the library,
+with the document in it under its own name, so that every path below it
+is the one the tools give. A file's text is beside it unless a document
+of the project is there.
+
+### Parameters
+
+- `context` &#x20;
+
+Returns **[Promise][2055]<([Array][2051]\<PythonProjectEntry> | null)>**&#x20;
+
+## pathNote
+
+Where a path of the project is that the code was refused, as no file or
+as a directory, when it took a document's path as the tools give it: one
+that holds others is a directory here, with the document, and the text
+read out of it, in it under its own name; and a text has no extension.
+Null when the run names no such path.
+
+### Parameters
+
+- `error` **[string][2047]** The run's traceback, or what it printed
+- `project` **[Array][2051]\<PythonProjectEntry>**&#x20;
+
+Returns **([string][2047] | null)**&#x20;
+
+##
+
+Type: [string][2047]
+
+## fetchForPython
+
+Bring a file of the project still only on the sync server into the
+library, as a run reads it, and say where it is there: null when it
+couldn't be fetched.
+
+### Parameters
+
+- `id` **[string][2047]** The file document's
+
+Returns **[Promise][2055]<([string][2047] | null)>**&#x20;
+
+## scriptAt
+
+The script a run names: its text as the chat reads it, and what its
+traceback calls it.
+
+### Parameters
+
+- `path` **[string][2047]** As list_documents gives it, or under `/project`
+- `context` &#x20;
+
+Returns **[Promise][2055]<({code: [string][2047], filename: [string][2047]} | {error: [string][2047]})>**&#x20;
+
+## executeRunPython
+
+Run the model's code, or a script of the project's, in the chat's Python,
+with the project at `/project`.
+
+### Parameters
+
+- `args` &#x20;
+- `context` &#x20;
+
+Returns **[Promise][2055]<[PythonResult][1886]>**&#x20;
+
+## script
+
+## ai/tools/progress
+
+What a tool call in flight is doing, for the chat to show
+while the model is still writing the call.
+
+A model writing prose into a tool call is silent for as long as the prose
+takes, because the words go into the call's arguments rather than the
+message. This reads the arguments as they arrive — the path first, since it
+is short and comes early, then the passage being written — so the writer
+watches the chapter grow instead of a spinner.
+
+## ToolProgress
+
+Type: [Object][2048]
+
+### Properties
+
+- `verb` **[string][2047]** What the call is doing, as a heading: "Editing"
+- `path` **[string][2047]?** The document it is doing it to, once known
+- `old` **[string][2047]?** For an edit, the passage being replaced
+- `prose` **[string][2047]?** The text being written, as far as it has got
+
+## WRITING_TOOLS
+
+Which argument each writing tool's prose arrives in, and how to say it.
+
+Type: Record<[string][2047], {verb: [string][2047], prose: [string][2047]}>
+
+## SUGGESTING
+
+How the tools that change a document's text read in a chat whose edits
+are suggested rather than made: present and past.
+
+Type: Record<[string][2047], \[[string][2047], [string][2047]]>
+
+## Wording
+
+Type: [Object][2048]
+
+### Properties
+
+- `suggesting` **[boolean][2050]?** The chat suggests its edits to the text
+  rather than making them: it asks first, with suggestions on
+
+## writesProse
+
+Whether a tool's call carries prose worth watching as it is written: the
+chat shows those calls growing, and says the rest in the turn's status line.
+
+### Parameters
+
+- `name` **[string][2047]**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## NAMED_TOOLS
+
+Tools whose call reads better as what it does than as a call, and the word
+for it. Each takes a path, which the chip shows after the verb.
+
+Type: Record<[string][2047], [string][2047]>
+
+## describeEdit
+
+Describe a change a turn recorded, the way a call in flight is described,
+for the chat to show it with its Accept and Reject.
+
+A proposal is shown as the passages the model wrote. One that was accepted
+carries the pair as it was applied, widened with whatever finds it in the
+document again, and is shown cut back to what changed.
+
+### Parameters
+
+- `edit` &#x20;
+
+Returns **[ToolProgress][1908]**&#x20;
+
+## describeProgress
+
+Describe a call from its name and however much of its arguments has come.
+
+### Parameters
+
+- `name` **[string][2047]** Tool name
+- `argumentsText` **([string][2047] | null | [undefined][2057])** The arguments JSON so far
+- `wording` **[Wording][1912]?** (optional, default `{}`)
+  - `wording.suggesting` (optional, default `false`)
+
+Returns **[ToolProgress][1908]**&#x20;
+
+## ROUND_VERBS
+
+How a round's calls read in the status line under a turn: while they run,
+and once they have and the model is taking in what they returned. Present
+and past, so the line can say which of the two the wait is.
+
+Type: Record<[string][2047], \[[string][2047], [string][2047]]>
+
+## WHOLE_PROJECT
+
+Tools whose call with no path, or the root's, is about the whole project.
+
+## PATH_NOUNS
+
+What most calls do to: a document, and the tools that take a path.
+
+## objectOf
+
+What a call was about, short: the last part of its path or its address, or
+what it searched for.
+
+### Parameters
+
+- `args` **Record<[string][2047], [string][2047]>**&#x20;
+
+Returns **[string][2047]**&#x20;
+
+## addressed
+
+An address, short: the last part of its path, or its site.
+
+### Parameters
+
+- `url` **[string][2047]** As much of it as has come
+
+Returns **[string][2047]**&#x20;
+
+## describeRound
+
+A call as the status line needs it: which tool, and however much of its
+arguments has come.
+
+### Parameters
+
+- `calls` &#x20;
+- `done` &#x20;
+- `$2` **[Object][2048]** (optional, default `{}`)
+  - `$2.suggesting` (optional, default `false`)
+
+## describeRound
+
+Say what a round of calls is doing, or did, in a few words: "Reading
+Chapter 3", "Read 2 documents", "Ran 3 tools".
+
+### Parameters
+
+- `calls` **[Array][2051]\<RoundCall>** The round's calls
+- `done` **[boolean][2050]** Whether they have run, rather than are running
+- `wording` **[Wording][1912]?** (optional, default `{}`)
+  - `wording.suggesting` (optional, default `false`)
+
+Returns **[string][2047]**&#x20;
+
+## ai/tools/registry
+
+Tool registry for managing AI tools that can be called by the model.
+Tools are registered with their OpenAI-format definitions and execute functions.
+
+## ToolDefinition
+
+Tool definition in OpenAI format
+
+Type: [Object][2048]
+
+### Properties
+
+- `type` **`"function"`** Tool type (always 'function')
+- `function` **[Object][2048]** Function definition
+  - `function.name` **[string][2047]** Function name
+  - `function.description` **[string][2047]** Function description
+  - `function.parameters` **[Object][2048]** JSON Schema for parameters
+
+## ToolCall
+
+Tool call from the model
+
+Type: [Object][2048]
+
+### Properties
+
+- `id` **[string][2047]** Unique call ID
+- `type` **`"function"`** Call type (always 'function')
+- `function` **[Object][2048]** Function call details
+  - `function.name` **[string][2047]** Function name
+  - `function.arguments` **[string][2047]** JSON string of arguments
+
+## ToolResult
+
+Tool execution result
+
+Type: [Object][2048]
+
+### Properties
+
+- `tool_call_id` **[string][2047]** The ID of the tool call this responds to
+- `content` **[string][2047]** JSON string result
+- `result` **any?** What the tool returned, before it was serialized.
+  For callers that need a field out of it and should not have to parse back
+  what was just stringified. Absent when the call never reached the tool.
+
+## ToolContext
+
+Context passed to tool execution
+
+Type: [Object][2048]
+
+### Properties
+
+- `storyId` **[string][2047]?** Current story ID
+- `documentId` **[string][2047]?** The document the editor is showing
+- `chatId` **[string][2047]?** Current chat ID
+- `postsAs` **[string][2047]?** The name the comments and suggestions a call
+  makes are under, where the caller isn't the chat's own model: a
+  connected app's (apps/tools.js). Absent in a chat, whose model's carry
+  no name. A call that has one is told nothing of the writer's chats or
+  skills: not a chat's title, nor a skill's name.
+- `propose` **[boolean][2050]?** Whether a tool that would change a document
+  proposes the change to the writer instead of making it. The chat's
+  setting, read by whoever runs the turn.
+- `opening` **[number][2049]?** How many messages at the top of the chat a
+  summary leaves standing, where its profile keeps more than one. See
+  ai/compaction.js.
+- `signal` **AbortSignal?** Aborted when the call is stopped: its
+  time is up, or the turn it is part of was stopped. A tool with something
+  slow to wait on — a request, a server — hands it on; one that doesn't is
+  given up on all the same, and whatever it does after goes unread. A
+  skill's `consult` carries it already.
+
+## RegisteredTool
+
+Registered tool
+
+Type: [Object][2048]
+
+### Properties
+
+- `definition` **[ToolDefinition][1933]** OpenAI-format tool definition
+- `group` **[string][2047]** Group id this tool belongs to
+
+## ToolGroup
+
+A group of related tools, toggled together in the UI.
+
+Type: [Object][2048]
+
+### Properties
+
+- `id` **[string][2047]** Stable id, stored on chats that disable the group
+- `label` **[string][2047]** Display name
+- `definitions` **[Array][2051]<[ToolDefinition][1933]>** Members, in registration order
+
+## ToolRegistry
+
+Tool registry for managing AI tools
+
+### tools
+
+Type: [Map][2054]<[string][2047], [RegisteredTool][1941]>
+
+### register
+
+Register a tool
+
+#### Parameters
+
+- `name` **[string][2047]** Tool name
+- `definition` **[ToolDefinition][1933]** OpenAI-format tool definition
+- `execute` &#x20;
+- `group` **[string][2047]** Group id (see TOOL_GROUP_LABELS in ./index.js)
+- `timeoutMs` &#x20;
+
+### unregister
+
+Take a tool away. For the ones that come and go while the app runs: the
+writer's own skills, as their library changes.
+
+#### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]** Whether there was one to take away
+
+### has
+
+Whether a tool is registered under this name.
+
+#### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **[boolean][2050]**&#x20;
+
+### timeoutFor
+
+How long this tool may take, if it has said: as it says now, for one whose
+limit the writer sets.
+
+#### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **([number][2049] | [undefined][2057])** Milliseconds, Infinity for no limit, or
+undefined to use the caller's default
+
+### groupOf
+
+The group a tool was registered in.
+
+#### Parameters
+
+- `name` **[string][2047]** Tool name
+
+Returns **([string][2047] | [undefined][2057])** The group id, or undefined if nothing is registered under that name
+
+### getDefinitions
+
+Get all tool definitions for API requests
+
+Returns **[Array][2051]<[ToolDefinition][1933]>** Array of tool definitions
+
+### getEnabledDefinitions
+
+Tool definitions minus anything the caller has switched off: a tool on
+by the choice's rule (./choice.js), which names what is off, so a tool
+registered later reaches existing chats instead of going silently
+missing.
+
+#### Parameters
+
+- `choice` (optional, default `{}`)
+
+Returns **[Array][2051]<[ToolDefinition][1933]>**&#x20;
+
+### getDefinitionsFor
+
+Definitions for a named set of tools.
+
+For a caller that wants particular tools rather than everything on offer —
+a skill, which asks for the few its role needs by name. Nothing is
+withheld here: what a skill may reach for is the skill's own business, and
+the selection a chat carries is about the assistant the writer is talking
+to.
+
+A name that matches nothing is dropped rather than raised, so a skill
+naming a tool that has since been renamed loses that tool instead of
+failing the turn that called it.
+
+#### Parameters
+
+- `names` **[Array][2051]<[string][2047]>** Tool names, in the order they should be offered
+
+Returns **[Array][2051]<[ToolDefinition][1933]>**&#x20;
+
+### getGroups
+
+Registered tools by group, for building a grouped UI.
+
+#### Parameters
+
+- `labels` **Record<[string][2047], [string][2047]>** group id to display name
+
+Returns **[Array][2051]<[ToolGroup][1943]>** Groups in the order their labels are declared
+
+### execute
+
+Execute a tool call
+
+#### Parameters
+
+- `toolCall` **[ToolCall][1935]** The tool call to execute
+- `context` **[ToolContext][1939]?** Execution context (optional, default `{}`)
+
+Returns **[Promise][2055]<[ToolResult][1937]>** Tool result
+
+### hasTools
+
+Check if registry has any tools
+
+Returns **[boolean][2050]** True if tools are registered
+
+## ai/tools/slices
+
+A long document, read a slice at a time.
+
+A read has a budget, and a document longer than it comes back one slice at
+a time: a bounded run of text with the offset it started at, the offset to
+go on from, and how long the whole is. The offset is the one unit that
+works for every document — a novel with no headings, a paper with pages, a
+saved page with sections — and everything else here is a way of naming an
+offset: a page, for a PDF whose text carries `[p.N]` markers; a heading,
+for Markdown that has them. Neither decides how much is read. A slice ends
+at a paragraph break where it can, so what the model sees reads as prose.
+
+Nothing here knows about documents or tools; it takes text and numbers.
+
+## READ_BUDGET
+
+How much of a document one read returns, in characters: about ten thousand
+tokens of English prose. A document up to this long is read whole; a
+longer one is read in slices and cannot be kept.
+
+Type: [number][2049]
+
+## SLACK
+
+How far back from the budget a slice may stop to end at a paragraph.
+
+Type: [number][2049]
+
+## PAGE_MARKER
+
+A page marker as `files/pdf.js` writes one: on a line of its own.
+
+## HEADING
+
+A Markdown heading line.
+
+## isLong
+
+Whether a document is too long for one read.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+Returns **[boolean][2050]**&#x20;
+
+## Slice
+
+One slice of a text, starting at an offset.
+
+Type: [Object][2048]
+
+### Properties
+
+- `text` **[string][2047]**&#x20;
+- `from` **[number][2049]** Where it starts, as an offset into the whole
+- `to` **[number][2049]** Where it ends, exclusive
+- `length` **[number][2049]** The whole text's length
+- `next` **([number][2049] | null)** Where the next slice starts, or null at the end
+
+## sliceAt
+
+The slice of a text that starts at `from` and fits the budget.
+
+The end is pulled back to the last paragraph break in the final stretch of
+the budget, so a slice does not stop mid-sentence unless the text has no
+breaks to stop at. An offset past the end gives an empty slice at the end.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `from` **[number][2049]?** (optional, default `0`)
+- `budget` **[number][2049]?** (optional, default `READ_BUDGET`)
+
+Returns **[Slice][1974]**&#x20;
+
+## offsetOfPage
+
+The offset a page starts at: its marker line, so the slice opens with the
+page's number. Null when the text has no such page.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `page` **[number][2049]** Counted from one
+
+Returns **([number][2049] | null)**&#x20;
+
+## pageAt
+
+The page an offset falls on: the last marker at or before it. Null when
+the text has no page markers before that point.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `offset` **[number][2049]**&#x20;
+
+Returns **([number][2049] | null)**&#x20;
+
+## Heading
+
+A heading in a text, with where it is.
+
+Type: [Object][2048]
+
+### Properties
+
+- `title` **[string][2047]**&#x20;
+- `level` **[number][2049]** 1 for `#` or a chapter, 2 for `##` or `4.1`, and so on
+- `offset` **[number][2049]** Where its line starts
+- `number` **[string][2047]?** Its number, `4` or `4.1.1`, for a numbered heading
+- `page` **([number][2049] | null)?** For a text with pages, the page it is on
+
+## CHAPTER
+
+A chapter as a PDF's text has it: `Chapter 4` on a line, its title on the next.
+
+## NUMBERED
+
+A numbered heading on a line of its own: `4.1 Early Results`, `4.1.1 Sampling`.
+
+## CONTENTS_LINE
+
+A line from a table of contents or a list of figures rather than a heading:
+dot leaders, or a page number at the end.
+
+## MAP_LIMIT
+
+How many headings the map carries at most; a long map is its own cost.
+
+Type: [number][2049]
+
+## headingsOf
+
+The headings a text has, in order, each with its offset.
+
+A map of the document for a model deciding where to read, presented as
+what it is: the heading lines the text happens to have. Markdown headings
+where the text has them; otherwise the numbered headings a paper or a
+dissertation carries in its extracted text — `Chapter 4` with its title on
+the next line, `4.1 Early Results` on a line of its own — with the
+table of contents and the list of figures left out, since those name the
+headings without being them. A text with neither gets an empty map, and
+the offsets still work.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+- `limit` **[number][2049]?** At most this many (optional, default `MAP_LIMIT`)
+
+Returns **[Array][2051]<[Heading][1971]>**&#x20;
+
+##
+
+Type: [Heading][1971]
+
+## marked
+
+Type: [Array][2051]<[Heading][1971]>
+
+## numberedHeadings
+
+The numbered headings of a text whose structure is in its numbers.
+
+Everything before the first `Chapter N` line is front matter — the
+contents, the list of figures — and its numbered lines are skipped, which
+is what keeps a figure caption's entry out of the map. A number seen twice
+keeps its first place: a running header repeats a section's line at the
+top of every page, and the first is the section.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+Returns **[Array][2051]<[Heading][1971]>** In order of offset
+
+## trimMap
+
+A map cut to size: the chapters and sections whole, then the subsections
+as far as the limit allows, in document order.
+
+### Parameters
+
+- `headings` **[Array][2051]<[Heading][1971]>**&#x20;
+- `limit` **[number][2049]**&#x20;
+
+Returns **[Array][2051]<[Heading][1971]>**&#x20;
+
+## Section
+
+A section of a text: a heading, and where the next heading at its level or
+above begins.
+
+Type: [Object][2048]
+
+### Properties
+
+- `heading` **[Heading][1971]**&#x20;
+- `until` **[number][2049]** The offset the section runs to, exclusive
+
+## sectionOf
+
+The section a reference names: a heading's number (`4`, `4.1`, `Chapter 4`)
+or a piece of its title, case aside. Null when nothing matches.
+
+### Parameters
+
+- `headings` **[Array][2051]<[Heading][1971]>**&#x20;
+- `reference` **[string][2047]**&#x20;
+- `length` **[number][2049]** The whole text's length, for the last section
+
+Returns **([Section][1996] | null)**&#x20;
+
+## wordsIn
+
+A count of words, the way the listing counts them, for saying how long a
+slice or a whole is in the unit the listing uses.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+Returns **[number][2049]**&#x20;
+
+## sectionsOfText
+
+A text's sections, each with the link it is read by: its Markdown
+headings, the way `utils/sections.js` reads them — or, for a PDF's text as
+the importer wrote it, which has pages and keeps its structure in its
+numbers, its numbered headings, `4.1 Early Results` read as a section
+titled with its number.
+
+### Parameters
+
+- `text` **[string][2047]**&#x20;
+
+## ai/tools/streamedAppends
+
+A turn's append_document calls shown in their documents as
+the model writes them.
+
+A call's arguments come a token at a time. Once its path has come whole,
+the document is looked up as the tool will look it up, and from then on,
+while the editor has that document open, the text as far as it has come is
+shown at its end (`editor/streaming`). Nothing is written until the call
+runs. Its preview ends once it has run, whatever it did; with the round,
+for a call the round leaves out; and with the turn, however that ends.
+
+## Streamed
+
+One call being shown.
+
+Type: [Object][2048]
+
+### Properties
+
+- `id` **[string][2047]** Its preview's
+- `target` **({documentId: [string][2047], suggested: [boolean][2050]} | null | [undefined][2057])** Where it goes; undefined while that is looked up, null where it is not shown
+- `text` **[string][2047]** As far as it has come, as the tool will write it
+- `ended` **[boolean][2050]**&#x20;
+
+## StreamedAppends
+
+Type: [Object][2048]
+
+## streamAppends
+
+Show a turn's appends as they are written.
+
+### Parameters
+
+- `turn` **[Object][2048]**&#x20;
+  - `turn.storyId` **([string][2047] | null | [undefined][2057])**&#x20;
+  - `turn.chatId` **[string][2047]?**&#x20;
+  - `turn.propose` **[boolean][2050]?** The chat asks before changing documents (optional, default `false`)
+
+Returns **[StreamedAppends][2007]**&#x20;
+
+## running
+
+The round's that will run, by the call. @type {Map\<object, Streamed>}
+
+## show
+
+### Parameters
+
+- `streamed` **[Streamed][2005]**&#x20;
+
+## stop
+
+### Parameters
+
+- `streamed` **[Streamed][2005]**&#x20;
+
+## begin
+
+### Parameters
+
+- `path` **[string][2047]**&#x20;
+
+Returns **[Streamed][2005]**&#x20;
+
+## streamed
+
+Type: [Streamed][2005]
+
+##
+
+Type: [string][2047]
 
 ## ai/wire
 
@@ -14347,10 +14984,10 @@ Join base URL and path.
 
 ### Parameters
 
-- `base` **[string][1923]**&#x20;
-- `path` **[string][1923]**&#x20;
+- `base` **[string][2047]**&#x20;
+- `path` **[string][2047]**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## baseUrl
 
@@ -14361,7 +14998,7 @@ one a server someone runs was given.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## modelsUrl
 
@@ -14369,7 +15006,7 @@ Returns **[string][1923]**&#x20;
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## audioModelsUrl
 
@@ -14379,7 +15016,7 @@ NanoGPT's list of the models that speak, kept apart from its chat models.
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## chatCompletionsUrl
 
@@ -14387,7 +15024,7 @@ Returns **[string][1923]**&#x20;
 
 - `provider` **AIProvider**&#x20;
 
-Returns **[string][1923]**&#x20;
+Returns **[string][2047]**&#x20;
 
 ## attributionHeaders
 
@@ -14403,7 +15040,7 @@ sending headers it has not heard of, so they go to OpenRouter alone.
 
 - `provider` &#x20;
 
-Returns **Record<[string][1923], [string][1923]>**&#x20;
+Returns **Record<[string][2047], [string][2047]>**&#x20;
 
 ## withCacheControl
 
@@ -14427,10 +15064,10 @@ its own way (`promptCaching`).
 
 ### Parameters
 
-- `messages` **[Array][1927]\<any>**&#x20;
-- `provider` **{type: [string][1923]}**&#x20;
+- `messages` **[Array][2051]\<any>**&#x20;
+- `provider` **{type: [string][2047]}**&#x20;
 
-Returns **[Array][1927]\<any>**&#x20;
+Returns **[Array][2051]\<any>**&#x20;
 
 ## withSupportedReasoning
 
@@ -14460,10 +15097,10 @@ answer with a 400.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<any>**&#x20;
-- `provider` **{type: [string][1923]}**&#x20;
+- `messages` **[Array][2051]\<any>**&#x20;
+- `provider` **{type: [string][2047]}**&#x20;
 
-Returns **[Array][1927]\<any>**&#x20;
+Returns **[Array][2051]\<any>**&#x20;
 
 ## withoutPrivateFields
 
@@ -14479,9 +15116,9 @@ strict server, on every tool-using turn.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<any>**&#x20;
+- `messages` **[Array][2051]\<any>**&#x20;
 
-Returns **[Array][1927]\<any>**&#x20;
+Returns **[Array][2051]\<any>**&#x20;
 
 ## toWireMessages
 
@@ -14494,10 +15131,10 @@ sent.
 
 ### Parameters
 
-- `messages` **[Array][1927]\<any>**&#x20;
-- `provider` **{type: [string][1923]}**&#x20;
+- `messages` **[Array][2051]\<any>**&#x20;
+- `provider` **{type: [string][2047]}**&#x20;
 
-Returns **[Array][1927]\<any>**&#x20;
+Returns **[Array][2051]\<any>**&#x20;
 
 ## reasoningFields
 
@@ -14513,11 +15150,11 @@ asked.
 
 ### Parameters
 
-- `provider` **{type: [string][1923]}**&#x20;
+- `provider` **{type: [string][2047]}**&#x20;
 - `settings` **AISettings** Fitted to the model
-- `askedForEffort` **[boolean][1926]** Whether a level is named
+- `askedForEffort` **[boolean][2050]** Whether a level is named
 
-Returns **Record<[string][1923], any>**&#x20;
+Returns **Record<[string][2047], any>**&#x20;
 
 ## buildCompletionBody
 
@@ -14540,25 +15177,25 @@ terms that won't explain themselves, so the caller can say what happened.
 
 ### Parameters
 
-- `args` **[Object][1924]**&#x20;
-  - `args.messages` **[Array][1927]\<any>** The conversation, before wire translation
-  - `args.model` **[string][1923]**&#x20;
+- `args` **[Object][2048]**&#x20;
+  - `args.messages` **[Array][2051]\<any>** The conversation, before wire translation
+  - `args.model` **[string][2047]**&#x20;
   - `args.provider` **AIProvider**&#x20;
   - `args.settings` **AISettings** Already resolved over AI_DEFAULTS
   - `args.traits` **[ModelTraits][111]?** What the provider's list says of the
     model (ai/models.js), where it says anything
-  - `args.tools` **[Array][1927]<[ToolDefinition][1680]>?**&#x20;
+  - `args.tools` **[Array][2051]<[ToolDefinition][1933]>?**&#x20;
   - `args.toolChoice` **(`"auto"` | `"none"`)?** `none` for a request that must
     answer without calling anything, with the tools still declared: a
     conversation that has called them is refused by some providers once they
     are not
   - `args.upstreams` &#x20;
 
-Returns **{body: Record<[string][1923], any>, sentReasoning: [boolean][1926], askedForEffort: [boolean][1926]}**&#x20;
+Returns **{body: Record<[string][2047], any>, sentReasoning: [boolean][2050], askedForEffort: [boolean][2050]}**&#x20;
 
 ## body
 
-Type: Record<[string][1923], any>
+Type: Record<[string][2047], any>
 
 [1]: #aianthropic
 [2]: #thinking_format
@@ -14753,1753 +15390,1877 @@ Type: Record<[string][1923], any>
 [191]: #tarot_deck_names-1
 [192]: #parsetarotask
 [193]: #parameters-46
-[194]: #table_token
-[195]: #parsetable
-[196]: #parameters-47
-[197]: #options
-[198]: #tablelabel
-[199]: #parameters-48
-[200]: #explore
-[201]: #written
-[202]: #skillcommand
-[203]: #parameters-49
-[204]: #needsitsargument
+[194]: #cardsin
+[195]: #parameters-47
+[196]: #table_token
+[197]: #parsetable
+[198]: #parameters-48
+[199]: #options
+[200]: #tablelabel
+[201]: #parameters-49
+[202]: #explore
+[203]: #written
+[204]: #skillcommand
 [205]: #parameters-50
-[206]: #savedprompt
+[206]: #needsitsargument
 [207]: #parameters-51
-[208]: #-7
-[209]: #-8
-[210]: #commands
-[211]: #fromskills
-[212]: #-9
-[213]: #serverpromptcommand
-[214]: #parameters-52
-[215]: #-10
-[216]: #fromservers
-[217]: #-11
-[218]: #character
-[219]: #unknowncommand
-[220]: #parameters-53
-[221]: #commandentry
-[222]: #properties-7
-[223]: #listcommands
-[224]: #matchcommands
-[225]: #parameters-54
-[226]: #typing_name
-[227]: #commandatcaret
-[228]: #parameters-55
-[229]: #definitionfor
+[208]: #savedprompt
+[209]: #parameters-52
+[210]: #-7
+[211]: #-8
+[212]: #commands
+[213]: #fromskills
+[214]: #-9
+[215]: #serverpromptcommand
+[216]: #parameters-53
+[217]: #-10
+[218]: #fromservers
+[219]: #-11
+[220]: #character
+[221]: #unknowncommand
+[222]: #parameters-54
+[223]: #commandentry
+[224]: #properties-7
+[225]: #listcommands
+[226]: #matchcommands
+[227]: #parameters-55
+[228]: #typing_name
+[229]: #commandatcaret
 [230]: #parameters-56
-[231]: #command_line
-[232]: #parsecommand
-[233]: #parameters-57
-[234]: #formatcommand
+[231]: #definitionfor
+[232]: #parameters-57
+[233]: #command_line
+[234]: #parsecommand
 [235]: #parameters-58
-[236]: #answer_line
-[237]: #formatsegment
-[238]: #parameters-59
-[239]: #answertext
+[236]: #formatcommand
+[237]: #parameters-59
+[238]: #answer_line
+[239]: #formatsegment
 [240]: #parameters-60
-[241]: #answeredcommand
+[241]: #answertext
 [242]: #parameters-61
-[243]: #formatturn
+[243]: #answeredcommand
 [244]: #parameters-62
-[245]: #formatanswered
+[245]: #formatturn
 [246]: #parameters-63
-[247]: #splitanswered
+[247]: #formatanswered
 [248]: #parameters-64
-[249]: #splitinput
+[249]: #splitanswered
 [250]: #parameters-65
-[251]: #segments
-[252]: #said
-[253]: #said-1
-[254]: #said-2
-[255]: #-12
-[256]: #-13
-[257]: #-14
-[258]: #withparam
-[259]: #parameters-66
-[260]: #-15
-[261]: #storedparam
-[262]: #parameters-67
-[263]: #wordsof
+[251]: #splitinput
+[252]: #parameters-66
+[253]: #segments
+[254]: #said
+[255]: #said-1
+[256]: #said-2
+[257]: #-12
+[258]: #-13
+[259]: #-14
+[260]: #withparam
+[261]: #parameters-67
+[262]: #-15
+[263]: #storedparam
 [264]: #parameters-68
-[265]: #sayvalue
+[265]: #wordsof
 [266]: #parameters-69
-[267]: #checkparam
+[267]: #sayvalue
 [268]: #parameters-70
-[269]: #commandswitchedoff
+[269]: #checkparam
 [270]: #parameters-71
-[271]: #runcommand
+[271]: #commandswitchedoff
 [272]: #parameters-72
-[273]: #rendercommand
+[273]: #runcommand
 [274]: #parameters-73
-[275]: #rollof
+[275]: #rendercommand
 [276]: #parameters-74
-[277]: #rollworking
+[277]: #rollof
 [278]: #parameters-75
-[279]: #saidunder
+[279]: #rollworking
 [280]: #parameters-76
-[281]: #commandtag
+[281]: #saidunder
 [282]: #parameters-77
-[283]: #commanddetail
+[283]: #commandtag
 [284]: #parameters-78
-[285]: #commandlabel
+[285]: #commanddetail
 [286]: #parameters-79
-[287]: #commandischaracter
+[287]: #commandlabel
 [288]: #parameters-80
-[289]: #commandspeaks
+[289]: #commandresult
 [290]: #parameters-81
-[291]: #commandisprompt
+[291]: #commandischaracter
 [292]: #parameters-82
-[293]: #commandisaside
+[293]: #commandspeaks
 [294]: #parameters-83
-[295]: #commandiswhole
+[295]: #commandisprompt
 [296]: #parameters-84
-[297]: #commandforks
+[297]: #commandisaside
 [298]: #parameters-85
-[299]: #forkasked
+[299]: #commandiswhole
 [300]: #parameters-86
-[301]: #commandconsults
+[301]: #commandforks
 [302]: #parameters-87
-[303]: #commandtakesturn
+[303]: #forkasked
 [304]: #parameters-88
-[305]: #assembleturn
+[305]: #commandconsults
 [306]: #parameters-89
-[307]: #inspectcommand
+[307]: #commandtakesturn
 [308]: #parameters-90
-[309]: #askedcommand
+[309]: #assembleturn
 [310]: #parameters-91
-[311]: #pendingcommand
+[311]: #inspectcommand
 [312]: #parameters-92
-[313]: #commandwritesprose
+[313]: #askedcommand
 [314]: #parameters-93
-[315]: #segmentprose
+[315]: #pendingcommand
 [316]: #parameters-94
-[317]: #pendingsegment
+[317]: #commandwritesprose
 [318]: #parameters-95
-[319]: #commandrepeatable
+[319]: #segmentprose
 [320]: #parameters-96
-[321]: #mcpservers
-[322]: #servers-1
-[323]: #servers-2
-[324]: #servers-3
-[325]: #servers-4
-[326]: #listeners
-[327]: #listeners-1
-[328]: #setservers
-[329]: #parameters-97
-[330]: #onserverschanged
-[331]: #parameters-98
-[332]: #allservers
-[333]: #getserver
-[334]: #parameters-99
-[335]: #reachable
-[336]: #parameters-100
-[337]: #keyleftout
-[338]: #parameters-101
-[339]: #missingheaders
-[340]: #parameters-102
-[341]: #servertool
-[342]: #parameters-103
-[343]: #requiredarguments
-[344]: #parameters-104
-[345]: #promptcommand
-[346]: #parameters-105
-[347]: #properties-8
-[348]: #promptcommands
-[349]: #needsapproval
-[350]: #parameters-106
-[351]: #mcpclient
-[352]: #fetch
-[353]: #fetch-1
-[354]: #fetch-2
-[355]: #fetch-3
-[356]: #client_info
-[357]: #max_pages
-[358]: #loadsdk
-[359]: #loadsdk-1
-[360]: #connections
-[361]: #connectionkey
-[362]: #parameters-107
-[363]: #statusof
-[364]: #parameters-108
-[365]: #open
-[366]: #parameters-109
-[367]: #open-1
-[368]: #parameters-110
-[369]: #open-2
-[370]: #parameters-111
-[371]: #connect
-[372]: #parameters-112
-[373]: #leads_timeout_ms
-[374]: #whereitleads
-[375]: #parameters-113
-[376]: #onsamesite
-[377]: #parameters-114
-[378]: #wasredirected
-[379]: #parameters-115
-[380]: #redirecttargetin
-[381]: #parameters-116
-[382]: #connection
-[383]: #parameters-117
-[384]: #disconnect
-[385]: #parameters-118
-[386]: #everypage
-[387]: #parameters-119
-[388]: #items
-[389]: #listserver
-[390]: #parameters-120
-[391]: #callservertool
-[392]: #parameters-121
-[393]: #getserverprompt
-[394]: #parameters-122
-[395]: #prompttext
-[396]: #parameters-123
-[397]: #sign_in_needed
-[398]: #wantssignin
-[399]: #parameters-124
-[400]: #answeredotherwise
-[401]: #parameters-125
-[402]: #leadselsewhere
-[403]: #parameters-126
-[404]: #describefailure
-[405]: #parameters-127
-[406]: #resultformodel
-[407]: #parameters-128
-[408]: #most_answer
-[409]: #withinlimit
-[410]: #parameters-129
-[411]: #mcpauth
-[412]: #callback_path
-[413]: #callback_path-1
-[414]: #callback_path-2
-[415]: #callback_path-3
-[416]: #public_origin
-[417]: #client_metadata_url
-[418]: #sign_in_channel
-[419]: #auth_key
-[420]: #pending_key
-[421]: #sign_in_ttl_ms
-[422]: #authrecord
-[423]: #properties-9
-[424]: #storage
-[425]: #storage-1
-[426]: #useauthstorage
-[427]: #parameters-130
-[428]: #records
-[429]: #recordof
-[430]: #parameters-131
-[431]: #updaterecord
-[432]: #parameters-132
-[433]: #issuerkey
-[434]: #parameters-133
-[435]: #signedin
-[436]: #parameters-134
-[437]: #signout
-[438]: #parameters-135
-[439]: #apporigin
-[440]: #callbackurl
-[441]: #clientmetadata
-[442]: #parameters-136
-[443]: #randomstate
-[444]: #remembersignin
-[445]: #parameters-137
-[446]: #takesignin
-[447]: #parameters-138
-[448]: #authprovider
-[449]: #parameters-139
-[450]: #startsignin
-[451]: #parameters-140
-[452]: #signinerror
-[453]: #parameters-141
-[454]: #finishsignin
-[455]: #parameters-142
-[456]: #composablesuseexplore
-[457]: #tokencount
-[458]: #parameters-143
-[459]: #tokencount-1
-[460]: #parameters-144
-[461]: #exploredecision
-[462]: #tokensof
-[463]: #parameters-145
-[464]: #exploredname
-[465]: #parameters-146
-[466]: #explorequestion
-[467]: #parameters-147
-[468]: #askindialog
-[469]: #parameters-148
-[470]: #confirmexploring
-[471]: #parameters-149
-[472]: #ask_from_tokens
-[473]: #exploredoutcome
-[474]: #explorenow
-[475]: #parameters-150
-[476]: #aicompaction
-[477]: #compact_command
-[478]: #compact_command-1
-[479]: #default_keep
-[480]: #kept_opening
-[481]: #openingkept
-[482]: #parameters-151
-[483]: #parsekeep
-[484]: #parameters-152
-[485]: #iscompacting
-[486]: #parameters-153
-[487]: #iscompaction
-[488]: #parameters-154
-[489]: #compactioncover
-[490]: #parameters-155
-[491]: #covered
-[492]: #applycompaction
-[493]: #parameters-156
-[494]: #firstsummarizable
-[495]: #parameters-157
-[496]: #aicomplete
-[497]: #complete
-[498]: #parameters-158
-[499]: #complete-1
-[500]: #parameters-159
-[501]: #completion
-[502]: #properties-10
-[503]: #ask
-[504]: #parameters-160
-[505]: #headers
-[506]: #headers-1
-[507]: #headers-2
-[508]: #headers-3
-[509]: #headers-4
-[510]: #headers-5
-[511]: #finishreason
-[512]: #aicontextattachments
-[513]: #attachment
-[514]: #properties-11
-[515]: #mention
-[516]: #mentionsin
-[517]: #parameters-161
-[518]: #onlyattaches
-[519]: #parameters-162
-[520]: #mentionof
-[521]: #parameters-163
-[522]: #attachingturn
-[523]: #parameters-164
-[524]: #withoutsigils
-[525]: #parameters-165
-[526]: #attachmentsof
-[527]: #parameters-166
-[528]: #attached
-[529]: #attached-1
-[530]: #renderattachments
-[531]: #parameters-167
-[532]: #withattachments
-[533]: #parameters-168
-[534]: #aicontextbuild
-[535]: #default_transcript_roles
-[536]: #stores
-[537]: #properties-12
-[538]: #buildcontext
-[539]: #parameters-169
-[540]: #messages
-[541]: #renderauthorsnote
-[542]: #parameters-170
-[543]: #rendertranscript
-[544]: #parameters-171
-[545]: #renderloads
-[546]: #parameters-172
-[547]: #renderprojectstate
-[548]: #parameters-173
-[549]: #settledsince
-[550]: #parameters-174
-[551]: #mergeadjacentturns
-[552]: #parameters-175
-[553]: #attachprojectstate
-[554]: #parameters-176
-[555]: #expandmessage
-[556]: #parameters-177
-[557]: #carriedmessages
-[558]: #parameters-178
-[559]: #replayedcalls
-[560]: #parameters-179
-[561]: #chatmessages
-[562]: #parameters-180
-[563]: #aicontextreads
-[564]: #located
-[565]: #properties-13
-[566]: #keepseverycall
-[567]: #parameters-181
-[568]: #keepsdocumentcalls
-[569]: #parameters-182
-[570]: #texthash
-[571]: #parameters-183
-[572]: #parsedargs
-[573]: #parameters-184
-[574]: #readsin
-[575]: #parameters-185
-[576]: #reads
-[577]: #calls
-[578]: #calls-1
-[579]: #readsinview
-[580]: #parameters-186
-[581]: #partof
-[582]: #parameters-187
-[583]: #readinview
-[584]: #parameters-188
-[585]: #changedsinceread
-[586]: #parameters-189
-[587]: #latest
-[588]: #aisamplerparameters
-[589]: #properties-14
-[590]: #reasoning_effort_options
-[591]: #default_preset_id
-[592]: #ai_defaults
-[593]: #resolveaisettings
-[594]: #parameters-190
-[595]: #resolveaisettings-1
-[596]: #parameters-191
-[597]: #mergeaisettings
-[598]: #parameters-192
-[599]: #title_defaults
-[600]: #aigate
-[601]: #rate_retries
-[602]: #rate_retries-1
-[603]: #urgency
-[604]: #first_wait_ms
-[605]: #longest_wait_ms
-[606]: #at_home
-[607]: #ratelimitederror
-[608]: #parameters-193
-[609]: #rate_limited
-[610]: #retryafterof
-[611]: #parameters-194
-[612]: #isathome
-[613]: #parameters-195
-[614]: #defaultroom
-[615]: #parameters-196
-[616]: #roomfor
-[617]: #parameters-197
-[618]: #waiting
-[619]: #properties-15
-[620]: #lane
-[621]: #properties-16
-[622]: #lanes
-[623]: #laneof
-[624]: #parameters-198
-[625]: #hasplace
-[626]: #parameters-199
-[627]: #wake
-[628]: #parameters-200
-[629]: #take
-[630]: #parameters-201
-[631]: #take-1
-[632]: #parameters-202
-[633]: #waiting-1
-[634]: #settle
-[635]: #parameters-203
-[636]: #throughgate
-[637]: #parameters-204
-[638]: #inturn
-[639]: #parameters-205
-[640]: #queued
-[641]: #resetgate
-[642]: #ai
-[643]: #aillamacpp
-[644]: #propsaddress
-[645]: #parameters-206
-[646]: #propsaddress-1
-[647]: #parameters-207
-[648]: #serverprops
-[649]: #properties-17
-[650]: #count
-[651]: #parameters-208
-[652]: #askprops
-[653]: #parameters-209
-[654]: #found
-[655]: #found-1
-[656]: #found-2
-[657]: #found-3
-[658]: #forgetprops
-[659]: #aimodels
-[660]: #sampler_names
-[661]: #sampler_names-1
-[662]: #aimodel
-[663]: #properties-18
-[664]: #openroutertraits
-[665]: #parameters-210
-[666]: #traits
-[667]: #traits-1
-[668]: #levels-2
-[669]: #nanogpttraits
-[670]: #parameters-211
-[671]: #nanogptprovider
-[672]: #properties-19
-[673]: #nanogptproviders
-[674]: #properties-20
-[675]: #nanogptprovidersof
-[676]: #parameters-212
-[677]: #provider
-[678]: #defaultsof
-[679]: #parameters-213
-[680]: #defaults
-[681]: #isfree
-[682]: #parameters-214
-[683]: #entriesof
-[684]: #parameters-215
-[685]: #byname
-[686]: #parameters-216
-[687]: #parsemodelsresponse
-[688]: #parameters-217
-[689]: #entry
-[690]: #entry-1
-[691]: #entry-2
-[692]: #listheaders
-[693]: #parameters-218
-[694]: #catalogs
-[695]: #describesmodels
-[696]: #parameters-219
-[697]: #byid
-[698]: #parameters-220
-[699]: #listmodels
-[700]: #parameters-221
-[701]: #pricesaddress
-[702]: #pricelist
-[703]: #pricesof
-[704]: #parameters-222
-[705]: #withprices
-[706]: #parameters-223
-[707]: #traitsof
-[708]: #parameters-224
-[709]: #contextof
-[710]: #parameters-225
-[711]: #openai_voices
-[712]: #openai_input_limit
-[713]: #openaivoices
-[714]: #parameters-226
-[715]: #listspeechmodels
-[716]: #parameters-227
-[717]: #listnanogptspeech
-[718]: #parameters-228
-[719]: #aiprices
-[720]: #prices_path
-[721]: #makers
-[722]: #-16
-[723]: #source
-[724]: #kept
-[725]: #makerprices
-[726]: #plainmodelid
-[727]: #parameters-229
-[728]: #pricingof
-[729]: #parameters-230
-[730]: #makerprices-1
-[731]: #parameters-231
-[732]: #prices
-[733]: #pricelistresponse
-[734]: #parameters-232
-[735]: #aiprofiles
-[736]: #chatprofile
-[737]: #properties-21
-[738]: #roleplay_settings
-[739]: #built_in_profiles
-[740]: #isbuiltinprofileid
-[741]: #parameters-233
-[742]: #getbuiltinprofile
-[743]: #parameters-234
-[744]: #default_profile_id
-[745]: #settingsfornewchat
-[746]: #parameters-235
-[747]: #keptopeningof
-[748]: #parameters-236
-[749]: #stamped_settings
-[750]: #settingsforprofileswitch
-[751]: #parameters-237
-[752]: #noteonprofile
-[753]: #parameters-238
-[754]: #aiprompts
-[755]: #default_roleplay_nsfw_prompt
-[756]: #roleplay_compaction_prompt
-[757]: #default_roleplay_note
-[758]: #default_roleplay_nsfw_note
-[759]: #builtinprompt
-[760]: #properties-22
-[761]: #built_in_prompts
-[762]: #isbuiltinpromptid
-[763]: #parameters-239
-[764]: #getbuiltinprompt
-[765]: #parameters-240
-[766]: #default_prompt_id
-[767]: #aiproviders
-[768]: #providertype
-[769]: #properties-23
-[770]: #signin
-[771]: #properties-24
-[772]: #providerkind
-[773]: #provider_types
-[774]: #built_in_providers
-[775]: #default_speech_provider_id
-[776]: #connectionkind
-[777]: #properties-25
-[778]: #built_in_kinds
-[779]: #connection_kinds
-[780]: #-17
-[781]: #-18
-[782]: #connectionkind-1
-[783]: #parameters-241
-[784]: #connectionkind-2
-[785]: #kindof
-[786]: #parameters-242
-[787]: #untouchedbuiltin
-[788]: #parameters-243
-[789]: #inmenuorder
-[790]: #parameters-244
-[791]: #typeof
-[792]: #parameters-245
-[793]: #providerdoes
-[794]: #parameters-246
-[795]: #default_provider_type
-[796]: #providerlabel
-[797]: #parameters-247
-[798]: #knownaddress
-[799]: #parameters-248
-[800]: #needsendpoint
-[801]: #parameters-249
-[802]: #needskey
-[803]: #parameters-250
-[804]: #connectiongap
-[805]: #parameters-251
-[806]: #presetproblem
-[807]: #parameters-252
-[808]: #canlistmodels
-[809]: #parameters-253
-[810]: #listspublicly
-[811]: #parameters-254
-[812]: #signinof
-[813]: #parameters-255
-[814]: #creditspage
-[815]: #parameters-256
-[816]: #speaksopenrouterreasoning
-[817]: #parameters-257
-[818]: #serveschat
-[819]: #parameters-258
-[820]: #takesreasoningeffort
-[821]: #parameters-259
-[822]: #takeschattemplatekwargs
-[823]: #parameters-260
-[824]: #airecommended
-[825]: #recommendedmodel
-[826]: #properties-26
-[827]: #recommended
-[828]: #recommendedfor
-[829]: #parameters-261
-[830]: #recommendedrouting
-[831]: #parameters-262
-[832]: #airounds
-[833]: #round_limit
-[834]: #round_limit-1
-[835]: #round_limit-2
-[836]: #asked
-[837]: #parameters-263
-[838]: #trimround
-[839]: #parameters-264
-[840]: #run
-[841]: #over
-[842]: #refusedanswer
-[843]: #parameters-265
-[844]: #splitoffered
-[845]: #parameters-266
-[846]: #offered
-[847]: #unoffered
-[848]: #unofferedanswer
-[849]: #parameters-267
-[850]: #airouting
-[851]: #openrouterrouting
-[852]: #properties-27
-[853]: #modelupstreams
-[854]: #properties-28
-[855]: #routing_defaults
-[856]: #quantizations
-[857]: #tosluglist
-[858]: #parameters-268
-[859]: #resolverouting
-[860]: #parameters-269
-[861]: #isroutingoverridden
-[862]: #parameters-270
-[863]: #closed_vendors
-[864]: #isclosedweights
-[865]: #parameters-271
-[866]: #routingfilterof
-[867]: #parameters-272
-[868]: #buildproviderrouting
-[869]: #parameters-273
-[870]: #field
-[871]: #aiskillsbundle
-[872]: #most_bundle
-[873]: #max_file_bytes
-[874]: #max_file_bytes-1
-[875]: #bundleentry
-[876]: #properties-29
-[877]: #foundskill
-[878]: #properties-30
-[879]: #isnoise
-[880]: #parameters-274
-[881]: #folderof
-[882]: #parameters-275
-[883]: #nameof
-[884]: #parameters-276
-[885]: #nameof-1
-[886]: #parameters-277
-[887]: #textof
-[888]: #parameters-278
-[889]: #entriesfromzip
-[890]: #parameters-279
-[891]: #entriesfromfiles
-[892]: #parameters-280
-[893]: #entries
-[894]: #entries-1
-[895]: #webkitrelativepath
-[896]: #namedafterfile
-[897]: #parameters-281
-[898]: #findskills
-[899]: #parameters-282
-[900]: #ownerof
-[901]: #parameters-283
-[902]: #stray
-[903]: #zipskills
-[904]: #parameters-284
-[905]: #zipskills-1
-[906]: #contents
-[907]: #zipblob
-[908]: #parameters-285
-[909]: #aiskillscompact
-[910]: #compact
-[911]: #compact-1
-[912]: #compact_settings
-[913]: #buildcompactprompt
-[914]: #parameters-286
-[915]: #in_place_of_a_turn
-[916]: #askcompact
-[917]: #parameters-287
-[918]: #unwrapsummary
-[919]: #parameters-288
-[920]: #aiskillsconsultations
-[921]: #answer_fields
-[922]: #answer_fields-1
-[923]: #answer_fields-2
-[924]: #answer_fields-3
-[925]: #consultationview
-[926]: #properties-31
-[927]: #callview
-[928]: #properties-32
-[929]: #set_aside
-[930]: #isconsultation
-[931]: #parameters-289
-[932]: #parsed
-[933]: #parameters-290
-[934]: #parsed-1
-[935]: #parameters-291
-[936]: #askedin
-[937]: #parameters-292
-[938]: #consultationview-1
-[939]: #parameters-293
-[940]: #consultationsin
-[941]: #parameters-294
-[942]: #results
-[943]: #results-1
-[944]: #results-2
-[945]: #fromdirectornote
-[946]: #parameters-295
-[947]: #aiskillsdirector
-[948]: #director
-[949]: #director-1
-[950]: #director-2
-[951]: #director_tools
-[952]: #director_settings
-[953]: #directordefinition
-[954]: #executedirector
-[955]: #parameters-296
-[956]: #builddirectionblock
-[957]: #parameters-297
-[958]: #aiskillsform
-[959]: #skillform
-[960]: #properties-33
-[961]: #front_block
-[962]: #shown
-[963]: #parameters-298
-[964]: #shown-1
-[965]: #title
-[966]: #titlein
-[967]: #parameters-299
-[968]: #meta
-[969]: #formfromtext
-[970]: #parameters-300
-[971]: #namefromtitle
-[972]: #parameters-301
-[973]: #withtitle
-[974]: #parameters-302
-[975]: #-19
-[976]: #textfromform
-[977]: #parameters-303
-[978]: #withname
-[979]: #parameters-304
-[980]: #aiskillsformat
-[981]: #frontmatter
-[982]: #frontmatter-1
-[983]: #frontmatter-2
-[984]: #skilloutput
-[985]: #skilldefinition
-[986]: #properties-34
-[987]: #name
-[988]: #max_name
-[989]: #max_name-1
-[990]: #argument
-[991]: #outputs
-[992]: #fields
-[993]: #listof
+[321]: #pendingsegment
+[322]: #parameters-97
+[323]: #commandrepeatable
+[324]: #parameters-98
+[325]: #aitoolsrpg
+[326]: #-16
+[327]: #-17
+[328]: #-18
+[329]: #-19
+[330]: #-20
+[331]: #aitoolsrpgdice
+[332]: #likelihood_targets
+[333]: #likelihood_targets-1
+[334]: #rolldie
+[335]: #parameters-99
+[336]: #rolld100
+[337]: #max_dice
+[338]: #dice_at
+[339]: #kept_at
+[340]: #kept_dice
+[341]: #number_at
+[342]: #word_at
+[343]: #signs
+[344]: #diceterm
+[345]: #properties-8
+[346]: #notationerror
+[347]: #notationerror-1
+[348]: #dicenotation
+[349]: #properties-9
+[350]: #parsedice
+[351]: #parameters-100
+[352]: #spaced
+[353]: #take
+[354]: #parameters-101
+[355]: #take-1
+[356]: #parameters-102
+[357]: #takechar
+[358]: #parameters-103
+[359]: #unreadable
+[360]: #signat
+[361]: #parameters-104
+[362]: #sum
+[363]: #parameters-105
+[364]: #product
+[365]: #parameters-106
+[366]: #operand
+[367]: #tolowercase
+[368]: #diceterm-1
+[369]: #parameters-107
+[370]: #diceroll
+[371]: #properties-10
+[372]: #facesbyterm
+[373]: #parameters-108
+[374]: #facesbyterm-1
+[375]: #taken
+[376]: #faces
+[377]: #countedat
+[378]: #parameters-109
+[379]: #faceskept
+[380]: #parameters-110
+[381]: #valueof
+[382]: #parameters-111
+[383]: #rollfrom
+[384]: #parameters-112
+[385]: #kept
+[386]: #rolldice
+[387]: #parameters-113
+[388]: #workingof
+[389]: #parameters-114
+[390]: #workingof-1
+[391]: #parameters-115
+[392]: #line
+[393]: #write
+[394]: #parameters-116
+[395]: #workingtext
+[396]: #parameters-117
+[397]: #samethrow
+[398]: #parameters-118
+[399]: #sorted
+[400]: #parameters-119
+[401]: #interpretroll
+[402]: #parameters-120
+[403]: #aitoolsrpgoracle
+[404]: #oracledefinition
+[405]: #oracledefinition-1
+[406]: #executeoracle
+[407]: #parameters-121
+[408]: #aitoolsrpgtable
+[409]: #max_table_options
+[410]: #max_table_options-1
+[411]: #rolltabledefinition
+[412]: #executerolltable
+[413]: #parameters-122
+[414]: #aitoolsrpgtarot
+[415]: #tarot_decks
+[416]: #tarot_decks-1
+[417]: #default_tarot_deck
+[418]: #tarot_spread
+[419]: #max_tarot_cards
+[420]: #drawtarot
+[421]: #parameters-123
+[422]: #drawn
+[423]: #drawtarotdefinition
+[424]: #executedrawtarot
+[425]: #parameters-124
+[426]: #drawncard
+[427]: #properties-11
+[428]: #drawcard
+[429]: #aitoolsnames
+[430]: #genders
+[431]: #genders-1
+[432]: #genders-2
+[433]: #max_names
+[434]: #pickweighted
+[435]: #parameters-125
+[436]: #sumweights
+[437]: #parameters-126
+[438]: #generatenamesdefinition
+[439]: #executegeneratenames
+[440]: #parameters-127
+[441]: #mcpservers
+[442]: #servers-1
+[443]: #servers-2
+[444]: #servers-3
+[445]: #servers-4
+[446]: #listeners
+[447]: #listeners-1
+[448]: #setservers
+[449]: #parameters-128
+[450]: #onserverschanged
+[451]: #parameters-129
+[452]: #allservers
+[453]: #getserver
+[454]: #parameters-130
+[455]: #reachable
+[456]: #parameters-131
+[457]: #keyleftout
+[458]: #parameters-132
+[459]: #missingheaders
+[460]: #parameters-133
+[461]: #servertool
+[462]: #parameters-134
+[463]: #requiredarguments
+[464]: #parameters-135
+[465]: #promptcommand
+[466]: #parameters-136
+[467]: #properties-12
+[468]: #promptcommands
+[469]: #needsapproval
+[470]: #parameters-137
+[471]: #mcpclient
+[472]: #fetch
+[473]: #fetch-1
+[474]: #fetch-2
+[475]: #fetch-3
+[476]: #client_info
+[477]: #max_pages
+[478]: #loadsdk
+[479]: #loadsdk-1
+[480]: #connections
+[481]: #connectionkey
+[482]: #parameters-138
+[483]: #statusof
+[484]: #parameters-139
+[485]: #open
+[486]: #parameters-140
+[487]: #open-1
+[488]: #parameters-141
+[489]: #open-2
+[490]: #parameters-142
+[491]: #connect
+[492]: #parameters-143
+[493]: #leads_timeout_ms
+[494]: #whereitleads
+[495]: #parameters-144
+[496]: #onsamesite
+[497]: #parameters-145
+[498]: #wasredirected
+[499]: #parameters-146
+[500]: #redirecttargetin
+[501]: #parameters-147
+[502]: #connection
+[503]: #parameters-148
+[504]: #disconnect
+[505]: #parameters-149
+[506]: #everypage
+[507]: #parameters-150
+[508]: #items
+[509]: #listserver
+[510]: #parameters-151
+[511]: #callservertool
+[512]: #parameters-152
+[513]: #getserverprompt
+[514]: #parameters-153
+[515]: #prompttext
+[516]: #parameters-154
+[517]: #prompttext-1
+[518]: #parameters-155
+[519]: #sign_in_needed
+[520]: #wantssignin
+[521]: #parameters-156
+[522]: #answeredotherwise
+[523]: #parameters-157
+[524]: #leadselsewhere
+[525]: #parameters-158
+[526]: #describefailure
+[527]: #parameters-159
+[528]: #resultformodel
+[529]: #parameters-160
+[530]: #most_answer
+[531]: #withinlimit
+[532]: #parameters-161
+[533]: #mcpauth
+[534]: #callback_path
+[535]: #callback_path-1
+[536]: #callback_path-2
+[537]: #callback_path-3
+[538]: #public_origin
+[539]: #client_metadata_url
+[540]: #sign_in_channel
+[541]: #auth_key
+[542]: #pending_key
+[543]: #sign_in_ttl_ms
+[544]: #authrecord
+[545]: #properties-13
+[546]: #storage
+[547]: #storage-1
+[548]: #useauthstorage
+[549]: #parameters-162
+[550]: #records
+[551]: #recordof
+[552]: #parameters-163
+[553]: #updaterecord
+[554]: #parameters-164
+[555]: #issuerkey
+[556]: #parameters-165
+[557]: #signedin
+[558]: #parameters-166
+[559]: #signout
+[560]: #parameters-167
+[561]: #apporigin
+[562]: #callbackurl
+[563]: #clientmetadata
+[564]: #parameters-168
+[565]: #randomstate
+[566]: #remembersignin
+[567]: #parameters-169
+[568]: #takesignin
+[569]: #parameters-170
+[570]: #authprovider
+[571]: #parameters-171
+[572]: #startsignin
+[573]: #parameters-172
+[574]: #signinerror
+[575]: #parameters-173
+[576]: #finishsignin
+[577]: #parameters-174
+[578]: #composablesuseexplore
+[579]: #tokensof
+[580]: #parameters-175
+[581]: #tokensof-1
+[582]: #parameters-176
+[583]: #exploredecision
+[584]: #exploredname
+[585]: #parameters-177
+[586]: #explorequestion
+[587]: #parameters-178
+[588]: #askindialog
+[589]: #parameters-179
+[590]: #confirmexploring
+[591]: #parameters-180
+[592]: #ask_from_tokens
+[593]: #exploredoutcome
+[594]: #explorenow
+[595]: #parameters-181
+[596]: #aitoolsexplore
+[597]: #explore_documents
+[598]: #explore_documents-1
+[599]: #explore_timeout_ms
+[600]: #exploredocumentsdefinition
+[601]: #explored
+[602]: #properties-14
+[603]: #linedonly
+[604]: #parameters-182
+[605]: #explorefor
+[606]: #parameters-183
+[607]: #executeexploredocuments
+[608]: #parameters-184
+[609]: #outline
+[610]: #parameters-185
+[611]: #exploredtext
+[612]: #parameters-186
+[613]: #aicompaction
+[614]: #compact_command
+[615]: #compact_command-1
+[616]: #default_keep
+[617]: #kept_opening
+[618]: #openingkept
+[619]: #parameters-187
+[620]: #parsekeep
+[621]: #parameters-188
+[622]: #iscompacting
+[623]: #parameters-189
+[624]: #iscompaction
+[625]: #parameters-190
+[626]: #compactioncover
+[627]: #parameters-191
+[628]: #covered
+[629]: #applycompaction
+[630]: #parameters-192
+[631]: #firstsummarizable
+[632]: #parameters-193
+[633]: #aicomplete
+[634]: #complete
+[635]: #parameters-194
+[636]: #complete-1
+[637]: #parameters-195
+[638]: #completion
+[639]: #properties-15
+[640]: #ask
+[641]: #parameters-196
+[642]: #headers
+[643]: #headers-1
+[644]: #headers-2
+[645]: #headers-3
+[646]: #headers-4
+[647]: #headers-5
+[648]: #finishreason
+[649]: #aicontextattachments
+[650]: #attachment
+[651]: #properties-16
+[652]: #mention
+[653]: #mentionsin
+[654]: #parameters-197
+[655]: #onlyattaches
+[656]: #parameters-198
+[657]: #mentionof
+[658]: #parameters-199
+[659]: #attachingturn
+[660]: #parameters-200
+[661]: #withoutsigils
+[662]: #parameters-201
+[663]: #attachmentsof
+[664]: #parameters-202
+[665]: #attached
+[666]: #attached-1
+[667]: #renderattachments
+[668]: #parameters-203
+[669]: #withattachments
+[670]: #parameters-204
+[671]: #aicontextbuild
+[672]: #default_transcript_roles
+[673]: #stores
+[674]: #properties-17
+[675]: #buildcontext
+[676]: #parameters-205
+[677]: #messages
+[678]: #renderauthorsnote
+[679]: #parameters-206
+[680]: #rendertranscript
+[681]: #parameters-207
+[682]: #renderloads
+[683]: #parameters-208
+[684]: #renderprojectstate
+[685]: #parameters-209
+[686]: #settledsince
+[687]: #parameters-210
+[688]: #mergeadjacentturns
+[689]: #parameters-211
+[690]: #attachprojectstate
+[691]: #parameters-212
+[692]: #expandmessage
+[693]: #parameters-213
+[694]: #carriedmessages
+[695]: #parameters-214
+[696]: #replayedcalls
+[697]: #parameters-215
+[698]: #chatmessages
+[699]: #parameters-216
+[700]: #aicontextreads
+[701]: #located
+[702]: #properties-18
+[703]: #keepseverycall
+[704]: #parameters-217
+[705]: #keepsdocumentcalls
+[706]: #parameters-218
+[707]: #texthash
+[708]: #parameters-219
+[709]: #parsedargs
+[710]: #parameters-220
+[711]: #notesin
+[712]: #parameters-221
+[713]: #notes
+[714]: #calls
+[715]: #calls-1
+[716]: #iswrite
+[717]: #parameters-222
+[718]: #isread
+[719]: #parameters-223
+[720]: #readsinview
+[721]: #parameters-224
+[722]: #partof
+[723]: #parameters-225
+[724]: #readinview
+[725]: #parameters-226
+[726]: #reads
+[727]: #changedsinceread
+[728]: #parameters-227
+[729]: #latest
+[730]: #aisamplerparameters
+[731]: #properties-19
+[732]: #reasoning_effort_options
+[733]: #default_preset_id
+[734]: #ai_defaults
+[735]: #resolveaisettings
+[736]: #parameters-228
+[737]: #resolveaisettings-1
+[738]: #parameters-229
+[739]: #mergeaisettings
+[740]: #parameters-230
+[741]: #title_defaults
+[742]: #aigate
+[743]: #rate_retries
+[744]: #rate_retries-1
+[745]: #urgency
+[746]: #first_wait_ms
+[747]: #longest_wait_ms
+[748]: #at_home
+[749]: #ratelimitederror
+[750]: #parameters-231
+[751]: #rate_limited
+[752]: #retryafterof
+[753]: #parameters-232
+[754]: #isathome
+[755]: #parameters-233
+[756]: #defaultroom
+[757]: #parameters-234
+[758]: #roomfor
+[759]: #parameters-235
+[760]: #waiting
+[761]: #properties-20
+[762]: #lane
+[763]: #properties-21
+[764]: #lanes
+[765]: #laneof
+[766]: #parameters-236
+[767]: #hasplace
+[768]: #parameters-237
+[769]: #wake
+[770]: #parameters-238
+[771]: #waiting-1
+[772]: #settle
+[773]: #parameters-239
+[774]: #throughgate
+[775]: #parameters-240
+[776]: #inturn
+[777]: #parameters-241
+[778]: #queued
+[779]: #resetgate
+[780]: #ai
+[781]: #aillamacpp
+[782]: #propsaddress
+[783]: #parameters-242
+[784]: #propsaddress-1
+[785]: #parameters-243
+[786]: #serverprops
+[787]: #properties-22
+[788]: #count
+[789]: #parameters-244
+[790]: #askprops
+[791]: #parameters-245
+[792]: #found
+[793]: #found-1
+[794]: #found-2
+[795]: #found-3
+[796]: #forgetprops
+[797]: #aimodels
+[798]: #sampler_names
+[799]: #sampler_names-1
+[800]: #aimodel
+[801]: #properties-23
+[802]: #openroutertraits
+[803]: #parameters-246
+[804]: #traits
+[805]: #traits-1
+[806]: #levels-2
+[807]: #nanogpttraits
+[808]: #parameters-247
+[809]: #nanogptprovider
+[810]: #properties-24
+[811]: #nanogptproviders
+[812]: #properties-25
+[813]: #nanogptprovidersof
+[814]: #parameters-248
+[815]: #provider
+[816]: #defaultsof
+[817]: #parameters-249
+[818]: #defaults
+[819]: #isfree
+[820]: #parameters-250
+[821]: #entriesof
+[822]: #parameters-251
+[823]: #byname
+[824]: #parameters-252
+[825]: #parsemodelsresponse
+[826]: #parameters-253
+[827]: #entry
+[828]: #entry-1
+[829]: #entry-2
+[830]: #listheaders
+[831]: #parameters-254
+[832]: #catalogs
+[833]: #describesmodels
+[834]: #parameters-255
+[835]: #byid
+[836]: #parameters-256
+[837]: #listmodels
+[838]: #parameters-257
+[839]: #pricesaddress
+[840]: #pricelist
+[841]: #pricesof
+[842]: #parameters-258
+[843]: #withprices
+[844]: #parameters-259
+[845]: #traitsof
+[846]: #parameters-260
+[847]: #contextof
+[848]: #parameters-261
+[849]: #openai_voices
+[850]: #openai_input_limit
+[851]: #openaivoices
+[852]: #parameters-262
+[853]: #listspeechmodels
+[854]: #parameters-263
+[855]: #listnanogptspeech
+[856]: #parameters-264
+[857]: #aiprices
+[858]: #prices_path
+[859]: #makers
+[860]: #-21
+[861]: #source
+[862]: #kept-1
+[863]: #makerprices
+[864]: #plainmodelid
+[865]: #parameters-265
+[866]: #pricingof
+[867]: #parameters-266
+[868]: #makerprices-1
+[869]: #parameters-267
+[870]: #prices
+[871]: #pricelistresponse
+[872]: #parameters-268
+[873]: #aiprofiles
+[874]: #chatprofile
+[875]: #properties-26
+[876]: #roleplay_settings
+[877]: #built_in_profiles
+[878]: #isbuiltinprofileid
+[879]: #parameters-269
+[880]: #getbuiltinprofile
+[881]: #parameters-270
+[882]: #default_profile_id
+[883]: #settingsfornewchat
+[884]: #parameters-271
+[885]: #keptopeningof
+[886]: #parameters-272
+[887]: #stamped_settings
+[888]: #settingsforprofileswitch
+[889]: #parameters-273
+[890]: #noteonprofile
+[891]: #parameters-274
+[892]: #aiprompts
+[893]: #default_roleplay_nsfw_prompt
+[894]: #default_roleplay_note
+[895]: #default_roleplay_nsfw_note
+[896]: #builtinprompt
+[897]: #properties-27
+[898]: #built_in_prompts
+[899]: #isbuiltinpromptid
+[900]: #parameters-275
+[901]: #getbuiltinprompt
+[902]: #parameters-276
+[903]: #default_prompt_id
+[904]: #aipromptstext
+[905]: #files
+[906]: #files-1
+[907]: #glob
+[908]: #glob-1
+[909]: #hasprompttext
+[910]: #parameters-277
+[911]: #filled
+[912]: #parameters-278
+[913]: #partsof
+[914]: #parameters-279
+[915]: #parts
+[916]: #forconnection
+[917]: #parameters-280
+[918]: #aiproviders
+[919]: #providertype
+[920]: #properties-28
+[921]: #signin
+[922]: #properties-29
+[923]: #providerkind
+[924]: #provider_types
+[925]: #built_in_providers
+[926]: #default_speech_provider_id
+[927]: #connectionkind
+[928]: #properties-30
+[929]: #built_in_kinds
+[930]: #connection_kinds
+[931]: #-22
+[932]: #-23
+[933]: #connectionkind-1
+[934]: #parameters-281
+[935]: #connectionkind-2
+[936]: #kindof
+[937]: #parameters-282
+[938]: #untouchedbuiltin
+[939]: #parameters-283
+[940]: #inmenuorder
+[941]: #parameters-284
+[942]: #typeof
+[943]: #parameters-285
+[944]: #providerdoes
+[945]: #parameters-286
+[946]: #default_provider_type
+[947]: #providerlabel
+[948]: #parameters-287
+[949]: #knownaddress
+[950]: #parameters-288
+[951]: #needsendpoint
+[952]: #parameters-289
+[953]: #needskey
+[954]: #parameters-290
+[955]: #connectiongap
+[956]: #parameters-291
+[957]: #presetproblem
+[958]: #parameters-292
+[959]: #canlistmodels
+[960]: #parameters-293
+[961]: #listspublicly
+[962]: #parameters-294
+[963]: #signinof
+[964]: #parameters-295
+[965]: #creditspage
+[966]: #parameters-296
+[967]: #speaksopenrouterreasoning
+[968]: #parameters-297
+[969]: #serveschat
+[970]: #parameters-298
+[971]: #takesreasoningeffort
+[972]: #parameters-299
+[973]: #takeschattemplatekwargs
+[974]: #parameters-300
+[975]: #airecommended
+[976]: #recommendedmodel
+[977]: #properties-31
+[978]: #recommended
+[979]: #recommendedfor
+[980]: #parameters-301
+[981]: #recommendedrouting
+[982]: #parameters-302
+[983]: #airounds
+[984]: #round_limit
+[985]: #round_limit-1
+[986]: #round_limit-2
+[987]: #asked
+[988]: #parameters-303
+[989]: #trimround
+[990]: #parameters-304
+[991]: #run
+[992]: #over
+[993]: #refusedanswer
 [994]: #parameters-305
-[995]: #yamlproblem
+[995]: #splitoffered
 [996]: #parameters-306
-[997]: #splitskill
-[998]: #parameters-307
-[999]: #-20
-[1000]: #joinskill
-[1001]: #parameters-308
-[1002]: #needs_description
-[1003]: #needs_instructions
-[1004]: #nameerror
-[1005]: #parameters-309
-[1006]: #parseskill
-[1007]: #parameters-310
-[1008]: #errors
-[1009]: #passed
-[1010]: #-21
-[1011]: #-22
-[1012]: #-23
-[1013]: #-24
-[1014]: #-25
-[1015]: #readable
-[1016]: #readable-1
-[1017]: #parameters-311
-[1018]: #-26
-[1019]: #-27
-[1020]: #outputknown
-[1021]: #readbuiltinskill
-[1022]: #parameters-312
-[1023]: #hands_over_reply
-[1024]: #tooldefinitionfor
-[1025]: #parameters-313
-[1026]: #-28
-[1027]: #aiskills
-[1028]: #skill_max_rounds
-[1029]: #skill_max_rounds-1
-[1030]: #skill_max_rounds-2
-[1031]: #skill_max_depth
-[1032]: #built_in_skills
-[1033]: #library
-[1034]: #trials
-[1035]: #fromlibrary
-[1036]: #parameters-314
-[1037]: #made
-[1038]: #made-1
-[1039]: #made-2
-[1040]: #setlibraryskills
-[1041]: #parameters-315
-[1042]: #settrialskills
-[1043]: #parameters-316
-[1044]: #builtinskills
-[1045]: #onskillschanged
-[1046]: #parameters-317
-[1047]: #allskills
-[1048]: #libraryskills
-[1049]: #getskill
-[1050]: #parameters-318
-[1051]: #skilllabel
-[1052]: #parameters-319
-[1053]: #skillprompt
-[1054]: #parameters-320
-[1055]: #ownprompt
-[1056]: #parameters-321
-[1057]: #aiskillsloads
-[1058]: #use_skill
-[1059]: #use_skill-1
-[1060]: #use_skill-2
-[1061]: #load
-[1062]: #properties-35
-[1063]: #skillcalls
-[1064]: #parameters-322
-[1065]: #loadsin
-[1066]: #parameters-323
-[1067]: #loads
-[1068]: #-29
-[1069]: #loadedtext
-[1070]: #parameters-324
-[1071]: #loaded
-[1072]: #loadedskills
-[1073]: #parameters-325
-[1074]: #droppedskills
-[1075]: #parameters-326
-[1076]: #carriedloads
-[1077]: #parameters-327
-[1078]: #carried
-[1079]: #droppedfrom
-[1080]: #parameters-328
-[1081]: #-30
-[1082]: #aiskillsrunner
-[1083]: #fillargument
-[1084]: #parameters-329
-[1085]: #fillargument-1
-[1086]: #parameters-330
-[1087]: #fillargument-2
-[1088]: #parameters-331
-[1089]: #offeredtomodel
-[1090]: #parameters-332
-[1091]: #loadedbymodel
-[1092]: #parameters-333
-[1093]: #writercalls
-[1094]: #parameters-334
-[1095]: #waitingon
-[1096]: #parameters-335
-[1097]: #runonitsown
-[1098]: #parameters-336
-[1099]: #aisuggestions
-[1100]: #sonnet
-[1101]: #sonnet-1
-[1102]: #nanogpt_sonnet
-[1103]: #free_first
-[1104]: #openai_first
-[1105]: #newest
-[1106]: #parameters-337
-[1107]: #suggestmodel
-[1108]: #parameters-338
-[1109]: #aitoolschoice
-[1110]: #toolchoice
-[1111]: #properties-36
-[1112]: #toggled
-[1113]: #parameters-339
-[1114]: #toolsswitchedoff
-[1115]: #parameters-340
-[1116]: #groupon
-[1117]: #parameters-341
-[1118]: #documents_group
-[1119]: #skills_group
-[1120]: #skills_group-1
-[1121]: #document_rows
-[1122]: #rowof
-[1123]: #parameters-342
-[1124]: #rowon
-[1125]: #parameters-343
-[1126]: #named
-[1127]: #parameters-344
-[1128]: #switchrow
-[1129]: #parameters-345
-[1130]: #toolon
-[1131]: #parameters-346
-[1132]: #switchgroups
-[1133]: #parameters-347
-[1134]: #switchtool
-[1135]: #parameters-348
-[1136]: #copychoice
-[1137]: #parameters-349
-[1138]: #copy
-[1139]: #aitoolscommentreads
-[1140]: #passage_limit
-[1141]: #clipped
-[1142]: #parameters-350
-[1143]: #ownsuggestions
-[1144]: #parameters-351
-[1145]: #seentext
-[1146]: #parameters-352
-[1147]: #placedasread
-[1148]: #parameters-353
-[1149]: #-31
-[1150]: #speakers
-[1151]: #asname
-[1152]: #parameters-354
-[1153]: #postsof
-[1154]: #parameters-355
-[1155]: #commentsbetween
-[1156]: #parameters-356
-[1157]: #suggestions_most
-[1158]: #placedsuggestion
-[1159]: #properties-37
-[1160]: #wordy
-[1161]: #wholewords
-[1162]: #parameters-357
-[1163]: #-32
-[1164]: #suggestionsasread
-[1165]: #parameters-358
-[1166]: #-33
-[1167]: #placed
-[1168]: #suggestedby
-[1169]: #parameters-359
-[1170]: #suggestionlisted
-[1171]: #parameters-360
-[1172]: #thread
-[1173]: #thread-1
-[1174]: #thread-2
-[1175]: #suggestionsbetween
-[1176]: #parameters-361
-[1177]: #aitoolsdatanames
-[1178]: #weightedname
-[1179]: #female_first_names
-[1180]: #male_first_names
-[1181]: #surnames
-[1182]: #aitoolsdatatarot
-[1183]: #major_arcana
-[1184]: #suits
-[1185]: #ranks
-[1186]: #minor_arcana
-[1187]: #tarot_deck
-[1188]: #aitoolsdice
-[1189]: #dicetooldefinition
-[1190]: #-34
-[1191]: #executedicetool
-[1192]: #parameters-362
-[1193]: #aitoolsdocuments
-[1194]: #byconnectedapp
-[1195]: #parameters-363
-[1196]: #nodocument
-[1197]: #parameters-364
-[1198]: #namedelsewhere
-[1199]: #parameters-365
-[1200]: #goesbythatname
-[1201]: #parameters-366
-[1202]: #norm
-[1203]: #parameters-367
-[1204]: #norm-1
-[1205]: #parameters-368
-[1206]: #norm-2
-[1207]: #parameters-369
-[1208]: #norm-3
-[1209]: #parameters-370
-[1210]: #norm-4
-[1211]: #parameters-371
-[1212]: #norm-5
-[1213]: #parameters-372
-[1214]: #record
-[1215]: #parameters-373
-[1216]: #record-1
-[1217]: #parameters-374
-[1218]: #fileisnotwritten
-[1219]: #parameters-375
-[1220]: #proposed_note
-[1221]: #propose
-[1222]: #parameters-376
-[1223]: #pairof
-[1224]: #parameters-377
-[1225]: #recording
-[1226]: #parameters-378
-[1227]: #readerview
-[1228]: #parameters-379
-[1229]: #-35
-[1230]: #readbasis
-[1231]: #parameters-380
-[1232]: #readkey
-[1233]: #parameters-381
-[1234]: #chattitle
-[1235]: #parameters-382
-[1236]: #chattitlefor
-[1237]: #parameters-383
-[1238]: #collectdocuments
-[1239]: #parameters-384
-[1240]: #-36
-[1241]: #alldocuments
-[1242]: #parameters-385
-[1243]: #visibledocuments
-[1244]: #parameters-386
-[1245]: #pathof
-[1246]: #parameters-387
-[1247]: #documentforchat
-[1248]: #parameters-388
-[1249]: #documentsforchat
-[1250]: #parameters-389
-[1251]: #findbypath
-[1252]: #parameters-390
-[1253]: #resolvenewpath
-[1254]: #parameters-391
-[1255]: #projectoverview
-[1256]: #properties-38
-[1257]: #sizeof
-[1258]: #parameters-392
-[1259]: #entriesbelow
-[1260]: #parameters-393
-[1261]: #-37
-[1262]: #-38
-[1263]: #holdsnote
-[1264]: #parameters-394
-[1265]: #projectoverview-1
-[1266]: #parameters-395
-[1267]: #listing_limit
-[1268]: #about_most
-[1269]: #aboutline
-[1270]: #parameters-396
-[1271]: #listdocumentsdefinition
-[1272]: #-39
-[1273]: #counted
-[1274]: #parameters-397
-[1275]: #filekind
-[1276]: #parameters-398
-[1277]: #listingline
-[1278]: #parameters-399
-[1279]: #executelistdocuments
-[1280]: #parameters-400
-[1281]: #folded
-[1282]: #inside
-[1283]: #inside-1
-[1284]: #inside-2
-[1285]: #parameters-401
-[1286]: #readdocumentdefinition
-[1287]: #-40
-[1288]: #line_limit
-[1289]: #leftout
-[1290]: #parameters-402
-[1291]: #-41
-[1292]: #not_by_line
-[1293]: #-42
-[1294]: #page_first
-[1295]: #-43
-[1296]: #only_by_line
-[1297]: #-44
-[1298]: #readsource
-[1299]: #parameters-403
-[1300]: #-45
-[1301]: #unreadnote
-[1302]: #parameters-404
-[1303]: #attacheddocuments
-[1304]: #parameters-405
-[1305]: #attachedbyid
-[1306]: #parameters-406
-[1307]: #copiesof
-[1308]: #parameters-407
-[1309]: #executereaddocument
-[1310]: #parameters-408
-[1311]: #withcomments
-[1312]: #parameters-409
-[1313]: #map_nodes
-[1314]: #describedocumentdefinition
-[1315]: #-46
-[1316]: #executedescribedocument
-[1317]: #parameters-410
-[1318]: #digestabout
-[1319]: #parameters-411
-[1320]: #sectionlines
-[1321]: #parameters-412
-[1322]: #withsectionlines
-[1323]: #parameters-413
-[1324]: #subtree_limit
-[1325]: #readnotes
-[1326]: #parameters-414
-[1327]: #documentlocator
-[1328]: #parameters-415
-[1329]: #resolving
-[1330]: #parameters-416
-[1331]: #resolving-1
-[1332]: #parameters-417
-[1333]: #resolving-2
-[1334]: #parameters-418
-[1335]: #resolving-3
-[1336]: #parameters-419
-[1337]: #resolvednote
-[1338]: #parameters-420
-[1339]: #commentable
-[1340]: #parameters-421
-[1341]: #listcommentsdefinition
-[1342]: #-47
-[1343]: #executelistcomments
-[1344]: #parameters-422
-[1345]: #documents
-[1346]: #suggestions
-[1347]: #postby
-[1348]: #parameters-423
-[1349]: #addcommentdefinition
-[1350]: #-48
-[1351]: #executeaddcomment
-[1352]: #parameters-424
-[1353]: #comments
-[1354]: #comments-1
-[1355]: #replycommentdefinition
-[1356]: #-49
-[1357]: #executereplycomment
-[1358]: #parameters-425
-[1359]: #nocomment
-[1360]: #parameters-426
-[1361]: #resolvecommentdefinition
-[1362]: #-50
-[1363]: #executeresolvecomment
-[1364]: #parameters-427
-[1365]: #searchdocumentsdefinition
-[1366]: #-51
-[1367]: #search_limit
-[1368]: #lines_per_file
-[1369]: #linessaying
-[1370]: #parameters-428
-[1371]: #isunder
-[1372]: #parameters-429
-[1373]: #snippetsof
-[1374]: #parameters-430
-[1375]: #snippets
-[1376]: #countof
-[1377]: #parameters-431
-[1378]: #findin
-[1379]: #parameters-432
-[1380]: #run-1
-[1381]: #loosematch
-[1382]: #parameters-433
-[1383]: #spelledin
-[1384]: #parameters-434
-[1385]: #findloosely
-[1386]: #parameters-435
-[1387]: #passagesof
-[1388]: #parameters-436
-[1389]: #first
-[1390]: #index_line
-[1391]: #scan_limit
-[1392]: #sections_per_document
-[1393]: #titled_limit
-[1394]: #titledsections
-[1395]: #parameters-437
-[1396]: #executesearchdocuments
-[1397]: #parameters-438
-[1398]: #hit
-[1399]: #properties-39
-[1400]: #-52
-[1401]: #-53
-[1402]: #-54
-[1403]: #matchedby
-[1404]: #hiton
-[1405]: #parameters-439
-[1406]: #plainif
-[1407]: #parameters-440
-[1408]: #createdocumentdefinition
-[1409]: #-55
-[1410]: #executecreatedocument
-[1411]: #parameters-441
-[1412]: #createfolderdefinition
-[1413]: #-56
-[1414]: #executecreatefolder
-[1415]: #parameters-442
-[1416]: #foldertokeepin
-[1417]: #parameters-443
-[1418]: #keptfrom
-[1419]: #parameters-444
-[1420]: #pathinproject
-[1421]: #parameters-445
-[1422]: #newdocumentat
-[1423]: #parameters-446
-[1424]: #suggested_note
-[1425]: #suggests
-[1426]: #parameters-447
-[1427]: #changesseen
-[1428]: #parameters-448
-[1429]: #seentext-1
-[1430]: #seentochange
-[1431]: #parameters-449
-[1432]: #seenchange
-[1433]: #properties-40
-[1434]: #changeseen
-[1435]: #parameters-450
-[1436]: #suggestionthreads
-[1437]: #parameters-451
-[1438]: #next
-[1439]: #saying
-[1440]: #parameters-452
-[1441]: #joined
-[1442]: #withdrawn
-[1443]: #suggested
-[1444]: #answerseen
-[1445]: #parameters-453
-[1446]: #settledsuggestions
-[1447]: #parameters-454
-[1448]: #updatedocumentdefinition
-[1449]: #-57
-[1450]: #executeupdatedocument
-[1451]: #parameters-455
-[1452]: #movedocumentdefinition
-[1453]: #-58
-[1454]: #executemovedocument
-[1455]: #parameters-456
-[1456]: #moveproposednote
-[1457]: #parameters-457
-[1458]: #placetomoveto
-[1459]: #parameters-458
-[1460]: #moveto
-[1461]: #parameters-459
-[1462]: #delete_proposed_note
-[1463]: #deletedocumentdefinition
-[1464]: #-59
-[1465]: #executedeletedocument
-[1466]: #parameters-460
-[1467]: #-60
-[1468]: #editdocumentdefinition
-[1469]: #-61
-[1470]: #squash
-[1471]: #parameters-461
-[1472]: #nearestcontext
-[1473]: #parameters-462
-[1474]: #-62
-[1475]: #misswording
-[1476]: #missedquote
-[1477]: #parameters-463
-[1478]: #passageedit
-[1479]: #no_passage
-[1480]: #editsof
-[1481]: #parameters-464
-[1482]: #edits
-[1483]: #placesof
-[1484]: #parameters-465
-[1485]: #places
-[1486]: #textchange
-[1487]: #passagechanged
-[1488]: #parameters-466
-[1489]: #placeschanged
-[1490]: #parameters-467
-[1491]: #changedat
-[1492]: #parameters-468
-[1493]: #pieces
-[1494]: #editsmade
-[1495]: #parameters-469
-[1496]: #-63
-[1497]: #only
-[1498]: #resolved
-[1499]: #-64
-[1500]: #executeeditdocument
-[1501]: #parameters-470
-[1502]: #editdocument
-[1503]: #parameters-471
-[1504]: #appenddocumentdefinition
-[1505]: #-65
-[1506]: #executeappenddocument
-[1507]: #parameters-472
-[1508]: #appendtarget
-[1509]: #parameters-473
-[1510]: #appendedtext
-[1511]: #parameters-474
-[1512]: #applyproposal
-[1513]: #parameters-475
-[1514]: #aitoolseverywhere
-[1515]: #toolsetting
-[1516]: #offeverywhere
-[1517]: #parameters-476
-[1518]: #mayask
-[1519]: #parameters-477
-[1520]: #settingof
-[1521]: #parameters-478
-[1522]: #aitoolsexplore
-[1523]: #explore_documents
-[1524]: #explore_documents-1
-[1525]: #explore_timeout_ms
-[1526]: #exploredocumentsdefinition
-[1527]: #-66
-[1528]: #explored
-[1529]: #properties-41
-[1530]: #linedonly
-[1531]: #parameters-479
-[1532]: #explorefor
-[1533]: #parameters-480
-[1534]: #executeexploredocuments
-[1535]: #parameters-481
-[1536]: #outline
-[1537]: #parameters-482
-[1538]: #exploredtext
-[1539]: #parameters-483
-[1540]: #aitools
-[1541]: #adding-new-tools
-[1542]: #examples
-[1543]: #tool_group_labels
-[1544]: #skill_timeout_ms
-[1545]: #builtintools
-[1546]: #-67
-[1547]: #registerbuiltintools
-[1548]: #librarytools
-[1549]: #-68
-[1550]: #registerlibrarytools
-[1551]: #server_tool_timeout_ms
-[1552]: #servertools
-[1553]: #-69
-[1554]: #servertooldefinition
-[1555]: #parameters-484
-[1556]: #inputschema
-[1557]: #-70
-[1558]: #runservertool
-[1559]: #parameters-485
-[1560]: #registerservertools
-[1561]: #kept_group
-[1562]: #keptinconversation
-[1563]: #parameters-486
-[1564]: #offersdocuments
-[1565]: #parameters-487
-[1566]: #gettooltimeout
-[1567]: #parameters-488
-[1568]: #gettooldefinitions
-[1569]: #groupoftool
-[1570]: #parameters-489
-[1571]: #groupavailable
-[1572]: #parameters-490
-[1573]: #getenabledtooldefinitions
-[1574]: #parameters-491
-[1575]: #gettooldefinitionsfor
-[1576]: #parameters-492
-[1577]: #isskill
-[1578]: #parameters-493
-[1579]: #drawsbychance
-[1580]: #parameters-494
-[1581]: #toolgroupof
-[1582]: #parameters-495
-[1583]: #handsoverreply
-[1584]: #parameters-496
-[1585]: #gettoolgroups
-[1586]: #labels
-[1587]: #hastool
-[1588]: #parameters-497
-[1589]: #executetool
-[1590]: #parameters-498
-[1591]: #hastools
-[1592]: #mcpnames
-[1593]: #server_group_prefix
-[1594]: #max_prefix
-[1595]: #servergroup
-[1596]: #parameters-499
-[1597]: #serverofgroup
-[1598]: #parameters-500
-[1599]: #slug
-[1600]: #parameters-501
-[1601]: #serverprefix
-[1602]: #parameters-502
-[1603]: #exposednames
-[1604]: #parameters-503
-[1605]: #names
-[1606]: #aitoolsnames
-[1607]: #genders
-[1608]: #genders-1
-[1609]: #genders-2
-[1610]: #max_names
-[1611]: #pickweighted
-[1612]: #parameters-504
-[1613]: #sumweights
-[1614]: #parameters-505
-[1615]: #generatenamesdefinition
-[1616]: #-71
-[1617]: #executegeneratenames
-[1618]: #parameters-506
-[1619]: #aitoolsprogress
-[1620]: #toolprogress
-[1621]: #properties-42
-[1622]: #writing_tools
-[1623]: #suggesting
-[1624]: #wording
-[1625]: #properties-43
-[1626]: #writesprose
-[1627]: #parameters-507
-[1628]: #named_tools
-[1629]: #describeedit
-[1630]: #parameters-508
-[1631]: #describeprogress
-[1632]: #parameters-509
-[1633]: #round_verbs
-[1634]: #whole_project
-[1635]: #path_nouns
-[1636]: #objectof
-[1637]: #parameters-510
-[1638]: #addressed
-[1639]: #parameters-511
-[1640]: #describeround
-[1641]: #parameters-512
-[1642]: #describeround-1
-[1643]: #parameters-513
-[1644]: #aitoolspython
-[1645]: #python_group
-[1646]: #python_group-1
-[1647]: #python_group-2
-[1648]: #run_python
-[1649]: #python_time_limits
-[1650]: #start_ms
-[1651]: #pythontimelimit
-[1652]: #pythoncalltimeout
-[1653]: #restarted
-[1654]: #project_folder
-[1655]: #runpythondefinition
-[1656]: #-72
-[1657]: #pythonoffered
-[1658]: #pythonresult
-[1659]: #properties-44
-[1660]: #seesproject
-[1661]: #parameters-514
-[1662]: #text_beside
-[1663]: #entryof
-[1664]: #parameters-515
-[1665]: #textbeside
-[1666]: #parameters-516
-[1667]: #projectforpython
-[1668]: #parameters-517
-[1669]: #pathnote
-[1670]: #parameters-518
-[1671]: #-73
-[1672]: #fetchforpython
-[1673]: #parameters-519
-[1674]: #scriptat
-[1675]: #parameters-520
-[1676]: #executerunpython
-[1677]: #parameters-521
-[1678]: #script
-[1679]: #aitoolsregistry
-[1680]: #tooldefinition
-[1681]: #properties-45
-[1682]: #toolcall
-[1683]: #properties-46
-[1684]: #toolresult
-[1685]: #properties-47
-[1686]: #toolcontext
-[1687]: #properties-48
-[1688]: #registeredtool
-[1689]: #properties-49
-[1690]: #toolgroup
-[1691]: #properties-50
-[1692]: #toolregistry
-[1693]: #tools
-[1694]: #register
-[1695]: #parameters-522
-[1696]: #unregister
-[1697]: #parameters-523
-[1698]: #has
-[1699]: #parameters-524
-[1700]: #timeoutfor
-[1701]: #parameters-525
-[1702]: #groupof
-[1703]: #parameters-526
-[1704]: #getdefinitions
-[1705]: #getenableddefinitions
-[1706]: #parameters-527
-[1707]: #getdefinitionsfor
-[1708]: #parameters-528
-[1709]: #getgroups
-[1710]: #parameters-529
-[1711]: #execute
-[1712]: #parameters-530
-[1713]: #hastools-1
-[1714]: #aitoolsrpg
-[1715]: #likelihood_targets
-[1716]: #likelihood_targets-1
-[1717]: #rolldie
-[1718]: #parameters-531
-[1719]: #rolld100
-[1720]: #max_dice
-[1721]: #dice_at
-[1722]: #kept_at
-[1723]: #kept_dice
-[1724]: #number_at
-[1725]: #word_at
-[1726]: #signs
-[1727]: #diceterm
-[1728]: #properties-51
-[1729]: #notationerror
-[1730]: #notationerror-1
-[1731]: #dicenotation
-[1732]: #properties-52
-[1733]: #parsedice
-[1734]: #parameters-532
-[1735]: #spaced
-[1736]: #takechar
-[1737]: #parameters-533
-[1738]: #unreadable
-[1739]: #signat
-[1740]: #parameters-534
-[1741]: #sum
-[1742]: #parameters-535
-[1743]: #product
-[1744]: #parameters-536
-[1745]: #operand
-[1746]: #tolowercase
-[1747]: #diceterm-1
-[1748]: #parameters-537
-[1749]: #diceroll
-[1750]: #properties-53
-[1751]: #facesbyterm
-[1752]: #parameters-538
-[1753]: #facesbyterm-1
-[1754]: #taken
-[1755]: #faces
-[1756]: #countedat
-[1757]: #parameters-539
-[1758]: #faceskept
-[1759]: #parameters-540
-[1760]: #valueof
-[1761]: #parameters-541
-[1762]: #rollfrom
-[1763]: #parameters-542
-[1764]: #kept-1
-[1765]: #rolldice
-[1766]: #parameters-543
-[1767]: #workingof
-[1768]: #parameters-544
-[1769]: #workingof-1
-[1770]: #parameters-545
-[1771]: #line
-[1772]: #write
-[1773]: #parameters-546
-[1774]: #workingtext
-[1775]: #parameters-547
-[1776]: #samethrow
-[1777]: #parameters-548
-[1778]: #sorted
-[1779]: #parameters-549
-[1780]: #interpretroll
-[1781]: #parameters-550
-[1782]: #oracledefinition
-[1783]: #-74
-[1784]: #executeoracle
-[1785]: #parameters-551
-[1786]: #max_table_options
-[1787]: #rolltabledefinition
-[1788]: #-75
-[1789]: #executerolltable
-[1790]: #parameters-552
-[1791]: #tarot_decks
-[1792]: #default_tarot_deck
-[1793]: #tarot_spread
-[1794]: #max_tarot_cards
-[1795]: #drawtarot
-[1796]: #parameters-553
-[1797]: #drawn
-[1798]: #drawtarotdefinition
-[1799]: #-76
-[1800]: #executedrawtarot
-[1801]: #parameters-554
-[1802]: #drawncard
-[1803]: #properties-54
-[1804]: #drawcard
-[1805]: #aitoolsslices
-[1806]: #read_budget
-[1807]: #slack
-[1808]: #page_marker
-[1809]: #heading
-[1810]: #islong
-[1811]: #parameters-555
-[1812]: #slice
-[1813]: #properties-55
-[1814]: #sliceat
-[1815]: #parameters-556
-[1816]: #offsetofpage
-[1817]: #parameters-557
-[1818]: #pageat
-[1819]: #parameters-558
-[1820]: #heading-1
-[1821]: #properties-56
-[1822]: #chapter
-[1823]: #numbered
-[1824]: #contents_line
-[1825]: #map_limit
-[1826]: #headingsof
-[1827]: #parameters-559
-[1828]: #-77
-[1829]: #marked
-[1830]: #numberedheadings
-[1831]: #parameters-560
-[1832]: #trimmap
-[1833]: #parameters-561
-[1834]: #section
-[1835]: #properties-57
-[1836]: #sectionof
-[1837]: #parameters-562
-[1838]: #wordsin
-[1839]: #parameters-563
-[1840]: #sectionsoftext
-[1841]: #parameters-564
-[1842]: #aitoolsstreamedappends
-[1843]: #streamed
-[1844]: #properties-58
-[1845]: #streamedappends
-[1846]: #streamappends
-[1847]: #parameters-565
-[1848]: #running
-[1849]: #show
-[1850]: #parameters-566
-[1851]: #stop
-[1852]: #parameters-567
-[1853]: #begin
-[1854]: #parameters-568
-[1855]: #streamed-1
-[1856]: #-78
-[1857]: #aitoolsuseskill
-[1858]: #loadableskills
-[1859]: #useskilldefinition
-[1860]: #parameters-569
-[1861]: #-79
-[1862]: #infolder
-[1863]: #parameters-570
-[1864]: #skillwithfile
-[1865]: #parameters-571
-[1866]: #executeuseskill
-[1867]: #parameters-572
-[1868]: #aitoolsweb
-[1869]: #web_group
-[1870]: #web_search
-[1871]: #read_web_page
-[1872]: #save_web_page
-[1873]: #web_timeout_ms
-[1874]: #save_timeout_ms
-[1875]: #not_set_up
-[1876]: #websearchoffered
-[1877]: #webtooloffered
-[1878]: #parameters-573
-[1879]: #-80
-[1880]: #-81
-[1881]: #most_home_steps
-[1882]: #local_off
-[1883]: #whereverallowed
-[1884]: #parameters-574
-[1885]: #-82
-[1886]: #executewebsearch
-[1887]: #parameters-575
-[1888]: #executereadwebpage
-[1889]: #parameters-576
-[1890]: #-83
-[1891]: #namesfile
-[1892]: #parameters-577
-[1893]: #executesavewebpage
-[1894]: #parameters-578
-[1895]: #aiwire
-[1896]: #joinurl
-[1897]: #parameters-579
-[1898]: #joinurl-1
-[1899]: #parameters-580
-[1900]: #baseurl
-[1901]: #parameters-581
-[1902]: #modelsurl
-[1903]: #parameters-582
-[1904]: #audiomodelsurl
-[1905]: #parameters-583
-[1906]: #chatcompletionsurl
-[1907]: #parameters-584
-[1908]: #attributionheaders
-[1909]: #parameters-585
-[1910]: #withcachecontrol
-[1911]: #parameters-586
-[1912]: #withsupportedreasoning
-[1913]: #parameters-587
-[1914]: #withoutprivatefields
-[1915]: #parameters-588
-[1916]: #towiremessages
-[1917]: #parameters-589
-[1918]: #reasoningfields
-[1919]: #parameters-590
-[1920]: #buildcompletionbody
-[1921]: #parameters-591
-[1922]: #body
-[1923]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[1924]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[1925]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[1926]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[1927]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[1928]: https://developer.mozilla.org/docs/Web/API/Document
-[1929]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[1930]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[1931]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[1932]: https://developer.mozilla.org/docs/Web/HTML/Element/header
-[1933]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[1934]: https://developer.mozilla.org/docs/Web/API/URL/URL
-[1935]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
-[1936]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-[1937]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
-[1938]: https://openrouter.ai/docs/guides/routing/provider-selection
-[1939]: https://docs.nano-gpt.com/api-reference/miscellaneous/provider-selection
-[1940]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
-[1941]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-[1942]: https://developer.mozilla.org/docs/Web/API/Blob
-[1943]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
+[997]: #offered
+[998]: #unoffered
+[999]: #unofferedanswer
+[1000]: #parameters-307
+[1001]: #airouting
+[1002]: #openrouterrouting
+[1003]: #properties-32
+[1004]: #modelupstreams
+[1005]: #properties-33
+[1006]: #routing_defaults
+[1007]: #quantizations
+[1008]: #tosluglist
+[1009]: #parameters-308
+[1010]: #resolverouting
+[1011]: #parameters-309
+[1012]: #isroutingoverridden
+[1013]: #parameters-310
+[1014]: #closed_vendors
+[1015]: #isclosedweights
+[1016]: #parameters-311
+[1017]: #routingfilterof
+[1018]: #parameters-312
+[1019]: #buildproviderrouting
+[1020]: #parameters-313
+[1021]: #field
+[1022]: #aiskillsbundle
+[1023]: #most_bundle
+[1024]: #max_file_bytes
+[1025]: #max_file_bytes-1
+[1026]: #bundleentry
+[1027]: #properties-34
+[1028]: #foundskill
+[1029]: #properties-35
+[1030]: #isnoise
+[1031]: #parameters-314
+[1032]: #folderof
+[1033]: #parameters-315
+[1034]: #nameof
+[1035]: #parameters-316
+[1036]: #nameof-1
+[1037]: #parameters-317
+[1038]: #textof
+[1039]: #parameters-318
+[1040]: #entriesfromzip
+[1041]: #parameters-319
+[1042]: #entriesfromfiles
+[1043]: #parameters-320
+[1044]: #entries
+[1045]: #entries-1
+[1046]: #webkitrelativepath
+[1047]: #namedafterfile
+[1048]: #parameters-321
+[1049]: #findskills
+[1050]: #parameters-322
+[1051]: #ownerof
+[1052]: #parameters-323
+[1053]: #stray
+[1054]: #zipskills
+[1055]: #parameters-324
+[1056]: #zipskills-1
+[1057]: #contents
+[1058]: #zipblob
+[1059]: #parameters-325
+[1060]: #aiskillscompact
+[1061]: #compact
+[1062]: #compact-1
+[1063]: #compact_settings
+[1064]: #buildcompactprompt
+[1065]: #parameters-326
+[1066]: #in_place_of_a_turn
+[1067]: #askcompact
+[1068]: #parameters-327
+[1069]: #unwrapsummary
+[1070]: #parameters-328
+[1071]: #aiskillsconsultations
+[1072]: #answer_fields
+[1073]: #answer_fields-1
+[1074]: #answer_fields-2
+[1075]: #answer_fields-3
+[1076]: #consultationview
+[1077]: #properties-36
+[1078]: #callview
+[1079]: #properties-37
+[1080]: #set_aside
+[1081]: #isconsultation
+[1082]: #parameters-329
+[1083]: #parsed
+[1084]: #parameters-330
+[1085]: #parsed-1
+[1086]: #parameters-331
+[1087]: #askedin
+[1088]: #parameters-332
+[1089]: #consultationview-1
+[1090]: #parameters-333
+[1091]: #consultationsin
+[1092]: #parameters-334
+[1093]: #results
+[1094]: #results-1
+[1095]: #results-2
+[1096]: #fromdirectornote
+[1097]: #parameters-335
+[1098]: #aiskillsdirector
+[1099]: #director
+[1100]: #director-1
+[1101]: #director-2
+[1102]: #director_tools
+[1103]: #director_settings
+[1104]: #directordefinition
+[1105]: #executedirector
+[1106]: #parameters-336
+[1107]: #builddirectionblock
+[1108]: #parameters-337
+[1109]: #aiskillsform
+[1110]: #skillform
+[1111]: #properties-38
+[1112]: #front_block
+[1113]: #shown
+[1114]: #parameters-338
+[1115]: #shown-1
+[1116]: #title
+[1117]: #titlein
+[1118]: #parameters-339
+[1119]: #meta
+[1120]: #formfromtext
+[1121]: #parameters-340
+[1122]: #namefromtitle
+[1123]: #parameters-341
+[1124]: #withtitle
+[1125]: #parameters-342
+[1126]: #-24
+[1127]: #textfromform
+[1128]: #parameters-343
+[1129]: #withname
+[1130]: #parameters-344
+[1131]: #aiskillsformat
+[1132]: #frontmatter
+[1133]: #frontmatter-1
+[1134]: #frontmatter-2
+[1135]: #skilloutput
+[1136]: #skilldefinition
+[1137]: #properties-39
+[1138]: #name
+[1139]: #max_name
+[1140]: #max_name-1
+[1141]: #argument
+[1142]: #outputs
+[1143]: #fields
+[1144]: #listof
+[1145]: #parameters-345
+[1146]: #yamlproblem
+[1147]: #parameters-346
+[1148]: #splitskill
+[1149]: #parameters-347
+[1150]: #-25
+[1151]: #joinskill
+[1152]: #parameters-348
+[1153]: #needs_description
+[1154]: #needs_instructions
+[1155]: #nameerror
+[1156]: #parameters-349
+[1157]: #parseskill
+[1158]: #parameters-350
+[1159]: #errors
+[1160]: #passed
+[1161]: #-26
+[1162]: #-27
+[1163]: #-28
+[1164]: #-29
+[1165]: #-30
+[1166]: #readable
+[1167]: #readable-1
+[1168]: #parameters-351
+[1169]: #-31
+[1170]: #-32
+[1171]: #outputknown
+[1172]: #readbuiltinskill
+[1173]: #parameters-352
+[1174]: #hands_over_reply
+[1175]: #tooldefinitionfor
+[1176]: #parameters-353
+[1177]: #-33
+[1178]: #aiskills
+[1179]: #skill_max_rounds
+[1180]: #skill_max_rounds-1
+[1181]: #skill_max_rounds-2
+[1182]: #skill_max_depth
+[1183]: #built_in_skills
+[1184]: #library
+[1185]: #trials
+[1186]: #fromlibrary
+[1187]: #parameters-354
+[1188]: #made
+[1189]: #made-1
+[1190]: #made-2
+[1191]: #setlibraryskills
+[1192]: #parameters-355
+[1193]: #settrialskills
+[1194]: #parameters-356
+[1195]: #builtinskills
+[1196]: #onskillschanged
+[1197]: #parameters-357
+[1198]: #allskills
+[1199]: #libraryskills
+[1200]: #getskill
+[1201]: #parameters-358
+[1202]: #skilllabel
+[1203]: #parameters-359
+[1204]: #skillprompt
+[1205]: #parameters-360
+[1206]: #ownprompt
+[1207]: #parameters-361
+[1208]: #aiskillsloads
+[1209]: #use_skill
+[1210]: #use_skill-1
+[1211]: #use_skill-2
+[1212]: #load
+[1213]: #properties-40
+[1214]: #skillcalls
+[1215]: #parameters-362
+[1216]: #loadsin
+[1217]: #parameters-363
+[1218]: #loads
+[1219]: #-34
+[1220]: #loadedtext
+[1221]: #parameters-364
+[1222]: #loaded
+[1223]: #loadedskills
+[1224]: #parameters-365
+[1225]: #droppedskills
+[1226]: #parameters-366
+[1227]: #carriedloads
+[1228]: #parameters-367
+[1229]: #carried
+[1230]: #droppedfrom
+[1231]: #parameters-368
+[1232]: #-35
+[1233]: #aiskillsoverrides
+[1234]: #skilloverride
+[1235]: #properties-41
+[1236]: #skill_overrides
+[1237]: #shippedskills
+[1238]: #parameters-369
+[1239]: #aiskillsrunner
+[1240]: #fillargument
+[1241]: #parameters-370
+[1242]: #fillargument-1
+[1243]: #parameters-371
+[1244]: #fillargument-2
+[1245]: #parameters-372
+[1246]: #offeredtomodel
+[1247]: #parameters-373
+[1248]: #loadedbymodel
+[1249]: #parameters-374
+[1250]: #writercalls
+[1251]: #parameters-375
+[1252]: #waitingon
+[1253]: #parameters-376
+[1254]: #runonitsown
+[1255]: #parameters-377
+[1256]: #aisuggestions
+[1257]: #sonnet
+[1258]: #sonnet-1
+[1259]: #nanogpt_sonnet
+[1260]: #free_first
+[1261]: #openai_first
+[1262]: #newest
+[1263]: #parameters-378
+[1264]: #suggestmodel
+[1265]: #parameters-379
+[1266]: #aitoolschoice
+[1267]: #toolchoice
+[1268]: #properties-42
+[1269]: #toggled
+[1270]: #parameters-380
+[1271]: #toolsswitchedoff
+[1272]: #parameters-381
+[1273]: #groupon
+[1274]: #parameters-382
+[1275]: #documents_group
+[1276]: #skills_group
+[1277]: #skills_group-1
+[1278]: #document_rows
+[1279]: #rowof
+[1280]: #parameters-383
+[1281]: #rowon
+[1282]: #parameters-384
+[1283]: #named
+[1284]: #parameters-385
+[1285]: #switchrow
+[1286]: #parameters-386
+[1287]: #toolon
+[1288]: #parameters-387
+[1289]: #switchgroups
+[1290]: #parameters-388
+[1291]: #switchtool
+[1292]: #parameters-389
+[1293]: #copychoice
+[1294]: #parameters-390
+[1295]: #copy
+[1296]: #aitoolscommentreads
+[1297]: #passage_limit
+[1298]: #clipped
+[1299]: #parameters-391
+[1300]: #ownsuggestions
+[1301]: #parameters-392
+[1302]: #seentext
+[1303]: #parameters-393
+[1304]: #placedasread
+[1305]: #parameters-394
+[1306]: #-36
+[1307]: #speakers
+[1308]: #asname
+[1309]: #parameters-395
+[1310]: #postsof
+[1311]: #parameters-396
+[1312]: #commentsbetween
+[1313]: #parameters-397
+[1314]: #suggestions_most
+[1315]: #placedsuggestion
+[1316]: #properties-43
+[1317]: #wordy
+[1318]: #wholewords
+[1319]: #parameters-398
+[1320]: #-37
+[1321]: #suggestionsasread
+[1322]: #parameters-399
+[1323]: #-38
+[1324]: #placed
+[1325]: #suggestedby
+[1326]: #parameters-400
+[1327]: #suggestionlisted
+[1328]: #parameters-401
+[1329]: #thread
+[1330]: #thread-1
+[1331]: #thread-2
+[1332]: #suggestionsbetween
+[1333]: #parameters-402
+[1334]: #aitoolsdatanames
+[1335]: #weightedname
+[1336]: #female_first_names
+[1337]: #male_first_names
+[1338]: #surnames
+[1339]: #aitoolsdatatarot
+[1340]: #major_arcana
+[1341]: #suits
+[1342]: #ranks
+[1343]: #minor_arcana
+[1344]: #tarot_deck
+[1345]: #aitoolsdefined
+[1346]: #describedschema
+[1347]: #parameters-403
+[1348]: #describedschema-1
+[1349]: #parameters-404
+[1350]: #definetool
+[1351]: #parameters-405
+[1352]: #used
+[1353]: #-39
+[1354]: #aitoolseverywhere
+[1355]: #toolsetting
+[1356]: #offeverywhere
+[1357]: #parameters-406
+[1358]: #mayask
+[1359]: #parameters-407
+[1360]: #settingof
+[1361]: #parameters-408
+[1362]: #aitools
+[1363]: #adding-new-tools
+[1364]: #examples
+[1365]: #tool_group_labels
+[1366]: #skill_timeout_ms
+[1367]: #builtintools
+[1368]: #-40
+[1369]: #registerbuiltintools
+[1370]: #librarytools
+[1371]: #-41
+[1372]: #registerlibrarytools
+[1373]: #server_tool_timeout_ms
+[1374]: #servertools
+[1375]: #-42
+[1376]: #servertooldefinition
+[1377]: #parameters-409
+[1378]: #inputschema
+[1379]: #-43
+[1380]: #runservertool
+[1381]: #parameters-410
+[1382]: #registerservertools
+[1383]: #kept_group
+[1384]: #keptinconversation
+[1385]: #parameters-411
+[1386]: #offersdocuments
+[1387]: #parameters-412
+[1388]: #gettooltimeout
+[1389]: #parameters-413
+[1390]: #gettooldefinitions
+[1391]: #groupoftool
+[1392]: #parameters-414
+[1393]: #groupavailable
+[1394]: #parameters-415
+[1395]: #getenabledtooldefinitions
+[1396]: #parameters-416
+[1397]: #gettooldefinitionsfor
+[1398]: #parameters-417
+[1399]: #isskill
+[1400]: #parameters-418
+[1401]: #drawsbychance
+[1402]: #parameters-419
+[1403]: #toolgroupof
+[1404]: #parameters-420
+[1405]: #handsoverreply
+[1406]: #parameters-421
+[1407]: #gettoolgroups
+[1408]: #labels
+[1409]: #hastool
+[1410]: #parameters-422
+[1411]: #executetool
+[1412]: #parameters-423
+[1413]: #hastools
+[1414]: #aitoolsdice
+[1415]: #dicetooldefinition
+[1416]: #executedicetool
+[1417]: #parameters-424
+[1418]: #aitoolsdocuments
+[1419]: #-44
+[1420]: #-45
+[1421]: #-46
+[1422]: #-47
+[1423]: #-48
+[1424]: #-49
+[1425]: #-50
+[1426]: #aitoolsdocumentsproject
+[1427]: #byconnectedapp
+[1428]: #parameters-425
+[1429]: #nodocument
+[1430]: #parameters-426
+[1431]: #namedelsewhere
+[1432]: #parameters-427
+[1433]: #goesbythatname
+[1434]: #parameters-428
+[1435]: #norm
+[1436]: #parameters-429
+[1437]: #norm-1
+[1438]: #parameters-430
+[1439]: #norm-2
+[1440]: #parameters-431
+[1441]: #norm-3
+[1442]: #parameters-432
+[1443]: #norm-4
+[1444]: #parameters-433
+[1445]: #norm-5
+[1446]: #parameters-434
+[1447]: #record
+[1448]: #parameters-435
+[1449]: #record-1
+[1450]: #parameters-436
+[1451]: #fileisnotwritten
+[1452]: #parameters-437
+[1453]: #proposed_note
+[1454]: #propose
+[1455]: #parameters-438
+[1456]: #pairof
+[1457]: #parameters-439
+[1458]: #recording
+[1459]: #parameters-440
+[1460]: #readerview
+[1461]: #parameters-441
+[1462]: #-51
+[1463]: #readbasis
+[1464]: #parameters-442
+[1465]: #readkey
+[1466]: #parameters-443
+[1467]: #keynow
+[1468]: #parameters-444
+[1469]: #notewrite
+[1470]: #parameters-445
+[1471]: #chattitle
+[1472]: #parameters-446
+[1473]: #chattitlefor
+[1474]: #parameters-447
+[1475]: #collectdocuments
+[1476]: #parameters-448
+[1477]: #-52
+[1478]: #alldocuments
+[1479]: #parameters-449
+[1480]: #visibledocuments
+[1481]: #parameters-450
+[1482]: #pathof
+[1483]: #parameters-451
+[1484]: #documentforchat
+[1485]: #parameters-452
+[1486]: #documentsforchat
+[1487]: #parameters-453
+[1488]: #findbypath
+[1489]: #parameters-454
+[1490]: #resolvenewpath
+[1491]: #parameters-455
+[1492]: #projectoverview
+[1493]: #properties-44
+[1494]: #sizeof
+[1495]: #parameters-456
+[1496]: #entriesbelow
+[1497]: #parameters-457
+[1498]: #-53
+[1499]: #-54
+[1500]: #holdsnote
+[1501]: #parameters-458
+[1502]: #projectoverview-1
+[1503]: #parameters-459
+[1504]: #aitoolsdocumentslist
+[1505]: #listing_limit
+[1506]: #listing_limit-1
+[1507]: #listing_limit-2
+[1508]: #listing_limit-3
+[1509]: #listing_limit-4
+[1510]: #about_most
+[1511]: #aboutline
+[1512]: #parameters-460
+[1513]: #listdocumentsdefinition
+[1514]: #filekind
+[1515]: #parameters-461
+[1516]: #listingline
+[1517]: #parameters-462
+[1518]: #executelistdocuments
+[1519]: #parameters-463
+[1520]: #folded
+[1521]: #inside
+[1522]: #inside-1
+[1523]: #inside-2
+[1524]: #parameters-464
+[1525]: #aitoolsdocumentscommon
+[1526]: #counted
+[1527]: #parameters-465
+[1528]: #counted-1
+[1529]: #parameters-466
+[1530]: #counted-2
+[1531]: #parameters-467
+[1532]: #plainif
+[1533]: #parameters-468
+[1534]: #placetomoveto
+[1535]: #parameters-469
+[1536]: #moveto
+[1537]: #parameters-470
+[1538]: #squash
+[1539]: #parameters-471
+[1540]: #nearestcontext
+[1541]: #parameters-472
+[1542]: #-55
+[1543]: #aitoolsdocumentsread
+[1544]: #readdocumentdefinition
+[1545]: #readdocumentdefinition-1
+[1546]: #readdocumentdefinition-2
+[1547]: #readdocumentdefinition-3
+[1548]: #readdocumentdefinition-4
+[1549]: #line_limit
+[1550]: #leftout
+[1551]: #parameters-473
+[1552]: #-56
+[1553]: #not_by_line
+[1554]: #-57
+[1555]: #page_first
+[1556]: #-58
+[1557]: #only_by_line
+[1558]: #-59
+[1559]: #readsource
+[1560]: #parameters-474
+[1561]: #-60
+[1562]: #unreadnote
+[1563]: #parameters-475
+[1564]: #attacheddocuments
+[1565]: #parameters-476
+[1566]: #attachedbyid
+[1567]: #parameters-477
+[1568]: #copiesof
+[1569]: #parameters-478
+[1570]: #executereaddocument
+[1571]: #parameters-479
+[1572]: #withcomments
+[1573]: #parameters-480
+[1574]: #map_nodes
+[1575]: #aitoolsdocumentsdescribe
+[1576]: #describedocumentdefinition
+[1577]: #describedocumentdefinition-1
+[1578]: #describedocumentdefinition-2
+[1579]: #describedocumentdefinition-3
+[1580]: #executedescribedocument
+[1581]: #parameters-481
+[1582]: #digestabout
+[1583]: #parameters-482
+[1584]: #sectionlines
+[1585]: #parameters-483
+[1586]: #withsectionlines
+[1587]: #parameters-484
+[1588]: #subtree_limit
+[1589]: #readnotes
+[1590]: #parameters-485
+[1591]: #documentlocator
+[1592]: #parameters-486
+[1593]: #aitoolscommentslist
+[1594]: #listcommentsdefinition
+[1595]: #listcommentsdefinition-1
+[1596]: #listcommentsdefinition-2
+[1597]: #listcommentsdefinition-3
+[1598]: #executelistcomments
+[1599]: #parameters-487
+[1600]: #documents
+[1601]: #suggestions
+[1602]: #aitoolscommentsadd
+[1603]: #addcommentdefinition
+[1604]: #addcommentdefinition-1
+[1605]: #addcommentdefinition-2
+[1606]: #addcommentdefinition-3
+[1607]: #executeaddcomment
+[1608]: #parameters-488
+[1609]: #comments
+[1610]: #comments-1
+[1611]: #aitoolscommentsreply
+[1612]: #replycommentdefinition
+[1613]: #replycommentdefinition-1
+[1614]: #replycommentdefinition-2
+[1615]: #replycommentdefinition-3
+[1616]: #executereplycomment
+[1617]: #parameters-489
+[1618]: #aitoolscommentsresolve
+[1619]: #resolvecommentdefinition
+[1620]: #resolvecommentdefinition-1
+[1621]: #resolvecommentdefinition-2
+[1622]: #executeresolvecomment
+[1623]: #parameters-490
+[1624]: #aitoolsdocumentssearch
+[1625]: #searchdocumentsdefinition
+[1626]: #searchdocumentsdefinition-1
+[1627]: #searchdocumentsdefinition-2
+[1628]: #searchdocumentsdefinition-3
+[1629]: #searchdocumentsdefinition-4
+[1630]: #search_limit
+[1631]: #lines_per_file
+[1632]: #linessaying
+[1633]: #parameters-491
+[1634]: #isunder
+[1635]: #parameters-492
+[1636]: #snippetsof
+[1637]: #parameters-493
+[1638]: #snippets
+[1639]: #countof
+[1640]: #parameters-494
+[1641]: #findin
+[1642]: #parameters-495
+[1643]: #run-1
+[1644]: #loosematch
+[1645]: #parameters-496
+[1646]: #spelledin
+[1647]: #parameters-497
+[1648]: #findloosely
+[1649]: #parameters-498
+[1650]: #passagesof
+[1651]: #parameters-499
+[1652]: #first
+[1653]: #index_line
+[1654]: #scan_limit
+[1655]: #sections_per_document
+[1656]: #titled_limit
+[1657]: #titledsections
+[1658]: #parameters-500
+[1659]: #executesearchdocuments
+[1660]: #parameters-501
+[1661]: #hit
+[1662]: #properties-45
+[1663]: #-61
+[1664]: #-62
+[1665]: #-63
+[1666]: #matchedby
+[1667]: #hiton
+[1668]: #parameters-502
+[1669]: #aitoolsdocumentscreate
+[1670]: #createdocumentdefinition
+[1671]: #createdocumentdefinition-1
+[1672]: #createdocumentdefinition-2
+[1673]: #executecreatedocument
+[1674]: #parameters-503
+[1675]: #aitoolsdocumentsfolder
+[1676]: #createfolderdefinition
+[1677]: #createfolderdefinition-1
+[1678]: #createfolderdefinition-2
+[1679]: #executecreatefolder
+[1680]: #parameters-504
+[1681]: #aitoolsdocumentskept
+[1682]: #foldertokeepin
+[1683]: #parameters-505
+[1684]: #foldertokeepin-1
+[1685]: #parameters-506
+[1686]: #keptfrom
+[1687]: #parameters-507
+[1688]: #pathinproject
+[1689]: #parameters-508
+[1690]: #newdocumentat
+[1691]: #parameters-509
+[1692]: #aitoolsdocumentssuggestions
+[1693]: #suggested_note
+[1694]: #suggested_note-1
+[1695]: #suggested_note-2
+[1696]: #suggested_note-3
+[1697]: #suggested_note-4
+[1698]: #suggested_note-5
+[1699]: #suggested_note-6
+[1700]: #suggested_note-7
+[1701]: #suggested_note-8
+[1702]: #suggests
+[1703]: #parameters-510
+[1704]: #changesseen
+[1705]: #parameters-511
+[1706]: #seentext-1
+[1707]: #seentochange
+[1708]: #parameters-512
+[1709]: #seenchange
+[1710]: #properties-46
+[1711]: #changeseen
+[1712]: #parameters-513
+[1713]: #suggestionthreads
+[1714]: #parameters-514
+[1715]: #next
+[1716]: #saying
+[1717]: #parameters-515
+[1718]: #joined
+[1719]: #withdrawn
+[1720]: #suggested
+[1721]: #answerseen
+[1722]: #parameters-516
+[1723]: #settledsuggestions
+[1724]: #parameters-517
+[1725]: #aitoolsdocumentsupdate
+[1726]: #updatedocumentdefinition
+[1727]: #updatedocumentdefinition-1
+[1728]: #updatedocumentdefinition-2
+[1729]: #executeupdatedocument
+[1730]: #parameters-518
+[1731]: #aitoolsdocumentsmove
+[1732]: #movedocumentdefinition
+[1733]: #movedocumentdefinition-1
+[1734]: #movedocumentdefinition-2
+[1735]: #executemovedocument
+[1736]: #parameters-519
+[1737]: #moveproposednote
+[1738]: #parameters-520
+[1739]: #aitoolsdocumentsdelete
+[1740]: #delete_proposed_note
+[1741]: #delete_proposed_note-1
+[1742]: #delete_proposed_note-2
+[1743]: #delete_proposed_note-3
+[1744]: #deletedocumentdefinition
+[1745]: #executedeletedocument
+[1746]: #parameters-521
+[1747]: #-64
+[1748]: #aitoolsdocumentsedit
+[1749]: #editdocumentdefinition
+[1750]: #editdocumentdefinition-1
+[1751]: #editdocumentdefinition-2
+[1752]: #editdocumentdefinition-3
+[1753]: #editdocumentdefinition-4
+[1754]: #misswording
+[1755]: #missedquote
+[1756]: #parameters-522
+[1757]: #passageedit
+[1758]: #no_passage
+[1759]: #editsof
+[1760]: #parameters-523
+[1761]: #edits
+[1762]: #placesof
+[1763]: #parameters-524
+[1764]: #places
+[1765]: #textchange
+[1766]: #passagechanged
+[1767]: #parameters-525
+[1768]: #placeschanged
+[1769]: #parameters-526
+[1770]: #changedat
+[1771]: #parameters-527
+[1772]: #pieces
+[1773]: #editsmade
+[1774]: #parameters-528
+[1775]: #-65
+[1776]: #only
+[1777]: #resolved
+[1778]: #-66
+[1779]: #executeeditdocument
+[1780]: #parameters-529
+[1781]: #editdocument
+[1782]: #parameters-530
+[1783]: #aitoolscommentscommon
+[1784]: #resolving
+[1785]: #parameters-531
+[1786]: #resolving-1
+[1787]: #parameters-532
+[1788]: #resolving-2
+[1789]: #parameters-533
+[1790]: #resolving-3
+[1791]: #parameters-534
+[1792]: #resolving-4
+[1793]: #parameters-535
+[1794]: #resolving-5
+[1795]: #parameters-536
+[1796]: #resolving-6
+[1797]: #parameters-537
+[1798]: #resolvednote
+[1799]: #parameters-538
+[1800]: #commentable
+[1801]: #parameters-539
+[1802]: #postby
+[1803]: #parameters-540
+[1804]: #nocomment
+[1805]: #parameters-541
+[1806]: #aitoolsdocumentsappend
+[1807]: #appenddocumentdefinition
+[1808]: #appenddocumentdefinition-1
+[1809]: #appenddocumentdefinition-2
+[1810]: #executeappenddocument
+[1811]: #parameters-542
+[1812]: #appendtarget
+[1813]: #parameters-543
+[1814]: #appendedtext
+[1815]: #parameters-544
+[1816]: #aitoolsdocumentsproposals
+[1817]: #applyproposal
+[1818]: #parameters-545
+[1819]: #applyproposal-1
+[1820]: #parameters-546
+[1821]: #aitoolsuseskill
+[1822]: #loadableskills
+[1823]: #useskilldefinition
+[1824]: #parameters-547
+[1825]: #infolder
+[1826]: #parameters-548
+[1827]: #skillwithfile
+[1828]: #parameters-549
+[1829]: #executeuseskill
+[1830]: #parameters-550
+[1831]: #mcpnames
+[1832]: #server_group_prefix
+[1833]: #max_prefix
+[1834]: #servergroup
+[1835]: #parameters-551
+[1836]: #serverofgroup
+[1837]: #parameters-552
+[1838]: #slug
+[1839]: #parameters-553
+[1840]: #serverprefix
+[1841]: #parameters-554
+[1842]: #exposednames
+[1843]: #parameters-555
+[1844]: #names
+[1845]: #aitoolsweb
+[1846]: #aitoolswebcommon
+[1847]: #web_group
+[1848]: #web_search
+[1849]: #read_web_page
+[1850]: #save_web_page
+[1851]: #web_timeout_ms
+[1852]: #save_timeout_ms
+[1853]: #not_set_up
+[1854]: #websearchoffered
+[1855]: #webtooloffered
+[1856]: #parameters-556
+[1857]: #most_home_steps
+[1858]: #local_off
+[1859]: #whereverallowed
+[1860]: #parameters-557
+[1861]: #-67
+[1862]: #aitoolswebsearch
+[1863]: #executewebsearch
+[1864]: #parameters-558
+[1865]: #aitoolswebread
+[1866]: #executereadwebpage
+[1867]: #parameters-559
+[1868]: #aitoolswebsave
+[1869]: #namesfile
+[1870]: #parameters-560
+[1871]: #executesavewebpage
+[1872]: #parameters-561
+[1873]: #aitoolspython
+[1874]: #python_group
+[1875]: #python_group-1
+[1876]: #python_group-2
+[1877]: #run_python
+[1878]: #python_time_limits
+[1879]: #start_ms
+[1880]: #pythontimelimit
+[1881]: #pythoncalltimeout
+[1882]: #restarted
+[1883]: #project_folder
+[1884]: #runpythondefinition
+[1885]: #pythonoffered
+[1886]: #pythonresult
+[1887]: #properties-47
+[1888]: #seesproject
+[1889]: #parameters-562
+[1890]: #text_beside
+[1891]: #entryof
+[1892]: #parameters-563
+[1893]: #textbeside
+[1894]: #parameters-564
+[1895]: #projectforpython
+[1896]: #parameters-565
+[1897]: #pathnote
+[1898]: #parameters-566
+[1899]: #-68
+[1900]: #fetchforpython
+[1901]: #parameters-567
+[1902]: #scriptat
+[1903]: #parameters-568
+[1904]: #executerunpython
+[1905]: #parameters-569
+[1906]: #script
+[1907]: #aitoolsprogress
+[1908]: #toolprogress
+[1909]: #properties-48
+[1910]: #writing_tools
+[1911]: #suggesting
+[1912]: #wording
+[1913]: #properties-49
+[1914]: #writesprose
+[1915]: #parameters-570
+[1916]: #named_tools
+[1917]: #describeedit
+[1918]: #parameters-571
+[1919]: #describeprogress
+[1920]: #parameters-572
+[1921]: #round_verbs
+[1922]: #whole_project
+[1923]: #path_nouns
+[1924]: #objectof
+[1925]: #parameters-573
+[1926]: #addressed
+[1927]: #parameters-574
+[1928]: #describeround
+[1929]: #parameters-575
+[1930]: #describeround-1
+[1931]: #parameters-576
+[1932]: #aitoolsregistry
+[1933]: #tooldefinition
+[1934]: #properties-50
+[1935]: #toolcall
+[1936]: #properties-51
+[1937]: #toolresult
+[1938]: #properties-52
+[1939]: #toolcontext
+[1940]: #properties-53
+[1941]: #registeredtool
+[1942]: #properties-54
+[1943]: #toolgroup
+[1944]: #properties-55
+[1945]: #toolregistry
+[1946]: #tools
+[1947]: #register
+[1948]: #parameters-577
+[1949]: #unregister
+[1950]: #parameters-578
+[1951]: #has
+[1952]: #parameters-579
+[1953]: #timeoutfor
+[1954]: #parameters-580
+[1955]: #groupof
+[1956]: #parameters-581
+[1957]: #getdefinitions
+[1958]: #getenableddefinitions
+[1959]: #parameters-582
+[1960]: #getdefinitionsfor
+[1961]: #parameters-583
+[1962]: #getgroups
+[1963]: #parameters-584
+[1964]: #execute
+[1965]: #parameters-585
+[1966]: #hastools-1
+[1967]: #aitoolsslices
+[1968]: #read_budget
+[1969]: #slack
+[1970]: #page_marker
+[1971]: #heading
+[1972]: #islong
+[1973]: #parameters-586
+[1974]: #slice
+[1975]: #properties-56
+[1976]: #sliceat
+[1977]: #parameters-587
+[1978]: #offsetofpage
+[1979]: #parameters-588
+[1980]: #pageat
+[1981]: #parameters-589
+[1982]: #heading-1
+[1983]: #properties-57
+[1984]: #chapter
+[1985]: #numbered
+[1986]: #contents_line
+[1987]: #map_limit
+[1988]: #headingsof
+[1989]: #parameters-590
+[1990]: #-69
+[1991]: #marked
+[1992]: #numberedheadings
+[1993]: #parameters-591
+[1994]: #trimmap
+[1995]: #parameters-592
+[1996]: #section
+[1997]: #properties-58
+[1998]: #sectionof
+[1999]: #parameters-593
+[2000]: #wordsin
+[2001]: #parameters-594
+[2002]: #sectionsoftext
+[2003]: #parameters-595
+[2004]: #aitoolsstreamedappends
+[2005]: #streamed
+[2006]: #properties-59
+[2007]: #streamedappends
+[2008]: #streamappends
+[2009]: #parameters-596
+[2010]: #running
+[2011]: #show
+[2012]: #parameters-597
+[2013]: #stop
+[2014]: #parameters-598
+[2015]: #begin
+[2016]: #parameters-599
+[2017]: #streamed-1
+[2018]: #-70
+[2019]: #aiwire
+[2020]: #joinurl
+[2021]: #parameters-600
+[2022]: #joinurl-1
+[2023]: #parameters-601
+[2024]: #baseurl
+[2025]: #parameters-602
+[2026]: #modelsurl
+[2027]: #parameters-603
+[2028]: #audiomodelsurl
+[2029]: #parameters-604
+[2030]: #chatcompletionsurl
+[2031]: #parameters-605
+[2032]: #attributionheaders
+[2033]: #parameters-606
+[2034]: #withcachecontrol
+[2035]: #parameters-607
+[2036]: #withsupportedreasoning
+[2037]: #parameters-608
+[2038]: #withoutprivatefields
+[2039]: #parameters-609
+[2040]: #towiremessages
+[2041]: #parameters-610
+[2042]: #reasoningfields
+[2043]: #parameters-611
+[2044]: #buildcompletionbody
+[2045]: #parameters-612
+[2046]: #body
+[2047]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[2048]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[2049]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[2050]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[2051]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[2052]: https://developer.mozilla.org/docs/Web/API/Document
+[2053]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[2054]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[2055]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[2056]: https://developer.mozilla.org/docs/Web/HTML/Element/header
+[2057]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[2058]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+[2059]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[2060]: https://developer.mozilla.org/docs/Web/API/URL/URL
+[2061]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
+[2062]: https://openrouter.ai/docs/guides/routing/provider-selection
+[2063]: https://docs.nano-gpt.com/api-reference/miscellaneous/provider-selection
+[2064]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[2065]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
+[2066]: https://developer.mozilla.org/docs/Web/API/Blob
+[2067]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling

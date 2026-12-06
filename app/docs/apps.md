@@ -133,51 +133,49 @@
 - [ToolRow][129]
   - [Properties][130]
 - [BY_ID][131]
-- [SUGGEST][132]
-- [SUGGEST_IS_A_BOOLEAN][133]
-- [without][134]
-  - [Parameters][135]
-- [EDIT_OUTSIDE][136]
-- [PROJECT][137]
-- [PATH_OR_FOLDER][138]
-- [TOOLS][139]
-- [offered][140]
-  - [Parameters][141]
-- [outside][142]
-  - [Parameters][143]
-- [chat][144]
-- [said][145]
+- [SUGGEST_IS_A_BOOLEAN][132]
+- [SHARED][133]
+- [PROJECT][134]
+- [SUGGEST][135]
+- [TOOLS][136]
+- [offered][137]
+  - [Parameters][138]
+- [outside][139]
+  - [Parameters][140]
+- [chat][141]
+- [said][142]
+  - [][143]
+- [said][144]
+  - [Parameters][145]
   - [][146]
-- [said][147]
-  - [Parameters][148]
-  - [][149]
-- [toolsFor][150]
+- [used][147]
+- [toolsFor][148]
+  - [Parameters][149]
+- [runnerOf][150]
   - [Parameters][151]
-- [runnerOf][152]
+- [sendsAll][152]
   - [Parameters][153]
-- [sendsAll][154]
+- [toResult][154]
   - [Parameters][155]
-- [toResult][156]
-  - [Parameters][157]
-- [][158]
-- [onDocument][159]
+- [][156]
+- [onDocument][157]
+  - [Parameters][158]
+- [callTool][159]
   - [Parameters][160]
-- [callTool][161]
-  - [Parameters][162]
-- [apps/writes][163]
-- [STORED_MOST][164]
-- [STORED_MOST][165]
-- [STORED_NOTE][166]
-- [REWRITTEN_NOTE][167]
-- [WHOLE][168]
-- [READ_AGAIN_NOTE][169]
-- [sentBy][170]
-  - [Parameters][171]
-- [][172]
-- [changedLines][173]
+- [apps/writes][161]
+- [STORED_MOST][162]
+- [STORED_MOST][163]
+- [STORED_NOTE][164]
+- [REWRITTEN_NOTE][165]
+- [WHOLE][166]
+- [READ_AGAIN_NOTE][167]
+- [sentBy][168]
+  - [Parameters][169]
+- [][170]
+- [changedLines][171]
+  - [Parameters][172]
+- [withStored][173]
   - [Parameters][174]
-- [withStored][175]
-  - [Parameters][176]
 
 ## apps/exports
 
@@ -215,13 +213,13 @@ The most that is handed over at once: what the native side holds.
 
 How many of an archive's files an answer names.
 
-Type: [number][177]
+Type: [number][175]
 
 ## LINK_NOTE
 
 What an answer says of its link.
 
-Type: [string][178]
+Type: [string][176]
 
 ## quoted
 
@@ -233,7 +231,7 @@ expands; one that held anything else is not put in a command.
 
 ### Parameters
 
-- `link` **[string][178]**&#x20;
+- `link` **[string][176]**&#x20;
 
 ## plainName
 
@@ -246,9 +244,9 @@ with it.
 
 ### Parameters
 
-- `name` **[string][178]**&#x20;
+- `name` **[string][176]**&#x20;
 
-Returns **[string][178]**&#x20;
+Returns **[string][176]**&#x20;
 
 ## exportFor
 
@@ -258,10 +256,10 @@ fetch, and say how.
 ### Parameters
 
 - `app` **AskingApp**&#x20;
-- `asking` **{storyId: [string][178], chatId: [string][178]}**&#x20;
+- `asking` **{storyId: [string][176], chatId: [string][176]}**&#x20;
 - `args` &#x20;
 
-Returns **[Promise][179]\<Record<[string][178], any>>** The link and the command that
+Returns **[Promise][177]\<Record<[string][176], any>>** The link and the command that
 fetches it, or what went wrong, in words for the app's model
 
 ## apps/imports
@@ -287,13 +285,13 @@ with its text readable.
 
 ## FILE
 
-Type: [string][178]
+Type: [string][176]
 
 ## FILE
 
 What the command an answer gives has in place of the file's path, for the app to fill in.
 
-Type: [string][178]
+Type: [string][176]
 
 ## IMPORT_NOTE
 
@@ -303,7 +301,7 @@ What an answer says of its link.
 
 What a file sent by a link is told when the link has nothing waiting for it.
 
-Type: [string][178]
+Type: [string][176]
 
 ## sentence
 
@@ -311,7 +309,7 @@ A reason as a sentence, ended as one.
 
 ### Parameters
 
-- `said` **[string][178]**&#x20;
+- `said` **[string][176]**&#x20;
 
 ## MARKDOWN
 
@@ -332,9 +330,9 @@ as it comes.
 
 ### Parameters
 
-- `name` **[string][178]**&#x20;
+- `name` **[string][176]**&#x20;
 
-Returns **[string][178]**&#x20;
+Returns **[string][176]**&#x20;
 
 ## splitPath
 
@@ -344,7 +342,7 @@ A file's name, and the folder it goes in, from the path a call gives.
 
 - `path` **unknown**&#x20;
 
-Returns **({folder: [string][178], name: [string][178]} | {error: [string][178]})**&#x20;
+Returns **({folder: [string][176], name: [string][176]} | {error: [string][176]})**&#x20;
 
 ## placeFor
 
@@ -353,11 +351,11 @@ create_document has them, or why it can't.
 
 ### Parameters
 
-- `asking` **{storyId: [string][178], chatId: [string][178]}**&#x20;
-- `folder` **[string][178]** The folder's path, '' for the project's top
-- `title` **[string][178]**&#x20;
+- `asking` **{storyId: [string][176], chatId: [string][176]}**&#x20;
+- `folder` **[string][176]** The folder's path, '' for the project's top
+- `title` **[string][176]**&#x20;
 
-Returns **[Promise][179]<({parentId: [string][178], title: [string][178], path: [string][178]} | {error: [string][178]})>**&#x20;
+Returns **[Promise][177]<({parentId: [string][176], title: [string][176], path: [string][176]} | {error: [string][176]})>**&#x20;
 
 ## importFor
 
@@ -366,10 +364,10 @@ Wait for a file from an app, and say how to send it.
 ### Parameters
 
 - `app` **AskingApp**&#x20;
-- `asking` **{storyId: [string][178], chatId: [string][178]}**&#x20;
+- `asking` **{storyId: [string][176], chatId: [string][176]}**&#x20;
 - `args` &#x20;
 
-Returns **[Promise][179]\<Record<[string][178], any>>** The link and the command that sends
+Returns **[Promise][177]\<Record<[string][176], any>>** The link and the command that sends
 the file, or what is wrong, in words for the app's model
 
 ## aboutOf
@@ -381,11 +379,11 @@ else.
 
 - `about` **unknown**&#x20;
 
-Returns **({storyId: [string][178], parentId: [string][178], name: [string][178]} | null)**&#x20;
+Returns **({storyId: [string][176], parentId: [string][176], name: [string][176]} | null)**&#x20;
 
 ## about
 
-Type: Record<[string][178], unknown>
+Type: Record<[string][176], unknown>
 
 ## receivedFor
 
@@ -401,7 +399,7 @@ door, never by the app (`electron/src/appServer.js`), as the file comes.
 
 ## asking
 
-Type: {storyId: [string][178], chatId: [string][178], postsAs: [string][178], signal: AbortSignal}
+Type: {storyId: [string][176], chatId: [string][176], postsAs: [string][176], signal: AbortSignal}
 
 ## asking
 
@@ -448,7 +446,7 @@ window. This module is what the asking means:
 Whether other apps can be let into the writer's projects here: in the
 desktop app, one new enough to.
 
-Returns **[boolean][180]**&#x20;
+Returns **[boolean][178]**&#x20;
 
 ## serveApps
 
@@ -462,25 +460,25 @@ for them by, and a call run in one of them in this window.
 
 ## SUMMARY_MOST
 
-Type: [number][177]
+Type: [number][175]
 
 ## SUMMARY_MOST
 
 How much of a project's summary a listing of projects gives, in characters.
 
-Type: [number][177]
+Type: [number][175]
 
 ## AppProject
 
 A project as an app is told of it.
 
-Type: {id: [string][178], name: [string][178], summary: [string][178]}
+Type: {id: [string][176], name: [string][176], summary: [string][176]}
 
 ## WHERE
 
 Where the writer ticks projects, for an answer that sends an app's user there.
 
-Type: [string][178]
+Type: [string][176]
 
 ## projectsOf
 
@@ -491,7 +489,7 @@ and out of the trash, by their names as they are now.
 
 - `app` **AskingApp**&#x20;
 
-Returns **[Promise][179]<[Array][181]<[AppProject][44]>>**&#x20;
+Returns **[Promise][177]<[Array][179]<[AppProject][44]>>**&#x20;
 
 ## findProject
 
@@ -503,7 +501,7 @@ for its model to act on.
 - `app` **AskingApp**&#x20;
 - `named` **unknown** Its name, or nothing where the app has only one
 
-Returns **[Promise][179]<([AppProject][44] | {error: [string][178]})>**&#x20;
+Returns **[Promise][177]<([AppProject][44] | {error: [string][176]})>**&#x20;
 
 ## calls
 
@@ -515,7 +513,7 @@ Type: const
 
 ## turns
 
-Type: [Map][182]<[string][178], [Promise][179]\<unknown>>
+Type: [Map][180]<[string][176], [Promise][177]\<unknown>>
 
 ## inProject
 
@@ -533,18 +531,18 @@ cross.
 
 ### Parameters
 
-- `storyId` **[string][178]**&#x20;
+- `storyId` **[string][176]**&#x20;
 - `work` &#x20;
 
 ## settled
 
-Type: [Promise][179]\<void>
+Type: [Promise][177]\<void>
 
 ## holding
 
 ### Parameters
 
-- `storyId` **[string][178]**&#x20;
+- `storyId` **[string][176]**&#x20;
 - `work` &#x20;
 
 ## apps/protocol
@@ -574,7 +572,7 @@ HTTP as it is served here.
 What the door asks as a file an app sent comes: take it, and say what it
 became. The door's own, as `IMPORT_METHOD` in `electron/src/appServer.js`.
 
-Type: [string][178]
+Type: [string][176]
 
 ## METHOD_NOT_FOUND
 
@@ -592,22 +590,22 @@ cannot fence.
 
 - `app` **AskingApp**&#x20;
 
-Returns **[string][178]**&#x20;
+Returns **[string][176]**&#x20;
 
 ## result
 
 ### Parameters
 
 - `id` **unknown**&#x20;
-- `result` **[object][183]**&#x20;
+- `result` **[object][181]**&#x20;
 
 ## failure
 
 ### Parameters
 
 - `id` **unknown**&#x20;
-- `code` **[number][177]**&#x20;
-- `message` **[string][178]**&#x20;
+- `code` **[number][175]**&#x20;
+- `message` **[string][176]**&#x20;
 
 ## answerRequest
 
@@ -620,7 +618,7 @@ Answer a request an app made.
   - `asking.app` &#x20;
   - `asking.signal` &#x20;
 
-Returns **[Promise][179]\<AppAnswer>** The answer to send back, or that another
+Returns **[Promise][177]\<AppAnswer>** The answer to send back, or that another
 window is to be asked: the one that has the project the call is in
 
 ## apps/revisions
@@ -660,23 +658,23 @@ and `changes_since` with the revision it held still shows them.
 
 ## TEXT_MOST
 
-Type: [number][177]
+Type: [number][175]
 
 ## TEXT_MOST
 
-Type: [number][177]
+Type: [number][175]
 
 ## TEXT_MOST
 
 The longest text kept to tell changes from, in characters.
 
-Type: [number][177]
+Type: [number][175]
 
 ## Asking
 
 Who is asking, and in which project.
 
-Type: {storyId: [string][178], chatId: [string][178]}
+Type: {storyId: [string][176], chatId: [string][176]}
 
 ## Asking
 
@@ -685,43 +683,43 @@ connection's own id is where a chat's goes, and no chat is found by it, so
 only what is hidden outright is left out. Its name is who its comments and
 suggestions are by.
 
-Type: {storyId: [string][178], chatId: [string][178], postsAs: [string][178], signal: AbortSignal}
+Type: {storyId: [string][176], chatId: [string][176], postsAs: [string][176], signal: AbortSignal}
 
 ## SeenThread
 
 A comment thread as a connection last had it: enough to tell what was
 said or settled since.
 
-Type: [Object][183]
+Type: [Object][181]
 
 ### Properties
 
 - `status` **(`"open"` | `"resolved"`)**&#x20;
-- `posts` **[number][177]** How many
-- `said` **[string][178]** A hash of what they say
+- `posts` **[number][175]** How many
+- `said` **[string][176]** A hash of what they say
 - `suggestion` **`true`?** A suggested change's, not a comment's
 - `mine` **`true`?** A suggestion of the connection's own
-- `settled` **[string][178]?** How a suggestion ended, once it has
+- `settled` **[string][176]?** How a suggestion ended, once it has
 
 ## Seen
 
 What a connection has of a document.
 
-Type: [Object][183]
+Type: [Object][181]
 
 ### Properties
 
-- `storyId` **[string][178]**&#x20;
-- `document` **[string][178]** Its id
-- `path` **[string][178]** As it was then
-- `revision` **[string][178]**&#x20;
-- `text` **([string][178] | null)** As the connection read it; null for a file's
+- `storyId` **[string][176]**&#x20;
+- `document` **[string][176]** Its id
+- `path` **[string][176]** As it was then
+- `revision` **[string][176]**&#x20;
+- `text` **([string][176] | null)** As the connection read it; null for a file's
   text, which is never written to, and for one too long to keep
-- `threads` **Record<[string][178], [SeenThread][78]>**&#x20;
-- `passed` **[Array][181]<[string][178]>?** The revisions the connection held before
+- `threads` **Record<[string][176], [SeenThread][78]>**&#x20;
+- `passed` **[Array][179]<[string][176]>?** The revisions the connection held before
   this one, the latest last, having seen all that changed from each to the
   next: its own writes, a whole read, or what `changes_since` showed it
-- `at` **[number][177]** When
+- `at` **[number][175]** When
 
 ## DocumentState
 
@@ -729,40 +727,40 @@ A document as a connection reads it at one moment. A call that reads or
 writes one takes it once before and once after (`apps/tools.js`), and what
 its answer says of the document is said from the two.
 
-Type: [Object][183]
+Type: [Object][181]
 
 ### Properties
 
 - `seen` **[Seen][80]** What would be kept of it for the connection
-- `threads` **Record<[string][178], CommentThread>** Its threads, as they are
-- `text` **([string][178] | null)** Its text, however long; null for anything
+- `threads` **Record<[string][176], CommentThread>** Its threads, as they are
+- `text` **([string][176] | null)** Its text, however long; null for anything
   but a text document
-- `plain` **[boolean][180]** Whether it is kept exactly as typed, with no
+- `plain` **[boolean][178]** Whether it is kept exactly as typed, with no
   marks in it
 
 ## PASSED_MOST
 
 How many of the revisions a connection held before the last are remembered.
 
-Type: [number][177]
+Type: [number][175]
 
 ## EARLIER_NOTE
 
 What `changes_since` says of a revision from before the connection's last call on the document.
 
-Type: [string][178]
+Type: [string][176]
 
 ## UNKNOWN_NOTE
 
 What `changes_since` says of a revision it has no record of.
 
-Type: [string][178]
+Type: [string][176]
 
 ## CHANGED_SINCE_NOTE
 
 What an answer says where the document had changed since the connection last had it.
 
-Type: [string][178]
+Type: [string][176]
 
 ## stateAt
 
@@ -774,13 +772,13 @@ a folder.
 ### Parameters
 
 - `asking` **[Asking][34]**&#x20;
-- `path` **[string][178]**&#x20;
+- `path` **[string][176]**&#x20;
 
-Returns **[Promise][179]<([DocumentState][82] | null)>**&#x20;
+Returns **[Promise][177]<([DocumentState][82] | null)>**&#x20;
 
 ## comments
 
-Type: Record<[string][178], CommentThread>
+Type: Record<[string][176], CommentThread>
 
 ##
 
@@ -792,7 +790,7 @@ Type: const
 
 ## threads
 
-Type: Record<[string][178], [SeenThread][78]>
+Type: Record<[string][176], [SeenThread][78]>
 
 ## keep
 
@@ -806,10 +804,10 @@ says to read the document again.
 - `app` **AskingApp**&#x20;
 - `seen` **[Seen][80]**&#x20;
 - `had` **([Seen][80] | null)?** What it had (optional, default `null`)
-- `sawAll` **[boolean][180]?** Whether it has seen everything that changed
+- `sawAll` **[boolean][178]?** Whether it has seen everything that changed
   from what it had to this (optional, default `false`)
 
-Returns **[Promise][179]\<void>**&#x20;
+Returns **[Promise][177]\<void>**&#x20;
 
 ## kept
 
@@ -818,9 +816,9 @@ What a connection last had of a document, or null.
 ### Parameters
 
 - `app` **AskingApp**&#x20;
-- `documentId` **[string][178]**&#x20;
+- `documentId` **[string][176]**&#x20;
 
-Returns **[Promise][179]<([Seen][80] | null)>**&#x20;
+Returns **[Promise][177]<([Seen][80] | null)>**&#x20;
 
 ## catch
 
@@ -828,7 +826,7 @@ Type: any
 
 ## catch
 
-Type: [Array][181]\<any>
+Type: [Array][179]\<any>
 
 ## withRevision
 
@@ -844,15 +842,15 @@ answered as it is, and so is a call that left no document.
 ### Parameters
 
 - `app` **AskingApp**&#x20;
-- `$1` **[Object][183]**&#x20;
+- `$1` **[Object][181]**&#x20;
   - `$1.before` &#x20;
   - `$1.after` &#x20;
 
 - `answer` **any** What the tool answered
-- `sawAll` **[boolean][180]?** Whether the answer sends the document's whole
+- `sawAll` **[boolean][178]?** Whether the answer sends the document's whole
   text (optional, default `false`)
 
-Returns **[Promise][179]\<any>**&#x20;
+Returns **[Promise][177]\<any>**&#x20;
 
 ## had
 
@@ -869,7 +867,7 @@ then say so, and send nothing.
 - `state` **([DocumentState][82] | null)** The document as it is
 - `revision` **unknown** The one the connection holds
 
-Returns **[Promise][179]<({path: [string][178], revision: [string][178], unchanged: [string][178]} | null)>**&#x20;
+Returns **[Promise][177]<({path: [string][176], revision: [string][176], unchanged: [string][176]} | null)>**&#x20;
 
 ## commentsSince
 
@@ -880,24 +878,24 @@ was said since; one resolved or reopened.
 ### Parameters
 
 - `had` **[Seen][80]**&#x20;
-- `threads` **Record<[string][178], CommentThread>** As they are
-- `storyId` **[string][178]**&#x20;
+- `threads` **Record<[string][176], CommentThread>** As they are
+- `storyId` **[string][176]**&#x20;
 
 ## changed
 
-Type: [Array][181]\<Record<[string][178], any>>
+Type: [Array][179]\<Record<[string][176], any>>
 
 ## changed
 
-Type: [Array][181]\<Record<[string][178], any>>
+Type: [Array][179]\<Record<[string][176], any>>
 
 ## changed
 
-Type: [Array][181]<{path: [string][178], revision: [string][178]}>
+Type: [Array][179]<{path: [string][176], revision: [string][176]}>
 
 ##
 
-Type: [number][177]
+Type: [number][175]
 
 ## suggestionsSince
 
@@ -913,7 +911,7 @@ waiting with the words around it.
 ### Parameters
 
 - `had` **[Seen][80]**&#x20;
-- `threads` **Record<[string][178], CommentThread>** As they are
+- `threads` **Record<[string][176], CommentThread>** As they are
 - `asking` **[Asking][34]**&#x20;
 
 ## ABOUT
@@ -931,23 +929,23 @@ with the telling, its text with it.
 
 - `app` **AskingApp**&#x20;
 - `asking` **[Asking][34]**&#x20;
-- `folder` **[string][178]** Its path; `/` for the project
+- `folder` **[string][176]** Its path; `/` for the project
 
 ## gone
 
-Type: [Array][181]<[string][178]>
+Type: [Array][179]<[string][176]>
 
 ## told
 
-Type: [Array][181]<[string][178]>
+Type: [Array][179]<[string][176]>
 
 ##
 
-Type: [string][178]
+Type: [string][176]
 
 ##
 
-Type: [string][178]
+Type: [string][176]
 
 ## changesSince
 
@@ -962,13 +960,13 @@ connection has read have changed.
 - `asking` **[Asking][34]**&#x20;
 - `args` &#x20;
 
-Returns **[Promise][179]\<Record<[string][178], any>>**&#x20;
+Returns **[Promise][177]\<Record<[string][176], any>>**&#x20;
 
 ## apps/tools
 
 The tools a connected app is offered, and a call to one run.
 
-They are the document tools a chat's model has (`ai/tools/documents.js`),
+They are the document tools a chat's model has (`ai/tools/documents/`, `ai/tools/comments/`),
 by their names, each taking the project as well, since an app has several
 where a chat has one, and `list_projects` for what those are. An app is
 offered all of them, or only those that read, where its connection only
@@ -1036,46 +1034,46 @@ writer's outside the projects ticked: their chats, their skills.
 
 ## LIST_PROJECTS
 
-Type: [string][178]
+Type: [string][176]
 
 ## LIST_PROJECTS
 
-Type: [string][178]
+Type: [string][176]
 
 ## LIST_PROJECTS
 
 What a call answers with, as MCP has it: text, in parts, and whether it is
 an error for the app's model to read.
 
-Type: [string][178]
+Type: [string][176]
 
 ## LIST_PROJECTS
 
 The tool that names an app's projects: the one that takes none.
 
-Type: [string][178]
+Type: [string][176]
 
 ## AppTool
 
 A tool as MCP lists it.
 
-Type: [Object][183]
+Type: [Object][181]
 
 ### Properties
 
-- `name` **[string][178]**&#x20;
-- `description` **[string][178]**&#x20;
-- `inputSchema` **Record<[string][178], any>**&#x20;
+- `name` **[string][176]**&#x20;
+- `description` **[string][176]**&#x20;
+- `inputSchema` **Record<[string][176], any>**&#x20;
 
 ## ToolRow
 
 What is true of a tool an app can call: a row of `TOOLS`.
 
-Type: [Object][183]
+Type: [Object][181]
 
 ### Properties
 
-- `name` **[string][178]**&#x20;
+- `name` **[string][176]**&#x20;
 - `writes` **`true`?** It changes something: only a connection that
   writes is offered it. A client is told the rest change nothing
 - `adds` **`true`?** What it changes it only adds to, and takes
@@ -1086,46 +1084,33 @@ Type: [Object][183]
   how the text was stored
 - `suggest` **`true`?** Its change can be suggested and not made: it
   takes `suggest`
-- `own` **{description: [string][178], inputSchema: Record<[string][178], any>}?** For a tool that is an app's alone, and no chat's: what it says of itself
+- `own` **Record<[string][176], any>?** For a tool that is an app's alone,
+  and no chat's: what it takes, its words in `ai/prompts/apps/tools/`
 
 ## BY_ID
 
 What comes before a document's id where a path goes: an exported file's stamp has the id.
 
-Type: [string][178]
-
-## SUGGEST
-
-The argument that has a change to a document's text suggested, not made.
+Type: [string][176]
 
 ## SUGGEST_IS_A_BOOLEAN
 
 What a call is told when its `suggest` is neither true nor false.
 
-Type: [string][178]
+Type: [string][176]
 
-## without
+## SHARED
 
-A text with a sentence taken out of it.
-
-### Parameters
-
-- `text` **[string][178]**&#x20;
-- `sentence` **[string][178]**&#x20;
-
-## EDIT_OUTSIDE
-
-What `edit_document` says of itself to an app, which may send several edits.
-
-Type: [string][178]
+What every tool takes of an app, `project`, and the three that change a
+document's text, `suggest`, are described as: `ai/prompts/apps/parameters.md`.
 
 ## PROJECT
 
 The argument every tool but `list_projects` takes of an app.
 
-## PATH_OR_FOLDER
+## SUGGEST
 
-A document's path, or a folder's, for the tools of an app's own that take either.
+The argument that has a change to a document's text suggested, not made.
 
 ## TOOLS
 
@@ -1136,7 +1121,7 @@ export after it: it changes nothing here, so every connection has it.
 `explore_documents` is left out: it runs a job on a model the writer pays
 for.
 
-Type: [Array][181]<[ToolRow][129]>
+Type: [Array][179]<[ToolRow][129]>
 
 ## offered
 
@@ -1147,7 +1132,7 @@ nothing where it only reads.
 
 - `app` **AskingApp**&#x20;
 
-Returns **[Array][181]<[ToolRow][129]>**&#x20;
+Returns **[Array][179]<[ToolRow][129]>**&#x20;
 
 ## outside
 
@@ -1162,11 +1147,11 @@ Returns **([AppTool][127] | null)**&#x20;
 
 ## chat
 
-Type: Record<[string][178], any>
+Type: Record<[string][176], any>
 
 ## said
 
-Type: Record<[string][178], any>
+Type: [Map][180]<[string][176], [string][176]>
 
 ###
 
@@ -1176,11 +1161,15 @@ Type: const
 
 ### Parameters
 
-- `text` **[string][178]**&#x20;
+- `text` **[string][176]**&#x20;
 
 ###
 
 Type: const
+
+## used
+
+Type: [Set][182]<[string][176]>
 
 ## toolsFor
 
@@ -1190,7 +1179,7 @@ The tools an app is offered.
 
 - `app` **AskingApp**&#x20;
 
-Returns **[Array][181]<[AppTool][127]>**&#x20;
+Returns **[Array][179]<[AppTool][127]>**&#x20;
 
 ## runnerOf
 
@@ -1225,7 +1214,7 @@ Returns **AppToolResult**&#x20;
 
 ##
 
-Type: Record<[string][178], any>
+Type: Record<[string][176], any>
 
 ## onDocument
 
@@ -1243,11 +1232,11 @@ for one.
 
 - `app` **AskingApp**&#x20;
 - `tool` **[ToolRow][129]**&#x20;
-- `args` **Record<[string][178], any>**&#x20;
+- `args` **Record<[string][176], any>**&#x20;
 - `context` &#x20;
 - `run` &#x20;
 
-Returns **[Promise][179]\<any>**&#x20;
+Returns **[Promise][177]\<any>**&#x20;
 
 ## callTool
 
@@ -1256,8 +1245,8 @@ Run an app's call to a tool.
 ### Parameters
 
 - `app` **AskingApp**&#x20;
-- `name` **[string][178]** One of `toolsFor(app)`
-- `args` **Record<[string][178], any>**&#x20;
+- `name` **[string][176]** One of `toolsFor(app)`
+- `args` **Record<[string][176], any>**&#x20;
 - `signal` **AbortSignal** Aborted when the app gives up on the call
 
 ## apps/writes
@@ -1277,25 +1266,25 @@ the few lines the editor wrote another way lost in it.
 
 ## STORED_MOST
 
-Type: [number][177]
+Type: [number][175]
 
 ## STORED_MOST
 
 The longest a stored passage is sent back, in characters; past it, the app is told to read.
 
-Type: [number][177]
+Type: [number][175]
 
 ## STORED_NOTE
 
 What a write's answer says when the text was stored another way than it was sent.
 
-Type: [string][178]
+Type: [string][176]
 
 ## REWRITTEN_NOTE
 
 What a whole body's write says when the editor wrote some of it another way.
 
-Type: [string][178]
+Type: [string][176]
 
 ## WHOLE
 
@@ -1305,7 +1294,7 @@ The tools that write a document's whole body.
 
 The same, where what changed is too long to send back.
 
-Type: [string][178]
+Type: [string][176]
 
 ## sentBy
 
@@ -1313,10 +1302,10 @@ What a write sent to be in the document, by the tool that wrote it.
 
 ### Parameters
 
-- `name` **[string][178]**&#x20;
-- `args` **Record<[string][178], any>**&#x20;
+- `name` **[string][176]**&#x20;
+- `args` **Record<[string][176], any>**&#x20;
 
-Returns **[Array][181]<[string][178]>**&#x20;
+Returns **[Array][179]<[string][176]>**&#x20;
 
 ##
 
@@ -1329,10 +1318,10 @@ changed to the last, whole. Empty when nothing did.
 
 ### Parameters
 
-- `before` **[string][178]**&#x20;
-- `after` **[string][178]**&#x20;
+- `before` **[string][176]**&#x20;
+- `after` **[string][176]**&#x20;
 
-Returns **[string][178]**&#x20;
+Returns **[string][176]**&#x20;
 
 ## withStored
 
@@ -1346,9 +1335,9 @@ it was before the write and as it is after, which the call took
 
 ### Parameters
 
-- `name` **[string][178]** The tool: one that writes a document's text
-- `args` **Record<[string][178], any>**&#x20;
-- `$2` **[Object][183]**&#x20;
+- `name` **[string][176]** The tool: one that writes a document's text
+- `args` **Record<[string][176], any>**&#x20;
+- `$2` **[Object][181]**&#x20;
   - `$2.before` &#x20;
   - `$2.after` &#x20;
 
@@ -1487,55 +1476,54 @@ Returns **any**&#x20;
 [129]: #toolrow
 [130]: #properties-4
 [131]: #by_id
-[132]: #suggest
-[133]: #suggest_is_a_boolean
-[134]: #without
-[135]: #parameters-27
-[136]: #edit_outside
-[137]: #project
-[138]: #path_or_folder
-[139]: #tools
-[140]: #offered
-[141]: #parameters-28
-[142]: #outside
-[143]: #parameters-29
-[144]: #chat
-[145]: #said
-[146]: #-5
-[147]: #said-1
-[148]: #parameters-30
-[149]: #-6
-[150]: #toolsfor
+[132]: #suggest_is_a_boolean
+[133]: #shared
+[134]: #project
+[135]: #suggest
+[136]: #tools
+[137]: #offered
+[138]: #parameters-27
+[139]: #outside
+[140]: #parameters-28
+[141]: #chat
+[142]: #said
+[143]: #-5
+[144]: #said-1
+[145]: #parameters-29
+[146]: #-6
+[147]: #used
+[148]: #toolsfor
+[149]: #parameters-30
+[150]: #runnerof
 [151]: #parameters-31
-[152]: #runnerof
+[152]: #sendsall
 [153]: #parameters-32
-[154]: #sendsall
+[154]: #toresult
 [155]: #parameters-33
-[156]: #toresult
-[157]: #parameters-34
-[158]: #-7
-[159]: #ondocument
+[156]: #-7
+[157]: #ondocument
+[158]: #parameters-34
+[159]: #calltool
 [160]: #parameters-35
-[161]: #calltool
-[162]: #parameters-36
-[163]: #appswrites
-[164]: #stored_most
-[165]: #stored_most-1
-[166]: #stored_note
-[167]: #rewritten_note
-[168]: #whole
-[169]: #read_again_note
-[170]: #sentby
-[171]: #parameters-37
-[172]: #-8
-[173]: #changedlines
+[161]: #appswrites
+[162]: #stored_most
+[163]: #stored_most-1
+[164]: #stored_note
+[165]: #rewritten_note
+[166]: #whole
+[167]: #read_again_note
+[168]: #sentby
+[169]: #parameters-36
+[170]: #-8
+[171]: #changedlines
+[172]: #parameters-37
+[173]: #withstored
 [174]: #parameters-38
-[175]: #withstored
-[176]: #parameters-39
-[177]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[178]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[179]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[180]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[181]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[182]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[183]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[175]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[176]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[177]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[178]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[179]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[180]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[181]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[182]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set

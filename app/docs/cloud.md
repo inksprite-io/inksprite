@@ -593,178 +593,182 @@
 - [textFormatOf][589]
   - [Parameters][590]
 - [HELD_FORMAT][591]
-- [formatOf][592]
-  - [Parameters][593]
-- [SETTINGS][594]
-- [SETTINGS][595]
-- [SETUP_SYNCED][596]
-- [OWN][597]
-- [OWN][598]
-- [STORY_ID][599]
-- [ROOT][600]
-- [isStoryId][601]
-  - [Parameters][602]
-- [From][603]
-  - [Properties][604]
-- [withOthers][605]
-  - [Parameters][606]
-- [refusal][607]
-  - [Parameters][608]
-- [isRow][609]
-  - [Parameters][610]
-- [belongs][611]
-  - [Parameters][612]
-- [cloud][613]
-- [cloud/invite][614]
-- [opened][615]
-- [takeInviteFromAddress][616]
-  - [Parameters][617]
-- [takeInvite][618]
-- [cloud/invited][619]
-- [cloud/local][620]
-- [putOf][621]
-  - [Parameters][622]
-- [putOf][623]
-  - [Parameters][624]
-- [putOf][625]
-  - [Parameters][626]
-- [putOf][627]
-  - [Parameters][628]
-- [putOf][629]
-  - [Parameters][630]
-- [removalOf][631]
-  - [Parameters][632]
-- [appLocal][633]
-  - [Parameters][634]
-- [intoEditor][635]
-  - [Parameters][636]
-- [keepClash][637]
-  - [Parameters][638]
-- [writeSetup][639]
-  - [Parameters][640]
-- [byTable][641]
-- [settings][642]
-- [settings][643]
-- [write][644]
-  - [Parameters][645]
-- [straight][646]
-- [toStorage][647]
+- [RESOLVED_FORMAT][592]
+- [keepsResolved][593]
+  - [Parameters][594]
+- [formatOf][595]
+  - [Parameters][596]
+- [SETTINGS][597]
+- [SETTINGS][598]
+- [SETUP_SYNCED][599]
+- [OWN][600]
+- [OWN][601]
+- [STORY_ID][602]
+- [ROOT][603]
+- [isStoryId][604]
+  - [Parameters][605]
+- [From][606]
+  - [Properties][607]
+- [withOthers][608]
+  - [Parameters][609]
+- [refusal][610]
+  - [Parameters][611]
+- [isRow][612]
+  - [Parameters][613]
+- [belongs][614]
+  - [Parameters][615]
+- [cloud][616]
+- [cloud/invite][617]
+- [opened][618]
+- [takeInviteFromAddress][619]
+  - [Parameters][620]
+- [takeInvite][621]
+- [cloud/invited][622]
+- [cloud/local][623]
+- [putOf][624]
+  - [Parameters][625]
+- [putOf][626]
+  - [Parameters][627]
+- [putOf][628]
+  - [Parameters][629]
+- [putOf][630]
+  - [Parameters][631]
+- [putOf][632]
+  - [Parameters][633]
+- [removalOf][634]
+  - [Parameters][635]
+- [appLocal][636]
+  - [Parameters][637]
+- [intoEditor][638]
+  - [Parameters][639]
+- [keepClash][640]
+  - [Parameters][641]
+- [writeSetup][642]
+  - [Parameters][643]
+- [byTable][644]
+- [settings][645]
+- [settings][646]
+- [write][647]
   - [Parameters][648]
-- [versions][649]
-- [setup][650]
-- [][651]
-- [off][652]
-- [cloud/merge][653]
-- [Lost][654]
-  - [Properties][655]
-- [Merged][656]
-  - [Properties][657]
-- [MAX_EDITS][658]
-- [SMALL_CLASH][659]
-- [BY_ID][660]
-- [WORDS][661]
-- [same][662]
-  - [Parameters][663]
-- [own][664]
-  - [Parameters][665]
-- [comparable][666]
-  - [Parameters][667]
-- [mergeRow][668]
-  - [Parameters][669]
-- [fields][670]
-- [withoutBase][671]
+- [straight][649]
+- [toStorage][650]
+  - [Parameters][651]
+- [versions][652]
+- [setup][653]
+- [][654]
+- [off][655]
+- [cloud/merge][656]
+- [Lost][657]
+  - [Properties][658]
+- [Merged][659]
+  - [Properties][660]
+- [MAX_EDITS][661]
+- [SMALL_CLASH][662]
+- [BY_ID][663]
+- [WORDS][664]
+- [same][665]
+  - [Parameters][666]
+- [own][667]
+  - [Parameters][668]
+- [comparable][669]
+  - [Parameters][670]
+- [mergeRow][671]
   - [Parameters][672]
-- [mergeValue][673]
-  - [Parameters][674]
-- [mergeById][675]
-  - [Parameters][676]
-- [out][677]
-- [out][678]
-- [settleText][679]
-  - [Parameters][680]
-- [mergeText][681]
-  - [Parameters][682]
-- [mergeWords][683]
-  - [Parameters][684]
-- [lines][685]
-  - [Parameters][686]
-- [sameLines][687]
-  - [Parameters][688]
-- [cloud/names][689]
-- [nameProblem][690]
+- [fields][673]
+- [withoutBase][674]
+  - [Parameters][675]
+- [mergeValue][676]
+  - [Parameters][677]
+- [mergeById][678]
+  - [Parameters][679]
+- [out][680]
+- [out][681]
+- [settleText][682]
+  - [Parameters][683]
+- [mergeText][684]
+  - [Parameters][685]
+- [mergeWords][686]
+  - [Parameters][687]
+- [lines][688]
+  - [Parameters][689]
+- [sameLines][690]
   - [Parameters][691]
-- [cloud/onDemand][692]
-- [FileSource][693]
-- [source][694]
-- [source][695]
-- [provideFiles][696]
-  - [Parameters][697]
-- [fileElsewhere][698]
-  - [Parameters][699]
-- [fetchElsewhere][700]
-  - [Parameters][701]
-- [cloud/people][702]
-- [People][703]
-  - [Properties][704]
-- [][705]
-- [byMe][706]
-  - [Parameters][707]
-- [peopleOf][708]
-  - [Parameters][709]
-- [usePeople][710]
-  - [Parameters][711]
-- [isMine][712]
-  - [Parameters][713]
-- [nameOf][714]
-  - [Parameters][715]
-- [cloud/setup][716]
-- [SETUP][717]
-- [SETUP][718]
-- [SETUP][719]
-- [SETUP_TABLES][720]
-- [DEVICE_SPELLING][721]
-- [idOf][722]
-  - [Parameters][723]
-- [asSent][724]
-  - [Parameters][725]
-- [SAME_MOMENT_MS][726]
-- [asMade][727]
-  - [Parameters][728]
-- [settingsRows][729]
-  - [Parameters][730]
-- [row][731]
-- [row][732]
-- [settingsOf][733]
+- [cloud/names][692]
+- [nameProblem][693]
+  - [Parameters][694]
+- [cloud/onDemand][695]
+- [FileSource][696]
+- [source][697]
+- [source][698]
+- [provideFiles][699]
+  - [Parameters][700]
+- [fileElsewhere][701]
+  - [Parameters][702]
+- [fetchElsewhere][703]
+  - [Parameters][704]
+- [cloud/people][705]
+- [People][706]
+  - [Properties][707]
+- [][708]
+- [byMe][709]
+  - [Parameters][710]
+- [peopleOf][711]
+  - [Parameters][712]
+- [usePeople][713]
+  - [Parameters][714]
+- [isMine][715]
+  - [Parameters][716]
+- [nameOf][717]
+  - [Parameters][718]
+- [cloud/setup][719]
+- [SETUP][720]
+- [SETUP][721]
+- [SETUP][722]
+- [SETUP_TABLES][723]
+- [DEVICE_SPELLING][724]
+- [DEVICE_SETTINGS][725]
+- [idOf][726]
+  - [Parameters][727]
+- [asSent][728]
+  - [Parameters][729]
+- [SAME_MOMENT_MS][730]
+- [asMade][731]
+  - [Parameters][732]
+- [settingsRows][733]
   - [Parameters][734]
-- [][735]
-- [cloud/tree][736]
-- [treeFixes][737]
+- [row][735]
+- [row][736]
+- [settingsOf][737]
   - [Parameters][738]
-- [treeFixes][739]
-  - [Parameters][740]
-- [byId][741]
-- [byId][742]
-- [fixed][743]
-- [current][744]
-  - [Parameters][745]
-- [change][746]
-  - [Parameters][747]
-- [][748]
-- [childrenOf][749]
-  - [Parameters][750]
-- [toRoot][751]
-  - [Parameters][752]
-- [placed][753]
+- [][739]
+- [cloud/tree][740]
+- [treeFixes][741]
+  - [Parameters][742]
+- [treeFixes][743]
+  - [Parameters][744]
+- [byId][745]
+- [byId][746]
+- [fixed][747]
+- [current][748]
+  - [Parameters][749]
+- [change][750]
+  - [Parameters][751]
+- [][752]
+- [childrenOf][753]
   - [Parameters][754]
-- [][755]
-- [settled][756]
-- [path][757]
-- [hiddenDocuments][758]
-  - [Parameters][759]
-- [way][760]
-- [groupBy][761]
-  - [Parameters][762]
-- [groups][763]
+- [toRoot][755]
+  - [Parameters][756]
+- [placed][757]
+  - [Parameters][758]
+- [][759]
+- [settled][760]
+- [path][761]
+- [hiddenDocuments][762]
+  - [Parameters][763]
+- [way][764]
+- [groupBy][765]
+  - [Parameters][766]
+- [groups][767]
 
 ## cloud/account
 
@@ -783,25 +787,25 @@ Design: `.llm/sync_design.md`, "Keys".
 
 ## ACCOUNT
 
-Type: [string][764]
+Type: [string][768]
 
 ## ACCOUNT
 
-Type: [string][764]
+Type: [string][768]
 
 ## ACCOUNT
 
-Type: [string][764]
+Type: [string][768]
 
 ## ACCOUNT
 
-Type: [string][764]
+Type: [string][768]
 
 ## ACCOUNT
 
 What the account key is sealed as, under the wrapping key.
 
-Type: [string][764]
+Type: [string][768]
 
 ## recoveryFor
 
@@ -814,7 +818,7 @@ server keeps of it.
 
 ## readRecoveryCode
 
-Type: [string][764]
+Type: [string][768]
 
 ## readRecoveryCode
 
@@ -823,9 +827,9 @@ case, I and L as 1, O as 0, spaces and dashes ignored.
 
 ### Parameters
 
-- `typed` **[string][764]**&#x20;
+- `typed` **[string][768]**&#x20;
 
-Returns **([string][764] | null)** Its 25 letters, or null for what isn't one
+Returns **([string][768] | null)** Its 25 letters, or null for what isn't one
 
 ## SHORTEST_PASSPHRASE
 
@@ -833,7 +837,7 @@ The fewest characters a new passphrase may have. Whoever holds the
 server's database can try passphrases against it as fast as the key
 derivation lets them; one signing in is not held to it.
 
-Type: [number][765]
+Type: [number][769]
 
 ## longEnough
 
@@ -841,7 +845,7 @@ Refuse a new passphrase too short to stand up to that.
 
 ### Parameters
 
-- `passphrase` **[string][764]**&#x20;
+- `passphrase` **[string][768]**&#x20;
 
 ## passphraseFor
 
@@ -849,7 +853,7 @@ What the server keeps of a passphrase for an account key.
 
 ### Parameters
 
-- `passphrase` **[string][764]**&#x20;
+- `passphrase` **[string][768]**&#x20;
 - `secret` **Bytes**&#x20;
 - `kdf` **[Kdf][164]**&#x20;
 
@@ -860,20 +864,20 @@ Make an account, and sign this device in to it.
 ### Parameters
 
 - `api` **Api**&#x20;
-- `$1` **[Object][766]**&#x20;
+- `$1` **[Object][770]**&#x20;
   - `$1.name` &#x20;
   - `$1.passphrase` &#x20;
   - `$1.code` &#x20;
   - `$1.device` &#x20;
   - `$1.kdf` (optional, default `KDF`)
 
-Returns **[Promise][767]<{token: [string][764], keys: [AccountKeys][167], recoveryCode: [string][764]}>**&#x20;
+Returns **[Promise][771]<{token: [string][768], keys: [AccountKeys][167], recoveryCode: [string][768]}>**&#x20;
 
 ## signUp
 
 ### Parameters
 
-- `account` **{name: [string][764], salt: Bytes, kdf: [object][766], auth: Bytes, key: Bytes, recovery: {auth: Bytes, key: Bytes}, code: [string][764], device: [string][764]}**&#x20;
+- `account` **{name: [string][768], salt: Bytes, kdf: [object][770], auth: Bytes, key: Bytes, recovery: {auth: Bytes, key: Bytes}, code: [string][768], device: [string][768]}**&#x20;
   - `account.name` &#x20;
   - `account.salt` &#x20;
   - `account.kdf` &#x20;
@@ -883,7 +887,7 @@ Returns **[Promise][767]<{token: [string][764], keys: [AccountKeys][167], recove
   - `account.code` &#x20;
   - `account.device` &#x20;
 
-Returns **[Promise][767]<{token: [string][764]}>**&#x20;
+Returns **[Promise][771]<{token: [string][768]}>**&#x20;
 
 ## noWeakerThan
 
@@ -901,7 +905,7 @@ hash, are refused before the passphrase is touched.
 
 <!---->
 
-- Throws **[Error][768]**&#x20;
+- Throws **[Error][772]**&#x20;
 
 Returns **[Kdf][164]**&#x20;
 
@@ -912,7 +916,7 @@ Sign this device in to an account.
 ### Parameters
 
 - `api` **Api**&#x20;
-- `$1` **[Object][766]**&#x20;
+- `$1` **[Object][770]**&#x20;
   - `$1.name` &#x20;
   - `$1.passphrase` &#x20;
   - `$1.device` &#x20;
@@ -920,19 +924,19 @@ Sign this device in to an account.
 
 <!---->
 
-- Throws **[Error][768]** When the server asks for weaker settings than that
+- Throws **[Error][772]** When the server asks for weaker settings than that
 
-Returns **[Promise][767]<{token: [string][764], keys: [AccountKeys][167]}>**&#x20;
+Returns **[Promise][771]<{token: [string][768], keys: [AccountKeys][167]}>**&#x20;
 
 ## signIn
 
 ### Parameters
 
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 - `auth` **Bytes**&#x20;
-- `device` **[string][764]** What this device calls itself
+- `device` **[string][768]** What this device calls itself
 
-Returns **[Promise][767]<{token: [string][764], key: Bytes}>**&#x20;
+Returns **[Promise][771]<{token: [string][768], key: Bytes}>**&#x20;
 
 ## unlock
 
@@ -942,14 +946,14 @@ passphrase's sign-in key to prove it with.
 ### Parameters
 
 - `api` **Api** As this device signed in
-- `passphrase` **[string][764]**&#x20;
+- `passphrase` **[string][768]**&#x20;
 - `least` **[Kdf][164]?** The weakest settings taken from the server (optional, default `KDF`)
 
 <!---->
 
-- Throws **[Error][768]** For a passphrase that doesn't open it
+- Throws **[Error][772]** For a passphrase that doesn't open it
 
-Returns **[Promise][767]<{secret: Bytes, auth: Bytes}>**&#x20;
+Returns **[Promise][771]<{secret: Bytes, auth: Bytes}>**&#x20;
 
 ## remakeRecovery
 
@@ -958,10 +962,10 @@ Make a new recovery code, in place of the one there was.
 ### Parameters
 
 - `api` **Api** As this device signed in
-- `passphrase` **[string][764]**&#x20;
+- `passphrase` **[string][768]**&#x20;
 - `least` **[Kdf][164]?** The weakest settings taken from the server (optional, default `KDF`)
 
-Returns **[Promise][767]<[string][764]>** The code, to show once
+Returns **[Promise][771]<[string][768]>** The code, to show once
 
 ## changePassphrase
 
@@ -971,7 +975,7 @@ again with the new one.
 ### Parameters
 
 - `api` **Api** As this device signed in
-- `$1` **[Object][766]**&#x20;
+- `$1` **[Object][770]**&#x20;
   - `$1.current` &#x20;
   - `$1.next` &#x20;
   - `$1.kdf` (optional, default `KDF`)
@@ -985,7 +989,7 @@ code is used up: a new one is made in its place.
 ### Parameters
 
 - `api` **Api**&#x20;
-- `$1` **[Object][766]**&#x20;
+- `$1` **[Object][770]**&#x20;
   - `$1.name` &#x20;
   - `$1.code` &#x20;
   - `$1.passphrase` &#x20;
@@ -996,9 +1000,9 @@ code is used up: a new one is made in its place.
 
 <!---->
 
-- Throws **[Error][768]** For what isn't a recovery code
+- Throws **[Error][772]** For what isn't a recovery code
 
-Returns **[Promise][767]<{token: [string][764], keys: [AccountKeys][167], recoveryCode: [string][764]}>**&#x20;
+Returns **[Promise][771]<{token: [string][768], keys: [AccountKeys][167], recoveryCode: [string][768]}>**&#x20;
 
 ## recover
 
@@ -1006,11 +1010,11 @@ Sign in with a recovery code's sign-in key.
 
 ### Parameters
 
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 - `auth` **Bytes**&#x20;
-- `device` **[string][764]**&#x20;
+- `device` **[string][768]**&#x20;
 
-Returns **[Promise][767]<{token: [string][764], key: Bytes}>** The account key wrapped under the code
+Returns **[Promise][771]<{token: [string][768], key: Bytes}>** The account key wrapped under the code
 
 ## cloud/api
 
@@ -1022,13 +1026,13 @@ The design is `.llm/sync_design.md`, "The protocol".
 
 ## HOSTED_SERVER
 
-Type: [string][764]
+Type: [string][768]
 
 ## HOSTED_SERVER
 
 Our sync service, the only server a build without dev features (`config/dev.js`) signs in to.
 
-Type: [string][764]
+Type: [string][768]
 
 ## CloudError
 
@@ -1038,62 +1042,62 @@ A request the server refused, or one that never reached it.
 
 ### Parameters
 
-- `message` **[string][764]**&#x20;
-- `status` **[number][765]** The server's answer; 0 when there was none
-- `extra` **Record<[string][764], unknown>?** The rest of what it said (optional, default `{}`)
+- `message` **[string][768]**&#x20;
+- `status` **[number][769]** The server's answer; 0 when there was none
+- `extra` **Record<[string][768], unknown>?** The rest of what it said (optional, default `{}`)
 
 ## ListedCollection
 
 A collection as the server lists it, its keys still wrapped.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]**&#x20;
-- `seq` **[number][765]**&#x20;
-- `epoch` **[number][765]**&#x20;
-- `deleted` **([number][765] | null)**&#x20;
-- `kept` **[boolean][769]?** Deleted because a device keeps the project to itself
-- `role` **[string][764]** `owner`, or `member` of a project shared with this account
+- `id` **[string][768]**&#x20;
+- `seq` **[number][769]**&#x20;
+- `epoch` **[number][769]**&#x20;
+- `deleted` **([number][769] | null)**&#x20;
+- `kept` **[boolean][773]?** Deleted because a device keeps the project to itself
+- `role` **[string][768]** `owner`, or `member` of a project shared with this account
 - `key` **Bytes**&#x20;
 - `meta` **(Bytes | null)**&#x20;
-- `owner` **[number][765]?** The owner's account; none from a server before sharing
-- `members` **[number][765]?** How many are in it, the owner and those invited among them
-- `waiting` **[number][765]?** How many of them are invited and haven't answered
-- `shared` **[boolean][769]?** Ever shared: its chats are each one's own
-- `selective` **[boolean][769]?** Shared with only some of its documents, the
+- `owner` **[number][769]?** The owner's account; none from a server before sharing
+- `members` **[number][769]?** How many are in it, the owner and those invited among them
+- `waiting` **[number][769]?** How many of them are invited and haven't answered
+- `shared` **[boolean][773]?** Ever shared: its chats are each one's own
+- `selective` **[boolean][773]?** Shared with only some of its documents, the
   others its owner's own
-- `sealed` **[boolean][769]?** Its key is wrapped for this account's public key
-- `left` **[boolean][769]?** This account left it, or was removed: its key is gone
-- `invited` **[number][765]?** When this account was invited to it, until it
+- `sealed` **[boolean][773]?** Its key is wrapped for this account's public key
+- `left` **[boolean][773]?** This account left it, or was removed: its key is gone
+- `invited` **[number][769]?** When this account was invited to it, until it
   accepts: nothing else of it is served until then
 - `from` **[Person][44]?** Who invited it
-- `removed` **[boolean][769]?** In this account's trash: not synced until it is restored
+- `removed` **[boolean][773]?** In this account's trash: not synced until it is restored
 - `note` **Bytes?** The invitation's, sealed for this account: the project's title
 
 ## Person
 
 Someone an account knows, by their account name and friend code.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `account` **[number][765]**&#x20;
-- `name` **[string][764]**&#x20;
-- `friend` **([string][764] | null)** None for an account that has never shared
+- `account` **[number][769]**&#x20;
+- `name` **[string][768]**&#x20;
+- `friend` **([string][768] | null)** None for an account that has never shared
 
 ## PulledRecord
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `name` **[string][764]**&#x20;
-- `rev` **[number][765]**&#x20;
+- `name` **[string][768]**&#x20;
+- `rev` **[number][769]**&#x20;
 - `body` **(Bytes | null)**&#x20;
-- `own` **[boolean][769]?** This account's own, sealed under its own key
+- `own` **[boolean][773]?** This account's own, sealed under its own key
 
 ## proofOf
 
@@ -1114,32 +1118,32 @@ take past the quota, or for being another account's own.
 
 Someone in a shared project.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `account` **[number][765]**&#x20;
-- `owner` **[boolean][769]**&#x20;
-- `display` **([string][764] | null)** Their account name; from a server before
+- `account` **[number][769]**&#x20;
+- `owner` **[boolean][773]**&#x20;
+- `display` **([string][768] | null)** Their account name; from a server before
   that, the name they gave
-- `friend` **([string][764] | null)?** Their friend code, as the server keeps it; none from
+- `friend` **([string][768] | null)?** Their friend code, as the server keeps it; none from
   a server before it said, or for an account that has never shared
-- `invited` **[boolean][769]?** Invited, and not yet answered
+- `invited` **[boolean][773]?** Invited, and not yet answered
 
 ## AccountRecord
 
 The account, as the server keeps it for its devices.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 - `salt` **Bytes**&#x20;
 - `key` **Bytes** The account key, wrapped under the passphrase
-- `recovery` **[boolean][769]** Whether a recovery code was made
-- `diagnostics` **[boolean][769]?** Whether the server wants them
-- `id` **[number][765]?** None from a server before sharing
+- `recovery` **[boolean][773]** Whether a recovery code was made
+- `diagnostics` **[boolean][773]?** Whether the server wants them
+- `id` **[number][769]?** None from a server before sharing
 - `publicKey` **Bytes?** Its key pair's, once one is made
 - `privateKey` **Bytes?** Sealed under the account key
 
@@ -1147,15 +1151,15 @@ Type: [Object][766]
 
 A device signed in to the account.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]**&#x20;
-- `device` **([string][764] | null)** What it calls itself
-- `created` **[number][765]**&#x20;
-- `used` **[number][765]** To the hour
-- `current` **[boolean][769]** This one
+- `id` **[string][768]**&#x20;
+- `device` **([string][768] | null)** What it calls itself
+- `created` **[number][769]**&#x20;
+- `used` **[number][769]** To the hour
+- `current` **[boolean][773]** This one
 
 ## Proof
 
@@ -1175,7 +1179,7 @@ back from a collection ever shared: 2 knows a record may be one account's
 own, 3 which of a project's documents its owner shares with no one, and 4
 asks before it takes a project shared with it, so is listed invitations.
 
-Type: [number][765]
+Type: [number][769]
 
 ## createApi
 
@@ -1183,10 +1187,10 @@ The server at this address, as one device signed in to it, or not yet.
 
 ### Parameters
 
-- `server` **[string][764]** Its address, `https://sync.example.com`; https is
+- `server` **[string][768]** Its address, `https://sync.example.com`; https is
   assumed when no scheme is given
-- `token` **([string][764] | null)?** (optional, default `null`)
-- `$2` **[Object][766]** (optional, default `{}`)
+- `token` **([string][768] | null)?** (optional, default `null`)
+- `$2` **[Object][770]** (optional, default `{}`)
   - `$2.fetch` (optional, default `globalThis.fetch`)
   - `$2.app` (optional, default `APP_VERSION`)
 
@@ -1194,21 +1198,21 @@ The server at this address, as one device signed in to it, or not yet.
 
 ### Parameters
 
-- `method` **[string][764]**&#x20;
-- `path` **[string][764]**&#x20;
-- `$2` **[Object][766]** (optional, default `{}`)
+- `method` **[string][768]**&#x20;
+- `path` **[string][768]**&#x20;
+- `$2` **[Object][770]** (optional, default `{}`)
   - `$2.body` &#x20;
   - `$2.signal` &#x20;
 
-Returns **[Promise][767]\<any>**&#x20;
+Returns **[Promise][771]\<any>**&#x20;
 
 ## response
 
-Type: [Response][770]
+Type: [Response][774]
 
 ## name
 
-Type: [Error][768]
+Type: [Error][772]
 
 ## collection
 
@@ -1218,7 +1222,7 @@ Type: [Error][768]
 
 ### collection
 
-Type: [number][765]
+Type: [number][769]
 
 ### collection
 
@@ -1231,11 +1235,11 @@ put back from a backup. An older server has none.
 
 ### Parameters
 
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 
 ## account
 
-Returns **[Promise][767]<[AccountRecord][54]>**&#x20;
+Returns **[Promise][771]<[AccountRecord][54]>**&#x20;
 
 ## setKeys
 
@@ -1246,7 +1250,7 @@ Keep the account's key pair, unless it has one: what it has comes back.
 - `publicKey` **Bytes**&#x20;
 - `privateKey` **Bytes** Sealed under the account key
 
-Returns **[Promise][767]<{publicKey: Bytes, privateKey: Bytes}>**&#x20;
+Returns **[Promise][771]<{publicKey: Bytes, privateKey: Bytes}>**&#x20;
 
 ## friend
 
@@ -1254,7 +1258,7 @@ The account a friend code is of, and its public key.
 
 ### Parameters
 
-- `code` **[string][764]**&#x20;
+- `code` **[string][768]**&#x20;
 
 ## share
 
@@ -1262,7 +1266,7 @@ Mark a collection shared, before its chats go again as each one's own.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 
 ## share
 
@@ -1276,13 +1280,13 @@ invitation shows its friend code.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `code` **[string][764]** As typed
-- `title` **[string][764]** The project's, for the invitation to say
+- `storyId` **[string][768]**&#x20;
+- `code` **[string][768]** As typed
+- `title` **[string][768]** The project's, for the invitation to say
 
 <!---->
 
-- Throws **[Error][768]** Saying why it wasn't, in words for the writer
+- Throws **[Error][772]** Saying why it wasn't, in words for the writer
 
 ## setSelective
 
@@ -1290,8 +1294,8 @@ Share a collection with only some of its documents, or all of them again.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `selective` **[boolean][769]**&#x20;
+- `id` **[string][768]**&#x20;
+- `selective` **[boolean][773]**&#x20;
 
 ## setSelective
 
@@ -1301,12 +1305,12 @@ server, then sent as it now goes.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `selective` **[boolean][769]**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `selective` **[boolean][773]**&#x20;
 
 <!---->
 
-- Throws **[Error][768]** Saying why it wasn't, in words for the writer
+- Throws **[Error][772]** Saying why it wasn't, in words for the writer
 
 ## members
 
@@ -1314,9 +1318,9 @@ Who is in a collection, the owner first.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 
-Returns **[Promise][767]<[Array][771]<[Member][52]>>**&#x20;
+Returns **[Promise][771]<[Array][775]<[Member][52]>>**&#x20;
 
 ## addMember
 
@@ -1325,8 +1329,8 @@ and a note wrapped for them.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `friend` **[string][764]** The code
+- `id` **[string][768]**&#x20;
+- `friend` **[string][768]** The code
 - `key` **Bytes**&#x20;
 - `note` **Bytes**&#x20;
 
@@ -1336,7 +1340,7 @@ Accept an invitation to a collection, with its key wrapped again under this acco
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 - `key` **Bytes**&#x20;
 
 ## accept
@@ -1347,7 +1351,7 @@ told; the project then comes in as one made on another device.
 
 ### Parameters
 
-- `collection` **[string][764]**&#x20;
+- `collection` **[string][768]**&#x20;
 
 ## setRemoved
 
@@ -1355,14 +1359,14 @@ Mark a collection removed to this account's trash, or restored from it.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `removed` **[boolean][769]**&#x20;
+- `id` **[string][768]**&#x20;
+- `removed` **[boolean][773]**&#x20;
 
 ## people
 
 The people this account knows, and those it blocked.
 
-Returns **[Promise][767]<{people: [Array][771]<[Person][44]>, blocked: [Array][771]<[Person][44]>}>**&#x20;
+Returns **[Promise][771]<{people: [Array][775]<[Person][44]>, blocked: [Array][775]<[Person][44]>}>**&#x20;
 
 ## people
 
@@ -1374,9 +1378,9 @@ Keep the account a friend code is of among this account's people.
 
 ### Parameters
 
-- `friend` **[string][764]** The code
+- `friend` **[string][768]** The code
 
-Returns **[Promise][767]<[Person][44]>**&#x20;
+Returns **[Promise][771]<[Person][44]>**&#x20;
 
 ## addPerson
 
@@ -1384,11 +1388,11 @@ Keep the account a friend code is of among this account's people.
 
 ### Parameters
 
-- `code` **[string][764]** As typed
+- `code` **[string][768]** As typed
 
 <!---->
 
-- Throws **[Error][768]** Saying why it wasn't, in words for the writer
+- Throws **[Error][772]** Saying why it wasn't, in words for the writer
 
 ## forgetPerson
 
@@ -1396,13 +1400,13 @@ Let go of someone among this account's people.
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## forgetPerson
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## block
 
@@ -1410,7 +1414,7 @@ Block an account: every share between the two ends.
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## block
 
@@ -1420,7 +1424,7 @@ this account goes to the trash here, as a project left does.
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## unblock
 
@@ -1428,13 +1432,13 @@ Unblock an account.
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## unblock
 
 ### Parameters
 
-- `account` **[number][765]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## removeMember
 
@@ -1442,8 +1446,8 @@ Take someone out of a collection, or this account, leaving it.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `account` **[number][765]**&#x20;
+- `id` **[string][768]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## removeMember
 
@@ -1451,8 +1455,8 @@ Take someone out of a project shared by this account.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `account` **[number][765]**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `account` **[number][769]**&#x20;
 
 ## rewrap
 
@@ -1460,7 +1464,7 @@ Keep a shared collection's key wrapped again, under this account's key.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 - `key` **Bytes**&#x20;
 
 ## setRecovery
@@ -1482,7 +1486,7 @@ account key wrapped under it.
 ### Parameters
 
 - `proof` **[Proof][58]**&#x20;
-- `passphrase` **{salt: Bytes, kdf: [object][766], auth: Bytes, key: Bytes}**&#x20;
+- `passphrase` **{salt: Bytes, kdf: [object][770], auth: Bytes, key: Bytes}**&#x20;
   - `passphrase.salt` &#x20;
   - `passphrase.kdf` &#x20;
   - `passphrase.auth` &#x20;
@@ -1490,23 +1494,23 @@ account key wrapped under it.
 
 ## devices
 
-Returns **[Promise][767]<[Array][771]<[Device][56]>>**&#x20;
+Returns **[Promise][771]<[Array][775]<[Device][56]>>**&#x20;
 
 ## signOutDevice
 
 ### Parameters
 
-- `id` **[string][764]** Another device's
+- `id` **[string][768]** Another device's
 
 ## nameDevice
 
 ### Parameters
 
-- `device` **[string][764]** What this device calls itself
+- `device` **[string][768]** What this device calls itself
 
 ## collections
 
-Returns **[Promise][767]<[Array][771]<[ListedCollection][42]>>**&#x20;
+Returns **[Promise][771]<[Array][775]<[ListedCollection][42]>>**&#x20;
 
 ## putCollection
 
@@ -1514,11 +1518,11 @@ Make a collection, or have the one already there.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 - `key` **Bytes**&#x20;
 - `meta` **(Bytes | null)** What it is, sealed; none for the account's own
 
-Returns **[Promise][767]<{made: [boolean][769], collection: [ListedCollection][42]}>**&#x20;
+Returns **[Promise][771]<{made: [boolean][773], collection: [ListedCollection][42]}>**&#x20;
 
 ## deleteCollection
 
@@ -1527,24 +1531,24 @@ itself, which the other devices hear of as such.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `$1` **[Object][766]** (optional, default `{}`)
+- `id` **[string][768]**&#x20;
+- `$1` **[Object][770]** (optional, default `{}`)
   - `$1.kept` (optional, default `false`)
 
-Returns **[Promise][767]<{seq: [number][765]}>**&#x20;
+Returns **[Promise][771]<{seq: [number][769]}>**&#x20;
 
 ## push
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `schema` **[number][765]**&#x20;
+- `id` **[string][768]**&#x20;
+- `schema` **[number][769]**&#x20;
 - `records` &#x20;
-- `$3` **[Object][766]** (optional, default `{}`)
+- `$3` **[Object][770]** (optional, default `{}`)
   - `$3.shared` (optional, default `false`)
   - `$3.selective` (optional, default `false`)
 
-Returns **[Promise][767]<{from: [number][765], seq: [number][765], results: [Array][771]\<PushResult>}>**&#x20;
+Returns **[Promise][771]<{from: [number][769], seq: [number][769], results: [Array][775]\<PushResult>}>**&#x20;
 
 ## push
 
@@ -1556,8 +1560,8 @@ Send what waits, project by project.
 
 ### Parameters
 
-- `known` **[Map][772]<[string][764], [Known][308]>**&#x20;
-- `waiting` **[Map][772]<[string][764], [Map][772]<[string][764], [Waiting][284]>>**&#x20;
+- `known` **[Map][776]<[string][768], [Known][308]>**&#x20;
+- `waiting` **[Map][776]<[string][768], [Map][776]<[string][768], [Waiting][284]>>**&#x20;
 
 ##
 
@@ -1567,10 +1571,10 @@ Type: any
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `since` **[number][765]**&#x20;
+- `id` **[string][768]**&#x20;
+- `since` **[number][769]**&#x20;
 
-Returns **[Promise][767]<{seq: [number][765], epoch: [number][765], more: [boolean][769], records: [Array][771]<[PulledRecord][46]>}>**&#x20;
+Returns **[Promise][771]<{seq: [number][769], epoch: [number][769], more: [boolean][773], records: [Array][775]<[PulledRecord][46]>}>**&#x20;
 
 ##
 
@@ -1582,33 +1586,33 @@ The parts of a file the server has.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `blob` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
+- `blob` **[string][768]**&#x20;
 
-Returns **[Promise][767]<[Array][771]<[number][765]>>**&#x20;
+Returns **[Promise][771]<[Array][775]<[number][769]>>**&#x20;
 
 ## parts
 
-Type: [Array][771]\<Bytes>
+Type: [Array][775]\<Bytes>
 
 ## putPart
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `blob` **[string][764]**&#x20;
-- `part` **[number][765]**&#x20;
+- `id` **[string][768]**&#x20;
+- `blob` **[string][768]**&#x20;
+- `part` **[number][769]**&#x20;
 - `bytes` **Bytes**&#x20;
 
 ## getPart
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
-- `blob` **[string][764]**&#x20;
-- `part` **[number][765]**&#x20;
+- `id` **[string][768]**&#x20;
+- `blob` **[string][768]**&#x20;
+- `part` **[number][769]**&#x20;
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## diagnostics
 
@@ -1617,7 +1621,7 @@ Sent as the page is hidden too, so it may outlive the page.
 
 ### Parameters
 
-- `report` **[object][766]**&#x20;
+- `report` **[object][770]**&#x20;
 
 ## listen
 
@@ -1645,7 +1649,7 @@ What the server answered, or what it refused.
 
 ### Parameters
 
-- `response` **[Response][770]**&#x20;
+- `response` **[Response][774]**&#x20;
 
 ## body
 
@@ -1658,7 +1662,7 @@ given, and no slash at the end.
 
 ### Parameters
 
-- `typed` **[string][764]**&#x20;
+- `typed` **[string][768]**&#x20;
 
 ## cloud/crypto
 
@@ -1699,7 +1703,7 @@ How keys are made from a passphrase, as the account keeps it.
 
 ## Kdf
 
-Type: {name: [string][764], hash: [string][764], iterations: [number][765]}
+Type: {name: [string][768], hash: [string][768], iterations: [number][769]}
 
 ## encoder
 
@@ -1709,7 +1713,7 @@ Bytes as WebCrypto takes them. @typedef {Uint8Array<ArrayBuffer>} Bytes
 
 What a device keeps of the account, to read and write its collections.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
@@ -1720,7 +1724,7 @@ Type: [Object][766]
 
 What a device holds of one collection, in memory.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
@@ -1731,7 +1735,7 @@ Type: [Object][766]
 
 ### Parameters
 
-- `size` **[number][765]** 65,536 at most
+- `size` **[number][769]** 65,536 at most
 
 Returns **Bytes**&#x20;
 
@@ -1739,13 +1743,13 @@ Returns **Bytes**&#x20;
 
 ### Parameters
 
-- `bytes` **[Uint8Array][773]**&#x20;
+- `bytes` **[Uint8Array][777]**&#x20;
 
 ## fromBase64
 
 ### Parameters
 
-- `text` **[string][764]**&#x20;
+- `text` **[string][768]**&#x20;
 
 Returns **Bytes**&#x20;
 
@@ -1753,7 +1757,7 @@ Returns **Bytes**&#x20;
 
 ### Parameters
 
-- `bytes` **[Uint8Array][773]**&#x20;
+- `bytes` **[Uint8Array][777]**&#x20;
 
 ## hkdfBase
 
@@ -1769,7 +1773,7 @@ HKDF's settings, for what a key is for.
 
 ### Parameters
 
-- `info` **[string][764]**&#x20;
+- `info` **[string][768]**&#x20;
 
 ## aesFrom
 
@@ -1778,7 +1782,7 @@ An AES-GCM key from a secret, for what it is for.
 ### Parameters
 
 - `base` **CryptoKey**&#x20;
-- `info` **[string][764]**&#x20;
+- `info` **[string][768]**&#x20;
 
 ## hmacFrom
 
@@ -1787,7 +1791,7 @@ An HMAC key from a secret, for what it is for.
 ### Parameters
 
 - `base` **CryptoKey**&#x20;
-- `info` **[string][764]**&#x20;
+- `info` **[string][768]**&#x20;
 
 ## passphraseKeys
 
@@ -1795,29 +1799,29 @@ The sign-in key and the wrapping key, from the passphrase.
 
 ### Parameters
 
-- `passphrase` **[string][764]**&#x20;
+- `passphrase` **[string][768]**&#x20;
 - `salt` **Bytes**&#x20;
 - `kdf` **[Kdf][164]?** (optional, default `KDF`)
 
-Returns **[Promise][767]<{auth: Bytes, wrapping: CryptoKey}>**&#x20;
+Returns **[Promise][771]<{auth: Bytes, wrapping: CryptoKey}>**&#x20;
 
 ## CODE_LETTERS
 
 The letters a recovery code is written in: Crockford's base 32.
 
-Type: [string][764]
+Type: [string][768]
 
 ## CODE_LENGTH
 
 How many letters a recovery code has: 125 bits.
 
-Type: [number][765]
+Type: [number][769]
 
 ## makeRecoveryCode
 
 A new recovery code, in groups of five: `7KQ4M-2XWPD-…`.
 
-Returns **[string][764]**&#x20;
+Returns **[string][768]**&#x20;
 
 ## recoveryKeys
 
@@ -1825,9 +1829,9 @@ The sign-in key and the wrapping key, from a recovery code.
 
 ### Parameters
 
-- `code` **[string][764]** As `readRecoveryCode` gives it
+- `code` **[string][768]** As `readRecoveryCode` gives it
 
-Returns **[Promise][767]<{auth: Bytes, wrapping: CryptoKey}>**&#x20;
+Returns **[Promise][771]<{auth: Bytes, wrapping: CryptoKey}>**&#x20;
 
 ## accountKeys
 
@@ -1837,7 +1841,7 @@ What the device keeps of an account, from its key.
 
 - `accountSecret` **Bytes**&#x20;
 
-Returns **[Promise][767]<[AccountKeys][167]>**&#x20;
+Returns **[Promise][771]<[AccountKeys][167]>**&#x20;
 
 ## collectionKeys
 
@@ -1847,7 +1851,7 @@ What the device holds of a collection, from its key.
 
 - `secret` **Bytes**&#x20;
 
-Returns **[Promise][767]<[CollectionKeys][169]>**&#x20;
+Returns **[Promise][771]<[CollectionKeys][169]>**&#x20;
 
 ## ownKeys
 
@@ -1858,15 +1862,15 @@ its devices, and on no other account's.
 ### Parameters
 
 - `ids` **CryptoKey** The account's
-- `collectionId` **[string][764]**&#x20;
+- `collectionId` **[string][768]**&#x20;
 
-Returns **[Promise][767]<[CollectionKeys][169]>**&#x20;
+Returns **[Promise][771]<[CollectionKeys][169]>**&#x20;
 
 ## PRIVATE_KEY
 
 What the private half of an account's key pair is sealed as.
 
-Type: [string][764]
+Type: [string][768]
 
 ## ECDH
 
@@ -1881,7 +1885,7 @@ the private half sealed under the account key.
 
 - `wrap` **CryptoKey** The account's
 
-Returns **[Promise][767]<{publicKey: Bytes, privateKey: Bytes}>**&#x20;
+Returns **[Promise][771]<{publicKey: Bytes, privateKey: Bytes}>**&#x20;
 
 ## generateKey
 
@@ -1900,7 +1904,7 @@ The private half of the key pair, opened, as a key that can't be exported.
 - `wrap` **CryptoKey** The account's
 - `sealed` **Bytes**&#x20;
 
-Returns **[Promise][767]\<CryptoKey>**&#x20;
+Returns **[Promise][771]\<CryptoKey>**&#x20;
 
 ## agreed
 
@@ -1915,7 +1919,7 @@ The AES-GCM key two halves of two key pairs agree on.
 
 How long a P-256 public key is, raw: the point, uncompressed.
 
-Type: [number][765]
+Type: [number][769]
 
 ## sealFor
 
@@ -1926,9 +1930,9 @@ key pair made for this once, whose public half goes first.
 
 - `publicKey` **Bytes** Theirs, as the server keeps it
 - `secret` **Bytes**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## openFor
 
@@ -1938,9 +1942,9 @@ What `sealFor` sealed for this account.
 
 - `privateKey` **CryptoKey** This account's
 - `sealed` **Bytes**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## sealTextFor
 
@@ -1949,10 +1953,10 @@ Text sealed for an account's public key, as `sealFor` seals a secret.
 ### Parameters
 
 - `publicKey` **Bytes**&#x20;
-- `text` **[string][764]**&#x20;
-- `about` **[string][764]**&#x20;
+- `text` **[string][768]**&#x20;
+- `about` **[string][768]**&#x20;
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## openTextFor
 
@@ -1962,15 +1966,15 @@ What `sealTextFor` sealed for this account.
 
 - `privateKey` **CryptoKey**&#x20;
 - `sealed` **Bytes**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
-Returns **[Promise][767]<[string][764]>**&#x20;
+Returns **[Promise][771]<[string][768]>**&#x20;
 
 ## FRIEND_LENGTH
 
 How many letters a friend code has: 100 bits.
 
-Type: [number][765]
+Type: [number][769]
 
 ## friendCode
 
@@ -1981,15 +1985,15 @@ key's SHA-256, as the server makes it (`server/src/friends.js`).
 
 - `publicKey` **Bytes**&#x20;
 
-Returns **[Promise][767]<[string][764]>** In groups of five, `7KQ4M-2XWPD-9HJ3N-QRT5V`
+Returns **[Promise][771]<[string][768]>** In groups of five, `7KQ4M-2XWPD-9HJ3N-QRT5V`
 
 ## join
 
-Type: [Array][771]<[string][764]>
+Type: [Array][775]<[string][768]>
 
 ## join
 
-Type: [Array][771]<[string][764]>
+Type: [Array][775]<[string][768]>
 
 ## readFriendCode
 
@@ -1997,9 +2001,9 @@ A friend code as typed, read as a recovery code is.
 
 ### Parameters
 
-- `typed` **[string][764]**&#x20;
+- `typed` **[string][768]**&#x20;
 
-Returns **([string][764] | null)** Its letters in groups of five, or null for what isn't one
+Returns **([string][768] | null)** Its letters in groups of five, or null for what isn't one
 
 ## seal
 
@@ -2009,9 +2013,9 @@ Encrypt, the nonce first.
 
 - `key` **CryptoKey**&#x20;
 - `plain` **Bytes**&#x20;
-- `about` **[string][764]** What it is, which opening it must say again
+- `about` **[string][768]** What it is, which opening it must say again
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## open
 
@@ -2021,13 +2025,13 @@ Decrypt what `seal` made.
 
 - `key` **CryptoKey**&#x20;
 - `sealed` **Bytes**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
 <!---->
 
-- Throws **[Error][768]** When it was sealed with another key, or as something else
+- Throws **[Error][772]** When it was sealed with another key, or as something else
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## hashName
 
@@ -2036,7 +2040,7 @@ A name the server can't read back: an HMAC, in base64url.
 ### Parameters
 
 - `key` **CryptoKey**&#x20;
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 
 ## through
 
@@ -2047,7 +2051,7 @@ Bytes run through a stream of the browser's, compressing or not.
 - `bytes` **Bytes**&#x20;
 - `stream` **(CompressionStream | DecompressionStream)**&#x20;
 
-Returns **[Promise][767]\<Bytes>**&#x20;
+Returns **[Promise][771]\<Bytes>**&#x20;
 
 ## sealJson
 
@@ -2058,7 +2062,7 @@ quarter.
 
 - `key` **CryptoKey**&#x20;
 - `value` **unknown**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
 ## openJson
 
@@ -2068,7 +2072,7 @@ What `sealJson` sealed.
 
 - `key` **CryptoKey**&#x20;
 - `sealed` **Bytes**&#x20;
-- `about` **[string][764]**&#x20;
+- `about` **[string][768]**&#x20;
 
 ## fingerprint
 
@@ -2079,7 +2083,7 @@ keys were written in.
 
 - `value` **unknown**&#x20;
 
-Returns **[Promise][767]<[string][764]>**&#x20;
+Returns **[Promise][771]<[string][768]>**&#x20;
 
 ## stableJson
 
@@ -2089,7 +2093,7 @@ JSON with every object's keys in order, and nothing JSON would leave out.
 
 - `value` **unknown**&#x20;
 
-Returns **[string][764]**&#x20;
+Returns **[string][768]**&#x20;
 
 ## cloud/deviceName
 
@@ -2100,13 +2104,13 @@ trusted than that.
 
 ## Seen
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `userAgent` **[string][764]**&#x20;
-- `maxTouchPoints` **[number][765]** An iPad says it is a Mac, but has a touch screen
-- `desktop` **[boolean][769]** The desktop app
+- `userAgent` **[string][768]**&#x20;
+- `maxTouchPoints` **[number][769]** An iPad says it is a Mac, but has a touch screen
+- `desktop` **[boolean][773]** The desktop app
 
 ## deviceName
 
@@ -2117,7 +2121,7 @@ Type: [Object][766]
   - `seen.maxTouchPoints` (optional, default `globalThis.navigator?.maxTouchPoints??0`)
   - `seen.desktop` (optional, default `isDesktop()`)
 
-Returns **[string][764]** `inksprite on macOS`, `Safari on iPhone`
+Returns **[string][768]** `inksprite on macOS`, `Safari on iPhone`
 
 ## cloud/diagnostics
 
@@ -2137,11 +2141,11 @@ Design: `.llm/sync_design.md`, "Hosted", "Seeing what happens".
 
 What the report's shape is, should it change.
 
-Type: [number][765]
+Type: [number][769]
 
 ## Diagnostics
 
-Type: [Object][766]
+Type: [Object][770]
 
 ## UNCOUNTED
 
@@ -2151,18 +2155,18 @@ Counts nothing, for an engine nobody reads. @type {Diagnostics}
 
 ### Parameters
 
-- `$0` **[Object][766]** (optional, default `{}`)
+- `$0` **[Object][770]** (optional, default `{}`)
   - `$0.now` (optional, default `Date.now`)
 
 Returns **[Diagnostics][151]**&#x20;
 
 ## counts
 
-Type: Record<[string][764], [number][765]>
+Type: Record<[string][768], [number][769]>
 
 ## errors
 
-Type: Record<[string][764], [number][765]>
+Type: Record<[string][768], [number][769]>
 
 ## errorTag
 
@@ -2174,7 +2178,7 @@ error's class. Never its message.
 
 - `error` **unknown**&#x20;
 
-Returns **[string][764]**&#x20;
+Returns **[string][768]**&#x20;
 
 ## error
 
@@ -2329,11 +2333,11 @@ their document's (`<id>/<name>`), and so is a version.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
-- `rowId` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
+- `rowId` **[string][768]**&#x20;
 - `row` **any?**&#x20;
 
-Returns **([string][764] | null)**&#x20;
+Returns **([string][768] | null)**&#x20;
 
 ## reshapes
 
@@ -2359,8 +2363,8 @@ its own. See `.llm/trash_design.md`.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `table` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
 Returns **any** The row, or a copy of it in the trash
@@ -2377,26 +2381,26 @@ How much a push carries at most, records once encrypted.
 
 What `expected` holds for a row the engine removed here.
 
-Type: [string][764]
+Type: [string][768]
 
 ## FETCHED
 
 What `expected` holds for bytes the engine fetched and kept here.
 
-Type: [string][764]
+Type: [string][768]
 
 ## MOST_ROUNDS
 
 How many rounds one call runs at most, while conflicts send it round again.
 
-Type: [number][765]
+Type: [number][769]
 
 ## SETTLE_MS
 
 How long a broken tree is left as it is, in case it is only half of what
 another device is still sending.
 
-Type: [number][765]
+Type: [number][769]
 
 ## STREAMING_MS
 
@@ -2406,45 +2410,45 @@ How long a reply that never said it finished is taken to be still streaming.
 
 A row waiting to be sent, by its key: `documents:doc_x`.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]**&#x20;
-- `table` **[string][764]**&#x20;
-- `rowId` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
+- `table` **[string][768]**&#x20;
+- `rowId` **[string][768]**&#x20;
 - `op` **(`"put"` | `"delete"`)**&#x20;
 - `data` **any?** The row as written; none for a file, whose bytes
   are read when it is sent
-- `storyId` **([string][764] | null)** Its project, where the row says, or `SETUP`
-- `chatId` **[string][764]?** A message's chat, which says its project
-- `blob` **[string][764]?** A file's blob, once its upload has begun
-- `first` **[boolean][769]?** Put there by the device's first sync of the
+- `storyId` **([string][768] | null)** Its project, where the row says, or `SETUP`
+- `chatId` **[string][768]?** A message's chat, which says its project
+- `blob` **[string][768]?** A file's blob, once its upload has begun
+- `first` **[boolean][773]?** Put there by the device's first sync of the
   setup: where the account has the row already, the account's stands
-- `whole` **[boolean][769]?** Put there by a project going up whole, which
+- `whole` **[boolean][773]?** Put there by a project going up whole, which
   the server may have had before: not a document made since
 - `ahead` **[WrittenBy][288]?** A newer app's copy on the server, which a row
   with no record here waits behind, as `Kept`'s does
-- `at` **[number][765]** When it was written
+- `at` **[number][769]** When it was written
 
 ## Kept
 
 A row as the server last had it.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]**&#x20;
-- `storyId` **[string][764]** Its project, or `SETUP`
-- `name` **[string][764]** What the server knows it by
-- `rev` **[number][765]**&#x20;
-- `print` **([string][764] | null)** The row's fingerprint; null once removed
+- `id` **[string][768]**&#x20;
+- `storyId` **[string][768]** Its project, or `SETUP`
+- `name` **[string][768]** What the server knows it by
+- `rev` **[number][769]**&#x20;
+- `print` **([string][768] | null)** The row's fingerprint; null once removed
 - `row` **any?** The row itself, for the tables merged three ways
 - `file` **[FileInfo][290]?** A file's bytes, as uploaded
 - `ahead` **[WrittenBy][288]?** The server's copy, written since by a newer
   app, which this row's waiting change holds for until this app is updated
-- `own` **[boolean][769]?** Sealed under this account's own key: a chat, or
+- `own` **[boolean][773]?** Sealed under this account's own key: a chat, or
   a message, in a shared project; or a document hidden from the others in one
   shared with only some, with its files and versions
 
@@ -2452,40 +2456,40 @@ Type: [Object][766]
 
 The schema and format a record was written in.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `schema` **[number][765]**&#x20;
-- `format` **[number][765]**&#x20;
+- `schema` **[number][769]**&#x20;
+- `format` **[number][769]**&#x20;
 
 ## FileInfo
 
 A file's bytes as uploaded.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `blob` **[string][764]**&#x20;
-- `size` **[number][765]**&#x20;
-- `type` **[string][764]**&#x20;
-- `parts` **[number][765]**&#x20;
+- `blob` **[string][768]**&#x20;
+- `size` **[number][769]**&#x20;
+- `type` **[string][768]**&#x20;
+- `parts` **[number][769]**&#x20;
 
 ## Pending
 
 Bytes on the server that this device has yet to have, as the round that
 brought their record left them, in its own table.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]** `file:<id>`
-- `storyId` **[string][764]**&#x20;
-- `collection` **[string][764]**&#x20;
-- `table` **[string][764]?** `files` where absent, as before cards had pictures
-- `fileId` **[string][764]**&#x20;
+- `id` **[string][768]** `file:<id>`
+- `storyId` **[string][768]**&#x20;
+- `collection` **[string][768]**&#x20;
+- `table` **[string][768]?** `files` where absent, as before cards had pictures
+- `fileId` **[string][768]**&#x20;
 - `file` **[FileInfo][290]**&#x20;
 - `row` **any?** A card's row, to keep with its picture
 
@@ -2493,30 +2497,30 @@ Type: [Object][766]
 
 How far this device has read a project's collection.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]** `collection:<storyId>`
-- `storyId` **[string][764]**&#x20;
-- `collection` **[string][764]**&#x20;
-- `cursor` **[number][765]**&#x20;
-- `epoch` **[number][765]**&#x20;
+- `id` **[string][768]** `collection:<storyId>`
+- `storyId` **[string][768]**&#x20;
+- `collection` **[string][768]**&#x20;
+- `cursor` **[number][769]**&#x20;
+- `epoch` **[number][769]**&#x20;
 - `held` **[WrittenBy][288]?** What the record from a newer app that it
   stopped at was written in: it pulls no further until this app is updated
-- `partial` **[boolean][769]?** Held partway through reading it whole: read
+- `partial` **[boolean][773]?** Held partway through reading it whole: read
   whole again, from the start, once this app is updated
 
 ## Incoming
 
 A row the server sent, as the app is to write it.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `table` **[string][764]**&#x20;
-- `id` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
+- `id` **[string][768]**&#x20;
 - `row` **(any | null)** Null to remove it
 - `replaced` **any?** A document as this device had it, which a merge
   with another device's changes is about to change: kept as a version first
@@ -2525,144 +2529,144 @@ Type: [Object][766]
 
 A document's text that lost a clash with this device's.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
 - `of` **any** The document as the merge left it
-- `content` **[string][764]** The other device's text, whole
-- `large` **[boolean][769]** More than a paragraph or two clashed, and
+- `content` **[string][768]** The other device's text, whole
+- `large` **[boolean][773]** More than a paragraph or two clashed, and
   nothing of the other text was merged in
 
 ## Payload
 
 What a record holds once opened.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `table` **[string][764]**&#x20;
-- `id` **[string][764]**&#x20;
-- `schema` **[number][765]**&#x20;
-- `format` **[number][765]?** None on a record from before formats: 0
+- `table` **[string][768]**&#x20;
+- `id` **[string][768]**&#x20;
+- `schema` **[number][769]**&#x20;
+- `format` **[number][769]?** None on a record from before formats: 0
 - `row` **any?**&#x20;
-- `deleted` **[boolean][769]?**&#x20;
+- `deleted` **[boolean][773]?**&#x20;
 - `file` **[FileInfo][290]?**&#x20;
 
 ## ProjectRows
 
 A project's rows, files without their bytes.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
 - `story` **any**&#x20;
-- `documents` **[Array][771]\<any>**&#x20;
-- `chats` **[Array][771]\<any>**&#x20;
-- `messages` **[Array][771]\<any>**&#x20;
-- `files` **[Array][771]<{id: [string][764], storyId: [string][764]}>** The bytes it has to
+- `documents` **[Array][775]\<any>**&#x20;
+- `chats` **[Array][775]\<any>**&#x20;
+- `messages` **[Array][775]\<any>**&#x20;
+- `files` **[Array][775]<{id: [string][768], storyId: [string][768]}>** The bytes it has to
   send, by the document or picture they are of: never a repository's source
   file, which is its text alone
-- `versions` **[Array][771]\<any>?** Its documents' versions
+- `versions` **[Array][775]\<any>?** Its documents' versions
 
 ## Local
 
 The app, as the engine reaches it.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ## State
 
 Where the engine keeps its own rows: the app tables of that name.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ## Status
 
 What sync is doing, for the settings to show.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
 - `phase` **(`"idle"` | `"syncing"` | `"offline"` | `"error"` | `"held"`)** Held: waiting
   for this app to be updated, to bring in what a newer one wrote or to send
   anything
-- `waiting` **[number][765]** Rows waiting to be sent
-- `last` **([number][765] | null)** When a round last finished
-- `error` **([string][764] | null)**&#x20;
-- `full` **[boolean][769]?** The account's storage is full, and some rows wait for room
+- `waiting` **[number][769]** Rows waiting to be sent
+- `last` **([number][769] | null)** When a round last finished
+- `error` **([string][768] | null)**&#x20;
+- `full` **[boolean][773]?** The account's storage is full, and some rows wait for room
 
 ## Known
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `id` **[string][764]**&#x20;
-- `storyId` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
+- `storyId` **[string][768]**&#x20;
 - `keys` **[CollectionKeys][169]**&#x20;
 - `wrapped` **Bytes** Its key as the server keeps it for this account
-- `seq` **[number][765]**&#x20;
-- `epoch` **[number][765]**&#x20;
-- `deleted` **([number][765] | null)**&#x20;
-- `kept` **[boolean][769]?** Deleted because another device keeps the project to itself
-- `role` **[string][764]** `owner`, or `member` of a project shared with this account
-- `owner` **([number][765] | null)** The owner's account, where the server says
-- `members` **[number][765]** How many are in it, the owner and those invited among them
-- `waiting` **[number][765]** How many of them are invited and haven't answered
-- `removed` **[boolean][769]?** In this account's trash: not synced until restored
-- `shared` **[boolean][769]** Ever shared: its chats are each one's own
-- `selective` **[boolean][769]** Shared with only some of its documents, the
+- `seq` **[number][769]**&#x20;
+- `epoch` **[number][769]**&#x20;
+- `deleted` **([number][769] | null)**&#x20;
+- `kept` **[boolean][773]?** Deleted because another device keeps the project to itself
+- `role` **[string][768]** `owner`, or `member` of a project shared with this account
+- `owner` **([number][769] | null)** The owner's account, where the server says
+- `members` **[number][769]** How many are in it, the owner and those invited among them
+- `waiting` **[number][769]** How many of them are invited and haven't answered
+- `removed` **[boolean][773]?** In this account's trash: not synced until restored
+- `shared` **[boolean][773]** Ever shared: its chats are each one's own
+- `selective` **[boolean][773]** Shared with only some of its documents, the
   others its owner's own
 
 ## Shared
 
 A project shared, as this device last heard of it.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `role` **[string][764]** This account's: `owner`, or `member`
-- `owner` **([number][765] | null)** The owner's account
+- `role` **[string][768]** This account's: `owner`, or `member`
+- `owner` **([number][769] | null)** The owner's account
 
 ## Invitation
 
 A project someone invited this account to, waiting for its answer.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `collection` **[string][764]** The project's collection
-- `title` **([string][764] | null)** The project's, as the note said; none from an older app
-- `invited` **[number][765]** When
+- `collection` **[string][768]** The project's collection
+- `title` **([string][768] | null)** The project's, as the note said; none from an older app
+- `invited` **[number][769]** When
 
 ## Invitation
 
-Type: {server: [string][764], code: [string][764]}
+Type: {server: [string][768], code: [string][768]}
 
 ## Sharing
 
 Who this account is, the projects shared with it or by it, and those it
 is invited to.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `me` **([number][765] | null)** This account, once the server has said
-- `projects` **Record<[string][764], [Shared][310]>** By story
-- `selective` **[Array][771]<[string][764]>** The projects this account shares with only
+- `me` **([number][769] | null)** This account, once the server has said
+- `projects` **Record<[string][768], [Shared][310]>** By story
+- `selective` **[Array][775]<[string][768]>** The projects this account shares with only
   some of their documents, whether or not with anyone yet
-- `invitations` **[Array][771]<[Invitation][312]>** The oldest first
+- `invitations` **[Array][775]<[Invitation][312]>** The oldest first
 
 ## Options
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
@@ -2670,8 +2674,8 @@ Type: [Object][766]
 - `keys` **[AccountKeys][167]**&#x20;
 - `local` **[Local][304]**&#x20;
 - `state` **[State][305]**&#x20;
-- `schema` **[number][765]** The schema this app writes
-- `format` **[number][765]?** The newest format this app reads, `FORMAT` but in tests
+- `schema` **[number][769]** The schema this app writes
+- `format` **[number][769]?** The newest format this app reads, `FORMAT` but in tests
 
 ## put
 
@@ -2679,7 +2683,7 @@ A row to write into one of the engine's tables.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `data` **any**&#x20;
 
 ## entityType
@@ -2694,7 +2698,7 @@ Type: Change
 
 ### Parameters
 
-- `table` **[string][764]** @param {string} id
+- `table` **[string][768]** @param {string} id
 - `id` &#x20;
 
 ## storyOf
@@ -2703,7 +2707,7 @@ A row's project, where the row says.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
 ## asSentStory
@@ -2725,7 +2729,7 @@ without whether it is in the trash, which is each account's own.
 ### Parameters
 
 - `story` **any**&#x20;
-- `shared` **[boolean][769]**&#x20;
+- `shared` **[boolean][773]**&#x20;
 
 ## createEngine
 
@@ -2772,7 +2776,7 @@ Whether a record was written by a newer app than this one.
 Rows the engine wrote here, by key, with their fingerprints, or `GONE`
 for those it removed.
 
-Type: [Map][772]<[string][764], [string][764]>
+Type: [Map][776]<[string][768], [string][768]>
 
 ## noting
 
@@ -2792,11 +2796,11 @@ The collections this account left, or was removed from, as last listed. @type {S
 
 ## left
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## left
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## sharedHere
 
@@ -2851,7 +2855,7 @@ as it is made; the outbox is written meanwhile.
 
 ## waiting
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## waitingOf
 
@@ -2860,17 +2864,17 @@ which are read when it is sent, and the setup's as it is sent.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
-- `at` **[number][765]**&#x20;
-- `id` **[string][764]?** Its id, where the row is known by something else (optional, default `idOf(table,row)`)
-- `storyId` **([string][764] | null)?** Its project, where the row doesn't say (optional, default `storyOf(table,row)`)
+- `at` **[number][769]**&#x20;
+- `id` **[string][768]?** Its id, where the row is known by something else (optional, default `idOf(table,row)`)
+- `storyId` **([string][768] | null)?** Its project, where the row doesn't say (optional, default `storyOf(table,row)`)
 
 Returns **[Waiting][284]**&#x20;
 
 ##
 
-Type: [string][764]
+Type: [string][768]
 
 ## projectWaiting
 
@@ -2879,15 +2883,15 @@ Every row of a project, to wait in the outbox.
 ### Parameters
 
 - `project` **[ProjectRows][302]**&#x20;
-- `at` **[number][765]**&#x20;
+- `at` **[number][769]**&#x20;
 
-Returns **[Array][771]<[Waiting][284]>**&#x20;
+Returns **[Array][775]<[Waiting][284]>**&#x20;
 
 ## entry
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
 ## setupWaiting
@@ -2897,10 +2901,10 @@ sync of it.
 
 ### Parameters
 
-- `setup` **Record<[string][764], [Array][771]\<any>>**&#x20;
-- `at` **[number][765]**&#x20;
+- `setup` **Record<[string][768], [Array][775]\<any>>**&#x20;
+- `at` **[number][769]**&#x20;
 
-Returns **[Array][771]<[Waiting][284]>**&#x20;
+Returns **[Array][775]<[Waiting][284]>**&#x20;
 
 ## enqueue
 
@@ -2909,17 +2913,17 @@ device's first sync, or a collection to upload whole again.
 
 ### Parameters
 
-- `storyIds` **[Array][771]<[string][764]>?** Every project and the setup when absent
-- `$1` **[Object][766]** (optional, default `{}`)
+- `storyIds` **[Array][775]<[string][768]>?** Every project and the setup when absent
+- `$1` **[Object][770]** (optional, default `{}`)
   - `$1.blobs` &#x20;
 
 ## entries
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## entries
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## restoredSince
 
@@ -2928,11 +2932,11 @@ from a backup since. The first one heard of is only kept.
 
 ### Parameters
 
-- `generation` **([string][764] | null)**&#x20;
+- `generation` **([string][768] | null)**&#x20;
 
 ## had
 
-Type: ({value: [string][764]} | [undefined][774])
+Type: ({value: [string][768]} | [undefined][778])
 
 ## sendAgain
 
@@ -2944,23 +2948,23 @@ that has them.
 
 ## forgotten
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ## blobs
 
-Type: [Map][772]<[string][764], [string][764]>
+Type: [Map][776]<[string][768], [string][768]>
 
 ## all
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## all
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## all
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## takeOff
 
@@ -2970,7 +2974,7 @@ device sends of one afterwards is left alone here.
 
 ### Parameters
 
-- `known` **[Map][772]<[string][764], [Known][308]>**&#x20;
+- `known` **[Map][776]<[string][768], [Known][308]>**&#x20;
 
 ## writeStory
 
@@ -2979,7 +2983,7 @@ than one to send.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 - `story` **any**&#x20;
 
 ## keptElsewhere
@@ -2989,7 +2993,7 @@ here in the trash, out of sync, its edits waiting here with it.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## takeBack
 
@@ -2999,7 +3003,7 @@ first sync would, the story as it was so that the server's is the newer.
 
 ### Parameters
 
-- `known` **[Map][772]<[string][764], [Known][308]>**&#x20;
+- `known` **[Map][776]<[string][768], [Known][308]>**&#x20;
 
 ## leftBehind
 
@@ -3045,7 +3049,7 @@ can't be reached. The app is told when it changes.
 
 ### Parameters
 
-- `known` **[Map][772]<[string][764], [Known][308]>**&#x20;
+- `known` **[Map][776]<[string][768], [Known][308]>**&#x20;
 
 ## tellSharing
 
@@ -3068,12 +3072,12 @@ the mark (`markRemoved`).
 
 ### Parameters
 
-- `known` **[Map][772]<[string][764], [Known][308]>**&#x20;
-- `waiting` **[Map][772]<[string][764], [Map][772]<[string][764], [Waiting][284]>>**&#x20;
+- `known` **[Map][776]<[string][768], [Known][308]>**&#x20;
+- `waiting` **[Map][776]<[string][768], [Map][776]<[string][768], [Waiting][284]>>**&#x20;
 
 ## stories
 
-Type: ([Map][772]<[string][764], any> | null)
+Type: ([Map][776]<[string][768], any> | null)
 
 ## markRemoved
 
@@ -3083,9 +3087,9 @@ story waiting to go says, as the mark on its membership.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `group` **[Map][772]<[string][764], [Waiting][284]>** What waits to go of it
+- `group` **[Map][776]<[string][768], [Waiting][284]>** What waits to go of it
 
-Returns **[Promise][767]<[boolean][769]>** Whether the rest of it is to go: not while it is in the trash
+Returns **[Promise][771]<[boolean][773]>** Whether the rest of it is to go: not while it is in the trash
 
 ## idle
 
@@ -3097,13 +3101,13 @@ A project's collection as the server lists it now.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
-Returns **[Promise][767]<([ListedCollection][42] | null)>**&#x20;
+Returns **[Promise][771]<([ListedCollection][42] | null)>**&#x20;
 
 ## reading
 
-Type: ([Reading][294] | [undefined][774])
+Type: ([Reading][294] | [undefined][778])
 
 ## listedOnceSent
 
@@ -3112,9 +3116,9 @@ hasn't been: a project made a moment ago is shared as readily as any.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
-Returns **[Promise][767]<([ListedCollection][42] | null)>**&#x20;
+Returns **[Promise][771]<([ListedCollection][42] | null)>**&#x20;
 
 ## allOwn
 
@@ -3124,16 +3128,16 @@ documents, every one hidden from the others, with its files and versions.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `selective` **[boolean][769]**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `selective` **[boolean][773]**&#x20;
 
 ## ofStory
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## ofStory
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## leave
 
@@ -3142,7 +3146,7 @@ and it goes to the trash here, out of sync.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## leaveCollection
 
@@ -3150,7 +3154,7 @@ Take this account out of a collection shared with it.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 
 ## mayJoin
 
@@ -3172,7 +3176,7 @@ Reject an invitation: it goes, and the one who sent it can send another.
 
 ### Parameters
 
-- `collection` **[string][764]**&#x20;
+- `collection` **[string][768]**&#x20;
 
 ## forgetInvitation
 
@@ -3180,7 +3184,7 @@ Let go of an invitation answered here, before the next listing says so.
 
 ### Parameters
 
-- `collection` **[string][764]**&#x20;
+- `collection` **[string][768]**&#x20;
 
 ## knownPeople
 
@@ -3197,13 +3201,13 @@ Have every write noted so far in the outbox.
 
 ## running
 
-Type: ([Promise][767]\<void> | null)
+Type: ([Promise][771]\<void> | null)
 
 ## round
 
 Sync once, or once more after the round under way.
 
-Returns **[Promise][767]\<void>**&#x20;
+Returns **[Promise][771]\<void>**&#x20;
 
 ## full
 
@@ -3223,11 +3227,11 @@ Count a page of changes that came.
 
 ## grown
 
-Type: [Set][775]<[string][764]>
+Type: [Set][779]<[string][768]>
 
 ##
 
-Type: [Error][768]
+Type: [Error][772]
 
 ## learn
 
@@ -3235,13 +3239,13 @@ The collections the server lists, opened: whose each is, and its keys.
 
 ### Parameters
 
-- `listed` **[Array][771]<[ListedCollection][42]>**&#x20;
+- `listed` **[Array][775]<[ListedCollection][42]>**&#x20;
 
-Returns **[Promise][767]<[Map][772]<[string][764], [Known][308]>>** By story
+Returns **[Promise][771]<[Map][776]<[string][768], [Known][308]>>** By story
 
 ## known
 
-Type: [Map][772]<[string][764], [Known][308]>
+Type: [Map][776]<[string][768], [Known][308]>
 
 ## pins
 
@@ -3258,7 +3262,7 @@ each, and one nobody else can make.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## pinOf
 
@@ -3267,8 +3271,8 @@ how far the collection was read, which goes when the project is left.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `collection` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `collection` **[string][768]**&#x20;
 
 ## pinnedTo
 
@@ -3276,9 +3280,9 @@ The collection a project was kept to when this device first met it.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
-Returns **[Promise][767]<([string][764] | null)>**&#x20;
+Returns **[Promise][771]<([string][768] | null)>**&#x20;
 
 ## mayBe
 
@@ -3289,16 +3293,16 @@ this device knows the project as no other collection.
 
 ### Parameters
 
-- `id` **[string][764]** The collection's
+- `id` **[string][768]** The collection's
 - `storyId` **unknown** The project it says it is
-- `known` **[Map][772]<[string][764], [Known][308]>** The collections taken so far this round
+- `known` **[Map][776]<[string][768], [Known][308]>** The collections taken so far this round
 
-Returns **[Promise][767]<([string][764] | null | `false`)>** What the project is kept to already
+Returns **[Promise][771]<([string][768] | null | `false`)>** What the project is kept to already
 (none, for one new here), or false where the collection is not it
 
 ## setupId
 
-Type: ([string][764] | null)
+Type: ([string][768] | null)
 
 ## setupCollection
 
@@ -3313,11 +3317,11 @@ private key, once for each invitation.
 
 - `collection` **[ListedCollection][42]**&#x20;
 
-Returns **[Promise][767]<[Invitation][312]>**&#x20;
+Returns **[Promise][771]<[Invitation][312]>**&#x20;
 
 ## title
 
-Type: ([string][764] | null)
+Type: ([string][768] | null)
 
 ## takeShared
 
@@ -3332,14 +3336,14 @@ other devices to take as they take those.
 
 ## pair
 
-Type: ([Promise][767]<{publicKey: Bytes, privateKey: CryptoKey}> | null)
+Type: ([Promise][771]<{publicKey: Bytes, privateKey: CryptoKey}> | null)
 
 ## keyPair
 
 The account's key pair, made the first time any of its devices needs
 one: a second device making one at once takes the first's.
 
-Returns **[Promise][767]<{publicKey: Bytes, privateKey: CryptoKey}>**&#x20;
+Returns **[Promise][771]<{publicKey: Bytes, privateKey: CryptoKey}>**&#x20;
 
 ## ownOf
 
@@ -3360,35 +3364,35 @@ The keys this account's own records in a collection are sealed with.
 The outbox, by project. A row with no project of its own (a removal, a
 message) is put with the project its record or its chat says.
 
-Returns **[Promise][767]<[Map][772]<[string][764], [Map][772]<[string][764], [Waiting][284]>>>**&#x20;
+Returns **[Promise][771]<[Map][776]<[string][768], [Map][776]<[string][768], [Waiting][284]>>>**&#x20;
 
 ## grouped
 
-Type: [Map][772]<[string][764], [Map][772]<[string][764], [Waiting][284]>>
+Type: [Map][776]<[string][768], [Map][776]<[string][768], [Waiting][284]>>
 
 ## map
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## map
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## map
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## map
 
-Type: [Array][771]\<SettingsGroup>
+Type: [Array][775]\<SettingsGroup>
 
 ## chats
 
-Type: [Map][772]<[string][764], ([string][764] | null)>
+Type: [Map][776]<[string][768], ([string][768] | null)>
 
 ## lost
 
-Type: [Array][771]<[string][764]>
+Type: [Array][775]<[string][768]>
 
 ## lost
 
@@ -3401,26 +3405,26 @@ Bring a project's collection in from where this device last read it.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `waiting` **[Map][772]<[string][764], [Map][772]<[string][764], [Waiting][284]>>**&#x20;
-- `here` **[Set][775]<[string][764]>** The projects this device has
+- `waiting` **[Map][776]<[string][768], [Map][776]<[string][768], [Waiting][284]>>**&#x20;
+- `here` **[Set][779]<[string][768]>** The projects this device has
 
-Returns **[Promise][767]<[boolean][769]>** Whether documents came, which may have broken its tree
-
-## get
-
-Type: ([Reading][294] | [undefined][774])
+Returns **[Promise][771]<[boolean][773]>** Whether documents came, which may have broken its tree
 
 ## get
 
-Type: ([Kept][286] | [undefined][774])
+Type: ([Reading][294] | [undefined][778])
 
 ## get
 
-Type: ([Reading][294] | [undefined][774])
+Type: ([Kept][286] | [undefined][778])
 
 ## get
 
-Type: ([Kept][286] | [undefined][774])
+Type: ([Reading][294] | [undefined][778])
+
+## get
+
+Type: ([Kept][286] | [undefined][778])
 
 ## get
 
@@ -3428,37 +3432,37 @@ Type: [Waiting][284]
 
 ## get
 
-Type: ([Kept][286] | [undefined][774])
+Type: ([Kept][286] | [undefined][778])
 
 ## get
 
 ## get
 
-Type: ([Waiting][284] | [undefined][774])
+Type: ([Waiting][284] | [undefined][778])
 
 ## get
 
-Type: ([Kept][286] | [undefined][774])
+Type: ([Kept][286] | [undefined][778])
 
 ## get
 
-Type: ([Waiting][284] | [undefined][774])
+Type: ([Waiting][284] | [undefined][778])
 
 ## get
 
-Type: ([Reading][294] | [undefined][774])
+Type: ([Reading][294] | [undefined][778])
 
 ## get
 
-Type: [string][764]
+Type: [string][768]
 
 ## get
 
-Type: [Document][776]
+Type: [Document][780]
 
 ## received
 
-Type: [Set][775]<[string][764]>
+Type: [Set][779]<[string][768]>
 
 ## passed
 
@@ -3474,35 +3478,35 @@ Type: ([WrittenBy][288] | null)
 
 ## incoming
 
-Type: [Array][771]<[Incoming][296]>
+Type: [Array][775]<[Incoming][296]>
 
 ## incoming
 
-Type: [Array][771]<[Incoming][296]>
+Type: [Array][775]<[Incoming][296]>
 
 ## incoming
 
-Type: [Array][771]<[Incoming][296]>
+Type: [Array][775]<[Incoming][296]>
 
 ## clashes
 
-Type: [Array][771]<[Clash][298]>
+Type: [Array][775]<[Clash][298]>
 
 ## clashes
 
-Type: [Array][771]<[Clash][298]>
+Type: [Array][775]<[Clash][298]>
 
 ## clashes
 
-Type: [Array][771]<[Clash][298]>
+Type: [Array][775]<[Clash][298]>
 
 ## kept
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ### kept
 
-Type: [string][764]
+Type: [string][768]
 
 ## kept
 
@@ -3510,39 +3514,39 @@ Type: [Kept][286]
 
 ### kept
 
-Type: [string][764]
+Type: [string][768]
 
 ## kept
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ### kept
 
-Type: [string][764]
+Type: [string][768]
 
 ## kept
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ### kept
 
-Type: [string][764]
+Type: [string][768]
 
 ## outbox
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ## outbox
 
-Type: (Change | [undefined][774])
+Type: (Change | [undefined][778])
 
 ## outbox
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ## outbox
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ## elsewhere
 
@@ -3552,7 +3556,7 @@ row is known by its id alone, and one project's is never another's.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `record` **([Kept][286] | [undefined][774])** What is kept of the row here
+- `record` **([Kept][286] | [undefined][778])** What is kept of the row here
 
 ## elsewhere
 
@@ -3572,11 +3576,11 @@ Bytes waiting for a document that has none to send leave the outbox:
 they would wait for ever. A repository's source file was put there as a
 file once.
 
-Returns **[Promise][767]<[number][765]>** How many were found
+Returns **[Promise][771]<[number][769]>** How many were found
 
 ## behind
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## broken
 
@@ -3589,7 +3593,7 @@ looked at, and put right what has been wrong for a while.
 
 ### Parameters
 
-- `grown` **[Set][775]<[string][764]>** The projects documents came to this round
+- `grown` **[Set][779]<[string][768]>** The projects documents came to this round
 
 ## take
 
@@ -3600,9 +3604,9 @@ here, what to keep of it, and what is to wait to go back.
 
 - `collection` **[Known][308]**&#x20;
 - `payload` **[Payload][300]**&#x20;
-- `name` **[string][764]**&#x20;
-- `rev` **[number][765]**&#x20;
-- `$4` **[Object][766]**&#x20;
+- `name` **[string][768]**&#x20;
+- `rev` **[number][769]**&#x20;
+- `$4` **[Object][770]**&#x20;
   - `$4.record` &#x20;
   - `$4.waiting` &#x20;
   - `$4.own` &#x20;
@@ -3617,11 +3621,11 @@ to be waited for.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 - `body` **(Bytes | null)**&#x20;
-- `own` **[boolean][769]?** This account's own, sealed under its own key (optional, default `false`)
+- `own` **[boolean][773]?** This account's own, sealed under its own key (optional, default `false`)
 
-Returns **[Promise][767]<([Payload][300] | null)>**&#x20;
+Returns **[Promise][771]<([Payload][300] | null)>**&#x20;
 
 ## payload
 
@@ -3656,8 +3660,8 @@ goes to the trash here, and up again whole in the push, in the trash.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `reading` **([Reading][294] | [undefined][774])**&#x20;
-- `waiting` **[Map][772]<[string][764], [Waiting][284]>**&#x20;
+- `reading` **([Reading][294] | [undefined][778])**&#x20;
+- `waiting` **[Map][776]<[string][768], [Waiting][284]>**&#x20;
 
 ## dropUnreceived
 
@@ -3666,10 +3670,10 @@ here, but those waiting to go up.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `received` **[Set][775]<[string][764]>**&#x20;
-- `waiting` **[Map][772]<[string][764], [Waiting][284]>**&#x20;
-- `passed` **[Set][775]<[string][764]>** The records that came and were passed over, by
+- `storyId` **[string][768]**&#x20;
+- `received` **[Set][779]<[string][768]>**&#x20;
+- `waiting` **[Map][776]<[string][768], [Waiting][284]>**&#x20;
+- `passed` **[Set][779]<[string][768]>** The records that came and were passed over, by
   name: what this device had of them stays, whatever they hold now
 
 ## forget
@@ -3678,7 +3682,7 @@ Forget everything sync kept of a project.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## make
 
@@ -3687,10 +3691,10 @@ meanwhile, or make again one deleted.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 - `was` **[Known][308]?**&#x20;
 
-Returns **[Promise][767]<[Known][308]>**&#x20;
+Returns **[Promise][771]<[Known][308]>**&#x20;
 
 ## pushGroup
 
@@ -3702,23 +3706,23 @@ the project the server keeps sealed the other way goes again first.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `group` **[Map][772]<[string][764], [Waiting][284]>**&#x20;
+- `group` **[Map][776]<[string][768], [Waiting][284]>**&#x20;
 
 ## batch
 
-Type: [Array][771]\<Sending>
+Type: [Array][775]\<Sending>
 
 ## dropped
 
-Type: [Array][771]\<Change>
+Type: [Array][775]\<Change>
 
 ## types
 
-Type: ([Map][772]<[string][764], [string][764]> | null)
+Type: ([Map][776]<[string][768], [string][768]> | null)
 
 ##
 
-Type: [string][764]
+Type: [string][768]
 
 ##
 
@@ -3726,7 +3730,7 @@ Type: any
 
 ## print
 
-Type: ([string][764] | null)
+Type: ([string][768] | null)
 
 ## file
 
@@ -3744,20 +3748,20 @@ with none and shared; and one going up again whole is not new.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `group` **[Map][772]<[string][764], [Waiting][284]>**&#x20;
-- `tree` **[Array][771]\<any>** Its documents here
+- `group` **[Map][776]<[string][768], [Waiting][284]>**&#x20;
+- `tree` **[Array][775]\<any>** Its documents here
 
-Returns **[Promise][767]<[Array][771]\<any>>** The tree, as they are now
+Returns **[Promise][771]<[Array][775]\<any>>** The tree, as they are now
 
 ## fresh
 
-Type: [Set][775]<[string][764]>
+Type: [Set][779]<[string][768]>
 
 ## unsharedOf
 
 ### Parameters
 
-- `id` **[string][764]** @param {Set<string>} passed @returns {boolean}
+- `id` **[string][768]** @param {Set<string>} passed @returns {boolean}
 - `passed` (optional, default `new Set()`)
 
 ## ownFor
@@ -3771,8 +3775,8 @@ files and versions. A removal goes as the record it removes was.
 
 - `collection` **[Known][308]**&#x20;
 - `entry` **[Waiting][284]**&#x20;
-- `record` **([Kept][286] | [undefined][774])**&#x20;
-- `hidden` **([Set][775]<[string][764]> | null)** None in a project shared whole
+- `record` **([Kept][286] | [undefined][778])**&#x20;
+- `hidden` **([Set][779]<[string][768]> | null)** None in a project shared whole
 
 ## regroup
 
@@ -3787,17 +3791,17 @@ or in a pull.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `group` **[Map][772]<[string][764], [Waiting][284]>**&#x20;
-- `tree` **[Array][771]\<any>** Its documents here
-- `hidden` **([Set][775]<[string][764]> | null)** None in a project shared whole
+- `group` **[Map][776]<[string][768], [Waiting][284]>**&#x20;
+- `tree` **[Array][775]\<any>** Its documents here
+- `hidden` **([Set][779]<[string][768]> | null)** None in a project shared whole
 
 ## filter
 
-Type: [Array][771]<[Kept][286]>
+Type: [Array][775]<[Kept][286]>
 
 ## again
 
-Type: [Array][771]<[Waiting][284]>
+Type: [Array][775]<[Waiting][284]>
 
 ## send
 
@@ -3815,9 +3819,9 @@ One push, and what came of each record.
 ### Parameters
 
 - `collection` **[Known][308]**&#x20;
-- `batch` **[Array][771]\<Sending>**&#x20;
+- `batch` **[Array][775]\<Sending>**&#x20;
 
-Returns **[Promise][767]<[boolean][769]>** Whether the server took it, rather than refuse
+Returns **[Promise][771]<[boolean][773]>** Whether the server took it, rather than refuse
 it for what this device took the project to be shared as
 
 ## pushed
@@ -3830,13 +3834,13 @@ Upload a file's bytes, carrying on from the parts the server has.
 
 - `collection` **[Known][308]**&#x20;
 - `entry` **[Waiting][284]**&#x20;
-- `bytes` **[Blob][777]**&#x20;
+- `bytes` **[Blob][781]**&#x20;
 
-Returns **[Promise][767]<[FileInfo][290]>**&#x20;
+Returns **[Promise][771]<[FileInfo][290]>**&#x20;
 
 ## pending
 
-Returns **[Promise][767]<[Array][771]<[Pending][292]>>**&#x20;
+Returns **[Promise][771]<[Array][775]<[Pending][292]>>**&#x20;
 
 ## fetchFiles
 
@@ -3855,7 +3859,7 @@ Download one file's bytes and keep them here.
 - `want` **[Pending][292]**&#x20;
 - `progress` &#x20;
 
-Returns **[Promise][767]<[Blob][777]>**&#x20;
+Returns **[Promise][771]<[Blob][781]>**&#x20;
 
 ## hasFile
 
@@ -3864,7 +3868,7 @@ they are wanted.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 
 ## fetchFile
 
@@ -3872,18 +3876,18 @@ A file's bytes from the server, fetched now and kept here.
 
 ### Parameters
 
-- `id` **[string][764]** The file document's id
+- `id` **[string][768]** The file document's id
 - `progress` &#x20;
 
 <!---->
 
 - Throws **[CloudError][40]** When the server can't be reached
 
-Returns **[Promise][767]<([Blob][777] | null)>** Null when the server has none of it for this device
+Returns **[Promise][771]<([Blob][781] | null)>** Null when the server has none of it for this device
 
 ## want
 
-Type: ([Pending][292] | [undefined][774])
+Type: ([Pending][292] | [undefined][778])
 
 ## fetchProjectFiles
 
@@ -3892,9 +3896,9 @@ as a backup wants them. Stops at the first that can't be fetched.
 
 ### Parameters
 
-- `storyIds` **[Array][771]<[string][764]>?** Every project when absent
+- `storyIds` **[Array][775]<[string][768]>?** Every project when absent
 
-Returns **[Promise][767]<[number][765]>** How many are left unfetched
+Returns **[Promise][771]<[number][769]>** How many are left unfetched
 
 ## fetchProjectFiles
 
@@ -3902,11 +3906,11 @@ Have every file of these projects here, as a backup of them wants.
 
 ### Parameters
 
-- `storyIds` **[Array][771]<[string][764]>?** Every project when absent
+- `storyIds` **[Array][775]<[string][768]>?** Every project when absent
 
 <!---->
 
-- Throws **[Error][768]** When some can't be fetched now
+- Throws **[Error][772]** When some can't be fetched now
 
 ## keepOff
 
@@ -3915,7 +3919,7 @@ Begin keeping a project off sync, its story saying so already
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## syncAgain
 
@@ -3924,7 +3928,7 @@ up whole.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 ## checkNextRound
 
@@ -3956,13 +3960,13 @@ to mean something else; and say in `formatOf` which records carry it. A
 new table or index raises the schema instead. Records from before formats
 carry none, which reads as 0.
 
-Type: [number][765]
+Type: [number][769]
 
 ## FIRST
 
 What every record has carried at the least since formats began, 21 Oct 2026.
 
-Type: [number][765]
+Type: [number][769]
 
 ## TEXT_FORMAT
 
@@ -3973,7 +3977,7 @@ markup. 3 brought formulas, and only a text that may hold one carries it
 (`textFormatOf`): an older app reads a formula's backslashes as markdown's
 escapes and writes them back doubled, and an escaped dollar as a dollar.
 
-Type: [number][765]
+Type: [number][769]
 
 ## textFormatOf
 
@@ -3985,7 +3989,7 @@ first otherwise. A file's text is never the editor's to write.
 
 - `row` **any**&#x20;
 
-Returns **[number][765]**&#x20;
+Returns **[number][769]**&#x20;
 
 ## HELD_FORMAT
 
@@ -3994,7 +3998,27 @@ rather than by a folder (`.llm/nested_documents_design.md`). An older
 desktop app lays one out at the top of its project on disk, reads it back
 from there, and sends that on as a move.
 
-Type: [number][765]
+Type: [number][769]
+
+## RESOLVED_FORMAT
+
+The format a resolved comment's marker came with, 3 Dec 2026: it stays in
+the text, and the thread alone says the comment is resolved. An older app
+takes a marker in the text for an open comment, and opens each one again
+as it saves the document.
+
+Type: [number][769]
+
+## keepsResolved
+
+Whether a document's text holds the marker of a comment its threads say
+is resolved.
+
+### Parameters
+
+- `row` **any**&#x20;
+
+Returns **[boolean][773]**&#x20;
 
 ## formatOf
 
@@ -4002,12 +4026,12 @@ The format a record is written in: the oldest that holds it.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any** The row it sends; null for one it removes
-- `parentType` **[string][764]?** For a document, its parent's type, when its
+- `parentType` **[string][768]?** For a document, its parent's type, when its
   parent is a document here
 
-Returns **[number][765]**&#x20;
+Returns **[number][769]**&#x20;
 
 ## SETTINGS
 
@@ -4027,7 +4051,7 @@ Design: `.llm/sync_design.md`.
 
 The settings kept outside the database, as rows of the collection: one a group.
 
-Type: [string][764]
+Type: [string][768]
 
 ## SETUP_SYNCED
 
@@ -4062,13 +4086,13 @@ kept under `SETUP` in a project's place, and is never a project.
 
 The collection a record came in, as far as taking it goes.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `storyId` **[string][764]** Its project, or `SETUP`
-- `shared` **[boolean][769]?** Whether it has ever been shared
-- `role` **[string][764]?** This account's part in it: `owner`, or a member's
+- `storyId` **[string][768]** Its project, or `SETUP`
+- `shared` **[boolean][773]?** Whether it has ever been shared
+- `role` **[string][768]?** This account's part in it: `owner`, or a member's
 
 ## withOthers
 
@@ -4076,7 +4100,7 @@ Whether others hold a collection's key.
 
 ### Parameters
 
-- `collection` **[From][603]**&#x20;
+- `collection` **[From][606]**&#x20;
 
 ## refusal
 
@@ -4085,12 +4109,12 @@ never anything of the record's own.
 
 ### Parameters
 
-- `collection` **[From][603]**&#x20;
+- `collection` **[From][606]**&#x20;
 - `payload` **any** The record, opened
-- `$2` **[Object][766]** (optional, default `{}`)
+- `$2` **[Object][770]** (optional, default `{}`)
   - `$2.own` (optional, default `false`)
 
-Returns **([string][764] | null)**&#x20;
+Returns **([string][768] | null)**&#x20;
 
 ## isRow
 
@@ -4105,13 +4129,13 @@ came for: asked again where it is written, whatever the engine let through.
 
 ### Parameters
 
-- `storyId` **[string][764]** The project, or `SETUP`
-- `$1` **[Object][766]**&#x20;
+- `storyId` **[string][768]** The project, or `SETUP`
+- `$1` **[Object][770]**&#x20;
   - `$1.table` &#x20;
   - `$1.id` &#x20;
   - `$1.row` &#x20;
 
-Returns **[boolean][769]**&#x20;
+Returns **[boolean][773]**&#x20;
 
 ## cloud
 
@@ -4178,11 +4202,11 @@ Take an invitation from the page's address, if it carries one.
 
 ### Parameters
 
-- `$0` **[Object][766]** (optional, default `{}`)
+- `$0` **[Object][770]** (optional, default `{}`)
   - `$0.location` (optional, default `window.location`)
   - `$0.history` (optional, default `window.history`)
 
-Returns **[boolean][769]** Whether it did
+Returns **[boolean][773]** Whether it did
 
 ## takeInvite
 
@@ -4252,7 +4276,7 @@ window syncing for the app syncs the rest and the setup
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
 Returns **Change**&#x20;
@@ -4261,8 +4285,8 @@ Returns **Change**&#x20;
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
-- `id` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
+- `id` **[string][768]**&#x20;
 
 Returns **Change**&#x20;
 
@@ -4272,7 +4296,7 @@ The app, for the engine.
 
 ### Parameters
 
-- `$0` **[Object][766]**&#x20;
+- `$0` **[Object][770]**&#x20;
   - `$0.syncsForApp` &#x20;
 
 Returns **[Local][304]**&#x20;
@@ -4284,8 +4308,8 @@ one open there, merged with what was typed since the store last heard.
 
 ### Parameters
 
-- `before` **([Document][776] | [undefined][774])**&#x20;
-- `row` **[Document][776]**&#x20;
+- `before` **([Document][780] | [undefined][778])**&#x20;
+- `row` **[Document][780]**&#x20;
 
 ## keepClash
 
@@ -4293,8 +4317,8 @@ Keep the text that lost a clash, as a version of its document.
 
 ### Parameters
 
-- `_storyId` **[string][764]**&#x20;
-- `$1` **[Object][766]**&#x20;
+- `_storyId` **[string][768]**&#x20;
+- `$1` **[Object][770]**&#x20;
   - `$1.of` &#x20;
   - `$1.content` &#x20;
   - `$1.large` &#x20;
@@ -4306,45 +4330,45 @@ and the stores told to read their tables again.
 
 ### Parameters
 
-- `incoming` **[Array][771]<[Incoming][296]>**&#x20;
+- `incoming` **[Array][775]<[Incoming][296]>**&#x20;
 
 ## byTable
 
-Type: Record<[string][764], [Array][771]\<Change>>
+Type: Record<[string][768], [Array][775]\<Change>>
 
 ## settings
 
-Type: [Array][771]\<any>
+Type: [Array][775]\<any>
 
 ## settings
 
-Type: Record<[string][764], unknown>
+Type: Record<[string][768], unknown>
 
 ## write
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
-- `incoming` **[Array][771]<[Incoming][296]>**&#x20;
+- `storyId` **[string][768]**&#x20;
+- `incoming` **[Array][775]<[Incoming][296]>**&#x20;
 
 ## straight
 
-Type: Record<[string][764], [Array][771]\<Change>>
+Type: Record<[string][768], [Array][775]\<Change>>
 
 ## toStorage
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `change` **Change**&#x20;
 
 ## versions
 
-Type: [Array][771]<(any | null)>
+Type: [Array][775]<(any | null)>
 
 ## setup
 
-Type: Record<[string][764], [Array][771]\<any>>
+Type: Record<[string][768], [Array][775]\<any>>
 
 ##
 
@@ -4352,7 +4376,7 @@ Type: any
 
 ## off
 
-Type: [Map][772]<[string][764], (`"here"` | `"elsewhere"`)>
+Type: [Map][776]<[string][768], (`"here"` | `"elsewhere"`)>
 
 ## cloud/merge
 
@@ -4385,17 +4409,17 @@ Design: `.llm/sync_design.md`, "Merging".
 
 The text that lost a clash: the other device's, whole.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `content` **[string][764]**&#x20;
-- `large` **[boolean][769]** More than a paragraph or two clashed, and
+- `content` **[string][768]**&#x20;
+- `large` **[boolean][773]** More than a paragraph or two clashed, and
   nothing of it was merged in
 
 ## Merged
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
@@ -4407,13 +4431,13 @@ Type: [Object][766]
 
 Past this many changed lines or words on a side, the text clashes whole.
 
-Type: [number][765]
+Type: [number][769]
 
 ## SMALL_CLASH
 
 How many paragraphs can clash and leave the rest merged.
 
-Type: [number][765]
+Type: [number][769]
 
 ## BY_ID
 
@@ -4439,7 +4463,7 @@ under one (`constructor`) is not a value it holds.
 ### Parameters
 
 - `holder` **any**&#x20;
-- `key` **[string][764]**&#x20;
+- `key` **[string][768]**&#x20;
 
 Returns **unknown**&#x20;
 
@@ -4457,7 +4481,7 @@ A row as this device and the server have it, merged.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `base` **(any | null)** As both last had it, if that was kept
 - `mine` **any** As this device has it
 - `theirs` **any** As the server has it
@@ -4466,7 +4490,7 @@ Returns **[Merged][267]**&#x20;
 
 ## fields
 
-Type: [Map][772]<[string][764], unknown>
+Type: [Map][776]<[string][768], unknown>
 
 ## withoutBase
 
@@ -4475,7 +4499,7 @@ text document whose text differs hands back the other's.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `mine` **any**&#x20;
 - `theirs` **any**&#x20;
 - `newer` **any**&#x20;
@@ -4492,7 +4516,7 @@ and what changed on both takes the newer's, a value kept over one removed.
 - `base` **unknown**&#x20;
 - `mine` **unknown**&#x20;
 - `theirs` **unknown**&#x20;
-- `mineNewer` **[boolean][769]**&#x20;
+- `mineNewer` **[boolean][773]**&#x20;
 
 ## mergeById
 
@@ -4503,15 +4527,15 @@ A field that holds things by their ids, merged id by id.
 - `base` **unknown**&#x20;
 - `mine` **unknown**&#x20;
 - `theirs` **unknown**&#x20;
-- `mineNewer` **[boolean][769]**&#x20;
+- `mineNewer` **[boolean][773]**&#x20;
 
 ## out
 
-Type: [Array][771]<\[[string][764], unknown]>
+Type: [Array][775]<\[[string][768], unknown]>
 
 ## out
 
-Type: [Array][771]<[string][764]>
+Type: [Array][775]<[string][768]>
 
 ## settleText
 
@@ -4521,9 +4545,9 @@ keeps this device's text whole.
 
 ### Parameters
 
-- `base` **[string][764]**&#x20;
-- `mine` **[string][764]**&#x20;
-- `theirs` **[string][764]**&#x20;
+- `base` **[string][768]**&#x20;
+- `mine` **[string][768]**&#x20;
+- `theirs` **[string][768]**&#x20;
 
 ## mergeText
 
@@ -4533,11 +4557,11 @@ in each. A text too changed on a side to merge clashes everywhere.
 
 ### Parameters
 
-- `base` **[string][764]**&#x20;
-- `mine` **[string][764]**&#x20;
-- `theirs` **[string][764]**&#x20;
+- `base` **[string][768]**&#x20;
+- `mine` **[string][768]**&#x20;
+- `theirs` **[string][768]**&#x20;
 
-Returns **{text: [string][764], clashed: [boolean][769], clashes: [number][765]}**&#x20;
+Returns **{text: [string][768], clashed: [boolean][773], clashes: [number][769]}**&#x20;
 
 ## mergeWords
 
@@ -4546,11 +4570,11 @@ were changed differently.
 
 ### Parameters
 
-- `base` **[string][764]**&#x20;
-- `mine` **[string][764]**&#x20;
-- `theirs` **[string][764]**&#x20;
+- `base` **[string][768]**&#x20;
+- `mine` **[string][768]**&#x20;
+- `theirs` **[string][768]**&#x20;
 
-Returns **([string][764] | null)**&#x20;
+Returns **([string][768] | null)**&#x20;
 
 ## lines
 
@@ -4558,16 +4582,16 @@ A text's lines, each with the newline that ends it.
 
 ### Parameters
 
-- `text` **[string][764]**&#x20;
+- `text` **[string][768]**&#x20;
 
-Returns **[Array][771]<[string][764]>**&#x20;
+Returns **[Array][775]<[string][768]>**&#x20;
 
 ## sameLines
 
 ### Parameters
 
-- `a` **[Array][771]<[string][764]>**&#x20;
-- `b` **[Array][771]<[string][764]>**&#x20;
+- `a` **[Array][775]<[string][768]>**&#x20;
+- `b` **[Array][775]<[string][768]>**&#x20;
 
 ## cloud/names
 
@@ -4586,9 +4610,9 @@ What is wrong with a name for a new account, or null if nothing is.
 
 ### Parameters
 
-- `name` **[string][764]**&#x20;
+- `name` **[string][768]**&#x20;
 
-Returns **([string][764] | null)**&#x20;
+Returns **([string][768] | null)**&#x20;
 
 ## cloud/onDemand
 
@@ -4610,7 +4634,7 @@ Design: `.llm/sync_design.md`, "Files".
 
 ## FileSource
 
-Type: [Object][766]
+Type: [Object][770]
 
 ## source
 
@@ -4618,7 +4642,7 @@ Told how far a download has got, in parts.
 
 ## source
 
-Type: ([FileSource][693] | null)
+Type: ([FileSource][696] | null)
 
 ## provideFiles
 
@@ -4626,7 +4650,7 @@ Fetch files from here on, until the returned call stops it.
 
 ### Parameters
 
-- `next` **[FileSource][693]**&#x20;
+- `next` **[FileSource][696]**&#x20;
 
 ## fileElsewhere
 
@@ -4634,9 +4658,9 @@ Whether a file's bytes are on the sync server and not on this device.
 
 ### Parameters
 
-- `id` **[string][764]** The file document's id
+- `id` **[string][768]** The file document's id
 
-Returns **[Promise][767]<[boolean][769]>**&#x20;
+Returns **[Promise][771]<[boolean][773]>**&#x20;
 
 ## fetchElsewhere
 
@@ -4644,14 +4668,14 @@ A file's bytes from the sync server, kept here once fetched.
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 - `progress` **Progress?**&#x20;
 
 <!---->
 
-- Throws **[Error][768]** When they are there and can't be fetched now
+- Throws **[Error][772]** When they are there and can't be fetched now
 
-Returns **[Promise][767]<([Blob][777] | null)>** Null when they are nowhere else
+Returns **[Promise][771]<([Blob][781] | null)>** Null when they are nowhere else
 
 ## cloud/people
 
@@ -4671,17 +4695,17 @@ Design: `.llm/sync_design.md`, "Sharing".
 
 The people of one project shared, for naming a post's author.
 
-Type: [Object][766]
+Type: [Object][770]
 
 ### Properties
 
-- `me` **([number][765] | null)** This account
-- `owner` **([number][765] | null)** The project's owner
-- `names` **Record<[number][765], ([string][764] | null)>** Each one's name, by account
+- `me` **([number][769] | null)** This account
+- `owner` **([number][769] | null)** The project's owner
+- `names` **Record<[number][769], ([string][768] | null)>** Each one's name, by account
 
 ##
 
-Type: ([number][765] | null)
+Type: ([number][769] | null)
 
 ## byMe
 
@@ -4698,7 +4722,7 @@ The people of a project, where it is shared.
 
 ### Parameters
 
-- `storyId` **[string][764]**&#x20;
+- `storyId` **[string][768]**&#x20;
 
 Returns **([People][97] | null)**&#x20;
 
@@ -4730,7 +4754,7 @@ one's, in a project shared.
 - `post` &#x20;
 - `people` **[People][97]**&#x20;
 
-Returns **[string][764]**&#x20;
+Returns **[string][768]**&#x20;
 
 ## cloud/setup
 
@@ -4753,17 +4777,17 @@ Design: `.llm/sync_design.md`, "The account's own collection".
 
 ## SETUP
 
-Type: [string][764]
+Type: [string][768]
 
 ## SETUP
 
-Type: [string][764]
+Type: [string][768]
 
 ## SETUP
 
 What the account's collection is kept under, in place of a story's id.
 
-Type: [string][764]
+Type: [string][768]
 
 ## SETUP_TABLES
 
@@ -4773,6 +4797,11 @@ The app tables the setup is made of, the card library's two among them.
 
 Of the spelling settings, the device's own: a phone keeps its keyboard's checker.
 
+## DEVICE_SETTINGS
+
+Settings that are the device's own, and neither sent nor taken: whether
+code wraps is a matter of how wide its screen is.
+
 ## idOf
 
 What a row of the setup is known by in its table: a skill's wording by its
@@ -4780,10 +4809,10 @@ skill's name, the rest by their ids.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
-Returns **([string][764] | [undefined][774])**&#x20;
+Returns **([string][768] | [undefined][778])**&#x20;
 
 ## asSent
 
@@ -4793,7 +4822,7 @@ and a card's picture, whose bytes go as a file's do.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
 Returns **any**&#x20;
@@ -4802,7 +4831,7 @@ Returns **any**&#x20;
 
 How long after it was made a row can say it was changed, and have been changed by nobody.
 
-Type: [number][765]
+Type: [number][769]
 
 ## asMade
 
@@ -4814,10 +4843,10 @@ empty defaults the account's.
 
 ### Parameters
 
-- `table` **[string][764]**&#x20;
+- `table` **[string][768]**&#x20;
 - `row` **any**&#x20;
 
-Returns **[boolean][769]**&#x20;
+Returns **[boolean][773]**&#x20;
 
 ## settingsRows
 
@@ -4828,11 +4857,11 @@ each, the device's own left out.
 
 - `settings` **BackedUpSettings**&#x20;
 
-Returns **[Array][771]\<any>**&#x20;
+Returns **[Array][775]\<any>**&#x20;
 
 ## row
 
-Type: Record<[string][764], unknown>
+Type: Record<[string][768], unknown>
 
 ## row
 
@@ -4840,11 +4869,12 @@ Type: SettingsGroup
 
 ## settingsOf
 
-Settings rows back as the settings they hold, for the app to take.
+Settings rows back as the settings they hold, for the app to take: none
+of the device's own, should a row carry one.
 
 ### Parameters
 
-- `rows` **[Array][771]\<any>**&#x20;
+- `rows` **[Array][775]\<any>**&#x20;
 
 Returns **Partial\<BackedUpSettings>**&#x20;
 
@@ -4896,46 +4926,46 @@ to be: none when the tree is whole.
 
 ### Parameters
 
-- `documents` **[Array][771]<[Document][776]>** The project's, in the trash and out of it
-- `storyId` **[string][764]**&#x20;
-- `now` **[number][765]** When the fixes are made
+- `documents` **[Array][775]<[Document][780]>** The project's, in the trash and out of it
+- `storyId` **[string][768]**&#x20;
+- `now` **[number][769]** When the fixes are made
 
-Returns **[Array][771]<[Document][776]>**&#x20;
-
-## byId
-
-Type: [Map][772]<[string][764], [Document][776]>
+Returns **[Array][775]<[Document][780]>**&#x20;
 
 ## byId
 
-Type: [Map][772]<[string][764], [Document][776]>
+Type: [Map][776]<[string][768], [Document][780]>
+
+## byId
+
+Type: [Map][776]<[string][768], [Document][780]>
 
 ## fixed
 
-Type: [Map][772]<[string][764], [Document][776]>
+Type: [Map][776]<[string][768], [Document][780]>
 
 ## current
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 
 ## change
 
 ### Parameters
 
-- `id` **[string][764]**&#x20;
+- `id` **[string][768]**&#x20;
 - `fields` &#x20;
 
 ##
 
-Type: Partial<[Document][776]>
+Type: Partial<[Document][780]>
 
 ## childrenOf
 
 ### Parameters
 
-- `parentId` **[string][764]**&#x20;
+- `parentId` **[string][768]**&#x20;
 
 ## toRoot
 
@@ -4955,15 +4985,15 @@ A document's folder is one of the project's, or the project itself, as a root's 
 
 ##
 
-Type: [Document][776]
+Type: [Document][780]
 
 ## settled
 
-Type: [Set][775]<[string][764]>
+Type: [Set][779]<[string][768]>
 
 ## path
 
-Type: [Array][771]<[string][764]>
+Type: [Array][775]<[string][768]>
 
 ## hiddenDocuments
 
@@ -4975,14 +5005,14 @@ isn't a folder and so can't go only on the way.
 
 ### Parameters
 
-- `documents` **[Array][771]<[Document][776]>** The project's, in the trash and out of it
-- `storyId` **[string][764]**&#x20;
+- `documents` **[Array][775]<[Document][780]>** The project's, in the trash and out of it
+- `storyId` **[string][768]**&#x20;
 
-Returns **[Set][775]<[string][764]>** By id
+Returns **[Set][779]<[string][768]>** By id
 
 ## way
 
-Type: [Set][775]<[string][764]>
+Type: [Set][779]<[string][768]>
 
 ## groupBy
 
@@ -4991,14 +5021,14 @@ than some of the Safaris the app runs in.
 
 ### Parameters
 
-- `items` **[Array][771]\<T>**&#x20;
+- `items` **[Array][775]\<T>**&#x20;
 - `keyOf` &#x20;
 
-Returns **[Map][772]<[string][764], [Array][771]\<T>>**&#x20;
+Returns **[Map][776]<[string][768], [Array][775]\<T>>**&#x20;
 
 ## groups
 
-Type: [Map][772]<[string][764], [Array][771]\<T>>
+Type: [Map][776]<[string][768], [Array][775]\<T>>
 
 [1]: #cloudaccount
 [2]: #account
@@ -5591,189 +5621,193 @@ Type: [Map][772]<[string][764], [Array][771]\<T>>
 [589]: #textformatof
 [590]: #parameters-163
 [591]: #held_format
-[592]: #formatof
-[593]: #parameters-164
-[594]: #settings
-[595]: #settings-1
-[596]: #setup_synced
-[597]: #own
-[598]: #own-1
-[599]: #story_id
-[600]: #root
-[601]: #isstoryid
-[602]: #parameters-165
-[603]: #from
-[604]: #properties-25
-[605]: #withothers
-[606]: #parameters-166
-[607]: #refusal
-[608]: #parameters-167
-[609]: #isrow
-[610]: #parameters-168
-[611]: #belongs
-[612]: #parameters-169
-[613]: #cloud
-[614]: #cloudinvite
-[615]: #opened
-[616]: #takeinvitefromaddress
-[617]: #parameters-170
-[618]: #takeinvite
-[619]: #cloudinvited
-[620]: #cloudlocal
-[621]: #putof
-[622]: #parameters-171
-[623]: #putof-1
-[624]: #parameters-172
-[625]: #putof-2
-[626]: #parameters-173
-[627]: #putof-3
-[628]: #parameters-174
-[629]: #putof-4
-[630]: #parameters-175
-[631]: #removalof
-[632]: #parameters-176
-[633]: #applocal
-[634]: #parameters-177
-[635]: #intoeditor
-[636]: #parameters-178
-[637]: #keepclash
-[638]: #parameters-179
-[639]: #writesetup
-[640]: #parameters-180
-[641]: #bytable
-[642]: #settings-2
-[643]: #settings-3
-[644]: #write
-[645]: #parameters-181
-[646]: #straight
-[647]: #tostorage
+[592]: #resolved_format
+[593]: #keepsresolved
+[594]: #parameters-164
+[595]: #formatof
+[596]: #parameters-165
+[597]: #settings
+[598]: #settings-1
+[599]: #setup_synced
+[600]: #own
+[601]: #own-1
+[602]: #story_id
+[603]: #root
+[604]: #isstoryid
+[605]: #parameters-166
+[606]: #from
+[607]: #properties-25
+[608]: #withothers
+[609]: #parameters-167
+[610]: #refusal
+[611]: #parameters-168
+[612]: #isrow
+[613]: #parameters-169
+[614]: #belongs
+[615]: #parameters-170
+[616]: #cloud
+[617]: #cloudinvite
+[618]: #opened
+[619]: #takeinvitefromaddress
+[620]: #parameters-171
+[621]: #takeinvite
+[622]: #cloudinvited
+[623]: #cloudlocal
+[624]: #putof
+[625]: #parameters-172
+[626]: #putof-1
+[627]: #parameters-173
+[628]: #putof-2
+[629]: #parameters-174
+[630]: #putof-3
+[631]: #parameters-175
+[632]: #putof-4
+[633]: #parameters-176
+[634]: #removalof
+[635]: #parameters-177
+[636]: #applocal
+[637]: #parameters-178
+[638]: #intoeditor
+[639]: #parameters-179
+[640]: #keepclash
+[641]: #parameters-180
+[642]: #writesetup
+[643]: #parameters-181
+[644]: #bytable
+[645]: #settings-2
+[646]: #settings-3
+[647]: #write
 [648]: #parameters-182
-[649]: #versions
-[650]: #setup
-[651]: #-7
-[652]: #off
-[653]: #cloudmerge
-[654]: #lost-2
-[655]: #properties-26
-[656]: #merged-1
-[657]: #properties-27
-[658]: #max_edits
-[659]: #small_clash
-[660]: #by_id
-[661]: #words
-[662]: #same
-[663]: #parameters-183
-[664]: #own-2
-[665]: #parameters-184
-[666]: #comparable
-[667]: #parameters-185
-[668]: #mergerow
-[669]: #parameters-186
-[670]: #fields
-[671]: #withoutbase
+[649]: #straight
+[650]: #tostorage
+[651]: #parameters-183
+[652]: #versions
+[653]: #setup
+[654]: #-7
+[655]: #off
+[656]: #cloudmerge
+[657]: #lost-2
+[658]: #properties-26
+[659]: #merged-1
+[660]: #properties-27
+[661]: #max_edits
+[662]: #small_clash
+[663]: #by_id
+[664]: #words
+[665]: #same
+[666]: #parameters-184
+[667]: #own-2
+[668]: #parameters-185
+[669]: #comparable
+[670]: #parameters-186
+[671]: #mergerow
 [672]: #parameters-187
-[673]: #mergevalue
-[674]: #parameters-188
-[675]: #mergebyid
-[676]: #parameters-189
-[677]: #out
-[678]: #out-1
-[679]: #settletext
-[680]: #parameters-190
-[681]: #mergetext
-[682]: #parameters-191
-[683]: #mergewords
-[684]: #parameters-192
-[685]: #lines
-[686]: #parameters-193
-[687]: #samelines
-[688]: #parameters-194
-[689]: #cloudnames
-[690]: #nameproblem
+[673]: #fields
+[674]: #withoutbase
+[675]: #parameters-188
+[676]: #mergevalue
+[677]: #parameters-189
+[678]: #mergebyid
+[679]: #parameters-190
+[680]: #out
+[681]: #out-1
+[682]: #settletext
+[683]: #parameters-191
+[684]: #mergetext
+[685]: #parameters-192
+[686]: #mergewords
+[687]: #parameters-193
+[688]: #lines
+[689]: #parameters-194
+[690]: #samelines
 [691]: #parameters-195
-[692]: #cloudondemand
-[693]: #filesource
-[694]: #source
-[695]: #source-1
-[696]: #providefiles
-[697]: #parameters-196
-[698]: #fileelsewhere
-[699]: #parameters-197
-[700]: #fetchelsewhere
-[701]: #parameters-198
-[702]: #cloudpeople
-[703]: #people-2
-[704]: #properties-28
-[705]: #-8
-[706]: #byme
-[707]: #parameters-199
-[708]: #peopleof
-[709]: #parameters-200
-[710]: #usepeople
-[711]: #parameters-201
-[712]: #ismine
-[713]: #parameters-202
-[714]: #nameof
-[715]: #parameters-203
-[716]: #cloudsetup
-[717]: #setup-1
-[718]: #setup-2
-[719]: #setup-3
-[720]: #setup_tables
-[721]: #device_spelling
-[722]: #idof
-[723]: #parameters-204
-[724]: #assent
-[725]: #parameters-205
-[726]: #same_moment_ms
-[727]: #asmade
-[728]: #parameters-206
-[729]: #settingsrows
-[730]: #parameters-207
-[731]: #row
-[732]: #row-1
-[733]: #settingsof
+[692]: #cloudnames
+[693]: #nameproblem
+[694]: #parameters-196
+[695]: #cloudondemand
+[696]: #filesource
+[697]: #source
+[698]: #source-1
+[699]: #providefiles
+[700]: #parameters-197
+[701]: #fileelsewhere
+[702]: #parameters-198
+[703]: #fetchelsewhere
+[704]: #parameters-199
+[705]: #cloudpeople
+[706]: #people-2
+[707]: #properties-28
+[708]: #-8
+[709]: #byme
+[710]: #parameters-200
+[711]: #peopleof
+[712]: #parameters-201
+[713]: #usepeople
+[714]: #parameters-202
+[715]: #ismine
+[716]: #parameters-203
+[717]: #nameof
+[718]: #parameters-204
+[719]: #cloudsetup
+[720]: #setup-1
+[721]: #setup-2
+[722]: #setup-3
+[723]: #setup_tables
+[724]: #device_spelling
+[725]: #device_settings
+[726]: #idof
+[727]: #parameters-205
+[728]: #assent
+[729]: #parameters-206
+[730]: #same_moment_ms
+[731]: #asmade
+[732]: #parameters-207
+[733]: #settingsrows
 [734]: #parameters-208
-[735]: #-9
-[736]: #cloudtree
-[737]: #treefixes
+[735]: #row
+[736]: #row-1
+[737]: #settingsof
 [738]: #parameters-209
-[739]: #treefixes-1
-[740]: #parameters-210
-[741]: #byid
-[742]: #byid-1
-[743]: #fixed
-[744]: #current
-[745]: #parameters-211
-[746]: #change
-[747]: #parameters-212
-[748]: #-10
-[749]: #childrenof
-[750]: #parameters-213
-[751]: #toroot
-[752]: #parameters-214
-[753]: #placed
-[754]: #parameters-215
-[755]: #-11
-[756]: #settled
-[757]: #path
-[758]: #hiddendocuments
-[759]: #parameters-216
-[760]: #way
-[761]: #groupby
-[762]: #parameters-217
-[763]: #groups
-[764]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[765]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[766]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[767]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[768]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[769]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[770]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
-[771]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[772]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[773]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
-[774]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[775]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
-[776]: https://developer.mozilla.org/docs/Web/API/Document
-[777]: https://developer.mozilla.org/docs/Web/API/Blob
+[739]: #-9
+[740]: #cloudtree
+[741]: #treefixes
+[742]: #parameters-210
+[743]: #treefixes-1
+[744]: #parameters-211
+[745]: #byid
+[746]: #byid-1
+[747]: #fixed
+[748]: #current
+[749]: #parameters-212
+[750]: #change
+[751]: #parameters-213
+[752]: #-10
+[753]: #childrenof
+[754]: #parameters-214
+[755]: #toroot
+[756]: #parameters-215
+[757]: #placed
+[758]: #parameters-216
+[759]: #-11
+[760]: #settled
+[761]: #path
+[762]: #hiddendocuments
+[763]: #parameters-217
+[764]: #way
+[765]: #groupby
+[766]: #parameters-218
+[767]: #groups
+[768]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[769]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[770]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[771]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[772]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[773]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[774]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
+[775]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[776]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[777]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[778]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[779]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[780]: https://developer.mozilla.org/docs/Web/API/Document
+[781]: https://developer.mozilla.org/docs/Web/API/Blob

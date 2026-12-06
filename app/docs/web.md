@@ -231,7 +231,7 @@ Type: [string][191]
 ## SEARCH
 
 The web tools, by the names the model calls them. Written out so that
-nothing here depends on the tools themselves (ai/tools/web.js).
+nothing here depends on the tools themselves (ai/tools/web/).
 
 Type: [string][191]
 
@@ -1103,7 +1103,7 @@ straight from its site for it, Brave having no reader.
 
 The setup is kept in `stores/webSearchStore.js` and set up in Settings ›
 Connections (`useWebSearch`). The tools, `web_search`, `read_web_page` and
-`save_web_page`, are in `ai/tools/web.js`, in a group of their own that is
+`save_web_page`, are in `ai/tools/web/`, in a group of their own that is
 opted into, as a server's tools are: a chat searches when its profile is one
 the setup lists, or when the chat itself says so.
 
