@@ -4,9 +4,9 @@ import { loadMath } from '../../src/utils/math'
 import { drawDiagram } from '../../src/utils/diagrams'
 import { codeButtons } from '../../src/utils/codeBlocks'
 
-/** A code block as it is rendered: its bar, naming its language if it has one, then its text. */
-const block = (code, language = '', named = language) =>
-  `<pre><div class="code-bar"${named ? ` data-language="${named}"` : ''}>${codeButtons()}</div>` +
+/** A code block as it is rendered: its bar, naming its language, or Text, then its text. */
+const block = (code, language = '', named = language || 'Text') =>
+  `<pre><div class="code-bar" data-language="${named}">${codeButtons()}</div>` +
   `<code${language ? ` class="language-${language}"` : ''}>${code}\n</code></pre>\n`
 
 // Mermaid needs a browser's layout to draw: here it draws a box for anything
@@ -74,7 +74,7 @@ describe('renderMarkdown', () => {
       expect(pre.textContent).toBe('const a = 1\n')
     })
 
-    it('names a block’s language on its bar, by its name where it is one known here', () => {
+    it('names a block’s language on its bar, by its name where it is one known here, or Text', () => {
       const bar = markdown => {
         const template = document.createElement('template')
         template.innerHTML = renderMarkdown(markdown)
@@ -84,7 +84,7 @@ describe('renderMarkdown', () => {
       expect(bar('```js\na\n```').getAttribute('data-language')).toBe('JavaScript')
       expect(bar('```py title="a.py"\na\n```').getAttribute('data-language')).toBe('Python')
       expect(bar('```brainfuck\n+\n```').getAttribute('data-language')).toBe('brainfuck')
-      expect(bar('```\na\n```').hasAttribute('data-language')).toBe(false)
+      expect(bar('```\na\n```').getAttribute('data-language')).toBe('Text')
     })
 
     it('writes a language out as text, whatever it spells', () => {

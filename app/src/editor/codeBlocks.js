@@ -34,6 +34,7 @@ import { InputRule } from 'prosemirror-inputrules'
 import {
   LANGUAGES,
   codeButtons,
+  languageLabel,
   languageNamed,
   languageOf,
   withLanguage,
@@ -128,7 +129,7 @@ export class CodeBlockView {
       // A language the menu doesn't offer is listed as it was written.
       const own = value && !languageNamed(value) ? [choice(value, value)] : []
       this.language.replaceChildren(
-        choice('Text', ''),
+        choice(languageLabel(''), ''),
         ...own,
         ...LANGUAGES.map(({ tag, label }) => choice(label, tag))
       )

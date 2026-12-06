@@ -54,9 +54,10 @@ describe('a code block’s language', () => {
     expect(languageNamed('')).toBeNull()
   })
 
-  it('is called by its name, or by what was written where that is no language known here', () => {
+  it('is called by its name, by what was written where that is no language known here, or Text', () => {
     expect(languageLabel('ts')).toBe('TypeScript')
     expect(languageLabel('brainfuck')).toBe('brainfuck')
+    expect(languageLabel('')).toBe('Text')
   })
 
   it('is written under one name each, and none twice', () => {

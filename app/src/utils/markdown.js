@@ -192,9 +192,8 @@ const reader = new Marked({
         const drawn = diagramOf(token.text)
         if (drawn?.drawing) return `<p>${diagramHtml(drawn.drawing)}</p>\n`
       }
-      const language = languageOf(token.lang)
-      const named = language ? ` data-language="${escapeHtml(languageLabel(language))}"` : ''
-      const bar = `<div class="code-bar"${named}>${codeButtons()}</div>`
+      const named = escapeHtml(languageLabel(languageOf(token.lang)))
+      const bar = `<div class="code-bar" data-language="${named}">${codeButtons()}</div>`
       return OPEN + bar + plain.code(token).slice(OPEN.length)
     },
 

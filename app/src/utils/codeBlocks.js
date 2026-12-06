@@ -89,14 +89,17 @@ export const languageOf = params => (params ?? '').trim().split(/\s+/)[0]
  */
 export const languageNamed = name => BY_NAME.get(name.toLowerCase()) ?? null
 
+/** What a block in no language is called. */
+const NO_LANGUAGE = 'Text'
+
 /**
- * What a block's language is called: its name, or what was written where
- * that is no language known here.
+ * What a block's language is called: its name, what was written where that
+ * is no language known here, or Text where nothing was.
  *
- * @param {string} name
+ * @param {string} name - Empty for no language
  * @returns {string}
  */
-export const languageLabel = name => languageNamed(name)?.label ?? name
+export const languageLabel = name => (name ? (languageNamed(name)?.label ?? name) : NO_LANGUAGE)
 
 /**
  * What follows a block's fence, in another language: the rest of it is kept,
