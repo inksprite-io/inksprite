@@ -431,3 +431,74 @@ describe('a diagram in a message', () => {
     )
   })
 })
+
+describe('a callout', () => {
+  /** @param {string} markdown */
+  const box = markdown => {
+    const host = document.createElement('div')
+    host.innerHTML = renderMarkdown(markdown)
+    return host.querySelector('.callout')
+  }
+
+  it('draws a roll in a box: its kind, its icon, its title and what is in it', () => {
+    const callout = box("> [!roll] The goblin's attack: d20+4\n> 13")
+
+    expect(callout?.getAttribute('data-callout')).toBe('roll')
+    expect(callout?.hasAttribute('data-answer')).toBe(true)
+    expect(callout?.querySelector('.callout-icon')?.getAttribute('data-icon')).toBe('d20')
+    expect(callout?.querySelector('.callout-title')?.textContent).toBe("The goblin's attack: d20+4")
+    expect(callout?.querySelector('.callout-body')?.textContent.trim()).toBe('13')
+  })
+
+  it('reads the title and what is in it as Markdown, and escapes what is HTML', () => {
+    const callout = box(
+      '> [!oracle] Is *the door* <b>locked</b>?\n> **Exceptional yes**\n>\n> - a\n> - b'
+    )
+
+    expect(callout?.querySelector('.callout-title em')?.textContent).toBe('the door')
+    expect(callout?.querySelector('.callout-title b')).toBeNull()
+    expect(callout?.querySelector('.callout-title')?.textContent).toContain('<b>locked</b>')
+    expect(callout?.querySelector('.callout-body strong')?.textContent).toBe('Exceptional yes')
+    expect(callout?.querySelectorAll('.callout-body li')).toHaveLength(2)
+  })
+
+  it('names one with no title by its kind, as GitHub does an alert', () => {
+    const callout = box('> [!NOTE]\n> Something to know.')
+
+    expect(callout?.getAttribute('data-callout')).toBe('note')
+    expect(callout?.hasAttribute('data-answer')).toBe(false)
+    expect(callout?.querySelector('.callout-icon')?.classList).toContain('pi-info-circle')
+    expect(callout?.querySelector('.callout-title')?.textContent).toBe('Note')
+    expect(callout?.querySelector('.callout-body')?.textContent.trim()).toBe('Something to know.')
+  })
+
+  it('draws a kind it doesn’t know as a plain box under its name', () => {
+    const callout = box('> [!quest-log]-\n> Find the barrow.')
+
+    expect(callout?.getAttribute('data-callout')).toBe('quest-log')
+    expect(callout?.querySelector('.callout-icon')).toBeNull()
+    expect(callout?.querySelector('.callout-title')?.textContent).toBe('Quest log')
+  })
+
+  it('takes a line the quote runs on to without its marker, as any quote does', () => {
+    expect(box('> [!roll] d20+4\n13')?.querySelector('.callout-body')?.textContent.trim()).toBe(
+      '13'
+    )
+  })
+
+  it('has no body where nothing follows the title', () => {
+    expect(box('> [!tarot] The Tower')?.querySelector('.callout-body')).toBeNull()
+  })
+
+  it('leaves any other quote a quote', () => {
+    for (const quote of [
+      '> Just a quote.',
+      '> \\[!roll\\] escaped',
+      '> [!roll](https://example.com) a link',
+      '> Not [!roll] at the start',
+    ]) {
+      expect(renderMarkdown(quote)).toContain('<blockquote>')
+      expect(box(quote)).toBeNull()
+    }
+  })
+})

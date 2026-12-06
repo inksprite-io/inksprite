@@ -706,6 +706,9 @@ describe('round trip', () => {
     paragraphs: 'One.\n\nTwo.',
     'hard breaks': 'Once\nupon a time',
     blockquote: '> quoted\n> and broken',
+    callout: "> [!roll] The goblin's attack: d20+4\n> 13",
+    'callout with no title': '> [!NOTE]\n> Something to know.',
+    'callout that folds': '> [!tip]- Hidden\n> Under it.',
     'bullet list': '- one\n- two',
     'ordered list': '1. one\n2. two',
     'code block': '```\nraw *text*\n```',
@@ -770,5 +773,17 @@ describe('round trip', () => {
 
   it('keeps a mark on code', () => {
     expect(settle('**`code in bold`**')).toBe('**`code in bold`**')
+  })
+})
+
+describe('a callout’s marker', () => {
+  it('is kept as written at the start of a block, and escaped anywhere else', () => {
+    expect(settle('> [!roll] d20+4\n> 13')).toBe('> [!roll] d20+4\n> 13')
+    expect(settle('Not \\[!roll\\] here')).toBe('Not \\[!roll\\] here')
+    expect(settle('> Once\n> [!roll] d20')).toBe('> Once\n> \\[!roll\\] d20')
+  })
+
+  it('stays escaped where it would be read back as a link', () => {
+    expect(settle('\\[!roll\\](x) and on')).toBe('\\[!roll\\](x) and on')
   })
 })

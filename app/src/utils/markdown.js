@@ -38,10 +38,16 @@
  * its own, `$…$` or `\(…\)` for one in a sentence, found as a document finds
  * them (`utils/tex.js`) and typeset by `utils/math.js`. Where a formula has
  * nothing to show, it stays as it was written.
+ *
+ * A quote whose first line starts with a kind, `> [!roll] d20+4`, is a
+ * callout (`utils/callouts.js`): a box with the kind's icon, the rest of the
+ * line as its title, and the rest of the quote in it, read as any quote's
+ * words are.
  */
 
 import { Marked, Renderer } from 'marked'
 import he from 'he'
+import { calloutMarker, calloutTitle } from './callouts.js'
 import { codeButtons, languageLabel, languageOf } from './codeBlocks.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { typesetMath } from './math.js'
@@ -145,6 +151,48 @@ export function fenceShut(raw) {
   return last.length >= fence.length && [...last].every(char => char === fence[0])
 }
 
+/**
+ * A quote as a callout, if its first line starts with a kind: the kind, the
+ * title's words, what follows the title on the quote's first paragraph, and
+ * the quote's other blocks. Made of the tokens the quote was read into, so
+ * nothing in it is read again. Null for any other quote.
+ *
+ * @param {import('marked').Tokens.Blockquote} quote
+ */
+function calloutOf(quote) {
+  const [first, ...blocks] = quote.tokens
+  if (first?.type !== 'paragraph') return null
+  const [lead, ...inline] = /** @type {import('marked').Tokens.Paragraph} */ (first).tokens
+  if (lead?.type !== 'text' || 'tokens' in lead) return null
+  const marker = calloutMarker(/** @type {import('marked').Tokens.Text} */ (lead).text)
+  if (!marker) return null
+
+  // The title is the rest of the first line, and the first line ends at the
+  // first break: a lone newline is one.
+  const broken = inline.findIndex(token => token.type === 'br')
+  const ends = broken === -1 ? inline.length : broken
+  const title = [
+    ...(marker.rest ? [{ ...lead, raw: marker.rest, text: marker.rest }] : []),
+    ...inline.slice(0, ends),
+  ]
+  return { ...marker, title, after: inline.slice(ends + 1), blocks }
+}
+
+/**
+ * A callout's icon: one of PrimeIcons, or one of the app's own that the
+ * stylesheet draws by its name. Nothing for a kind the app doesn't know.
+ *
+ * @param {import('./callouts.js').CalloutKind|null} known
+ * @returns {string}
+ */
+function calloutIcon(known) {
+  if (!known) return ''
+  if (known.icon.startsWith('pi-')) {
+    return `<i class="pi ${known.icon} callout-icon" aria-hidden="true"></i>`
+  }
+  return `<span class="callout-icon" data-icon="${known.icon}" aria-hidden="true"></span>`
+}
+
 /** marked's own renderer, for what is written out as marked writes it. */
 const plain = new Renderer()
 
@@ -195,6 +243,23 @@ const reader = new Marked({
       const named = escapeHtml(languageLabel(languageOf(token.lang)))
       const bar = `<div class="code-bar" data-language="${named}">${codeButtons()}</div>`
       return OPEN + bar + plain.code(token).slice(OPEN.length)
+    },
+
+    // A callout, or marked's own quote for any other. Its kind is letters,
+    // digits, `_` and `-` by its pattern, and escaped all the same.
+    blockquote(token) {
+      const callout = calloutOf(token)
+      if (!callout) return false
+      const title = this.parser.parseInline(callout.title).trim()
+      const words = this.parser.parseInline(callout.after).trim()
+      const body = (words ? `<p>${words}</p>\n` : '') + this.parser.parse(callout.blocks)
+      return (
+        `<div class="callout" data-callout="${escapeHtml(callout.kind)}"` +
+        `${callout.known?.answer ? ' data-answer' : ''}>` +
+        `<p class="callout-title">${calloutIcon(callout.known)}` +
+        `<span>${title || escapeHtml(calloutTitle(callout.kind))}</span></p>` +
+        `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</div>\n`
+      )
     },
 
     link(token) {

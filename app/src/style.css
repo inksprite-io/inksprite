@@ -228,6 +228,159 @@
   color: var(--code-text);
 }
 
+/* A callout (see utils/callouts): a box tinted for its kind, its icon and
+   title on its first line and what is in it under them. The writer's own
+   commands are drawn in it too (ChatSegment), so a roll looks the same
+   whoever made it. An answer is set as the writer's is: the title quiet, and
+   what came back in bold. Any other kind has its title in its colour, as
+   GitHub has an alert's. */
+.callout {
+  --callout-tint: var(--p-surface-500);
+  --callout-strong: var(--p-surface-600);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--callout-tint) 10%, transparent);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.prose .callout {
+  margin-block: 1em;
+}
+
+.callout:is([data-answer], [data-callout='command']) {
+  --callout-tint: var(--p-rose-500);
+  --callout-strong: var(--p-rose-600);
+}
+
+.callout[data-callout='note'] {
+  --callout-tint: var(--p-sky-500);
+  --callout-strong: var(--p-sky-600);
+}
+
+.callout[data-callout='tip'] {
+  --callout-tint: var(--p-emerald-500);
+  --callout-strong: var(--p-emerald-600);
+}
+
+.callout[data-callout='important'] {
+  --callout-tint: var(--p-violet-500);
+  --callout-strong: var(--p-violet-600);
+}
+
+.callout[data-callout='warning'] {
+  --callout-tint: var(--p-amber-500);
+  --callout-strong: var(--p-amber-600);
+}
+
+.callout[data-callout='caution'] {
+  --callout-tint: var(--p-red-500);
+  --callout-strong: var(--p-red-600);
+}
+
+.dark .callout {
+  --callout-strong: var(--p-surface-300);
+  border-color: color-mix(in srgb, var(--p-surface-700) 50%, transparent);
+}
+
+.dark .callout:is([data-answer], [data-callout='command']) {
+  --callout-strong: var(--p-rose-300);
+}
+
+.dark .callout[data-callout='note'] {
+  --callout-strong: var(--p-sky-300);
+}
+
+.dark .callout[data-callout='tip'] {
+  --callout-strong: var(--p-emerald-300);
+}
+
+.dark .callout[data-callout='important'] {
+  --callout-strong: var(--p-violet-300);
+}
+
+.dark .callout[data-callout='warning'] {
+  --callout-strong: var(--p-amber-300);
+}
+
+.dark .callout[data-callout='caution'] {
+  --callout-strong: var(--p-red-300);
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--p-surface-600);
+}
+
+.dark .callout-title {
+  color: var(--p-surface-300);
+}
+
+.callout:not([data-answer]) > .callout-title {
+  font-weight: 500;
+  color: var(--callout-strong);
+}
+
+.callout-icon {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--callout-strong);
+}
+
+/* The app's own icons, from public/static/icons, in the colour of the text. */
+.callout-icon[data-icon] {
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  mask: no-repeat center / contain;
+}
+
+/* The die is drawn in the middle of its square, a little over half of it. */
+.callout-icon[data-icon='d20'] {
+  mask-image: url('/static/icons/noun_D20_6524196.svg');
+  mask-size: 165%;
+}
+
+.callout-icon[data-icon='crystal-ball'] {
+  mask-image: url('/static/icons/noun_CrystalBall_8502246.svg');
+}
+
+.callout-icon[data-icon='tarot'] {
+  mask-image: url('/static/icons/noun_tarot_4050981.svg');
+}
+
+.callout-icon[data-icon='names'] {
+  mask-image: url('/static/icons/noun_name_2856497.svg');
+}
+
+.callout-body > :first-child {
+  margin-top: 0;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-body p {
+  margin-block: 0.5em;
+}
+
+.callout[data-answer] > .callout-body {
+  font-weight: 600;
+  color: var(--p-surface-800);
+}
+
+.dark .callout[data-answer] > .callout-body {
+  color: var(--p-surface-100);
+}
+
 /* The text the link or comment field is on, while the focus is in the field
    and the selection does not show (see Editor.vue). */
 .ProseMirror .field-target {

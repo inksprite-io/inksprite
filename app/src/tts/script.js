@@ -22,6 +22,7 @@
  */
 
 import { parseMarkdown } from '@/editor/markdown.js'
+import { CALLOUT_MARKER } from '@/utils/callouts.js'
 
 /** @typedef {import('@/types/models.js').SpeakerAssignment} SpeakerAssignment */
 
@@ -62,13 +63,27 @@ function spoken(node) {
 }
 
 /**
+ * Where a quote's first line is to be read from: after its marker, where it
+ * is a callout's (`> [!roll] d20+4`), which is not something said.
+ *
+ * @param {string} line - The quote's first paragraph, as it is spoken
+ * @returns {number}
+ */
+function afterMarker(line) {
+  const lead = line.length - line.trimStart().length
+  const found = CALLOUT_MARKER.exec(line.slice(lead))
+  return found ? lead + found[0].length : 0
+}
+
+/**
  * A document's blocks, in reading order, as they are to be spoken.
  *
  * Every node that holds text is one — a paragraph proper, a heading, a list
  * item, a quoted line — with the markdown taken off. Code is not read aloud,
  * nor a table, which is a grid to look along rather than something said; and
- * a rule has nothing to say. Nothing empty is kept. It is read as it stands:
- * what a suggestion would take out is read, and what it would put in is not.
+ * a rule has nothing to say, nor a callout's marker. Nothing empty is kept.
+ * It is read as it stands: what a suggestion would take out is read, and what
+ * it would put in is not.
  *
  * @param {import('prosemirror-model').Node} doc
  * @returns {Block[]}
@@ -77,17 +92,19 @@ export function blocksOfDoc(doc) {
   /** @type {Block[]} */
   const blocks = []
 
-  doc.descendants((node, pos) => {
+  doc.descendants((node, pos, parent, index) => {
     if (node.type.name === 'table' || putIn(node)) return false
     if (!node.isTextblock) return true
     if (node.type.name === 'code_block') return false
 
     const whole = spoken(node)
-    const text = whole.trim()
+    const start = parent?.type.name === 'blockquote' && index === 0 ? afterMarker(whole) : 0
+    const said = whole.slice(start)
+    const text = said.trim()
     if (text) {
       // The node's content starts one position in, and its words after
       // whatever space leads them.
-      const from = pos + 1 + whole.indexOf(text)
+      const from = pos + 1 + start + said.indexOf(text)
       blocks.push({ text, from, to: from + text.length })
     }
     return false

@@ -34,8 +34,6 @@ describe('ChatSegment', () => {
     expect(interpreted.classes()).toContain('pi-sparkles')
 
     for (const record of [
-      { name: 'roll', input: '3d6', label: '3d6', result: '11' },
-      { name: 'oracle', input: 'Is it locked?', label: 'Is it locked?', result: 'yes' },
       { name: 'director', input: 'Wrap this scene up', result: 'Wrap this scene up' },
     ]) {
       const shown = icon(ran(record))

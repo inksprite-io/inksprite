@@ -660,6 +660,19 @@ function escapeMore(text, startOfLine, endsHeading) {
 }
 
 /**
+ * A callout's marker as it was written, at the start of a block: `[!roll]`,
+ * which the reference escapes as it does any bracket. Followed by a space or
+ * the line's end, it can't be read back as a link, and escaped it is no
+ * callout to anything else that reads the document (`utils/callouts.js`).
+ *
+ * @param {string} text - The block's first text, escaped
+ * @returns {string}
+ */
+function withCalloutMarker(text) {
+  return text.replace(/^\\\[!([A-Za-z][\w-]*)\\\]([+-]?)(?=[ \t]|$)/, '[!$1]$2')
+}
+
+/**
  * Whether nothing but breaks follows a block's child, which ends its line:
  * the serializer drops trailing breaks.
  *
@@ -809,7 +822,8 @@ export const serializer = new LinearSerializer(
       const afterBreak = index > 0 && parent.child(index - 1).type.name === 'hard_break'
       const startOfLine = Boolean(atBlockStart) || afterBreak
       const endsHeading = parent.type.name === 'heading' && endsLine(parent, index)
-      const text = escapeMore(state.esc(node.text || '', startOfLine), startOfLine, endsHeading)
+      const escaped = escapeMore(state.esc(node.text || '', startOfLine), startOfLine, endsHeading)
+      const text = atBlockStart && index === 0 ? withCalloutMarker(escaped) : escaped
       state.text(dollarsIn(state, text), false)
     },
 

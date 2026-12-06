@@ -6,6 +6,7 @@ import { copyFile } from 'node:fs/promises'
 import { fileURLToPath, URL } from 'node:url'
 import { onlyForDiagrams } from './src/platform/diagramChunks.js'
 import { PRICES_PATH, priceListResponse } from './src/ai/prices.js'
+import { CALLOUT_ICONS } from './src/utils/callouts.js'
 
 /**
  * The version Settings › About shows: a release build's from its tag
@@ -75,7 +76,12 @@ const serviceWorker = {
     const { generateSW } = await import('workbox-build')
     const { warnings } = await generateSW({
       globDirectory: dir,
-      globPatterns: ['index.html', 'assets/**/*.{js,mjs,css,woff2}'],
+      globPatterns: [
+        'index.html',
+        'assets/**/*.{js,mjs,css,woff2}',
+        // A callout's icons, which the stylesheet draws from public/.
+        ...Object.values(CALLOUT_ICONS).map(file => `static/icons/${file}`),
+      ],
       globIgnores: onlyForDiagrams(bundle),
       // The app's main chunk is near 3 MB, over Workbox's 2 MB default.
       maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,

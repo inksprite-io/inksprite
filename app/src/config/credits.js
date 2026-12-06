@@ -26,8 +26,9 @@
  * @property {string} title - Its title there
  * @property {string} creator - Its creator's name there
  * @property {string} file - The SVG as downloaded, under `public/static/icons/`
- * @property {string[]} usedAs - What inksprite makes of it: icon components, or
- *   adapted copies; empty when nothing uses it yet
+ * @property {string[]} usedAs - What inksprite makes of it: icon components,
+ *   adapted copies, or the SVG itself where the stylesheet draws it (a
+ *   callout's icon, `utils/callouts.js`); empty when nothing uses it yet
  */
 
 /** @typedef {{ name: string, url: string }} License */
@@ -167,6 +168,20 @@ export const ICON_CREDITS = Object.freeze([
     usedAs: [],
   },
   {
+    id: 8502246,
+    title: 'Crystal Ball',
+    creator: 'Jajang Nurrahman',
+    file: 'noun_CrystalBall_8502246.svg',
+    usedAs: ['noun_CrystalBall_8502246.svg'],
+  },
+  {
+    id: 6524196,
+    title: 'D20',
+    creator: 'Lucas Rathgeb',
+    file: 'noun_D20_6524196.svg',
+    usedAs: ['noun_D20_6524196.svg'],
+  },
+  {
     id: 5498091,
     title: 'dock bottom',
     creator: 'Gregor Cresnar',
@@ -228,6 +243,13 @@ export const ICON_CREDITS = Object.freeze([
     creator: 'Alice Noir',
     file: 'noun-magic-books-4420245.svg',
     usedAs: [],
+  },
+  {
+    id: 2856497,
+    title: 'name',
+    creator: 'Yoyon Pujiyono',
+    file: 'noun_name_2856497.svg',
+    usedAs: ['noun_name_2856497.svg'],
   },
   {
     id: 5498011,
@@ -347,6 +369,13 @@ export const ICON_CREDITS = Object.freeze([
     creator: 'Fahrul Saputra',
     file: 'noun-storyboard-7655500.svg',
     usedAs: ['StoryboardIcon'],
+  },
+  {
+    id: 4050981,
+    title: 'tarot',
+    creator: 'Rafiico Creative Studio',
+    file: 'noun_tarot_4050981.svg',
+    usedAs: ['noun_tarot_4050981.svg'],
   },
   {
     id: 8002193,

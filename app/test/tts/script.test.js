@@ -86,6 +86,21 @@ describe('blocksOf', () => {
     expect(textsOf('See [the map](http://example.com) for more')).toEqual(['See the map for more'])
   })
 
+  it("reads a callout's title and what is in it, but not its marker", () => {
+    const markdown =
+      "The goblin attacks.\n\n> [!roll] The goblin's attack: d20+4\n> 13\n\n> [!NOTE]\n> Mind the gap."
+    const doc = parseMarkdown(markdown)
+    const blocks = blocksOfDoc(doc)
+
+    expect(blocks.map(block => block.text)).toEqual([
+      'The goblin attacks.',
+      "The goblin's attack: d20+4\n13",
+      'Mind the gap.',
+    ])
+    expect(doc.textBetween(blocks[1].from, blocks[1].to, '\n', '\n')).toBe(blocks[1].text)
+    expect(textsOf('> Not [!roll] a marker')).toEqual(['Not [!roll] a marker'])
+  })
+
   it('keeps nothing empty', () => {
     expect(blocksOf('')).toEqual([])
     expect(blocksOf(null)).toEqual([])

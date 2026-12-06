@@ -63,11 +63,7 @@
 
     <!-- What a consultation was asked. It is named by its turn, which is the
          whole point of giving it one, so nothing here repeats the name. -->
-    <div
-      v-if="commandShown && !raw"
-      data-command-box
-      class="rounded-lg bg-rose-500/10 border border-surface-200 dark:border-surface-700/50 px-3 py-2 flex flex-col gap-1 mb-3"
-    >
+    <div v-if="commandShown && !raw" data-command-box class="callout mb-3" data-callout="command">
       <div v-if="detail" class="flex items-center gap-2 text-xs">
         <span class="text-surface-400">{{ detail }}</span>
       </div>

@@ -61,15 +61,27 @@
     </div>
 
     <!-- A tool the writer ran themselves. Its own shape, because it is not
-         something anybody said. -->
+         something anybody said: a callout's box (utils/callouts), the one a
+         model draws a roll in, so a roll looks the same whoever made it. -->
     <div
       v-else-if="command"
-      class="rounded-lg bg-rose-500/10 border border-surface-200 dark:border-surface-700/50 px-3 py-2 flex flex-col gap-1"
+      class="callout"
+      :data-callout="callout.kind || 'command'"
+      :data-answer="callout.known?.answer || undefined"
     >
       <div class="flex items-center gap-2 text-xs">
-        <!-- A sparkle where a model answered it, as it means everywhere else
-             in the app; a bolt for the rest, which answered at once. -->
+        <!-- The icon of what it is, where it is one of the kinds a callout
+             has: dice, the oracle, the cards, names. Otherwise a sparkle
+             where a model answered it, as it means everywhere else in the
+             app; a bolt for the rest, which answered at once. -->
+        <span
+          v-if="callout.icon"
+          class="callout-icon"
+          :data-icon="callout.icon"
+          aria-hidden="true"
+        />
         <i
+          v-else
           class="pi text-xs text-rose-600 dark:text-rose-300"
           :class="consulted ? 'pi-sparkles' : 'pi-bolt'"
           :data-icon="consulted ? 'model' : 'instant'"
@@ -239,10 +251,12 @@ import {
   commandIsPrompt,
   commandDetail,
   commandLabel,
+  commandTag,
   rollWorking,
   formatSegment,
   segmentProse,
 } from '@/ai/commands.js'
+import { CALLOUTS } from '@/utils/callouts'
 import { formatThinkingTime } from '@/utils/formatters'
 
 const props = defineProps({
@@ -301,6 +315,20 @@ const showActions = computed(
 
 /** Whether the answer is still on its way, which nothing may change under. */
 const pending = computed(() => command.value?.pending === true)
+
+/**
+ * The callout it is drawn as: the kind it answers to, if it is one, and that
+ * kind's own icon, where the app has one.
+ */
+const callout = computed(() => {
+  const kind = command.value ? commandTag(command.value) : ''
+  const known = Object.hasOwn(CALLOUTS, kind) ? CALLOUTS[kind] : null
+  return {
+    kind: known ? kind : '',
+    known,
+    icon: known && !known.icon.startsWith('pi-') ? known.icon : '',
+  }
+})
 
 /** Whether a model answered it, rather than a die or the writer's own words. */
 const consulted = computed(() => Boolean(command.value && commandConsults(command.value)))
