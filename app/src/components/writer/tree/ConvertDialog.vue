@@ -135,6 +135,9 @@ watch(
   id => {
     if (!id) return
     choosing.value = null
+    // The chip went with the last dialog, its popover open or not, and
+    // never said it had shut.
+    chipOpen.value = false
     const own = workflows.value.convert || {}
     const starting = aiConfig.startingPreset.value
     const kept = Boolean(own.providerId && own.model)
@@ -179,7 +182,7 @@ const tokens = computed(() => {
 const size = computed(() => {
   const words = (props.documentId && api.get(props.documentId)?.wordCount) || 0
   const { read, written } = tokens.value
-  return `${words.toLocaleString()} words, ~${tokenCount(read + written)} tokens`
+  return `${words.toLocaleString()} words. About ${tokenCount(read + written)} tokens to convert.`
 })
 
 /**

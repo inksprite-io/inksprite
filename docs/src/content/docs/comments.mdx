@@ -55,8 +55,8 @@ Pressed in the **Comments** tab, <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd>
 <kbd>Z</kbd> on Windows and Linux) takes back the last thing you did there:
 a reply, an edit, a resolve, a reopen, or a reply you deleted. A deleted
 comment can't be brought back, and once you delete one the tab has nothing
-earlier to take back either. In the text, <kbd>⌘</kbd> <kbd>Z</kbd> leaves
-comments alone: it doesn't take back one you've made, resolved or deleted.
+earlier to take back either. In the text, <kbd>⌘</kbd> <kbd>Z</kbd> doesn't
+take back a comment you've made, resolved or deleted.
 
 Delete a commented passage and its comment stays in the Comments tab, struck
 through, until you resolve it. <kbd>⌘</kbd> <kbd>Z</kbd> brings the passage
@@ -86,8 +86,10 @@ The clock at the top (**Show resolved comments**) lists the resolved ones too.
 Click one whose words are still in the text to see its passage, tinted while
 it's picked. The circular arrow (**Reopen**) in place of the tick opens it
 again on that passage, wherever your edits have taken it. If its words have
-been deleted or rewritten, it says so and stays resolved. **Delete** on its
-first post's dots deletes it for good.
+been deleted or rewritten, its card says they're no longer in the text, and
+it stays resolved. A comment resolved in an older version of inksprite kept
+no place in the text: clicking it shows nothing, and **Reopen** looks for its
+words. **Delete** on its first post's dots deletes it for good.
 
 <Screenshot name="research-comments" alt="The Comments tab with three comments on a design doc, one of them marked in the text" />
 
@@ -95,8 +97,8 @@ first post's dots deletes it for good.
 
 Where a comment is on the passage is kept in the document's text, in a form
 called CriticMarkup. You see it in the
-[plain text editor](/editor/#the-plain-text-editor) and in a downloaded
-document:
+[plain text editor](/editor/#the-plain-text-editor), and in the document's
+file in the desktop app:
 
 ```
 {==Make incoming changes visible.==}{>>k7m2qa<<}
@@ -145,12 +147,14 @@ them, and it:
 
 Any change to a passage's words resolves its comment. In a chat that asks
 first, the rewrite is a [suggestion](#suggestions), and the comment is resolved
-when you accept it. When it resolves a comment without changing the passage,
-that doesn't wait for you, even in such a chat: **Reopen** brings the comment
+when you accept it. When the model resolves a comment without changing the
+passage, it doesn't wait for you, even there: **Reopen** brings the comment
 back. When the model rewrites a whole document, a comment stays if its words
-are still there unchanged. A resolved comment is kept in the Comments tab,
-and undoing the model's edit in the text brings it back with its words. If some comments are notes to yourself, say which ones are
-for the model.
+are still there unchanged. A resolved comment is kept in the Comments tab.
+Undoing the model's edit in the text, or restoring a
+[version](/editor/#versions) from before it, brings the comment back with its
+words. If some comments are notes to yourself, say which ones are for the
+model.
 
 The model also leaves comments of its own: ask for notes on a chapter and it
 puts each where it belongs, and it marks a gap it couldn't fill in what it

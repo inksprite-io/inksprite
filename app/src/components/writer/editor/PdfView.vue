@@ -29,9 +29,15 @@
          Escape among them is heard. -->
     <div
       ref="scroller"
-      class="flex-1 min-h-0 w-full min-w-0 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
+      class="flex-1 min-h-0 w-full min-w-0 overflow-auto"
+      :class="
+        unrung
+          ? 'outline-none'
+          : 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500'
+      "
       tabindex="0"
       data-pdf-view
+      @blur="unrung = false"
     >
       <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
         <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
@@ -62,6 +68,7 @@ import { useFindKey } from '@/composables/useFindKey.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'
 import { matchesIn, pageTextOf, patternOf, placeOf } from '@/files/pdfFind.js'
 import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
+import { isTextField } from '@/utils/focus.js'
 
 /**
  * A PDF as its pages and nothing else: no toolbar, no side pane, no print
@@ -94,10 +101,12 @@ import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
  * @typedef {Object} Props
  * @property {Blob} blob - The file
  * @property {PagePlace|null} [startAt] - Where to start, as `scroll()` left it
+ * @property {boolean} [caret] - Whether to take the focus on opening
  */
 const props = defineProps({
   blob: { type: Blob, required: true },
   startAt: { type: Object, default: null },
+  caret: { type: Boolean, default: true },
 })
 
 /**
@@ -390,6 +399,25 @@ const showWantedMark = () => {
 }
 
 /**
+ * Whether the focus the view took draws no ring: it came from nowhere, as
+ * when the app opens on the file, and a browser rings that as it would a
+ * key's. Until the focus next leaves.
+ */
+const unrung = ref(false)
+
+/**
+ * Take the focus, as a text document takes the caret, so that the keys are
+ * the view's: the find's among them, which goes to whichever panel has the
+ * focus. Not from a field the writer is typing in.
+ */
+const takeFocus = () => {
+  const panel = scroller.value
+  if (!panel || isTextField() || document.activeElement === panel) return
+  unrung.value = !document.activeElement || document.activeElement === document.body
+  panel.focus({ preventScroll: true })
+}
+
+/**
  * Show a bookmark, by its place in the outline handed up: now, or once the
  * file is open and its bookmarks are read.
  *
@@ -398,6 +426,7 @@ const showWantedMark = () => {
 const showBookmark = index => {
   wantedMark = index
   showWantedMark()
+  takeFocus()
 }
 
 /**
@@ -738,6 +767,20 @@ const rangeOf = (at, index) => {
   return range
 }
 
+/**
+ * The most matches marked on a page, and the longest run of text a match is
+ * marked in. A file made to can set a million characters in one run too small
+ * to see, and a browser marking thousands of matches in it does not survive.
+ * Past these a match is still counted and gone to; it is only not marked.
+ */
+const MOST_MARKS = 2000
+const LONGEST_RUN = 2000
+
+/** @param {Range} range */
+const markable = range =>
+  (range.startContainer.nodeValue?.length ?? 0) <= LONGEST_RUN &&
+  (range.endContainer.nodeValue?.length ?? 0) <= LONGEST_RUN
+
 /** Mark every match on the pages drawn, and the one the reader is on apart. */
 const paint = () => {
   const highlights = registry()
@@ -752,13 +795,16 @@ const paint = () => {
   const all = new Highlight()
   pages.value.forEach((page, at) => {
     if (!page.runs) return
-    for (let index = 0; index < found[at].length; index++) {
+    let marked = 0
+    for (let index = 0; index < found[at].length && marked < MOST_MARKS; index++) {
       const range = rangeOf(at, index)
-      if (range) all.add(range)
+      if (!range || !markable(range)) continue
+      all.add(range)
+      marked++
     }
   })
   highlights.set(FOUND, all)
-  if (now) highlights.set(ON, new Highlight(now))
+  if (now && markable(now)) highlights.set(ON, new Highlight(now))
   else highlights.delete(ON)
 }
 
@@ -869,6 +915,9 @@ useFindKey(() => root.value, openFind)
 defineExpose({ showPage, showBookmark, openFind, showMatch, scroll })
 
 onMounted(async () => {
+  // At once, as a text document takes the caret: later, once the file is
+  // open, it would be taken from whatever the writer had gone on to.
+  if (props.caret) takeFocus()
   try {
     await open()
   } catch (failure) {
@@ -898,6 +947,11 @@ onBeforeUnmount(() => {
   for (const page of pages.value) clear(page)
   registry()?.delete(FOUND)
   registry()?.delete(ON)
+  // Let go of what the find read: whatever outlives the view holds none of it.
+  texts = []
+  found = []
+  pattern = null
+  on = null
   opened.value?.close()
   opened.value = null
 })

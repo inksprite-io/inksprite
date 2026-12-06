@@ -11,8 +11,12 @@ vi.mock('@/composables/useDocuments', () => ({
   useDocuments: () => ({
     get: id => documents.get(id) || null,
     displayTitle: document => document?.title || 'Untitled',
+    takesCaret: id => id !== unasked,
   }),
 }))
+
+/** The document that came forward unasked, if one did. */
+let unasked = ''
 
 const getFile = vi.fn()
 const isElsewhere = vi.fn(async () => false)
@@ -35,12 +39,12 @@ vi.mock('@/components/writer/editor/CodeView.vue', () => ({
 
 // The pages are pdf.js's business, tested on their own.
 const PdfView = {
-  props: ['blob'],
+  props: ['blob', 'caret'],
   setup(_, { expose }) {
     expose({ scroll: () => null })
     return {}
   },
-  template: '<div data-pdf-stub :data-type="blob.type" />',
+  template: '<div data-pdf-stub :data-type="blob.type" :data-caret="String(caret)" />',
 }
 
 const mountView = documentId =>
@@ -107,6 +111,19 @@ describe('FileView', () => {
     expect(pages.exists()).toBe(true)
     expect(pages.attributes('data-type')).toBe('application/pdf')
     expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+
+  it('has a PDF take the focus, but not one that came forward unasked', async () => {
+    const asked = mountView('pdf')
+    await flushPromises()
+    expect(asked.find('[data-pdf-stub]').attributes('data-caret')).toBe('true')
+    asked.unmount()
+
+    unasked = 'pdf'
+    const wrapper = mountView('pdf')
+    await flushPromises()
+    expect(wrapper.find('[data-pdf-stub]').attributes('data-caret')).toBe('false')
+    unasked = ''
   })
 
   it('shows an epub as its chapters, read out of the file', async () => {

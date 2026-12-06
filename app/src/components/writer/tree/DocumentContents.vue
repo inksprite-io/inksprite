@@ -53,7 +53,7 @@
           :size="isMobile ? undefined : 'small'"
           class="flex-1 min-w-0 h-7 !py-0"
           placeholder="Search contents"
-          aria-label="Search the contents"
+          aria-label="Search contents"
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"

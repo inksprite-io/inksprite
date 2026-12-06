@@ -479,6 +479,19 @@ describe('piecesOf', () => {
     expect(piecesOf('Bonus Actions', null)).toEqual([{ text: 'Bonus Actions', found: false }])
   })
 
+  it('marks what was found after a search whose last entry matched', () => {
+    const tides = contentsOf([
+      { title: 'Low tide', level: 1 },
+      { title: 'High tide', level: 1 },
+    ])
+    const pattern = lookingFor('tide')
+    expect(rowsFound(tides, pattern)).toHaveLength(2)
+    expect(piecesOf('Low tide', pattern)).toEqual([
+      { text: 'Low ', found: false },
+      { text: 'tide', found: true },
+    ])
+  })
+
   it('sets apart each place the words are found, as the title has them', () => {
     expect(piecesOf('Actions and Reactions', lookingFor('ACTION'))).toEqual([
       { text: 'Action', found: true },

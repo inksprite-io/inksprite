@@ -2020,8 +2020,9 @@ export async function executeResolveComment(args, context) {
     }
   }
   // One resolved with its words, which are back, reads as open though its
-  // row has yet to say so: this resolves it where it stands.
-  const back = wordsBack(thread, placedIds(api.currentContent(document.id)).has(args.id))
+  // row has yet to say so: this resolves it where it stands. The text is
+  // read only for such a row: an open document's is serialized to be read.
+  const back = wordsBack(thread, true) && placedIds(api.currentContent(document.id)).has(args.id)
   const comments = back
     ? [{ id: args.id, before: thread, after: asResolved(thread) }]
     : resolving(api, document.id, [args.id])

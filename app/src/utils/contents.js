@@ -217,6 +217,7 @@ export function piecesOf(title, pattern) {
   /** @type {Array<{ text: string, found: boolean }>} */
   const pieces = []
   let from = 0
+  pattern.lastIndex = 0
   for (const hit of title.matchAll(pattern)) {
     const at = hit.index ?? 0
     if (!hit[0]) continue

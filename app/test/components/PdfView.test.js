@@ -177,6 +177,39 @@ describe('PdfView', () => {
     expect(calls.closed).toBe(1)
   })
 
+  it('takes the focus as it starts, so that the keys are its own', async () => {
+    const wrapper = mountView()
+    await settle()
+
+    const panel = wrapper.find('[data-pdf-view]')
+    expect(document.activeElement).toBe(panel.element)
+    // From nowhere, so with no ring, until the focus has left and come back.
+    expect(panel.classes()).toContain('outline-none')
+    await panel.trigger('blur')
+    expect(panel.classes()).not.toContain('outline-none')
+    expect(panel.classes()).toContain('focus-visible:outline-2')
+    wrapper.unmount()
+  })
+
+  it('leaves the focus in a field the writer is typing in, and takes none for a file that came forward unasked', async () => {
+    const field = document.createElement('input')
+    document.body.append(field)
+    field.focus()
+    const wrapper = mountView()
+    await settle()
+    expect(document.activeElement).toBe(field)
+    wrapper.unmount()
+    field.remove()
+
+    const unasked = mount(PdfView, {
+      props: { blob: new Blob(['%PDF'], { type: 'application/pdf' }), caret: false },
+      attachTo: document.body,
+    })
+    await settle()
+    expect(document.activeElement).not.toBe(unasked.find('[data-pdf-view]').element)
+    unasked.unmount()
+  })
+
   it('says so when the file cannot be opened', async () => {
     openFails = true
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -290,6 +323,25 @@ describe('PdfView, the file’s bookmarks', () => {
     await scrolled(wrapper)
     expect(wrapper.emitted('place').at(-1)).toEqual([2])
     wrapper.unmount()
+  })
+
+  it('takes the focus when a bookmark is gone to', async () => {
+    const wrapper = mountView()
+    await settle()
+    place(wrapper, [0, 816, 1632])
+    const panel = wrapper.find('[data-pdf-view]').element
+    const row = document.createElement('button')
+    document.body.append(row)
+    row.focus()
+    expect(document.activeElement).toBe(row)
+
+    wrapper.vm.showBookmark(1)
+    await flushPromises()
+    expect(document.activeElement).toBe(panel)
+    // From the entry clicked, so the browser decides on the ring.
+    expect(panel.classList.contains('outline-none')).toBe(false)
+    wrapper.unmount()
+    row.remove()
   })
 
   it('goes to a bookmark asked for before the file was read, once it is', async () => {

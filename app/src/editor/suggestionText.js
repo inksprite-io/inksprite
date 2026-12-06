@@ -83,6 +83,25 @@ export function withoutSuggestionMarkup(text) {
 }
 
 /**
+ * Either half, with its words: up to its close, and no further than the
+ * next half of its kind opens, so that a text of opens with no close is
+ * read once and not once for each.
+ */
+const HALF = /\{(\+\+|--)((?:(?!\{\1)[\s\S])*?)\1\}\{>>[a-z0-9]{4,12}<<\}/g
+
+/**
+ * A passage with its suggestions' markup taken off and their words left,
+ * what each takes out and what it puts in: the words a comment on it was
+ * on, as its card showed them while they were in the text.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function withBothHalves(text) {
+  return holdsSuggestions(text) ? text.replace(HALF, '$2') : text
+}
+
+/**
  * A reader's text with one suggestion the other way.
  *
  * @typedef {Object} Turned

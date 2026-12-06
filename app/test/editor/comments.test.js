@@ -24,6 +24,7 @@ import {
   keepMarkers,
   removeStrayComments,
   STRAYS_MOST,
+  takesComment,
   liftThreads,
   newCommentId,
   newPost,
@@ -179,6 +180,64 @@ describe('comments in markdown', () => {
   })
 })
 
+describe('takesComment', () => {
+  it('is words, and a picture, but not white space alone or the break between two blocks or lines', () => {
+    const doc = parseMarkdown(
+      'One two.\n\nThree  four.\n\n```\nfive\nsix\n```\n\n![a kiln](kiln.png)'
+    )
+    /** Where a piece of the text starts in the document. */
+    const at = piece => {
+      let found = -1
+      doc.descendants((node, pos) => {
+        if (found < 0 && node.isText && node.text.includes(piece))
+          found = pos + node.text.indexOf(piece)
+      })
+      return found
+    }
+    expect(takesComment(doc, at('two'), at('two') + 3)).toBe(true)
+    // From the first paragraph's end to the second's start.
+    expect(takesComment(doc, at('two.') + 4, at('Three'))).toBe(false)
+    expect(takesComment(doc, at('two.') + 4, at('Three') + 1)).toBe(true)
+    // The two spaces between words, and the line's end in code.
+    expect(takesComment(doc, at('Three') + 5, at('four'))).toBe(false)
+    expect(takesComment(doc, at('five') + 4, at('six'))).toBe(false)
+    expect(takesComment(doc, at('five'), at('six'))).toBe(true)
+    // Nothing selected.
+    expect(takesComment(doc, at('two'), at('two'))).toBe(false)
+    // A picture alone.
+    let picture = -1
+    doc.descendants((node, pos) => {
+      if (node.type.name === 'image') picture = pos
+    })
+    expect(picture).toBeGreaterThan(0)
+    expect(takesComment(doc, picture, picture + 1)).toBe(true)
+  })
+
+  it('is not a line break in a paragraph alone', () => {
+    const doc = parseMarkdown('One\\\nTwo')
+    let line = -1
+    doc.descendants((node, pos) => {
+      if (node.type.name === 'hard_break') line = pos
+    })
+    expect(line).toBeGreaterThan(0)
+    expect(takesComment(doc, line, line + 1)).toBe(false)
+    expect(takesComment(doc, line - 1, line + 1)).toBe(true)
+  })
+
+  it('is not a rule between two paragraphs, which a mark cannot go on', () => {
+    const doc = parseMarkdown('One.\n\n---\n\nTwo.')
+    let rule = -1
+    doc.descendants((node, pos) => {
+      if (node.type.name === 'horizontal_rule') rule = pos
+    })
+    expect(rule).toBeGreaterThan(0)
+    expect(takesComment(doc, rule, rule + 1)).toBe(false)
+    // From the end of the paragraph before it to the start of the one after.
+    expect(takesComment(doc, rule - 1, rule + 2)).toBe(false)
+    expect(takesComment(doc, rule - 2, rule + 2)).toBe(true)
+  })
+})
+
 describe('comments in a code block', () => {
   const CODE = '```\nYou are an {==AI agent==}{>>c7k2m1<<} in a writing app.\n```'
 
@@ -263,6 +322,84 @@ describe('comments in a code block', () => {
       ['caaaa', 'three'],
     ])
     expect(settleMarkdown(md)).toBe(md)
+  })
+
+  /** Code with comments one inside another, `deep` of them, each with an id of its own. */
+  const nested = deep => {
+    const ids = Array.from({ length: deep }, (_, i) => `c${(i + 1e5).toString(36)}`)
+    return '```\n' + '{==a'.repeat(deep) + ids.map(id => `b==}{>>${id}<<}`).join('') + '\n```'
+  }
+
+  it('reads comments nested as deep as a paragraph takes them, the same marks as before', () => {
+    const doc = parseMarkdown(nested(100))
+    expect(() => doc.check()).not.toThrow()
+    expect(doc.firstChild.textContent).toBe('a'.repeat(100) + 'b'.repeat(100))
+    expect(new Set(commentRanges(doc).map(range => range.id)).size).toBe(100)
+    // The innermost is on the `a` and the `b` at the middle, under them all.
+    expect(doc.firstChild.child(99).text).toBe('ab')
+    expect(doc.firstChild.child(99).marks).toHaveLength(100)
+    expect(doc.firstChild.child(100).marks).toHaveLength(99)
+    expect(serializeMarkdown(doc)).toBe(nested(100))
+  })
+
+  it('reads a block of comments nested deeper as the text it is written as, at once', () => {
+    const md = nested(800)
+    const started = Date.now()
+    const doc = parseMarkdown(md)
+    expect(Date.now() - started).toBeLessThan(2000)
+    expect(commentRanges(doc)).toEqual([])
+    expect(doc.firstChild.textContent).toBe(md.slice(4, -4))
+    expect(serializeMarkdown(doc)).toBe(md)
+  })
+
+  it('is not held by many blocks of comments nested as deep as they may be', () => {
+    const md = Array.from({ length: 150 }, () => nested(100)).join('\n\n')
+    const started = Date.now()
+    const doc = parseMarkdown(md)
+    expect(Date.now() - started).toBeLessThan(3000)
+    expect(doc.childCount).toBe(150)
+  })
+
+  /**
+   * Code of so many lines with `deep` comments on it, one inside another:
+   * each starts a line after the one around it, and all end with the code.
+   */
+  const over = (deep, lines) => {
+    const ids = Array.from({ length: deep }, (_, i) => `c${(i + 1e5).toString(36)}`)
+    const code = Array.from({ length: lines }, (_, i) => (i < deep ? `{==x${i}` : `x${i}`))
+    return '```\n' + code.join('\n') + ids.map(id => `==}{>>${id}<<}`).join('') + '\n```'
+  }
+
+  it('writes a comment over lines of code a line at a time', () => {
+    const md = over(2, 3)
+    expect(new Set(commentRanges(parseMarkdown(md)).map(range => range.id)).size).toBe(2)
+    const written = settleMarkdown(md)
+    // Three lines under the first and two under the second.
+    expect(written.match(/\{==/g)).toHaveLength(5)
+    expect(settleMarkdown(written)).toBe(written)
+  })
+
+  it('reads code as the text it is written as once its comments would be written as more markers than a document takes', () => {
+    // A hundred comments over two thousand lines: near two hundred thousand
+    // markers a line at a time, and megabytes.
+    const md = over(100, 2000)
+    const started = Date.now()
+    expect(commentRanges(parseMarkdown(md))).toEqual([])
+    const written = settleMarkdown(md)
+    expect(written).toHaveLength(md.length)
+    expect(settleMarkdown(written)).toBe(written)
+    expect(Date.now() - started).toBeLessThan(3000)
+
+    // Only the block that would pass the most: one before it keeps its
+    // comments, and so does one after it that still fits.
+    const both = parseMarkdown(`${over(2, 3)}\n\n${over(100, 2000)}\n\n${over(1, 2)}`)
+    const commented = at => commentRanges(schema.node('doc', null, [both.child(at)])).length > 0
+    expect([commented(0), commented(1), commented(2)]).toEqual([true, false, true])
+
+    // The most is the document's: each of these is under it, and the three
+    // together are past it.
+    const three = [over(60, 110), over(60, 110), over(60, 110)].join('\n\n')
+    expect(settleMarkdown(three).match(/\{==/g).length).toBeLessThanOrEqual(10000)
   })
 
   it('leaves half a comment in code as the characters it is', () => {

@@ -29,24 +29,24 @@ const shownFor = (items, query, options) => {
 
 describe('pageTextOf', () => {
   it('joins the runs of a line as they come, and puts a space where a line ends', () => {
-    const page = pageTextOf([{ str: 'Bonus' }, { str: ' ' }, line('Actions'), { str: 'Next line' }])
-    expect(page.text).toBe('Bonus Actions Next line')
+    const page = pageTextOf([{ str: 'Night' }, { str: ' ' }, line('Markets'), { str: 'Next line' }])
+    expect(page.text).toBe('Night Markets Next line')
     expect(page.runs).toEqual([0, 1, 2, 3])
     expect(page.starts).toEqual([0, 5, 6, 14])
     expect(page.lengths).toEqual([5, 1, 7, 9])
   })
 
   it('takes a line ended by an empty run as ended, and keeps the empty run out', () => {
-    const page = pageTextOf([{ str: 'you define.' }, line(''), { str: 'Search' }])
-    expect(page.text).toBe('you define. Search')
+    const page = pageTextOf([{ str: 'she said.' }, line(''), { str: 'Morning' }])
+    expect(page.text).toBe('she said. Morning')
     expect(page.runs).toEqual([0, 2])
   })
 
   it('joins a word broken at a line’s end, without its hyphen', () => {
-    const page = pageTextOf([line('influence a crea-'), line('ture or use')])
-    expect(page.text).toBe('influence a creature or use')
-    expect(page.lengths).toEqual([16, 11])
-    expect(page.starts).toEqual([0, 16])
+    const page = pageTextOf([line('left it on the win-'), line('dowsill and went')])
+    expect(page.text).toBe('left it on the windowsill and went')
+    expect(page.lengths).toEqual([18, 16])
+    expect(page.starts).toEqual([0, 18])
   })
 
   it('keeps a hyphen the next line doesn’t go on from in lower case', () => {
@@ -90,6 +90,17 @@ describe('patternOf', () => {
     expect(patternOf('  ')).toBeNull()
   })
 
+  it('takes space the query starts with as one character, and is not held by a long run of it', () => {
+    const page = pageTextOf([{ str: 'a   cat' }])
+    expect(matchesIn(page, patternOf(' cat'))).toEqual([{ from: 3, to: 7 }])
+    expect(matchesIn(page, patternOf('a cat'))).toEqual([{ from: 0, to: 7 }])
+
+    const wide = pageTextOf([{ str: `x${' '.repeat(60000)}y` }])
+    const started = Date.now()
+    expect(matchesIn(wide, patternOf(' z'))).toEqual([])
+    expect(Date.now() - started).toBeLessThan(1000)
+  })
+
   it('takes the query as it is written, not as a pattern', () => {
     const page = pageTextOf([{ str: 'Roll 1d6 (or 2d6.)' }])
     expect(matchesIn(page, patternOf('(or 2d6.)'))).toEqual([{ from: 9, to: 18 }])
@@ -106,8 +117,8 @@ describe('patternOf', () => {
 
 describe('finding on a page', () => {
   it('finds a phrase that runs over a line’s end', () => {
-    const items = [line('you can take a Bonus'), line('Action only when')]
-    expect(shownFor(items, 'bonus action')).toEqual([['Bonus', 'Action']])
+    const items = [line('they meet at the Night'), line('Market only when')]
+    expect(shownFor(items, 'night market')).toEqual([['Night', 'Market']])
   })
 
   it('finds a phrase over a line that ends in a space, and over more than one space', () => {
@@ -118,14 +129,14 @@ describe('finding on a page', () => {
   })
 
   it('finds a word broken at a line’s end, and marks both its halves', () => {
-    const items = [line('you can try to Influence a crea-'), line('ture or use the Search')]
-    expect(shownFor(items, 'creature')).toEqual([['crea-', 'ture']])
-    expect(shownFor(items, 'a creature or')).toEqual([['a crea-', 'ture or']])
+    const items = [line('she left the letter on the win-'), line('dowsill and went out')]
+    expect(shownFor(items, 'windowsill')).toEqual([['win-', 'dowsill']])
+    expect(shownFor(items, 'the windowsill and')).toEqual([['the win-', 'dowsill and']])
   })
 
   it('marks only the letters looked for in the first half of a broken word', () => {
-    const items = [line('a crea-'), line('ture')]
-    expect(shownFor(items, 'crea')).toEqual([['crea']])
+    const items = [line('a win-'), line('dowsill')]
+    expect(shownFor(items, 'win')).toEqual([['win']])
   })
 
   it('finds a word across the runs of one line', () => {

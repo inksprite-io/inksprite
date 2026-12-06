@@ -362,6 +362,33 @@ describe('useComments', () => {
       expect(comments.resolve(document.id, 'cabcd1')).toBe(false)
     })
 
+    it("lists a comment resolved with its words by the words, not a suggestion's markup", () => {
+      // As an accept leaves it: the quote kept as the text had it, the
+      // suggestion's half and all.
+      text('Chapter', 'They said it was inedible.', {
+        cabcd1: {
+          ...open('{--too sour--}{>>sabcd1<<}', said('echo this')),
+          status: 'resolved',
+          gone: true,
+        },
+      })
+      const comments = useComments(STORY)
+
+      expect(comments.groups.value[0].resolved.map(c => c.passage)).toEqual(['too sour'])
+    })
+
+    it('has nothing to resolve in one resolved with its words while they are out of the text', () => {
+      const document = text('Chapter', 'A night.', {
+        cabcd1: { ...open('cold', said('why cold?')), status: 'resolved', gone: true },
+      })
+      const comments = useComments(STORY)
+
+      expect(comments.resolve(document.id, 'cabcd1')).toBe(false)
+
+      // Still to be opened when its words come back.
+      expect(thread(document.id, 'cabcd1')).toMatchObject({ status: 'resolved', gone: true })
+    })
+
     it('leaves a comment resolved by hand as it is when its words come back', () => {
       const document = text('Chapter', 'A {==cold==}{>>cabcd1<<} night.', {
         cabcd1: open('cold', said('why cold?')),

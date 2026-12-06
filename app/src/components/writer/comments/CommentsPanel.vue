@@ -108,7 +108,11 @@
                 @close="comments.leave(group.documentId)"
               />
               <p
-                v-if="unplaced.has(keyOf(group.documentId, comment.id))"
+                v-if="
+                  comment.state === 'resolved' &&
+                  !comment.placed &&
+                  unplaced.has(keyOf(group.documentId, comment.id))
+                "
                 class="mt-2 text-xs text-surface-500 dark:text-surface-400"
                 data-notice="unplaced"
               >
@@ -226,7 +230,10 @@ const cancelDraft = documentId => {
 const isCurrent = (documentId, id) =>
   current.value?.documentId === documentId && current.value.id === id
 
-/** The resolved comments Reopen could not find a place for. */
+/**
+ * The resolved comments Reopen could not find a place for. One is told of
+ * only while it is so: its words back, by an undo in the text, it is not.
+ */
 const unplaced = ref(new Set())
 
 /**

@@ -49,7 +49,7 @@
  */
 
 import MarkdownIt from 'markdown-it'
-import { Fragment } from 'prosemirror-model'
+import { Fragment, Mark } from 'prosemirror-model'
 import {
   MarkdownParser,
   MarkdownSerializer,
@@ -280,6 +280,61 @@ tokenHandlers.comment_close = (state, token) => {
   if (mark) state.closeMark(mark)
 }
 
+/** As deep as markdown-it reads comments nested in a paragraph (its `maxNesting`). */
+const DEEPEST = 100
+
+/**
+ * The most runs over any one place.
+ *
+ * @param {Array<{start: number, end: number}>} runs
+ * @returns {number}
+ */
+function deepest(runs) {
+  const ends = runs.map(run => run.end).sort((a, b) => a - b)
+  let most = 0
+  let closed = 0
+  // The runs come in the order they start.
+  runs.forEach((run, opened) => {
+    while (closed < ends.length && ends[closed] <= run.start) closed++
+    most = Math.max(most, opened + 1 - closed)
+  })
+  return most
+}
+
+/**
+ * The most markers a document's comments on code are written as. Each is
+ * written a line at a time, so a few comments over a long block come to many
+ * markers: a hundred over two thousand lines, eight kilobytes as given, are
+ * two hundred thousand of them, and megabytes.
+ */
+const MOST_IN_CODE = 10000
+
+/**
+ * How many markers a block's comments are written as: one for each line
+ * each of them is on.
+ *
+ * @param {string} text - The block's, without the markup
+ * @param {Array<{start: number, end: number}>} runs
+ * @returns {number}
+ */
+function markersFor(text, runs) {
+  /** @type {number[]} */
+  const ends = []
+  for (let at = text.indexOf('\n'); at !== -1; at = text.indexOf('\n', at + 1)) ends.push(at)
+  /** How many line ends come before a place. @param {number} place */
+  const before = place => {
+    let low = 0
+    let high = ends.length
+    while (low < high) {
+      const mid = (low + high) >> 1
+      if (ends[mid] < place) low = mid + 1
+      else high = mid
+    }
+    return low
+  }
+  return runs.reduce((sum, run) => sum + 1 + before(run.end) - before(run.start), 0)
+}
+
 /**
  * A code block read with the comments on its text. Nothing else in a code
  * block is markup, and a comment's has to be, or a passage of code could
@@ -292,9 +347,17 @@ tokenHandlers.comment_close = (state, token) => {
  */
 const codeHandler = attrsOf => (state, token) => {
   state.openNode(schema.nodes.code_block, attrsOf(token))
-  const { text, runs } = parseMarkup(token.content.replace(/\n$/, ''))
+  const source = token.content.replace(/\n$/, '')
+  const { text, runs } = parseMarkup(source)
+  // What the document's code comments come to so far, this block's with them.
+  const markers = (state.inCode ?? 0) + (runs.length === 0 ? 0 : markersFor(text, runs))
   if (runs.length === 0) state.addText(text)
+  // Deeper than a paragraph's comments can nest, or more than a document's
+  // code is commented in, the block is the text it was written as: nobody's
+  // comments, and the work grows with the depth and with the markers.
+  else if (deepest(runs) > DEEPEST || markers > MOST_IN_CODE) state.addText(source)
   else {
+    state.inCode = markers
     // The runs come in the order they start, the longer first, which is the
     // order a passage's marks are in. Between two places where one starts or
     // ends, the text is under those that have started and not ended.
@@ -309,10 +372,14 @@ const codeHandler = attrsOf => (state, token) => {
       for (; next < runs.length && runs[next].start <= from; next++) {
         if (runs[next].end > from) over.push(runs[next])
       }
-      const marks = over.map(run => schema.marks.comment.create({ id: run.id }))
-      for (const mark of marks) state.openMark(mark)
+      // The stretch's marks set at once: opened one at a time, each is
+      // copied into a new set, and the work grows with their square.
+      const ids = [...new Set(over.map(run => run.id))]
+      const top = state.top()
+      const outside = top.marks
+      top.marks = Mark.setFrom(ids.map(id => schema.marks.comment.create({ id })))
       state.addText(text.slice(from, edges[i + 1]))
-      for (const mark of marks) state.closeMark(mark)
+      top.marks = outside
     }
   }
   state.closeNode()

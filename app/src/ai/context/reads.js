@@ -203,9 +203,14 @@ function partOf(args) {
  */
 export function readInView(messages, id, args, hash) {
   const part = partOf(args)
-  return readsInView(messages).some(
-    read => read.id === id && read.hash === hash && (read.whole || partOf(read.args) === part)
-  )
+  /** The reads of it since the model last changed it itself. @type {Read[]} */
+  let reads = []
+  for (const note of notesIn(applyCompaction(messages || []))) {
+    if (note.id !== id) continue
+    if (isWrite(note)) reads = []
+    else reads.push(note)
+  }
+  return reads.some(read => read.hash === hash && (read.whole || partOf(read.args) === part))
 }
 
 /**

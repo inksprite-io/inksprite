@@ -1517,6 +1517,29 @@ function runsOver(pieces, type) {
 }
 
 /**
+ * Whether a passage has something for a comment to be on, which is what its
+ * mark can go on: words, or a picture or a formula in a line. Not white
+ * space alone, nor the break between two blocks or two lines, nor a rule or
+ * a formula on lines of its own, where a comment would be made on nothing.
+ *
+ * @param {Node} doc
+ * @param {number} from
+ * @param {number} to
+ * @returns {boolean}
+ */
+export function takesComment(doc, from, to) {
+  let takes = false
+  doc.nodesBetween(from, to, (node, pos) => {
+    if (takes) return false
+    if (node.isText)
+      takes = (node.text || '').slice(Math.max(from, pos) - pos, to - pos).trim() !== ''
+    else if (node.isInline) takes = node.type.name !== 'hard_break'
+    return !takes
+  })
+  return from < to && takes
+}
+
+/**
  * The comments in an editor document, as the ranges their marks cover.
  *
  * A mark on text that runs across a paragraph is the same id on two runs;

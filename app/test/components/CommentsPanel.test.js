@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import Tooltip from 'primevue/tooltip'
@@ -331,6 +331,23 @@ describe('CommentsPanel', () => {
     await done().find('[data-action="reopen-comment"]').trigger('click')
     expect(comments.reopen).toHaveBeenCalledWith('doc_1', 'cdone1')
     expect(done().find('[data-notice="unplaced"]').exists()).toBe(true)
+
+    // Only while it is so: its words back and the comment open, it is not said.
+    const [group] = comments.groups.value
+    const [first, ...rest] = group.resolved
+    comments.groups.value = [
+      { ...group, comments: [...group.comments, { ...first, state: 'open' }], resolved: rest },
+    ]
+    await nextTick()
+    expect(done().attributes('data-state')).toBe('open')
+    expect(done().find('[data-notice="unplaced"]').exists()).toBe(false)
+    // Nor of one still resolved whose marker is back on its words.
+    comments.groups.value = [{ ...group, resolved: [{ ...first, placed: true }, ...rest] }]
+    await nextTick()
+    expect(done().attributes('data-state')).toBe('resolved')
+    expect(done().find('[data-notice="unplaced"]').exists()).toBe(false)
+    comments.groups.value = [group]
+    await nextTick()
 
     await done().find('[data-action="post-menu"]').trigger('click')
     await done().find('[data-action="delete-post"]').trigger('click')

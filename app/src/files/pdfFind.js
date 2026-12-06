@@ -111,8 +111,10 @@ export function pageTextOf(items, downOf = () => 0) {
 export function patternOf(query, options = {}) {
   if (!query.trim()) return null
   const { source, flags } = patternFor(query, options)
-  // The query's own spaces are the only ones in the pattern.
-  return new RegExp(source.replace(/\s+/g, '\\s+'), flags)
+  // The query's own spaces are the only ones in the pattern. Space the query
+  // starts with is one character of it, not a run: a pattern that began
+  // with a run would be tried from every space of a long one.
+  return new RegExp(source.replace(/^\s+/, '\\s').replace(/\s+/g, '\\s+'), flags)
 }
 
 /**

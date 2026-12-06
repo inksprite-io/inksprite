@@ -25,6 +25,7 @@
       ref="pdfView"
       :blob="blob"
       :start-at="placeLeft(documentId)"
+      :caret="api.takesCaret(documentId)"
       data-file-pdf
       class="flex-1 min-h-0"
       @outline="keepBookmarks(documentId, $event)"

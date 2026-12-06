@@ -4,6 +4,7 @@ import {
   readingOf,
   seenMarkdown,
   textAsItStands,
+  withBothHalves,
   withoutSuggestionMarkup,
 } from '@/editor/suggestionText.js'
 import { withoutComments } from '@/editor/comments.js'
@@ -48,6 +49,23 @@ describe('suggestions in markdown', () => {
     )
     expect(withoutSuggestionMarkup('{++\n---\n++}{>>sx1234<<}')).toBe('\n---\n')
     expect(withoutSuggestionMarkup('Plain {++ not closed')).toBe('Plain {++ not closed')
+  })
+
+  it('leaves a passage the words of both halves, with no markup', () => {
+    expect(withBothHalves('{--too sour--}{>>sx1234<<}')).toBe('too sour')
+    expect(withBothHalves('was {--too sour--}{>>sx1234<<}{++inedible++}{>>sx1234<<}.')).toBe(
+      'was too sourinedible.'
+    )
+    expect(withBothHalves('Plain {++ not closed')).toBe('Plain {++ not closed')
+  })
+
+  it('reads a long run of opens with one close once, not once for each', () => {
+    const opens = '{++a'.repeat(20000)
+    const started = Date.now()
+    expect(withBothHalves(`${opens}++}{>>sx1234<<}`)).toBe(`${'{++a'.repeat(19999)}a`)
+    // And with a close of the other kind, which ends none of them.
+    expect(withBothHalves(`${opens}--}{>>sx1234<<}`)).toBe(`${opens}--}{>>sx1234<<}`)
+    expect(Date.now() - started).toBeLessThan(1000)
   })
 })
 

@@ -56,7 +56,7 @@ import { replaceChanged } from '@/editor/state.js'
 import { closeHistory, undo, undoDepth } from 'prosemirror-history'
 import { parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
 import { settling, suggestionEntries } from '@/editor/suggestions.js'
-import { holdsSuggestions } from '@/editor/suggestionText.js'
+import { holdsSuggestions, withBothHalves } from '@/editor/suggestionText.js'
 import { draftRange, withDraft } from '@/editor/commentDraft.js'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'
 import { isRepository } from '@/source/tree.js'
@@ -424,7 +424,8 @@ export function useComments(storyId) {
       const state = threadState(thread, false)
       // A suggestion's change as it last read: what it took out, and put in.
       const change = thread.suggestion && { out: thread.quote, in: thread.suggestion.text }
-      const passage = change ? change.out || change.in : plainPassage(thread.quote)
+      // A comment's words as they last read, a suggestion's on them as words.
+      const passage = change ? change.out || change.in : plainPassage(withBothHalves(thread.quote))
       const listed = { id, passage, thread, state, ...(change ? { change } : {}) }
       if (state === 'stale') group.stale.push(listed)
       else if (state === 'resolved') group.resolved.push(listed)

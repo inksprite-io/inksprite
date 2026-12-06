@@ -148,6 +148,31 @@ describe('readInView', () => {
     expect(readsInView(made)).toEqual([])
     expect(readInView(made, 'd1', { path: 'Log' }, textHash('Day one.'))).toBe(false)
   })
+
+  it('is not a read from before the model changed the document itself, though the text is back as it was read', () => {
+    // The model read it and added a day, and the writer took the day back.
+    const undone = [
+      turnOf('m1', [
+        read('c1', 'd1', 'Log', 'Day one.'),
+        write('c2', 'd1', 'Log', 'Day one.', 'Day one. Day two.'),
+      ]),
+    ]
+    expect(readInView(undone, 'd1', { path: 'Log' }, textHash('Day one.'))).toBe(false)
+
+    // A read since the change is one the model has, and of another document too.
+    const readAgain = [
+      ...undone,
+      turnOf('m2', [read('c3', 'd1', 'Log', 'Day one.'), read('c4', 'd2', 'Map', 'A river.')]),
+    ]
+    expect(readInView(readAgain, 'd1', { path: 'Log' }, textHash('Day one.'))).toBe(true)
+    const other = [
+      turnOf('m1', [
+        read('c1', 'd2', 'Map', 'A river.'),
+        write('c2', 'd1', 'Log', 'Day one.', 'Day one. Day two.'),
+      ]),
+    ]
+    expect(readInView(other, 'd2', { path: 'Map' }, textHash('A river.'))).toBe(true)
+  })
 })
 
 describe('changedSinceRead', () => {

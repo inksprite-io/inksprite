@@ -208,6 +208,7 @@ import {
   resolvedIds,
   shownIn,
   newCommentId,
+  takesComment,
   threadIn,
   withThreadsOnly,
 } from '@/editor/comments.js'
@@ -372,13 +373,14 @@ const popoverPassage = computed(() => {
 
 /**
  * The field for a new comment on a run of text: the selection, or the one
- * the comment button was offered on.
+ * the comment button was offered on. None where there is nothing in it for a
+ * comment to be on, so that nothing is written to be thrown away.
  *
  * @param {number} from
  * @param {number} to
  */
 const commentOn = (from, to) => {
-  if (!view || from === to) return false
+  if (!view || !takesComment(view.state.doc, from, to)) return false
   textBar.value = null
   linkPopover.value = null
   if (isMobile.value) {
