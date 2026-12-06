@@ -75,7 +75,19 @@
            "Is the door locked? · Likely". The answer on its own is half a
            record: "no" is not worth reading without the question it answers. -->
       <template v-if="callout.icon">
-        <span class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
+        <!-- A roll's die shows its dice, and hides them again: the total is
+             what is wanted at a glance, and the dice only now and then. -->
+        <button
+          v-if="diceWorking.length"
+          type="button"
+          class="callout-icon"
+          :data-icon="callout.icon"
+          aria-label="Dice"
+          :aria-expanded="showDice"
+          data-dice-toggle
+          @click="showDice = !showDice"
+        />
+        <span v-else class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
         <p v-if="title" class="callout-title">
           <span>{{ title }}</span>
         </p>
@@ -101,9 +113,9 @@
         </div>
       </template>
       <!-- A roll's dice above the total they make, a line for each term,
-           the ones it dropped struck through. -->
+           the ones it dropped struck through, while its die shows them. -->
       <div
-        v-if="diceWorking.length"
+        v-if="diceWorking.length && showDice"
         class="text-sm text-surface-600 dark:text-surface-300 flex flex-col"
         data-dice
       >
@@ -359,6 +371,9 @@ const result = computed(() => (command.value ? commandResult(command.value) : ''
 
 /** A roll's dice worked through, while they still add up to its answer. */
 const diceWorking = computed(() => (command.value ? rollWorking(command.value) : []))
+
+/** Whether a roll's dice are shown above its total, which its die toggles. */
+const showDice = useTurnState(`${props.stateKey}:dice`, false)
 
 /**
  * Whether this answer wants the room a paragraph needs: a character's line, or

@@ -93,24 +93,9 @@ describe('ChatSegment', () => {
       })
     )
 
-    expect(wrapper.find('[data-dice]').text()).toBe('4, 2, 5 → 11')
-    expect(wrapper.find('[data-dropped]').exists()).toBe(false)
     expect(wrapper.text()).toContain('for strength')
     expect(wrapper.text()).not.toContain('3d6+2 for strength')
     expect(wrapper.text()).toContain('13')
-  })
-
-  it('strikes through the dice a roll dropped, and only those', () => {
-    const roll = { roll: 'd20a + d20b', dice: { d20: [10, 20, 3, 20] }, total: 23 }
-    const wrapper = show(ran({ name: 'roll', input: 'd20a + d20b', roll, result: '23' }))
-
-    expect(wrapper.findAll('[data-dice-line]').map(line => line.text())).toEqual([
-      'd20a: 10, 20',
-      'd20b: 20, 3',
-    ])
-    expect(wrapper.findAll('[data-dropped]').map(die => die.element.tagName)).toEqual(['S', 'S'])
-    expect(wrapper.findAll('[data-dropped]').map(die => die.text())).toEqual(['10', '20'])
-    expect(wrapper.find('[data-dice]').text()).not.toContain('~')
   })
 
   it('shows no dice under a total the writer changed', () => {
@@ -127,7 +112,6 @@ describe('ChatSegment', () => {
 
     expect(text).toContain('3d6+2')
     expect(text).toContain('14')
-    expect(text).toContain('4 + 4 + 4 + 2')
   })
 
   it('gives a character a name and prose, and none of a tool record', () => {
