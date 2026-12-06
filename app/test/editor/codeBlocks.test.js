@@ -367,6 +367,15 @@ describe('a code block drawn in the editor', () => {
     ])
   })
 
+  it('lists a block written as text once, as Text', () => {
+    const select = menu(viewOf('```text\n+--+\n```'))
+
+    expect(select.value).toBe('')
+    expect(
+      [...select.options].filter(option => /^text$/i.test(option.textContent ?? ''))
+    ).toHaveLength(1)
+  })
+
   it('writes the language chosen after the fence, and keeps what else was there', () => {
     const editorView = viewOf('```js title="a.js"\nconst a = 1\n```')
     const select = menu(editorView)

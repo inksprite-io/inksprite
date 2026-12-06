@@ -290,7 +290,13 @@ function outside(tool) {
     said.set(key, property.description)
   }
   for (const [key, text] of told.parts) said.set(key, text)
-  const schema = describedSchema(tool.parameters?.(chatSchema) ?? chatSchema, said, file)
+  /** @type {Set<string>} */
+  const used = new Set()
+  const schema = describedSchema(tool.parameters?.(chatSchema) ?? chatSchema, said, file, '', used)
+  const unknown = [...told.parts.keys()].filter(key => !used.has(key))
+  if (unknown.length > 0) {
+    throw new Error(`${file}.md describes what ${name} doesn't take: ${unknown.join(', ')}`)
+  }
   return {
     name,
     description: told.body || chat.description,

@@ -20,7 +20,7 @@
  * after it was switched is drawn the same; a print wraps whatever it says.
  */
 
-/* global Element */
+/* global Element, getComputedStyle */
 
 /**
  * @typedef {Object} CodeLanguage
@@ -92,14 +92,31 @@ export const languageNamed = name => BY_NAME.get(name.toLowerCase()) ?? null
 /** What a block in no language is called. */
 const NO_LANGUAGE = 'Text'
 
+/** What is written for a block in no language, by those who write it. */
+const PLAIN = new Set(['text', 'txt', 'plaintext', 'plain'])
+
+/**
+ * The language a block is in, as the menu has it: the tag of one it offers,
+ * what was written for one it doesn't, and nothing for text, however that
+ * was written.
+ *
+ * @param {string} written - Its language as written; empty for none
+ * @returns {string} Empty for no language
+ */
+export const languageValue = written =>
+  PLAIN.has(written.toLowerCase()) ? '' : (languageNamed(written)?.tag ?? written)
+
 /**
  * What a block's language is called: its name, what was written where that
- * is no language known here, or Text where nothing was.
+ * is no language known here, or Text where nothing was, or text was.
  *
  * @param {string} name - Empty for no language
  * @returns {string}
  */
-export const languageLabel = name => (name ? (languageNamed(name)?.label ?? name) : NO_LANGUAGE)
+export const languageLabel = name => {
+  const value = languageValue(name)
+  return value ? (languageNamed(value)?.label ?? value) : NO_LANGUAGE
+}
 
 /**
  * What follows a block's fence, in another language: the rest of it is kept,
@@ -164,6 +181,53 @@ export function codeButtonAt(event) {
  * @returns {boolean}
  */
 export const isWrapButton = button => button.classList.contains(WRAP)
+
+/**
+ * The nearest of an element's ancestors that scrolls up and down: the
+ * document's own where none does.
+ *
+ * @param {Element} element
+ * @returns {Element|null}
+ */
+function scrollerOf(element) {
+  for (let at = element.parentElement; at; at = at.parentElement) {
+    const { overflowY } = getComputedStyle(at)
+    if (/auto|scroll/.test(overflowY) && at.scrollHeight > at.clientHeight) return at
+  }
+  return document.scrollingElement
+}
+
+/**
+ * Scroll an element back to where it was on the screen, once what is above
+ * it has changed height: a Wrap lines button stays under the pointer that
+ * pressed it, though every block above it wraps or stops wrapping.
+ *
+ * @param {Element} element
+ * @param {number} top - Where its top was, from the top of the window
+ */
+export function keepWhereItWas(element, top) {
+  const moved = element.getBoundingClientRect().top - top
+  if (!moved) return
+  const scroller = scrollerOf(element)
+  if (scroller) scroller.scrollTop += moved
+}
+
+/**
+ * Scroll a block's code sideways to what is at a place in it, where its
+ * lines run past its edge: a find's match, in a block that doesn't wrap.
+ * Nothing to do for a place in no block, or one in view.
+ *
+ * @param {Node} node - What is at the place
+ * @param {{left: number, right: number}} at - Where it is on the screen
+ */
+export function showSideways(node, at) {
+  const element = node instanceof Element ? node : node.parentElement
+  const code = element?.closest('pre > code')
+  if (!code || code.scrollWidth <= code.clientWidth) return
+  const box = code.getBoundingClientRect()
+  if (at.left >= box.left && at.right <= box.right) return
+  code.scrollLeft += at.left - box.left - box.width / 3
+}
 
 /**
  * Have every code block wrap its lines, or keep them as written: those in

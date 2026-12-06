@@ -255,6 +255,13 @@
   margin-block: 1em;
 }
 
+/* A note, a tip or a warning in what was said: its title and its words the
+   size of the words around it, as GitHub has them. */
+.prose .callout:not([data-answer]) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 .callout:is([data-answer], [data-callout='command']) {
   --callout-tint: var(--p-rose-500);
   --callout-strong: var(--p-rose-600);
@@ -392,12 +399,13 @@
 
 /* What is in a box, a little apart: the title, the working, the answer.
    The icon in an answer's gutter takes no room, and puts nothing above what
-   follows it. */
+   follows it, nor does the room kept for a box's buttons. */
 .callout > * + * {
   margin-top: 0.25rem;
 }
 
-.callout > .callout-icon + * {
+.callout > .callout-icon + *,
+.callout > [data-actions-room] + * {
   margin-top: 0;
 }
 
@@ -416,7 +424,10 @@
   height: 1.875rem;
 }
 
+/* A block, not a row: beside the room kept for a box's buttons, only its
+   first line is shortened. Its icon is in the gutter. */
 .callout[data-answer] > .callout-title {
+  display: block;
   font-size: 0.8125rem;
   line-height: 1.25rem;
   color: var(--p-surface-500);

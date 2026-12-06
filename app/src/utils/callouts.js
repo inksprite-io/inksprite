@@ -78,7 +78,7 @@ export function calloutMarker(line) {
   return {
     kind,
     known: Object.hasOwn(CALLOUTS, kind) ? CALLOUTS[kind] : null,
-    rest: line.slice(found[0].length).trim(),
+    rest: line.slice(found[0].length).trimStart(),
   }
 }
 

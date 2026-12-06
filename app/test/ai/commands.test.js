@@ -291,6 +291,17 @@ describe('runCommand', () => {
     const record = { name: 'oracle', input: 'Is it?', param: 'likely', result: 'exceptional no' }
     expect(commandResult(record)).toBe('Exceptional no')
     expect(renderCommand(record)).toContain('exceptional no')
+    // A record written by hand, or by something else, may have no answer.
+    expect(commandResult({ name: 'oracle', input: 'Is it?', param: 'likely' })).toBe('')
+  })
+
+  it('titles names with whose they are, and not how many', () => {
+    const names = { name: 'name', input: '', param: 'female, 3', result: 'A\nB\nC' }
+    expect(commandLabel(names)).toBe('Female names')
+    expect(commandDetail(names)).toBe('')
+    expect(commandResult(names)).toBe('A\nB\nC')
+    expect(commandLabel({ ...names, param: 'male' })).toBe('Male names')
+    expect(commandLabel({ ...names, param: undefined })).toBe('')
   })
 
   it('shows a table’s options without their quotes, and a draw a card to a line', () => {
@@ -307,6 +318,10 @@ describe('runCommand', () => {
     expect(commandResult(draw)).toBe('The Tower\nThe Star\nDeath')
     expect(renderCommand(draw)).toContain('"The Tower" "The Star" "Death"')
     expect(commandResult({ ...draw, result: 'The Tower' })).toBe('The Tower')
+    // A draw the writer wrote more into is shown as they wrote it.
+    expect(commandResult({ ...draw, result: '"The Tower" (reversed)' })).toBe(
+      '"The Tower" (reversed)'
+    )
   })
 
   it('shows a compaction only what it was told to favour, however old the record', () => {

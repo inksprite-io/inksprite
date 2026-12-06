@@ -524,15 +524,17 @@ function parseTarotAsk(param) {
 }
 
 /**
- * The cards a draw came to, out of their quotes. A result the writer has
- * written without them is one card, as it stands.
+ * The cards a draw came to, out of their quotes. A result that is anything
+ * but quoted names, as the writer may have written it, is shown as it
+ * stands.
  *
  * @param {string} result
  * @returns {string[]}
  */
 function cardsIn(result) {
-  const cards = [...(result || '').matchAll(/"([^"]*)"/g)].map(found => found[1].trim())
-  return cards.length ? cards.filter(Boolean) : [result]
+  if (!/^\s*("[^"]*"\s*)+$/.test(result || '')) return [result || '']
+  const cards = [...result.matchAll(/"([^"]*)"/g)].map(found => found[1].trim())
+  return cards.filter(Boolean)
 }
 
 /**
@@ -701,6 +703,14 @@ const WRITTEN = {
       // parameter, so the record does not repeat it back.
       return { result: outcome.names.map(name => name.full).join('\n') }
     },
+    // Whose names they are, as the box's title. How many is the list under it.
+    shown: command => {
+      const gender = (command.param || '').split(',')[0].trim().toLowerCase()
+      const label = GENDERS.includes(gender)
+        ? `${gender.charAt(0).toUpperCase()}${gender.slice(1)} names`
+        : ''
+      return { detail: '', label }
+    },
   },
 
   oracle: {
@@ -726,7 +736,7 @@ const WRITTEN = {
     shown: command => ({
       detail: likelihoodLabel(command.param || DEFAULT_LIKELIHOOD),
       label: command.label || command.input,
-      result: command.result.charAt(0).toUpperCase() + command.result.slice(1),
+      result: (command.result || '').charAt(0).toUpperCase() + (command.result || '').slice(1),
     }),
     async run({ input, param }) {
       const answer = await executeOracle({ question: input, likelihood: param })

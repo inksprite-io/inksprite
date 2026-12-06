@@ -26,3 +26,6 @@ coverage/
 *.hbs
 # What a model is sent: kept exactly as written
 src/ai/prompts/**/*.md
+src/ai/skills/**/SKILL.md
+harness/prompts/**/*.md
+harness/skills/**/*.md

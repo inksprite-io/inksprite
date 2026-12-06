@@ -462,6 +462,16 @@ describe('a callout', () => {
     expect(callout?.querySelectorAll('.callout-body li')).toHaveLength(2)
   })
 
+  it('keeps the space between a title’s first words and markup after them', () => {
+    const title = (/** @type {string} */ text) =>
+      box(text)?.querySelector('.callout-title')?.textContent
+    expect(title('> [!oracle] Is *the door* locked?\n> Yes')).toBe('Is the door locked?')
+    expect(title("> [!roll] The goblin's attack: **d20+4**\n> 13")).toBe(
+      "The goblin's attack: d20+4"
+    )
+    expect(title('> [!roll] Attack with `d20+4`\n> 13')).toBe('Attack with d20+4')
+  })
+
   it('names one with no title by its kind, as GitHub does an alert', () => {
     const callout = box('> [!NOTE]\n> Something to know.')
 

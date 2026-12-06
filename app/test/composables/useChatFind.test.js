@@ -1,3 +1,4 @@
+/* global Range */
 import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
@@ -123,6 +124,37 @@ describe('useChatFind', () => {
     find.closeFind()
     expect(find.holding.value).toBe(null)
     expect(find.count.value).toBe(0)
+    wrapper.unmount()
+  })
+
+  it('scrolls a block that doesn’t wrap sideways to the match it goes to', async () => {
+    const { find, wrapper } = chat([
+      turn('t0', '```\nlet line = "a long way along, the lantern"\n```'),
+    ])
+    const code = /** @type {HTMLElement} */ (wrapper.element.querySelector('pre > code'))
+    Object.defineProperty(code, 'scrollWidth', { value: 2000 })
+    Object.defineProperty(code, 'clientWidth', { value: 500 })
+    code.getBoundingClientRect = () =>
+      /** @type {DOMRect} */ ({ left: 100, right: 600, width: 500 })
+    // The match, past the block's right edge until the block is scrolled.
+    const at = () =>
+      /** @type {DOMRect} */ ({
+        left: 1700 - code.scrollLeft,
+        right: 1750 - code.scrollLeft,
+        top: 10,
+        bottom: 30,
+        width: 50,
+      })
+    const had = Range.prototype.getBoundingClientRect
+    Range.prototype.getBoundingClientRect = at
+
+    find.openFind()
+    find.lookFor('lantern')
+    await nextTick()
+    await nextTick()
+
+    expect(code.scrollLeft).toBe(1700 - 100 - 500 / 3)
+    Range.prototype.getBoundingClientRect = had
     wrapper.unmount()
   })
 

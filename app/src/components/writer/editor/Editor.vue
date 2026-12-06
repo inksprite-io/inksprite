@@ -244,6 +244,7 @@ import { downloadBlob } from '@/files/download.js'
 import { useDocumentLinks } from '@/composables/useDocumentLinks.js'
 import { usePictures } from '@/composables/usePictures.js'
 import { isTextField } from '@/utils/focus.js'
+import { showSideways } from '@/utils/codeBlocks.js'
 
 /** @typedef {import('@/types/models.js').CommentThread} CommentThread */
 
@@ -974,6 +975,8 @@ const search = computed(() => {
 const bringIntoView = pos => {
   const element = scroller()
   if (!view || !element) return
+  // Sideways first, where it is past the edge of a block that doesn't wrap.
+  showSideways(view.domAtPos(pos).node, view.coordsAtPos(pos))
   const at = view.coordsAtPos(pos)
   const box = element.getBoundingClientRect()
   const margin = Math.min(48, box.height / 4)

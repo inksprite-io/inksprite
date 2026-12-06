@@ -64,46 +64,46 @@ that every downloaded icon and every icon component is accounted for there.
 `DatabaseIcon`, `RetryIcon`, `SendIcon` and `SpeakerIcon` were drawn for
 inksprite and are under the GPL with the rest of the code.
 
-| Icon                                                        | Creator                 | Used as                            |
-| ----------------------------------------------------------- | ----------------------- | ---------------------------------- |
-| [AI](https://thenounproject.com/icon/6393006/)              | Waleed Elagamy          | `AiIcon`                           |
-| [AI](https://thenounproject.com/icon/6447727/)              | Waleed Elagamy          | `AiNetworkIcon`                    |
-| [AI](https://thenounproject.com/icon/6480915/)              | Palash Jain             | `AiSparklesIcon`                   |
-| [ai message](https://thenounproject.com/icon/7632949/)      | Glyphy                  | `AiMessageIcon`                    |
-| [books](https://thenounproject.com/icon/4388762/)           | denimao                 | `BooksIcon`                        |
-| [chat](https://thenounproject.com/icon/8002203/)            | Vector Place            | `ChatIcon`                         |
-| [chat](https://thenounproject.com/icon/8004645/)            | Dwi ridwanto            | `ChatBubbleIcon`                   |
-| [Clapperboard](https://thenounproject.com/icon/1577616/)    | Ayub Irawan             | `SceneIcon`                        |
-| [Clapperboard](https://thenounproject.com/icon/7940133/)    | Anamika singh           | not used yet                       |
-| [Crystal Ball](https://thenounproject.com/icon/8502246/)    | Jajang Nurrahman        | the oracle’s callout               |
-| [D20](https://thenounproject.com/icon/6524196/)             | Lucas Rathgeb           | the roll’s and the table’s callout |
-| [dock bottom](https://thenounproject.com/icon/5498091/)     | Gregor Cresnar          | not used yet                       |
-| [Electronics](https://thenounproject.com/icon/3010895/)     | Fauzan Adiima           | `ChipIcon`                         |
-| [Electronics](https://thenounproject.com/icon/381125/)      | Marie Van den Broeck    | not used yet                       |
-| [Full Screen](https://thenounproject.com/icon/446783/)      | Ruben Semedo            | `FullScreenIcon`                   |
-| [in process](https://thenounproject.com/icon/3674578/)      | Laura                   | `InProcessIcon`                    |
-| [Library](https://thenounproject.com/icon/1554694/)         | Rich Paul               | `LibraryIcon`                      |
-| [Magic Book](https://thenounproject.com/icon/4243101/)      | Juicy Fish              | `MagicBookIcon`                    |
-| [Magic Book](https://thenounproject.com/icon/7640296/)      | Icon Set                | `MagicBookAltIcon`                 |
-| [magic books](https://thenounproject.com/icon/4420245/)     | Alice Noir              | not used yet                       |
-| [name](https://thenounproject.com/icon/2856497/)            | Yoyon Pujiyono          | the names’ callout                 |
-| [navigation menu](https://thenounproject.com/icon/5498011/) | Gregor Cresnar          | `NavigationMenuIcon`               |
-| [Network](https://thenounproject.com/icon/1571006/)         | Three Six Five          | `NetworkIcon`                      |
-| [open book](https://thenounproject.com/icon/2762314/)       | b farias                | not used yet                       |
-| [open book](https://thenounproject.com/icon/2762478/)       | b farias                | `BookIcon`                         |
-| [Pen](https://thenounproject.com/icon/6871999/)             | LAFS                    | `PenIcon`                          |
-| [Plus](https://thenounproject.com/icon/1809808/)            | sumhi_icon              | `PlusIcon`                         |
-| [progressing](https://thenounproject.com/icon/4621962/)     | Laura                   | not used yet                       |
-| [scene](https://thenounproject.com/icon/3738525/)           | Muslim,-                | not used yet                       |
-| [setting](https://thenounproject.com/icon/7514150/)         | Icon Master             | `SettingsIcon`                     |
-| [Settings](https://thenounproject.com/icon/4927881/)        | Mohamed Salah Hajji     | `SlidersIcon`                      |
-| [side navigation](https://thenounproject.com/icon/5497891/) | Gregor Cresnar          | `SideNavigationIcon`               |
-| [sketch](https://thenounproject.com/icon/7247484/)          | Corner Pixel            | not used yet                       |
-| [Sliders](https://thenounproject.com/icon/8143942/)         | Skena Grafis            | not used yet                       |
-| [stack books](https://thenounproject.com/icon/6546320/)     | Dicky Prayudawanto      | `BookshelfIcon`                    |
-| [Stop](https://thenounproject.com/icon/569575/)             | Isma Ruiz               | `StopIcon`                         |
-| [storyboard](https://thenounproject.com/icon/7307076/)      | ajat sudrajat           | not used yet                       |
-| [storyboard](https://thenounproject.com/icon/7655500/)      | Fahrul Saputra          | `StoryboardIcon`                   |
-| [tarot](https://thenounproject.com/icon/4050981/)           | Rafiico Creative Studio | the tarot’s callout                |
-| [write](https://thenounproject.com/icon/8002193/)           | Vector Place            | `WriteIcon`                        |
-| [write book](https://thenounproject.com/icon/6152090/)      | Ayub Irawan             | `WriteBookIcon`                    |
+| Icon                                                        | Creator                 | Used as                             |
+| ----------------------------------------------------------- | ----------------------- | ----------------------------------- |
+| [AI](https://thenounproject.com/icon/6393006/)              | Waleed Elagamy          | `AiIcon`                            |
+| [AI](https://thenounproject.com/icon/6447727/)              | Waleed Elagamy          | `AiNetworkIcon`                     |
+| [AI](https://thenounproject.com/icon/6480915/)              | Palash Jain             | `AiSparklesIcon`                    |
+| [ai message](https://thenounproject.com/icon/7632949/)      | Glyphy                  | `AiMessageIcon`                     |
+| [books](https://thenounproject.com/icon/4388762/)           | denimao                 | `BooksIcon`                         |
+| [chat](https://thenounproject.com/icon/8002203/)            | Vector Place            | `ChatIcon`                          |
+| [chat](https://thenounproject.com/icon/8004645/)            | Dwi ridwanto            | `ChatBubbleIcon`                    |
+| [Clapperboard](https://thenounproject.com/icon/1577616/)    | Ayub Irawan             | `SceneIcon`                         |
+| [Clapperboard](https://thenounproject.com/icon/7940133/)    | Anamika singh           | not used yet                        |
+| [Crystal Ball](https://thenounproject.com/icon/8502246/)    | Jajang Nurrahman        | the oracle’s callout                |
+| [D20](https://thenounproject.com/icon/6524196/)             | Lucas Rathgeb           | the roll’s and the table’s callouts |
+| [dock bottom](https://thenounproject.com/icon/5498091/)     | Gregor Cresnar          | not used yet                        |
+| [Electronics](https://thenounproject.com/icon/3010895/)     | Fauzan Adiima           | `ChipIcon`                          |
+| [Electronics](https://thenounproject.com/icon/381125/)      | Marie Van den Broeck    | not used yet                        |
+| [Full Screen](https://thenounproject.com/icon/446783/)      | Ruben Semedo            | `FullScreenIcon`                    |
+| [in process](https://thenounproject.com/icon/3674578/)      | Laura                   | `InProcessIcon`                     |
+| [Library](https://thenounproject.com/icon/1554694/)         | Rich Paul               | `LibraryIcon`                       |
+| [Magic Book](https://thenounproject.com/icon/4243101/)      | Juicy Fish              | `MagicBookIcon`                     |
+| [Magic Book](https://thenounproject.com/icon/7640296/)      | Icon Set                | `MagicBookAltIcon`                  |
+| [magic books](https://thenounproject.com/icon/4420245/)     | Alice Noir              | not used yet                        |
+| [name](https://thenounproject.com/icon/2856497/)            | Yoyon Pujiyono          | the names’ callout                  |
+| [navigation menu](https://thenounproject.com/icon/5498011/) | Gregor Cresnar          | `NavigationMenuIcon`                |
+| [Network](https://thenounproject.com/icon/1571006/)         | Three Six Five          | `NetworkIcon`                       |
+| [open book](https://thenounproject.com/icon/2762314/)       | b farias                | not used yet                        |
+| [open book](https://thenounproject.com/icon/2762478/)       | b farias                | `BookIcon`                          |
+| [Pen](https://thenounproject.com/icon/6871999/)             | LAFS                    | `PenIcon`                           |
+| [Plus](https://thenounproject.com/icon/1809808/)            | sumhi_icon              | `PlusIcon`                          |
+| [progressing](https://thenounproject.com/icon/4621962/)     | Laura                   | not used yet                        |
+| [scene](https://thenounproject.com/icon/3738525/)           | Muslim,-                | not used yet                        |
+| [setting](https://thenounproject.com/icon/7514150/)         | Icon Master             | `SettingsIcon`                      |
+| [Settings](https://thenounproject.com/icon/4927881/)        | Mohamed Salah Hajji     | `SlidersIcon`                       |
+| [side navigation](https://thenounproject.com/icon/5497891/) | Gregor Cresnar          | `SideNavigationIcon`                |
+| [sketch](https://thenounproject.com/icon/7247484/)          | Corner Pixel            | not used yet                        |
+| [Sliders](https://thenounproject.com/icon/8143942/)         | Skena Grafis            | not used yet                        |
+| [stack books](https://thenounproject.com/icon/6546320/)     | Dicky Prayudawanto      | `BookshelfIcon`                     |
+| [Stop](https://thenounproject.com/icon/569575/)             | Isma Ruiz               | `StopIcon`                          |
+| [storyboard](https://thenounproject.com/icon/7307076/)      | ajat sudrajat           | not used yet                        |
+| [storyboard](https://thenounproject.com/icon/7655500/)      | Fahrul Saputra          | `StoryboardIcon`                    |
+| [tarot](https://thenounproject.com/icon/4050981/)           | Rafiico Creative Studio | the tarot’s callout                 |
+| [write](https://thenounproject.com/icon/8002193/)           | Vector Place            | `WriteIcon`                         |
+| [write book](https://thenounproject.com/icon/6152090/)      | Ayub Irawan             | `WriteBookIcon`                     |

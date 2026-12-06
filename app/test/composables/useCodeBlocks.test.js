@@ -51,6 +51,25 @@ describe('useCodeBlocks', () => {
     vi.restoreAllMocks()
   })
 
+  it('keeps a pressed Wrap lines where it was, though the blocks above it change height', async () => {
+    const scroller = document.createElement('div')
+    scroller.style.overflowY = 'auto'
+    Object.defineProperty(scroller, 'scrollHeight', { value: 5000 })
+    Object.defineProperty(scroller, 'clientHeight', { value: 800 })
+    document.body.append(scroller)
+    const pre = blockOf('const a = 1')
+    scroller.append(pre)
+    scroller.scrollTop = 1000
+    // Higher up the window once every block above it stops wrapping.
+    wrapOf(pre).getBoundingClientRect = () =>
+      /** @type {DOMRect} */ ({ top: unwrapped() ? 205 : 404 })
+
+    wrapOf(pre).click()
+    await flushPromises()
+
+    expect(scroller.scrollTop).toBe(1000 - 199)
+  })
+
   it('copies a block’s code when its Copy is pressed, and says so on the button alone', async () => {
     const pre = blockOf('const a = 1\n')
 

@@ -37,6 +37,16 @@ describe('the setup as sync sends it', () => {
     expect(asMade('aiProfiles', { ...preset, id: 'profile_mine' })).toBe(false)
   })
 
+  it('keeps whether code wraps on the device, neither sending it nor taking it', () => {
+    const rows = settingsRows(/** @type {any} */ ({ theme: 'dark', wrapCode: false }))
+    const preferences = rows.find(row => row.id === 'preferences')
+    expect(preferences).toMatchObject({ theme: 'dark' })
+    expect(preferences).not.toHaveProperty('wrapCode')
+
+    const back = settingsOf([{ id: 'preferences', theme: 'dark', wrapCode: false }])
+    expect(back).toEqual({ theme: 'dark' })
+  })
+
   it('makes a row of each group of settings, without the checker’s switch, and back', () => {
     const settings = /** @type {any} */ ({
       aiPreset: 'profile_work',

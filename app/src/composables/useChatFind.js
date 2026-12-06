@@ -26,10 +26,11 @@
  * for screen readers, is out of sight and so out of the find.
  */
 
-/* global CSS, Highlight, MutationObserver, Node, NodeFilter, performance, cancelAnimationFrame */
+/* global CSS, Highlight, MutationObserver, Node, NodeFilter, Range, performance, cancelAnimationFrame */
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { renderMarkdown } from '@/utils/markdown.js'
 import { mathReady } from '@/utils/math.js'
+import { showSideways } from '@/utils/codeBlocks.js'
 import { segmentProse } from '@/ai/commands.js'
 
 /** How long after going to a match it is kept in view while the turns around it come in. */
@@ -252,6 +253,8 @@ export function useChatFind(turns, scroller) {
   const reveal = target => {
     const root = scroller()
     if (!root) return
+    // Sideways first, where it is past the edge of a block that doesn't wrap.
+    if (target instanceof Range) showSideways(target.startContainer, target.getBoundingClientRect())
     const rect = target.getBoundingClientRect()
     const box = root.getBoundingClientRect()
     const margin = Math.min(48, box.height / 4)

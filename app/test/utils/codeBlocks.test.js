@@ -6,10 +6,13 @@ import {
   codeButtons,
   codeFor,
   isWrapButton,
+  keepWhereItWas,
   languageLabel,
   languageNamed,
   languageOf,
+  languageValue,
   showCopied,
+  showSideways,
   showWrapping,
   withLanguage,
 } from '../../src/utils/codeBlocks.js'
@@ -58,6 +61,15 @@ describe('a code block’s language', () => {
     expect(languageLabel('ts')).toBe('TypeScript')
     expect(languageLabel('brainfuck')).toBe('brainfuck')
     expect(languageLabel('')).toBe('Text')
+  })
+
+  it('is none where text was written for it, however it was written', () => {
+    for (const written of ['text', 'TXT', 'plaintext', 'Plain']) {
+      expect(languageValue(written)).toBe('')
+      expect(languageLabel(written)).toBe('Text')
+    }
+    expect(languageValue('js')).toBe('javascript')
+    expect(languageValue('brainfuck')).toBe('brainfuck')
   })
 
   it('is written under one name each, and none twice', () => {
@@ -184,5 +196,82 @@ describe('a code block’s buttons', () => {
 
     vi.advanceTimersByTime(500)
     expect(button.getAttribute('aria-label')).toBe('Copy')
+  })
+})
+
+/**
+ * An element laid out where a test says: jsdom lays nothing out.
+ *
+ * @param {Element} element
+ * @param {Partial<DOMRect>} box
+ * @param {Record<string, number>} [sizes] - scrollWidth, clientWidth and the like
+ */
+const placed = (element, box, sizes = {}) => {
+  const { left = 0, right = 0, top = 0 } = box
+  element.getBoundingClientRect = () =>
+    /** @type {DOMRect} */ ({ left, right, top, width: right - left })
+  for (const [name, value] of Object.entries(sizes)) {
+    Object.defineProperty(element, name, { value, configurable: true })
+  }
+  return element
+}
+
+describe('a code block’s place on the screen', () => {
+  afterEach(() => {
+    document.body.replaceChildren()
+  })
+
+  it('scrolls a block sideways to a place past its edge, a third of the way in', () => {
+    const pre = blockOf('const far = "a word a long way along the line"')
+    document.body.append(pre)
+    const code = placed(
+      /** @type {Element} */ (pre.querySelector('code')),
+      { left: 100, right: 600 },
+      {
+        scrollWidth: 2000,
+        clientWidth: 500,
+      }
+    )
+    const text = /** @type {Node} */ (code.firstChild)
+
+    showSideways(text, { left: 1700, right: 1750 })
+    expect(code.scrollLeft).toBe(1700 - 100 - 500 / 3)
+  })
+
+  it('leaves a block alone where the place is in view, or the block fits', () => {
+    const pre = blockOf('short')
+    document.body.append(pre)
+    const code = placed(
+      /** @type {Element} */ (pre.querySelector('code')),
+      { left: 100, right: 600 },
+      {
+        scrollWidth: 2000,
+        clientWidth: 500,
+      }
+    )
+    showSideways(code, { left: 200, right: 250 })
+    expect(code.scrollLeft).toBe(0)
+
+    Object.defineProperty(code, 'scrollWidth', { value: 500 })
+    showSideways(code, { left: 1700, right: 1750 })
+    expect(code.scrollLeft).toBe(0)
+
+    const paragraph = document.createElement('p')
+    document.body.append(paragraph)
+    expect(() => showSideways(paragraph, { left: 1700, right: 1750 })).not.toThrow()
+  })
+
+  it('scrolls what holds an element by as far as it moved, so it stays where it was', () => {
+    const scroller = document.createElement('div')
+    scroller.style.overflowY = 'auto'
+    placed(scroller, {}, { scrollHeight: 5000, clientHeight: 800 })
+    scroller.scrollTop = 1000
+    const button = document.createElement('button')
+    scroller.append(button)
+    document.body.append(scroller)
+
+    placed(button, { top: 205 })
+    keepWhereItWas(button, 404)
+    expect(scroller.scrollTop).toBe(1000 - 199)
   })
 })

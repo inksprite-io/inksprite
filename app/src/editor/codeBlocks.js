@@ -37,6 +37,7 @@ import {
   languageLabel,
   languageNamed,
   languageOf,
+  languageValue,
   withLanguage,
 } from '@/utils/codeBlocks.js'
 import { isDiagram } from '@/utils/diagrams.js'
@@ -124,7 +125,7 @@ export class CodeBlockView {
     else this.dom.removeAttribute('data-params')
 
     const written = languageOf(node.attrs.params)
-    const value = languageNamed(written)?.tag ?? written
+    const value = languageValue(written)
     if (value !== this.listed) {
       // A language the menu doesn't offer is listed as it was written.
       const own = value && !languageNamed(value) ? [choice(value, value)] : []

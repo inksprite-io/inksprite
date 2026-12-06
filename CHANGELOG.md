@@ -8,11 +8,12 @@ for its tag at the top of the release's notes.
 
 ## v0.1.0-dev.36
 
-Find in a PDF, contents you can fold and search, and a bar on every code
-block for its language, wrapping and copying. A resolved comment keeps its
-place in the text, deleting a comment is final, and text you copy out no
-longer carries the marks of its comments and suggestions. Update inksprite
-on every device that syncs.
+Find in a PDF, contents you can fold and search, a bar on every code block
+for its language, wrapping and copying, and callouts in a chat: boxes for a
+roll, a note or a warning. A resolved comment keeps its place in the text,
+deleting a comment is final, and text you copy out no longer carries the
+marks of its comments and suggestions. Update inksprite on every device
+that syncs.
 
 - Command-F (Control-F on Windows and Linux) finds in a PDF, on every page,
   and so does **Find** on the tab strip. A match you pick in the project's
@@ -24,13 +25,13 @@ on every device that syncs.
   heading folds them all, or opens them all, and the magnifier there
   searches the list.
 - A code block has a bar across its top, in the editor and in a chat: its
-  language, a button that wraps its lines and a button that copies its
-  code. In the editor the language is a menu.
+  language, a button that wraps lines and a button that copies its code.
+  In the editor the language is a menu.
 - A code block's lines wrap in the editor again, as they do in a chat.
   Since v0.1.0-dev.34 a wide block had scrolled sideways there. The wrap
-  button stops the wrapping for one block, which then scrolls sideways.
-  The block wraps again the next time you open its document or come back
-  to its tab.
+  button on any block stops the wrapping in every block, in documents and
+  in chats, and a wide block then scrolls sideways. It stays off on that
+  device until you press the button again.
 - You can get out of a code block that begins or ends a document: an arrow
   key or a click past it makes a line of normal text there, and a new code
   block is made with one. Backspace or Delete in an empty code block makes
@@ -47,6 +48,21 @@ on every device that syncs.
   to say how many requests.
 - After its own edit to a document, the chat's model is no longer told
   that the document has changed. It is still told when you change one.
+- In a chat, a quote that starts with a kind in brackets, like
+  `> [!NOTE]`, is drawn as a box with that kind's icon and colour: GitHub's
+  five (`NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`), and inksprite's
+  own for a roll, a table, the oracle, tarot and names. Any other kind is a
+  plain box, titled with its name. They used to show as quotes, `[!NOTE]`
+  and all.
+- Your own `/roll`, `/oracle`, `/roll-table`, `/tarot` and `/name` are drawn
+  in the same boxes, with the answer in bold. The oracle's answer starts
+  with a capital, a table's options show without their quotes, and a tarot
+  draw shows a card to a line.
+- In a chat widened to fill the window, text runs the width of its column.
+  It used to stop short of it.
+- A document keeps `[!NOTE]` and the like as you wrote them, so a callout
+  stays one on GitHub, in Obsidian and in an export. It used to be saved as
+  `\[!NOTE\]`. Reading aloud leaves a callout's `[!NOTE]` out.
 - The card library blurs NSFW and NSFL pictures each time it opens, even
   if you had turned the blurring off. The eye beside the search shows them
   until the library is closed.
@@ -93,6 +109,8 @@ Sync and backup:
 - A backup that holds one opens only in this version or later.
 - On a device that hasn't been updated, a comment or a suggestion on code
   shows as its markup, in the code.
+- On a device that hasn't been updated, saving a document puts the
+  backslashes back: `\[!NOTE\]`.
 
 Security:
 

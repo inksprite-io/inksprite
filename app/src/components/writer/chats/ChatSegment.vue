@@ -69,6 +69,15 @@
       :data-callout="callout.kind || 'command'"
       :data-answer="callout.known?.answer || undefined"
     >
+      <!-- Its first line, the question, kept clear of the buttons, as words
+           are below. -->
+      <div
+        v-if="showActions"
+        class="float-right h-5"
+        :class="repeatable ? 'w-24' : 'w-16'"
+        aria-hidden="true"
+        data-actions-room
+      />
       <!-- One of the kinds a callout has (dice, a table, the oracle, the
            cards, names): its icon in the gutter, which says what it is, and
            what it was asked as its title, the question and then the details,
