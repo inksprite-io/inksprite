@@ -223,7 +223,7 @@
     <!-- What was said: a text segment, or the line a character was given.
          The first line is kept clear of the buttons floating in the corner:
          a float they wrap around, the size of the strip. -->
-    <div v-else-if="body" class="prose dark:prose-invert prose-sm sm:prose max-w-none">
+    <div v-else-if="body" class="prose dark:prose-invert prose-sm sm:prose !max-w-none">
       <div
         v-if="showActions"
         class="float-right h-7"

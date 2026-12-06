@@ -158,7 +158,7 @@
          above them, where it was said. The answer they led to is under them. -->
     <div
       v-if="lead && !isEditing && !raw && !segments.length"
-      class="prose dark:prose-invert prose-sm sm:prose max-w-none mb-3"
+      class="prose dark:prose-invert prose-sm sm:prose !max-w-none mb-3"
       data-lead
     >
       <div data-find-text v-html="leadHtml" />
@@ -557,7 +557,7 @@
 
     <!-- Content. A consultation has already shown what it was asked, and
          what the turn said before its tools is above them. -->
-    <div v-else-if="answer" class="prose dark:prose-invert prose-sm sm:prose max-w-none">
+    <div v-else-if="answer" class="prose dark:prose-invert prose-sm sm:prose !max-w-none">
       <div data-find-text v-html="contentHtml" />
     </div>
 
