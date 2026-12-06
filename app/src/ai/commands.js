@@ -228,10 +228,11 @@ function likelihoodLabel(value) {
  * @property {(asked: CommandInput, context?: ToolContext) => Promise<{label?: string, detail?: string, keep?: number, roll?: DiceRoll, result: string}|{error: string, declined?: true}>} run -
  *   Its answer, or why there is none: `declined` when the writer said no to
  *   something it asked them, which needs no usage under it
- * @property {(command: ChatCommand) => {detail: string, label: string}} [shown] -
- *   How its record reads in the chat, when that is not its label and detail as
- *   stored: a roll puts its dice up beside its name and leaves the question
- *   under it. The model still reads the label.
+ * @property {(command: ChatCommand) => {detail: string, label: string, result?: string}} [shown] -
+ *   How its record reads in the chat, when that is not its label, detail and
+ *   result as stored: a roll puts its notation up beside its question, the
+ *   oracle its odds after its question, a table its options without their
+ *   quotes, a draw its cards a line each. The model still reads the record.
  * @property {{write: (command: ChatCommand) => string, read: (asked: CommandInput, written: string, before?: ChatCommand) => {result: string, roll?: DiceRoll}}} [answer] -
  *   How its answer is written under its line for the writer to edit, and read
  *   back, when there is more to it than the result: a roll's dice. Given the
@@ -522,6 +523,18 @@ function parseTarotAsk(param) {
 }
 
 /**
+ * The cards a draw came to, out of their quotes. A result the writer has
+ * written without them is one card, as it stands.
+ *
+ * @param {string} result
+ * @returns {string[]}
+ */
+function cardsIn(result) {
+  const cards = [...(result || '').matchAll(/"([^"]*)"/g)].map(found => found[1].trim())
+  return cards.length ? cards.filter(Boolean) : [result]
+}
+
+/**
  * The pieces of a table as typed: an option in straight or curly quotes, the
  * space or comma between two of them, or something outside the quotes that
  * should not be.
@@ -707,6 +720,13 @@ const WRITTEN = {
     // No detail of its own: the odds it was asked at are in `param`, and one
     // copy of a fact is easier to keep true than two.
     preview: ({ input }) => ({ label: input }),
+    // The odds after the question, as they would be said, and the answer
+    // read as the start of a sentence.
+    shown: command => ({
+      detail: '',
+      label: `${command.label || command.input} (${likelihoodSaid(command.param || DEFAULT_LIKELIHOOD)})`,
+      result: command.result.charAt(0).toUpperCase() + command.result.slice(1),
+    }),
     async run({ input, param }) {
       const answer = await executeOracle({ question: input, likelihood: param })
       if (typeof answer !== 'string') return answer
@@ -763,6 +783,13 @@ const WRITTEN = {
       if ('error' in table) return table.error
     },
     preview: ({ input }) => ({ label: tableLabel(input) }),
+    // The options as a list to read, without the quotes that say where each
+    // ends.
+    shown(command) {
+      const table = parseTable(command.input)
+      const label = 'error' in table ? command.label || '' : table.options.join(' · ')
+      return { detail: command.detail || '', label }
+    },
     async run({ input }) {
       const table = parseTable(input)
       if ('error' in table) return table
@@ -790,6 +817,13 @@ const WRITTEN = {
       if ('error' in asked) return asked.error
     },
     preview: ({ input }) => (input ? { label: input } : {}),
+    // The cards a line each, without the quotes that keep a name of several
+    // words one card for the model.
+    shown: command => ({
+      detail: command.detail || '',
+      label: command.label || '',
+      result: cardsIn(command.result).join('\n'),
+    }),
     async run({ input, param }) {
       const asked = parseTarotAsk(param)
       if ('error' in asked) return asked
@@ -1697,6 +1731,17 @@ export function commandDetail(command) {
 export function commandLabel(command) {
   const shown = definitionFor(command)?.shown
   return shown ? shown(command).label : command.label || ''
+}
+
+/**
+ * What a record shows as its answer: the result, as `shown` reads it where
+ * it does, the oracle's from a capital and a draw's a card to a line.
+ *
+ * @param {ChatCommand} command
+ * @returns {string}
+ */
+export function commandResult(command) {
+  return definitionFor(command)?.shown?.(command).result ?? command.result ?? ''
 }
 
 /**

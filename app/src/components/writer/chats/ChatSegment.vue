@@ -164,7 +164,7 @@
             : 'text-sm font-semibold text-surface-800 dark:text-surface-100'
         "
       >
-        {{ command.result }}
+        {{ result }}
       </div>
       <p v-if="command.error" class="text-xs text-surface-500 italic m-0">{{ command.error }}</p>
     </div>
@@ -260,6 +260,7 @@ import {
   commandIsPrompt,
   commandDetail,
   commandLabel,
+  commandResult,
   commandTag,
   rollWorking,
   formatSegment,
@@ -350,6 +351,9 @@ const detail = computed(() => (command.value ? commandDetail(command.value) : ''
 
 /** What it was asked, less what the header already says. */
 const label = computed(() => (command.value ? commandLabel(command.value) : ''))
+
+/** What came back, as it reads in the box. */
+const result = computed(() => (command.value ? commandResult(command.value) : ''))
 
 /** A roll's dice worked through, while they still add up to its answer. */
 const diceWorking = computed(() => (command.value ? rollWorking(command.value) : []))

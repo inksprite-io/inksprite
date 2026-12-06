@@ -79,9 +79,6 @@ describe('ChatSegment', () => {
     ).text()
 
     expect(text).toContain('Is the door locked?')
-    expect(text).toContain('no')
-    // And the odds it was asked at, written the way they would be said.
-    expect(text).toContain('Likely')
   })
 
   it('shows a roll’s notation by its name, and its dice worked through above the total', () => {

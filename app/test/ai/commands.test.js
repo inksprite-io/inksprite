@@ -13,6 +13,7 @@ import {
   rollOf,
   answeredCommand,
   commandLabel,
+  commandResult,
   inspectCommand,
   assembleTurn,
   askedCommand,
@@ -268,24 +269,44 @@ describe('runCommand', () => {
     expect(command.param).toBe('fifty_fifty')
   })
 
-  it('says the odds the way the writer would say them', async () => {
+  it('says the odds the way the writer would say them, after the question', async () => {
     // The value is written for the model, which picks it out of an enum.
     // Nobody reads "fifty_fifty".
-    expect(commandDetail(await runCommand({ name: 'oracle', input: 'Is it?' }))).toBe('50/50')
-    expect(
-      commandDetail(await runCommand({ name: 'oracle', input: 'Is it?', param: 'very_likely' }))
-    ).toBe('Very likely')
-    expect(
-      commandDetail(await runCommand({ name: 'oracle', input: 'Is it?', param: 'likely' }))
-    ).toBe('Likely')
+    const asked = async param =>
+      commandLabel(await runCommand({ name: 'oracle', input: 'Is it?', ...(param && { param }) }))
+    expect(await asked()).toBe('Is it? (50/50)')
+    expect(await asked('very_likely')).toBe('Is it? (very likely)')
+    expect(await asked('likely')).toBe('Is it? (likely)')
+    expect(commandDetail(await runCommand({ name: 'oracle', input: 'Is it?' }))).toBe('')
   })
 
   it('reads the odds off a record written before they were spelled out', () => {
     // Derived from the value the record kept, not from a second copy of it, so
     // an oracle rolled last week reads the same as one rolled today.
-    expect(
-      commandDetail({ name: 'oracle', input: 'Is it?', param: 'likely', detail: 'likely' })
-    ).toBe('Likely')
+    const record = { name: 'oracle', input: 'Is it?', param: 'likely', detail: 'likely' }
+    expect(commandLabel({ ...record, result: 'no' })).toBe('Is it? (likely)')
+  })
+
+  it('shows the oracle’s answer from a capital, and keeps it as it came', () => {
+    const record = { name: 'oracle', input: 'Is it?', param: 'likely', result: 'exceptional no' }
+    expect(commandResult(record)).toBe('Exceptional no')
+    expect(renderCommand(record)).toContain('exceptional no')
+  })
+
+  it('shows a table’s options without their quotes, and a draw a card to a line', () => {
+    const table = {
+      name: 'roll-table',
+      input: '"a knife" "a letter" "nothing at all"',
+      label: '"a knife" "a letter" "nothing at all"',
+      result: 'a letter',
+    }
+    expect(commandLabel(table)).toBe('a knife · a letter · nothing at all')
+    expect(commandResult(table)).toBe('a letter')
+
+    const draw = { name: 'tarot', input: '', result: '"The Tower" "The Star" "Death"' }
+    expect(commandResult(draw)).toBe('The Tower\nThe Star\nDeath')
+    expect(renderCommand(draw)).toContain('"The Tower" "The Star" "Death"')
+    expect(commandResult({ ...draw, result: 'The Tower' })).toBe('The Tower')
   })
 
   it('shows a compaction only what it was told to favour, however old the record', () => {
