@@ -70,6 +70,7 @@ export const SETTINGS_GROUPS = {
     'pythonTimeLimit',
     'web',
     'nsfwProfiles',
+    'wrapCode',
     'highlightSpeakers',
   ],
   spelling: ['spelling'],

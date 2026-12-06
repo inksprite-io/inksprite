@@ -32,8 +32,8 @@
 import { Plugin, PluginKey, Selection, TextSelection } from 'prosemirror-state'
 import { InputRule } from 'prosemirror-inputrules'
 import {
-  CODE_BUTTONS,
   LANGUAGES,
+  codeButtons,
   languageNamed,
   languageOf,
   withLanguage,
@@ -97,7 +97,7 @@ export class CodeBlockView {
     this.language.setAttribute('aria-label', 'Language')
     this.language.tabIndex = -1
 
-    this.bar.insertAdjacentHTML('beforeend', CODE_BUTTONS)
+    this.bar.insertAdjacentHTML('beforeend', codeButtons())
     for (const button of this.bar.querySelectorAll('button')) button.tabIndex = -1
 
     // A press on a button is the button's alone. The menu has to be let
@@ -128,7 +128,7 @@ export class CodeBlockView {
       // A language the menu doesn't offer is listed as it was written.
       const own = value && !languageNamed(value) ? [choice(value, value)] : []
       this.language.replaceChildren(
-        choice('Plain text', ''),
+        choice('Text', ''),
         ...own,
         ...LANGUAGES.map(({ tag, label }) => choice(label, tag))
       )

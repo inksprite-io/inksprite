@@ -14,9 +14,10 @@
  * icons, and a rendered block's language is an attribute the styles draw. So
  * what reads a block's text, the chat's find among it, reads the code alone.
  *
- * A block wraps its lines until its Wrap lines button says otherwise, which
- * is kept on the block as it is drawn and nowhere else: a block drawn again
- * wraps again.
+ * Every block wraps its lines, or none does: Wrap lines in any one switches
+ * them all, and the app keeps the choice (`wrapCode` in its state). The page
+ * has it as a class on its root, which the styles read, so a block drawn
+ * after it was switched is drawn the same; a print wraps whatever it says.
  */
 
 /* global Element */
@@ -116,8 +117,11 @@ export function withLanguage(params, tag) {
 const BUTTON = 'code-button'
 const WRAP = 'code-wrap'
 
-/** The class of a block that keeps its lines as written. */
+/** The class of the page while code blocks keep their lines as written. */
 const UNWRAPPED = 'code-nowrap'
+
+/** Whether blocks wrap their lines, for the buttons of a block drawn now. */
+let wrapping = true
 
 const COPY = 'pi pi-copy'
 const COPIED = 'pi pi-check'
@@ -130,12 +134,13 @@ const WRAP_ICON =
   '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5h12M2 8h9.75a2.25 2.25 0 0 1 0 4.5H8.5M2 12.5h3.5M10 11l-1.5 1.5L10 14"/></svg>'
 
 /**
- * A bar's buttons as HTML, for whatever draws a block: Wrap lines, on as a
- * block starts, and Copy. The same every time, with nothing of the block in
- * them.
+ * A bar's buttons as HTML, for whatever draws a block: Wrap lines, saying
+ * whether blocks wrap now, and Copy. Nothing of the block is in them.
+ *
+ * @returns {string}
  */
-export const CODE_BUTTONS =
-  `<button type="button" class="${BUTTON} ${WRAP}" aria-label="Wrap lines" aria-pressed="true">${WRAP_ICON}</button>` +
+export const codeButtons = () =>
+  `<button type="button" class="${BUTTON} ${WRAP}" aria-label="Wrap lines" aria-pressed="${wrapping}">${WRAP_ICON}</button>` +
   `<button type="button" class="${BUTTON} code-copy" aria-label="Copy"><i class="${COPY}" aria-hidden="true"></i></button>`
 
 /**
@@ -158,16 +163,17 @@ export function codeButtonAt(event) {
 export const isWrapButton = button => button.classList.contains(WRAP)
 
 /**
- * Wrap a button's block's lines, or keep them as written, whichever it
- * wasn't doing.
+ * Have every code block wrap its lines, or keep them as written: those in
+ * the page, their Wrap lines buttons saying so, and those drawn after.
  *
- * @param {Element} button - Its Wrap lines button
+ * @param {boolean} on
  */
-export function toggleWrap(button) {
-  const block = button.closest('pre')
-  if (!block) return
-  const unwrapped = block.classList.toggle(UNWRAPPED)
-  button.setAttribute('aria-pressed', String(!unwrapped))
+export function showWrapping(on) {
+  wrapping = on
+  document.documentElement.classList.toggle(UNWRAPPED, !on)
+  for (const button of document.querySelectorAll(`button.${WRAP}`)) {
+    button.setAttribute('aria-pressed', String(on))
+  }
 }
 
 /**

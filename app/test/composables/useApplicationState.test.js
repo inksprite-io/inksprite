@@ -261,6 +261,25 @@ describe('useApplicationState', () => {
     })
   })
 
+  describe('wrapCode', () => {
+    it('is on until switched off, app-wide, and goes with the settings', () => {
+      const a = useApplicationState()
+      const b = useApplicationState()
+      expect(a.wrapCode.value).toBe(true)
+      a.setWrapCode(false)
+      expect(b.wrapCode.value).toBe(false)
+      expect(a.settingsForBackup().wrapCode).toBe(false)
+
+      a.restoreSettings({ wrapCode: true })
+      expect(b.wrapCode.value).toBe(true)
+      // A file from before it was kept leaves it.
+      a.setWrapCode(false)
+      a.restoreSettings({ theme: 'dark' })
+      expect(b.wrapCode.value).toBe(false)
+      a.setWrapCode(true)
+    })
+  })
+
   describe('toolsGiven', () => {
     it('is not given until it is, on this device', () => {
       const state = useApplicationState()
@@ -453,6 +472,7 @@ describe('useApplicationState', () => {
         askBeforeExploring: true,
         toolsOff: [],
         nsfwProfiles: true,
+        wrapCode: true,
         roleplay: true,
         python: true,
         terminal: false,

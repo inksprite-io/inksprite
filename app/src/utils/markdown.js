@@ -42,7 +42,7 @@
 
 import { Marked, Renderer } from 'marked'
 import he from 'he'
-import { CODE_BUTTONS, languageLabel, languageOf } from './codeBlocks.js'
+import { codeButtons, languageLabel, languageOf } from './codeBlocks.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
@@ -194,7 +194,7 @@ const reader = new Marked({
       }
       const language = languageOf(token.lang)
       const named = language ? ` data-language="${escapeHtml(languageLabel(language))}"` : ''
-      const bar = `<div class="code-bar"${named}>${CODE_BUTTONS}</div>`
+      const bar = `<div class="code-bar"${named}>${codeButtons()}</div>`
       return OPEN + bar + plain.code(token).slice(OPEN.length)
     },
 

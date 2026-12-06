@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { useCodeBlocks } from '@/composables/useCodeBlocks.js'
-import { CODE_BUTTONS } from '@/utils/codeBlocks.js'
+import { useApplicationState } from '@/composables/useApplicationState.js'
+import { codeButtons, showWrapping } from '@/utils/codeBlocks.js'
 
 const { toast } = vi.hoisted(() => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 vi.mock('@/composables/useToast.js', () => ({ useToast: () => toast }))
@@ -18,7 +19,7 @@ const App = defineComponent({
 /** A block somewhere in the page, as a chat or the editor draws one. */
 const blockOf = text => {
   const pre = document.createElement('pre')
-  pre.innerHTML = `<div class="code-bar">${CODE_BUTTONS}</div>`
+  pre.innerHTML = `<div class="code-bar">${codeButtons()}</div>`
   pre.appendChild(document.createElement('code')).textContent = text
   document.body.append(pre)
   return pre
@@ -26,6 +27,9 @@ const blockOf = text => {
 
 const wrapOf = pre => /** @type {HTMLButtonElement} */ (pre.querySelector('.code-wrap'))
 const copyOf = pre => /** @type {HTMLButtonElement} */ (pre.querySelector('.code-copy'))
+
+/** Whether the page has every block keep its lines as written. */
+const unwrapped = () => document.documentElement.classList.contains('code-nowrap')
 
 describe('useCodeBlocks', () => {
   const writeText = vi.fn()
@@ -41,6 +45,8 @@ describe('useCodeBlocks', () => {
   })
   afterEach(() => {
     app?.unmount()
+    useApplicationState().setWrapCode(true)
+    showWrapping(true)
     document.body.replaceChildren()
     vi.restoreAllMocks()
   })
@@ -53,23 +59,39 @@ describe('useCodeBlocks', () => {
 
     expect(writeText).toHaveBeenCalledWith('const a = 1')
     expect(copyOf(pre).getAttribute('aria-label')).toBe('Copied')
-    expect(pre.classList.contains('code-nowrap')).toBe(false)
+    expect(unwrapped()).toBe(false)
     expect(toast.success).not.toHaveBeenCalled()
     expect(toast.error).not.toHaveBeenCalled()
   })
 
-  it('keeps a block’s lines as written when its Wrap lines is pressed, and copies nothing', async () => {
+  it('keeps every block’s lines as written when any Wrap lines is pressed, and keeps the choice', async () => {
     const pre = blockOf('const a = 1')
+    const other = blockOf('const b = 2')
 
     wrapOf(pre).click()
     await flushPromises()
 
-    expect(pre.classList.contains('code-nowrap')).toBe(true)
+    expect(useApplicationState().wrapCode.value).toBe(false)
+    expect(unwrapped()).toBe(true)
     expect(wrapOf(pre).getAttribute('aria-pressed')).toBe('false')
+    expect(wrapOf(other).getAttribute('aria-pressed')).toBe('false')
     expect(writeText).not.toHaveBeenCalled()
 
-    wrapOf(pre).click()
-    expect(pre.classList.contains('code-nowrap')).toBe(false)
+    wrapOf(other).click()
+    await flushPromises()
+
+    expect(useApplicationState().wrapCode.value).toBe(true)
+    expect(unwrapped()).toBe(false)
+    expect(wrapOf(pre).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('draws the page as the kept choice has it, from the start', async () => {
+    app?.unmount()
+    useApplicationState().setWrapCode(false)
+    app = mount(App, { attachTo: document.body })
+
+    expect(unwrapped()).toBe(true)
+    expect(wrapOf(blockOf('const a = 1')).getAttribute('aria-pressed')).toBe('false')
   })
 
   it('does nothing for a click anywhere else', async () => {
@@ -81,7 +103,7 @@ describe('useCodeBlocks', () => {
     await flushPromises()
 
     expect(writeText).not.toHaveBeenCalled()
-    expect(pre.classList.contains('code-nowrap')).toBe(false)
+    expect(unwrapped()).toBe(false)
   })
 
   it('says a copy couldn’t be made, and leaves the button as it was', async () => {
@@ -107,6 +129,7 @@ describe('useCodeBlocks', () => {
     await flushPromises()
 
     expect(writeText).not.toHaveBeenCalled()
-    expect(pre.classList.contains('code-nowrap')).toBe(false)
+    expect(useApplicationState().wrapCode.value).toBe(true)
+    expect(unwrapped()).toBe(false)
   })
 })

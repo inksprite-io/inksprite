@@ -8,6 +8,7 @@ import { serializeMarkdown } from '../../src/editor/markdown.js'
 import { clearEmptyCode, leaveCode, withLinesBeside } from '../../src/editor/codeBlocks.js'
 import { insertCodeBlock } from '../../src/editor/insert.js'
 import { schema } from '../../src/editor/schema.js'
+import { showWrapping } from '../../src/utils/codeBlocks.js'
 
 const { code_block } = schema.nodes
 
@@ -352,7 +353,7 @@ describe('a code block drawn in the editor', () => {
     expect(menu(viewOf('```Python\na\n```')).value).toBe('python')
     view.destroy()
     expect(menu(viewOf('```\na\n```')).value).toBe('')
-    expect(menu(view).selectedOptions[0].textContent).toBe('Plain text')
+    expect(menu(view).selectedOptions[0].textContent).toBe('Text')
   })
 
   it('lists a language it doesn’t know as it was written', () => {
@@ -360,7 +361,7 @@ describe('a code block drawn in the editor', () => {
 
     expect(select.value).toBe('brainfuck')
     expect([...select.options].slice(0, 3).map(option => option.textContent)).toEqual([
-      'Plain text',
+      'Text',
       'brainfuck',
       'Bash',
     ])
@@ -379,7 +380,7 @@ describe('a code block drawn in the editor', () => {
     expect(select.value).toBe('python')
   })
 
-  it('takes the language away for Plain text', () => {
+  it('takes the language away for Text', () => {
     const editorView = viewOf('```js\nconst a = 1\n```')
 
     menu(editorView).value = ''
@@ -402,16 +403,16 @@ describe('a code block drawn in the editor', () => {
     expect(menu(viewOf('```js\nconst a = 1\n```', false)).disabled).toBe(true)
   })
 
-  it('keeps its lines as written once Wrap lines is off, through whatever is typed after', () => {
-    const editorView = viewOf('```js\nconst a = 1\n```')
-    const block = pre(editorView)
+  it('has its Wrap lines say whether blocks wrap as it is drawn', () => {
+    const wrap = editorView => pre(editorView).querySelector('.code-wrap')
 
-    block.classList.add('code-nowrap')
-    editorView.dispatch(editorView.state.tr.insertText('!', 2))
-
-    expect(pre(editorView)).toBe(block)
-    expect(block.classList.contains('code-nowrap')).toBe(true)
-    expect(block.querySelector('code').textContent).toBe('c!onst a = 1')
+    expect(wrap(viewOf('```js\nconst a = 1\n```')).getAttribute('aria-pressed')).toBe('true')
+    showWrapping(false)
+    try {
+      expect(wrap(viewOf('```js\nconst a = 1\n```')).getAttribute('aria-pressed')).toBe('false')
+    } finally {
+      showWrapping(true)
+    }
   })
 
   it('leaves the keys of the editor alone', () => {

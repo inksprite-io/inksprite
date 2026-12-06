@@ -1,23 +1,23 @@
 /* global MouseEvent */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
-  CODE_BUTTONS,
   LANGUAGES,
   codeButtonAt,
+  codeButtons,
   codeFor,
   isWrapButton,
   languageLabel,
   languageNamed,
   languageOf,
   showCopied,
-  toggleWrap,
+  showWrapping,
   withLanguage,
 } from '../../src/utils/codeBlocks.js'
 
 /** A block as it is drawn: its bar, then its text. */
 const blockOf = text => {
   const pre = document.createElement('pre')
-  pre.innerHTML = `<div class="code-bar">${CODE_BUTTONS}</div>`
+  pre.innerHTML = `<div class="code-bar">${codeButtons()}</div>`
   pre.appendChild(document.createElement('code')).textContent = text
   document.body.append(pre)
   return pre
@@ -86,6 +86,7 @@ describe('a code block’s buttons', () => {
   beforeEach(() => vi.useFakeTimers())
   afterEach(() => {
     vi.useRealTimers()
+    showWrapping(true)
     document.body.replaceChildren()
   })
 
@@ -117,20 +118,22 @@ describe('a code block’s buttons', () => {
     expect(isWrapButton(copyOf(pre))).toBe(false)
   })
 
-  it('keep a block’s lines as written, and wrap them again', () => {
+  it('keep every block’s lines as written, and wrap them again', () => {
+    const page = document.documentElement
     const pre = blockOf('const a = 1')
     const other = blockOf('const b = 2')
 
-    toggleWrap(wrapOf(pre))
-    expect(pre.classList.contains('code-nowrap')).toBe(true)
+    showWrapping(false)
+    expect(page.classList.contains('code-nowrap')).toBe(true)
     expect(wrapOf(pre).getAttribute('aria-pressed')).toBe('false')
-    // Its own block's alone.
-    expect(other.classList.contains('code-nowrap')).toBe(false)
-    expect(wrapOf(other).getAttribute('aria-pressed')).toBe('true')
+    expect(wrapOf(other).getAttribute('aria-pressed')).toBe('false')
+    // A block drawn after says so too.
+    expect(wrapOf(blockOf('const c = 3')).getAttribute('aria-pressed')).toBe('false')
 
-    toggleWrap(wrapOf(pre))
-    expect(pre.classList.contains('code-nowrap')).toBe(false)
+    showWrapping(true)
+    expect(page.classList.contains('code-nowrap')).toBe(false)
     expect(wrapOf(pre).getAttribute('aria-pressed')).toBe('true')
+    expect(wrapOf(blockOf('const d = 4')).getAttribute('aria-pressed')).toBe('true')
   })
 
   it('copy their block’s code, without the newline a renderer ends it with', () => {
@@ -150,7 +153,7 @@ describe('a code block’s buttons', () => {
 
   it('copy nothing where they are in no block', () => {
     const bar = document.createElement('div')
-    bar.innerHTML = CODE_BUTTONS
+    bar.innerHTML = codeButtons()
 
     expect(codeFor(bar.querySelector('.code-copy'))).toBeNull()
   })

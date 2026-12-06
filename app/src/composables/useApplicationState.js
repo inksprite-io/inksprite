@@ -65,6 +65,9 @@ const defaultState = {
     // Off until the writer switches it on, so nobody meets them by opening a
     // menu.
     nsfwProfiles: false,
+    // Whether a code block's lines wrap, in every block at once, switched by
+    // any block's Wrap lines. On until the writer switches it off.
+    wrapCode: true,
     // Legacy: the profiles whose chats ran Python, from before a profile and
     // a chat said which of their tools are on. Read once, as each profile's
     // and chat's tools are given them (composables/useToolChoices.js).
@@ -266,6 +269,7 @@ if (typeof window !== 'undefined') {
  * @property {string[]} [toolsOff] - The app's own tools switched off for the
  *   whole app, by name
  * @property {boolean} nsfwProfiles
+ * @property {boolean} wrapCode - Whether code blocks wrap their lines
  * @property {boolean} roleplay - Whether the Roleplay extension is on
  * @property {boolean} python - Whether the Python extension is on
  * @property {boolean} [terminal] - Whether the Terminal extension is on
@@ -387,6 +391,8 @@ function workflowFrom(settings) {
  *   setAskBeforeExploring: (ask: boolean) => void,
  *   nsfwProfiles: import('vue').ComputedRef<boolean>,
  *   setNsfwProfiles: (on: boolean) => void,
+ *   wrapCode: import('vue').ComputedRef<boolean>,
+ *   setWrapCode: (on: boolean) => void,
  *   pythonProfiles: import('vue').ComputedRef<string[]|null>,
  *   pythonTimeLimit: import('vue').ComputedRef<number>,
  *   setPythonTimeLimit: (seconds: number) => void,
@@ -678,6 +684,21 @@ export function useApplicationState() {
   const setNsfwProfiles = on => {
     if (!state.value.system) state.value.system = {}
     state.value.system.nsfwProfiles = on === true
+  }
+
+  /**
+   * Whether code blocks wrap their lines, every one of them: a block's Wrap
+   * lines switches it for all. On unless switched off.
+   * @type {import('vue').ComputedRef<boolean>}
+   */
+  const wrapCode = computed(() => state.value.system?.wrapCode !== false)
+
+  /**
+   * @param {boolean} on
+   */
+  const setWrapCode = on => {
+    if (!state.value.system) state.value.system = {}
+    state.value.system.wrapCode = on !== false
   }
 
   /**
@@ -1050,6 +1071,7 @@ export function useApplicationState() {
         askBeforeExploring: askBeforeExploring.value,
         toolsOff: toolsOff.value,
         nsfwProfiles: nsfwProfiles.value,
+        wrapCode: wrapCode.value,
         roleplay: extensionOn('roleplay') === true,
         python: extensionOn('python') === true,
         terminal: extensionOn('terminal') === true,
@@ -1104,6 +1126,7 @@ export function useApplicationState() {
       state.value.system.toolsOff = settings.toolsOff.filter(name => typeof name === 'string')
     }
     if (typeof settings.nsfwProfiles === 'boolean') setNsfwProfiles(settings.nsfwProfiles)
+    if (typeof settings.wrapCode === 'boolean') setWrapCode(settings.wrapCode)
     if (typeof settings.roleplay === 'boolean') setExtension('roleplay', settings.roleplay)
     if (typeof settings.python === 'boolean') setExtension('python', settings.python)
     if (typeof settings.terminal === 'boolean') setExtension('terminal', settings.terminal)
@@ -1192,6 +1215,10 @@ export function useApplicationState() {
     setToolOff,
     nsfwProfiles,
     setNsfwProfiles,
+
+    // Whether code blocks wrap their lines
+    wrapCode,
+    setWrapCode,
 
     // The experimental skills switched on
 

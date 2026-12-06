@@ -2,27 +2,39 @@
  * @module composables/useCodeBlocks
  * @description Answers the buttons in a code block's bar, wherever a block
  * is drawn: in the editor, a chat, or a file's text (see
- * `utils/codeBlocks.js`).
+ * `utils/codeBlocks.js`), and has every block wrap its lines or not, as the
+ * app's state says.
  */
 
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
+import { useApplicationState } from './useApplicationState.js'
 import { useToast } from './useToast.js'
-import { codeButtonAt, codeFor, isWrapButton, showCopied, toggleWrap } from '@/utils/codeBlocks.js'
+import {
+  codeButtonAt,
+  codeFor,
+  isWrapButton,
+  showCopied,
+  showWrapping,
+} from '@/utils/codeBlocks.js'
 
 /**
  * For as long as the component using it is mounted, a click on a code
- * block's Wrap lines button wraps its lines or stops wrapping them, and one
- * on its Copy button puts its code on the clipboard. Quietly, past the Copy
- * button's tick: only a copy that could not be made is worth a word.
+ * block's Wrap lines button wraps every block's lines or stops wrapping
+ * them, and one on its Copy button puts its code on the clipboard. Quietly,
+ * past the Copy button's tick: only a copy that could not be made is worth a
+ * word.
  */
 export function useCodeBlocks() {
   const toast = useToast()
+  const { wrapCode, setWrapCode } = useApplicationState()
+
+  watch(wrapCode, showWrapping, { immediate: true })
 
   /** @param {MouseEvent} event */
   const onClick = async event => {
     const button = codeButtonAt(event)
     if (!button) return
-    if (isWrapButton(button)) return toggleWrap(button)
+    if (isWrapButton(button)) return setWrapCode(!wrapCode.value)
     const code = codeFor(button)
     if (code === null) return
     try {

@@ -2,11 +2,11 @@ import { describe, it, expect, beforeAll, vi } from 'vitest'
 import { fenceShut, renderMarkdown, stripMarkdown } from '../../src/utils/markdown'
 import { loadMath } from '../../src/utils/math'
 import { drawDiagram } from '../../src/utils/diagrams'
-import { CODE_BUTTONS } from '../../src/utils/codeBlocks'
+import { codeButtons } from '../../src/utils/codeBlocks'
 
 /** A code block as it is rendered: its bar, naming its language if it has one, then its text. */
 const block = (code, language = '', named = language) =>
-  `<pre><div class="code-bar"${named ? ` data-language="${named}"` : ''}>${CODE_BUTTONS}</div>` +
+  `<pre><div class="code-bar"${named ? ` data-language="${named}"` : ''}>${codeButtons()}</div>` +
   `<code${language ? ` class="language-${language}"` : ''}>${code}\n</code></pre>\n`
 
 // Mermaid needs a browser's layout to draw: here it draws a box for anything

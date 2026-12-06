@@ -104,9 +104,10 @@
 }
 
 /* A code block: its bar, then its text. Its lines wrap, as ProseMirror's own
-   style has them; with Wrap lines off they are kept as written, for what is
-   drawn in characters, and the text scrolls sideways inside the block, under
-   a bar that stays where it is. */
+   style has them; with Wrap lines off, a class on the page for every block,
+   they are kept as written, for what is drawn in characters, and the text
+   scrolls sideways inside the block, under a bar that stays where it is. A
+   print wraps them whatever the page says. */
 .prose pre {
   padding: 0;
   color: var(--code-text);
@@ -120,7 +121,7 @@
   overflow-wrap: break-word;
 }
 
-.prose pre.code-nowrap > code {
+.code-nowrap .prose:not(.print-page) pre > code {
   overflow-x: auto;
   white-space: pre;
 }
@@ -223,7 +224,7 @@
 }
 
 /* Wrap lines, while it is on. */
-.code-wrap[aria-pressed='true'] {
+:root:not(.code-nowrap) .code-wrap {
   color: var(--code-text);
 }
 
