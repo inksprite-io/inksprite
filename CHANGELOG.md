@@ -58,6 +58,8 @@ that syncs.
   in the same boxes, with the answer in bold. The oracle's answer starts
   with a capital, a table's options show without their quotes, and a tarot
   draw shows a card to a line.
+- Your own `/roll` shows only its total. Clicking its die shows the dice
+  that made it. They used to show above every total.
 - In a chat widened to fill the window, text runs the width of its column.
   It used to stop short of it.
 - A document keeps `[!NOTE]` and the like as you wrote them, so a callout
