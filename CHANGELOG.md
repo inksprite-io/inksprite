@@ -6,6 +6,101 @@ published, not with each change. The release workflow puts the section
 for its tag at the top of the release's notes.
 -->
 
+## v0.1.0-dev.36
+
+Find in a PDF, contents you can fold and search, and a bar on every code
+block for its language, wrapping and copying. A resolved comment keeps its
+place in the text, deleting a comment is final, and text you copy out no
+longer carries the marks of its comments and suggestions. Update inksprite
+on every device that syncs.
+
+- Command-F (Control-F on Windows and Linux) finds in a PDF, on every page,
+  and so does **Find** on the tab strip. A match you pick in the project's
+  search opens its PDF with the find on that match. It used to open the
+  PDF at the match's page.
+- A PDF opens where you left it when you come back to its tab. It used to
+  open at its first page.
+- In **Contents**, an entry that holds others folds. The button beside the
+  heading folds them all, or opens them all, and the magnifier there
+  searches the list.
+- A code block has a bar across its top, in the editor and in a chat: its
+  language, a button that wraps its lines and a button that copies its
+  code. In the editor the language is a menu.
+- A code block's lines wrap in the editor again, as they do in a chat.
+  Since v0.1.0-dev.34 a wide block had scrolled sideways there. The wrap
+  button stops the wrapping for one block, which then scrolls sideways.
+  The block wraps again the next time you open its document or come back
+  to its tab.
+- You can get out of a code block that begins or ends a document: an arrow
+  key or a click past it makes a line of normal text there, and a new code
+  block is made with one. Backspace or Delete in an empty code block makes
+  it a line of normal text.
+- Headings are quieter: one weight for all of them, and the first a little
+  smaller. Headings 5 and 6 now look like headings, the size of the text
+  and the sixth in italics. They used to look like normal text.
+- A code block is light in the light theme. It used to be near black in
+  both themes. Code in a sentence has the same ground, and is no longer
+  bold.
+- **Convert to Markdown?** has the chip a chat has, for its model and its
+  reasoning effort. It says about how many tokens the conversion takes,
+  and an estimate of the cost for a model whose price is listed. It used
+  to say how many requests.
+- After its own edit to a document, the chat's model is no longer told
+  that the document has changed. It is still told when you change one.
+- The card library blurs NSFW and NSFL pictures each time it opens, even
+  if you had turned the blurring off. The eye beside the search shows them
+  until the library is closed.
+
+Comments:
+
+- You can comment on words in a code block. A comment made there used to
+  be listed as one whose passage was deleted, and one made before this
+  release still is.
+- When the model suggests a change to code, the block shows the lines it
+  changes: the old ones struck through, the new ones underlined. You accept
+  or reject each group of changed lines on its own, and the comments on the
+  other lines stay. It used to take out the whole block and put in a new
+  one, which resolved every comment on it. In a document linked to a Google
+  Doc, a changed line goes to the Doc as a suggestion.
+- **Reopen** opens a resolved comment on its own words, wherever your edits
+  have taken them. It used to look for the words, and couldn't find them
+  after some edits.
+- Click a resolved comment in the **Comments** tab to see its passage, tinted
+  while it's picked. One you resolved before this release kept no place:
+  clicking it shows nothing, and **Reopen** still looks for its words.
+- Command-Z (Control-Z on Windows and Linux) in the text no longer takes
+  back a resolve. **Reopen** does, and so does Command-Z in the **Comments**
+  tab. A comment resolved because an edit took its words out, the model's
+  or a suggestion you accepted, still opens again when you undo the edit or
+  restore a version from before it.
+- Deleting a comment is final. Command-Z in the **Comments** tab used to
+  bring one back. Now it doesn't, and it takes back nothing you did there
+  before the delete.
+- In a chat set to **Suggesting**, the model resolves a comment at once. It
+  used to wait in the chat for you to accept it. **Reopen** brings the
+  comment back.
+- A comment on words that end with `{` is kept when its document is opened
+  again. Its markup used to show in the text.
+- Text you copy, cut or drag out of a document no longer takes a comment's
+  highlight or a suggestion's underline and strike-through into other apps.
+  A suggestion's words come plain: what it takes out, then what it puts in.
+  **Copy as Markdown** leaves the markup out.
+
+Sync and backup:
+
+- Once a comment is resolved in this version, its project stops syncing to
+  a device that hasn't been updated, yours or a friend's, until it is.
+- A backup that holds one opens only in this version or later.
+- On a device that hasn't been updated, a comment or a suggestion on code
+  shows as its markup, in the code.
+
+Security:
+
+- A web page or an epub you import, or a page the model reads, could carry
+  marks that inksprite read as a comment or a suggestion. A suggestion read
+  that way had no card, so nothing could accept or reject it. inksprite no
+  longer reads those marks.
+
 ## v0.1.0-dev.35
 
 inksprite.io has a front page. Comments are highlighted in violet, and undo
