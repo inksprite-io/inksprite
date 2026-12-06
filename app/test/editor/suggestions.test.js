@@ -38,6 +38,9 @@ const suggested = (before, after) => {
 const acceptAll = (doc, list) => list.reduce((each, id) => acceptSuggestion(each, id), doc)
 const rejectAll = (doc, list) => list.reduce((each, id) => rejectSuggestion(each, id), doc)
 
+/** Markdown as the editor would write it back. */
+const settle = markdown => serializeMarkdown(parseMarkdown(markdown))
+
 const accepted = markdown => serializeMarkdown(acceptSuggestion(parseMarkdown(markdown), ID))
 const rejected = markdown => serializeMarkdown(rejectSuggestion(parseMarkdown(markdown), ID))
 
@@ -79,6 +82,214 @@ describe('the markup', () => {
       'A {++dark ++}{>>s4k2m1<<}{=={++cold++}{>>s4k2m1<<}==}{>>c7k2m1<<}{++ night++}{>>s4k2m1<<}.'
     )
     expect(parseMarkdown(written).eq(around)).toBe(true)
+  })
+})
+
+describe('the markup in code', () => {
+  const CODE = `\`\`\`\nkeep\n{--old line\n--}{>>${ID}<<}{++new line\n++}{>>${ID}<<}keep\n\`\`\``
+
+  it('reads and writes both halves in a code block, with the breaks they hold', () => {
+    const doc = parseMarkdown(CODE)
+    expect(doc.childCount).toBe(1)
+    expect(doc.firstChild.type.name).toBe('code_block')
+    expect(doc.firstChild.textContent).toBe('keep\nold line\nnew line\nkeep')
+    expect(suggestionsIn(doc)).toEqual([ID])
+    expect(changeOf(doc, ID)).toEqual({ out: 'old line', in: 'new line' })
+    expect(serializeMarkdown(doc)).toBe(CODE)
+    expect(serializeMarkdown(acceptSuggestion(doc, ID))).toBe('```\nkeep\nnew line\nkeep\n```')
+    expect(serializeMarkdown(rejectSuggestion(doc, ID))).toBe('```\nkeep\nold line\nkeep\n```')
+  })
+
+  it('writes a half over lines as one, parted only where a comment starts or ends in it', () => {
+    const plainHalf = `\`\`\`\nkeep{--\none\ntwo--}{>>${ID}<<}\n\`\`\``
+    expect(settle(plainHalf)).toBe(plainHalf)
+    expect(changeOf(parseMarkdown(plainHalf), ID).out).toBe('one\ntwo')
+    const commented = `\`\`\`\n{=={--one--}{>>${ID}<<}==}{>>c7k2m1<<}{--\ntwo\n--}{>>${ID}<<}keep\n\`\`\``
+    expect(settle(commented)).toBe(commented)
+    const doc = parseMarkdown(commented)
+    expect(doc.firstChild.textContent).toBe('one\ntwo\nkeep')
+    expect(serializeMarkdown(acceptSuggestion(doc, ID))).toBe('```\nkeep\n```')
+  })
+
+  it('sits inside a comment, and a comment inside it in pieces', () => {
+    const inside = `\`\`\`\nA {==dark {--cold--}{>>${ID}<<} night==}{>>c7k2m1<<}.\n\`\`\``
+    expect(settle(inside)).toBe(inside)
+    const around = parseMarkdown(
+      `\`\`\`\nA {++dark {==cold==}{>>c7k2m1<<} night++}{>>${ID}<<}.\n\`\`\``
+    )
+    const written = serializeMarkdown(around)
+    expect(written).toBe(
+      `\`\`\`\nA {++dark ++}{>>${ID}<<}{=={++cold++}{>>${ID}<<}==}{>>c7k2m1<<}{++ night++}{>>${ID}<<}.\n\`\`\``
+    )
+    expect(parseMarkdown(written).eq(around)).toBe(true)
+  })
+
+  it('keeps a half with no close, a loose close, and an id of another shape as text', () => {
+    for (const text of [
+      'A {++loose half.',
+      `A loose++}{>>${ID}<<} half.`,
+      'A {++short id++}{>>s1<<}.',
+    ]) {
+      const md = `\`\`\`\n${text}\n\`\`\``
+      expect(suggestionsIn(parseMarkdown(md))).toEqual([])
+      expect(parseMarkdown(md).firstChild.textContent).toBe(text)
+      expect(settle(md)).toBe(md)
+    }
+    // Each close ends the last open of its kind before it: the inner half is
+    // read, and the other kind's open and close around it are text.
+    const nested = parseMarkdown(`\`\`\`\n{--a {++b++}{>>s2bbbb<<} c--}{>>${ID}<<}\n\`\`\``)
+    expect(suggestionsIn(nested)).toEqual(['s2bbbb'])
+    expect(nested.firstChild.textContent).toBe(`{--a b c--}{>>${ID}<<}`)
+  })
+
+  it('ends a close at the last open of its kind before it, as a paragraph does', () => {
+    const md = `\`\`\`\nwhile (n) {--n;}\nkeep{--\nold--}{>>${ID}<<}\n\`\`\``
+    const doc = parseMarkdown(md)
+    expect(doc.firstChild.textContent).toBe('while (n) {--n;}\nkeep\nold')
+    expect(changeOf(doc, ID)).toEqual({ out: 'old', in: '' })
+    expect(serializeMarkdown(doc)).toBe(md)
+    expect(serializeMarkdown(acceptSuggestion(doc, ID))).toBe('```\nwhile (n) {--n;}\nkeep\n```')
+  })
+
+  it('reads a line of opens with no close in a time that grows with its length alone', () => {
+    const md = '```\n' + '{++a '.repeat(40000) + '\n```'
+    const started = Date.now()
+    expect(suggestionsIn(parseMarkdown(md))).toEqual([])
+    expect(Date.now() - started).toBeLessThan(1000)
+  })
+})
+
+describe('code changed line by line', () => {
+  const COMMENT = '{==AI agent==}{>>c7k2m1<<}'
+
+  it('changes a line, and keeps the comments on the lines it leaves', () => {
+    const before = `\`\`\`\nYou are an ${COMMENT}.\nSecond line.\nThird line.\n\`\`\``
+    const made = suggested(before, '```\nYou are an AI agent.\nAnother line.\nThird line.\n```')
+    expect(made).toBe(
+      `\`\`\`\nYou are an ${COMMENT}.\n{--Second line.\n--}{>>${ID}<<}{++Another line.\n++}{>>${ID}<<}Third line.\n\`\`\``
+    )
+    expect(accepted(made)).toBe(
+      `\`\`\`\nYou are an ${COMMENT}.\nAnother line.\nThird line.\n\`\`\``
+    )
+    expect(rejected(made)).toBe(before)
+    expect(changeOf(parseMarkdown(made), ID)).toEqual({ out: 'Second line.', in: 'Another line.' })
+  })
+
+  it('takes a line at either end out with the break that keeps the rest of the block whole', () => {
+    expect(suggested('```\nfirst\nkeep\n```', '```\nzeroth\nkeep\n```')).toBe(
+      `\`\`\`\n{--first\n--}{>>${ID}<<}{++zeroth\n++}{>>${ID}<<}keep\n\`\`\``
+    )
+    expect(accepted(suggested('```\nkeep\nlast\n```', '```\nkeep\nnext\n```'))).toBe(
+      '```\nkeep\nnext\n```'
+    )
+    for (const [before, after] of [
+      ['```\nkeep\n```', '```\nkeep\nadded\n```'],
+      ['```\nkeep\ngone\n```', '```\nkeep\n```'],
+      ['```\nkeep\n```', '```\nadded\nkeep\n```'],
+      ['```\ngone\nkeep\n```', '```\nkeep\n```'],
+      ['```\na\nkeep\nb\n```', '```\na\nkeep\n```'],
+    ]) {
+      const made = suggested(before, after)
+      expect(accepted(made), made).toBe(after)
+      expect(rejected(made), made).toBe(before)
+    }
+  })
+
+  it('makes each run of lines changed a suggestion of its own', () => {
+    const made = suggestChange(
+      parseMarkdown('```\none\ntwo\nthree\nfour\n```'),
+      parseMarkdown('```\nONE\ntwo\nthree\nFOUR\n```'),
+      ID,
+      [],
+      ids()
+    )
+    expect(made.ids).toEqual([ID, 'sn0001'])
+    expect(changeOf(made.doc, 'sn0001')).toEqual({ out: 'four', in: 'FOUR' })
+  })
+
+  it('resolves a comment on a line it changes, as on words it changes', () => {
+    const made = suggested(
+      `\`\`\`\nYou are an ${COMMENT}.\nkeep\n\`\`\``,
+      '```\nYou are an assistant.\nkeep\n```'
+    )
+    expect(accepted(made)).toBe('```\nYou are an assistant.\nkeep\n```')
+  })
+
+  it('takes out and puts in whole code that holds what reads as a half', () => {
+    for (const [before, after] of [
+      [
+        '```\nfor (;;) {++count;}\nint old = 2;\n```',
+        '```\nfor (;;) {++count;}\nint fresh = 2;\n```',
+      ],
+      ['```\nwhile (n) {--n;}\nold\n```', '```\nwhile (n) {--n;}\nnew\n```'],
+      ['```\n{-- helpers --}\nold\n```', '```\n{-- helpers --}\nnew\n```'],
+      ['```\nkeep\nold\n```', '```\nkeep\nx = {++y;}\n```'],
+    ]) {
+      const made = suggested(before, after)
+      expect(made, made).toMatch(/^\{--\n```/)
+      expect(accepted(made)).toBe(after)
+      expect(rejected(made)).toBe(before)
+    }
+  })
+
+  it('gives blank lines put in or taken out as their breaks', () => {
+    expect(
+      changeOf(parseMarkdown(suggested('```\none\ntwo\n```', '```\none\n\ntwo\n```')), ID)
+    ).toEqual({
+      out: '',
+      in: '\n',
+    })
+    expect(
+      changeOf(parseMarkdown(suggested('```\none\ntwo\n```', '```\none\n\n\n\ntwo\n```')), ID)
+    ).toEqual({ out: '', in: '\n\n\n' })
+  })
+
+  it('reads a half or a comment back whose words end with an open brace', () => {
+    for (const md of [
+      `\`\`\`js\nfunction {--greet(name) {--}{>>${ID}<<}\n  return name\n}\n\`\`\``,
+      `\`\`\`json\n{--[{--}{>>${ID}<<}"name": 1}]\n\`\`\``,
+      `\`\`\`\nkeep{++\nif (ready) {++}{>>${ID}<<}\n\`\`\``,
+      `\`\`\`\nx = {++a {+++}{>>${ID}<<}\n\`\`\``,
+    ]) {
+      expect(suggestionsIn(parseMarkdown(md)), md).toEqual([ID])
+      expect(settle(md)).toBe(md)
+    }
+    expect(changeOf(parseMarkdown(`\`\`\`\nx = {++a {+++}{>>${ID}<<}\n\`\`\``), ID).in).toBe('a {+')
+    const made = suggested('```\nkeep\nif (ready) {\n```', '```\nkeep\nif (set) {\n```')
+    expect(accepted(made)).toBe('```\nkeep\nif (set) {\n```')
+    expect(rejected(made)).toBe('```\nkeep\nif (ready) {\n```')
+  })
+
+  it('takes out and puts in whole a block with more than a hundred runs of lines changed', () => {
+    const block = (count, changed) =>
+      '```\n' +
+      Array.from({ length: count }, (_, i) => (changed(i) ? `new ${i}` : `line ${i}`)).join('\n') +
+      '\n```'
+    const before = block(204, () => false)
+    const hundred = suggestChange(
+      parseMarkdown(before),
+      parseMarkdown(block(204, i => i % 2 === 1 && i < 200)),
+      ID,
+      [],
+      ids()
+    )
+    expect(hundred.ids).toHaveLength(100)
+    const more = suggested(
+      before,
+      block(204, i => i % 2 === 1)
+    )
+    expect(more).toMatch(/^\{--\n```/)
+    expect(accepted(more)).toBe(block(204, i => i % 2 === 1))
+  })
+
+  it('takes out and puts in whole a block with no line kept, a diagram, or one of another language', () => {
+    expect(suggested('```\nx = 1\n```', '```\nx = 2\n```')).toBe(
+      `{--\n\`\`\`\nx = 1\n\`\`\`\n--}{>>${ID}<<}\n\n{++\n\`\`\`\nx = 2\n\`\`\`\n++}{>>${ID}<<}`
+    )
+    expect(
+      suggested('```mermaid\ngraph TD\nA --> B\n```', '```mermaid\ngraph TD\nA --> C\n```')
+    ).toMatch(/^\{--\n```mermaid/)
+    expect(suggested('```js\na\nb\n```', '```py\na\nc\n```')).toMatch(/^\{--\n```js/)
   })
 })
 
@@ -496,6 +707,7 @@ const SAMPLE = [
   '| Day | Miles |\n| --- | --- |\n| Mon | 12 |',
   '1. First thing\n2. Second thing',
   '```\ncode stays\n```',
+  '```\nconst {==tide==}{>>c9k2m1<<} = 1\nconst rope = 2\nconst gull = 3\n```',
   '---',
   'Last words of the day.',
 ].join('\n\n')
@@ -504,6 +716,19 @@ const WORDS = ['tide', 'rope', 'gull', 'salt']
 
 /** Edits to the blocks with no words to mark: code changed, code and rules in and out. */
 const blockEdits = [
+  // A line of the code that has several changed, taken out, or one put in.
+  (blocks, next) => {
+    const i = blocks.findIndex(block => block.startsWith('```\nconst'))
+    if (i < 0) return
+    const lines = blocks[i].split('\n')
+    const at = 1 + Math.floor(next() * (lines.length - 2))
+    const word = WORDS[Math.floor(next() * WORDS.length)]
+    const way = next()
+    if (way < 0.4) lines[at] = `const ${word} = ${Math.floor(next() * 9)}`
+    else if (way < 0.7 && lines.length > 3) lines.splice(at, 1)
+    else lines.splice(at + Math.floor(next() * 2), 0, `let ${word} = 0`)
+    blocks[i] = lines.join('\n')
+  },
   (blocks, next) => {
     const i = blocks.findIndex(block => block.startsWith('```'))
     if (i >= 0) blocks[i] = `\`\`\`\n${WORDS[Math.floor(next() * WORDS.length)]} = 1\n\`\`\``

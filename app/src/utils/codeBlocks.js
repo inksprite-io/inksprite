@@ -171,7 +171,8 @@ export function toggleWrap(button) {
 }
 
 /**
- * The code a button copies: its block's text, without the newline a renderer
+ * The code a button copies: its block's text as it stands, without what a
+ * suggestion waiting in it would put in, and without the newline a renderer
  * ends it with.
  *
  * @param {Element} button
@@ -179,7 +180,10 @@ export function toggleWrap(button) {
  */
 export function codeFor(button) {
   const code = button.closest('pre')?.querySelector(':scope > code')
-  return code ? (code.textContent ?? '').replace(/\n$/, '') : null
+  if (!code) return null
+  const standing = /** @type {Element} */ (code.cloneNode(true))
+  for (const put of standing.querySelectorAll('ins')) put.remove()
+  return (standing.textContent ?? '').replace(/\n$/, '')
 }
 
 /** @type {WeakMap<Element, ReturnType<typeof setTimeout>>} */

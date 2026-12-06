@@ -93,7 +93,7 @@ export const OPEN_MARKUP = '{=='
  * Either half of a comment's markup: the open, or the close with the id and,
  * in the old form, what was said. Global, for finding every one.
  */
-const TOKEN_PATTERN = /\{==|==\}\{>>([a-z0-9]{4,12})(?:(:) ?([\s\S]*?))?<<\}/g
+const TOKEN_PATTERN = /\{==(?!=?\}\{>>)|==\}\{>>([a-z0-9]{4,12})(?:(:) ?([\s\S]*?))?<<\}/g
 
 /** The close half alone, for the parser's closing rule. */
 const CLOSE_PATTERN = /^==\}\{>>([a-z0-9]{4,12})(?:: ?[\s\S]*?)?<<\}/
@@ -1755,6 +1755,17 @@ export function plainPassage(markdown) {
 }
 
 /**
+ * Whether a comment opens at a place: `{==`, and not the `{` that words end
+ * with before a close, `{==}{>>id<<}`, which is no open.
+ *
+ * @param {string} src
+ * @param {number} at
+ * @returns {boolean}
+ */
+const opensAt = (src, at) =>
+  src.startsWith(OPEN_MARKUP, at) && !/^=?\}\{>>/.test(src.slice(at + 3, at + 8))
+
+/**
  * Where the close is that ends the comment opening at a place: past every
  * comment that opens and closes inside it. Null when it has none.
  *
@@ -1766,7 +1777,7 @@ export function plainPassage(markdown) {
 function closeOf(src, pos, max) {
   let depth = 0
   for (let at = pos + OPEN_MARKUP.length; at < max; ) {
-    if (src.startsWith(OPEN_MARKUP, at)) {
+    if (opensAt(src, at)) {
       depth++
       at += OPEN_MARKUP.length
       continue
@@ -1828,7 +1839,7 @@ export function commentMarkupPlugin(md) {
     /** @type {(state: import('markdown-it').StateInline, silent: boolean) => boolean} */ (
       (state, silent) => {
         const { src, pos, posMax } = state
-        if (!src.startsWith(OPEN_MARKUP, pos)) return false
+        if (!opensAt(src, pos)) return false
         const close = closeOf(src, pos, posMax)
         if (!close) return false
         if (silent) {

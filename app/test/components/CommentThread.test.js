@@ -258,6 +258,13 @@ describe('CommentThread', () => {
       expect(put.find('[data-comment-passage]').text()).toBe('at dawn')
     })
 
+    it('shows blank lines of code it puts in or takes out as their breaks', async () => {
+      const put = await mountThread({ change: { out: '', in: '\n\n' }, posts: [] })
+      expect(put.find('[data-change-in]').text()).toBe('↵↵')
+      const gone = await mountThread({ change: { out: '\n', in: '' }, posts: [] })
+      expect(gone.find('[data-change-out]').text()).toBe('↵')
+    })
+
     it('says how it was settled, and offers no Reopen', async () => {
       const thread = await mountThread({
         change,

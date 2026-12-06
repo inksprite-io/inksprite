@@ -21,11 +21,16 @@
  * No mark ever stands for a break between blocks, so accepting and
  * rejecting always mean one thing.
  *
+ * A code block is changed line by line: the lines both versions have stay
+ * as they were, comments and all, and each run of lines changed is taken
+ * out and put in whole, with its breaks, its halves written in the code. One
+ * with no line left as it was is taken out and put in whole, and so is a
+ * diagram, which is drawn from its whole text.
+ *
  * A block with no words to mark carries the mark itself, put in or taken
- * out whole: a code block, a rule, a table, an empty block. So does one
- * changed where words cannot be marked: a code block's text, or a table's
- * rows or columns. In the markdown its halves stand on lines of their own
- * around it:
+ * out whole: a rule, a table, an empty block, a code block put in or taken
+ * out. So does one changed where words cannot be marked: a table's rows or
+ * columns. In the markdown its halves stand on lines of their own around it:
  *
  *     {--
  *     ---
@@ -50,6 +55,7 @@ import { Fragment, Slice } from 'prosemirror-model'
 import { Mapping, ReplaceStep, Transform } from 'prosemirror-transform'
 import { schema } from './schema.js'
 import { diffSequences, pairUp, sharedCount } from '../utils/diff.js'
+import { isDiagram } from '../utils/diagrams.js'
 
 /** @typedef {import('prosemirror-model').Node} Node */
 /** @typedef {import('prosemirror-model').Mark} Mark */
@@ -575,15 +581,29 @@ export function changeOf(doc, id) {
 }
 
 /**
+ * Lines of code a suggestion takes out or puts in, without the break at
+ * either end that goes with them, but for blank lines, which are nothing but
+ * their breaks.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function codePiece(text) {
+  const lines = text.replace(/^\n|\n$/g, '')
+  return lines.trim() ? lines : text
+}
+
+/**
  * What a suggestion takes out and what it puts in, as text, piece by piece:
- * each stretch of it, its blocks' words parted by a newline.
+ * each stretch of it, its blocks' words parted by a newline. Lines of code
+ * without the break at either end that goes with them.
  *
  * @param {Node} doc
  * @param {string} id
  * @returns {{out: string[], in: string[]}}
  */
 export function piecesOf(doc, id) {
-  /** @type {Record<string, Array<{to: number, text: string}>>} */
+  /** @type {Record<string, Array<{to: number, text: string, code: boolean}>>} */
   const pieces = { insertion: [], deletion: [] }
   for (const part of partsOf(doc, id)) {
     const list = pieces[part.marks[0].mark.type.name]
@@ -592,10 +612,13 @@ export function piecesOf(doc, id) {
     if (last?.to === part.from) {
       last.text += part.whole ? `\n${text}` : text
       last.to = part.to
-    } else list.push({ to: part.to, text })
+    } else {
+      const code = !part.whole && !!doc.resolve(part.from).parent.type.spec.code
+      list.push({ to: part.to, text, code })
+    }
   }
-  /** @param {Array<{text: string}>} list */
-  const texts = list => list.map(each => each.text)
+  /** @param {Array<{text: string, code: boolean}>} list */
+  const texts = list => list.map(each => (each.code ? codePiece(each.text) : each.text))
   return { out: texts(pieces.deletion), in: texts(pieces.insertion) }
 }
 
@@ -917,10 +940,10 @@ function pairsOf(gone, come) {
 }
 
 /**
- * One block changed into another of its kind: words by words, a list, a
- * quote or an item child by child, a table cell by cell. Of another kind, a
- * table of another shape, or a code block, the one taken out and the other
- * put in.
+ * One block changed into another of its kind: words by words, code line by
+ * line, a list, a quote or an item child by child, a table cell by cell. Of
+ * another kind, a table of another shape, or code with no line left as it
+ * was, the one taken out and the other put in.
  *
  * @param {Node} before
  * @param {Node} after
@@ -930,7 +953,9 @@ function pairsOf(gone, come) {
 function changedOf(before, after, id) {
   if (markupKey(before) === markupKey(after)) {
     if (before.isTextblock) {
-      const words = !before.type.spec.code && wordsChanged(before, after, id)
+      const words = before.type.spec.code
+        ? linesChanged(before, after, id)
+        : wordsChanged(before, after, id)
       if (words) return [words]
     } else if (before.type === schema.nodes.table) {
       const table = tableChanged(before, after, id)
@@ -979,6 +1004,102 @@ function tableChanged(before, after, id) {
     made.push(remadeRow)
   }
   return remade(before, made)
+}
+
+/** An open or a close of either half, as code could hold one. */
+const LIKE_A_HALF = /\{(\+\+|--)|(\+\+|--)\}\{>>/
+
+/**
+ * Past this many runs of lines changed in one code block, the block is taken
+ * out and put in whole: a card for each would be more to settle than the
+ * change is to read.
+ */
+const MOST_LINE_RUNS = 100
+
+/**
+ * A code block's text as lines, without their breaks.
+ *
+ * @param {Node} block
+ * @returns {string[]}
+ */
+const linesOf = block => block.textContent.split('\n')
+
+/**
+ * Where each of some lines starts in the text they make, and where the text
+ * ends, after the last.
+ *
+ * @param {string[]} lines
+ * @returns {number[]}
+ */
+function startsOf(lines) {
+  const starts = [0]
+  for (const line of lines) starts.push(starts[starts.length - 1] + line.length + 1)
+  starts[starts.length - 1]--
+  return starts
+}
+
+/**
+ * A code block changed into another, line by line: the lines both have as
+ * `before` has them, comments and all, and each run of the others taken out
+ * and put in whole, as one change. A line goes with its break, so that what
+ * a change takes out and what it puts in each start a line of their own: the
+ * break after it, or for a run that ends the block, the one before it. Null
+ * where no line is left as it was, which is the one block taken out and the
+ * other put in; where the change is too large to lay out; for a diagram,
+ * which is drawn from its whole text and would be drawn from both; and for
+ * code that holds what reads as a half's markup, `{++count;}` in C, which a
+ * half written beside it would pair with when the text is read again; and
+ * for a rewrite of more than `MOST_LINE_RUNS` runs.
+ *
+ * @param {Node} before
+ * @param {Node} after
+ * @param {string} id
+ * @returns {Node|null}
+ */
+function linesChanged(before, after, id) {
+  if (isDiagram(before.attrs.params)) return null
+  if (LIKE_A_HALF.test(before.textContent) || LIKE_A_HALF.test(after.textContent)) return null
+  const [a, b] = [linesOf(before), linesOf(after)]
+  const steps = latest(diffSequences(a, b, { maxEdits: MAX_EDITS }), a, b)
+  if (!steps || !steps.some(step => step.op === 'equal')) return null
+  const runs = steps.filter(
+    (step, k) => step.op !== 'equal' && (k === 0 || steps[k - 1].op === 'equal')
+  ).length
+  if (runs > MOST_LINE_RUNS) return null
+  const [aAt, bAt] = [startsOf(a), startsOf(b)]
+  /** @type {Node[]} */
+  const content = []
+  /** @param {Node} block @param {number} from @param {number} to @param {(node: Node) => Node} [mark] */
+  const take = (block, from, to, mark = node => node) =>
+    block.content.cut(from, to).forEach(node => content.push(mark(node)))
+  let kept = 0
+  for (let k = 0; k < steps.length; ) {
+    if (steps[k].op === 'equal') {
+      k++
+      continue
+    }
+    // A run of lines changed: those of `a` from the line after the last kept
+    // to the next kept, and the same of `b`.
+    // The steps either side of a run are equal ones.
+    const first = /** @type {{a: number, b: number}|undefined} */ (steps[k - 1])
+    let end = k
+    while (end < steps.length && steps[end].op !== 'equal') end++
+    const next = /** @type {{a: number, b: number}|undefined} */ (steps[end])
+    const [a0, b0] = first ? [first.a + 1, first.b + 1] : [0, 0]
+    const [a1, b1] = next ? [next.a, next.b] : [a.length, b.length]
+    // Ending the block, the run takes the break before it; else the one after.
+    /** @param {number[]} at @param {number} from @param {number} to */
+    const span = (at, from, to) =>
+      next ? [at[from], at[to]] : [from < to ? at[from] - 1 : at[to], at[to]]
+    const [out, put] = [span(aAt, a0, a1), span(bAt, b0, b1)]
+    take(before, kept, out[0])
+    take(before, out[0], out[1], node => marked(node, schema.marks.deletion, id))
+    take(after, put[0], put[1], node => marked(node, schema.marks.insertion, id))
+    kept = out[1]
+    k = end
+  }
+  take(before, kept, before.content.size)
+  return remade(before, content)
 }
 
 /**
@@ -1168,6 +1289,104 @@ function goneIn(node, pos, removable, drops) {
     }
   })
   return all && removable ? null : out
+}
+
+/**
+ * A half of a suggestion read from a code block's text: its kind and id, and
+ * where its words are in the text without the markup.
+ *
+ * @typedef {{kind: 'insertion'|'deletion', id: string, start: number, end: number}} CodeHalf
+ */
+
+/**
+ * A half's open, of either kind: not the `{` a half's words end with, before
+ * its close, `{--}{>>id<<}`, which is no open.
+ */
+const HALF_OPENS = /\{(\+\+(?!\+?\}\{>>)|--(?!-?\}\{>>))/g
+
+/** A half's close, of either kind, with its id. */
+const HALF_CLOSES = /(\+\+|--)\}\{>>([a-z0-9]{4,12})<<\}/g
+
+/**
+ * The halves of suggestions in a code block's text, read as they are in a
+ * paragraph: each close ends the last open of its kind before it, after the
+ * half before, so that an open the code holds for itself, earlier, is the
+ * text it was. Its words run over lines where they do, and an open or a
+ * close left without its other is the text it was. Nothing inside a half is
+ * markup. With the text without the halves' markup, and where a place in
+ * the text is in that.
+ *
+ * @param {string} text
+ * @returns {{text: string, halves: CodeHalf[], at: (place: number) => number}}
+ */
+export function halvesInCode(text) {
+  /** @param {number} place */
+  const same = place => place
+  if (!text.includes('{++') && !text.includes('{--')) return { text, halves: [], at: same }
+  // Every open and close, in the order they are in.
+  const marks = [
+    ...[...text.matchAll(HALF_OPENS)].map(match => ({ match, open: true })),
+    ...[...text.matchAll(HALF_CLOSES)].map(match => ({ match, open: false })),
+  ].sort((a, b) => (a.match.index ?? 0) - (b.match.index ?? 0))
+
+  // The markup taken out, in order: where each piece was, and how much of
+  // it went before.
+  /** @type {Array<[number, number, number]>} */
+  const cuts = []
+  let removed = 0
+  /** @param {number} place @param {number} size */
+  const cut = (place, size) => {
+    cuts.push([place, place + size, removed])
+    removed += size
+  }
+  /** @type {CodeHalf[]} */
+  const halves = []
+  let plain = ''
+  let last = 0
+  /** The last open of each kind since the half before. */
+  /** @type {Record<string, number>} */
+  let opened = {}
+  for (const { match, open } of marks) {
+    const at = match.index ?? 0
+    if (at < last) continue
+    const kind = match[1]
+    if (open) {
+      opened[kind] = at
+      continue
+    }
+    const from = opened[kind]
+    if (from === undefined || from + 3 > at) continue
+    plain += text.slice(last, from)
+    cut(from, 3)
+    const start = plain.length
+    plain += text.slice(from + 3, at)
+    cut(at, match[0].length)
+    halves.push({
+      kind: kind === '++' ? 'insertion' : 'deletion',
+      id: match[2],
+      start,
+      end: plain.length,
+    })
+    last = at + match[0].length
+    opened = {}
+  }
+  if (halves.length === 0) return { text, halves, at: same }
+  plain += text.slice(last)
+
+  /** @param {number} place */
+  const at = place => {
+    let low = 0
+    let high = cuts.length
+    while (low < high) {
+      const mid = (low + high) >> 1
+      if (cuts[mid][0] < place) low = mid + 1
+      else high = mid
+    }
+    if (low === 0) return place
+    const [from, to, before] = cuts[low - 1]
+    return place >= to ? place - before - (to - from) : from - before
+  }
+  return { text: plain, halves, at }
 }
 
 /**

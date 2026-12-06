@@ -127,6 +127,36 @@ describe('suggestions from the edit tools', () => {
     await projectOverview(STORY)
   })
 
+  it('suggests a change to code line by line, and keeps a comment on a line it leaves', async () => {
+    const doc = text('Prompt', '```\nYou are an {==AI agent==}{>>c7k2m1<<}.\nSecond line.\n```', {
+      comments: {
+        c7k2m1: {
+          status: 'open',
+          quote: 'AI agent',
+          posts: [{ author: 'writer', text: 'Which kind?', created: 1 }],
+        },
+      },
+    })
+
+    const result = await executeEditDocument(
+      { path: 'Prompt', old: 'Second line.', new: 'Another line.' },
+      asking()
+    )
+
+    const id = result.suggestion
+    expect(content(doc.id)).toBe(
+      '```\nYou are an {==AI agent==}{>>c7k2m1<<}.' +
+        `{--\nSecond line.--}{>>${id}<<}{++\nAnother line.++}{>>${id}<<}\n\`\`\``
+    )
+    expect(threads(doc.id)[id]).toMatchObject({
+      quote: 'Second line.',
+      suggestion: { text: 'Another line.' },
+    })
+    expect(useComments(STORY).accept(doc.id, id)).toBe(true)
+    expect(content(doc.id)).toBe('```\nYou are an {==AI agent==}{>>c7k2m1<<}.\nAnother line.\n```')
+    expect(threads(doc.id).c7k2m1.status).toBe('open')
+  })
+
   it('writes a change into the text, with a thread for it, in a chat that asks first', async () => {
     const doc = text('Chapter 1', 'A cold night.\n\nThe tide came in.')
 

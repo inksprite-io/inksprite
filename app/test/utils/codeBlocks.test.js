@@ -139,6 +139,15 @@ describe('a code block’s buttons', () => {
     expect(codeFor(copyOf(blockOf('')))).toBe('')
   })
 
+  it('copy the code as it stands, without what a waiting suggestion would put in', () => {
+    const pre = blockOf('')
+    pre.querySelector('code').innerHTML =
+      'keep\n<del class="suggestion">old line\n</del><ins class="suggestion">new line\n</ins>end'
+    expect(codeFor(copyOf(pre))).toBe('keep\nold line\nend')
+    // The block itself is left as it was.
+    expect(pre.querySelector('ins')).not.toBeNull()
+  })
+
   it('copy nothing where they are in no block', () => {
     const bar = document.createElement('div')
     bar.innerHTML = CODE_BUTTONS

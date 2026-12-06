@@ -54,14 +54,15 @@ function languageOf(dom) {
 }
 
 /**
- * A code block. Its text is as written, with no marks but a comment's: code
- * is commented on as any other words are.
+ * A code block. Its text is as written, with no marks but a comment's and a
+ * suggestion's: code is commented on as any other words are, and a change
+ * to it is suggested a line at a time.
  *
  * @type {import('prosemirror-model').NodeSpec}
  */
 const code_block = {
   content: 'text*',
-  marks: 'comment',
+  marks: 'comment insertion deletion',
   group: 'block',
   code: true,
   defining: true,

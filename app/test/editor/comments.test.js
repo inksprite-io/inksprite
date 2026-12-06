@@ -402,6 +402,20 @@ describe('comments in a code block', () => {
     expect(settleMarkdown(three).match(/\{==/g).length).toBeLessThanOrEqual(10000)
   })
 
+  it('reads a comment back whose words end with an open brace, in code and in a paragraph', () => {
+    for (const md of [
+      '```js\nfunction {==greet(name) {==}{>>c7k2m1<<}\n  return name\n}\n```',
+      '```json\n{==[{==}{>>c7k2m1<<}"name": 1}]\n```',
+      'The call {==greet(name) {==}{>>c7k2m1<<} opens it.',
+    ]) {
+      const doc = parseMarkdown(md)
+      const [range] = commentRanges(doc)
+      expect(range?.id, md).toBe('c7k2m1')
+      expect(findComments(md).map(run => run.text)).toEqual([doc.textBetween(range.from, range.to)])
+      expect(settleMarkdown(md)).toBe(md)
+    }
+  })
+
   it('leaves half a comment in code as the characters it is', () => {
     for (const text of ['a {==loose==} highlight', 'x = {>>cabcd<<}', '{== unclosed']) {
       const md = '```\n' + text + '\n```'

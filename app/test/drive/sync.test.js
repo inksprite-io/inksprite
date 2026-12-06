@@ -1414,6 +1414,40 @@ describe('syncDoc, the Doc’s suggestions', () => {
     }
   })
 
+  it('sends the model’s line of code changed to the Doc, and keeps here a line put in', async () => {
+    const mono = line => para([run(line, { weightedFontFamily: { fontFamily: 'Courier New' } })])
+    // Enough words around it that the Doc is not one written in Courier.
+    const intro =
+      'The prompt below is what the model is given at the start of every chat, before ' +
+      'anything is said to it, and the code is the smaller part of this Doc by far.'
+    const code = ['You are an AI agent.', 'Second line.', 'Third line.']
+    for (const [body, made, sent, accepted] of [
+      [
+        '{--Second line.\n--}{>>sabcd9<<}{++Another line.\n++}{>>sabcd9<<}Third line.',
+        models('Second line.', 'Another line.'),
+        1,
+        'Another line.\nThird line.',
+      ],
+      ['{++Put in.\n++}{>>sabcd9<<}Second line.\nThird line.', models('', 'Put in.'), 0, null],
+    ]) {
+      const doc = docOf([para(intro), ...code.map(mono)])
+      const { state } = google(doc)
+      const mine = `${intro}\n\n\`\`\`\nYou are an AI agent.\n${body}\n\`\`\``
+      const first = await sync({ base: baseOf(doc), mine, threads: { sabcd9: made } })
+      const suggested = state.writes.filter(write => write.writeControl?.writeMode === 'SUGGEST')
+      expect(suggested).toHaveLength(sent)
+      expect(text(state.doc)).toBe(`${intro}\n\n\`\`\`\n${code.join('\n')}\n\`\`\``)
+      expect(serializeMarkdown(first.doc)).toBe(as(mine))
+      if (accepted) {
+        const ids = new Set(state.doc.suggestions.map(each => each.suggestionId))
+        expect(readDoc(state.doc, { accepted: ids }).markdown).toBe(
+          `${intro}\n\n\`\`\`\nYou are an AI agent.\n${accepted}\n\`\`\``
+        )
+        expect(first.threads.sabcd9.google).toMatchObject({ doc: 'doc-1', status: 'open' })
+      } else expect(first.threads.sabcd9).not.toHaveProperty('google')
+    }
+  })
+
   it('keeps here one of the model’s that parts a paragraph, or joins two', async () => {
     for (const mine of [
       'The ferry left{-- at six--}{>>sabcd9<<}.\n\n{++At six.++}{>>sabcd9<<}\n\nGulls came in.',

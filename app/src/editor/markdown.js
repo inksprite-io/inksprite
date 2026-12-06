@@ -67,7 +67,12 @@ import {
   renderMarkup,
   settleComments,
 } from './comments.js'
-import { SUGGESTION_MARKUP, closeSuggestion, suggestionMarkupPlugin } from './suggestions.js'
+import {
+  SUGGESTION_MARKUP,
+  closeSuggestion,
+  halvesInCode,
+  suggestionMarkupPlugin,
+} from './suggestions.js'
 
 /**
  * @typedef {import('prosemirror-model').Node} Node
@@ -336,11 +341,13 @@ function markersFor(text, runs) {
 }
 
 /**
- * A code block read with the comments on its text. Nothing else in a code
- * block is markup, and a comment's has to be, or a passage of code could
- * not be commented on: it is read here as `parseMarkup` reads it everywhere
- * the text is read without the editor, so the two never disagree on which
- * words a comment is on.
+ * A code block read with the comments on its text and the suggestions in it.
+ * Nothing else in a code block is markup, and a comment's has to be, or a
+ * passage of code could not be commented on, and a suggestion's, or code
+ * could not be changed a line at a time. A comment's is read here as
+ * `parseMarkup` reads it everywhere the text is read without the editor, so
+ * the two never disagree on which words a comment is on, and a suggestion's
+ * in what that leaves (`halvesInCode`).
  *
  * @param {(token: Token) => Record<string, unknown>|null} attrsOf
  * @returns {(state: any, token: Token) => void}
@@ -348,10 +355,14 @@ function markersFor(text, runs) {
 const codeHandler = attrsOf => (state, token) => {
   state.openNode(schema.nodes.code_block, attrsOf(token))
   const source = token.content.replace(/\n$/, '')
-  const { text, runs } = parseMarkup(source)
-  // What the document's code comments come to so far, this block's with them.
+  const unmarked = parseMarkup(source)
+  const { text, halves, at } = halvesInCode(unmarked.text)
+  const runs = unmarked.runs.map(run => ({ ...run, start: at(run.start), end: at(run.end) }))
+  // What the document's code comments come to so far, this block's with
+  // them. A suggestion's half is written once, wherever it runs, so it is
+  // not counted.
   const markers = (state.inCode ?? 0) + (runs.length === 0 ? 0 : markersFor(text, runs))
-  if (runs.length === 0) state.addText(text)
+  if (runs.length === 0 && halves.length === 0) state.addText(text)
   // Deeper than a paragraph's comments can nest, or more than a document's
   // code is commented in, the block is the text it was written as: nobody's
   // comments, and the work grows with the depth and with the markers.
@@ -359,25 +370,38 @@ const codeHandler = attrsOf => (state, token) => {
   else {
     state.inCode = markers
     // The runs come in the order they start, the longer first, which is the
-    // order a passage's marks are in. Between two places where one starts or
-    // ends, the text is under those that have started and not ended.
-    const edges = [...new Set([0, text.length, ...runs.flatMap(run => [run.start, run.end])])]
+    // order a passage's marks are in, and the halves in the order they are
+    // in, none over another. Between two places where one starts or ends,
+    // the text is under those that have started and not ended.
+    const edges = [
+      ...new Set([
+        0,
+        text.length,
+        ...runs.flatMap(run => [run.start, run.end]),
+        ...halves.flatMap(half => [half.start, half.end]),
+      ]),
+    ]
     edges.sort((a, b) => a - b)
     /** @type {typeof runs} */
     let over = []
     let next = 0
+    let half = 0
     for (let i = 0; i + 1 < edges.length; i++) {
       const from = edges[i]
       over = over.filter(run => run.end > from)
       for (; next < runs.length && runs[next].start <= from; next++) {
         if (runs[next].end > from) over.push(runs[next])
       }
+      while (half < halves.length && halves[half].end <= from) half++
+      const within = halves[half]?.start <= from ? halves[half] : null
       // The stretch's marks set at once: opened one at a time, each is
       // copied into a new set, and the work grows with their square.
       const ids = [...new Set(over.map(run => run.id))]
+      const marks = ids.map(id => schema.marks.comment.create({ id }))
+      if (within) marks.push(schema.marks[within.kind].create({ id: within.id }))
       const top = state.top()
       const outside = top.marks
-      top.marks = Mark.setFrom(ids.map(id => schema.marks.comment.create({ id })))
+      top.marks = Mark.setFrom(marks)
       state.addText(text.slice(from, edges[i + 1]))
       top.marks = outside
     }
@@ -651,30 +675,64 @@ function endsLine(parent, index) {
 }
 
 /**
+ * A stretch of a code block's text, and what is on it: the comments, and the
+ * half of a suggestion it is in.
+ *
+ * @typedef {{text: string, ids: string[], half: import('prosemirror-model').Mark|undefined}} CodeStretch
+ */
+
+/**
  * A code block as it is written: its text, with the markup of the comments
- * on it. A comment's markup is on one line at a time, as it is on one
- * paragraph at a time elsewhere, so that a line's start in a quote or a
- * list, which is written before each line, is never inside it. The block
- * itself where nothing in it is commented on.
+ * on it and the suggestions in it. A comment's is written on one line at a
+ * time, as it is on one paragraph at a time elsewhere, so that a line's
+ * start in a quote or a list, which is written before each line, is never
+ * inside it where the text is read without the editor (`parseMarkup`). A
+ * suggestion's half runs over the breaks it holds, as it does in a
+ * paragraph, and is written inside the comments, so it is parted wherever
+ * one starts or ends in it. The block itself where nothing in it is marked.
  *
  * @param {Node} node
  * @returns {Node}
  */
-function withCommentMarkup(node) {
-  /** @type {import('./comments.js').Span[]} */
-  const spans = []
-  node.forEach((child, offset) => {
+function withCodeMarkup(node) {
+  let marked = false
+  node.forEach(child => {
+    marked ||= child.marks.length > 0
+  })
+  if (!marked) return node
+  /** @type {CodeStretch[]} */
+  const stretches = []
+  node.forEach(child => {
     const ids = child.marks
       .filter(mark => mark.type === schema.marks.comment)
-      .map(mark => mark.attrs.id)
-    let start = offset
-    for (const line of ids.length > 0 ? (child.text ?? '').split('\n') : []) {
-      for (const id of ids) spans.push({ id, start, end: start + line.length })
-      start += line.length + 1
-    }
+      .map(mark => String(mark.attrs.id))
+      .sort()
+    const half = child.marks.find(
+      mark => mark.type === schema.marks.insertion || mark.type === schema.marks.deletion
+    )
+    ;(child.text ?? '').split('\n').forEach((text, i) => {
+      // A break is on no comment.
+      if (i > 0) stretches.push({ text: '\n', ids: [], half })
+      if (text) stretches.push({ text, ids, half })
+    })
   })
-  if (spans.length === 0) return node
-  return node.type.create(node.attrs, schema.text(renderMarkup(node.textContent, spans)))
+  /** @param {CodeStretch|undefined} a @param {CodeStretch|undefined} b */
+  const oneHalf = (a, b) =>
+    !!a?.half && !!b?.half && a.half.eq(b.half) && a.ids.join() === b.ids.join()
+  let text = ''
+  /** @type {import('./comments.js').Span[]} */
+  const spans = []
+  stretches.forEach((stretch, i) => {
+    const { half } = stretch
+    const kind = /** @type {'insertion'|'deletion'} */ (half?.type.name)
+    const start = text.length
+    if (half && !oneHalf(stretches[i - 1], stretch)) text += SUGGESTION_MARKUP[kind].open
+    text += stretch.text
+    if (half && !oneHalf(stretch, stretches[i + 1])) text += closeSuggestion(kind, half.attrs.id)
+    for (const id of stretch.ids) spans.push({ id, start, end: text.length })
+  })
+  const written = renderMarkup(text, spans)
+  return node.type.create(node.attrs, written ? schema.text(written) : null)
 }
 
 /** @typedef {(state: MarkdownSerializerState, node: Node, parent: Node, index: number) => void} BlockWriter */
@@ -730,7 +788,7 @@ export const serializer = new LinearSerializer(
     },
 
     code_block(state, node, parent, index) {
-      nodes.code_block(state, withCommentMarkup(node), parent, index)
+      nodes.code_block(state, withCodeMarkup(node), parent, index)
     },
 
     text(state, node, parent, index) {

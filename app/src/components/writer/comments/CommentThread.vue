@@ -24,14 +24,14 @@
         data-comment-passage
       >
         <template v-if="change">
-          <s v-if="change.out" data-change-out>{{ change.out }}</s>
+          <s v-if="change.out" data-change-out>{{ shown(change.out) }}</s>
           {{ change.out && change.in ? ' ' : '' }}
           <span
             v-if="change.in"
             class="text-green-700 dark:text-green-400"
             :class="{ 'line-through': state === 'stale' }"
             data-change-in
-            >{{ change.in }}</span
+            >{{ shown(change.in) }}</span
           >
         </template>
         <s v-else-if="state === 'stale'">{{ passage }}</s>
@@ -382,6 +382,16 @@ const fieldClass = computed(() =>
  * @returns {string|null}
  */
 const tip = text => (isMobile.value ? null : text)
+
+/**
+ * A change's words as its card shows them: blank lines of code as the breaks
+ * they are, which would show as nothing.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+const shown = text =>
+  /^\s*$/.test(text) ? '↵'.repeat((text.match(/\n/g) ?? []).length) || text : text
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const host = ref(null)
