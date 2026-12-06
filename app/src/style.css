@@ -233,13 +233,14 @@
    commands are drawn in it too (ChatSegment), so a roll looks the same
    whoever made it. An answer is set as the writer's is: the title quiet, and
    what came back in bold. Any other kind has its title in its colour, as
-   GitHub has an alert's. */
+   GitHub has an alert's. A block, as a paragraph is: words that share their
+   turn keep room for their buttons in a float (ChatSegment), and a box that
+   starts beside it runs under it, where a flex box would narrow to what is
+   left. */
 .callout {
   --callout-tint: var(--p-surface-500);
   --callout-strong: var(--p-surface-600);
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  display: block;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--p-surface-200);
   border-radius: 0.5rem;
@@ -358,6 +359,10 @@
 
 .callout-icon[data-icon='names'] {
   mask-image: url('/static/icons/noun_name_2856497.svg');
+}
+
+.callout-title + .callout-body {
+  margin-top: 0.25rem;
 }
 
 .callout-body > :first-child {

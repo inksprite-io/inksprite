@@ -65,7 +65,7 @@
          model draws a roll in, so a roll looks the same whoever made it. -->
     <div
       v-else-if="command"
-      class="callout"
+      class="callout flex flex-col gap-1"
       :data-callout="callout.kind || 'command'"
       :data-answer="callout.known?.answer || undefined"
     >
