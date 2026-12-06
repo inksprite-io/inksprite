@@ -7,13 +7,14 @@
  * ai/compaction.js; this is the skill that writes one — its prompt, how its
  * request is sampled, and what the writer asked this one to favour.
  *
- * What it is lives in its SKILL.md, in ai/prompts/skills/compact/, beside the Roleplay profiles' wording of it (roleplay.md). Its prompt is the one most
+ * What it is lives in its SKILL.md, beside this. Its prompt is the one most
  * worth rewording by profile: what an editorial chat needs kept (what was
  * decided, what is left to do) throws away exactly what a played-out scene is
- * made of, which is why the Roleplay profile carries a wording of its own.
+ * made of, which is why the Roleplay profiles carry a wording of their own, in
+ * `overrides/<profile id>/SKILL.md` (see ../overrides.js).
  */
 
-import skillFile from '../../prompts/skills/compact/SKILL.md?raw'
+import skillFile from './SKILL.md?raw'
 import { readBuiltInSkill } from '../format.js'
 
 /** @typedef {import('../../tools/registry.js').ToolContext} ToolContext */

@@ -12,7 +12,6 @@
 import chatPrompt from './profiles/default.md?raw'
 import roleplayPrompt from './profiles/roleplay.md?raw'
 import roleplayNsfwPrompt from './profiles/roleplay-nsfw.md?raw'
-import roleplayCompactionPrompt from './skills/compact/roleplay.md?raw'
 import roleplayNote from './profiles/roleplay-note.md?raw'
 import roleplayNsfwNote from './profiles/roleplay-nsfw-note.md?raw'
 
@@ -26,16 +25,6 @@ export const DEFAULT_ROLEPLAY_PROMPT = roleplayPrompt.trim()
  * with more on the end, so each reads as the whole of what its model is told.
  */
 export const DEFAULT_ROLEPLAY_NSFW_PROMPT = roleplayNsfwPrompt.trim()
-
-/**
- * What a roleplay chat's compaction runs under.
- *
- * Not a prompt in the library — it is the Compact skill's, reworded by the
- * Roleplay profile. The default compaction asks what was decided and what is left to
- * do, which is the right question for an editorial chat and throws away
- * exactly what a played-out scene is made of.
- */
-export const ROLEPLAY_COMPACTION_PROMPT = roleplayCompactionPrompt.trim()
 
 /**
  * The author's note a roleplay chat starts with, carried by the Roleplay

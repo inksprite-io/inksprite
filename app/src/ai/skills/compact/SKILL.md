@@ -10,6 +10,6 @@ metadata:
   inksprite-summary: Free up context by summarizing the chat.
 ---
 
-Summarize this chat so that it can be continued in another session. Summarize it so that it can be continued later without the transcript itself.
+Summarize this chat so that it can be continued in another session, without the transcript itself.
 
-Your summary should incorporate any previous summaries. Only this summary will be available in the new session.
+Your summary should incorporate any previous summaries. Only this summary, and any documents in the project, will be available in the new session.

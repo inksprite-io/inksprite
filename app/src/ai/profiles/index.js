@@ -46,11 +46,11 @@ import {
   DEFAULT_CHAT_PROMPT,
   DEFAULT_ROLEPLAY_PROMPT,
   DEFAULT_ROLEPLAY_NSFW_PROMPT,
-  ROLEPLAY_COMPACTION_PROMPT,
   DEFAULT_ROLEPLAY_NOTE,
   DEFAULT_ROLEPLAY_NSFW_NOTE,
 } from '@/ai/prompts/index.js'
 import { KEPT_OPENING } from '@/ai/compaction.js'
+import { shippedSkills } from '@/ai/skills/overrides.js'
 
 /**
  * The settings a profile stamps onto a chat. Every field is one the chat
@@ -130,7 +130,9 @@ export const BLANK_PROFILE_ID = 'builtin_profile_blank'
  * from before that reads them alone.
  *
  * And what a played-out scene is made of is the scenes and the lines, not what
- * was decided and what is left to do. See ai/skills/compact.
+ * was decided and what is left to do: each Roleplay profile words Compact its
+ * own way, in ai/skills/compact/overrides/<its id>/SKILL.md, which
+ * `shippedSkills` reads.
  *
  * A summary leaves the first two messages standing, which is how a scene
  * opens however it was started. See `KEPT_OPENING` in ai/compaction.js.
@@ -138,7 +140,6 @@ export const BLANK_PROFILE_ID = 'builtin_profile_blank'
 const ROLEPLAY_SETTINGS = {
   onlyToolGroups: ['documents'],
   disabledToolGroups: ['rpg', 'skills', 'experimental'],
-  skills: { compact: { prompt: ROLEPLAY_COMPACTION_PROMPT } },
   keptOpening: 2,
 }
 
@@ -157,6 +158,7 @@ export const BUILT_IN_PROFILES = [
       ...ROLEPLAY_SETTINGS,
       prompt: DEFAULT_ROLEPLAY_PROMPT,
       rules: DEFAULT_ROLEPLAY_NOTE,
+      skills: shippedSkills(ROLEPLAY_PROFILE_ID),
     },
   },
   {
@@ -169,6 +171,7 @@ export const BUILT_IN_PROFILES = [
       ...ROLEPLAY_SETTINGS,
       prompt: DEFAULT_ROLEPLAY_NSFW_PROMPT,
       rules: DEFAULT_ROLEPLAY_NSFW_NOTE,
+      skills: shippedSkills(ROLEPLAY_NSFW_PROFILE_ID),
     },
   },
   {

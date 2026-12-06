@@ -5,7 +5,8 @@ import { useChatSettings } from '@/composables/useChatSettings'
 import { useProfiles } from '@/composables/useProfiles'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { CHAT_PROFILE_ID, ROLEPLAY_PROFILE_ID } from '@/ai/profiles/index.js'
-import { DEFAULT_CHAT_PROMPT, ROLEPLAY_COMPACTION_PROMPT } from '@/ai/prompts/index.js'
+import { DEFAULT_CHAT_PROMPT } from '@/ai/prompts/index.js'
+import { shippedSkills } from '@/ai/skills/overrides.js'
 import { COMPACT_PROMPT } from '@/ai/skills/compact/index.js'
 
 vi.mock('@/stores/db', () => ({
@@ -87,6 +88,18 @@ describe('useChatSettings', () => {
       expect(settings().prompt.value).toBe('Answer as the ship.')
     })
 
+    it('takes the wordings of skills the profile it came from ships with', () => {
+      useApplicationState().setExtension('roleplay', true)
+      chat.value = { ...chat.value, profileId: ROLEPLAY_PROFILE_ID }
+
+      const made = settings().newProfile('My roleplay')
+
+      expect(made?.settings.skills).toEqual({
+        compact: { prompt: shippedSkills(ROLEPLAY_PROFILE_ID)?.compact.prompt },
+      })
+      expect(settings().skillPromptOf('compact')).toMatch(/^Summarize this roleplay chat/)
+    })
+
     it('calls it New Profile without a name, and numbers a name already taken', () => {
       settings().newProfile('')
       settings().newProfile('New Profile')
@@ -148,7 +161,9 @@ describe('useChatSettings', () => {
       expect(chatSettings.isSkillReworded('compact')).toBe(true)
       chatSettings.resetSkill('compact')
 
-      expect(chatSettings.skillPromptOf('compact')).toBe(ROLEPLAY_COMPACTION_PROMPT)
+      expect(chatSettings.skillPromptOf('compact')).toBe(
+        shippedSkills(ROLEPLAY_PROFILE_ID)?.compact.prompt
+      )
       expect(chatSettings.isSkillReworded('compact')).toBe(false)
     })
   })
