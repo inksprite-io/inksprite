@@ -231,9 +231,11 @@
 /* A callout (see utils/callouts): a box tinted for its kind, its icon and
    title on its first line and what is in it under them. The writer's own
    commands are drawn in it too (ChatSegment), so a roll looks the same
-   whoever made it. An answer is set as the writer's is: the title quiet, and
-   what came back in bold. Any other kind has its title in its colour, as
-   GitHub has an alert's. A block, as a paragraph is: words that share their
+   whoever made it. An answer has its icon large in a gutter of its own, what
+   was asked small and quiet beside it, and what came back larger and in
+   bold, each kind in a colour of its own that none of GitHub's alerts has.
+   Any other kind has its title in its colour, its icon on the title's line,
+   as GitHub has an alert's. A block, as a paragraph is: words that share their
    turn keep room for their buttons in a float (ChatSegment), and a box that
    starts beside it runs under it, where a flex box would narrow to what is
    left. */
@@ -256,6 +258,21 @@
 .callout:is([data-answer], [data-callout='command']) {
   --callout-tint: var(--p-rose-500);
   --callout-strong: var(--p-rose-600);
+}
+
+.callout[data-callout='oracle'] {
+  --callout-tint: var(--p-indigo-500);
+  --callout-strong: var(--p-indigo-600);
+}
+
+.callout[data-callout='tarot'] {
+  --callout-tint: var(--p-fuchsia-500);
+  --callout-strong: var(--p-fuchsia-600);
+}
+
+.callout[data-callout='names'] {
+  --callout-tint: var(--p-teal-500);
+  --callout-strong: var(--p-teal-600);
 }
 
 .callout[data-callout='note'] {
@@ -290,6 +307,18 @@
 
 .dark .callout:is([data-answer], [data-callout='command']) {
   --callout-strong: var(--p-rose-300);
+}
+
+.dark .callout[data-callout='oracle'] {
+  --callout-strong: var(--p-indigo-300);
+}
+
+.dark .callout[data-callout='tarot'] {
+  --callout-strong: var(--p-fuchsia-300);
+}
+
+.dark .callout[data-callout='names'] {
+  --callout-strong: var(--p-teal-300);
 }
 
 .dark .callout[data-callout='note'] {
@@ -361,8 +390,33 @@
   mask-image: url('/static/icons/noun_name_2856497.svg');
 }
 
-.callout-title + .callout-body {
+.prose .callout-title + .callout-body {
   margin-top: 0.25rem;
+}
+
+/* An answer: its icon in the gutter, the box at least as tall as it. */
+.callout[data-answer] {
+  position: relative;
+  min-height: 3.125rem;
+  padding-left: 3.375rem;
+}
+
+.callout[data-answer] > .callout-icon {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.75rem;
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+.callout[data-answer] > .callout-title {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--p-surface-500);
+}
+
+.dark .callout[data-answer] > .callout-title {
+  color: var(--p-surface-400);
 }
 
 .callout-body > :first-child {
@@ -378,6 +432,8 @@
 }
 
 .callout[data-answer] > .callout-body {
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
   color: var(--p-surface-800);
 }

@@ -472,6 +472,16 @@ describe('a callout', () => {
     expect(callout?.querySelector('.callout-body')?.textContent.trim()).toBe('Something to know.')
   })
 
+  it('puts an answer’s icon in a gutter of its own, and any other’s on its title’s line', () => {
+    const roll = box('> [!roll] d20+4\n> 13')
+    const note = box('> [!NOTE]\n> Something to know.')
+
+    expect(roll?.querySelector(':scope > .callout-icon')).not.toBeNull()
+    expect(roll?.querySelector('.callout-title .callout-icon')).toBeNull()
+    expect(note?.querySelector(':scope > .callout-icon')).toBeNull()
+    expect(note?.querySelector('.callout-title .callout-icon')).not.toBeNull()
+  })
+
   it('draws a kind it doesn’t know as a plain box under its name', () => {
     const callout = box('> [!quest-log]-\n> Find the barrow.')
 

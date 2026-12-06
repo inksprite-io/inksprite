@@ -98,7 +98,6 @@ describe('ChatSegment', () => {
 
     expect(wrapper.find('[data-dice]').text()).toBe('4, 2, 5 → 11')
     expect(wrapper.find('[data-dropped]').exists()).toBe(false)
-    expect(wrapper.text()).toContain('roll3d6+2')
     expect(wrapper.text()).toContain('for strength')
     expect(wrapper.text()).not.toContain('3d6+2 for strength')
     expect(wrapper.text()).toContain('13')

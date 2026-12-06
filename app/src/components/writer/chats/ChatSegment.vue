@@ -69,34 +69,38 @@
       :data-callout="callout.kind || 'command'"
       :data-answer="callout.known?.answer || undefined"
     >
-      <div class="flex items-center gap-2 text-xs">
-        <!-- The icon of what it is, where it is one of the kinds a callout
-             has: dice, the oracle, the cards, names. Otherwise a sparkle
-             where a model answered it, as it means everywhere else in the
-             app; a bolt for the rest, which answered at once. -->
-        <span
-          v-if="callout.icon"
-          class="callout-icon"
-          :data-icon="callout.icon"
-          aria-hidden="true"
-        />
-        <i
-          v-else
-          class="pi text-xs text-rose-600 dark:text-rose-300"
-          :class="consulted ? 'pi-sparkles' : 'pi-bolt'"
-          :data-icon="consulted ? 'model' : 'instant'"
-          aria-hidden="true"
-        />
-        <span class="font-mono font-medium text-rose-700 dark:text-rose-300">{{
-          command.name
-        }}</span>
-        <span v-if="detail" class="text-surface-400">{{ detail }}</span>
-      </div>
-      <!-- What it was asked. The answer on its own is half a record: "no" is
-           not worth reading without the question it answers. -->
-      <div v-if="label" class="text-sm text-surface-600 dark:text-surface-300">
-        {{ label }}
-      </div>
+      <!-- One of the kinds a callout has (dice, a table, the oracle, the
+           cards, names): its icon in the gutter, which says what it is, and
+           what it was asked as its title, the notation or the odds first.
+           The answer on its own is half a record: "no" is not worth reading
+           without the question it answers. -->
+      <template v-if="callout.icon">
+        <span class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
+        <p v-if="detail || label" class="callout-title">
+          <span v-if="detail">{{ detail }}</span>
+          <span v-if="label">{{ label }}</span>
+        </p>
+      </template>
+      <!-- Anything else: a sparkle where a model answered it, as it means
+           everywhere else in the app, a bolt for the rest, which answered at
+           once, and its name. -->
+      <template v-else>
+        <div class="flex items-center gap-2 text-xs">
+          <i
+            class="pi text-xs text-rose-600 dark:text-rose-300"
+            :class="consulted ? 'pi-sparkles' : 'pi-bolt'"
+            :data-icon="consulted ? 'model' : 'instant'"
+            aria-hidden="true"
+          />
+          <span class="font-mono font-medium text-rose-700 dark:text-rose-300">{{
+            command.name
+          }}</span>
+          <span v-if="detail" class="text-surface-400">{{ detail }}</span>
+        </div>
+        <div v-if="label" class="text-sm text-surface-600 dark:text-surface-300">
+          {{ label }}
+        </div>
+      </template>
       <!-- A roll's dice above the total they make, a line for each term,
            the ones it dropped struck through. -->
       <div
@@ -153,7 +157,12 @@
       </div>
       <div
         v-else-if="command.result && !prose"
-        class="text-sm font-semibold text-surface-800 dark:text-surface-100 whitespace-pre-line"
+        class="whitespace-pre-line"
+        :class="
+          callout.icon
+            ? 'callout-body'
+            : 'text-sm font-semibold text-surface-800 dark:text-surface-100'
+        "
       >
         {{ command.result }}
       </div>

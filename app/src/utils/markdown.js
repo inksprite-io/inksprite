@@ -246,17 +246,21 @@ const reader = new Marked({
     },
 
     // A callout, or marked's own quote for any other. Its kind is letters,
-    // digits, `_` and `-` by its pattern, and escaped all the same.
+    // digits, `_` and `-` by its pattern, and escaped all the same. An
+    // answer's icon stands in a gutter of its own, beside what was asked and
+    // what came back; any other's on its title's line.
     blockquote(token) {
       const callout = calloutOf(token)
       if (!callout) return false
       const title = this.parser.parseInline(callout.title).trim()
       const words = this.parser.parseInline(callout.after).trim()
       const body = (words ? `<p>${words}</p>\n` : '') + this.parser.parse(callout.blocks)
+      const answer = Boolean(callout.known?.answer)
+      const icon = calloutIcon(callout.known)
       return (
         `<div class="callout" data-callout="${escapeHtml(callout.kind)}"` +
-        `${callout.known?.answer ? ' data-answer' : ''}>` +
-        `<p class="callout-title">${calloutIcon(callout.known)}` +
+        `${answer ? ' data-answer' : ''}>${answer ? icon : ''}` +
+        `<p class="callout-title">${answer ? '' : icon}` +
         `<span>${title || escapeHtml(calloutTitle(callout.kind))}</span></p>` +
         `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</div>\n`
       )
