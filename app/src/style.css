@@ -390,8 +390,15 @@
   mask-image: url('/static/icons/noun_name_2856497.svg');
 }
 
-.prose .callout-title + .callout-body {
+/* What is in a box, a little apart: the title, the working, the answer.
+   The icon in an answer's gutter takes no room, and puts nothing above what
+   follows it. */
+.callout > * + * {
   margin-top: 0.25rem;
+}
+
+.callout > .callout-icon + * {
+  margin-top: 0;
 }
 
 /* An answer: its icon in the gutter, the box at least as tall as it. */
@@ -410,8 +417,8 @@
 }
 
 .callout[data-answer] > .callout-title {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   color: var(--p-surface-500);
 }
 

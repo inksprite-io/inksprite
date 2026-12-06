@@ -269,22 +269,22 @@ describe('runCommand', () => {
     expect(command.param).toBe('fifty_fifty')
   })
 
-  it('says the odds the way the writer would say them, after the question', async () => {
+  it('says the odds the way the writer would say them', async () => {
     // The value is written for the model, which picks it out of an enum.
     // Nobody reads "fifty_fifty".
-    const asked = async param =>
-      commandLabel(await runCommand({ name: 'oracle', input: 'Is it?', ...(param && { param }) }))
-    expect(await asked()).toBe('Is it? (50/50)')
-    expect(await asked('very_likely')).toBe('Is it? (very likely)')
-    expect(await asked('likely')).toBe('Is it? (likely)')
-    expect(commandDetail(await runCommand({ name: 'oracle', input: 'Is it?' }))).toBe('')
+    const odds = async param =>
+      commandDetail(await runCommand({ name: 'oracle', input: 'Is it?', ...(param && { param }) }))
+    expect(await odds()).toBe('50/50')
+    expect(await odds('very_likely')).toBe('Very likely')
+    expect(await odds('likely')).toBe('Likely')
+    expect(commandLabel(await runCommand({ name: 'oracle', input: 'Is it?' }))).toBe('Is it?')
   })
 
   it('reads the odds off a record written before they were spelled out', () => {
     // Derived from the value the record kept, not from a second copy of it, so
     // an oracle rolled last week reads the same as one rolled today.
     const record = { name: 'oracle', input: 'Is it?', param: 'likely', detail: 'likely' }
-    expect(commandLabel({ ...record, result: 'no' })).toBe('Is it? (likely)')
+    expect(commandDetail({ ...record, result: 'no' })).toBe('Likely')
   })
 
   it('shows the oracle’s answer from a capital, and keeps it as it came', () => {

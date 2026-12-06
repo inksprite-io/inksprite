@@ -230,9 +230,10 @@ function likelihoodLabel(value) {
  *   something it asked them, which needs no usage under it
  * @property {(command: ChatCommand) => {detail: string, label: string, result?: string}} [shown] -
  *   How its record reads in the chat, when that is not its label, detail and
- *   result as stored: a roll puts its notation up beside its question, the
- *   oracle its odds after its question, a table its options without their
- *   quotes, a draw its cards a line each. The model still reads the record.
+ *   result as stored: a roll's notation is its detail and its question its
+ *   label, the oracle's answer starts with a capital, a table shows its
+ *   options without their quotes, a draw its cards a line each. The model
+ *   still reads the record.
  * @property {{write: (command: ChatCommand) => string, read: (asked: CommandInput, written: string, before?: ChatCommand) => {result: string, roll?: DiceRoll}}} [answer] -
  *   How its answer is written under its line for the writer to edit, and read
  *   back, when there is more to it than the result: a roll's dice. Given the
@@ -720,11 +721,11 @@ const WRITTEN = {
     // No detail of its own: the odds it was asked at are in `param`, and one
     // copy of a fact is easier to keep true than two.
     preview: ({ input }) => ({ label: input }),
-    // The odds after the question, as they would be said, and the answer
-    // read as the start of a sentence.
+    // The answer read as the start of a sentence. The odds are its detail,
+    // as the parameter names them.
     shown: command => ({
-      detail: '',
-      label: `${command.label || command.input} (${likelihoodSaid(command.param || DEFAULT_LIKELIHOOD)})`,
+      detail: likelihoodLabel(command.param || DEFAULT_LIKELIHOOD),
+      label: command.label || command.input,
       result: command.result.charAt(0).toUpperCase() + command.result.slice(1),
     }),
     async run({ input, param }) {

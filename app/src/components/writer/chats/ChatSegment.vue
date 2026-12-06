@@ -65,20 +65,19 @@
          model draws a roll in, so a roll looks the same whoever made it. -->
     <div
       v-else-if="command"
-      class="callout flex flex-col gap-1"
+      class="callout"
       :data-callout="callout.kind || 'command'"
       :data-answer="callout.known?.answer || undefined"
     >
       <!-- One of the kinds a callout has (dice, a table, the oracle, the
            cards, names): its icon in the gutter, which says what it is, and
-           what it was asked as its title, the notation or the odds first.
-           The answer on its own is half a record: "no" is not worth reading
-           without the question it answers. -->
+           what it was asked as its title, the question and then the details,
+           "Is the door locked? · Likely". The answer on its own is half a
+           record: "no" is not worth reading without the question it answers. -->
       <template v-if="callout.icon">
         <span class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
-        <p v-if="detail || label" class="callout-title">
-          <span v-if="detail">{{ detail }}</span>
-          <span v-if="label">{{ label }}</span>
+        <p v-if="title" class="callout-title">
+          <span>{{ title }}</span>
         </p>
       </template>
       <!-- Anything else: a sparkle where a model answered it, as it means
@@ -351,6 +350,9 @@ const detail = computed(() => (command.value ? commandDetail(command.value) : ''
 
 /** What it was asked, less what the header already says. */
 const label = computed(() => (command.value ? commandLabel(command.value) : ''))
+
+/** What it was asked and with what, as a callout's title: "Does it hit? · d20+3". */
+const title = computed(() => [label.value, detail.value].filter(Boolean).join(' · '))
 
 /** What came back, as it reads in the box. */
 const result = computed(() => (command.value ? commandResult(command.value) : ''))
