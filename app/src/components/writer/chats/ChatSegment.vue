@@ -84,8 +84,8 @@
            "Is the door locked? · Likely". The answer on its own is half a
            record: "no" is not worth reading without the question it answers. -->
       <template v-if="callout.icon">
-        <!-- A roll's die shows its dice, and hides them again: the total is
-             what is wanted at a glance, and the dice only now and then. -->
+        <!-- A roll's die hides its dice, and shows them again. They show to
+             start: a natural 20 or 1, or how a pool fell, is in the dice. -->
         <button
           v-if="diceWorking.length"
           type="button"
@@ -122,7 +122,7 @@
         </div>
       </template>
       <!-- A roll's dice above the total they make, a line for each term,
-           the ones it dropped struck through, while its die shows them. -->
+           the ones it dropped struck through, unless its die hid them. -->
       <div
         v-if="diceWorking.length && showDice"
         class="text-sm text-surface-600 dark:text-surface-300 flex flex-col"
@@ -382,7 +382,7 @@ const result = computed(() => (command.value ? commandResult(command.value) : ''
 const diceWorking = computed(() => (command.value ? rollWorking(command.value) : []))
 
 /** Whether a roll's dice are shown above its total, which its die toggles. */
-const showDice = useTurnState(`${props.stateKey}:dice`, false)
+const showDice = useTurnState(`${props.stateKey}:dice`, true)
 
 /**
  * Whether this answer wants the room a paragraph needs: a character's line, or
