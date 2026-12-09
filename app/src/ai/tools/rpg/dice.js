@@ -495,6 +495,49 @@ export function rollDice(notation) {
  */
 
 /**
+ * A term's dice, those it dropped apart from those that count.
+ *
+ * @typedef {Object} TermThrown
+ * @property {DiceTerm} term
+ * @property {number[]} dropped - Lowest first
+ * @property {number[]} kept - As they fell
+ */
+
+/**
+ * A roll's dice term by term, as the working and the dice drawn above a total
+ * both show them: the dropped ones first, lowest first, then those that count
+ * as they fell.
+ *
+ * Null for a lone die, which the total already is, and for a roll whose dice
+ * this notation doesn't throw.
+ *
+ * @param {DiceRoll} roll
+ * @returns {{alone: boolean, terms: TermThrown[]}|null} `alone` where the
+ *   notation is one dice term and nothing else, whose dice make the total
+ */
+function thrownByTerm(roll) {
+  const asked = parseDice(roll.roll)
+  if ('error' in asked) return null
+  const alone = asked.tree.type === 'dice'
+  if (alone && asked.dice[0].count === 1) return null
+  const faces = facesByTerm(asked, roll.dice)
+  if (!faces) return null
+
+  return {
+    alone,
+    terms: asked.dice.map(term => {
+      const thrown = faces.get(term) ?? []
+      const counted = countedAt(term, thrown)
+      return {
+        term,
+        dropped: thrown.filter((_, at) => !counted.has(at)).sort((a, b) => a - b),
+        kept: thrown.filter((_, at) => counted.has(at)),
+      }
+    }),
+  }
+}
+
+/**
  * A roll's dice as they are read: a line for each term, the dice it dropped
  * first, lowest first and struck through, then those that count as they fell,
  * as in `3d6a2: ~~1, 2~~, 6, 4, 2 → 12`. Each term on a line of its own, so
@@ -512,19 +555,11 @@ export function rollDice(notation) {
  * @returns {WorkingPart[][]}
  */
 export function workingOf(roll) {
-  const asked = parseDice(roll.roll)
-  if ('error' in asked) return []
-  const alone = asked.tree.type === 'dice'
-  if (alone && asked.dice[0].count === 1) return []
-  const faces = facesByTerm(asked, roll.dice)
-  if (!faces) return []
+  const thrown = thrownByTerm(roll)
+  if (!thrown) return []
+  const { alone, terms } = thrown
 
-  return asked.dice.map(term => {
-    const thrown = faces.get(term) ?? []
-    const counted = countedAt(term, thrown)
-    const dropped = thrown.filter((_, at) => !counted.has(at)).sort((a, b) => a - b)
-    const kept = thrown.filter((_, at) => counted.has(at))
-
+  return terms.map(({ term, dropped, kept }) => {
     /** @type {WorkingPart[]} */
     const line = []
     /** @param {string} text */
@@ -533,7 +568,7 @@ export function workingOf(roll) {
       if (last && !last.dropped) last.text += text
       else line.push({ text })
     }
-    if (asked.dice.length > 1) write(`${term.written}: `)
+    if (terms.length > 1) write(`${term.written}: `)
     if (dropped.length) {
       line.push({ text: dropped.join(', '), dropped: true })
       write(', ')
@@ -542,6 +577,29 @@ export function workingOf(roll) {
     if (!alone && kept.length > 1) write(` → ${kept.reduce((sum, face) => sum + face, 0)}`)
     return line
   })
+}
+
+/**
+ * A die as it is drawn: what it came up, and whether its roll dropped it.
+ *
+ * @typedef {{face: number, dropped?: true}} ShownDie
+ */
+
+/**
+ * A roll's dice as they are drawn above its total: a row for each term, in the
+ * working's order (see `workingOf`), and nothing else. The notation above them
+ * says which term is which, and the total below what they come to.
+ *
+ * @param {DiceRoll} roll
+ * @returns {ShownDie[][]}
+ */
+export function diceOf(roll) {
+  const thrown = thrownByTerm(roll)
+  if (!thrown) return []
+  return thrown.terms.map(({ dropped, kept }) => [
+    ...dropped.map(face => ({ face, dropped: /** @type {const} */ (true) })),
+    ...kept.map(face => ({ face })),
+  ])
 }
 
 /**

@@ -87,7 +87,7 @@
         <!-- A roll's die hides its dice, and shows them again. They show to
              start: a natural 20 or 1, or how a pool fell, is in the dice. -->
         <button
-          v-if="diceWorking.length"
+          v-if="hasWorking"
           type="button"
           class="callout-icon"
           :data-icon="callout.icon"
@@ -121,19 +121,25 @@
           {{ label }}
         </div>
       </template>
-      <!-- A roll's dice above the total they make, a line for each term,
-           the ones it dropped struck through, unless its die hid them. -->
-      <div
-        v-if="diceWorking.length && showDice"
-        class="text-sm text-surface-600 dark:text-surface-300 flex flex-col"
-        data-dice
-      >
-        <span v-for="(line, i) in diceWorking" :key="i" data-dice-line
-          ><template v-for="(part, j) in line" :key="j"
-            ><s v-if="part.dropped" class="opacity-60" data-dropped>{{ part.text }}</s
-            ><template v-else>{{ part.text }}</template></template
-          ></span
-        >
+      <!-- A roll's dice above the total they make, unless its die hid them:
+           a row for each term, each die drawn with what it came up, the ones
+           it dropped grey. A roll from before the dice were kept has its
+           working written out. -->
+      <div v-if="hasWorking && showDice" class="flex flex-col gap-1" data-dice>
+        <span v-for="(row, i) in working.dice" :key="i" class="flex flex-wrap gap-1" data-dice-line>
+          <!-- Struck, for whatever reads it as text, though it is drawn grey. -->
+          <component
+            :is="die.dropped ? 's' : 'span'"
+            v-for="(die, j) in row"
+            :key="j"
+            class="roll-die"
+            :data-dropped="die.dropped || undefined"
+            >{{ die.face }}</component
+          >
+        </span>
+        <span v-if="working.written" class="text-sm text-surface-600 dark:text-surface-300">{{
+          working.written
+        }}</span>
       </div>
       <!-- Only until the first words arrive: the answer streams in below, and
            dots beside prose already being written say it has not started. -->
@@ -378,8 +384,13 @@ const title = computed(() => [label.value, detail.value].filter(Boolean).join(' 
 /** What came back, as it reads in the box. */
 const result = computed(() => (command.value ? commandResult(command.value) : ''))
 
-/** A roll's dice worked through, while they still add up to its answer. */
-const diceWorking = computed(() => (command.value ? rollWorking(command.value) : []))
+/** A roll's dice, while they still add up to its answer. */
+const working = computed(() =>
+  command.value ? rollWorking(command.value) : { dice: [], written: '' }
+)
+
+/** Whether a roll has dice to show above its total. */
+const hasWorking = computed(() => working.value.dice.length > 0 || Boolean(working.value.written))
 
 /** Whether a roll's dice are shown above its total, which its die toggles. */
 const showDice = useTurnState(`${props.stateKey}:dice`, true)
@@ -442,6 +453,52 @@ const handleEditKeydown = event => {
 </script>
 
 <style scoped>
+/* A die of a roll: the die in the box's gutter, with what it came up on its
+   face, in the app's colour, or grey where the roll dropped it. Two digits
+   fit on it; more run over its sides, and the halo the number has in the
+   die's colour keeps them readable there, as it does over the lines between
+   the die's faces. */
+.roll-die {
+  --die: var(--p-primary-color);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  /* The middle face is widest at its top, a little over the middle. */
+  padding-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--p-primary-contrast-color);
+  text-shadow:
+    0 0 2px var(--die),
+    0 0 2px var(--die);
+}
+
+.roll-die::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--die);
+  mask: url('/static/icons/noun_D20_6524196.svg') no-repeat center / 165%;
+}
+
+.roll-die[data-dropped] {
+  --die: var(--p-surface-400);
+  color: var(--p-surface-0);
+}
+
+.dark .roll-die[data-dropped] {
+  --die: var(--p-surface-600);
+  color: var(--p-surface-200);
+}
+
 /* A table or a link with no spaces in it can be wider than the chat on a
    phone. The table scrolls on its own and the link breaks, rather than the
    whole chat scrolling sideways. */

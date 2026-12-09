@@ -40,6 +40,7 @@ export {
   rollDice,
   workingOf,
   workingText,
+  diceOf,
   sameThrow,
   interpretRoll,
 } from './dice.js'
@@ -60,4 +61,5 @@ export {
 /** @typedef {import('./dice.js').DiceNotation} DiceNotation */
 /** @typedef {import('./dice.js').DiceRoll} DiceRoll */
 /** @typedef {import('./dice.js').WorkingPart} WorkingPart */
+/** @typedef {import('./dice.js').ShownDie} ShownDie */
 /** @typedef {import('./tarot.js').DrawnCard} DrawnCard */

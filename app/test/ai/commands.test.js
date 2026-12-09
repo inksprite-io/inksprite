@@ -32,7 +32,7 @@ import {
   COMMANDS,
   LIKELIHOODS,
 } from '@/ai/commands.js'
-import { workingText } from '@/ai/tools/rpg/index.js'
+import { workingOf, workingText } from '@/ai/tools/rpg/index.js'
 import { MAJOR_ARCANA, MINOR_ARCANA } from '@/ai/tools/data/tarot.js'
 import { setTrialSkills } from '@/ai/skills/index.js'
 import { TRIAL_SKILLS } from '../../harness/skills/trials.js'
@@ -46,6 +46,14 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks()
 })
+
+/**
+ * A roll's working as the model, a copy and an edit have it.
+ *
+ * @param {{roll?: import('@/ai/tools/rpg/index.js').DiceRoll}} command
+ * @returns {string}
+ */
+const written = command => workingText(command.roll ? workingOf(command.roll) : [])
 
 describe('parseCommand', () => {
   it('leaves an ordinary message alone', () => {
@@ -351,14 +359,17 @@ describe('runCommand', () => {
     const before = { name: 'roll', input: '3d6', label: '3d6', detail: '4 + 1 + 6', result: '11' }
 
     expect(commandDetail(before)).toBe('3d6')
-    expect(rollWorking(before)).toEqual([[{ text: '4 + 1 + 6' }]])
+    expect(rollWorking(before)).toEqual({ dice: [], written: '4 + 1 + 6' })
   })
 
   it('leaves the working of everything else as it was written', () => {
     expect(commandDetail({ name: 'tighten', input: 'the fight', detail: 'the fight' })).toBe(
       'the fight'
     )
-    expect(rollWorking({ name: 'tighten', input: 'the fight', detail: 'the fight' })).toEqual([])
+    expect(rollWorking({ name: 'tighten', input: 'the fight', detail: 'the fight' })).toEqual({
+      dice: [],
+      written: '',
+    })
     expect(commandDetail({ name: 'cody', character: true, input: 'I hide.' })).toBe('')
   })
 
@@ -921,7 +932,9 @@ describe('/roll', () => {
     })
     expect(commandDetail(check)).toBe('3d20b')
     expect(commandLabel(check)).toBe('does the rope hold?')
-    expect(rollWorking(check)).toEqual([[{ text: '18', dropped: true }, { text: ', 4, 11, 9' }]])
+    expect(rollWorking(check).dice).toEqual([
+      [{ face: 18, dropped: true }, { face: 4 }, { face: 11 }, { face: 9 }],
+    ])
     expect(renderCommand(check)).toBe(
       '<roll>\n3d20b does the rope hold?\n~~18~~, 4, 11, 9\n24\n</roll>'
     )
@@ -939,8 +952,16 @@ describe('/roll', () => {
 
     expect(command.roll?.dice).toEqual({ d6: [6, 2, 1, 4, 2] })
     // Of the two 2s, the one thrown first counts.
-    expect(workingText(rollWorking(command))).toBe('~~1, 2~~, 6, 2, 4')
-    expect(rollWorking(command)).toEqual([[{ text: '1, 2', dropped: true }, { text: ', 6, 2, 4' }]])
+    expect(written(command)).toBe('~~1, 2~~, 6, 2, 4')
+    expect(rollWorking(command).dice).toEqual([
+      [
+        { face: 1, dropped: true },
+        { face: 2, dropped: true },
+        { face: 6 },
+        { face: 2 },
+        { face: 4 },
+      ],
+    ])
   })
 
   it('gives each term a line of its own, named where there are others', async () => {
@@ -961,9 +982,7 @@ describe('/roll', () => {
   it('works out what a roll saved before dice were marked dropped', () => {
     const roll = { roll: 'max(2d20)', dice: { d20: [3, 15] }, modifier: 0, total: 15 }
 
-    expect(workingText(rollWorking({ name: 'roll', input: 'max(2d20)', roll, result: '15' }))).toBe(
-      '~~3~~, 15'
-    )
+    expect(written({ name: 'roll', input: 'max(2d20)', roll, result: '15' })).toBe('~~3~~, 15')
   })
 
   it('shows a roll saved with its dice by kind term by term', () => {
@@ -975,14 +994,18 @@ describe('/roll', () => {
       result: '23',
     }
 
-    expect(workingText(rollWorking(command))).toBe('d20a: ~~10~~, 20\nd20b: ~~20~~, 3')
+    expect(written(command)).toBe('d20a: ~~10~~, 20\nd20b: ~~20~~, 3')
+    // Drawn, a row of dice for each term, which the notation above names.
+    expect(rollWorking(command).dice).toEqual([
+      [{ face: 10, dropped: true }, { face: 20 }],
+      [{ face: 20, dropped: true }, { face: 3 }],
+    ])
   })
 
   it('shows only the dice, and leaves the arithmetic to the notation above them', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.5)
     /** @param {string} input */
-    const working = async input =>
-      workingText(rollWorking(await runCommand({ name: 'roll', input })))
+    const working = async input => written(await runCommand({ name: 'roll', input }))
 
     expect(await working('3d6+2d4-1')).toBe('3d6: 4, 4, 4 → 12\n2d4: 3, 3 → 6')
     expect(await working('2d6 - 2d6')).toBe('2d6: 4, 4 → 8\n2d6: 4, 4 → 8')
@@ -1160,7 +1183,7 @@ describe('/roll', () => {
     const command = await runCommand({ name: 'roll', input: 'd20' })
 
     expect(command.result).toBe('11')
-    expect(rollWorking(command)).toEqual([])
+    expect(rollWorking(command)).toEqual({ dice: [], written: '' })
   })
 
   it('drops the dice once the total is not theirs', async () => {
@@ -1170,7 +1193,7 @@ describe('/roll', () => {
     const fudged = { ...(await runCommand({ name: 'roll', input: '3d6' })), result: '18' }
 
     expect(rollOf(fudged)).toBeNull()
-    expect(rollWorking(fudged)).toEqual([])
+    expect(rollWorking(fudged)).toEqual({ dice: [], written: '' })
     expect(renderCommand(fudged)).toBe('<roll>\n3d6\n18\n</roll>')
   })
 

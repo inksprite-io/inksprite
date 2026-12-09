@@ -95,6 +95,7 @@ import {
   sameThrow,
   workingOf,
   workingText,
+  diceOf,
   DEFAULT_TAROT_DECK,
   LIKELIHOOD_TARGETS,
   MAX_TABLE_OPTIONS,
@@ -1657,21 +1658,23 @@ export function rollOf(command) {
 }
 
 /**
- * A roll's working as the writer reads it, above the total: a line of dice for
- * each term, the dropped ones struck through. See `workingOf`.
+ * A roll's working as the writer reads it, above the total: a row of dice for
+ * each term, the dropped ones among them. See `diceOf`.
  *
  * A roll from before the dice were kept has its working written out instead,
  * and that is what it shows.
  *
  * @param {ChatCommand} command
- * @returns {import('./tools/rpg/index.js').WorkingPart[][]} A line of parts for each
+ * @returns {{dice: import('./tools/rpg/index.js').ShownDie[][], written: string}}
+ *   The dice, or the working written out; both empty where there is nothing
+ *   to show
  */
 export function rollWorking(command) {
-  if (definitionFor(command) !== COMMANDS.roll) return []
+  if (definitionFor(command) !== COMMANDS.roll) return { dice: [], written: '' }
 
   const roll = rollOf(command)
-  if (roll) return workingOf(roll)
-  return command.detail ? [[{ text: command.detail }]] : []
+  if (roll) return { dice: diceOf(roll), written: '' }
+  return { dice: [], written: command.detail || '' }
 }
 
 /**
