@@ -1177,13 +1177,15 @@ describe('/roll', () => {
     })
   })
 
-  it('shows no dice when the die is the answer', async () => {
+  it('draws a lone die, and writes none out where the die is the answer', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.5)
 
     const command = await runCommand({ name: 'roll', input: 'd20' })
 
     expect(command.result).toBe('11')
-    expect(rollWorking(command)).toEqual({ dice: [], written: '' })
+    expect(rollWorking(command)).toEqual({ dice: [[{ face: 11 }]], written: '' })
+    expect(written(command)).toBe('')
+    expect(renderCommand(command)).toBe('<roll>\nd20\n11\n</roll>')
   })
 
   it('drops the dice once the total is not theirs', async () => {

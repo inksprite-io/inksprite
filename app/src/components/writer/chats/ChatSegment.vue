@@ -454,30 +454,33 @@ const handleEditKeydown = event => {
 
 <style scoped>
 /* A die of a roll: the die in the box's gutter, with what it came up on its
-   face, in the app's colour, or grey where the roll dropped it. Two digits
-   fit on it; more run over its sides, and the halo the number has in the
-   die's colour keeps them readable there, as it does over the lines between
-   the die's faces. */
+   face in the type and colour of the total under it, and the die in a shade
+   of the app's colour that the number reads on, or grey where the roll
+   dropped it. Two digits fit on it; more run over its sides. A halo in the
+   die's colour keeps the number clear of the lines between the die's faces,
+   and readable where it runs over. */
 .roll-die {
-  --die: var(--p-primary-color);
+  --die: var(--p-primary-300);
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   /* The middle face is widest at its top, a little over the middle. */
   padding-top: 0.125rem;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-decoration: none;
-  color: var(--p-primary-contrast-color);
+  color: var(--p-surface-800);
   text-shadow:
     0 0 2px var(--die),
-    0 0 2px var(--die);
+    0 0 3px var(--die),
+    0 0 4px var(--die);
 }
 
 .roll-die::before {
@@ -489,14 +492,17 @@ const handleEditKeydown = event => {
   mask: url('/static/icons/noun_D20_6524196.svg') no-repeat center / 165%;
 }
 
+.dark .roll-die {
+  --die: var(--p-primary-600);
+  color: var(--p-surface-100);
+}
+
 .roll-die[data-dropped] {
-  --die: var(--p-surface-400);
-  color: var(--p-surface-0);
+  --die: var(--p-surface-300);
 }
 
 .dark .roll-die[data-dropped] {
   --die: var(--p-surface-600);
-  color: var(--p-surface-200);
 }
 
 /* A table or a link with no spaces in it can be wider than the chat on a

@@ -508,8 +508,7 @@ export function rollDice(notation) {
  * both show them: the dropped ones first, lowest first, then those that count
  * as they fell.
  *
- * Null for a lone die, which the total already is, and for a roll whose dice
- * this notation doesn't throw.
+ * Null for a roll whose dice this notation doesn't throw.
  *
  * @param {DiceRoll} roll
  * @returns {{alone: boolean, terms: TermThrown[]}|null} `alone` where the
@@ -519,7 +518,6 @@ function thrownByTerm(roll) {
   const asked = parseDice(roll.roll)
   if ('error' in asked) return null
   const alone = asked.tree.type === 'dice'
-  if (alone && asked.dice[0].count === 1) return null
   const faces = facesByTerm(asked, roll.dice)
   if (!faces) return null
 
@@ -558,6 +556,7 @@ export function workingOf(roll) {
   const thrown = thrownByTerm(roll)
   if (!thrown) return []
   const { alone, terms } = thrown
+  if (alone && terms[0].term.count === 1) return []
 
   return terms.map(({ term, dropped, kept }) => {
     /** @type {WorkingPart[]} */
@@ -588,7 +587,9 @@ export function workingOf(roll) {
 /**
  * A roll's dice as they are drawn above its total: a row for each term, in the
  * working's order (see `workingOf`), and nothing else. The notation above them
- * says which term is which, and the total below what they come to.
+ * says which term is which, and the total below what they come to. A lone die
+ * is drawn too, though the total is what it came up: a die is how a natural 20
+ * looks.
  *
  * @param {DiceRoll} roll
  * @returns {ShownDie[][]}
