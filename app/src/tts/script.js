@@ -79,6 +79,34 @@ function spoken(node) {
 }
 
 /**
+ * A block's text with what a spoiler hides (`<spoiler …>…</spoiler>`, which
+ * the chat folds away) blanked out, its tags with it, so that none of it is
+ * read: spaces, which keep every offset where it was. Whether a spoiler is
+ * still open is carried from block to block, since one runs over several,
+ * and one that never closes hides the rest, as the chat hides it.
+ *
+ * @param {string} text
+ * @param {{open: boolean}} spoiler - Whether a spoiler is open at its start, and after it
+ * @returns {string}
+ */
+function unspoiled(text, spoiler) {
+  let said = ''
+  let rest = text
+  while (rest) {
+    const tag = spoiler.open ? /<\/spoiler\s*>/i.exec(rest) : /<spoiler\b[^<>]*>/i.exec(rest)
+    if (!tag) {
+      said += spoiler.open ? ' '.repeat(rest.length) : rest
+      break
+    }
+    const end = tag.index + tag[0].length
+    said += spoiler.open ? ' '.repeat(end) : rest.slice(0, tag.index) + ' '.repeat(tag[0].length)
+    rest = rest.slice(end)
+    spoiler.open = !spoiler.open
+  }
+  return said
+}
+
+/**
  * Where a quote's first line is to be read from: after its marker, where it
  * is a callout's (`> [!roll] d20+4`), which is not something said.
  *
@@ -97,7 +125,8 @@ function afterMarker(line) {
  * Every node that holds text is one — a paragraph proper, a heading, a list
  * item, a quoted line — with the markdown taken off. Code is not read aloud,
  * nor a table, which is a grid to look along rather than something said; and
- * a rule has nothing to say, nor a callout's marker. Nothing empty is kept.
+ * a rule has nothing to say, nor a callout's marker, nor what a spoiler
+ * hides. Nothing empty is kept.
  * It is read as it stands: what a suggestion would take out is read, and what
  * it would put in is not.
  *
@@ -107,13 +136,14 @@ function afterMarker(line) {
 export function blocksOfDoc(doc) {
   /** @type {Block[]} */
   const blocks = []
+  const spoiler = { open: false }
 
   doc.descendants((node, pos, parent, index) => {
     if (node.type.name === 'table' || putIn(node)) return false
     if (!node.isTextblock) return true
     if (node.type.name === 'code_block') return false
 
-    const whole = spoken(node)
+    const whole = unspoiled(spoken(node), spoiler)
     const start = parent?.type.name === 'blockquote' && index === 0 ? afterMarker(whole) : 0
     const said = whole.slice(start)
     const text = said.trim()

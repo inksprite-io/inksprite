@@ -638,6 +638,64 @@
   border-width: 1px;
 }
 
+/* A spoiler a reply wrote (utils/markdown.js): folded away under its title
+   until it is opened, in a quiet box of its own. */
+.spoiler {
+  border: 1px solid var(--p-surface-200);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--p-surface-500) 6%, transparent);
+  padding: 0.5rem 0.75rem;
+}
+
+.prose .spoiler {
+  margin-block: 1em;
+}
+
+.spoiler-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--p-surface-600);
+}
+
+.spoiler-title::-webkit-details-marker {
+  display: none;
+}
+
+.spoiler-chevron {
+  font-size: 0.625rem;
+  transition: transform 0.15s;
+}
+
+.spoiler[open] > .spoiler-title {
+  margin-bottom: 0.5rem;
+}
+
+.spoiler[open] > .spoiler-title > .spoiler-chevron {
+  transform: rotate(90deg);
+}
+
+.spoiler-body > :first-child {
+  margin-top: 0;
+}
+
+.spoiler-body > :last-child {
+  margin-bottom: 0;
+}
+
+.dark .spoiler {
+  border-color: color-mix(in srgb, var(--p-surface-700) 50%, transparent);
+}
+
+.dark .spoiler-title {
+  color: var(--p-surface-300);
+}
+
 /* The text the link or comment field is on, while the focus is in the field
    and the selection does not show (see Editor.vue). */
 .ProseMirror .field-target {

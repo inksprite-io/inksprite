@@ -592,3 +592,61 @@ describe('dice a reply wrote', () => {
     expect(host.querySelector('[onclick], [style]')).toBeNull()
   })
 })
+
+describe('a spoiler', () => {
+  /** @param {string} markdown */
+  const page = markdown => {
+    const host = document.createElement('div')
+    host.innerHTML = renderMarkdown(markdown)
+    return host
+  }
+
+  it('folds away what is between its tags, under its title', () => {
+    const host = page(
+      'The cave is quiet.\n\n<spoiler title="GM Notes">\nThe goblins in area 11 **wait**.\n\n- They have a key\n</spoiler>\n\nWhat do you do?'
+    )
+    const spoiler = host.querySelector('details.spoiler')
+
+    expect(spoiler?.hasAttribute('open')).toBe(false)
+    expect(spoiler?.querySelector('summary')?.textContent).toBe('GM Notes')
+    expect(spoiler?.querySelector('.spoiler-body strong')?.textContent).toBe('wait')
+    expect(spoiler?.querySelector('.spoiler-body li')?.textContent).toBe('They have a key')
+    expect([...host.querySelectorAll(':scope > p')].map(p => p.textContent)).toEqual([
+      'The cave is quiet.',
+      'What do you do?',
+    ])
+  })
+
+  it('reads one written on a line, and one that stops a paragraph', () => {
+    const one = page('<spoiler title="GM Notes">The goblins in area 11 are asleep.</spoiler>')
+    const after = page('He smiles.\n<spoiler>He is lying.</spoiler>\nYou leave.')
+
+    expect(one.querySelector('.spoiler-body')?.textContent.trim()).toBe(
+      'The goblins in area 11 are asleep.'
+    )
+    expect(after.querySelector('summary')?.textContent).toBe('Spoiler')
+    expect(after.querySelector('.spoiler-body')?.textContent.trim()).toBe('He is lying.')
+    expect([...after.querySelectorAll(':scope > p')].map(p => p.textContent)).toEqual([
+      'He smiles.',
+      'You leave.',
+    ])
+  })
+
+  it('hides everything after one that has not closed, as while it is being written', () => {
+    const host = page('Fire blooms.\n\n<spoiler title="GM Notes">\nThe goblin chief is a mimic and')
+
+    expect(host.querySelector(':scope > p')?.textContent).toBe('Fire blooms.')
+    expect(host.querySelector('.spoiler-body')?.textContent).toContain('mimic')
+    expect(host.querySelectorAll(':scope > p')).toHaveLength(1)
+  })
+
+  it('escapes its title, and what is in it, as any text', () => {
+    const host = page(
+      `<spoiler title='Tom "the Knife" & co'>\n<img src=x onerror=alert(1)>\n</spoiler>`
+    )
+
+    expect(host.querySelector('summary')?.textContent).toBe('Tom "the Knife" & co')
+    expect(host.querySelector('img, [onerror]')).toBeNull()
+    expect(host.querySelector('.spoiler-body')?.textContent).toContain('<img')
+  })
+})

@@ -253,6 +253,11 @@ export function useChatFind(turns, scroller) {
   const reveal = target => {
     const root = scroller()
     if (!root) return
+    // A match in a spoiler folded away is opened, as a browser's own find
+    // opens what it finds folded: the writer went looking for it.
+    if (target instanceof Range) {
+      target.startContainer.parentElement?.closest('details:not([open])')?.setAttribute('open', '')
+    }
     // Sideways first, where it is past the edge of a block that doesn't wrap.
     if (target instanceof Range) showSideways(target.startContainer, target.getBoundingClientRect())
     const rect = target.getBoundingClientRect()

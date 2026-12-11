@@ -20,6 +20,8 @@
  * Nothing of a tag goes into the page but its numbers.
  */
 
+import { attributesOf } from './tagAttributes.js'
+
 /** @typedef {import('@/ai/tools/rpg/index.js').DiceRow} DiceRow */
 
 /**
@@ -30,25 +32,6 @@ export const DICE_TAG = /<dice\b[^<>]*>(?:<\/dice>)?/gi
 
 /** A whole tag and nothing else, with what is between its name and its end. */
 const WHOLE_TAG = /^<dice\b([^<>]*?)\/?>(?:<\/dice>)?$/i
-
-/** One attribute: its name, and its value in either quote or none. */
-const ATTRIBUTE = /([a-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+))/gi
-
-/**
- * A tag's attributes by name, in lower case; the first of a name stands.
- *
- * @param {string} written
- * @returns {Map<string, string>}
- */
-function attributesOf(written) {
-  /** @type {Map<string, string>} */
-  const found = new Map()
-  for (const [, name, double, single, bare] of written.matchAll(ATTRIBUTE)) {
-    const key = name.toLowerCase()
-    if (!found.has(key)) found.set(key, double ?? single ?? bare ?? '')
-  }
-  return found
-}
 
 /**
  * The numbers a list of faces gives, if every one is a face of the die: a

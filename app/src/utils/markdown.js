@@ -48,6 +48,13 @@
  * could have come up: what goes into the page is its numbers, on dice drawn
  * here (`utils/diceDrawing.js`). On a line of its own it is a row of dice, as
  * a roll's box has; in a sentence, dice the height of its words.
+ *
+ * A spoiler, `<spoiler title="GM Notes">…</spoiler>` from the start of a line,
+ * is what a reply keeps folded away until the writer opens it: a box under
+ * its title, the markdown in it read as any other. One whose closing tag has
+ * not come, as while a reply is still being written, hides everything after
+ * it, so that nothing it was meant to hide shows on the way. Its title is
+ * escaped as all text is.
  */
 
 import { Marked, Renderer } from 'marked'
@@ -57,6 +64,7 @@ import { codeButtons, languageLabel, languageOf } from './codeBlocks.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { diceHtml } from './diceDrawing.js'
 import { DICE_TAG, readDiceTag } from './diceTags.js'
+import { attributesOf } from './tagAttributes.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
 
@@ -212,6 +220,55 @@ const dice = [
   },
 ]
 
+/** A spoiler's opening tag, from the start of a line. */
+const SPOILER_OPEN = /^ {0,3}<spoiler\b([^<>]*)>/i
+
+/** A spoiler's closing tag. */
+const SPOILER_CLOSE = /<\/spoiler\s*>/i
+
+/**
+ * A spoiler, as a marked extension: a block from its opening tag to its
+ * closing one, blank lines and all, or to the end where it has none yet. It
+ * stops a paragraph at a line it opens on.
+ *
+ * @type {import('marked').TokenizerAndRendererExtension}
+ */
+const spoiler = {
+  name: 'spoiler',
+  level: 'block',
+  start(src) {
+    const blank = src.search(/\n[ \t]*\n/)
+    const paragraph = blank < 0 ? src : src.slice(0, blank)
+    const line = /\n(?= {0,3}<spoiler\b[^<>]*>)/i.exec(paragraph)
+    return line ? line.index + 1 : undefined
+  },
+  tokenizer(src) {
+    const open = SPOILER_OPEN.exec(src)
+    if (!open) return undefined
+    const rest = src.slice(open[0].length)
+    const close = SPOILER_CLOSE.exec(rest)
+    const inside = close ? rest.slice(0, close.index) : rest
+    // The closing tag's line goes with it, where nothing follows the tag.
+    let raw = open[0] + (close ? rest.slice(0, close.index + close[0].length) : rest)
+    raw += /^[ \t]*(?:\n|$)/.exec(src.slice(raw.length))?.[0] ?? ''
+    const title = (attributesOf(open[1]).get('title') ?? '').trim()
+    /** @type {import('marked').Token[]} */
+    const tokens = []
+    this.lexer.blockTokens(inside.trim(), tokens)
+    return { type: 'spoiler', raw, title, tokens }
+  },
+  renderer(token) {
+    const title = escapeHtml(token.title || 'Spoiler')
+    return (
+      `<details class="spoiler" data-spoiler><summary class="spoiler-title">` +
+      `<i class="pi pi-chevron-right spoiler-chevron" aria-hidden="true"></i>` +
+      `<span>${title}</span></summary>` +
+      `<div class="spoiler-body">${this.parser.parse(token.tokens)}</div></details>\n`
+    )
+  },
+  childTokens: ['tokens'],
+}
+
 /**
  * Whether a fenced block has its closing fence: a line of the characters it
  * opened with, at least as many. One without is still being written.
@@ -286,7 +343,7 @@ const OPEN = '<pre>'
  */
 const reader = new Marked({
   breaks: true,
-  extensions: [...math, ...dice],
+  extensions: [...math, ...dice, spoiler],
 
   // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
   // takes itself to be inside the tag, and marks the text that follows as
