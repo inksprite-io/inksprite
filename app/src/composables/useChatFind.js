@@ -120,6 +120,24 @@ export function rangesIn(element, pattern) {
 }
 
 /**
+ * Where a match shows: the match itself, or, where it is in a spoiler folded
+ * away (`utils/markdown.js`), the spoiler's title, which the find goes to and
+ * marks instead. The match is counted, and the spoiler left shut: what it
+ * keeps is the writer's to open.
+ *
+ * @param {Range} range
+ * @returns {Range}
+ */
+export function shownOf(range) {
+  const folded = range.startContainer.parentElement?.closest('details:not([open])')
+  const title = folded?.querySelector(':scope > summary')
+  if (!title) return range
+  const shown = document.createRange()
+  shown.selectNodeContents(title)
+  return shown
+}
+
+/**
  * @param {import('vue').Ref<FindableTurn[]>} turns - The chat's turns, in order
  * @param {() => HTMLElement|null} scroller - The element that scrolls them
  */
@@ -236,13 +254,17 @@ export function useChatFind(turns, scroller) {
       element => rangesIn(element, pattern)
     )
 
-  /** The range of the match the writer is on, if its message is on the page. */
+  /**
+   * Where the match the writer is on shows, if its message is on the page:
+   * the match, or the title of a spoiler it is folded away in (`shownOf`).
+   */
   const currentRange = () => {
     const root = scroller()
     const match = matches.value[current.value]
     if (!root || !match) return null
     const ranges = rangesOfMessage(root, match.message, patternFor(query.value))
-    return ranges[Math.min(match.nth, ranges.length - 1)] ?? null
+    const range = ranges[Math.min(match.nth, ranges.length - 1)]
+    return range ? shownOf(range) : null
   }
 
   /**
@@ -253,11 +275,6 @@ export function useChatFind(turns, scroller) {
   const reveal = target => {
     const root = scroller()
     if (!root) return
-    // A match in a spoiler folded away is opened, as a browser's own find
-    // opens what it finds folded: the writer went looking for it.
-    if (target instanceof Range) {
-      target.startContainer.parentElement?.closest('details:not([open])')?.setAttribute('open', '')
-    }
     // Sideways first, where it is past the edge of a block that doesn't wrap.
     if (target instanceof Range) showSideways(target.startContainer, target.getBoundingClientRect())
     const rect = target.getBoundingClientRect()

@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
-import { rangesIn, useChatFind } from '@/composables/useChatFind.js'
+import { rangesIn, shownOf, useChatFind } from '@/composables/useChatFind.js'
 import { renderMarkdown } from '@/utils/markdown.js'
 import { loadMath } from '@/utils/math.js'
 
@@ -209,5 +209,34 @@ describe('rangesIn', () => {
     const ranges = rangesIn(element, /brass lantern/giu)
 
     expect(ranges.map(range => range.toString())).toEqual(['brass lantern', 'Brass Lantern'])
+  })
+})
+
+describe('shownOf', () => {
+  /** @param {string} markdown */
+  const page = markdown => {
+    const element = document.createElement('div')
+    element.innerHTML = renderMarkdown(markdown)
+    return element
+  }
+
+  it('shows a match in a folded spoiler as the spoiler’s title, and leaves it shut', () => {
+    const element = page('<spoiler title="GM Notes">\nThe chief is a mimic.\n</spoiler>')
+    const [match] = rangesIn(element, /mimic/g)
+    const shown = shownOf(match)
+
+    expect(match.toString()).toBe('mimic')
+    expect(shown.toString()).toBe('GM Notes')
+    expect(element.querySelector('details')?.hasAttribute('open')).toBe(false)
+  })
+
+  it('shows any other match as itself, an opened spoiler’s too', () => {
+    const element = page(
+      'A mimic.\n\n<spoiler title="GM Notes">\nThe chief is a mimic.\n</spoiler>'
+    )
+    element.querySelector('details')?.setAttribute('open', '')
+    const matches = rangesIn(element, /mimic/g)
+
+    expect(matches.map(match => shownOf(match).toString())).toEqual(['mimic', 'mimic'])
   })
 })
