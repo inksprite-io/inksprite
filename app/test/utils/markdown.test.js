@@ -522,3 +522,73 @@ describe('a callout', () => {
     }
   })
 })
+
+describe('dice a reply wrote', () => {
+  /** @param {string} markdown */
+  const page = markdown => {
+    const host = document.createElement('div')
+    host.innerHTML = renderMarkdown(markdown)
+    return host
+  }
+
+  it('draws a line of dice tags as a row of dice, under a callout’s title', () => {
+    const host = page(
+      '> [!roll] Fireball · 8d6\n> <dice type="d6" results="5 2 6 1" dropped="1" />\n> 29'
+    )
+    const callout = host.querySelector('.callout')
+
+    expect(callout?.querySelector('.callout-title')?.textContent).toBe('Fireball · 8d6')
+    const row = callout?.querySelector('.callout-body > .dice-row')
+    expect([...(row?.querySelectorAll('.die') ?? [])].map(die => die.textContent)).toEqual([
+      '1',
+      '5',
+      '2',
+      '6',
+      '1',
+    ])
+    expect(row?.querySelector('s.die')?.textContent).toBe('1')
+    expect(callout?.querySelector('.callout-body > p')?.textContent).toBe('29')
+  })
+
+  it('draws a row for each tag, and stops a paragraph at a line of them', () => {
+    const host = page(
+      'The roll:\n<dice type="d8" results="7 2" />\n<dice type="d4" results="3" />\nAnd on.'
+    )
+
+    expect(host.querySelectorAll('.dice-row')).toHaveLength(2)
+    expect([...host.querySelectorAll('p')].map(p => p.textContent)).toEqual([
+      'The roll:',
+      'And on.',
+    ])
+  })
+
+  it('draws a tag in a sentence as dice in the sentence', () => {
+    const host = page('You roll <dice type="d20" results="17" /> and hit.')
+
+    expect(host.querySelector('p > .dice-inline .die')?.textContent).toBe('17')
+    expect(host.querySelector('p')?.textContent).toBe('You roll 17 and hit.')
+  })
+
+  it('leaves a tag that is not dice as the text it was written as', () => {
+    for (const markdown of [
+      '<dice type="d6" results="9" />',
+      'A <dice type="d6" results="5 3 /> cut short',
+      '<dice type="d6" results="5 3',
+    ]) {
+      const host = page(markdown)
+      expect(host.querySelector('.die')).toBeNull()
+      expect(host.textContent).toContain('<dice')
+    }
+  })
+
+  it('puts nothing of a tag into the page but its numbers', () => {
+    const host = page(
+      '<dice type="d6" results="4" onclick="alert(1)" style="color:red" class="x" />'
+    )
+
+    expect(host.querySelector('.die')?.textContent).toBe('4')
+    expect(host.innerHTML).not.toContain('alert')
+    expect(host.innerHTML).not.toContain('color:red')
+    expect(host.querySelector('[onclick], [style]')).toBeNull()
+  })
+})

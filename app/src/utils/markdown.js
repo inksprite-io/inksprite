@@ -42,7 +42,12 @@
  * A quote whose first line starts with a kind, `> [!roll] d20+4`, is a
  * callout (`utils/callouts.js`): a box with the kind's icon, the rest of the
  * line as its title, and the rest of the quote in it, read as any quote's
- * words are.
+ * words are. *
+ * A dice tag, `<dice type="d6" results="5 3 6 4" />`, is the one tag drawn
+ * rather than escaped (`utils/diceTags.js`), and only when it says dice that
+ * could have come up: what goes into the page is its numbers, on dice drawn
+ * here (`utils/diceDrawing.js`). On a line of its own it is a row of dice, as
+ * a roll's box has; in a sentence, dice the height of its words.
  */
 
 import { Marked, Renderer } from 'marked'
@@ -50,6 +55,8 @@ import he from 'he'
 import { calloutMarker, calloutTitle } from './callouts.js'
 import { codeButtons, languageLabel, languageOf } from './codeBlocks.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
+import { diceHtml } from './diceDrawing.js'
+import { DICE_TAG, readDiceTag } from './diceTags.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
 
@@ -135,6 +142,77 @@ const math = [
 ]
 
 /**
+ * A line of nothing but dice tags, and the newline that ends it.
+ */
+const DICE_LINE = /^ {0,3}((?:<dice\b[^<>]*>(?:<\/dice>)?[ \t]*)+)(?:\n|$)/i
+
+/**
+ * The dice a line of tags at the start of `src` says, a row for each tag;
+ * null unless the line is nothing but dice tags, and every one of them dice.
+ *
+ * @param {string} src
+ * @returns {{raw: string, rows: import('./diceTags.js').DiceRow[]}|null}
+ */
+function diceLineAt(src) {
+  const line = DICE_LINE.exec(src)
+  if (!line) return null
+  const rows = [...line[1].matchAll(DICE_TAG)].map(([tag]) => readDiceTag(tag))
+  if (rows.some(row => !row)) return null
+  return { raw: line[0], rows: /** @type {import('./diceTags.js').DiceRow[]} */ (rows) }
+}
+
+/**
+ * Dice tags, as marked extensions: a line of them a block of its own, which
+ * stops a paragraph where it starts, as a formula's line does, and so stands
+ * as a row under a callout's title; and one in a sentence, in the sentence.
+ * A tag that isn't dice is left to marked, which writes it out escaped.
+ *
+ * @type {import('marked').TokenizerAndRendererExtension[]}
+ */
+const dice = [
+  {
+    name: 'diceLine',
+    level: 'block',
+    // Where a paragraph's text gives way to a line of dice: only after a
+    // newline, and only where the line is dice, or the paragraph would stop
+    // at a line nothing then takes.
+    start(src) {
+      const blank = src.search(/\n[ \t]*\n/)
+      const paragraph = blank < 0 ? src : src.slice(0, blank)
+      for (const line of paragraph.matchAll(/\n(?= {0,3}<dice\b)/gi)) {
+        if (diceLineAt(src.slice(line.index + 1))) return line.index + 1
+      }
+      return undefined
+    },
+    tokenizer(src) {
+      const line = diceLineAt(src)
+      return line ? { type: 'diceLine', ...line } : undefined
+    },
+    renderer: token =>
+      token.rows
+        .map(
+          (/** @type {import('./diceTags.js').DiceRow} */ row) =>
+            `<div class="dice-row" data-dice>${diceHtml(row)}</div>`
+        )
+        .join('') + '\n',
+  },
+  {
+    name: 'dice',
+    level: 'inline',
+    start: src => {
+      const at = src.search(/<dice\b/i)
+      return at < 0 ? undefined : at
+    },
+    tokenizer(src) {
+      const tag = /^<dice\b[^<>]*>(?:<\/dice>)?/i.exec(src)
+      const row = tag && readDiceTag(tag[0])
+      return row ? { type: 'dice', raw: /** @type {RegExpExecArray} */ (tag)[0], row } : undefined
+    },
+    renderer: token => `<span class="dice-inline" data-dice>${diceHtml(token.row)}</span>`,
+  },
+]
+
+/**
  * Whether a fenced block has its closing fence: a line of the characters it
  * opened with, at least as many. One without is still being written.
  *
@@ -208,7 +286,7 @@ const OPEN = '<pre>'
  */
 const reader = new Marked({
   breaks: true,
-  extensions: math,
+  extensions: [...math, ...dice],
 
   // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
   // takes itself to be inside the tag, and marks the text that follows as

@@ -11,7 +11,8 @@
  */
 
 import { defineTool } from '../defined.js'
-import { rollDice, workingOf, workingText } from './dice.js'
+import { writeDiceTag } from '@/utils/diceTags.js'
+import { diceOf, rollDice, workingOf, workingText } from './dice.js'
 
 /**
  * Tool definition in OpenAI format
@@ -31,10 +32,12 @@ export const diceToolDefinition = defineTool('tools/rpg/roll', 'roll_dice', {
  * Execute the dice roll tool
  *
  * The working goes in beside the dice, for what the dice by kind can't say:
- * which term threw which.
+ * which term threw which. And a tag for each term, which the chat draws as
+ * its dice wherever a reply puts it (`utils/diceTags.js`), so that a model
+ * showing its roll copies no number by hand.
  *
  * @param {{dice: string}} args - Tool arguments
- * @returns {Promise<import('./index.js').DiceRoll & {working?: string}|{error: string}>}
+ * @returns {Promise<import('./index.js').DiceRoll & {working?: string, tags: string[]}|{error: string}>}
  */
 export async function executeDiceTool(args) {
   const rolled = rollDice(args.dice)
@@ -42,5 +45,6 @@ export async function executeDiceTool(args) {
 
   const { total, ...rest } = rolled
   const working = workingText(workingOf(rolled))
-  return { ...rest, ...(working && { working }), total }
+  const tags = diceOf(rolled).map(writeDiceTag)
+  return { ...rest, ...(working && { working }), tags, total }
 }

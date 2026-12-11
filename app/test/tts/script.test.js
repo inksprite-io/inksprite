@@ -101,6 +101,22 @@ describe('blocksOf', () => {
     expect(textsOf('> Not [!roll] a marker')).toEqual(['Not [!roll] a marker'])
   })
 
+  it('reads dice a reply wrote as the dice that count, in step with the document', () => {
+    const markdown =
+      '> [!roll] Fireball · 4d6a\n> <dice type="d6" results="5 3 6 4" dropped="1" />\n> 18'
+    const doc = parseMarkdown(markdown)
+    const [block] = blocksOfDoc(doc)
+
+    expect(block.text.split('\n').map(line => line.trim())).toEqual([
+      'Fireball · 4d6a',
+      '5, 3, 6, 4',
+      '18',
+    ])
+    expect(textsOf('A <dice type="d6" results="9" /> stays')).toEqual([
+      'A <dice type="d6" results="9" /> stays',
+    ])
+  })
+
   it('keeps nothing empty', () => {
     expect(blocksOf('')).toEqual([])
     expect(blocksOf(null)).toEqual([])

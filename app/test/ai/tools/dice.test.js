@@ -39,12 +39,14 @@ describe('dice tool', () => {
         roll: '3d6+2d4-1',
         dice: { d6: [4, 4, 4], d4: [3, 3] },
         working: '3d6: 4, 4, 4 → 12\n2d4: 3, 3 → 6',
+        tags: ['<dice type="d6" results="4 4 4" />', '<dice type="d4" results="3 3" />'],
         total: 17,
       })
       // One die is its own total, with no working to show.
       expect(await executeDiceTool({ dice: 'd20' })).toEqual({
         roll: 'd20',
         dice: { d20: [11] },
+        tags: ['<dice type="d20" results="11" />'],
         total: 11,
       })
     })
@@ -68,6 +70,7 @@ describe('dice tool', () => {
         dice: { d20: [3, 15, 9] },
         kept: { d20: [15, 9] },
         working: 'max(2d20): ~~3~~, 15\nd20: 9',
+        tags: ['<dice type="d20" results="15" dropped="3" />', '<dice type="d20" results="9" />'],
         total: 22,
       })
       expect(await executeDiceTool({ dice: 'min(3d6)+max(2d4)' })).toMatchObject({
@@ -92,6 +95,7 @@ describe('dice tool', () => {
         dice: { d6: [5, 2, 1, 3] },
         kept: { d6: [5, 2, 3] },
         working: '~~1~~, 5, 2, 3',
+        tags: ['<dice type="d6" results="5 2 3" dropped="1" />'],
         total: 10,
       })
     })
@@ -105,6 +109,7 @@ describe('dice tool', () => {
         dice: { d20: [18, 4, 11, 9] },
         kept: { d20: [4, 11, 9] },
         working: '~~18~~, 4, 11, 9',
+        tags: ['<dice type="d20" results="4 11 9" dropped="18" />'],
         total: 24,
       })
     })
@@ -118,6 +123,7 @@ describe('dice tool', () => {
         dice: { d20: [3, 15, 9, 18, 1] },
         kept: { d20: [15, 9, 18] },
         working: '~~1, 3~~, 15, 9, 18 → 42',
+        tags: ['<dice type="d20" results="15 9 18" dropped="1 3" />'],
         total: 43,
       })
     })
@@ -152,6 +158,11 @@ describe('dice tool', () => {
         dice: { d6: [5, 2, 1, 6, 1], d4: [3] },
         kept: { d6: [5, 2, 6, 1], d4: [3] },
         working: '2d6a: ~~1~~, 5, 2 → 7\n1d4: 3\n2d6: 6, 1 → 7',
+        tags: [
+          '<dice type="d6" results="5 2" dropped="1" />',
+          '<dice type="d4" results="3" />',
+          '<dice type="d6" results="6 1" />',
+        ],
         total: 17,
       })
     })

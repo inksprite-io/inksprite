@@ -23,6 +23,7 @@
 
 import { parseMarkdown } from '@/editor/markdown.js'
 import { CALLOUT_MARKER } from '@/utils/callouts.js'
+import { DICE_TAG, spokenDice } from '@/utils/diceTags.js'
 
 /** @typedef {import('@/types/models.js').SpeakerAssignment} SpeakerAssignment */
 
@@ -45,10 +46,25 @@ import { CALLOUT_MARKER } from '@/utils/callouts.js'
 const putIn = node => node.marks.some(mark => mark.type.name === 'insertion')
 
 /**
+ * Dice tags a model wrote (`utils/diceTags.js`) as they are said: the dice
+ * that count, a list, and spaces after it to the tag's length, so that an
+ * offset into the text is still one into the node. Any other text as it is.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+const diceSaid = text =>
+  text.replace(DICE_TAG, tag => {
+    const said = spokenDice(tag)
+    return said === null ? tag : said.padEnd(tag.length)
+  })
+
+/**
  * One node's text as it should be spoken: its words with the marks taken
- * off, and a line break where the writer ended a line. One character to a
- * document position, so an offset into it is an offset into the node. Words
- * a suggestion would put in are spaces, the text as it stands.
+ * off, dice tags as their dice, and a line break where the writer ended a
+ * line. One character to a document position, so an offset into it is an
+ * offset into the node. Words a suggestion would put in are spaces, the text
+ * as it stands.
  *
  * @param {import('prosemirror-model').Node} node
  * @returns {string}
@@ -56,7 +72,7 @@ const putIn = node => node.marks.some(mark => mark.type.name === 'insertion')
 function spoken(node) {
   let text = ''
   node.forEach(child => {
-    if (child.isText && !putIn(child)) text += child.text
+    if (child.isText && !putIn(child)) text += diceSaid(child.text)
     else text += child.type.name === 'hard_break' ? '\n' : ' '.repeat(child.nodeSize)
   })
   return text
