@@ -41,11 +41,13 @@ export function rollD100() {
 
 /**
  * Ceilings on what a line of notation can ask for. Not a rule about play —
- * nothing at a table needs two hundred dice, and a mistyped `3d600000` should
- * come back as a mistake rather than as a number nobody wanted.
+ * nothing at a table needs two hundred dice, and a mistyped `300d6` should
+ * come back as a mistake rather than as a number nobody wanted. A die can be
+ * as large as anybody likes, short of where a total of the most dice would
+ * stop being a whole number counted exactly.
  */
 const MAX_DICE = 100
-const MAX_SIDES = 1000
+const MAX_SIDES = 1_000_000_000_000
 
 /**
  * Dice, and any run of advantage and burden letters after them, at the point
@@ -318,7 +320,9 @@ function diceTerm(written, count, sides, letters) {
   }
   const faces = Number(sides)
   if (faces < 2 || faces > MAX_SIDES) {
-    throw new NotationError(`A die has between 2 and ${MAX_SIDES} sides, not ${faces}.`)
+    throw new NotationError(
+      `A die has between 2 and ${MAX_SIDES.toLocaleString('en-US')} sides, not ${faces}.`
+    )
   }
 
   if (!added) return { written, count: left, sides: faces }
@@ -585,6 +589,12 @@ export function workingOf(roll) {
  */
 
 /**
+ * A term's dice as they are drawn: the kind of die, and each one.
+ *
+ * @typedef {{sides: number, dice: ShownDie[]}} DiceRow
+ */
+
+/**
  * A roll's dice as they are drawn above its total: a row for each term, in the
  * working's order (see `workingOf`), and nothing else. The notation above them
  * says which term is which, and the total below what they come to. A lone die
@@ -592,15 +602,18 @@ export function workingOf(roll) {
  * looks.
  *
  * @param {DiceRoll} roll
- * @returns {ShownDie[][]}
+ * @returns {DiceRow[]}
  */
 export function diceOf(roll) {
   const thrown = thrownByTerm(roll)
   if (!thrown) return []
-  return thrown.terms.map(({ dropped, kept }) => [
-    ...dropped.map(face => ({ face, dropped: /** @type {const} */ (true) })),
-    ...kept.map(face => ({ face })),
-  ])
+  return thrown.terms.map(({ term, dropped, kept }) => ({
+    sides: term.sides,
+    dice: [
+      ...dropped.map(face => ({ face, dropped: /** @type {const} */ (true) })),
+      ...kept.map(face => ({ face })),
+    ],
+  }))
 }
 
 /**

@@ -933,7 +933,7 @@ describe('/roll', () => {
     expect(commandDetail(check)).toBe('3d20b')
     expect(commandLabel(check)).toBe('does the rope hold?')
     expect(rollWorking(check).dice).toEqual([
-      [{ face: 18, dropped: true }, { face: 4 }, { face: 11 }, { face: 9 }],
+      { sides: 20, dice: [{ face: 18, dropped: true }, { face: 4 }, { face: 11 }, { face: 9 }] },
     ])
     expect(renderCommand(check)).toBe(
       '<roll>\n3d20b does the rope hold?\n~~18~~, 4, 11, 9\n24\n</roll>'
@@ -954,13 +954,16 @@ describe('/roll', () => {
     // Of the two 2s, the one thrown first counts.
     expect(written(command)).toBe('~~1, 2~~, 6, 2, 4')
     expect(rollWorking(command).dice).toEqual([
-      [
-        { face: 1, dropped: true },
-        { face: 2, dropped: true },
-        { face: 6 },
-        { face: 2 },
-        { face: 4 },
-      ],
+      {
+        sides: 6,
+        dice: [
+          { face: 1, dropped: true },
+          { face: 2, dropped: true },
+          { face: 6 },
+          { face: 2 },
+          { face: 4 },
+        ],
+      },
     ])
   })
 
@@ -997,8 +1000,8 @@ describe('/roll', () => {
     expect(written(command)).toBe('d20a: ~~10~~, 20\nd20b: ~~20~~, 3')
     // Drawn, a row of dice for each term, which the notation above names.
     expect(rollWorking(command).dice).toEqual([
-      [{ face: 10, dropped: true }, { face: 20 }],
-      [{ face: 20, dropped: true }, { face: 3 }],
+      { sides: 20, dice: [{ face: 10, dropped: true }, { face: 20 }] },
+      { sides: 20, dice: [{ face: 20, dropped: true }, { face: 3 }] },
     ])
   })
 
@@ -1183,7 +1186,10 @@ describe('/roll', () => {
     const command = await runCommand({ name: 'roll', input: 'd20' })
 
     expect(command.result).toBe('11')
-    expect(rollWorking(command)).toEqual({ dice: [[{ face: 11 }]], written: '' })
+    expect(rollWorking(command)).toEqual({
+      dice: [{ sides: 20, dice: [{ face: 11 }] }],
+      written: '',
+    })
     expect(written(command)).toBe('')
     expect(renderCommand(command)).toBe('<roll>\nd20\n11\n</roll>')
   })
@@ -1297,7 +1303,14 @@ describe('/roll', () => {
 
   it('will not roll a die that would take all day', () => {
     expect(inspectCommand({ name: 'roll', input: '5000d6' }).error).toMatch(/between 1 and/i)
-    expect(inspectCommand({ name: 'roll', input: 'd1000000' }).error).toMatch(/sides/i)
+  })
+
+  it('rolls a die as large as anybody likes, short of what it can count exactly', () => {
+    const error = (/** @type {string} */ input) => inspectCommand({ name: 'roll', input }).error
+
+    expect(error('d1000000 for the lottery')).toBeUndefined()
+    expect(error('100d1000000000000')).toBeUndefined()
+    expect(error('d2000000000000')).toMatch(/between 2 and 1,000,000,000,000 sides/)
   })
 })
 

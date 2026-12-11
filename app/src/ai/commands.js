@@ -1659,13 +1659,14 @@ export function rollOf(command) {
 
 /**
  * A roll's working as the writer reads it, above the total: a row of dice for
- * each term, the dropped ones among them. See `diceOf`.
+ * each term, the dropped ones among them. See `diceOf`, and
+ * `utils/diceDrawing.js`, which draws them.
  *
  * A roll from before the dice were kept has its working written out instead,
  * and that is what it shows.
  *
  * @param {ChatCommand} command
- * @returns {{dice: import('./tools/rpg/index.js').ShownDie[][], written: string}}
+ * @returns {{dice: import('./tools/rpg/index.js').DiceRow[], written: string}}
  *   The dice, or the working written out; both empty where there is nothing
  *   to show
  */

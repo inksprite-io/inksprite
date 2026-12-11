@@ -62,4 +62,5 @@ export {
 /** @typedef {import('./dice.js').DiceRoll} DiceRoll */
 /** @typedef {import('./dice.js').WorkingPart} WorkingPart */
 /** @typedef {import('./dice.js').ShownDie} ShownDie */
+/** @typedef {import('./dice.js').DiceRow} DiceRow */
 /** @typedef {import('./tarot.js').DrawnCard} DrawnCard */
