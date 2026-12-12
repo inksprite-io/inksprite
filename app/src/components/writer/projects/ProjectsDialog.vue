@@ -164,7 +164,7 @@
               <td
                 class="hidden sm:table-cell px-3 py-2 truncate text-surface-500 dark:text-surface-400"
               >
-                {{ dateOf(row.created) }}
+                {{ formatDate(row.created) }}
               </td>
             </tr>
           </tbody>
@@ -200,6 +200,7 @@ import { useProjects } from '@/composables/useProjects'
 import { useReactiveTime } from '@/composables/useReactiveTime'
 import { useToast } from '@/composables/useToast.js'
 import { useTopmostEscape } from '@/composables/useTopmostEscape.js'
+import { formatDate } from '@/utils/formatters.js'
 import { projectsNamed, sortProjects } from '@/utils/projectList.js'
 
 /**
@@ -497,19 +498,6 @@ const sortBy = by => {
   const descending = order.value.by === by ? !order.value.descending : by !== 'name'
   appState.setState(ORDER_KEY, { by, descending })
 }
-
-/**
- * @param {number} [time]
- * @returns {string}
- */
-const dateOf = time =>
-  time
-    ? new Date(time).toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : ''
 
 /**
  * @param {Row} row

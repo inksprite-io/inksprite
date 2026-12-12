@@ -42,6 +42,21 @@ export function formatRelativeTime(timestamp) {
   })
 }
 
+/**
+ * A day as a list of things shows when each was made: "Oct 31, 2026".
+ * @param {number} [time] - Unix timestamp in milliseconds
+ * @returns {string} Nothing for no time
+ */
+export function formatDate(time) {
+  return time
+    ? new Date(time).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : ''
+}
+
 /** How much of a tool's result is shown before it is cut short. */
 const TOOL_RESULT_PREVIEW_LIMIT = 600
 

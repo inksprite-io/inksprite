@@ -43,7 +43,7 @@ describe('setMenu', () => {
     expect(newWindow).toHaveBeenCalled()
   })
 
-  it('lists a document, a chat and a window to make, the projects, and what to close', () => {
+  it('lists a document, a chat and a window to make, what to open, and what to close', () => {
     onPlatform('darwin')
     setMenu({ newWindow: vi.fn() })
 
@@ -52,6 +52,7 @@ describe('setMenu', () => {
       'New Chat',
       'New Window',
       'separator',
+      'Open Document…',
       'Projects…',
       'separator',
       'Close Tab',
@@ -70,7 +71,8 @@ describe('setMenu', () => {
     expect(keys).toMatchObject({
       'New Document': 'CmdOrCtrl+N',
       'New Chat': 'CmdOrCtrl+T',
-      'Projects…': 'CmdOrCtrl+O',
+      'Open Document…': 'CmdOrCtrl+O',
+      'Projects…': 'CmdOrCtrl+Shift+O',
       'Close Tab': 'CmdOrCtrl+W',
       'Reopen Closed Tab': 'CmdOrCtrl+Shift+T',
       'Close Window': 'CmdOrCtrl+Shift+W',
@@ -89,6 +91,7 @@ describe('setMenu', () => {
 
     click('New Document')
     click('New Chat')
+    click('Open Document…')
     click('Projects…')
     click('Close Tab')
     click('Reopen Closed Tab')
@@ -96,6 +99,7 @@ describe('setMenu', () => {
     expect(window.webContents.send.mock.calls).toEqual([
       ['menu:command', 'newDocument', undefined],
       ['menu:command', 'newChat', undefined],
+      ['menu:command', 'openDocument', undefined],
       ['menu:command', 'projects', undefined],
       ['menu:command', 'closeTab', undefined],
       ['menu:command', 'reopenTab', undefined],

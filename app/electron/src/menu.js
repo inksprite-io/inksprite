@@ -97,7 +97,9 @@ let newWindowAction = null
  * gone to by number. Closing the window moves to the key beside New
  * Window's, since a tab has taken its own. A new terminal is on Command-L,
  * as in command line, and Control-Shift-L elsewhere, where Control-L clears
- * a shell's screen; showing one is on a code editor's Control-`.
+ * a shell's screen; showing one is on a code editor's Control-`. Opening a
+ * document is on the key an editor opens a file with, and the projects on it
+ * with Shift, keys the page takes for itself in a browser.
  *
  * @param {{newWindow: () => void}} actions
  */
@@ -153,7 +155,8 @@ function buildMenu() {
           : []),
         newWindowItem,
         { type: 'separator' },
-        asks('Projects…', 'CmdOrCtrl+O', 'projects'),
+        asks('Open Document…', 'CmdOrCtrl+O', 'openDocument'),
+        asks('Projects…', 'CmdOrCtrl+Shift+O', 'projects'),
         { type: 'separator' },
         asks('Close Tab', 'CmdOrCtrl+W', 'closeTab'),
         asks('Reopen Closed Tab', 'CmdOrCtrl+Shift+T', 'reopenTab'),

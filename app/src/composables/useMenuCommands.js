@@ -7,8 +7,13 @@
  * A new document and a new chat are made wherever the writer is. Closing a
  * tab, opening the one closed last again, and going along the tabs or to one
  * by its place are done to the panel the writer is in, the editor's
- * documents or the chat's chats and terminals (`useWriterPanel`). The
- * projects and the settings open over the writer.
+ * documents or the chat's chats and terminals (`useWriterPanel`). A
+ * document to open, the projects and the settings open over the writer.
+ *
+ * Opening is on the keys an editor has for it, Command-O for a document and
+ * Shift-Command-O for a project, which a browser lets a page have: in a
+ * browser the page takes them itself, and in the desktop app they are the
+ * menu's.
  *
  * The terminal's keys work wherever the writer is: Command-L makes a
  * terminal (Control-Shift-L off a Mac), and Control-` shows one, the one
@@ -41,6 +46,7 @@ import { useDocuments } from './useDocuments.js'
 import { useEditor } from './useEditor.js'
 import { useFocusMode } from './useFocusMode.js'
 import { useNewDocument } from './useNewDocument.js'
+import { useOpenDocumentDialog } from './useOpenDocumentDialog.js'
 import { useProjectsDialog } from './useProjectsDialog.js'
 import { useSettingsPanel } from './useSettingsPanel.js'
 import { useToast } from './useToast.js'
@@ -60,6 +66,21 @@ const dialogOpen = () => document.querySelector('.p-dialog-mask') !== null
  */
 const inTerminal = target =>
   target instanceof Element && target.closest('[data-terminal-frame]') !== null
+
+/**
+ * What a key opens, where the page takes it: Command-O a document and
+ * Shift-Command-O a project, on Control off a Mac.
+ *
+ * @param {KeyboardEvent} event
+ * @returns {'openDocument'|'projects'|null}
+ */
+export function openKey(event) {
+  if (event.altKey || event.key?.toLowerCase() !== 'o') return null
+  const isMac = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent || '')
+  const mod = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey
+  if (!mod) return null
+  return event.shiftKey ? 'projects' : 'openDocument'
+}
 
 /**
  * The panel something is in, or picks things for, as the writer's panel is
@@ -86,8 +107,8 @@ const panelOf = target => {
 
 /**
  * Do what the desktop app's menu asks, and the terminal's keys, for as long
- * as the component calling this is mounted: the writer's frame. Nothing in a
- * browser, which has no such menu and no terminals.
+ * as the component calling this is mounted: the writer's frame. In a
+ * browser, which has no such menu and no terminals, only the keys that open.
  *
  * @param {Object} frame
  * @param {() => string|null|undefined} frame.storyId - The project open
@@ -99,6 +120,7 @@ export function useMenuCommands({ storyId, showEditor, showChat }) {
   const { focused } = useFocusMode()
   const settings = useSettingsPanel()
   const projects = useProjectsDialog()
+  const openDocument = useOpenDocumentDialog()
   const toast = useToast()
 
   /**
@@ -156,6 +178,7 @@ export function useMenuCommands({ storyId, showEditor, showChat }) {
     const project = storyId()
     if (!project) return
 
+    if (command === 'openDocument') return openDocument.open()
     if (command === 'newDocument') {
       useNewDocument(project)()
       showEditor()
@@ -289,6 +312,19 @@ export function useMenuCommands({ storyId, showEditor, showChat }) {
     else run(command)
   }
 
+  /**
+   * The keys that open, in a browser: kept from the browser, which would
+   * open a file of its own or its bookmarks, even where they can't apply.
+   *
+   * @param {KeyboardEvent} event
+   */
+  const onOpenKey = event => {
+    const command = openKey(event)
+    if (!command || event.defaultPrevented) return
+    event.preventDefault()
+    if (!event.repeat) run(command)
+  }
+
   // What the menu holds that the settings decide.
   watch(() => ({ chat: aiEnabled.value, terminal: hasTerminal() && terminal.value }), showInMenu, {
     immediate: true,
@@ -301,11 +337,15 @@ export function useMenuCommands({ storyId, showEditor, showChat }) {
       window.addEventListener('keydown', onKeyDown)
       document.addEventListener('focusin', noteOutside, true)
     }
-    if (!hasMenuCommands()) return
+    if (!hasMenuCommands()) {
+      window.addEventListener('keydown', onOpenKey)
+      return
+    }
     watchWriterPanel()
     stop = onMenuCommand(run)
   })
   onBeforeUnmount(() => {
+    window.removeEventListener('keydown', onOpenKey)
     window.removeEventListener('keydown', onKeyDown)
     document.removeEventListener('focusin', noteOutside, true)
     stop()

@@ -67,7 +67,7 @@ export function recentProjects(rows, limit) {
  * @param {string} text
  * @returns {string}
  */
-const folded = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const folded = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 /**
  * The projects with every word of the query somewhere in their names.

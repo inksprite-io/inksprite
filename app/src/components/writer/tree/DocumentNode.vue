@@ -259,8 +259,9 @@ import { useSharedDocuments } from '@/composables/useSharedDocuments.js'
 import { useExport } from '@/composables/useExport.js'
 import { usePrint } from '@/composables/usePrint.js'
 import { useProjectViewsStore } from '@/stores/projectViewsStore.js'
-import { EPUB_MIME, hasText, isUnreadText } from '@/files/inspect.js'
-import { inRepository, isRepository, isSourceFile, repositoryOf } from '@/source/tree.js'
+import { leafIcon as iconOf } from '@/files/icon.js'
+import { hasText, isUnreadText } from '@/files/inspect.js'
+import { inRepository, isRepository, repositoryOf } from '@/source/tree.js'
 import { reextractFile } from '@/files/write.js'
 import { isDesktop } from '@/platform/desktop.js'
 import { openUrl } from '@/platform/open.js'
@@ -474,15 +475,7 @@ const isInRepository = computed(() => inRepository(api.get, node.value))
 const takesNew = computed(() => api.takesDocuments(node.value) && !repository.value)
 
 /** What a document that is not a folder is drawn as: a page, or the kind of file it is. */
-const leafIcon = computed(() => {
-  const mime = node.value?.mime || ''
-  if (!isFile.value) return 'pi pi-file'
-  if (mime === 'application/pdf') return 'pi pi-file-pdf'
-  if (mime.startsWith('image/')) return 'pi pi-image'
-  if (mime === EPUB_MIME) return 'pi pi-book'
-  if (isSourceFile(api.get, node.value)) return 'pi pi-code'
-  return 'pi pi-file'
-})
+const leafIcon = computed(() => iconOf(api.get, node.value))
 
 /** A repository is drawn as where it came from. */
 const repositoryIcon = computed(() =>

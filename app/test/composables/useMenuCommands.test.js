@@ -79,6 +79,7 @@ const { useMenuCommands } = await import('@/composables/useMenuCommands.js')
 const { watchWriterPanel } = await import('@/composables/useWriterPanel.js')
 const { useSettingsPanel } = await import('@/composables/useSettingsPanel.js')
 const { useProjectsDialog } = await import('@/composables/useProjectsDialog.js')
+const { useOpenDocumentDialog } = await import('@/composables/useOpenDocumentDialog.js')
 
 const storyId = ref('story_1')
 const showEditor = vi.fn()
@@ -113,6 +114,7 @@ describe('useMenuCommands', () => {
     storyId.value = 'story_1'
     useSettingsPanel().visible.value = false
     useProjectsDialog().visible.value = false
+    useOpenDocumentDialog().visible.value = false
     have({})
     wrapper = mount(Frame)
   })
@@ -152,11 +154,18 @@ describe('useMenuCommands', () => {
     expect(useProjectsDialog().visible.value).toBe(true)
   })
 
+  it('opens a document of the project open', () => {
+    heard('openDocument')
+    expect(useOpenDocumentDialog().visible.value).toBe(true)
+  })
+
   it('opens them with no project open, and does nothing else', () => {
     storyId.value = ''
     heard('newDocument')
     heard('closeTab')
+    heard('openDocument')
     expect(newDocument).not.toHaveBeenCalled()
+    expect(useOpenDocumentDialog().visible.value).toBe(false)
 
     heard('projects')
     expect(useProjectsDialog().visible.value).toBe(true)
@@ -296,11 +305,69 @@ describe('useMenuCommands', () => {
     heard('newDocument')
     heard('settings')
     heard('projects')
+    heard('openDocument')
 
     expect(documents.closeTab).not.toHaveBeenCalled()
     expect(newDocument).not.toHaveBeenCalled()
     expect(useSettingsPanel().visible.value).toBe(false)
     expect(useProjectsDialog().visible.value).toBe(false)
+    expect(useOpenDocumentDialog().visible.value).toBe(false)
+  })
+
+  describe('the keys that open, in a browser', () => {
+    beforeEach(() => {
+      wrapper.unmount()
+      inDesktop.value = false
+      wrapper = mount(Frame)
+    })
+
+    afterEach(() => {
+      inDesktop.value = true
+    })
+
+    /**
+     * Press O with the platform's key for commands, as a browser off a Mac
+     * has it here.
+     * @param {{shift?: boolean, alt?: boolean, repeat?: boolean}} [how]
+     * @returns {KeyboardEvent}
+     */
+    const press = ({ shift = false, alt = false, repeat = false } = {}) => {
+      const event = new KeyboardEvent('keydown', {
+        key: shift ? 'O' : 'o',
+        code: 'KeyO',
+        ctrlKey: true,
+        shiftKey: shift,
+        altKey: alt,
+        repeat,
+        bubbles: true,
+        cancelable: true,
+      })
+      document.body.dispatchEvent(event)
+      return event
+    }
+
+    it('opens a document, and with Shift the projects, kept from the browser', () => {
+      expect(press().defaultPrevented).toBe(true)
+      expect(useOpenDocumentDialog().visible.value).toBe(true)
+
+      expect(press({ shift: true }).defaultPrevented).toBe(true)
+      expect(useProjectsDialog().visible.value).toBe(true)
+    })
+
+    it('keeps the key from the browser where it can’t apply, and does nothing', () => {
+      const mask = document.createElement('div')
+      mask.className = 'p-dialog-mask'
+      document.body.append(mask)
+
+      expect(press().defaultPrevented).toBe(true)
+      expect(useOpenDocumentDialog().visible.value).toBe(false)
+    })
+
+    it('leaves other keys, and a key held down, alone', () => {
+      expect(press({ alt: true }).defaultPrevented).toBe(false)
+      press({ repeat: true })
+      expect(useOpenDocumentDialog().visible.value).toBe(false)
+    })
   })
 
   describe('the terminal’s keys', () => {

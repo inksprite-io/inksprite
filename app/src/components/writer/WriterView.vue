@@ -54,9 +54,17 @@
       <SettingsDialog v-model:visible="settingsVisible" :story-id="currentStoryId" />
     </div>
 
-    <!-- Every project in a table, from the outline's menu or the desktop
-         app's File menu. -->
+    <!-- Every project in a table, from the outline's menu or
+         Shift-Command-O. -->
     <ProjectsDialog v-model:visible="projectsVisible" :story-id="currentStoryId" />
+
+    <!-- The project's documents in a table, from Command-O. -->
+    <OpenDocumentDialog
+      v-if="currentStoryId"
+      :key="`open-document:${currentStoryId}`"
+      v-model:visible="openDocumentVisible"
+      :story-id="currentStoryId"
+    />
 
     <!-- App-wide, over whichever layout is showing; a card picked in it goes
          into the project open. -->
@@ -110,10 +118,12 @@ import DesktopView from './layout/DesktopView.vue'
 import SettingsDialog from './settings/SettingsDialog.vue'
 import CardLibraryDialog from './cards/CardLibraryDialog.vue'
 import ProjectsDialog from './projects/ProjectsDialog.vue'
+import OpenDocumentDialog from './search/OpenDocumentDialog.vue'
 import VersionsDialog from './editor/VersionsDialog.vue'
 import PictureViewer from './editor/PictureViewer.vue'
 import { useSettingsPanel } from '@/composables/useSettingsPanel.js'
 import { useProjectsDialog } from '@/composables/useProjectsDialog.js'
+import { useOpenDocumentDialog } from '@/composables/useOpenDocumentDialog.js'
 import { useMenuCommands } from '@/composables/useMenuCommands.js'
 import { useSidebarTab } from '@/composables/useSidebarTab.js'
 import { useEditorRequest } from '@/composables/useEditorRequest.js'
@@ -313,9 +323,10 @@ const showChat = () => {
 }
 
 // In the desktop app, the File and Window menus' keys: a new document or
-// chat, the tab the writer is in closed, reopened or stepped from, the
-// projects and the settings.
+// chat, the tab the writer is in closed, reopened or stepped from, a document
+// to open, the projects and the settings. In a browser, the keys that open.
 const { visible: projectsVisible } = useProjectsDialog()
+const { visible: openDocumentVisible } = useOpenDocumentDialog()
 useMenuCommands({ storyId: () => currentStoryId.value, showEditor, showChat })
 
 // Needed to handle OAuth messages
