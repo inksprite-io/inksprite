@@ -19,7 +19,7 @@
         !isDragging && 'hover:bg-surface-200 dark:hover:bg-surface-700',
         isActive && 'bg-surface-200 dark:bg-surface-600',
       ]"
-      :style="{ paddingLeft: `${depth * 12 + 4}px` }"
+      :style="{ paddingLeft: `${inset(depth)}px` }"
       role="treeitem"
       :tabindex="isTabStop ? 0 : -1"
       :aria-label="api.displayTitle(node)"
@@ -39,10 +39,11 @@
       @touchcancel="press.touchend"
     >
       <!-- Twisty. A document has none, and no gap in its place: its icon is
-           where a folder beside it has its twisty, so the two read as side
-           by side. With a gap, a document lined up with the folder's icon
-           instead, and looked to be inside the folder. A document that
-           holds others has one, as a folder does. -->
+           where a folder beside it has its twisty, in a box as wide and at
+           the same size, so the two read as side by side. With a gap, a
+           document lined up with the folder's icon instead, and looked to be
+           inside the folder. A document that holds others has one, as a
+           folder does. -->
       <button
         v-if="opens"
         class="flex-none w-4 h-4 flex items-center justify-center text-surface-500 dark:text-surface-400"
@@ -52,13 +53,13 @@
       >
         <i
           :class="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
-          style="font-size: 0.6rem"
+          style="font-size: 0.75rem"
         />
       </button>
 
       <i
         class="flex-none text-surface-500 dark:text-surface-400"
-        :class="
+        :class="[
           working
             ? 'pi pi-spin pi-spinner'
             : isRepositoryFolder
@@ -67,8 +68,9 @@
                 ? expanded
                   ? 'pi pi-folder-open'
                   : 'pi pi-folder'
-                : leafIcon
-        "
+                : leafIcon,
+          !opens && 'w-4 text-center',
+        ]"
         style="font-size: 0.75rem"
         :title="working || undefined"
         data-node-icon
@@ -170,21 +172,26 @@
       v-if="refusal"
       :id="`clash-${documentId}`"
       class="py-0.5 pr-1 text-xs text-red-600 dark:text-red-400"
-      :style="{ paddingLeft: `${depth * 12 + (opens ? 40 : 20)}px` }"
+      :style="{ paddingLeft: `${inset(depth) + (opens ? 36 : 20)}px` }"
       data-rename-clash
     >
       {{ refusal }}
     </p>
 
-    <!-- Children -->
+    <!-- Children, with a faint line down from the twisty beside them, to
+         show how far the folder goes. -->
     <Draggable
       v-if="opens && expanded"
       v-model="childList"
+      class="tree-guide"
       :group="{ name: 'documents' }"
       item-key="id"
       role="group"
       :data-folder-id="documentId"
-      :style="{ '--tree-indent': `${(depth + 1) * 12 + 4}px` }"
+      :style="{
+        '--tree-indent': `${inset(depth + 1)}px`,
+        '--tree-guide': `${inset(depth) + 7}px`,
+      }"
       :sort="ordered"
       :delay-on-touch-only="true"
       :delay="HOLD_TO_DRAG_MS"
@@ -271,6 +278,18 @@ const props = defineProps({
   /** The project root is deleted by deleting the story, not as a document. */
   canDelete: { type: Boolean, default: true },
 })
+
+/**
+ * How far each level is set in: as far as a folder's icon and the gap after
+ * it, so what a folder holds has its icons under the folder's icon and its
+ * names under the folder's name.
+ */
+const INDENT = 16
+/**
+ * Where a row at `depth` starts: its twisty, or a document's icon.
+ * @param {number} depth
+ */
+const inset = depth => depth * INDENT + 4
 
 const emit = defineEmits([
   'open',
@@ -1360,5 +1379,26 @@ onMounted(() => {
 .sortable-ghost > [role='group'],
 .sortable-ghost > [data-rename-clash] {
   display: none;
+}
+
+/* After the rows, so it goes on over the one open and the one under the
+   pointer rather than breaking there. */
+.tree-guide {
+  position: relative;
+}
+
+.tree-guide::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tree-guide);
+  width: 1px;
+  background: color-mix(in srgb, var(--p-surface-500) 30%, transparent);
+  pointer-events: none;
+}
+
+.dark .tree-guide::after {
+  background: color-mix(in srgb, var(--p-surface-400) 25%, transparent);
 }
 </style>

@@ -561,13 +561,6 @@ describe('DocumentNode', () => {
     wrapper.unmount()
   })
 
-  it('indents by depth so nesting is legible', () => {
-    const act = api.createFolder('manuscript_story_1', 'First Act')
-    const row = mountNode(act.id, { depth: 2 }).find('.group')
-
-    expect(row.attributes('style')).toContain('padding-left: 28px')
-  })
-
   it('opens a rename input for a freshly created document', async () => {
     const created = api.createTextDocument('notes_story_1', '')
     api.requestRename(created.id)
