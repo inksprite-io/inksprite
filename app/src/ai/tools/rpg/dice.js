@@ -617,6 +617,19 @@ export function diceOf(roll) {
 }
 
 /**
+ * Whether a roll's total is one die as it came up: the notation is one term
+ * of dice and nothing else, and one of its dice counts, as in `d20`, `d20a`,
+ * `d20b` or `d6`. Its die says all the total would.
+ *
+ * @param {DiceRoll} roll
+ * @returns {boolean}
+ */
+export function totalIsOneDie(roll) {
+  const thrown = thrownByTerm(roll)
+  return Boolean(thrown?.alone && thrown.terms[0].kept.length === 1)
+}
+
+/**
  * The working as text, for the model, a copy and the writer's edit: a line
  * for each term, the dice that were dropped struck through as Markdown strikes,
  * `~~1, 2~~`, which is how dice bots have long shown them.

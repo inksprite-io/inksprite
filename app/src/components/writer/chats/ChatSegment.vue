@@ -178,9 +178,11 @@
         </div>
       </div>
       <!-- A roll's total sits under its first die, its dice shown or not, so
-           that it stays where it is when the die hides them. -->
+           that it stays where it is when the die hides them. Not under one
+           die that is the whole roll, `d20` or `d20a`, whose die says it
+           already; with the dice hidden it is all there is. -->
       <div
-        v-else-if="command.result && !prose"
+        v-else-if="command.result && !prose && !(showDice && working.oneDie)"
         class="whitespace-pre-line"
         :class="
           callout.icon
@@ -386,7 +388,7 @@ const result = computed(() => (command.value ? commandResult(command.value) : ''
 
 /** A roll's dice, while they still add up to its answer. */
 const working = computed(() =>
-  command.value ? rollWorking(command.value) : { dice: [], written: '' }
+  command.value ? rollWorking(command.value) : { dice: [], written: '', oneDie: false }
 )
 
 /** Whether a roll has dice to show above its total. */

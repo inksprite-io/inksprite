@@ -96,6 +96,7 @@ import {
   workingOf,
   workingText,
   diceOf,
+  totalIsOneDie,
   DEFAULT_TAROT_DECK,
   LIKELIHOOD_TARGETS,
   MAX_TABLE_OPTIONS,
@@ -1666,16 +1667,17 @@ export function rollOf(command) {
  * and that is what it shows.
  *
  * @param {ChatCommand} command
- * @returns {{dice: import('./tools/rpg/index.js').DiceRow[], written: string}}
- *   The dice, or the working written out; both empty where there is nothing
- *   to show
+ * @returns {{dice: import('./tools/rpg/index.js').DiceRow[], written: string, oneDie: boolean}}
+ *   The dice, or the working written out, both empty where there is nothing
+ *   to show; and whether the total is one of the dice as it came up, which
+ *   the die shows already (`totalIsOneDie`)
  */
 export function rollWorking(command) {
-  if (definitionFor(command) !== COMMANDS.roll) return { dice: [], written: '' }
+  if (definitionFor(command) !== COMMANDS.roll) return { dice: [], written: '', oneDie: false }
 
   const roll = rollOf(command)
-  if (roll) return { dice: diceOf(roll), written: '' }
-  return { dice: [], written: command.detail || '' }
+  if (roll) return { dice: diceOf(roll), written: '', oneDie: totalIsOneDie(roll) }
+  return { dice: [], written: command.detail || '', oneDie: false }
 }
 
 /**

@@ -359,7 +359,7 @@ describe('runCommand', () => {
     const before = { name: 'roll', input: '3d6', label: '3d6', detail: '4 + 1 + 6', result: '11' }
 
     expect(commandDetail(before)).toBe('3d6')
-    expect(rollWorking(before)).toEqual({ dice: [], written: '4 + 1 + 6' })
+    expect(rollWorking(before)).toEqual({ dice: [], written: '4 + 1 + 6', oneDie: false })
   })
 
   it('leaves the working of everything else as it was written', () => {
@@ -369,6 +369,7 @@ describe('runCommand', () => {
     expect(rollWorking({ name: 'tighten', input: 'the fight', detail: 'the fight' })).toEqual({
       dice: [],
       written: '',
+      oneDie: false,
     })
     expect(commandDetail({ name: 'cody', character: true, input: 'I hide.' })).toBe('')
   })
@@ -1189,9 +1190,23 @@ describe('/roll', () => {
     expect(rollWorking(command)).toEqual({
       dice: [{ sides: 20, dice: [{ face: 11 }] }],
       written: '',
+      oneDie: true,
     })
     expect(written(command)).toBe('')
     expect(renderCommand(command)).toBe('<roll>\nd20\n11\n</roll>')
+  })
+
+  it('knows a total that is one die as it came up, and one that is more', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    /** @param {string} input */
+    const oneDie = async input => rollWorking(await runCommand({ name: 'roll', input })).oneDie
+
+    for (const input of ['d20', '1d20', 'd20a', 'd20b', 'd6', 'max(2d20)', 'd20a Does it hit?']) {
+      expect(await oneDie(input)).toBe(true)
+    }
+    for (const input of ['3d6', 'd20+3', 'd20a+5', '2d6a', 'd20 + d4', 'd6*2']) {
+      expect(await oneDie(input)).toBe(false)
+    }
   })
 
   it('drops the dice once the total is not theirs', async () => {
@@ -1201,7 +1216,7 @@ describe('/roll', () => {
     const fudged = { ...(await runCommand({ name: 'roll', input: '3d6' })), result: '18' }
 
     expect(rollOf(fudged)).toBeNull()
-    expect(rollWorking(fudged)).toEqual({ dice: [], written: '' })
+    expect(rollWorking(fudged)).toEqual({ dice: [], written: '', oneDie: false })
     expect(renderCommand(fudged)).toBe('<roll>\n3d6\n18\n</roll>')
   })
 

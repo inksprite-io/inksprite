@@ -41,6 +41,7 @@ export {
   workingOf,
   workingText,
   diceOf,
+  totalIsOneDie,
   sameThrow,
   interpretRoll,
 } from './dice.js'
