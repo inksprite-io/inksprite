@@ -203,7 +203,7 @@ const isDragging = ref(false)
 // The rows selected go back to being the document open once another is
 // opened, from here or from anywhere else, and on a click under the rows.
 const selection = useTreeSelection(props.storyId)
-watch(() => props.documentId, selection.clear)
+watch(() => props.documentId, selection.opened)
 
 /** @param {MouseEvent} event */
 const clearOnSpace = event => {

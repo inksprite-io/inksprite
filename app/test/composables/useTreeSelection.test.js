@@ -108,19 +108,29 @@ describe('useTreeSelection', () => {
   })
 
   describe('a run of rows', () => {
-    const rows = ['root_story_1', 'a', 'b', 'c', 'd']
+    const rows = ['root_story_1', 'a', 'b', 'c', 'd', 'e', 'f']
 
-    it('runs from the document open, and from the row last picked after that', () => {
+    it('is added to what was selected, and changed alone by the next Shift-click', () => {
+      // A open, C added with Command, then Shift-click on F.
+      selection.toggle('c', 'a')
+      selection.extend(rows, 'f', 'a')
+      expect(selection.picked.value).toEqual(['a', 'c', 'd', 'e', 'f'])
+
+      // A Shift-click back from F shortens the run, and A stays.
+      selection.extend(rows, 'd', 'a')
+      expect(selection.picked.value).toEqual(['a', 'c', 'd'])
+
+      // The run turns past its start, the other way.
+      selection.extend(rows, 'b', 'a')
+      expect(selection.picked.value).toEqual(['a', 'b', 'c'])
+    })
+
+    it('runs from the document open when nothing was picked', () => {
       selection.extend(rows, 'c', 'a')
       expect(selection.picked.value).toEqual(['a', 'b', 'c'])
 
-      // The run is from the same row, the other way.
       selection.extend(rows, 'root_story_1', 'a')
       expect(selection.picked.value).toEqual(['a'])
-
-      selection.toggle('d', null)
-      selection.extend(rows, 'b', null)
-      expect(selection.picked.value).toEqual(['b', 'c', 'd'])
     })
 
     it('runs from the row itself with nothing to run from', () => {
@@ -128,18 +138,32 @@ describe('useTreeSelection', () => {
       expect(selection.picked.value).toEqual(['b'])
     })
 
-    it('is added to what is selected with Command', () => {
-      selection.toggle('a', null)
-      selection.toggle('d', null)
-      selection.extend(rows, 'b', null, true)
-      expect(selection.picked.value).toEqual(['a', 'b', 'c', 'd'])
-    })
-
-    it('starts afresh once let go of', () => {
+    it('starts afresh once let go of, from where it is begun, keeping what is selected', () => {
       selection.extend(rows, 'b', 'a')
       selection.letGo()
-      selection.extend(rows, 'd', 'c')
-      expect(selection.picked.value).toEqual(['c', 'd'])
+      selection.extend(rows, 'e', 'a', 'd')
+      expect(selection.picked.value).toEqual(['a', 'b', 'd', 'e'])
+    })
+  })
+
+  describe('a document opened', () => {
+    it('takes the selection back to it', () => {
+      selection.toggle('b', 'a')
+      selection.opened('c')
+      expect(selection.picked.value).toBeNull()
+    })
+
+    it('keeps the rows picked while the outline was opening it', () => {
+      selection.open('a')
+      expect(selection.openOf('z')).toBe('a')
+      selection.toggle('c', selection.openOf('z'))
+      selection.opened('a')
+      expect(selection.picked.value).toEqual(['a', 'c'])
+      expect(selection.openOf('a')).toBe('a')
+
+      // Anything opened after that is opened from somewhere else.
+      selection.opened('d')
+      expect(selection.picked.value).toBeNull()
     })
   })
 
@@ -223,7 +247,7 @@ describe('selectKeyOf', () => {
   it('reads Control as picking a row and Shift as a run off a Mac', () => {
     expect(selectKeyOf(click({ ctrlKey: true }))).toBe('toggle')
     expect(selectKeyOf(click({ shiftKey: true }))).toBe('range')
-    expect(selectKeyOf(click({ shiftKey: true, ctrlKey: true }))).toBe('add-range')
+    expect(selectKeyOf(click({ shiftKey: true, ctrlKey: true }))).toBe('range')
   })
 
   it('reads a plain click, and one with Option, as no selection', () => {

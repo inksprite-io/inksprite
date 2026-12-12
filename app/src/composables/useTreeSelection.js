@@ -3,9 +3,11 @@
  * @description The rows selected in a project's outline, to act on together.
  *
  * As in Finder and VS Code: Command-click (Control-click off a Mac) adds a
- * row to the selection or takes it out, Shift-click selects the rows from the
+ * row to the selection or takes it out, Shift-click adds the rows from the
  * one clicked last to this one, and Shift with an arrow does the same from
- * the keys. A plain click is the outline's as it always was, opening a
+ * the keys. What was selected before stays selected: a run is added to it,
+ * and the next Shift-click from the same row changes the run alone, longer
+ * or shorter. A plain click is the outline's as it always was, opening a
  * document or twisting a folder, and leaves the selection to the document
  * open, which is the selection whenever nothing else is.
  *
@@ -24,17 +26,15 @@ const isMac = /Mac|iP(hone|ad|od)/.test(
 
 /**
  * What a click does to the selection: Command (Control off a Mac) adds or
- * takes away the row, Shift selects a run of rows, and Command with Shift
- * adds the run to what is selected.
+ * takes away the row, and Shift, with Command or without, adds a run of rows.
  *
  * @param {MouseEvent|KeyboardEvent} event
- * @returns {'toggle'|'range'|'add-range'|null} Null for a plain click
+ * @returns {'toggle'|'range'|null} Null for a plain click
  */
 export function selectKeyOf(event) {
-  const command = isMac ? event.metaKey : event.ctrlKey
   if (event.altKey) return null
-  if (event.shiftKey) return command ? 'add-range' : 'range'
-  return command ? 'toggle' : null
+  if (event.shiftKey) return 'range'
+  return (isMac ? event.metaKey : event.ctrlKey) ? 'toggle' : null
 }
 
 /**
@@ -72,6 +72,16 @@ const makeSelection = api => {
   /** Where a run of rows is selected from: the row last added or taken away. @type {string|null} */
   let anchor = null
 
+  /** What was selected before the run from the anchor, which the run is added to. @type {string[]} */
+  let base = []
+
+  /**
+   * The document a plain click in the outline is opening, until it is open:
+   * a large one can take a moment, and the rows picked meanwhile are kept
+   * when it arrives. @type {string|null}
+   */
+  let opening = null
+
   const pickedSet = computed(() => new Set(picked.value ?? []))
   const carriedSet = computed(() => new Set(carried.value))
 
@@ -95,7 +105,36 @@ const makeSelection = api => {
   const clear = () => {
     picked.value = null
     anchor = null
+    base = []
+    opening = null
   }
+
+  /**
+   * A plain click is opening a document: the selection goes back to it.
+   * @param {string} documentId
+   */
+  const open = documentId => {
+    clear()
+    opening = documentId
+  }
+
+  /**
+   * Another document is open. The selection goes back to it, unless it is
+   * the one the outline was opening, which the selection already went back
+   * to when it was clicked.
+   * @param {string|null} documentId
+   */
+  const opened = documentId => {
+    const awaited = opening
+    opening = null
+    if (!documentId || documentId !== awaited) clear()
+  }
+
+  /**
+   * The document open, or the one the outline is opening.
+   * @param {string|null} activeId
+   */
+  const openOf = activeId => opening ?? activeId
 
   /** The next run of rows starts afresh, from wherever it is begun. */
   const letGo = () => {
@@ -121,26 +160,29 @@ const makeSelection = api => {
       ? now.filter(id => id !== documentId)
       : [...now, documentId]
     anchor = documentId
+    base = picked.value
   }
 
   /**
-   * Select the rows from the anchor to this one, in place of what was
-   * selected or as well as it. Without an anchor on screen the run starts at
-   * the document open, or else at this row.
+   * Add the rows from the anchor to this one to what was selected before the
+   * run, in place of the run from the anchor last time. Without an anchor on
+   * screen a run starts afresh, added to everything selected, from the row
+   * given to start at, or else from this one.
    * @param {string[]} rowIds - The rows on screen, in reading order
    * @param {string} documentId
    * @param {string|null} seedId - The document open, if its row is on screen
-   * @param {boolean} [add] - Add the run to what is selected
+   * @param {string|null} [startId] - Where a fresh run starts: the document open, unless said
    */
-  const extend = (rowIds, documentId, seedId, add = false) => {
-    const from = [anchor, seedId, documentId].find(id => id && rowIds.includes(id))
+  const extend = (rowIds, documentId, seedId, startId = seedId) => {
     const to = rowIds.indexOf(documentId)
-    if (!from || to < 0) return
-    const at = rowIds.indexOf(from)
+    if (to < 0) return
+    if (!anchor || !rowIds.includes(anchor)) {
+      anchor = [startId, documentId].find(id => id && rowIds.includes(id)) ?? documentId
+      base = current(seedId)
+    }
+    const at = rowIds.indexOf(anchor)
     const run = rowIds.slice(Math.min(at, to), Math.max(at, to) + 1).filter(id => id !== rootId())
-    const kept = add ? current(seedId).filter(id => !run.includes(id)) : []
-    picked.value = [...kept, ...run]
-    anchor = from
+    picked.value = [...base.filter(id => !run.includes(id)), ...run]
   }
 
   /**
@@ -217,6 +259,9 @@ const makeSelection = api => {
     isSelected,
     isCarried,
     clear,
+    open,
+    opened,
+    openOf,
     letGo,
     toggle,
     extend,

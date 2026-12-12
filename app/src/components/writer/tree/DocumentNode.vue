@@ -896,7 +896,10 @@ const handleClick = event => {
   // one already open.
   if (isFolder.value) toggleExpanded()
   else if (event && renamesOnClick(event)) renameSoon()
-  else emit('open', props.documentId)
+  else {
+    selection.open(props.documentId)
+    emit('open', props.documentId)
+  }
 }
 
 /**
@@ -936,14 +939,14 @@ const idsOf = rows => rows.map(row => row.getAttribute('data-document-id') || ''
  * @param {string[]} rowIds
  */
 const openOnScreen = rowIds => {
-  const id = props.activeDocumentId
+  const id = selection.openOf(props.activeDocumentId)
   return id && rowIds.includes(id) ? id : null
 }
 
 /**
  * A click with Command or Shift: the row is added to the selection or taken
- * out of it, or the rows up to it are selected. Nothing opens.
- * @param {'toggle'|'range'|'add-range'} how
+ * out of it, or the rows up to it are added. Nothing opens.
+ * @param {'toggle'|'range'} how
  */
 const select = how => {
   const row = rowEl.value
@@ -952,7 +955,7 @@ const select = how => {
   const rowIds = idsOf(visibleRows(row))
   const seed = openOnScreen(rowIds)
   if (how === 'toggle') selection.toggle(props.documentId, seed)
-  else selection.extend(rowIds, props.documentId, seed, how === 'add-range')
+  else selection.extend(rowIds, props.documentId, seed)
 }
 
 /**
@@ -973,8 +976,8 @@ const handleKeydown = event => {
   }
 
   /**
-   * Up and down, and with Shift the rows passed over are selected, from the
-   * row the run started on.
+   * Up and down, and with Shift the rows passed over are added to the
+   * selection, from the row the run started on.
    * @param {number} step
    */
   const walk = step => {
@@ -982,8 +985,9 @@ const handleKeydown = event => {
     const next = rows[rows.indexOf(row) + step]
     if (!next) return
     next.focus()
+    const rowIds = idsOf(rows)
     const [nextId] = idsOf([next])
-    if (event.shiftKey) selection.extend(idsOf(rows), nextId, props.documentId)
+    if (event.shiftKey) selection.extend(rowIds, nextId, openOnScreen(rowIds), props.documentId)
     else selection.letGo()
   }
 
