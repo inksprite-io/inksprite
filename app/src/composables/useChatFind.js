@@ -120,10 +120,10 @@ export function rangesIn(element, pattern) {
 }
 
 /**
- * Where a match shows: the match itself, or, where it is in a spoiler folded
- * away (`utils/markdown.js`), the spoiler's title, which the find goes to and
- * marks instead. The match is counted, and the spoiler left shut: what it
- * keeps is the writer's to open.
+ * Where a match shows: the match itself, or, where it is in a callout
+ * folded away (`utils/markdown.js`), a spoiler or any other, the callout's
+ * title, which the find goes to and marks instead. The match is counted, and
+ * the callout left shut: what a spoiler keeps is the writer's to open.
  *
  * @param {Range} range
  * @returns {Range}
@@ -256,7 +256,7 @@ export function useChatFind(turns, scroller) {
 
   /**
    * Where the match the writer is on shows, if its message is on the page:
-   * the match, or the title of a spoiler it is folded away in (`shownOf`).
+   * the match, or the title of a callout it is folded away in (`shownOf`).
    */
   const currentRange = () => {
     const root = scroller()

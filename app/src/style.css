@@ -638,8 +638,30 @@
   border-width: 1px;
 }
 
-/* A spoiler a reply wrote (utils/markdown.js): folded away under its title
-   until it is opened, in a quiet box of its own. */
+/* A callout that folds (`> [!note]- Details`): its title opens it, with a
+   chevron after it that points down while it is open. */
+summary.callout-title {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.callout-title::-webkit-details-marker {
+  display: none;
+}
+
+/* Under its own icon's size, which PrimeIcons sets after this sheet. */
+.callout-title > .callout-fold {
+  margin-left: 0.375rem;
+  font-size: 0.75rem;
+  transition: transform 0.15s;
+}
+
+details.callout:not([open]) .callout-fold {
+  transform: rotate(-90deg);
+}
+
+/* A spoiler a reply wrote, `> [!spoiler] GM Notes` (utils/markdown.js):
+   folded away under its title until it is opened, in a quiet box of its own. */
 .spoiler {
   border: 1px solid var(--p-surface-200);
   border-radius: 0.5rem;

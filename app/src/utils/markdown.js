@@ -42,19 +42,16 @@
  * A quote whose first line starts with a kind, `> [!roll] d20+4`, is a
  * callout (`utils/callouts.js`): a box with the kind's icon, the rest of the
  * line as its title, and the rest of the quote in it, read as any quote's
- * words are. *
+ * words are. Obsidian's `-` after the kind folds it away until it is
+ * opened, and `+` lets an open one be folded. A spoiler, `> [!spoiler] GM
+ * Notes`, is always folded, in a quiet box of its own: what a reply keeps
+ * from the writer until they open it. Being a quote, it is folded from its
+ * first line, so nothing in it shows while a reply is still being written. *
  * A dice tag, `<dice type="d6" results="5 3 6 4" />`, is the one tag drawn
  * rather than escaped (`utils/diceTags.js`), and only when it says dice that
  * could have come up: what goes into the page is its numbers, on dice drawn
  * here (`utils/diceDrawing.js`). On a line of its own it is a row of dice, as
  * a roll's box has; in a sentence, dice the height of its words.
- *
- * A spoiler, `<spoiler title="GM Notes">…</spoiler>` from the start of a line,
- * is what a reply keeps folded away until the writer opens it: a box under
- * its title, the markdown in it read as any other. One whose closing tag has
- * not come, as while a reply is still being written, hides everything after
- * it, so that nothing it was meant to hide shows on the way. Its title is
- * escaped as all text is.
  */
 
 import { Marked, Renderer } from 'marked'
@@ -64,7 +61,6 @@ import { codeButtons, languageLabel, languageOf } from './codeBlocks.js'
 import { diagramHtml, diagramOf, isDiagram } from './diagrams.js'
 import { diceHtml } from './diceDrawing.js'
 import { DICE_TAG, readDiceTag } from './diceTags.js'
-import { attributesOf } from './tagAttributes.js'
 import { typesetMath } from './math.js'
 import { MATH_BLOCK, foundIn, formulaAt } from './tex.js'
 
@@ -220,55 +216,6 @@ const dice = [
   },
 ]
 
-/** A spoiler's opening tag, from the start of a line. */
-const SPOILER_OPEN = /^ {0,3}<spoiler\b([^<>]*)>/i
-
-/** A spoiler's closing tag. */
-const SPOILER_CLOSE = /<\/spoiler\s*>/i
-
-/**
- * A spoiler, as a marked extension: a block from its opening tag to its
- * closing one, blank lines and all, or to the end where it has none yet. It
- * stops a paragraph at a line it opens on.
- *
- * @type {import('marked').TokenizerAndRendererExtension}
- */
-const spoiler = {
-  name: 'spoiler',
-  level: 'block',
-  start(src) {
-    const blank = src.search(/\n[ \t]*\n/)
-    const paragraph = blank < 0 ? src : src.slice(0, blank)
-    const line = /\n(?= {0,3}<spoiler\b[^<>]*>)/i.exec(paragraph)
-    return line ? line.index + 1 : undefined
-  },
-  tokenizer(src) {
-    const open = SPOILER_OPEN.exec(src)
-    if (!open) return undefined
-    const rest = src.slice(open[0].length)
-    const close = SPOILER_CLOSE.exec(rest)
-    const inside = close ? rest.slice(0, close.index) : rest
-    // The closing tag's line goes with it, where nothing follows the tag.
-    let raw = open[0] + (close ? rest.slice(0, close.index + close[0].length) : rest)
-    raw += /^[ \t]*(?:\n|$)/.exec(src.slice(raw.length))?.[0] ?? ''
-    const title = (attributesOf(open[1]).get('title') ?? '').trim()
-    /** @type {import('marked').Token[]} */
-    const tokens = []
-    this.lexer.blockTokens(inside.trim(), tokens)
-    return { type: 'spoiler', raw, title, tokens }
-  },
-  renderer(token) {
-    const title = escapeHtml(token.title || 'Spoiler')
-    return (
-      `<details class="spoiler" data-spoiler><summary class="spoiler-title">` +
-      `<i class="pi pi-chevron-right spoiler-chevron" aria-hidden="true"></i>` +
-      `<span>${title}</span></summary>` +
-      `<div class="spoiler-body">${this.parser.parse(token.tokens)}</div></details>\n`
-    )
-  },
-  childTokens: ['tokens'],
-}
-
 /**
  * Whether a fenced block has its closing fence: a line of the characters it
  * opened with, at least as many. One without is still being written.
@@ -343,7 +290,7 @@ const OPEN = '<pre>'
  */
 const reader = new Marked({
   breaks: true,
-  extensions: [...math, ...dice, spoiler],
+  extensions: [...math, ...dice],
 
   // After a `<kbd>`, `<code>`, `<pre>` or `<script>` in a sentence, marked
   // takes itself to be inside the tag, and marks the text that follows as
@@ -384,20 +331,37 @@ const reader = new Marked({
     // digits, `_` and `-` by its pattern, and escaped all the same. An
     // answer's icon stands in a gutter of its own, beside what was asked and
     // what came back; any other's on its title's line.
+    // One that folds is a `<details>`, its title the summary a click on opens
+    // it by, and a spoiler that in a quiet box of its own, folded whatever
+    // its marker says.
     blockquote(token) {
       const callout = calloutOf(token)
       if (!callout) return false
-      const title = this.parser.parseInline(callout.title).trim()
+      const title =
+        this.parser.parseInline(callout.title).trim() || escapeHtml(calloutTitle(callout.kind))
       const words = this.parser.parseInline(callout.after).trim()
       const body = (words ? `<p>${words}</p>\n` : '') + this.parser.parse(callout.blocks)
+      if (callout.known?.hidden) {
+        return (
+          `<details class="spoiler" data-callout="${escapeHtml(callout.kind)}">` +
+          `<summary class="spoiler-title">` +
+          `<i class="pi pi-chevron-right spoiler-chevron" aria-hidden="true"></i>` +
+          `<span>${title}</span></summary>` +
+          `<div class="spoiler-body">${body}</div></details>\n`
+        )
+      }
       const answer = Boolean(callout.known?.answer)
       const icon = calloutIcon(callout.known)
+      const [box, head] = callout.fold ? ['details', 'summary'] : ['div', 'p']
+      const fold = callout.fold
+        ? '<i class="pi pi-chevron-down callout-fold" aria-hidden="true"></i>'
+        : ''
       return (
-        `<div class="callout" data-callout="${escapeHtml(callout.kind)}"` +
-        `${answer ? ' data-answer' : ''}>${answer ? icon : ''}` +
-        `<p class="callout-title">${answer ? '' : icon}` +
-        `<span>${title || escapeHtml(calloutTitle(callout.kind))}</span></p>` +
-        `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</div>\n`
+        `<${box} class="callout" data-callout="${escapeHtml(callout.kind)}"` +
+        `${answer ? ' data-answer' : ''}${callout.fold === '+' ? ' open' : ''}>` +
+        `${answer ? icon : ''}<${head} class="callout-title">${answer ? '' : icon}` +
+        `<span>${title}</span>${fold}</${head}>` +
+        `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</${box}>\n`
       )
     },
 

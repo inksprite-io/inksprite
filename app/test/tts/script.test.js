@@ -117,17 +117,15 @@ describe('blocksOf', () => {
     ])
   })
 
-  it('reads nothing a spoiler hides, over however many blocks', () => {
+  it('reads nothing a spoiler holds, its title neither', () => {
     const markdown =
-      'The cave is quiet.\n\n<spoiler title="GM Notes">\nThe goblins wait.\n\nThey have a key.\n</spoiler>\n\nWhat do you do? <spoiler>A lie.</spoiler> Go on.'
-    const doc = parseMarkdown(markdown)
-    const blocks = blocksOfDoc(doc)
+      'The cave is quiet.\n\n> [!spoiler] GM Notes\n> The goblins wait.\n>\n> They have a key.\n\nWhat do you do?\n\n> [!note]- Details\n> Mind the gap.'
 
-    expect(blocks.map(block => block.text.replace(/\s+/g, ' '))).toEqual([
+    expect(textsOf(markdown)).toEqual([
       'The cave is quiet.',
-      'What do you do? Go on.',
+      'What do you do?',
+      'Details\nMind the gap.',
     ])
-    expect(textsOf('<spoiler title="GM Notes">\nNever closed.')).toEqual([])
   })
 
   it('keeps nothing empty', () => {

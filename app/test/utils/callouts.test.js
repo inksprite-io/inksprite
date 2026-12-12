@@ -8,10 +8,16 @@ describe('calloutMarker', () => {
     expect(calloutMarker("[!roll] The goblin's attack: d20+4")).toEqual({
       kind: 'roll',
       known: CALLOUTS.roll,
+      fold: '',
       rest: "The goblin's attack: d20+4",
     })
     expect(calloutMarker('[!NOTE]')).toMatchObject({ kind: 'note', known: CALLOUTS.note, rest: '' })
-    expect(calloutMarker('[!tip]-  Folded')).toMatchObject({ kind: 'tip', rest: 'Folded' })
+    expect(calloutMarker('[!tip]-  Folded')).toMatchObject({
+      kind: 'tip',
+      fold: '-',
+      rest: 'Folded',
+    })
+    expect(calloutMarker('[!tip]+ Open')).toMatchObject({ kind: 'tip', fold: '+', rest: 'Open' })
     expect(calloutMarker('[!NOTE]\nOn the next line')).toMatchObject({ kind: 'note' })
   })
 

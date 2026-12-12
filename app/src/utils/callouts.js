@@ -20,8 +20,7 @@
 
 /**
  * The marker at the start of a callout's first line: `[!roll]`, and the `+`
- * or `-` Obsidian puts after it for one that folds, which is read and
- * otherwise left alone. A space or the line's end after it, so that nothing
+ * or `-` Obsidian puts after it for one that folds. A space or the line's end after it, so that nothing
  * else could be meant by it: `[!roll](…)` would be a link.
  */
 export const CALLOUT_MARKER = /^\[!([A-Za-z][\w-]*)\]([+-]?)(?=\s|$)/
@@ -47,6 +46,9 @@ export const CALLOUT_ICONS = Object.freeze({
  *   (`CALLOUT_ICONS`)
  * @property {boolean} [answer] - Whether what is in it is an answer, set as
  *   the answer in the writer's own box is
+ * @property {boolean} [hidden] - Whether what is in it is kept from the
+ *   writer until they open it: folded whatever its marker says, and not read
+ *   aloud
  */
 
 /** @type {Readonly<Record<string, CalloutKind>>} */
@@ -61,15 +63,18 @@ export const CALLOUTS = Object.freeze({
   important: { title: 'Important', icon: 'pi-comment' },
   warning: { title: 'Warning', icon: 'pi-exclamation-triangle' },
   caution: { title: 'Caution', icon: 'pi-exclamation-circle' },
+  spoiler: { title: 'Spoiler', icon: 'pi-eye-slash', hidden: true },
 })
 
 /**
- * What a callout's marker says: its kind, as it is compared, and the kind
- * as this app knows it, if it does.
+ * What a callout's marker says: its kind, as it is compared, the kind as
+ * this app knows it, if it does, and whether it folds: Obsidian's `-` after
+ * the kind for one folded away until it is opened, `+` for one open that
+ * can be folded.
  *
  * @param {string} line - The callout's first line
- * @returns {{kind: string, known: CalloutKind|null, rest: string}|null} Null
- *   for a line with no marker; `rest` is what follows it on the line
+ * @returns {{kind: string, known: CalloutKind|null, fold: ''|'+'|'-', rest: string}|null}
+ *   Null for a line with no marker; `rest` is what follows it on the line
  */
 export function calloutMarker(line) {
   const found = CALLOUT_MARKER.exec(line)
@@ -78,6 +83,7 @@ export function calloutMarker(line) {
   return {
     kind,
     known: Object.hasOwn(CALLOUTS, kind) ? CALLOUTS[kind] : null,
+    fold: /** @type {''|'+'|'-'} */ (found[2]),
     rest: line.slice(found[0].length).trimStart(),
   }
 }

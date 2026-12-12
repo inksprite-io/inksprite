@@ -221,7 +221,7 @@ describe('shownOf', () => {
   }
 
   it('shows a match in a folded spoiler as the spoiler’s title, and leaves it shut', () => {
-    const element = page('<spoiler title="GM Notes">\nThe chief is a mimic.\n</spoiler>')
+    const element = page('> [!spoiler] GM Notes\n> The chief is a mimic.')
     const [match] = rangesIn(element, /mimic/g)
     const shown = shownOf(match)
 
@@ -231,9 +231,7 @@ describe('shownOf', () => {
   })
 
   it('shows any other match as itself, an opened spoiler’s too', () => {
-    const element = page(
-      'A mimic.\n\n<spoiler title="GM Notes">\nThe chief is a mimic.\n</spoiler>'
-    )
+    const element = page('A mimic.\n\n> [!spoiler] GM Notes\n> The chief is a mimic.')
     element.querySelector('details')?.setAttribute('open', '')
     const matches = rangesIn(element, /mimic/g)
 

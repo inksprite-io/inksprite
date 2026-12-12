@@ -601,9 +601,9 @@ describe('a spoiler', () => {
     return host
   }
 
-  it('folds away what is between its tags, under its title', () => {
+  it('folds away what is in it, under its title', () => {
     const host = page(
-      'The cave is quiet.\n\n<spoiler title="GM Notes">\nThe goblins in area 11 **wait**.\n\n- They have a key\n</spoiler>\n\nWhat do you do?'
+      'The cave is quiet.\n\n> [!spoiler] GM Notes\n> The goblins in area 11 **wait**.\n>\n> - They have a key\n\nWhat do you do?'
     )
     const spoiler = host.querySelector('details.spoiler')
 
@@ -617,36 +617,53 @@ describe('a spoiler', () => {
     ])
   })
 
-  it('reads one written on a line, and one that stops a paragraph', () => {
-    const one = page('<spoiler title="GM Notes">The goblins in area 11 are asleep.</spoiler>')
-    const after = page('He smiles.\n<spoiler>He is lying.</spoiler>\nYou leave.')
-
-    expect(one.querySelector('.spoiler-body')?.textContent.trim()).toBe(
-      'The goblins in area 11 are asleep.'
-    )
-    expect(after.querySelector('summary')?.textContent).toBe('Spoiler')
-    expect(after.querySelector('.spoiler-body')?.textContent.trim()).toBe('He is lying.')
-    expect([...after.querySelectorAll(':scope > p')].map(p => p.textContent)).toEqual([
-      'He smiles.',
-      'You leave.',
-    ])
+  it('is folded whatever its marker says, and called a spoiler without a title', () => {
+    for (const markdown of ['> [!spoiler]+\n> He is lying.', '> [!SPOILER]-\n> He is lying.']) {
+      const spoiler = page(markdown).querySelector('details.spoiler')
+      expect(spoiler?.hasAttribute('open')).toBe(false)
+      expect(spoiler?.querySelector('summary')?.textContent).toBe('Spoiler')
+      expect(spoiler?.querySelector('.spoiler-body')?.textContent.trim()).toBe('He is lying.')
+    }
   })
 
-  it('hides everything after one that has not closed, as while it is being written', () => {
-    const host = page('Fire blooms.\n\n<spoiler title="GM Notes">\nThe goblin chief is a mimic and')
+  it('hides a line that leaves off its marker, where markdown carries the quote on', () => {
+    const host = page(
+      '> [!spoiler] GM Notes\n> The chief is a mimic.\nThe key is under the bedroll.'
+    )
 
-    expect(host.querySelector(':scope > p')?.textContent).toBe('Fire blooms.')
-    expect(host.querySelector('.spoiler-body')?.textContent).toContain('mimic')
-    expect(host.querySelectorAll(':scope > p')).toHaveLength(1)
+    expect(host.querySelector('.spoiler-body')?.textContent).toContain('bedroll')
+    expect(host.querySelector(':scope > p')).toBeNull()
   })
 
   it('escapes its title, and what is in it, as any text', () => {
-    const host = page(
-      `<spoiler title='Tom "the Knife" & co'>\n<img src=x onerror=alert(1)>\n</spoiler>`
-    )
+    const host = page('> [!spoiler] Tom "the Knife" & <b>co</b>\n> <img src=x onerror=alert(1)>')
 
-    expect(host.querySelector('summary')?.textContent).toBe('Tom "the Knife" & co')
-    expect(host.querySelector('img, [onerror]')).toBeNull()
-    expect(host.querySelector('.spoiler-body')?.textContent).toContain('<img')
+    expect(host.querySelector('summary')?.textContent).toBe('Tom "the Knife" & <b>co</b>')
+    expect(host.querySelector('summary b, img, [onerror]')).toBeNull()
+  })
+})
+
+describe('a callout that folds', () => {
+  /** @param {string} markdown */
+  const box = markdown => {
+    const host = document.createElement('div')
+    host.innerHTML = renderMarkdown(markdown)
+    return host.querySelector('.callout')
+  }
+
+  it('folds away with a minus after its kind, and opens with a plus', () => {
+    const folded = box('> [!note]- Details\n> Mind the gap.')
+    const open = box('> [!note]+ Details\n> Mind the gap.')
+
+    expect(folded?.tagName).toBe('DETAILS')
+    expect(folded?.hasAttribute('open')).toBe(false)
+    expect(folded?.querySelector(':scope > summary.callout-title')?.textContent).toBe('Details')
+    expect(folded?.querySelector('.callout-body')?.textContent.trim()).toBe('Mind the gap.')
+    expect(open?.tagName).toBe('DETAILS')
+    expect(open?.hasAttribute('open')).toBe(true)
+  })
+
+  it('stays a box like any other without a sign', () => {
+    expect(box('> [!note] Details\n> Mind the gap.')?.tagName).toBe('DIV')
   })
 })
