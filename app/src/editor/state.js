@@ -51,6 +51,7 @@ import { diagramsPlugin, isDiagramNode } from './diagrams.js'
 import { clearEmptyCode, codeBlockRule, codeBlocksPlugin, leaveCode } from './codeBlocks.js'
 import { formulaRules, formulasPlugin, insertFormula } from './formulas.js'
 import { toggleList, toggleQuote } from './format.js'
+import { joinListBackward, joinListForward, leaveList } from './lists.js'
 import { diffSequences } from '@/utils/diff.js'
 import {
   cellPaste,
@@ -95,7 +96,9 @@ const insertHardBreak = (state, dispatch) => {
  * Shift-Enter leaves a table where it would break a line, since a cell has
  * only the one. Backspace and Delete make a line of an empty code block, and
  * an arrow key leaves one that has no text beside it (see
- * `editor/codeBlocks`).
+ * `editor/codeBlocks`). At a list's edges they do what Google Docs does:
+ * Backspace takes a bullet off, and either joins a line to the next one
+ * across the edge (see `editor/lists`).
  *
  * @type {Record<string, Command>}
  */
@@ -103,10 +106,10 @@ export const keys = {
   'Mod-z': undo,
   'Shift-Mod-z': redo,
   'Mod-y': redo,
-  Backspace: chainCommands(undoInputRule, clearEmptyCode),
-  'Mod-Backspace': clearEmptyCode,
-  Delete: clearEmptyCode,
-  'Mod-Delete': clearEmptyCode,
+  Backspace: chainCommands(undoInputRule, clearEmptyCode, leaveList, joinListBackward),
+  'Mod-Backspace': chainCommands(clearEmptyCode, leaveList, joinListBackward),
+  Delete: chainCommands(clearEmptyCode, joinListForward),
+  'Mod-Delete': chainCommands(clearEmptyCode, joinListForward),
   ArrowUp: leaveCode('up'),
   ArrowDown: leaveCode('down'),
   ArrowLeft: leaveCode('left'),
