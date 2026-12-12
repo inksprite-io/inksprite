@@ -177,19 +177,27 @@
           {{ command.result }}
         </div>
       </div>
-      <!-- A roll's total sits under its first die, its dice shown or not, so
-           that it stays where it is when the die hides them. Not under one
-           die that is the whole roll, `d20` or `d20a`, whose die says it
-           already; with the dice hidden it is all there is. -->
+      <!-- A roll's total, under its first die as if on a die of its own that
+           isn't drawn (utils/diceDrawing's token, unseen): the dice's type
+           and size, where a die would be. Its dice shown or not, so that it
+           stays where it is when the die hides them. Not under one die that
+           is the whole roll, `d20` or `d20a`, whose die says it already;
+           with the dice hidden it is all there is. -->
+      <template v-else-if="command.result && working.dice.length">
+        <div v-if="!(showDice && working.oneDie)" class="callout-body" data-total>
+          <span class="die die-token die-total"
+            ><span class="die-face">{{ result }}</span></span
+          >
+        </div>
+      </template>
       <div
-        v-else-if="command.result && !prose && !(showDice && working.oneDie)"
+        v-else-if="command.result && !prose"
         class="whitespace-pre-line"
         :class="
           callout.icon
             ? 'callout-body'
             : 'text-sm font-semibold text-surface-800 dark:text-surface-100'
         "
-        :data-total="working.dice.length ? '' : undefined"
       >
         {{ result }}
       </div>

@@ -392,10 +392,15 @@ const reader = new Marked({
       )
     },
 
-    // A roll's total under its dice (`markTotals`).
+    // A roll's total under its dice (`markTotals`), on a die that isn't
+    // drawn, as a roll's box sets its own.
     paragraph(token) {
       if (!(/** @type {{total?: boolean}} */ (token).total)) return false
-      return `<p class="dice-total">${this.parser.parseInline(token.tokens)}</p>\n`
+      const number = this.parser.parseInline(token.tokens)
+      return (
+        `<p class="dice-total"><span class="die die-token die-total">` +
+        `<span class="die-face">${number}</span></span></p>\n`
+      )
     },
 
     link(token) {

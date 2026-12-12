@@ -553,10 +553,11 @@
   clip-path: inset(50%);
 }
 
+/* Two digits inside a die's width, so that it is round; more stretch it. */
 .die-token {
   width: auto;
   min-width: 2.5rem;
-  padding: 0 0.625rem;
+  padding: 0 0.5rem;
   border: 1.6px solid var(--die-line);
   border-radius: 9999px;
   background-color: var(--die-fill);
@@ -612,28 +613,30 @@
 }
 
 /* A roll's total under its dice, in a roll's box (ChatSegment) or under the
-   dice a reply wrote (utils/markdown.js): a little larger than an answer's
-   words, and centred under the first die, or starting where the dice do
-   where it is wider than one. */
-.callout[data-answer] > .callout-body[data-total],
-.dice-total {
-  width: fit-content;
-  min-width: 2.5rem;
-  text-align: center;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  font-weight: 700;
+   dice a reply wrote (utils/markdown.js): as if on a die of its own that
+   isn't drawn, a token (`.die-token`) without its line or its fill, so that
+   it is in the dice's type and size and in the middle of where a die would
+   be, under the first; a long one widens as a token does. A row of its own,
+   as far below the dice as their rows are apart. */
+.callout > .callout-body[data-total],
+p.dice-total {
+  display: flex;
+  margin-block: 0.375rem 0;
+}
+
+.die-total {
+  border-color: transparent;
+  background-color: transparent;
   color: var(--p-surface-800);
 }
 
-.dark .callout[data-answer] > .callout-body[data-total],
-.dark .dice-total {
+.dark .die-total {
   color: var(--p-surface-100);
 }
 
-/* As near its dice as a roll's box has it, without a paragraph's margins. */
-p.dice-total {
-  margin-block: 0.25rem 0;
+/* A total written bold is as bold as any. */
+.die-total :is(strong, b) {
+  font-weight: inherit;
 }
 
 /* Dice a reply wrote (utils/diceTags.js): a row of them on a line of its

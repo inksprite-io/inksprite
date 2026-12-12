@@ -575,6 +575,14 @@ describe('dice a reply wrote', () => {
     expect(total('> [!roll] Damage · 2d6\n> 9')).toBeNull()
   })
 
+  it('sets a total on a die that isn’t drawn, as a roll’s box sets its own', () => {
+    const host = page('<dice type="d6" results="5 2" />\n7')
+
+    expect(
+      host.querySelector('p.dice-total > .die.die-token.die-total > .die-face')?.textContent
+    ).toBe('7')
+  })
+
   it('draws a tag in a sentence as dice in the sentence', () => {
     const host = page('You roll <dice type="d20" results="17" /> and hit.')
 
