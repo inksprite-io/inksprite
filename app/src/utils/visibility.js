@@ -149,3 +149,24 @@ export function chatVisibility(chat, get) {
     },
   }
 }
+
+/**
+ * Bring a document into a chat's sight, or take it out, with as few marks as
+ * do it: a mark of its own comes off where what is above it already decides
+ * the way asked for, and goes on where nothing does. Under a folder hidden
+ * in the chat, a document is shown in its own right.
+ *
+ * @param {ChatMarks|null|undefined} chat
+ * @param {string} id
+ * @param {(id: string) => TreeDocument|undefined|null} get - Documents by id
+ * @param {boolean} see - Whether the chat should see it
+ * @returns {ChatMarks} The lists, to update the chat with, and to mark the
+ *   next document on
+ */
+export function withSight(chat, id, get, see) {
+  const keep = (/** @type {ChatMarks} */ marks) => ({ pinnedIds: chat?.pinnedIds, ...marks })
+  const bare = keep(withMark(chat, id, null))
+  const document = get(id)
+  if (!document || chatVisibility(bare, get).sees(document) === see) return bare
+  return keep(withMark(chat, id, see ? 'shown' : 'hidden'))
+}

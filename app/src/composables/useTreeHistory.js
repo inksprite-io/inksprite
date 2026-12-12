@@ -18,6 +18,9 @@
  * Taking back the making of a document deletes it, with whatever was written
  * in it since. It goes to the trash, and comes back out of it on a redo.
  *
+ * Several documents deleted or dragged at once, from a selection of rows, are
+ * one step, taken back together: each of them that can be.
+ *
  * One history per project, for as long as the page is open.
  */
 
@@ -51,8 +54,9 @@ export function undoKeyOf(event) {
 /**
  * @typedef {Object} Step
  * @property {'Create'|'Duplicate'|'Rename'|'Move'|'Delete'} verb - What the writer did
- * @property {string} documentId - What it was done to
+ * @property {string} documentId - What it was done to, or the first of them
  * @property {string} title - What it was called when it was done, for when it has gone since
+ * @property {number} [count] - How many it was done to, where it was more than one
  * @property {() => boolean} undo - Take it back, unless something since is in the way
  * @property {() => boolean} redo - Do it again, likewise
  */
@@ -106,7 +110,25 @@ const makeHistory = api => {
    * What a step reads as, as Finder's Edit menu says it: `Rename “Notes”`.
    * @param {Step} step
    */
-  const labelOf = step => `${step.verb} “${titleOf(step)}”`
+  const labelOf = step =>
+    (step.count ?? 1) > 1 ? `${step.verb} ${step.count} items` : `${step.verb} “${titleOf(step)}”`
+
+  /**
+   * Steps taken together, as one: what was done to several documents at
+   * once. Taking it back takes back each that can be, the last first, and
+   * is done if any was.
+   * @param {Step[]} parts - At least one
+   * @returns {Step}
+   */
+  const together = parts =>
+    parts.length === 1
+      ? parts[0]
+      : {
+          ...parts[0],
+          count: parts.length,
+          undo: () => [...parts].reverse().reduce((done, part) => part.undo() || done, false),
+          redo: () => parts.reduce((done, part) => part.redo() || done, false),
+        }
 
   /**
    * A document has been made: a new one, or a copy. Taking it back deletes it.
@@ -163,28 +185,33 @@ const makeHistory = api => {
   }
 
   /**
-   * Move a document to the trash, and keep the step. Without the trash a
-   * delete is for good, and is not this.
-   * @param {string} documentId
+   * Move documents to the trash, and keep the step: one for all of them.
+   * Without the trash a delete is for good, and is not this.
+   * @param {...string} documentIds
    */
-  const trash = documentId => {
-    const title = api.editableTitle(documentId)
-    api.trash(documentId)
-    push({
-      verb: 'Delete',
-      documentId,
-      title,
-      undo: () => {
-        if (!inTrash(documentId)) return false
-        api.restore(documentId)
-        return true
-      },
-      redo: () => {
-        if (!api.get(documentId)) return false
-        api.trash(documentId)
-        return true
-      },
+  const trash = (...documentIds) => {
+    if (documentIds.length === 0) return
+    /** @type {Step[]} */
+    const parts = documentIds.map(documentId => {
+      const title = api.editableTitle(documentId)
+      api.trash(documentId)
+      return {
+        verb: /** @type {const} */ ('Delete'),
+        documentId,
+        title,
+        undo: () => {
+          if (!inTrash(documentId)) return false
+          api.restore(documentId)
+          return true
+        },
+        redo: () => {
+          if (!api.get(documentId)) return false
+          api.trash(documentId)
+          return true
+        },
+      }
     })
+    push(together(parts))
   }
 
   /**
@@ -239,39 +266,45 @@ const makeHistory = api => {
   }
 
   /**
-   * Where the document being dragged started from: a drag is several writes,
+   * Where the documents being dragged started from: a drag is several writes,
    * one for each folder it touches, and one step.
-   * @type {{documentId: string, from: Place}|null}
+   * @type {{documentId: string, from: Place}[]}
    */
-  let moving = null
+  let moving = []
 
   /**
-   * A drag has begun.
-   * @param {string} documentId
+   * A drag has begun, of one document or of several.
+   * @param {...string} documentIds
    */
-  const beginMove = documentId => {
-    const from = placeOf(documentId)
-    moving = from ? { documentId, from } : null
+  const beginMove = (...documentIds) => {
+    moving = documentIds.flatMap(documentId => {
+      const from = placeOf(documentId)
+      return from ? [{ documentId, from }] : []
+    })
   }
 
   /**
-   * The drag is over. A step is kept if it changed anything: the document's
+   * The drag is over. A step is kept if it changed anything: a document's
    * folder, its name, or where it is among the rest.
    */
   const endMove = () => {
-    const start = moving
-    moving = null
-    if (!start) return
-    const { documentId, from } = start
-    const to = placeOf(documentId)
-    if (!to || samePlace(from, to)) return
-    push({
-      verb: 'Move',
-      documentId,
-      title: from.title,
-      undo: () => replace(documentId, to, from),
-      redo: () => replace(documentId, from, to),
+    const started = moving
+    moving = []
+    /** @type {Step[]} */
+    const parts = started.flatMap(({ documentId, from }) => {
+      const to = placeOf(documentId)
+      if (!to || samePlace(from, to)) return []
+      return [
+        {
+          verb: /** @type {const} */ ('Move'),
+          documentId,
+          title: from.title,
+          undo: () => replace(documentId, to, from),
+          redo: () => replace(documentId, from, to),
+        },
+      ]
     })
+    if (parts.length > 0) push(together(parts))
   }
 
   /**
@@ -280,11 +313,12 @@ const makeHistory = api => {
    * kept.
    */
   const cancelMove = () => {
-    const start = moving
-    moving = null
-    if (!start) return
-    const to = placeOf(start.documentId)
-    if (to && !samePlace(start.from, to)) replace(start.documentId, to, start.from)
+    const started = moving
+    moving = []
+    for (const { documentId, from } of [...started].reverse()) {
+      const to = placeOf(documentId)
+      if (to && !samePlace(from, to)) replace(documentId, to, from)
+    }
   }
 
   /**

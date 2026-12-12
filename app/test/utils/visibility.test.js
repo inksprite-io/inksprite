@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { chatVisibility, markOf, withMark } from '@/utils/visibility.js'
+import { chatVisibility, markOf, withMark, withSight } from '@/utils/visibility.js'
 
 // root
 // └ Cards
@@ -141,5 +141,32 @@ describe('chatVisibility', () => {
 
   it('does not see nothing', () => {
     expect(chatVisibility(null, get).sees(null)).toBe(false)
+  })
+})
+
+describe('withSight', () => {
+  it('hides a document with a mark of its own, and takes the mark off to show it', () => {
+    const hidden = withSight({}, 'vivi', get, false)
+    expect(hidden.hiddenIds).toEqual(['vivi'])
+    expect(withSight(hidden, 'vivi', get, true).hiddenIds).toBeUndefined()
+  })
+
+  it('shows a document in its own right under a folder hidden in the chat', () => {
+    const chat = { hiddenIds: ['chars'] }
+    expect(withSight(chat, 'elara', get, true)).toMatchObject({
+      shownIds: ['elara'],
+      hiddenIds: ['chars'],
+    })
+  })
+
+  it('takes a mark off where the folder above already decides', () => {
+    const chat = { hiddenIds: ['chars', 'elara'] }
+    expect(withSight(chat, 'elara', get, false).hiddenIds).toEqual(['chars'])
+  })
+
+  it('keeps the pins of others, to mark one document after another', () => {
+    const chat = { pinnedIds: ['plot'] }
+    const marks = ['vivi', 'elara'].reduce((at, id) => withSight(at, id, get, false), chat)
+    expect(marks).toMatchObject({ pinnedIds: ['plot'], hiddenIds: ['vivi', 'elara'] })
   })
 })

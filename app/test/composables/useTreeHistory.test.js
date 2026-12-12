@@ -130,6 +130,32 @@ describe('useTreeHistory', () => {
       expect(api.trashed.value.map(doc => doc.id)).toEqual([folder.id])
     })
 
+    it('is one step for several, undone and redone together', () => {
+      const a = api.createTextDocument('notes_story_1', 'Elara')
+      const b = api.createTextDocument('manuscript_story_1', 'Mira')
+      history.trash(a.id, b.id)
+      expect(history.labelOf(history.nextUndo())).toBe('Delete 2 items')
+
+      expect(history.undo()).toEqual({ documentId: a.id, done: true })
+      expect(api.get(a.id)?.parentId).toBe('notes_story_1')
+      expect(api.get(b.id)?.parentId).toBe('manuscript_story_1')
+      expect(history.nextUndo()).toBeNull()
+
+      history.redo()
+      expect(api.get(a.id)).toBeNull()
+      expect(api.get(b.id)).toBeNull()
+    })
+
+    it('of several takes back those it can', () => {
+      const a = api.createTextDocument('notes_story_1', 'Elara')
+      const b = api.createTextDocument('notes_story_1', 'Mira')
+      history.trash(a.id, b.id)
+      api.deleteTrashed(a.id)
+
+      expect(history.undo()).toMatchObject({ done: true })
+      expect(api.get(b.id)?.parentId).toBe('notes_story_1')
+    })
+
     it('is let go of once the trash has been emptied of it', () => {
       const chapter = api.createTextDocument('notes_story_1', 'Elara')
       history.trash(chapter.id)
@@ -183,6 +209,40 @@ describe('useTreeHistory', () => {
 
       history.redo()
       expect(api.get(b.id)).toMatchObject({ parentId: 'notes_story_1', title: 'Two (2)' })
+    })
+
+    it('is one step for several dragged together, put back in their places', () => {
+      const a = api.createTextDocument('manuscript_story_1', 'One')
+      const b = api.createTextDocument('manuscript_story_1', 'Two')
+      const c = api.createTextDocument('manuscript_story_1', 'Three')
+      const before = ids('manuscript_story_1')
+
+      history.beginMove(a.id, c.id)
+      api.moveInto('notes_story_1', a.id)
+      api.moveInto('notes_story_1', c.id)
+      history.endMove()
+      expect(ids('manuscript_story_1')).toEqual([b.id])
+
+      history.undo()
+      expect(ids('manuscript_story_1')).toEqual(before)
+      expect(history.nextUndo()).toBeNull()
+
+      history.redo()
+      expect(ids('notes_story_1')).toEqual(expect.arrayContaining([a.id, c.id]))
+      expect(ids('manuscript_story_1')).toEqual([b.id])
+    })
+
+    it('puts back what a drag of several moved on its way out to the text', () => {
+      const a = api.createTextDocument('manuscript_story_1', 'One')
+      const b = api.createTextDocument('manuscript_story_1', 'Two')
+      const before = ids('manuscript_story_1')
+
+      history.beginMove(a.id, b.id)
+      api.moveInto('notes_story_1', a.id)
+      history.cancelMove()
+
+      expect(ids('manuscript_story_1')).toEqual(before)
+      expect(history.nextUndo()).toBeNull()
     })
 
     it('puts back what a drag moved on its way out to the text, keeping no step', () => {

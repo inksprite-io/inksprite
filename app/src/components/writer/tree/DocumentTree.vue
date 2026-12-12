@@ -45,6 +45,8 @@
         class="p-2 pb-[calc(10rem+var(--outline-spare,0px))]"
         role="tree"
         aria-label="Documents"
+        aria-multiselectable="true"
+        @click="clearOnSpace"
         @contextmenu="openRootMenu"
       >
         <DocumentNode
@@ -70,6 +72,14 @@
         />
       </div>
     </ScrollPanel>
+
+    <!-- What a drag of several selected rows shows under the pointer: how
+         many go. Off screen, where the drag takes a picture of it. -->
+    <div
+      class="fixed top-0 -left-[1000px] min-w-5 h-5 px-1.5 rounded-full bg-primary-500 text-white text-xs leading-5 text-center font-semibold"
+      aria-hidden="true"
+      data-drag-count
+    />
 
     <!-- Where files being dragged in from the desktop would land. -->
     <div
@@ -116,7 +126,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Menu from 'primevue/menu'
 import ScrollPanel from 'primevue/scrollpanel'
 import { useToast } from 'primevue/usetoast'
@@ -138,6 +148,7 @@ import { useBulkImport, describeImport } from '@/composables/useBulkImport'
 import { useCardImport, NotACardError } from '@/composables/useCardImport'
 import { useDocuments } from '@/composables/useDocuments'
 import { undoKeyOf, useTreeHistory } from '@/composables/useTreeHistory.js'
+import { useTreeSelection } from '@/composables/useTreeSelection.js'
 import {
   carriesFiles,
   folderOf,
@@ -188,6 +199,16 @@ const openRootMenu = event => {
 }
 
 const isDragging = ref(false)
+
+// The rows selected go back to being the document open once another is
+// opened, from here or from anywhere else, and on a click under the rows.
+const selection = useTreeSelection(props.storyId)
+watch(() => props.documentId, selection.clear)
+
+/** @param {MouseEvent} event */
+const clearOnSpace = event => {
+  if (!(/** @type {HTMLElement} */ (event.target).closest('[role="treeitem"]'))) selection.clear()
+}
 
 const projectActions = useProjectActions()
 

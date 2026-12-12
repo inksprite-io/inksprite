@@ -17,14 +17,15 @@
       class="group relative flex items-center gap-1 py-1 pr-1 rounded cursor-pointer select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
       :class="[
         !isDragging && 'hover:bg-surface-200 dark:hover:bg-surface-700',
-        isActive && 'bg-surface-200 dark:bg-surface-600',
+        isSelected && 'bg-surface-200 dark:bg-surface-600',
+        isCarried && 'opacity-50',
       ]"
       :style="{ paddingLeft: `${inset(depth)}px` }"
       role="treeitem"
       :tabindex="isTabStop ? 0 : -1"
       :aria-label="api.displayTitle(node)"
       :aria-level="depth + 1"
-      :aria-selected="isActive"
+      :aria-selected="isSelected"
       :aria-expanded="opens ? expanded : undefined"
       :data-document-id="documentId"
       :data-folder="takesNew || undefined"
@@ -246,13 +247,14 @@ import { useChatSettings } from '@/composables/useChatSettings'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { useCardLibraryPanel } from '@/composables/useCardLibraryPanel.js'
 import { isCard } from '@/cards/chat.js'
-import { chatVisibility, markOf, withMark } from '@/utils/visibility.js'
+import { chatVisibility, markOf, withSight } from '@/utils/visibility.js'
 import { useDocuments } from '@/composables/useDocuments'
 import { useDriveSync } from '@/composables/useDriveSync.js'
 import { useScreenSize } from '@/composables/useScreenSize'
 import { HOLD_TO_DRAG_MS, useLongPress } from '@/composables/useLongPress.js'
 import { OPEN_AFTER, useTreeDrop } from '@/composables/useTreeDrop.js'
 import { useTreeHistory } from '@/composables/useTreeHistory.js'
+import { isDeleteKey, selectKeyOf, useTreeSelection } from '@/composables/useTreeSelection.js'
 import { useSharedDocuments } from '@/composables/useSharedDocuments.js'
 import { useExport } from '@/composables/useExport.js'
 import { usePrint } from '@/composables/usePrint.js'
@@ -352,6 +354,8 @@ const fromKeys = ref(false)
  * @param {Event|{pageX: number, pageY: number, stopPropagation: () => void, preventDefault: () => void}} event
  */
 const showContextMenu = event => {
+  // A row outside the selection is a row on its own, and its menu is its own.
+  if (!isSelected.value) selection.clear()
   fromKeys.value = false
   openedAt = rowEl.value
   contextMenu.value?.show(event)
@@ -386,6 +390,7 @@ const returnFocus = () => {
  * @param {HTMLElement} row
  */
 const showMenuAtRow = row => {
+  if (!isSelected.value) selection.clear()
   const rect = row.getBoundingClientRect()
   fromKeys.value = true
   openedAt = row
@@ -550,6 +555,15 @@ const sharedDocuments = useSharedDocuments(props.storyId)
 const shareMark = computed(() => (isRoot.value ? null : sharedDocuments.markOf(props.documentId)))
 const isActive = computed(() => props.activeDocumentId === props.documentId)
 
+// The rows selected to act on together: see useTreeSelection.
+const selection = useTreeSelection(props.storyId)
+/** Whether the row is selected: picked out, or the document open while nothing is. */
+const isSelected = computed(() => selection.isSelected(props.documentId, props.activeDocumentId))
+/** Whether the row is one of several selected, which its menu and a drag act on together. */
+const inMany = computed(() => selection.many.value && isSelected.value)
+/** Whether the row is going along with another selected row being dragged. */
+const isCarried = computed(() => selection.isCarried(props.documentId))
+
 const { aiEnabled, roleplay } = useApplicationState()
 const { open: openCardLibrary } = useCardLibraryPanel()
 
@@ -597,38 +611,21 @@ const hiddenEverywhere = computed(
 const mark = computed(() => markOf(chat.value, props.documentId))
 
 /**
- * Mark this document for the open chat, or take the mark off.
- *
- * @param {import('@/utils/visibility.js').ChatMark|null} next
+ * Bring documents into the open chat's sight, or take them out of it, with
+ * as few marks as do it: see withSight.
+ * @param {string[]} ids
+ * @param {boolean} see
  */
-const markAs = next => {
+const setSight = (ids, see) => {
   if (!chat.value) return
-  updateChat(withMark(chat.value, props.documentId, next))
+  updateChat(ids.reduce((marks, id) => withSight(marks, id, api.get, see), chat.value))
 }
 
-/**
- * Bring this document back into the open chat.
- *
- * Taking off a mark of its own is enough when nothing above hides it; under a
- * folder hidden in this chat — a character on the shelf the others are on —
- * it has to be shown in its own right.
- */
-const showInChat = () => {
-  const bare = withMark(chat.value, props.documentId, null)
-  const clear = node.value && chatVisibility(bare, api.get).sees(node.value)
-  markAs(clear ? null : 'shown')
-}
+/** Bring this document back into the open chat. */
+const showInChat = () => setSight([props.documentId], true)
 
-/**
- * Take this document out of the open chat's sight. The reverse of showInChat:
- * a mark of its own comes off when a folder above hides it anyway, and goes
- * on when nothing does.
- */
-const hideInChat = () => {
-  const bare = withMark(chat.value, props.documentId, null)
-  const clear = node.value && !chatVisibility(bare, api.get).sees(node.value)
-  markAs(clear ? null : 'hidden')
-}
+/** Take this document out of the open chat's sight. */
+const hideInChat = () => setSight([props.documentId], false)
 
 /**
  * Whether the row offers the open chat's toggle: there is a chat, and this
@@ -747,6 +744,7 @@ const expanded = ref(
 
 const toggleExpanded = () => {
   expanded.value = !expanded.value
+  if (!expanded.value) selection.forgetUnder(props.documentId)
   const kept = projectViews.getView(props.storyId)?.expanded
   projectViews.updateView(props.storyId, {
     expanded: { ...kept, [props.documentId]: expanded.value },
@@ -890,6 +888,10 @@ const renamesOnClick = event =>
 /** @param {MouseEvent} [event] - None from the keyboard */
 const handleClick = event => {
   if (isRenaming.value) return
+  const how = event && selectKeyOf(event)
+  if (how) return void select(how)
+  // A plain click leaves the selection to the document open, as it was.
+  selection.clear()
   // Clicking a folder twists it; clicking a document opens it, or names the
   // one already open.
   if (isFolder.value) toggleExpanded()
@@ -900,10 +902,11 @@ const handleClick = event => {
 /**
  * Double-clicking a document keeps the tab the first click opened it in,
  * rather than leaving it a preview for the next click to replace.
+ * @param {MouseEvent} event
  */
-const handleDoubleClick = () => {
+const handleDoubleClick = event => {
   keepName()
-  if (isRenaming.value || isFolder.value) return
+  if (isRenaming.value || isFolder.value || selectKeyOf(event)) return
   api.keep(props.documentId)
 }
 
@@ -914,7 +917,43 @@ const handleDoubleClick = () => {
  * @returns {HTMLElement[]}
  */
 const visibleRows = row =>
-  Array.from(row.closest('[role="tree"]')?.querySelectorAll('[role="treeitem"]') ?? [row])
+  Array.from(
+    /** @type {NodeListOf<HTMLElement>} */ (
+      row.closest('[role="tree"]')?.querySelectorAll('[role="treeitem"]') ?? [row]
+    )
+  )
+
+/**
+ * The documents of rows.
+ * @param {HTMLElement[]} rows
+ * @returns {string[]}
+ */
+const idsOf = rows => rows.map(row => row.getAttribute('data-document-id') || '').filter(Boolean)
+
+/**
+ * The document open, when its row is on screen: what is selected before
+ * anything is picked.
+ * @param {string[]} rowIds
+ */
+const openOnScreen = rowIds => {
+  const id = props.activeDocumentId
+  return id && rowIds.includes(id) ? id : null
+}
+
+/**
+ * A click with Command or Shift: the row is added to the selection or taken
+ * out of it, or the rows up to it are selected. Nothing opens.
+ * @param {'toggle'|'range'|'add-range'} how
+ */
+const select = how => {
+  const row = rowEl.value
+  if (!row) return
+  keepName()
+  const rowIds = idsOf(visibleRows(row))
+  const seed = openOnScreen(rowIds)
+  if (how === 'toggle') selection.toggle(props.documentId, seed)
+  else selection.extend(rowIds, props.documentId, seed, how === 'add-range')
+}
 
 /**
  * Keys on a row, the way a tree is expected to take them: Enter and Space do
@@ -933,16 +972,42 @@ const handleKeydown = event => {
     if (next) next.focus()
   }
 
+  /**
+   * Up and down, and with Shift the rows passed over are selected, from the
+   * row the run started on.
+   * @param {number} step
+   */
+  const walk = step => {
+    const rows = visibleRows(row)
+    const next = rows[rows.indexOf(row) + step]
+    if (!next) return
+    next.focus()
+    const [nextId] = idsOf([next])
+    if (event.shiftKey) selection.extend(idsOf(rows), nextId, props.documentId)
+    else selection.letGo()
+  }
+
+  if (isDeleteKey(event)) {
+    if (inMany.value) trashSelected()
+    else if (props.canDelete) moveToTrash()
+    event.preventDefault()
+    return
+  }
+
   switch (event.key) {
     case 'Enter':
     case ' ':
       handleClick()
       break
     case 'ArrowDown':
-      move(1)
+      walk(1)
       break
     case 'ArrowUp':
-      move(-1)
+      walk(-1)
+      break
+    case 'Escape':
+      if (!selection.picked.value) return
+      selection.clear()
       break
     case 'ArrowRight':
       // Twist a folder open; open already, step into it.
@@ -1013,27 +1078,94 @@ const createChild = type => {
 defineExpose({ showContextMenu, createChild })
 
 /**
- * The row the keys go to once this one is gone: the next one on screen that
- * is not inside it, or else the one before.
+ * The row the keys go to once these are gone: the next one on screen after
+ * this one that is not among them nor inside one, or else the nearest before.
+ * @param {string[]} ids
  * @returns {HTMLElement|undefined}
  */
-const rowAfter = () => {
+const rowAfter = ids => {
   const row = rowEl.value
   if (!row) return undefined
   const rows = visibleRows(row)
+  const going = rows
+    .filter(other => ids.includes(other.getAttribute('data-document-id') || ''))
+    .map(other => other.closest('[data-tree-node]'))
+  const stays = (/** @type {HTMLElement} */ other) => !going.some(node => node?.contains(other))
   const at = rows.indexOf(row)
-  return (
-    rows.slice(at + 1).find(other => !nodeEl.value?.contains(other)) ?? rows.slice(0, at).at(-1)
-  )
+  return rows.slice(at + 1).find(stays) ?? rows.slice(0, at).reverse().find(stays)
 }
 
-const moveToTrash = () => {
-  // Without asking: it can be restored from there, and taken back with
-  // Command-Z.
-  const next = rowAfter()
-  history.trash(props.documentId)
+/**
+ * Move documents to the trash, without asking: they can be restored from
+ * there, and taken back with Command-Z, all of them at once.
+ * @param {string[]} ids
+ */
+const trashAll = ids => {
+  if (ids.length === 0) return
+  const next = rowAfter(ids)
+  history.trash(...ids)
   nextTick(() => next?.focus())
 }
+
+const moveToTrash = () => trashAll([props.documentId])
+
+/** Delete the rows selected, which leaves the selection to the document open. */
+const trashSelected = () => {
+  const ids = selection.chosen()
+  selection.clear()
+  trashAll(ids)
+}
+
+/**
+ * The menu of a row among several selected: what can be done to all of them
+ * at once. Where some are one way and some the other, an item does what
+ * fewer of them have done to them yet: Share while any is unshared, Hide
+ * while any is in sight.
+ */
+const manyItems = computed(() => {
+  const ids = selection.chosen()
+  /** @type {any[]} */
+  const items = []
+
+  if (sharedDocuments.active.value) {
+    const unshared = ids.some(id => sharedDocuments.sharingOf(id) !== 'shared')
+    items.push({
+      label: unshared ? 'Share' : 'Stop sharing',
+      icon: unshared ? 'pi pi-users' : 'pi pi-user-minus',
+      command: () => ids.forEach(id => sharedDocuments.setShared(id, unshared)),
+    })
+  }
+
+  if (aiEnabled.value) {
+    const anyInSight = ids.some(id => !api.isHidden(id))
+    items.push({
+      label: anyInSight ? 'Hide from all chats' : 'Unhide in all chats',
+      icon: anyInSight ? 'pi pi-eye-slash' : 'pi pi-eye',
+      command: () => ids.forEach(id => api.setHidden(id, anyInSight)),
+    })
+  }
+
+  // What no chat can see has no mark to take in this one.
+  const sights = chatVisibility(chat.value, api.get)
+  const markable = chatId.value
+    ? ids.filter(id => {
+        const document = api.get(id)
+        return document && !sights.hiddenEverywhere(document)
+      })
+    : []
+  if (markable.length > 0) {
+    const anySeen = markable.some(id => sights.sees(api.get(id)))
+    items.push({
+      label: anySeen ? 'Hide from this chat' : 'Unhide in this chat',
+      icon: anySeen ? 'pi pi-eye-slash' : 'pi pi-eye',
+      command: () => setSight(markable, !anySeen),
+    })
+  }
+
+  if (items.length > 0) items.push({ separator: true })
+  items.push({ label: 'Delete', icon: 'pi pi-trash', command: trashSelected })
+  return items
+})
 
 /** Ask before taking a document's link to its Doc away: nothing links it again yet. */
 const confirmUnlink = () => {
@@ -1049,6 +1181,7 @@ const confirmUnlink = () => {
 }
 
 const menuItems = computed(() => {
+  if (inMany.value) return manyItems.value
   /** @type {any[]} */
   const items = []
 
@@ -1299,24 +1432,93 @@ const isDestination = computed(() => drop.destination.value === props.documentId
 const setDragData = (data, item) => {
   const id = item.querySelector('[role="treeitem"]')?.getAttribute('data-document-id')
   const link = id ? linkFor(id) : null
-  if (!link) return
-  data.setData('text/plain', link.text)
-  data.setData('text/html', link.html)
+  if (link) {
+    data.setData('text/plain', link.text)
+    data.setData('text/html', link.html)
+  }
+  const carrying = id ? carriedWith(id, item).length : 0
+  if (carrying > 0) showCount(data, carrying + 1)
 }
 
 /**
+ * Under the pointer, how many rows a drag of several is taking: the tree's
+ * badge for it, with the number in.
+ * @param {DataTransfer} data
+ * @param {number} count
+ */
+const showCount = (data, count) => {
+  const badge = /** @type {HTMLElement|null} */ (
+    rowEl.value?.closest('[data-document-tree]')?.querySelector('[data-drag-count]') ?? null
+  )
+  if (!badge) return
+  badge.textContent = String(count)
+  data.setDragImage(badge, -8, -8)
+}
+
+/**
+ * The rows a drag of this one takes along: the rest of the selection, when
+ * it is one of several selected, in the order they are on screen. Not what
+ * is in a folder selected with it, which goes with its folder, and nothing
+ * at all where a folder it is in is selected.
+ * @param {string} id
+ * @param {HTMLElement} item - What the lists move about: the row's node
+ * @returns {string[]}
+ */
+const carriedWith = (id, item) => {
+  if (!selection.many.value) return []
+  const order = idsOf(
+    visibleRows(/** @type {HTMLElement} */ (item.querySelector('[role="treeitem"]')))
+  )
+  const chosen = selection.chosen(order)
+  return chosen.includes(id) ? chosen.filter(other => other !== id) : []
+}
+
+/**
+ * The document being dragged, and where it was among its folder's when the
+ * drag began: what comes along with it follows it only if it has moved.
+ * @type {{id: string, parentId: string, at: number}|null}
+ */
+let leading = null
+
+/**
  * A row of this folder's has started being dragged. The row is the first in
- * the item Sortable took up.
+ * the item Sortable took up. Others selected with it come along, and are
+ * dimmed where they are until it is dropped; a row outside the selection is
+ * dragged alone, and the selection goes back to the document open.
  * @param {{item?: HTMLElement}} event
  */
 const onDragStart = event => {
   keepName()
   const id = event.item?.querySelector('[role="treeitem"]')?.getAttribute('data-document-id')
-  if (id) {
-    history.beginMove(id)
+  if (id && event.item) {
+    const carried = carriedWith(id, event.item)
+    if (carried.length === 0 && !selection.isSelected(id, null)) selection.clear()
+    selection.carried.value = carried
+    const parentId = api.get(id)?.parentId ?? ''
+    leading = { id, parentId, at: childIndex(parentId, id) }
+    history.beginMove(id, ...carried)
     drop.start(props.storyId, id, event.item)
   }
   emit('dragging', true)
+}
+
+/**
+ * @param {string} parentId
+ * @param {string} id
+ */
+const childIndex = (parentId, id) => api.childrenOf(parentId).findIndex(child => child.id === id)
+
+/**
+ * Bring what the drag carried to where the row dragged landed, if it moved.
+ * @param {string[]} carried
+ */
+const bringAlong = carried => {
+  const lead = leading
+  leading = null
+  if (!lead || carried.length === 0) return
+  const parentId = api.get(lead.id)?.parentId ?? ''
+  if (parentId === lead.parentId && childIndex(parentId, lead.id) === lead.at) return
+  selection.follow(lead.id, carried)
 }
 
 /**
@@ -1329,10 +1531,17 @@ const onDragStart = event => {
 const onDragEnd = event => {
   const id = event.item?.querySelector('[role="treeitem"]')?.getAttribute('data-document-id')
   drop.end()
+  const carried = selection.carried.value
+  selection.carried.value = []
   const at = event.originalEvent
   const over = at?.clientX || at?.clientY ? document.elementFromPoint(at.clientX, at.clientY) : null
-  if (over?.closest('.ProseMirror, textarea')) history.cancelMove()
-  else history.endMove()
+  if (over?.closest('.ProseMirror, textarea')) {
+    leading = null
+    history.cancelMove()
+  } else {
+    bringAlong(carried)
+    history.endMove()
+  }
   emit('dragging', false)
   if (!id) return
   nextTick(() =>
