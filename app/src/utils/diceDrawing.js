@@ -6,10 +6,11 @@
  * a d4 a triangle, a d6 with its pips, a d8 a diamond, a d10 a kite, a d12 a
  * pentagon and a d20 a hexagon. Any other die is a round token, which
  * stretches into a pill for a number too long for it, so a d7 or a d1000000
- * is drawn as surely as a d20. A die that came up its highest face is gold
- * and one that came up 1 red, which is what a reader looks for in the dice;
- * one the roll dropped is faint, and struck (`<s>`) for whatever reads it as
- * text.
+ * is drawn as surely as a d20. A d20 that came up 20 is gold and one that
+ * came up 1 red, the natural 20 and the natural 1 a reader looks for; no
+ * other die is, where a 6 among a fireball's d6s means nothing more than a
+ * 5. One the roll dropped is faint, and struck (`<s>`) for whatever reads it
+ * as text.
  *
  * HTML rather than a component, so that a roll's box (`ChatSegment`) and
  * markdown made into HTML draw them alike. Only numbers go into it, which
@@ -89,13 +90,12 @@ const PIPS = Object.freeze({
  */
 function dieHtml(sides, { face, dropped }) {
   const tag = dropped ? 's' : 'span'
+  const crit = sides === 20 && (face === 20 || face === 1)
   const mark = dropped
     ? ' data-dropped'
-    : face === sides
-      ? ' data-crit="high"'
-      : face === 1
-        ? ' data-crit="low"'
-        : ''
+    : crit
+      ? ` data-crit="${face === 20 ? 'high' : 'low'}"`
+      : ''
   const number = `<span class="die-face">${face}</span>`
 
   const pips = sides === 6 ? PIPS[/** @type {1|2|3|4|5|6} */ (face)] : undefined

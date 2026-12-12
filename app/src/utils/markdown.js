@@ -216,6 +216,31 @@ const dice = [
   },
 ]
 
+/** A roll's total as a paragraph has it: a number and nothing else, bold or not. */
+const TOTAL = /^[-−]?\d[\d,]*$/
+
+/**
+ * Mark a roll's total among blocks: a paragraph that is only a number,
+ * straight after a line of dice, drawn under the first die as a roll's box
+ * draws its own. Into quotes and lists too, where a callout's dice are.
+ *
+ * @param {import('marked').Token[]} tokens
+ * @returns {import('marked').Token[]}
+ */
+function markTotals(tokens) {
+  let afterDice = false
+  for (const token of tokens) {
+    if (token.type === 'paragraph' && afterDice) {
+      const paragraph = /** @type {import('marked').Tokens.Paragraph & {total?: boolean}} */ (token)
+      paragraph.total = TOTAL.test(token.text.replace(/[*_]/g, '').trim())
+    }
+    if (token.type !== 'space') afterDice = token.type === 'diceLine'
+    if (token.type === 'blockquote') markTotals(token.tokens ?? [])
+    if (token.type === 'list') for (const item of token.items) markTotals(item.tokens)
+  }
+  return tokens
+}
+
 /**
  * Whether a fenced block has its closing fence: a line of the characters it
  * opened with, at least as many. One without is still being written.
@@ -309,6 +334,8 @@ const reader = new Marked({
     if (token.type === 'text' && 'escaped' in token) token.escaped = false
   },
 
+  hooks: { processAllTokens: markTotals },
+
   renderer: {
     html: ({ text }) => escapeHtml(text),
 
@@ -363,6 +390,12 @@ const reader = new Marked({
         `<span>${title}</span>${fold}</${head}>` +
         `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</${box}>\n`
       )
+    },
+
+    // A roll's total under its dice (`markTotals`).
+    paragraph(token) {
+      if (!(/** @type {{total?: boolean}} */ (token).total)) return false
+      return `<p class="dice-total">${this.parser.parseInline(token.tokens)}</p>\n`
     },
 
     link(token) {

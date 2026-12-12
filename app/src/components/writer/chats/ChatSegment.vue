@@ -177,6 +177,8 @@
           {{ command.result }}
         </div>
       </div>
+      <!-- A roll's total sits under its first die, its dice shown or not, so
+           that it stays where it is when the die hides them. -->
       <div
         v-else-if="command.result && !prose"
         class="whitespace-pre-line"
@@ -185,6 +187,7 @@
             ? 'callout-body'
             : 'text-sm font-semibold text-surface-800 dark:text-surface-100'
         "
+        :data-total="working.dice.length ? '' : undefined"
       >
         {{ result }}
       </div>

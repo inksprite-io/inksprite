@@ -43,13 +43,21 @@ describe('diceHtml', () => {
     expect(lottery.textContent).toBe('482193')
   })
 
-  it('marks a die’s highest face and a 1, and nothing between', () => {
+  it('marks a natural 20 and a natural 1 on a d20, and nothing else', () => {
     const [high, low, middle] = draw({ sides: 20, dice: [{ face: 20 }, { face: 1 }, { face: 9 }] })
 
     expect(high.dataset.crit).toBe('high')
     expect(low.dataset.crit).toBe('low')
     expect(middle.dataset.crit).toBeUndefined()
-    expect(draw({ sides: 7, dice: [{ face: 7 }] })[0].dataset.crit).toBe('high')
+    for (const [sides, face] of [
+      [6, 6],
+      [6, 1],
+      [4, 1],
+      [7, 7],
+      [100, 100],
+    ]) {
+      expect(draw({ sides, dice: [{ face }] })[0].dataset.crit).toBeUndefined()
+    }
   })
 
   it('strikes a die the roll dropped, and marks nothing else about it', () => {

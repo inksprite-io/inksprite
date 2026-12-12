@@ -464,9 +464,9 @@
    round token for a die with no shape of its own, which a long number
    stretches into a pill. Soft in the app's colour, its number in the size of
    a roll's total, monospace, whose digits sit in the middle of their room
-   where a 1 or a 7 in the text's face leans; gold for a die's highest face
-   and red for a 1, which is what a reader looks for in the dice; faint where
-   the roll dropped it. */
+   where a 1 or a 7 in the text's face leans; gold for a natural 20 and red
+   for a natural 1, what a reader looks for in the dice; faint where the roll
+   dropped it. */
 .dice-row {
   display: flex;
   flex-wrap: wrap;
@@ -609,6 +609,31 @@
   --die-fill: var(--p-surface-800);
   --die-paper: var(--p-surface-800);
   --die-ink: var(--p-surface-500);
+}
+
+/* A roll's total under its dice, in a roll's box (ChatSegment) or under the
+   dice a reply wrote (utils/markdown.js): a little larger than an answer's
+   words, and centred under the first die, or starting where the dice do
+   where it is wider than one. */
+.callout[data-answer] > .callout-body[data-total],
+.dice-total {
+  width: fit-content;
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--p-surface-800);
+}
+
+.dark .callout[data-answer] > .callout-body[data-total],
+.dark .dice-total {
+  color: var(--p-surface-100);
+}
+
+/* As near its dice as a roll's box has it, without a paragraph's margins. */
+p.dice-total {
+  margin-block: 0.25rem 0;
 }
 
 /* Dice a reply wrote (utils/diceTags.js): a row of them on a line of its

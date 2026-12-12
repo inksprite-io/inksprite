@@ -562,6 +562,19 @@ describe('dice a reply wrote', () => {
     ])
   })
 
+  it('sets a number straight after the dice as their total, and nothing else', () => {
+    const total = /** @param {string} markdown */ markdown =>
+      page(markdown).querySelector('.dice-total')?.textContent ?? null
+
+    expect(total('> [!roll] Fireball · 8d6\n> <dice type="d6" results="5 2 6" />\n> 13')).toBe('13')
+    expect(total('<dice type="d6" results="5 2" />\n<dice type="d4" results="3" />\n**10**')).toBe(
+      '10'
+    )
+    expect(total('> [!roll] Attack\n> <dice type="d20" results="17" />\n> Hits!')).toBeNull()
+    expect(total('A paragraph.\n\n13')).toBeNull()
+    expect(total('> [!roll] Damage · 2d6\n> 9')).toBeNull()
+  })
+
   it('draws a tag in a sentence as dice in the sentence', () => {
     const host = page('You roll <dice type="d20" results="17" /> and hit.')
 
