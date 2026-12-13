@@ -10,7 +10,7 @@
  * came up 1 red, the natural 20 and the natural 1 a reader looks for; no
  * other die is, where a 6 among a fireball's d6s means nothing more than a
  * 5. One the roll dropped is faint, and struck (`<s>`) for whatever reads it
- * as text.
+ * as text. A d100's 100 is 00, as the die has it; any other die's is 100.
  *
  * HTML rather than a component, so that a roll's box (`ChatSegment`) and
  * markdown made into HTML draw them alike. Only numbers go into it, which
@@ -20,28 +20,86 @@
 /** @typedef {import('@/ai/tools/rpg/index.js').DiceRow} DiceRow */
 /** @typedef {import('@/ai/tools/rpg/index.js').ShownDie} ShownDie */
 
+/** @typedef {[number, number]} Point */
+
+/**
+ * How round a die's corners are, in its 100 square: less than a d6's, whose
+ * square's are 18, since a point cut back as far would blunt a d4 into a
+ * blob.
+ */
+const CORNER = 5
+
+/**
+ * A shape's outline with each corner rounded to a circle of `CORNER`, as an
+ * SVG path: each side, then the arc that turns into the next. The points go
+ * round clockwise.
+ *
+ * @param {Point[]} points
+ * @returns {string}
+ */
+function rounded(points) {
+  /** @type {(from: Point, to: Point) => Point} */
+  const toward = ([fromX, fromY], [toX, toY]) => {
+    const length = Math.hypot(toX - fromX, toY - fromY)
+    return [(toX - fromX) / length, (toY - fromY) / length]
+  }
+  /** @type {(point: Point) => string} */
+  const at = ([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`
+
+  const turns = points.map((corner, index) => {
+    const [inX, inY] = toward(corner, points.at(index - 1) ?? corner)
+    const [outX, outY] = toward(corner, points[(index + 1) % points.length])
+    const cut = CORNER / Math.tan(Math.acos(inX * outX + inY * outY) / 2)
+    return {
+      from: at([corner[0] + inX * cut, corner[1] + inY * cut]),
+      to: at([corner[0] + outX * cut, corner[1] + outY * cut]),
+    }
+  })
+  const sides = turns.map(({ from, to }) => `L${from}A${CORNER},${CORNER} 0 0 1 ${to}`)
+  return `M${turns.at(-1)?.to}${sides.join('')}Z`
+}
+
 /**
  * A pentagon's corners round the middle of a 100 square, point up, a little
  * low, as a d12's face sits.
  *
- * @returns {string}
+ * @returns {Point[]}
  */
 function pentagon() {
-  return [0, 1, 2, 3, 4]
-    .map(at => {
-      const angle = ((-90 + 72 * at) * Math.PI) / 180
-      return `${(50 + 47 * Math.cos(angle)).toFixed(1)},${(54 + 47 * Math.sin(angle)).toFixed(1)}`
-    })
-    .join(' ')
+  return [0, 1, 2, 3, 4].map(at => {
+    const angle = ((-90 + 72 * at) * Math.PI) / 180
+    return [50 + 47 * Math.cos(angle), 54 + 47 * Math.sin(angle)]
+  })
 }
 
 /** The outline of each die drawn in its own shape, in a 100 square. */
 const SHAPES = Object.freeze({
-  4: '50,6 95,88 5,88',
-  8: '50,3 95,50 50,97 5,50',
-  10: '50,3 96,44 50,97 4,44',
-  12: pentagon(),
-  20: '50,3 93,27 93,73 50,97 7,73 7,27',
+  4: rounded([
+    [50, 6],
+    [95, 88],
+    [5, 88],
+  ]),
+  8: rounded([
+    [50, 3],
+    [95, 50],
+    [50, 97],
+    [5, 50],
+  ]),
+  10: rounded([
+    [50, 3],
+    [96, 44],
+    [50, 97],
+    [4, 44],
+  ]),
+  12: rounded(pentagon()),
+  20: rounded([
+    [50, 3],
+    [93, 27],
+    [93, 73],
+    [50, 97],
+    [7, 73],
+    [7, 27],
+  ]),
 })
 
 /** Where a d6's pips go for each face, in a 100 square. */
@@ -96,7 +154,7 @@ function dieHtml(sides, { face, dropped }) {
     : crit
       ? ` data-crit="${face === 20 ? 'high' : 'low'}"`
       : ''
-  const number = `<span class="die-face">${face}</span>`
+  const number = `<span class="die-face">${sides === 100 && face === 100 ? '00' : face}</span>`
 
   const pips = sides === 6 ? PIPS[/** @type {1|2|3|4|5|6} */ (face)] : undefined
   if (pips) {
@@ -107,7 +165,7 @@ function dieHtml(sides, { face, dropped }) {
 
   const shape = Object.hasOwn(SHAPES, sides) ? SHAPES[/** @type {4} */ (sides)] : ''
   if (shape) {
-    const drawn = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${shape}"/></svg>`
+    const drawn = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${shape}"/></svg>`
     return `<${tag} class="die" data-die="d${sides}"${mark}>${drawn}${number}</${tag}>`
   }
 

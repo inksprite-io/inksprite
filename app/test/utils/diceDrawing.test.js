@@ -18,7 +18,7 @@ describe('diceHtml', () => {
     for (const sides of [4, 8, 10, 12, 20]) {
       const [die] = draw({ sides, dice: [{ face: 3 }] })
       expect(die.dataset.die).toBe(`d${sides}`)
-      expect(die.querySelector('svg polygon')).not.toBeNull()
+      expect(die.querySelector('svg path')).not.toBeNull()
       expect(die.textContent).toBe('3')
     }
   })
@@ -41,6 +41,15 @@ describe('diceHtml', () => {
       expect(die.querySelector('svg')).toBeNull()
     }
     expect(lottery.textContent).toBe('482193')
+  })
+
+  it("writes a d100's 100 as 00, as the die has it, and no other die's", () => {
+    const [hundred, ninety] = draw({ sides: 100, dice: [{ face: 100 }, { face: 90 }] })
+    const [other] = draw({ sides: 101, dice: [{ face: 100 }] })
+
+    expect(hundred.textContent).toBe('00')
+    expect(ninety.textContent).toBe('90')
+    expect(other.textContent).toBe('100')
   })
 
   it('marks a natural 20 and a natural 1 on a d20, and nothing else', () => {

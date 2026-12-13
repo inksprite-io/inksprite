@@ -263,13 +263,13 @@
 }
 
 .callout:is([data-answer], [data-callout='command']) {
-  --callout-tint: var(--p-rose-500);
-  --callout-strong: var(--p-rose-600);
+  --callout-tint: var(--p-indigo-500);
+  --callout-strong: var(--p-indigo-600);
 }
 
 .callout[data-callout='oracle'] {
-  --callout-tint: var(--p-indigo-500);
-  --callout-strong: var(--p-indigo-600);
+  --callout-tint: var(--p-violet-500);
+  --callout-strong: var(--p-violet-600);
 }
 
 .callout[data-callout='tarot'] {
@@ -313,11 +313,11 @@
 }
 
 .dark .callout:is([data-answer], [data-callout='command']) {
-  --callout-strong: var(--p-rose-300);
+  --callout-strong: var(--p-indigo-300);
 }
 
 .dark .callout[data-callout='oracle'] {
-  --callout-strong: var(--p-indigo-300);
+  --callout-strong: var(--p-purple-300);
 }
 
 .dark .callout[data-callout='tarot'] {
@@ -485,6 +485,7 @@
 }
 
 .die {
+  --die-size: 2.5rem;
   --die-line: var(--p-primary-300);
   --die-fill: var(--p-primary-100);
   --die-paper: var(--p-surface-0);
@@ -495,8 +496,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--die-size);
+  height: var(--die-size);
   font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
@@ -516,7 +517,7 @@
   overflow: visible;
 }
 
-.die > svg > :is(polygon, rect) {
+.die > svg > :is(path, rect) {
   fill: var(--die-fill);
   stroke: var(--die-line);
   stroke-width: 4;
@@ -564,11 +565,16 @@
   clip-path: inset(50%);
 }
 
-/* Two digits inside a die's width, so that it is round; more stretch it. */
+/* A token as large as the shapes are in their room, in the middle of a die's
+   room: two digits inside it, so that it is round and a row of them wraps
+   where a row of any dice would; more stretch it. */
 .die-token {
+  --token-size: calc(var(--die-size) * 0.9);
   width: auto;
-  min-width: 2.5rem;
-  padding: 0 0.5rem;
+  min-width: var(--token-size);
+  height: var(--token-size);
+  margin: calc((var(--die-size) - var(--token-size)) / 2);
+  padding: 0 0.3rem;
   border: 1.6px solid var(--die-line);
   border-radius: 9999px;
   background-color: var(--die-fill);
@@ -596,9 +602,9 @@
 }
 
 .dark .die {
-  --die-line: var(--p-primary-300);
-  --die-fill: var(--p-primary-300);
-  --die-paper: var(--p-primary-300);
+  --die-line: var(--p-indigo-300);
+  --die-fill: var(--p-indigo-300);
+  --die-paper: var(--p-indigo-300);
   --die-ink: var(--p-surface-900);
 }
 
@@ -660,15 +666,12 @@ p.dice-total {
 }
 
 .dice-inline > .die {
-  width: 2em;
-  height: 2em;
+  --die-size: 2em;
   font-size: 0.75em;
 }
 
 .dice-inline > .die-token {
-  width: auto;
-  min-width: 2em;
-  padding: 0 0.5em;
+  padding: 0 0.2em;
   border-width: 1px;
 }
 
