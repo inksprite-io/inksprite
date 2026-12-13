@@ -84,19 +84,7 @@
            "Is the door locked? · Likely". The answer on its own is half a
            record: "no" is not worth reading without the question it answers. -->
       <template v-if="callout.icon">
-        <!-- A roll's die hides its dice, and shows them again. They show to
-             start: a natural 20 or 1, or how a pool fell, is in the dice. -->
-        <button
-          v-if="hasWorking"
-          type="button"
-          class="callout-icon"
-          :data-icon="callout.icon"
-          aria-label="Dice"
-          :aria-expanded="showDice"
-          data-dice-toggle
-          @click="showDice = !showDice"
-        />
-        <span v-else class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
+        <span class="callout-icon" :data-icon="callout.icon" aria-hidden="true" />
         <p v-if="title" class="callout-title">
           <span>{{ title }}</span>
         </p>
@@ -121,11 +109,11 @@
           {{ label }}
         </div>
       </template>
-      <!-- A roll's dice above the total they make, unless its die hid them:
-           a group for each term, side by side where they fit, each die drawn
-           with what it came up (see utils/diceDrawing). A roll from before
-           the dice were kept has its working written out. -->
-      <div v-if="hasWorking && showDice" class="dice-rows" data-dice>
+      <!-- A roll's dice above the total they make: a group for each term,
+           side by side where they fit, each die drawn with what it came up
+           (see utils/diceDrawing). A roll from before the dice were kept has
+           its working written out. -->
+      <div v-if="hasWorking" class="dice-rows" data-dice>
         <span
           v-for="(row, i) in working.dice"
           :key="i"
@@ -179,12 +167,10 @@
       </div>
       <!-- A roll's total, under its first die as if on a die of its own that
            isn't drawn (utils/diceDrawing's token, unseen): the dice's type
-           and size, where a die would be. Its dice shown or not, so that it
-           stays where it is when the die hides them. Not under one die that
-           is the whole roll, `d20` or `d20a`, whose die says it already;
-           with the dice hidden it is all there is. -->
+           and size, where a die would be. Not under one die that is the whole
+           roll, `d20` or `d20a`, whose die says it already. -->
       <template v-else-if="command.result && working.dice.length">
-        <div v-if="!(showDice && working.oneDie)" class="callout-body" data-total>
+        <div v-if="!working.oneDie" class="callout-body" data-total>
           <span class="die die-token die-total"
             ><span class="die-face">{{ result }}</span></span
           >
@@ -401,9 +387,6 @@ const working = computed(() =>
 
 /** Whether a roll has dice to show above its total. */
 const hasWorking = computed(() => working.value.dice.length > 0 || Boolean(working.value.written))
-
-/** Whether a roll's dice are shown above its total, which its die toggles. */
-const showDice = useTurnState(`${props.stateKey}:dice`, true)
 
 /**
  * Whether this answer wants the room a paragraph needs: a character's line, or
