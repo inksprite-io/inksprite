@@ -467,10 +467,21 @@
    where a 1 or a 7 in the text's face leans; gold for a natural 20 and red
    for a natural 1, what a reader looks for in the dice; faint where the roll
    dropped it. */
+/* A roll's dice, a group for each of its terms: groups side by side where
+   they fit, further apart than the dice in one, and a group that won't fit
+   beside the last on a line of its own, before any group's dice wrap; one
+   too long for a line wraps within itself. */
+.dice-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+}
+
 .dice-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
+  min-width: 0;
 }
 
 .die {
@@ -639,13 +650,8 @@ p.dice-total {
   font-weight: inherit;
 }
 
-/* Dice a reply wrote (utils/diceTags.js): a row of them on a line of its
-   own, rows a little apart as a roll's box has them, and in a sentence dice
-   the height of its words, a token still stretching for a long number. */
-.dice-row + .dice-row {
-  margin-top: 0.375rem;
-}
-
+/* Dice a reply wrote (utils/diceTags.js) in a sentence: dice the height of
+   its words, a token still stretching for a long number. */
 .dice-inline {
   display: inline-flex;
   flex-wrap: wrap;

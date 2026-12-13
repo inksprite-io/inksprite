@@ -122,10 +122,10 @@
         </div>
       </template>
       <!-- A roll's dice above the total they make, unless its die hid them:
-           a row for each term, each die drawn with what it came up (see
-           utils/diceDrawing). A roll from before the dice were kept has its
-           working written out. -->
-      <div v-if="hasWorking && showDice" class="flex flex-col gap-1.5" data-dice>
+           a group for each term, side by side where they fit, each die drawn
+           with what it came up (see utils/diceDrawing). A roll from before
+           the dice were kept has its working written out. -->
+      <div v-if="hasWorking && showDice" class="dice-rows" data-dice>
         <span
           v-for="(row, i) in working.dice"
           :key="i"

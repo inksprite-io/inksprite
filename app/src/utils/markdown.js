@@ -151,24 +151,33 @@ const math = [
 const DICE_LINE = /^ {0,3}((?:<dice\b[^<>]*>(?:<\/dice>)?[ \t]*)+)(?:\n|$)/i
 
 /**
- * The dice a line of tags at the start of `src` says, a row for each tag;
- * null unless the line is nothing but dice tags, and every one of them dice.
+ * The dice the lines of tags at the start of `src` say, a group for each tag:
+ * as many lines as run on that are nothing but dice tags, every one of them
+ * dice, which are one roll's groups, set side by side where they fit. Null
+ * where the first line isn't.
  *
  * @param {string} src
  * @returns {{raw: string, rows: import('./diceTags.js').DiceRow[]}|null}
  */
-function diceLineAt(src) {
-  const line = DICE_LINE.exec(src)
-  if (!line) return null
-  const rows = [...line[1].matchAll(DICE_TAG)].map(([tag]) => readDiceTag(tag))
-  if (rows.some(row => !row)) return null
-  return { raw: line[0], rows: /** @type {import('./diceTags.js').DiceRow[]} */ (rows) }
+function diceLinesAt(src) {
+  let raw = ''
+  /** @type {import('./diceTags.js').DiceRow[]} */
+  const rows = []
+  for (let line = DICE_LINE.exec(src); line; line = DICE_LINE.exec(src.slice(raw.length))) {
+    const read = [...line[1].matchAll(DICE_TAG)].map(([tag]) => readDiceTag(tag))
+    if (read.some(row => !row)) break
+    rows.push(.../** @type {import('./diceTags.js').DiceRow[]} */ (read))
+    raw += line[0]
+    if (!line[0].endsWith('\n')) break
+  }
+  return rows.length ? { raw, rows } : null
 }
 
 /**
- * Dice tags, as marked extensions: a line of them a block of its own, which
+ * Dice tags, as marked extensions: lines of them a block of their own, which
  * stops a paragraph where it starts, as a formula's line does, and so stands
- * as a row under a callout's title; and one in a sentence, in the sentence.
+ * under a callout's title, a roll's groups of dice side by side where they
+ * fit; and one in a sentence, in the sentence.
  * A tag that isn't dice is left to marked, which writes it out escaped.
  *
  * @type {import('marked').TokenizerAndRendererExtension[]}
@@ -184,21 +193,21 @@ const dice = [
       const blank = src.search(/\n[ \t]*\n/)
       const paragraph = blank < 0 ? src : src.slice(0, blank)
       for (const line of paragraph.matchAll(/\n(?= {0,3}<dice\b)/gi)) {
-        if (diceLineAt(src.slice(line.index + 1))) return line.index + 1
+        if (diceLinesAt(src.slice(line.index + 1))) return line.index + 1
       }
       return undefined
     },
     tokenizer(src) {
-      const line = diceLineAt(src)
-      return line ? { type: 'diceLine', ...line } : undefined
+      const lines = diceLinesAt(src)
+      return lines ? { type: 'diceLine', ...lines } : undefined
     },
     renderer: token =>
-      token.rows
+      `<div class="dice-rows" data-dice>${token.rows
         .map(
           (/** @type {import('./diceTags.js').DiceRow} */ row) =>
-            `<div class="dice-row" data-dice>${diceHtml(row)}</div>`
+            `<div class="dice-row">${diceHtml(row)}</div>`
         )
-        .join('') + '\n',
+        .join('')}</div>\n`,
   },
   {
     name: 'dice',

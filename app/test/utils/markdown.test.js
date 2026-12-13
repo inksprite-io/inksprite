@@ -538,7 +538,7 @@ describe('dice a reply wrote', () => {
     const callout = host.querySelector('.callout')
 
     expect(callout?.querySelector('.callout-title')?.textContent).toBe('Fireball · 8d6')
-    const row = callout?.querySelector('.callout-body > .dice-row')
+    const row = callout?.querySelector('.callout-body > .dice-rows > .dice-row')
     expect([...(row?.querySelectorAll('.die') ?? [])].map(die => die.textContent)).toEqual([
       '1',
       '5',
@@ -556,6 +556,9 @@ describe('dice a reply wrote', () => {
     )
 
     expect(host.querySelectorAll('.dice-row')).toHaveLength(2)
+    // A roll's groups, one set, to sit side by side where they fit.
+    expect(host.querySelectorAll('.dice-rows')).toHaveLength(1)
+    expect(host.querySelectorAll('.dice-rows > .dice-row')).toHaveLength(2)
     expect([...host.querySelectorAll('p')].map(p => p.textContent)).toEqual([
       'The roll:',
       'And on.',
@@ -581,6 +584,15 @@ describe('dice a reply wrote', () => {
     expect(
       host.querySelector('p.dice-total > .die.die-token.die-total > .die-face')?.textContent
     ).toBe('7')
+  })
+
+  it('stops a roll’s groups at a line that isn’t dice, which stays as written', () => {
+    const host = page(
+      '<dice type="d6" results="5" />\n<dice type="d6" results="9" />\n<dice type="d4" results="2" />'
+    )
+
+    expect(host.querySelectorAll('.dice-rows .dice-row')).toHaveLength(1)
+    expect(host.textContent).toContain('results="9"')
   })
 
   it('draws a tag in a sentence as dice in the sentence', () => {
