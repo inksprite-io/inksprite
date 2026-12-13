@@ -30,7 +30,7 @@
  */
 
 import { Plugin, Selection, TextSelection } from 'prosemirror-state'
-import { Slice } from 'prosemirror-model'
+import { DOMSerializer, Slice } from 'prosemirror-model'
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { GapCursor } from 'prosemirror-gapcursor'
 import {
@@ -44,7 +44,7 @@ import {
   nextCell as cellBeside,
   selectedRect,
 } from 'prosemirror-tables'
-import { schema } from './schema.js'
+import { schema, tableColumns } from './schema.js'
 import { cutAfter, cutBefore } from './cuts.js'
 
 /**
@@ -52,6 +52,7 @@ import { cutAfter, cutBefore } from './cuts.js'
  * @typedef {import('prosemirror-state').EditorState} EditorState
  * @typedef {import('prosemirror-state').Transaction} Transaction
  * @typedef {import('prosemirror-view').EditorView} EditorView
+ * @typedef {import('prosemirror-view').NodeView} NodeView
  * @typedef {import('prosemirror-model').Node} Node
  * @typedef {import('prosemirror-model').Fragment} Fragment
  * @typedef {import('prosemirror-model').ResolvedPos} ResolvedPos
@@ -505,6 +506,69 @@ export function tableSelection() {
       if (anchor === selection.anchor && head === selection.head) return null
       return state.tr.setSelection(TextSelection.create(doc, anchor, head))
     },
+  })
+}
+
+/**
+ * A table in the editor: the box it scrolls in, and its columns, kept as
+ * many as its rows have cells as columns come and go, which drawing it once
+ * from its schema wouldn't (see `tableColumns`).
+ *
+ * @implements {NodeView}
+ */
+class TableView {
+  /** @param {Node} node */
+  constructor(node) {
+    this.dom = document.createElement('div')
+    this.dom.className = 'table-scroll'
+    const grid = this.dom.appendChild(document.createElement('table'))
+    /** @type {HTMLElement} */
+    this.columns = grid.appendChild(document.createElement('colgroup'))
+    this.contentDOM = grid.appendChild(document.createElement('tbody'))
+    this.count(node)
+  }
+
+  /**
+   * @param {Node} node
+   * @returns {boolean}
+   */
+  update(node) {
+    if (node.type !== table) return false
+    this.count(node)
+    return true
+  }
+
+  /**
+   * As many columns as the table has, unless it has them already.
+   *
+   * @param {Node} node
+   */
+  count(node) {
+    if (this.columns.childElementCount === (node.firstChild?.childCount ?? 1)) return
+    const fresh = DOMSerializer.renderSpec(document, tableColumns(node)).dom
+    this.columns.replaceWith(fresh)
+    this.columns = /** @type {HTMLElement} */ (fresh)
+  }
+
+  /**
+   * The columns are the view's own; the rows are the editor's.
+   *
+   * @param {import('prosemirror-view').ViewMutationRecord} record
+   * @returns {boolean}
+   */
+  ignoreMutation(record) {
+    return record.type !== 'selection' && this.columns.contains(/** @type {any} */ (record.target))
+  }
+}
+
+/**
+ * Tables drawn with their columns kept (`TableView`).
+ *
+ * @returns {Plugin}
+ */
+export function tableViews() {
+  return new Plugin({
+    props: { nodeViews: { table: node => new TableView(node) } },
   })
 }
 

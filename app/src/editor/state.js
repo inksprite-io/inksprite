@@ -65,6 +65,7 @@ import {
   tableEdge,
   tableFromRow,
   tableSelection,
+  tableViews,
 } from './tables.js'
 
 /**
@@ -251,6 +252,7 @@ export function plugins() {
     cellPaste(),
     tableEditing(),
     tableSelection(),
+    tableViews(),
     keymap(keys),
     keymap(baseKeymap),
     // Drawn by the editor's styles, in the theme's colour, light or dark.

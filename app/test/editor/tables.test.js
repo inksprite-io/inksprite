@@ -5,7 +5,8 @@ import { GapCursor } from 'prosemirror-gapcursor'
 import { baseKeymap, chainCommands } from 'prosemirror-commands'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
 import { createEditorState, keys } from '../../src/editor/state.js'
-import { CellSelection } from 'prosemirror-tables'
+import { CellSelection, deleteColumn } from 'prosemirror-tables'
+import { DOMSerializer } from 'prosemirror-model'
 import {
   alignColumn,
   alignmentAt,
@@ -382,6 +383,34 @@ describe('a selection reaching into a table', () => {
     expect(selected.selection.head).toBe(edgeOf(state, 'After', 'start'))
     const backspace = chainCommands(keys.Backspace, baseKeymap.Backspace)
     expect(serializeMarkdown(run(selected, backspace).doc)).toBe('BeforeAfter')
+  })
+})
+
+describe('columns', () => {
+  /** The widths a table's columns are drawn at. */
+  const widths = dom => [...dom.querySelectorAll('col')].map(col => col.style.width)
+
+  it('are drawn an equal share of the width each, in print and in a copy', () => {
+    const state = createEditorState('| hello world! | hello | x |\n| --- | --- | --- |')
+    const dom = DOMSerializer.fromSchema(state.schema).serializeNode(state.doc.firstChild)
+    expect(widths(dom)).toHaveLength(3)
+    expect(new Set(widths(dom)).size).toBe(1)
+    expect(dom.querySelector('colgroup + tbody')).not.toBeNull()
+  })
+
+  it('stay as many as the table has in the editor, as columns come and go', () => {
+    const view = new EditorView(document.createElement('div'), {
+      state: at(createEditorState(TABLE), 'a'),
+    })
+    expect(widths(view.dom)).toEqual(['50%', '50%'])
+    insertColumn('right')(view.state, view.dispatch)
+    expect(widths(view.dom)).toHaveLength(3)
+    expect(serializeMarkdown(view.state.doc)).toBe(
+      '| a |  | b |\n| --- | --- | --- |\n| 1 |  | 2 |'
+    )
+    deleteColumn(view.state, view.dispatch)
+    expect(widths(view.dom)).toEqual(['50%', '50%'])
+    view.destroy()
   })
 })
 

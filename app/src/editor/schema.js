@@ -233,11 +233,29 @@ const table = {
   tableRole: 'table',
   isolating: true,
   parseDOM: [{ tag: 'table' }],
-  toDOM() {
+  toDOM(node) {
     // In a box of its own, which scrolls sideways when the table is wider
     // than the page, as the page itself does not.
-    return ['div', { class: 'table-scroll' }, ['table', ['tbody', 0]]]
+    return ['div', { class: 'table-scroll' }, ['table', tableColumns(node), ['tbody', 0]]]
   },
+}
+
+/**
+ * A table's columns, each an equal share of the page's width, as a word
+ * processor makes them. Left to the browser, a table as wide as the page
+ * gives the room its words don't need to the columns with the most words,
+ * so a column grew as it was typed into whether it needed to or not. A
+ * column still takes the width of its longest word, and a table whose
+ * columns can't fit scrolls sideways in its box. The editor's table view
+ * (`editor/tables`) keeps the count as columns are added and taken away.
+ *
+ * @param {import('prosemirror-model').Node} node - A table
+ * @returns {import('prosemirror-model').DOMOutputSpec}
+ */
+export function tableColumns(node) {
+  const count = node.firstChild?.childCount ?? 1
+  const width = `width: ${100 / count}%`
+  return ['colgroup', ...Array.from({ length: count }, () => ['col', { style: width }])]
 }
 
 /** @type {import('prosemirror-model').NodeSpec} */
