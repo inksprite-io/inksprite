@@ -30,7 +30,7 @@
  */
 
 import { Plugin, Selection, TextSelection } from 'prosemirror-state'
-import { DOMSerializer, Slice } from 'prosemirror-model'
+import { DOMSerializer, Fragment, Slice } from 'prosemirror-model'
 import { Decoration, DecorationSet } from 'prosemirror-view'
 import { GapCursor } from 'prosemirror-gapcursor'
 import {
@@ -46,6 +46,7 @@ import {
 } from 'prosemirror-tables'
 import { schema, tableColumns } from './schema.js'
 import { cutAfter, cutBefore } from './cuts.js'
+import { keepMarkers } from './comments.js'
 
 /**
  * @typedef {import('prosemirror-state').Command} Command
@@ -54,7 +55,6 @@ import { cutAfter, cutBefore } from './cuts.js'
  * @typedef {import('prosemirror-view').EditorView} EditorView
  * @typedef {import('prosemirror-view').NodeView} NodeView
  * @typedef {import('prosemirror-model').Node} Node
- * @typedef {import('prosemirror-model').Fragment} Fragment
  * @typedef {import('prosemirror-model').ResolvedPos} ResolvedPos
  */
 
@@ -210,6 +210,135 @@ export const insertColumn = side => (state, dispatch) => {
   }
   return true
 }
+
+/**
+ * The selection's table rearranged: `arrange` is given its cells, row by row,
+ * and the rows and columns the selection takes, and hands back the cells
+ * rearranged, or null where they can't be; `moved` says where a cell's row
+ * and column went. The caret stays where it was in its cell, and selected
+ * cells stay selected, wherever they went. One undo step.
+ *
+ * @param {(cells: Node[][], rect: import('prosemirror-tables').Rect) => Node[][]|null} arrange
+ * @param {(row: number, column: number) => [number, number]} moved
+ * @returns {Command}
+ */
+const rearrange = (arrange, moved) => (state, dispatch) => {
+  if (!isInTable(state)) return false
+  const rect = selectedRect(state)
+  const { map, table: grid, tableStart } = rect
+  /** @type {Node[][]} */
+  const cells = []
+  grid.forEach(row => {
+    /** @type {Node[]} */
+    const list = []
+    row.forEach(cell => list.push(cell))
+    cells.push(list)
+  })
+  const next = arrange(cells, rect)
+  if (!next) return false
+  if (!dispatch) return true
+
+  const fresh = grid.copy(Fragment.fromArray(next.map(list => table_row.create(null, list))))
+  const tr = state.tr.replaceWith(tableStart - 1, tableStart - 1 + grid.nodeSize, fresh)
+  const freshMap = TableMap.get(fresh)
+  /** Where the cell that started at `pos` starts now. */
+  const place = (/** @type {number} */ pos) => {
+    const index = map.map.indexOf(pos - tableStart)
+    const [row, column] = moved(Math.floor(index / map.width), index % map.width)
+    return tableStart + freshMap.map[row * freshMap.width + column]
+  }
+  const { selection } = state
+  if (selection instanceof CellSelection) {
+    tr.setSelection(
+      CellSelection.create(tr.doc, place(selection.$anchorCell.pos), place(selection.$headCell.pos))
+    )
+  } else {
+    const { $anchor, $head } = selection
+    const at = (/** @type {ResolvedPos} */ $pos) => place($pos.before()) + 1 + $pos.parentOffset
+    tr.setSelection(TextSelection.create(tr.doc, at($anchor), at($head)))
+  }
+  dispatch(tr.scrollIntoView())
+  return true
+}
+
+/**
+ * The rows the selection is in moved a row up or down, past the one beside
+ * them; the first row is the header, as Markdown has it, whichever row it
+ * is.
+ *
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const moveRow = dir =>
+  rearrange(
+    (cells, { top, bottom }) => {
+      const other = dir < 0 ? top - 1 : bottom
+      if (other < 0 || other >= cells.length) return null
+      const [row] = cells.splice(other, 1)
+      cells.splice(dir < 0 ? bottom - 1 : top, 0, row)
+      return cells
+    },
+    (row, column) => [row + dir, column]
+  )
+
+/**
+ * The columns the selection is in moved a column left or right, their
+ * alignment with them.
+ *
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const moveColumn = dir =>
+  rearrange(
+    (cells, { left, right }) => {
+      const other = dir < 0 ? left - 1 : right
+      if (other < 0 || other >= cells[0].length) return null
+      for (const row of cells) {
+        const [cell] = row.splice(other, 1)
+        row.splice(dir < 0 ? right - 1 : left, 0, cell)
+      }
+      return cells
+    },
+    (row, column) => [row, column + dir]
+  )
+
+/**
+ * A cell's copy, without the comment markers and suggestions it may carry,
+ * as every copy is (`keepMarkers`): its words, not their threads.
+ *
+ * @param {Node} cell
+ * @returns {Node}
+ */
+const copyOf = cell =>
+  keepMarkers(new Slice(Fragment.from(cell), 0, 0), () => false).content.firstChild ?? cell
+
+/**
+ * The rows the selection is in copied below them, the caret staying in the
+ * rows it was in.
+ *
+ * @type {Command}
+ */
+export const duplicateRow = rearrange(
+  (cells, { top, bottom }) => {
+    cells.splice(bottom, 0, ...cells.slice(top, bottom).map(row => row.map(copyOf)))
+    return cells
+  },
+  (row, column) => [row, column]
+)
+
+/**
+ * The columns the selection is in copied to their right, alignment and all,
+ * the caret staying in the columns it was in.
+ *
+ * @type {Command}
+ */
+export const duplicateColumn = rearrange(
+  (cells, { left, right }) => {
+    for (const row of cells) row.splice(right, 0, ...row.slice(left, right).map(copyOf))
+    return cells
+  },
+  (row, column) => [row, column]
+)
 
 /**
  * Leave the table for a new paragraph after it.

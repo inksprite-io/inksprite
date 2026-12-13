@@ -1,7 +1,11 @@
 <template>
   <ContextMenu ref="menu" :model="items" class="editor-menu">
     <template #item="{ item, props, hasSubmenu }">
-      <a v-bind="props.action">
+      <a
+        v-bind="props.action"
+        :class="{ 'editor-menu-current': item.current }"
+        :aria-current="item.current ? 'true' : undefined"
+      >
         <span v-if="item.icon" v-bind="props.icon" />
         <span v-bind="props.label">{{ item.label }}</span>
         <span v-if="item.shortcut" class="editor-menu-shortcut">{{ item.shortcut }}</span>
@@ -17,7 +21,16 @@ import { ref, shallowRef } from 'vue'
 import ContextMenu from 'primevue/contextmenu'
 import { NodeSelection, TextSelection } from 'prosemirror-state'
 import { cellAround, deleteColumn, deleteRow, deleteTable } from 'prosemirror-tables'
-import { alignColumn, alignmentAt, insertColumn, insertRow } from '@/editor/tables.js'
+import {
+  alignColumn,
+  alignmentAt,
+  duplicateColumn,
+  duplicateRow,
+  insertColumn,
+  insertRow,
+  moveColumn,
+  moveRow,
+} from '@/editor/tables.js'
 import { insertCodeBlock, insertRule, insertTable } from '@/editor/insert.js'
 import {
   deleteDiagram,
@@ -41,10 +54,10 @@ import { useToast } from '@/composables/useToast'
  * The editor's right-click menu: on a flagged word, the spelling checker's
  * suggestions and dictionaries first, on a picture its alt text, a look
  * at its own size and a copy saved, and on a diagram its text opened and the
- * diagram deleted; then the clipboard, with Markdown both ways, a diagram
- * as a picture and a paste without formatting; links and comments; a picture, a
- * table, a rule or a code block to insert; and in a table, the table's own
- * items, the only way to add a row or a column.
+ * diagram deleted; in a table, its row and its column, to add, move, copy,
+ * delete and align, and the table deleted; then the clipboard, with Markdown
+ * both ways, a diagram as a picture and a paste without formatting; links
+ * and comments; and a picture, a table, a rule or a code block to insert.
  *
  * Shift with the right button opens the browser's own menu instead, and a
  * touch screen's long press is left to the phone, where it selects. The menu
@@ -96,12 +109,11 @@ const emit = defineEmits([
 /** How many spelling suggestions are offered. */
 const SUGGESTIONS = 5
 
-/** @type {readonly {label: string, align: 'left'|'center'|'right'|null}[]} */
+/** @type {readonly {label: string, align: 'left'|'center'|'right'}[]} */
 const ALIGNMENTS = [
-  { label: 'Left', align: 'left' },
-  { label: 'Center', align: 'center' },
-  { label: 'Right', align: 'right' },
-  { label: 'None', align: null },
+  { label: 'Align left', align: 'left' },
+  { label: 'Align center', align: 'center' },
+  { label: 'Align right', align: 'right' },
 ]
 
 const toast = useToast()
@@ -380,16 +392,58 @@ const commandItem = (view, label, command) => ({
 })
 
 /**
- * Blocks otherwise only typed: a table, a rule, a code block, a formula, a diagram. In a table, the
- * table's rows and columns added and taken away, a column's alignment, and
- * the table gone. No key adds a row or a column; this is where they're added.
+ * In a table, its row and its column, each a submenu: rows and columns added,
+ * moved, copied and deleted, and a column aligned, its alignment tinted and
+ * taken off when it is chosen again; and the table deleted. The keys add a
+ * row from the last cell; this is where the rest is done.
+ *
+ * @param {EditorView} view
+ * @returns {MenuItem[]}
+ */
+function tableItems(view) {
+  if (!cellAround(view.state.selection.$from)) return []
+  const current = alignmentAt(view.state)
+  return [
+    {
+      label: 'Row',
+      items: [
+        commandItem(view, 'Insert above', insertRow('above')),
+        commandItem(view, 'Insert below', insertRow('below')),
+        commandItem(view, 'Move up', moveRow(-1)),
+        commandItem(view, 'Move down', moveRow(1)),
+        commandItem(view, 'Duplicate', duplicateRow),
+        commandItem(view, 'Delete', deleteRow),
+      ],
+    },
+    {
+      label: 'Column',
+      items: [
+        commandItem(view, 'Insert left', insertColumn('left')),
+        commandItem(view, 'Insert right', insertColumn('right')),
+        commandItem(view, 'Move left', moveColumn(-1)),
+        commandItem(view, 'Move right', moveColumn(1)),
+        commandItem(view, 'Duplicate', duplicateColumn),
+        commandItem(view, 'Delete', deleteColumn),
+        { separator: true },
+        ...ALIGNMENTS.map(({ label, align }) => ({
+          ...commandItem(view, label, alignColumn(align === current ? null : align)),
+          current: align === current,
+        })),
+      ],
+    },
+    commandItem(view, 'Delete table', deleteTable),
+  ]
+}
+
+/**
+ * Blocks otherwise only typed: a picture, a table, a rule, a code block, a
+ * formula, a diagram.
  *
  * @param {EditorView} view
  * @returns {MenuItem[]}
  */
 function blockItems(view) {
-  /** @type {MenuItem[]} */
-  const items = [
+  return [
     {
       label: 'Insert',
       items: [
@@ -403,33 +457,6 @@ function blockItems(view) {
         commandItem(view, 'Code block', insertCodeBlock),
         commandItem(view, 'Formula', insertFormula),
         commandItem(view, 'Diagram', insertDiagram),
-      ],
-    },
-  ]
-  if (!cellAround(view.state.selection.$from)) return items
-
-  const current = alignmentAt(view.state)
-  return [
-    ...items,
-    {
-      label: 'Table',
-      items: [
-        commandItem(view, 'Insert row above', insertRow('above')),
-        commandItem(view, 'Insert row below', insertRow('below')),
-        commandItem(view, 'Insert column left', insertColumn('left')),
-        commandItem(view, 'Insert column right', insertColumn('right')),
-        { separator: true },
-        {
-          label: 'Align column',
-          items: ALIGNMENTS.map(({ label, align }) => ({
-            ...commandItem(view, label, alignColumn(align)),
-            disabled: align === current,
-          })),
-        },
-        { separator: true },
-        commandItem(view, 'Delete row', deleteRow),
-        commandItem(view, 'Delete column', deleteColumn),
-        commandItem(view, 'Delete table', deleteTable),
       ],
     },
   ]
@@ -500,6 +527,7 @@ const open = (view, event) => {
     pictureItems(view, onPicture),
     diagramItems(view),
     spellingItems(view, at ? at.pos : view.state.selection.head),
+    tableItems(view),
     clipboardItems(view),
     markItems(view),
     blockItems(view),
@@ -520,6 +548,12 @@ defineExpose({ open })
   padding-left: 1.5rem;
   font-size: 0.75rem;
   color: var(--p-text-muted-color);
+}
+/* The choice in force, as a select shows its choice: tinted, not checked. */
+.editor-menu .editor-menu-current {
+  border-radius: inherit;
+  background: var(--p-highlight-background);
+  color: var(--p-highlight-color);
 }
 /* Harper's account of a grammar lint can run to a sentence or two. */
 .editor-menu .spelling-message {

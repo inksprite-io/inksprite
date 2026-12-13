@@ -444,25 +444,6 @@ describe('EditorMenu', () => {
     )
   })
 
-  it("puts a table's items in a submenu, in a table", async () => {
-    const view = viewOf('| Name | Role |\n| --- | --- |\n| Tavrek | Pilot |', [])
-    const { wrapper } = mountMenu()
-    await openAt(wrapper, view, 5)
-    const table = item(wrapper, 'Table')
-    expect(labels(table.items)).toEqual([
-      'Insert row above',
-      'Insert row below',
-      'Insert column left',
-      'Insert column right',
-      '—',
-      'Align column',
-      '—',
-      'Delete row',
-      'Delete column',
-      'Delete table',
-    ])
-  })
-
   describe('spelling', () => {
     it('puts a misspelling first: its suggestions and the dictionaries', async () => {
       const view = await draw(viewOf())

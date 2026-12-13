@@ -14,10 +14,14 @@ import {
   cellShiftArrow,
   cellsOfRow,
   columnWidths,
+  duplicateColumn,
+  duplicateRow,
   exitTable,
   insertColumn,
   insertRow,
   intoTable,
+  moveColumn,
+  moveRow,
   nextCell,
   nextRow,
   outside,
@@ -193,6 +197,79 @@ describe('inserting rows and columns', () => {
   it('is left alone outside a table', () => {
     expect(run(createEditorState('Text'), insertRow('below'))).toBeNull()
     expect(run(createEditorState('Text'), insertColumn('left'))).toBeNull()
+  })
+})
+
+describe('moving and copying rows and columns', () => {
+  const GRID = '| a | b | c |\n| --- | :---: | --- |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |'
+
+  it('moves a row up and down, the caret going with it', () => {
+    const up = run(at(createEditorState(GRID), '5'), moveRow(-1))
+    expect(serializeMarkdown(up.doc)).toBe(
+      '| a | b | c |\n| --- | :---: | --- |\n| 4 | 5 | 6 |\n| 1 | 2 | 3 |'
+    )
+    expect(caretIn(up)).toBe('5')
+    expect(up.selection.$head.parentOffset).toBe(1)
+
+    const down = run(at(createEditorState(GRID), 'b'), moveRow(1))
+    expect(serializeMarkdown(down.doc)).toBe(
+      '| 1 | 2 | 3 |\n| --- | :---: | --- |\n| a | b | c |\n| 4 | 5 | 6 |'
+    )
+    expect(caretIn(down)).toBe('b')
+  })
+
+  it('moves no row past the first or the last', () => {
+    expect(moveRow(-1)(at(createEditorState(GRID), 'a'))).toBe(false)
+    expect(moveRow(1)(at(createEditorState(GRID), '6'))).toBe(false)
+  })
+
+  it('moves a column left and right, its alignment with it', () => {
+    const left = run(at(createEditorState(GRID), '2'), moveColumn(-1))
+    expect(serializeMarkdown(left.doc)).toBe(
+      '| b | a | c |\n| :---: | --- | --- |\n| 2 | 1 | 3 |\n| 5 | 4 | 6 |'
+    )
+    expect(caretIn(left)).toBe('2')
+    expect(moveColumn(1)(at(createEditorState(GRID), 'c'))).toBe(false)
+    expect(moveColumn(-1)(at(createEditorState(GRID), '4'))).toBe(false)
+  })
+
+  it('keeps selected cells selected as they move', () => {
+    const state = createEditorState(GRID)
+    const before = text => at(state, text).selection.$head.before()
+    const cells = state.apply(
+      state.tr.setSelection(CellSelection.create(state.doc, before('1'), before('2')))
+    )
+    const next = run(cells, moveRow(1))
+    expect(next.selection).toBeInstanceOf(CellSelection)
+    expect(next.selection.ranges.map(r => r.$from.parent.textContent).sort()).toEqual(['1', '2'])
+    expect(serializeMarkdown(next.doc)).toBe(
+      '| a | b | c |\n| --- | :---: | --- |\n| 4 | 5 | 6 |\n| 1 | 2 | 3 |'
+    )
+  })
+
+  it('copies a row below it and a column to its right, the caret staying put', () => {
+    const row = run(at(createEditorState(GRID), '2'), duplicateRow)
+    expect(serializeMarkdown(row.doc)).toBe(
+      '| a | b | c |\n| --- | :---: | --- |\n| 1 | 2 | 3 |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |'
+    )
+    expect(row.selection.$head.node(-1)).toBe(row.doc.firstChild.child(1))
+
+    const column = run(at(createEditorState(GRID), 'b'), duplicateColumn)
+    expect(serializeMarkdown(column.doc)).toBe(
+      '| a | b | b | c |\n| --- | :---: | :---: | --- |\n| 1 | 2 | 2 | 3 |\n| 4 | 5 | 5 | 6 |'
+    )
+    expect(column.selection.$head.index(-1)).toBe(1)
+  })
+
+  it('copies the words of a commented cell, not its comment', () => {
+    const state = createEditorState('| a | {==commented==}{>>c7k2m1<<} |\n| --- | --- |\n| 1 | 2 |')
+    const copied = run(at(state, '2'), duplicateColumn)
+    const marked = []
+    copied.doc.descendants(node => {
+      if (node.marks.some(mark => mark.type.name === 'comment')) marked.push(node.text)
+    })
+    expect(marked).toEqual(['commented'])
+    expect(copied.doc.firstChild.firstChild.textContent).toBe('acommentedcommented')
   })
 })
 
