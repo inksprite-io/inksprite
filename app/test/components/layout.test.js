@@ -78,33 +78,19 @@ describe('selectSidebarTab', () => {
 })
 
 describe('togglePanel', () => {
-  it('moves the sidebar off the outline when the editor goes', () => {
-    const next = togglePanel(DEFAULT_LAYOUT, PANELS.EDITOR)
-    expect(next.editor).toBe(false)
-    expect(next.sidebarTab).toBe(SIDEBAR_TABS.CHATS)
-  })
+  it('leaves the sidebar on its list when a panel goes or comes back', () => {
+    for (const sidebarTab of Object.values(SIDEBAR_TABS)) {
+      const start = { ...DEFAULT_LAYOUT, sidebarTab }
+      const editorGone = togglePanel(start, PANELS.EDITOR)
+      expect(editorGone.editor).toBe(false)
+      expect(editorGone.sidebarTab).toBe(sidebarTab)
+      expect(togglePanel(editorGone, PANELS.EDITOR)).toEqual(start)
 
-  it('moves the sidebar off the chats when the chat goes', () => {
-    const start = { ...DEFAULT_LAYOUT, sidebarTab: SIDEBAR_TABS.CHATS }
-    const next = togglePanel(start, PANELS.CHAT)
-    expect(next.chat).toBe(false)
-    expect(next.sidebarTab).toBe(SIDEBAR_TABS.OUTLINE)
-  })
-
-  it('leaves the sidebar on any other list', () => {
-    const onNarration = { ...DEFAULT_LAYOUT, sidebarTab: SIDEBAR_TABS.NARRATION }
-    expect(togglePanel(onNarration, PANELS.EDITOR).sidebarTab).toBe(SIDEBAR_TABS.NARRATION)
-    expect(togglePanel(onNarration, PANELS.CHAT).sidebarTab).toBe(SIDEBAR_TABS.NARRATION)
-
-    const onChats = { ...DEFAULT_LAYOUT, sidebarTab: SIDEBAR_TABS.CHATS }
-    expect(togglePanel(onChats, PANELS.EDITOR).sidebarTab).toBe(SIDEBAR_TABS.CHATS)
-  })
-
-  it('leaves the tab alone when a panel comes back', () => {
-    const chatOnly = { ...DEFAULT_LAYOUT, editor: false, sidebarTab: SIDEBAR_TABS.CHATS }
-    const next = togglePanel(chatOnly, PANELS.EDITOR)
-    expect(next.editor).toBe(true)
-    expect(next.sidebarTab).toBe(SIDEBAR_TABS.CHATS)
+      const chatGone = togglePanel(start, PANELS.CHAT)
+      expect(chatGone.chat).toBe(false)
+      expect(chatGone.sidebarTab).toBe(sidebarTab)
+      expect(togglePanel(chatGone, PANELS.CHAT)).toEqual(start)
+    }
   })
 
   it('refuses to hide the last content panel', () => {

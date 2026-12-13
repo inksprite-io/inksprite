@@ -121,13 +121,9 @@ export function canHide(layout, panel) {
 }
 
 /**
- * The layout with one panel shown or hidden.
- *
- * Hiding a content panel while the sidebar is on its list moves the sidebar to
- * the other's — the chats when the editor goes, the outline when the chat
- * does — since that is what the writer is about to look for. Any other list,
- * and showing a panel, leave the tab where it is. A toggle that would hide the
- * last content panel changes nothing.
+ * The layout with one panel shown or hidden. The sidebar stays on the list it
+ * is on: the editor or the chat spread out is still worked in beside it. A
+ * toggle that would hide the last content panel changes nothing.
  *
  * @param {StoryLayout} layout
  * @param {Panel} panel
@@ -136,15 +132,7 @@ export function canHide(layout, panel) {
 export function togglePanel(layout, panel) {
   const showing = layout[panel]
   if (showing && !canHide(layout, panel)) return layout
-
-  const next = { ...layout, [panel]: !showing }
-  if (showing && panel === PANELS.EDITOR && layout.sidebarTab === SIDEBAR_TABS.OUTLINE) {
-    next.sidebarTab = SIDEBAR_TABS.CHATS
-  }
-  if (showing && panel === PANELS.CHAT && layout.sidebarTab === SIDEBAR_TABS.CHATS) {
-    next.sidebarTab = SIDEBAR_TABS.OUTLINE
-  }
-  return next
+  return { ...layout, [panel]: !showing }
 }
 
 /**
