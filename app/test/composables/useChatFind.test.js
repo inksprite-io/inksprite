@@ -74,6 +74,14 @@ describe('useChatFind', () => {
     wrapper.unmount()
   })
 
+  it('finds a curly apostrophe for a straight one', () => {
+    const { find, wrapper } = chat([turn('t0', "The dragon’s breath, and the dragon's.")])
+    find.openFind()
+    find.lookFor("dragon's")
+    expect(find.count.value).toBe(2)
+    wrapper.unmount()
+  })
+
   it('reads a turn taken in pieces as the prose of each piece', () => {
     const pieces = turn('t0', 'assembled', {
       segments: [

@@ -68,16 +68,93 @@ const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const WORD = /[\p{L}\p{M}\p{N}_]/u
 
 /**
- * The query as a pattern. For whole words, an end of the query that is part of
- * a word may not run on into more of one; an end that is not, a space or a
- * dash, already stops where it stops.
+ * Marks a keyboard types one way and typeset text writes several, each of
+ * which finds the others: the apostrophe and the single quotes (and the
+ * prime, for feet), the double quotes (and the double prime), and the hyphen
+ * with the dashes a word, a range or a minus is set with. The em dash is not
+ * among them: it is a run's.
+ */
+const KINDRED = [
+  "'\u2018\u2019\u201A\u201B\u02BC\u2032",
+  '"\u201C\u201D\u201E\u201F\u2033',
+  '-\u2010\u2011\u2012\u2013\u2212',
+]
+
+/** What the editor makes of a run as it is typed, each found as the other. */
+const RUNS = [
+  ['--', '\u2014'],
+  ['...', '\u2026'],
+]
+
+/** A query's pieces: a run, or one character. */
+const PIECE = new RegExp(`${RUNS.flat().map(escapeRegExp).join('|')}|[^]`, 'gu')
+
+/**
+ * Letters with a stroke through them, which Unicode keeps whole rather than
+ * as a letter and a mark, and the letter each is found as.
+ */
+const STROKED = { ø: 'o', Ø: 'O', ł: 'l', Ł: 'L', đ: 'd', Đ: 'D', ħ: 'h', Ħ: 'H', ŧ: 't', Ŧ: 'T' }
+
+/**
+ * Each Latin letter and the letters it is found as: itself with any accent,
+ * written as one character or as the letter and its marks, and with a
+ * stroke. Only Latin letters: a mark on a letter of another script can make
+ * another letter of it, as `й` is not `и`.
+ *
+ * @returns {Map<string, string>} A letter's pattern, by the letter and by each
+ *   of its forms
+ */
+function accentedLetters() {
+  /** @type {Record<string, string>} */
+  const forms = {}
+  // Latin's letters with accents are all below Greek's extended block.
+  for (let code = 0xc0; code < 0x1f00; code++) {
+    const form = String.fromCharCode(code)
+    const parts = form.normalize('NFD')
+    if (/^[A-Za-z]\p{M}+$/u.test(parts)) forms[parts[0]] = (forms[parts[0]] ?? '') + form
+  }
+  for (const [form, letter] of Object.entries(STROKED)) forms[letter] += form
+  /** @type {Map<string, string>} */
+  const found = new Map()
+  for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz') {
+    const all = letter + (forms[letter] ?? '')
+    for (const form of all) found.set(form, `[${all}]\\p{M}*`)
+  }
+  return found
+}
+
+/**
+ * What each kindred mark, run or letter in a query is found as.
+ * @type {Map<string, string>}
+ */
+const FOUND_AS = accentedLetters()
+for (const group of KINDRED) for (const mark of group) FOUND_AS.set(mark, `[${group}]`)
+for (const run of RUNS) {
+  const source = `(?:${run.map(escapeRegExp).join('|')})`
+  for (const each of run) FOUND_AS.set(each, source)
+}
+
+/**
+ * The query as a pattern. A mark typeset text writes in more than one way
+ * finds them all: `'` finds `’`, `"` finds `“`, `-` finds `–` and `−`, `--`
+ * finds `—` and `...` finds `…`, and the other way round. The editor sets
+ * quotes and dashes as they are typed, so its own text needs this as much as
+ * a PDF's does. Accents don't count either: `cafe` finds `café` and `café`
+ * finds `cafe`, and `Bjorn` finds `Bjørn`.
+ *
+ * For whole words, an end of the query that is part of a word may not run on
+ * into more of one; an end that is not, a space or a dash, already stops
+ * where it stops.
  *
  * @param {string} query
  * @param {SearchOptions} options
  * @returns {RegExp}
  */
 export const patternFor = (query, { matchCase, wholeWord }) => {
-  let source = escapeRegExp(query)
+  // A letter typed with its accent as a mark after it is found as the letter.
+  let source = query
+    .normalize('NFC')
+    .replace(PIECE, piece => FOUND_AS.get(piece) ?? escapeRegExp(piece))
   if (wholeWord) {
     if (WORD.test(query[0])) source = `(?<![\\p{L}\\p{M}\\p{N}_])${source}`
     if (WORD.test(query[query.length - 1])) source = `${source}(?![\\p{L}\\p{M}\\p{N}_])`

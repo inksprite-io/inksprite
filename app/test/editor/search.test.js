@@ -298,3 +298,77 @@ describe('replacing where case does not count', () => {
     expect(serializeMarkdown(state.doc)).toBe('He and she')
   })
 })
+
+describe('quotes and dashes', () => {
+  const EN_DASH = String.fromCodePoint(0x2013)
+  const MINUS = String.fromCodePoint(0x2212)
+  const EM_DASH = String.fromCodePoint(0x2014)
+  const found = (text, query, options) => {
+    const state = createEditorState(text)
+    return findMatches(state.doc, query, options).map(m => state.doc.textBetween(m.from, m.to))
+  }
+
+  it('finds a curly apostrophe or quote for a straight one, and a straight one for a curly', () => {
+    expect(found('Dragon’s Breath', "dragon's breath")).toEqual(['Dragon’s Breath'])
+    expect(found("Dragon's Breath", 'dragon’s')).toEqual(["Dragon's"])
+    expect(found('“Run,” she said.', '"run,"')).toEqual(['“Run,”'])
+  })
+
+  it('finds the dashes a range or a minus is set with for a hyphen', () => {
+    const text = `levels 1${EN_DASH}4, at ${MINUS}2`
+    expect(found(text, '1-4')).toEqual([`1${EN_DASH}4`])
+    expect(found(text, '-2')).toEqual([`${MINUS}2`])
+  })
+
+  it('finds an em dash for two hyphens and an ellipsis for three dots, and the other way round', () => {
+    expect(found(`wait${EM_DASH}no…`, 'wait--no...')).toEqual([`wait${EM_DASH}no…`])
+    expect(found('wait--no...', `wait${EM_DASH}no…`)).toEqual(['wait--no...'])
+  })
+
+  it('does not take one hyphen for an em dash', () => {
+    expect(found(`wait${EM_DASH}no`, 'wait-no')).toEqual([])
+  })
+
+  it('replaces every way of writing it', () => {
+    let state = run(createEditorState("Don’t, and don't."), find("don't"))
+    state = run(state, replaceAll('do not'))
+    expect(serializeMarkdown(state.doc)).toBe('Do not, and do not.')
+  })
+})
+
+describe('accents', () => {
+  const ACUTE = String.fromCodePoint(0x301)
+  const found = (text, query, options) => {
+    const state = createEditorState(text)
+    return findMatches(state.doc, query, options).map(m => state.doc.textBetween(m.from, m.to))
+  }
+
+  it('finds a letter with an accent for the letter without, and the other way round', () => {
+    expect(found('Café, cafe and CAFÉ', 'cafe')).toEqual(['Café', 'cafe', 'CAFÉ'])
+    expect(found('Café, cafe', 'café')).toEqual(['Café', 'cafe'])
+    expect(found('the Señor of Ærø', 'senor')).toEqual(['Señor'])
+  })
+
+  it('finds an accent written as a mark after its letter, and takes the mark in', () => {
+    expect(found(`a cafe${ACUTE} here`, 'cafe')).toEqual([`cafe${ACUTE}`])
+    expect(found('a café here', `cafe${ACUTE}`)).toEqual(['café'])
+  })
+
+  it('finds a letter with a stroke for the letter', () => {
+    expect(found('Bjørn rode to Łódź', 'bjorn')).toEqual(['Bjørn'])
+    expect(found('Bjørn rode to Łódź', 'Lodz')).toEqual(['Łódź'])
+  })
+
+  it('still counts case where asked to', () => {
+    expect(found('Émile and émile', 'emile', { matchCase: true })).toEqual(['émile'])
+  })
+
+  it('keeps whole words whole', () => {
+    expect(found('café cafés', 'cafe', { wholeWord: true })).toEqual(['café'])
+  })
+
+  it('leaves the marks of other scripts alone, which make other letters', () => {
+    expect(found('й', 'и')).toEqual([])
+    expect(found('が', 'か')).toEqual([])
+  })
+})

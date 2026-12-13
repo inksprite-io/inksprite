@@ -139,6 +139,15 @@ describe('finding on a page', () => {
     expect(shownFor(items, 'win')).toEqual([['win']])
   })
 
+  it('finds a curly apostrophe for a straight one, over a line’s end', () => {
+    const items = [line('the Dragon’s'), line('Breath recharges')]
+    expect(shownFor(items, "dragon's breath")).toEqual([['Dragon’s', 'Breath']])
+  })
+
+  it('finds a word with an accent for the word without', () => {
+    expect(shownFor([line('the Café Noir')], 'cafe noir')).toEqual([['Café Noir']])
+  })
+
   it('finds a word across the runs of one line', () => {
     const items = [{ str: 'Fire' }, { str: 'ball' }, { str: ' ' }, { str: 'and fire' }]
     expect(shownFor(items, 'fireball')).toEqual([['Fire', 'ball']])

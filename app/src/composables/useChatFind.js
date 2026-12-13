@@ -32,6 +32,7 @@ import { renderMarkdown } from '@/utils/markdown.js'
 import { mathReady } from '@/utils/math.js'
 import { showSideways } from '@/utils/codeBlocks.js'
 import { segmentProse } from '@/ai/commands.js'
+import { patternFor } from '@/editor/search.js'
 
 /** How long after going to a match it is kept in view while the turns around it come in. */
 const SETTLE_MS = 600
@@ -56,12 +57,6 @@ const UNSEEN = 'katex-mathml'
  * @property {string} id
  * @property {FindableMessage[]} messages
  */
-
-/** @param {string} text */
-const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
-/** @param {string} query */
-const patternFor = query => new RegExp(escapeRegExp(query), 'giu')
 
 /** The page's highlight registry, where there is one. */
 const registry = () =>
@@ -183,7 +178,7 @@ export function useChatFind(turns, scroller) {
   /** @type {import('vue').ComputedRef<ChatMatch[]>} */
   const matches = computed(() => {
     if (!open.value || !query.value) return []
-    const pattern = patternFor(query.value)
+    const pattern = patternFor(query.value, {})
     /** @type {ChatMatch[]} */
     const found = []
     for (const turn of turns.value) {
@@ -262,7 +257,7 @@ export function useChatFind(turns, scroller) {
     const root = scroller()
     const match = matches.value[current.value]
     if (!root || !match) return null
-    const ranges = rangesOfMessage(root, match.message, patternFor(query.value))
+    const ranges = rangesOfMessage(root, match.message, patternFor(query.value, {}))
     const range = ranges[Math.min(match.nth, ranges.length - 1)]
     return range ? shownOf(range) : null
   }
@@ -296,7 +291,7 @@ export function useChatFind(turns, scroller) {
     const range = currentRange()
     if (range && performance.now() - wentAt < SETTLE_MS) reveal(range)
     if (!highlights) return
-    const pattern = patternFor(query.value)
+    const pattern = patternFor(query.value, {})
     const all = [...root.querySelectorAll('[data-find-text]')].flatMap(element =>
       rangesIn(element, pattern)
     )
