@@ -267,6 +267,11 @@
   --callout-strong: var(--p-indigo-600);
 }
 
+.callout[data-callout='roll'] {
+  --callout-tint: var(--p-blue-500);
+  --callout-strong: var(--p-blue-600);
+}
+
 .callout[data-callout='oracle'] {
   --callout-tint: var(--p-violet-500);
   --callout-strong: var(--p-violet-600);
@@ -314,6 +319,10 @@
 
 .dark .callout:is([data-answer], [data-callout='command']) {
   --callout-strong: var(--p-indigo-300);
+}
+
+.dark .callout[data-callout='roll'] {
+  --callout-strong: var(--p-blue-300);
 }
 
 .dark .callout[data-callout='oracle'] {
@@ -462,7 +471,7 @@
 
 /* Dice (utils/diceDrawing.js): each die in its shape, or its pips, or a
    round token for a die with no shape of its own, which a long number
-   stretches into a pill. Soft in the app's colour, its number in the size of
+   stretches into a pill. Soft in a roll's blue, its number in the size of
    a roll's total, monospace, whose digits sit in the middle of their room
    where a 1 or a 7 in the text's face leans; gold for a natural 20 and red
    for a natural 1, what a reader looks for in the dice; faint where the roll
@@ -486,10 +495,10 @@
 
 .die {
   --die-size: 2.5rem;
-  --die-line: var(--p-primary-300);
-  --die-fill: var(--p-primary-100);
+  --die-line: var(--p-blue-300);
+  --die-fill: var(--p-blue-100);
   --die-paper: var(--p-surface-0);
-  --die-ink: var(--p-primary-900);
+  --die-ink: var(--p-blue-900);
   position: relative;
   display: inline-flex;
   flex: none;
@@ -602,9 +611,9 @@
 }
 
 .dark .die {
-  --die-line: var(--p-indigo-300);
-  --die-fill: var(--p-indigo-300);
-  --die-paper: var(--p-indigo-300);
+  --die-line: var(--p-blue-300);
+  --die-fill: var(--p-blue-300);
+  --die-paper: var(--p-blue-300);
   --die-ink: var(--p-surface-900);
 }
 
