@@ -54,13 +54,17 @@ import { toggleList, toggleQuote } from './format.js'
 import { joinListBackward, joinListForward, leaveList } from './lists.js'
 import { diffSequences } from '@/utils/diff.js'
 import {
+  cellArrow,
   cellPaste,
-  deleteEmptyTable,
+  cellShiftArrow,
   exitTable,
+  intoTable,
   nextCell,
   nextRow,
   previousCell,
+  tableEdge,
   tableFromRow,
+  tableSelection,
 } from './tables.js'
 
 /**
@@ -98,7 +102,9 @@ const insertHardBreak = (state, dispatch) => {
  * an arrow key leaves one that has no text beside it (see
  * `editor/codeBlocks`). At a list's edges they do what Google Docs does:
  * Backspace takes a bullet off, and either joins a line to the next one
- * across the edge (see `editor/lists`).
+ * across the edge (see `editor/lists`). At a table's edge they stop, and the
+ * arrows go from row to row, with Shift taking whole cells (see
+ * `editor/tables`).
  *
  * @type {Record<string, Command>}
  */
@@ -106,14 +112,24 @@ export const keys = {
   'Mod-z': undo,
   'Shift-Mod-z': redo,
   'Mod-y': redo,
-  Backspace: chainCommands(undoInputRule, clearEmptyCode, leaveList, joinListBackward),
-  'Mod-Backspace': chainCommands(clearEmptyCode, leaveList, joinListBackward),
-  Delete: chainCommands(clearEmptyCode, joinListForward),
-  'Mod-Delete': chainCommands(clearEmptyCode, joinListForward),
-  ArrowUp: leaveCode('up'),
-  ArrowDown: leaveCode('down'),
+  Backspace: chainCommands(
+    undoInputRule,
+    clearEmptyCode,
+    leaveList,
+    joinListBackward,
+    tableEdge(-1)
+  ),
+  'Mod-Backspace': chainCommands(clearEmptyCode, leaveList, joinListBackward, tableEdge(-1)),
+  Delete: chainCommands(clearEmptyCode, joinListForward, tableEdge(1)),
+  'Mod-Delete': chainCommands(clearEmptyCode, joinListForward, tableEdge(1)),
+  ArrowUp: chainCommands(leaveCode('up'), cellArrow(-1), intoTable(-1)),
+  ArrowDown: chainCommands(leaveCode('down'), cellArrow(1), intoTable(1)),
   ArrowLeft: leaveCode('left'),
   ArrowRight: leaveCode('right'),
+  'Shift-ArrowUp': cellShiftArrow('vert', -1),
+  'Shift-ArrowDown': cellShiftArrow('vert', 1),
+  'Shift-ArrowLeft': cellShiftArrow('horiz', -1),
+  'Shift-ArrowRight': cellShiftArrow('horiz', 1),
 
   'Mod-b': toggleMark(strong),
   'Mod-i': toggleMark(em),
@@ -138,19 +154,6 @@ export const keys = {
   'Mod-Alt-6': setBlockType(heading, { level: 6 }),
   'Mod-Alt-c': setBlockType(code_block),
   'Mod-Shift-e': insertFormula,
-}
-
-/**
- * The keys a whole table answers ahead of `tableEditing`, which would only
- * empty its cells again.
- *
- * @type {Record<string, Command>}
- */
-export const wholeTableKeys = {
-  Backspace: deleteEmptyTable,
-  'Mod-Backspace': deleteEmptyTable,
-  Delete: deleteEmptyTable,
-  'Mod-Delete': deleteEmptyTable,
 }
 
 /**
@@ -246,8 +249,8 @@ export function plugins() {
     codeBlocksPlugin(),
     inputRules({ rules }),
     cellPaste(),
-    keymap(wholeTableKeys),
     tableEditing(),
+    tableSelection(),
     keymap(keys),
     keymap(baseKeymap),
     // Drawn by the editor's styles, in the theme's colour, light or dark.

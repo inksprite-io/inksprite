@@ -244,6 +244,9 @@ const table = {
 const table_row = {
   content: 'table_cell+',
   tableRole: 'row',
+  // A cell holds its text itself, so it is a textblock, and the gap cursor
+  // would stop between two cells, where typing makes a new one.
+  allowGapCursor: false,
   parseDOM: [{ tag: 'tr' }],
   toDOM() {
     return ['tr', 0]

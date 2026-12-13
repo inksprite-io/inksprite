@@ -788,10 +788,16 @@ details.callout:not([open]) .callout-fold {
   --table-edge: rgb(255 255 255 / 0.14);
 }
 
+/* Every cell is ruled round, as a word processor draws a table, so that an
+   empty one shows where it is and the caret's cell is plain to see. The
+   typography plugin rules only between rows, and takes the padding off the
+   outer side of the first and last cells, which a ruled cell needs. */
 .ProseMirror td,
 .print-page td {
   vertical-align: top;
   min-width: 4em;
+  border: 1px solid var(--tw-prose-th-borders);
+  padding-inline: 0.6em;
 }
 
 .ProseMirror tr:first-child > td,
@@ -816,6 +822,19 @@ details.callout:not([open]) .callout-fold {
   inset: 0;
   background: color-mix(in srgb, var(--p-primary-color) 20%, transparent);
   pointer-events: none;
+}
+
+/* A table a selection takes whole, from the line before it to the line after
+   or past them, tinted the same, and its words not highlighted again over
+   the tint. Under the words rather than over them, so that no cell is
+   positioned however many a long selection takes. */
+.ProseMirror .selected-table td {
+  background-color: color-mix(in srgb, var(--p-primary-color) 20%, transparent);
+}
+
+.ProseMirror .selected-table td::selection,
+.ProseMirror .selected-table td *::selection {
+  background-color: transparent;
 }
 
 /* PrimeVue's ScrollPanel makes the box that scrolls a scrollbar's width larger

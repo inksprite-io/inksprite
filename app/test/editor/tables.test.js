@@ -1,21 +1,28 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { TextSelection } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
+import { GapCursor } from 'prosemirror-gapcursor'
+import { baseKeymap, chainCommands } from 'prosemirror-commands'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
 import { createEditorState, keys } from '../../src/editor/state.js'
 import { CellSelection } from 'prosemirror-tables'
 import {
   alignColumn,
   alignmentAt,
+  cellArrow,
+  cellShiftArrow,
   cellsOfRow,
-  deleteEmptyTable,
   exitTable,
   insertColumn,
   insertRow,
+  intoTable,
   nextCell,
   nextRow,
+  outside,
   previousCell,
+  tableEdge,
   tableFromRow,
+  tableSelection,
 } from '../../src/editor/tables.js'
 
 /** A document the writer has typed `text` into, so it is text and not markdown. */
@@ -144,12 +151,13 @@ describe('Tab in a table', () => {
     expect(caretIn(run(at(createEditorState(TABLE), '1'), previousCell))).toBe('b')
   })
 
-  it('stays in the last cell, adding no row', () => {
-    const state = at(createEditorState(TABLE), '2')
-    let changed = false
-    // Taken, so the key doesn't leave the editor, and nothing done with it.
-    expect(nextCell(state, () => (changed = true))).toBe(true)
-    expect(changed).toBe(false)
+  it('adds a row from the last cell, with the caret in its first cell', () => {
+    const state = run(at(createEditorState(TABLE), '2'), nextCell)
+    expect(serializeMarkdown(state.doc)).toBe(`${TABLE}\n|  |  |`)
+    const $head = state.selection.$head
+    expect($head.parent.type.name).toBe('table_cell')
+    expect($head.index(-1)).toBe(0)
+    expect($head.node(-1)).toBe(state.doc.firstChild.lastChild)
   })
 
   it('stays in the table from the first cell with Shift', () => {
@@ -202,77 +210,178 @@ describe('alignColumn', () => {
   })
 })
 
-describe('deleting a table', () => {
-  /** The state with the cells from the one reading `from` to the one reading `to` selected. */
-  const cells = (state, from, to) => {
-    const before = text => at(state, text).selection.$head.before()
-    return state.apply(
-      state.tr.setSelection(CellSelection.create(state.doc, before(from), before(to)))
-    )
-  }
+/** A start or an end of the first textblock reading `text`. */
+const edgeOf = (state, text, side) => {
+  const end = at(state, text).selection.head
+  return side === 'end' ? end : end - text.length
+}
 
-  const EMPTY = '|  |  |\n| --- | --- |\n|  |  |'
+/** The state with the caret at `pos`, or a selection from `anchor` to `head`. */
+const select = (state, anchor, head = anchor) =>
+  state.apply(state.tr.setSelection(TextSelection.create(state.doc, anchor, head)))
 
-  /** The state with every cell of its first table selected. */
-  const whole = state => {
-    let first = null
-    let last = null
-    state.doc.descendants((node, pos) => {
-      if (node.type.name !== 'table_cell') return true
-      if (first === null) first = pos
-      last = pos
-      return false
-    })
-    return state.apply(state.tr.setSelection(CellSelection.create(state.doc, first, last)))
-  }
+/**
+ * A view that can't measure anything: the caret is always on a line's edge,
+ * and no place on the page is found, so each command takes its fallback.
+ */
+const unmeasured = state => ({
+  state,
+  endOfTextblock: () => true,
+  coordsAtPos: () => ({ left: 0, right: 0, top: 0, bottom: 0 }),
+  posAtCoords: () => null,
+  nodeDOM: () => null,
+})
 
-  it('takes an empty table away, with the caret at the start of what followed', () => {
-    const next = run(whole(createEditorState(`Before\n\n${EMPTY}\n\nAfter`)), deleteEmptyTable)
-    expect(serializeMarkdown(next.doc)).toBe('Before\n\nAfter')
-    expect(next.selection.$head.parent).toBe(next.doc.lastChild)
-    expect(next.selection.$head.parentOffset).toBe(0)
+/** Run a command that needs a view, over one that can't measure. */
+const runWithView = (state, command) => {
+  let next = null
+  const done = command(
+    state,
+    tr => {
+      next = state.apply(tr)
+    },
+    /** @type {any} */ (unmeasured(state))
+  )
+  return done ? next : null
+}
+
+const SANDWICH = `Before\n\n${TABLE}\n\nAfter`
+
+describe('the arrow keys in a table', () => {
+  it('never stop between two cells, where typing would make a cell', () => {
+    const state = createEditorState(TABLE)
+    const row = at(state, 'a').selection.$head.before()
+    // The gap cursor's own check, which its types leave out.
+    expect(/** @type {any} */ (GapCursor).valid(state.doc.resolve(row))).toBe(false)
   })
 
-  it('leaves the caret at the end of what came before a table that was last', () => {
-    const next = run(whole(createEditorState(`Before\n\n${EMPTY}`)), deleteEmptyTable)
-    expect(serializeMarkdown(next.doc)).toBe('Before')
-    expect(next.selection.$head.parentOffset).toBe('Before'.length)
+  it('go down and up a row in the same column', () => {
+    expect(caretIn(runWithView(at(createEditorState(TABLE), 'b'), cellArrow(1)))).toBe('2')
+    expect(caretIn(runWithView(at(createEditorState(TABLE), '1'), cellArrow(-1)))).toBe('a')
   })
 
-  it('leaves an empty paragraph where a table was all there was', () => {
-    const next = run(whole(createEditorState(EMPTY)), deleteEmptyTable)
-    expect(next.doc.content.content.map(n => n.type.name)).toEqual(['paragraph'])
-    expect(next.selection.$head.parent).toBe(next.doc.firstChild)
+  it('leave the table from its first and last rows for the line beyond', () => {
+    const state = createEditorState(SANDWICH)
+    expect(caretIn(runWithView(at(state, 'a'), cellArrow(-1)))).toBe('Before')
+    const below = runWithView(at(state, '2'), cellArrow(1))
+    expect(caretIn(below)).toBe('After')
+    expect(below.selection.$head.parentOffset).toBe(0)
   })
 
-  it('leaves a table with words in it to have them emptied first', () => {
-    expect(run(cells(createEditorState(TABLE), 'a', '2'), deleteEmptyTable)).toBeNull()
+  it('stop at the gap before a table that begins the document', () => {
+    const state = runWithView(at(createEditorState(TABLE), 'a'), cellArrow(-1))
+    expect(state.selection).toBeInstanceOf(GapCursor)
+    expect(state.selection.head).toBe(0)
   })
 
-  it('leaves a table when only some of its cells are selected', () => {
-    expect(run(cells(createEditorState(TABLE), 'a', 'b'), deleteEmptyTable)).toBeNull()
+  it('go into a table from the line before and after it', () => {
+    const state = createEditorState(SANDWICH)
+    expect(caretIn(runWithView(at(state, 'Before'), intoTable(1)))).toBe('a')
+    expect(caretIn(runWithView(at(state, 'After'), intoTable(-1)))).toBe('1')
   })
 
-  it('goes with Backspace from the paragraph after it: select, empty, delete', () => {
-    const view = new EditorView(document.createElement('div'), {
-      state: at(createEditorState(`${TABLE}\n\nAfter`), 'After'),
-    })
-    const start = view.state.selection.$head.start()
-    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, start)))
-    const backspace = () =>
-      view.someProp('handleKeyDown', f =>
-        f(view, new window.KeyboardEvent('keydown', { key: 'Backspace', keyCode: 8 }))
+  it('leave the rest to the browser', () => {
+    const state = createEditorState(`Before\n\nMiddle\n\n${TABLE}`)
+    expect(runWithView(at(state, 'Before'), intoTable(1))).toBeNull()
+    expect(runWithView(at(state, 'Before'), cellArrow(1))).toBeNull()
+  })
+})
+
+describe('Shift and an arrow in a table', () => {
+  it('takes the whole cell across the row, and the cell below with it down', () => {
+    const across = runWithView(at(createEditorState(TABLE), 'a'), cellShiftArrow('horiz', 1))
+    expect(across.selection).toBeInstanceOf(CellSelection)
+    expect(across.selection.ranges).toHaveLength(1)
+    expect(across.selection.$anchorCell.nodeAfter.textContent).toBe('a')
+
+    const down = runWithView(at(createEditorState(TABLE), 'a'), cellShiftArrow('vert', 1))
+    expect(down.selection.ranges.map(r => r.$from.parent.textContent).sort()).toEqual(['1', 'a'])
+  })
+
+  it('runs out of the table from its last row, taking all of it', () => {
+    const state = createEditorState(SANDWICH)
+    const next = runWithView(at(state, '2'), cellShiftArrow('vert', 1))
+    expect(next.selection.from).toBe(edgeOf(state, 'Before', 'end'))
+    expect(next.selection.to).toBe(edgeOf(state, 'After', 'start'))
+  })
+
+  it('leaves a whole row of cells to prosemirror-tables', () => {
+    const state = createEditorState(TABLE)
+    const cells = state.apply(
+      state.tr.setSelection(
+        CellSelection.create(
+          state.doc,
+          at(state, 'a').selection.$head.before(),
+          at(state, 'b').selection.$head.before()
+        )
       )
+    )
+    expect(runWithView(cells, cellShiftArrow('vert', 1))).toBeNull()
+  })
+})
 
-    backspace()
-    expect(view.state.selection).toBeInstanceOf(CellSelection)
-    backspace()
-    expect(serializeMarkdown(view.state.doc)).toBe('|  |  |\n| --- | --- |\n|  |  |\n\nAfter')
-    backspace()
-    expect(serializeMarkdown(view.state.doc)).toBe('After')
-    expect(view.state.selection.$head.parent).toBe(view.state.doc.firstChild)
-    expect(view.state.selection.$head.parentOffset).toBe(0)
-    view.destroy()
+describe('the edge of a table', () => {
+  it('stops Backspace after a table and Delete before it', () => {
+    const state = createEditorState(SANDWICH)
+    expect(tableEdge(-1)(select(state, edgeOf(state, 'After', 'start')))).toBe(true)
+    expect(tableEdge(1)(select(state, edgeOf(state, 'Before', 'end')))).toBe(true)
+  })
+
+  it('leaves an empty line beside it to the base keymap, which takes it away', () => {
+    const state = run(at(createEditorState(TABLE), '2'), exitTable)
+    expect(tableEdge(-1)(state)).toBe(false)
+    const next = run(state, chainCommands(keys.Backspace, baseKeymap.Backspace))
+    expect(serializeMarkdown(next.doc)).toBe(TABLE)
+    expect(next.doc.childCount).toBe(1)
+    expect(caretIn(next)).toBe('2')
+  })
+
+  it('leaves the keys alone away from a table', () => {
+    const state = createEditorState('Before\n\nAfter')
+    expect(tableEdge(-1)(select(state, edgeOf(state, 'After', 'start')))).toBe(false)
+    expect(tableEdge(1)(select(state, edgeOf(state, 'Before', 'end')))).toBe(false)
+  })
+})
+
+describe('a selection reaching into a table', () => {
+  it('takes the whole table, the end inside it going out past it', () => {
+    const state = createEditorState(SANDWICH)
+    const before = edgeOf(state, 'Before', 'end')
+    const after = edgeOf(state, 'After', 'start')
+    expect(outside(state.doc, edgeOf(state, 'a', 'end'), before)).toBe(after)
+    expect(outside(state.doc, edgeOf(state, '2', 'end'), after + 3)).toBe(before)
+  })
+
+  it('stays as it is within one table', () => {
+    const state = createEditorState(SANDWICH)
+    const inside = edgeOf(state, 'a', 'end')
+    expect(outside(state.doc, inside, edgeOf(state, '2', 'end'))).toBe(inside)
+  })
+
+  it('stays where the table ends the document, with no line beyond', () => {
+    const state = createEditorState(`Before\n\n${TABLE}`)
+    const inside = edgeOf(state, 'a', 'end')
+    expect(outside(state.doc, inside, edgeOf(state, 'Before', 'end'))).toBe(inside)
+  })
+
+  it('tints the tables it takes whole', () => {
+    const state = createEditorState(`${SANDWICH}\n\n${TABLE}`)
+    const decorations = s => tableSelection().props.decorations.call(null, s)
+    const caret = at(state, 'Before')
+    expect(decorations(caret)).toBeNull()
+    const first = select(state, edgeOf(state, 'Before', 'end'), edgeOf(state, 'After', 'end'))
+    const found = decorations(first).find()
+    expect(found).toHaveLength(1)
+    // The first table, which starts where the line before it ends.
+    expect(found[0].from).toBe(state.doc.firstChild.nodeSize)
+  })
+
+  it('is made so as the selection is set, and Backspace takes the table and joins the lines', () => {
+    const state = createEditorState(SANDWICH)
+    const selected = select(state, edgeOf(state, 'Before', 'end'), edgeOf(state, 'a', 'end'))
+    expect(selected.selection.head).toBe(edgeOf(state, 'After', 'start'))
+    const backspace = chainCommands(keys.Backspace, baseKeymap.Backspace)
+    expect(serializeMarkdown(run(selected, backspace).doc)).toBe('BeforeAfter')
   })
 })
 

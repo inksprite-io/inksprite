@@ -15,6 +15,7 @@ import { TextSelection } from 'prosemirror-state'
 import { joinTextblockBackward, joinTextblockForward } from 'prosemirror-commands'
 import { liftListItem } from 'prosemirror-schema-list'
 import { schema } from './schema.js'
+import { cutAfter, cutBefore } from './cuts.js'
 
 /**
  * @typedef {import('prosemirror-state').Command} Command
@@ -45,36 +46,6 @@ function caretAt(state, edge) {
   if (!$cursor) return null
   const offset = edge === 'start' ? 0 : $cursor.parent.content.size
   return $cursor.parentOffset === offset ? $cursor : null
-}
-
-/**
- * Where the block holding `$pos` meets the block before it, as ProseMirror's
- * joins find it: up through every ancestor it is the first of.
- *
- * @param {ResolvedPos} $pos
- * @returns {ResolvedPos | null}
- */
-function cutBefore($pos) {
-  for (let depth = $pos.depth - 1; depth >= 0; depth--) {
-    if ($pos.index(depth) > 0) return $pos.doc.resolve($pos.before(depth + 1))
-    if ($pos.node(depth).type.spec.isolating) break
-  }
-  return null
-}
-
-/**
- * Where the block holding `$pos` meets the block after it.
- *
- * @param {ResolvedPos} $pos
- * @returns {ResolvedPos | null}
- */
-function cutAfter($pos) {
-  for (let depth = $pos.depth - 1; depth >= 0; depth--) {
-    const parent = $pos.node(depth)
-    if ($pos.index(depth) < parent.childCount - 1) return $pos.doc.resolve($pos.after(depth + 1))
-    if (parent.type.spec.isolating) break
-  }
-  return null
 }
 
 /**

@@ -6,24 +6,33 @@
  *
  * A table is made the way the rest of the document is, by typing its
  * markdown: `| Name | Age |` and Enter becomes a table with that header and an
- * empty row under it; or from the editor's menu (`editor/insert`). Inside one,
- * Tab and Shift-Tab go from cell to cell, stopping at the first and the last.
- * Enter goes down a row, and from the last row leaves the table for a
- * paragraph after it, as Shift-Enter and Mod-Enter do from any cell, and as
- * they leave a code block. No key adds a row or a column: the editor's menu
- * does, with `insertRow` and `insertColumn`, which put the caret in what they
- * add. Backspace on the whole table empties its cells, and on an empty one
- * deletes it. Rows, columns, and the table itself are taken away from the
- * menu with `prosemirror-tables`' own commands, and a column is aligned with
- * `alignColumn`.
+ * empty row under it; or from the editor's menu (`editor/insert`). The keys
+ * inside one are Google Docs' where Markdown can have them. Tab and Shift-Tab
+ * go from cell to cell, and Tab in the last cell adds a row. The arrow keys
+ * go from row to row, into a table from the line beside it and out of it
+ * again, and Shift with an arrow takes whole cells once it reaches a cell's
+ * edge. A selection that reaches into a table from outside takes the whole
+ * table (`tableSelection`), which is how one is deleted from the keyboard;
+ * Backspace and Delete stop at a table's edge, as at a cell's. Enter goes
+ * down a row, and from the last row leaves the table for a paragraph after
+ * it, as Shift-Enter and Mod-Enter do from any cell, and as they leave a
+ * code block: a cell holds the one line Markdown gives it. The editor's menu
+ * adds rows and columns, with `insertRow` and `insertColumn`, which put the
+ * caret in what they add. Rows, columns, and the table itself are taken away
+ * from the menu with `prosemirror-tables`' own commands, and a column is
+ * aligned with `alignColumn`.
  *
- * The rest is `prosemirror-tables` too: selecting cells, pasting cells, and
- * keeping every row as wide as the others. Anything else pasted into a cell
- * is made to fit its one line (`cellPaste`).
+ * The rest is `prosemirror-tables` too: selecting cells with the mouse,
+ * emptying selected cells, pasting cells, and keeping every row as wide as
+ * the others. Its keys look for a cell around a paragraph, and a cell here
+ * holds its text itself, so the arrows are this module's. Anything else
+ * pasted into a cell is made to fit its one line (`cellPaste`).
  */
 
 import { Plugin, Selection, TextSelection } from 'prosemirror-state'
 import { Slice } from 'prosemirror-model'
+import { Decoration, DecorationSet } from 'prosemirror-view'
+import { GapCursor } from 'prosemirror-gapcursor'
 import {
   CellSelection,
   TableMap,
@@ -32,15 +41,20 @@ import {
   findTable,
   goToNextCell,
   isInTable,
+  nextCell as cellBeside,
   selectedRect,
 } from 'prosemirror-tables'
 import { schema } from './schema.js'
+import { cutAfter, cutBefore } from './cuts.js'
 
 /**
  * @typedef {import('prosemirror-state').Command} Command
+ * @typedef {import('prosemirror-state').EditorState} EditorState
  * @typedef {import('prosemirror-state').Transaction} Transaction
+ * @typedef {import('prosemirror-view').EditorView} EditorView
  * @typedef {import('prosemirror-model').Node} Node
  * @typedef {import('prosemirror-model').Fragment} Fragment
+ * @typedef {import('prosemirror-model').ResolvedPos} ResolvedPos
  */
 
 const { paragraph, table, table_row, table_cell } = schema.nodes
@@ -209,44 +223,21 @@ export const exitTable = (state, dispatch) => {
 }
 
 /**
- * Backspace or Delete on a whole table whose cells are empty: the table goes,
- * and the caret goes to the start of what followed it, or the end of what came
- * before. A table that was all its parent held leaves an empty paragraph,
- * since the parent has to hold something. With words still in the cells,
- * `prosemirror-tables` empties them first, so a table goes in two presses, or
- * three from the start of the paragraph after it, where the first selects it.
- *
- * @type {Command}
- */
-export const deleteEmptyTable = (state, dispatch) => {
-  const { selection } = state
-  if (!(selection instanceof CellSelection)) return false
-  if (!selection.isRowSelection() || !selection.isColSelection()) return false
-  const $cell = selection.$anchorCell
-  const grid = $cell.node(-1)
-  if (grid.textContent !== '') return false
-
-  if (dispatch) {
-    const from = $cell.before(-1)
-    const to = from + grid.nodeSize
-    const tr =
-      $cell.node(-2).childCount > 1
-        ? state.tr.delete(from, to)
-        : state.tr.replaceWith(from, to, paragraph.create())
-    dispatch(tr.setSelection(Selection.near(tr.doc.resolve(from), 1)).scrollIntoView())
-  }
-  return true
-}
-
-/**
- * Tab in a table: the next cell, and nowhere from the last, so that the key
- * does not take the caret out of the editor.
+ * Tab in a table: the next cell, its words selected; from the last, a new
+ * row below, with the caret in its first cell.
  *
  * @type {Command}
  */
 export const nextCell = (state, dispatch) => {
   if (!isInTable(state)) return false
-  goToNextCell(1)(state, dispatch)
+  if (goToNextCell(1)(state, dispatch)) return true
+  if (dispatch) {
+    const rect = selectedRect(state)
+    const row = rect.map.height
+    const tr = addRow(state.tr, rect, row)
+    const grown = TableMap.get(tr.doc.nodeAt(rect.tableStart - 1))
+    dispatch(intoCell(tr, rect.tableStart + grown.map[row * grown.width]).scrollIntoView())
+  }
   return true
 }
 
@@ -260,6 +251,261 @@ export const previousCell = (state, dispatch) => {
   if (!isInTable(state)) return false
   goToNextCell(-1)(state, dispatch)
   return true
+}
+
+/**
+ * The cell holding the caret, resolved before it, when the caret is at the
+ * cell's edge going `dir` as the view draws it: on its first line going up,
+ * its last going down, its start going left, its end going right.
+ *
+ * @param {EditorView} view
+ * @param {'horiz'|'vert'} axis
+ * @param {1|-1} dir
+ * @returns {ResolvedPos|null}
+ */
+function cellAtEdge(view, axis, dir) {
+  const { selection } = view.state
+  if (!(selection instanceof TextSelection)) return null
+  const { $head } = selection
+  if ($head.parent.type !== table_cell) return null
+  const side = axis === 'vert' ? (dir > 0 ? 'down' : 'up') : dir > 0 ? 'right' : 'left'
+  return view.endOfTextblock(side) ? $head.doc.resolve($head.before()) : null
+}
+
+/**
+ * A caret in the textblock whose text runs from `from` to `to`, on its line
+ * nearest the way the caret came (its first going down, its last going up),
+ * as close to `x` across the page as that line goes. Where the view can't
+ * place it, the line's start or end.
+ *
+ * @param {EditorView} view
+ * @param {number} from
+ * @param {number} to
+ * @param {number} x
+ * @param {1|-1} dir
+ * @returns {TextSelection}
+ */
+function caretNear(view, from, to, x, dir) {
+  const line = view.coordsAtPos(dir > 0 ? from : to)
+  const found = view.posAtCoords({ left: x, top: (line.top + line.bottom) / 2 })
+  const pos = found && found.pos >= from && found.pos <= to ? found.pos : dir > 0 ? from : to
+  return TextSelection.create(view.state.doc, pos)
+}
+
+/**
+ * The nearest line from `$edge` going `dir`, the caret placed in it near
+ * `x`; where there is none, as where a table begins or ends the document,
+ * the gap there.
+ *
+ * @param {EditorView} view
+ * @param {ResolvedPos} $edge
+ * @param {number} x
+ * @param {1|-1} dir
+ * @returns {Selection|null}
+ */
+function lineBeyond(view, $edge, x, dir) {
+  const found = Selection.findFrom($edge, dir, true)
+  if (found) return caretNear(view, found.$head.start(), found.$head.end(), x, dir)
+  // Where a paragraph could stand, as the gap cursor's own check has it.
+  const fits = $edge.parent.contentMatchAt($edge.index()).defaultType?.isTextblock
+  return fits ? new GapCursor($edge) : null
+}
+
+/**
+ * ArrowUp and ArrowDown on a cell's first or last line: the cell above or
+ * below, as near the caret's place across the page as it goes; from the
+ * first or the last row, the line before or after the table. Left to the
+ * browser, the caret went along the row from cell to cell.
+ *
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const cellArrow = dir => (state, dispatch, view) => {
+  if (!view || !state.selection.empty) return false
+  const $cell = cellAtEdge(view, 'vert', dir)
+  if (!$cell) return false
+  const x = view.coordsAtPos(state.selection.head).left
+  const $next = cellBeside($cell, 'vert', dir)
+  const target = $next
+    ? caretNear(view, $next.pos + 1, $next.pos + 1 + $next.nodeAfter.content.size, x, dir)
+    : lineBeyond(view, state.doc.resolve(dir > 0 ? $cell.after(-1) : $cell.before(-1)), x, dir)
+  if (!target) return false
+  if (dispatch) dispatch(state.tr.setSelection(target).scrollIntoView())
+  return true
+}
+
+/**
+ * ArrowDown on the last line before a table, and ArrowUp on the first line
+ * after one: into its first or last row, in the cell under the caret's
+ * place across the page.
+ *
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const intoTable = dir => (state, dispatch, view) => {
+  if (!view || !state.selection.empty) return false
+  const { $head } = state.selection
+  if (!$head.parent.isTextblock || $head.parent.type === table_cell) return false
+  const $cut = dir > 0 ? cutAfter($head) : cutBefore($head)
+  const grid = $cut && (dir > 0 ? $cut.nodeAfter : $cut.nodeBefore)
+  if (grid?.type !== table || !view.endOfTextblock(dir > 0 ? 'down' : 'up')) return false
+
+  const tableStart = dir > 0 ? $cut.pos + 1 : $cut.pos - grid.nodeSize + 1
+  const map = TableMap.get(grid)
+  const row = (dir > 0 ? 0 : map.height - 1) * map.width
+  const x = view.coordsAtPos($head.pos).left
+  let cellPos = tableStart + map.map[row]
+  for (let column = 0; column < map.width; column++) {
+    const pos = tableStart + map.map[row + column]
+    const box = /** @type {HTMLElement|null} */ (view.nodeDOM(pos))?.getBoundingClientRect?.()
+    if (box && x >= box.left && x < box.right) cellPos = pos
+  }
+  const size = state.doc.nodeAt(cellPos).content.size
+  if (dispatch) {
+    const target = caretNear(view, cellPos + 1, cellPos + 1 + size, x, dir)
+    dispatch(state.tr.setSelection(target).scrollIntoView())
+  }
+  return true
+}
+
+/**
+ * Shift and an arrow at a cell's edge: the selection takes whole cells, and
+ * from there `prosemirror-tables` takes more of them. Across the row the
+ * first press takes the cell the caret is in, as Google Docs does; up or
+ * down, the cell above or below joins it at once. From the first or the
+ * last row, the selection runs on to the line beyond the table, and so takes
+ * the whole table (`tableSelection`).
+ *
+ * @param {'horiz'|'vert'} axis
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const cellShiftArrow = (axis, dir) => (state, dispatch, view) => {
+  if (!view) return false
+  const { selection } = state
+  const $cell =
+    selection instanceof CellSelection ? selection.$headCell : cellAtEdge(view, axis, dir)
+  if (!$cell) return false
+  /** @type {Selection|null} */
+  let target = null
+  if (selection instanceof CellSelection) {
+    // Rows and columns within the table are `prosemirror-tables`'s; past its
+    // last column the selection stays, rather than the browser's own taking
+    // over from cells it doesn't know.
+    if (cellBeside($cell, axis, dir)) return false
+    if (axis === 'horiz') return true
+  } else if (axis === 'horiz') {
+    target = new CellSelection($cell)
+  } else {
+    const $next = cellBeside($cell, axis, dir)
+    if ($next) target = new CellSelection($cell, $next)
+  }
+  if (!target) {
+    const x = view.coordsAtPos(selection.head).left
+    const $edge = state.doc.resolve(dir > 0 ? $cell.after(-1) : $cell.before(-1))
+    const beyond = lineBeyond(view, $edge, x, dir)
+    if (!(beyond instanceof TextSelection)) return false
+    const anchor =
+      selection instanceof CellSelection ? selection.$anchorCell.pos + 1 : selection.anchor
+    target = TextSelection.create(state.doc, outside(state.doc, anchor, beyond.head), beyond.head)
+  }
+  if (dispatch) dispatch(state.tr.setSelection(target).scrollIntoView())
+  return true
+}
+
+/**
+ * Backspace at the start of a line after a table, and Delete at the end of a
+ * line before one: nothing, as Google Docs has it, since the line can't join
+ * a cell. An empty line is left to the base keymap, which takes it away and
+ * puts the caret in the table's nearest cell.
+ *
+ * @param {1|-1} dir
+ * @returns {Command}
+ */
+export const tableEdge = dir => state => {
+  const { selection } = state
+  if (!(selection instanceof TextSelection) || !selection.$cursor) return false
+  const { $cursor } = selection
+  if ($cursor.parent.content.size === 0) return false
+  if ($cursor.parentOffset !== (dir < 0 ? 0 : $cursor.parent.content.size)) return false
+  const $cut = dir < 0 ? cutBefore($cursor) : cutAfter($cursor)
+  return (dir < 0 ? $cut?.nodeBefore : $cut?.nodeAfter)?.type === table
+}
+
+/**
+ * Where an end of a text selection at `pos` goes so that the selection takes
+ * whole tables: out of every table the other end, at `other`, is not in, to
+ * the nearest line beyond it on the side away from `other`. Where there is
+ * no line there, as after a table that ends the document, it stays.
+ *
+ * @param {Node} doc
+ * @param {number} pos
+ * @param {number} other
+ * @returns {number}
+ */
+export function outside(doc, pos, other) {
+  const $pos = doc.resolve(pos)
+  for (let depth = 1; depth <= $pos.depth; depth++) {
+    if ($pos.node(depth).type !== table) continue
+    const start = $pos.before(depth)
+    const end = $pos.after(depth)
+    if (other >= start && other <= end) continue
+    const beyond =
+      other < start
+        ? Selection.findFrom(doc.resolve(end), 1, true)
+        : Selection.findFrom(doc.resolve(start), -1, true)
+    return beyond ? beyond.head : pos
+  }
+  return pos
+}
+
+/**
+ * The tables a text selection takes whole, each marked `selected-table`, so
+ * that their cells are tinted as selected cells are.
+ *
+ * @param {EditorState} state
+ * @returns {DecorationSet|null}
+ */
+function selectedTables(state) {
+  const { selection, doc } = state
+  if (!(selection instanceof TextSelection) || selection.empty) return null
+  const { from, to } = selection
+  /** @type {Decoration[]} */
+  const marks = []
+  doc.nodesBetween(from, to, (node, pos) => {
+    if (node.type === table) {
+      if (pos >= from && pos + node.nodeSize <= to) {
+        marks.push(Decoration.node(pos, pos + node.nodeSize, { class: 'selected-table' }))
+      }
+      return false
+    }
+    return !node.isTextblock
+  })
+  return marks.length ? DecorationSet.create(doc, marks) : null
+}
+
+/**
+ * A text selection that reaches into a table from outside it takes the whole
+ * table, as in Google Docs: the end inside goes out past the table, and the
+ * table's cells are tinted. Deleting it takes the table away and joins the
+ * lines either side; typing replaces it. A selection within one table is
+ * `prosemirror-tables`'s, which makes cells of it.
+ *
+ * @returns {Plugin}
+ */
+export function tableSelection() {
+  return new Plugin({
+    props: { decorations: selectedTables },
+    appendTransaction(transactions, _old, state) {
+      if (!transactions.some(tr => tr.selectionSet)) return null
+      const { selection, doc } = state
+      if (!(selection instanceof TextSelection) || selection.empty) return null
+      const anchor = outside(doc, selection.anchor, selection.head)
+      const head = outside(doc, selection.head, selection.anchor)
+      if (anchor === selection.anchor && head === selection.head) return null
+      return state.tr.setSelection(TextSelection.create(doc, anchor, head))
+    },
+  })
 }
 
 /**
