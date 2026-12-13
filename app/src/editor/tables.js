@@ -510,22 +510,107 @@ export function tableSelection() {
 }
 
 /**
+ * The widths a table's columns are given, from the width each `wants` (its
+ * widest cell with all its words on one line) and the `room` there is. When
+ * every column fits on one line, each takes what it wants or an equal share
+ * of the room, the larger: the shares are equal until a column needs more,
+ * which it takes from the others. When they don't fit, each takes what it
+ * wants or an equal share, the smaller: a column that fits keeps its line,
+ * and the rest share what is left and wrap. Either way the widths fill the
+ * room.
+ *
+ * @param {number[]} wants
+ * @param {number} room
+ * @returns {number[]}
+ */
+export function columnWidths(wants, room) {
+  const fits = wants.reduce((sum, want) => sum + want, 0) <= room
+  // The columns that keep what they want, from the one furthest from a
+  // share: the widest when they fit, the narrowest when they don't.
+  const order = [...wants].sort((a, b) => (fits ? b - a : a - b))
+  let left = room
+  let count = wants.length
+  let share = room / count
+  for (const want of order) {
+    if (count === 1 || (fits ? want <= share : want >= share)) break
+    left -= want
+    count -= 1
+    share = left / count
+  }
+  return wants.map(want => (fits ? Math.max(want, share) : Math.min(want, share)))
+}
+
+/** @type {Set<TableView>} */
+const unfitted = new Set()
+let fitting = 0
+
+/**
+ * A table with more cells than this is fitted once typing in it pauses for
+ * `PAUSE` milliseconds, not at the next frame: laying it out on one line
+ * costs about a millisecond for every six rows of three cells.
+ */
+const MANY_CELLS = 100
+const PAUSE = 400
+
+/**
+ * Lays out the tables waiting in one go, at the next frame: each measured
+ * with every cell on one line (`.measuring`), then its columns set by
+ * `columnWidths`. Every table is measured before any is set, so that the
+ * page is laid out twice however many there are.
+ */
+function fitTables() {
+  fitting = 0
+  const views = [...unfitted].filter(view => view.dom.isConnected)
+  unfitted.clear()
+  for (const view of views) view.grid.classList.add('measuring')
+  const measured = views.map(view => ({
+    room: view.dom.clientWidth,
+    // A pixel over, so that a column set to what it measured holds its words
+    // on one line whatever the browser rounds.
+    wants: [...(view.contentDOM.firstElementChild?.children ?? [])].map(
+      cell => Math.ceil(cell.getBoundingClientRect().width) + 1
+    ),
+  }))
+  views.forEach((view, index) => {
+    view.grid.classList.remove('measuring')
+    const { room, wants } = measured[index]
+    const measurable = room > 0 && wants.length === view.columns.childElementCount
+    view.widths(measurable ? columnWidths(wants, room) : null)
+  })
+}
+
+/**
  * A table in the editor: the box it scrolls in, and its columns, kept as
- * many as its rows have cells as columns come and go, which drawing it once
- * from its schema wouldn't (see `tableColumns`).
+ * many as its rows have cells and as wide as `columnWidths` makes them, each
+ * time the table changes and each time its box is made wider or narrower.
+ * Drawn once from its schema, it would keep the columns it was drawn with,
+ * each an equal share (see `tableColumns`), which they still are until the
+ * table is first measured, and wherever it can't be.
  *
  * @implements {NodeView}
  */
 class TableView {
   /** @param {Node} node */
   constructor(node) {
+    this.node = node
     this.dom = document.createElement('div')
     this.dom.className = 'table-scroll'
-    const grid = this.dom.appendChild(document.createElement('table'))
+    this.grid = this.dom.appendChild(document.createElement('table'))
     /** @type {HTMLElement} */
-    this.columns = grid.appendChild(document.createElement('colgroup'))
-    this.contentDOM = grid.appendChild(document.createElement('tbody'))
+    this.columns = this.grid.appendChild(document.createElement('colgroup'))
+    this.contentDOM = this.grid.appendChild(document.createElement('tbody'))
     this.count(node)
+    /** @type {ReturnType<typeof setTimeout>|undefined} */
+    this.pausing = undefined
+    this.room = 0
+    this.resizing = globalThis.ResizeObserver
+      ? new ResizeObserver(([entry]) => {
+          if (entry.contentRect.width === this.room) return
+          this.room = entry.contentRect.width
+          this.fit()
+        })
+      : null
+    this.resizing?.observe(this.dom)
   }
 
   /**
@@ -534,8 +619,29 @@ class TableView {
    */
   update(node) {
     if (node.type !== table) return false
+    if (node === this.node) return true
+    this.node = node
     this.count(node)
+    this.fit()
     return true
+  }
+
+  /**
+   * Measured again at the next frame, with the rest waiting; a large table
+   * once typing in it pauses.
+   */
+  fit() {
+    if (!globalThis.requestAnimationFrame) return
+    clearTimeout(this.pausing)
+    const cells = this.node.childCount * (this.node.firstChild?.childCount ?? 0)
+    if (cells > MANY_CELLS) this.pausing = setTimeout(() => this.measure(), PAUSE)
+    else this.measure()
+  }
+
+  /** Measured with the rest waiting, at the next frame. */
+  measure() {
+    unfitted.add(this)
+    fitting ||= requestAnimationFrame(fitTables)
   }
 
   /**
@@ -551,13 +657,34 @@ class TableView {
   }
 
   /**
-   * The columns are the view's own; the rows are the editor's.
+   * The columns' widths, in pixels; or, with none, an equal share each.
+   *
+   * @param {number[]|null} widths
+   */
+  widths(widths) {
+    const columns = /** @type {HTMLElement[]} */ ([...this.columns.children])
+    columns.forEach((column, index) => {
+      column.style.width = widths ? `${widths[index]}px` : `${100 / columns.length}%`
+    })
+  }
+
+  /**
+   * The table's own attributes and its columns are the view's; the rows are
+   * the editor's.
    *
    * @param {import('prosemirror-view').ViewMutationRecord} record
    * @returns {boolean}
    */
   ignoreMutation(record) {
-    return record.type !== 'selection' && this.columns.contains(/** @type {any} */ (record.target))
+    if (record.type === 'selection') return false
+    const target = /** @type {globalThis.Node} */ (record.target)
+    return target === this.grid || this.columns.contains(target)
+  }
+
+  destroy() {
+    this.resizing?.disconnect()
+    clearTimeout(this.pausing)
+    unfitted.delete(this)
   }
 }
 

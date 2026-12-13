@@ -246,8 +246,9 @@ const table = {
  * gives the room its words don't need to the columns with the most words,
  * so a column grew as it was typed into whether it needed to or not. A
  * column still takes the width of its longest word, and a table whose
- * columns can't fit scrolls sideways in its box. The editor's table view
- * (`editor/tables`) keeps the count as columns are added and taken away.
+ * columns can't fit scrolls sideways in its box. This is how a table is
+ * printed and copied; the editor's table view (`editor/tables`) lets a
+ * column take more than its share where its words need it.
  *
  * @param {import('prosemirror-model').Node} node - A table
  * @returns {import('prosemirror-model').DOMOutputSpec}

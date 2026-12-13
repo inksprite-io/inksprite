@@ -836,6 +836,21 @@ details.callout:not([open]) .callout-fold {
   pointer-events: none;
 }
 
+/* A table being measured for its columns' widths (editor/tables), for a
+   moment that is never painted: each column as wide as its widest cell with
+   all its words on one line. */
+.ProseMirror table.measuring {
+  width: max-content;
+}
+
+.ProseMirror table.measuring td {
+  white-space: nowrap;
+}
+
+.ProseMirror table.measuring col {
+  width: auto !important;
+}
+
 /* A table a selection takes whole, from the line before it to the line after
    or past them, tinted the same, and its words not highlighted again over
    the tint. Under the words rather than over them, so that no cell is

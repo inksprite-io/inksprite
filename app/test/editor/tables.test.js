@@ -13,6 +13,7 @@ import {
   cellArrow,
   cellShiftArrow,
   cellsOfRow,
+  columnWidths,
   exitTable,
   insertColumn,
   insertRow,
@@ -383,6 +384,30 @@ describe('a selection reaching into a table', () => {
     expect(selected.selection.head).toBe(edgeOf(state, 'After', 'start'))
     const backspace = chainCommands(keys.Backspace, baseKeymap.Backspace)
     expect(serializeMarkdown(run(selected, backspace).doc)).toBe('BeforeAfter')
+  })
+})
+
+describe('columnWidths', () => {
+  it('gives each column an equal share while what each wants fits in it', () => {
+    expect(columnWidths([100, 50], 600)).toEqual([300, 300])
+    expect(columnWidths([199, 169, 27], 600)).toEqual([200, 200, 200])
+  })
+
+  it('lets a column that wants more take it from the others, before it wraps', () => {
+    expect(columnWidths([350, 50], 600)).toEqual([350, 250])
+    expect(columnWidths([250, 240, 20], 600)).toEqual([250, 240, 110])
+  })
+
+  it("keeps the columns that fit on one line when they all can't, and shares the rest", () => {
+    expect(columnWidths([900, 60, 40], 600)).toEqual([500, 60, 40])
+    expect(columnWidths([800, 700, 50], 600)).toEqual([275, 275, 50])
+  })
+
+  it('fills the room either way', () => {
+    for (const wants of [[100, 50], [350, 50], [900, 60, 40], [600], [700]]) {
+      const sum = columnWidths(wants, 600).reduce((a, b) => a + b, 0)
+      expect(sum).toBeCloseTo(600)
+    }
   })
 })
 
