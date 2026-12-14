@@ -11,7 +11,7 @@
  *
  * Where a file's view was left is kept here too, while the app is open: a
  * view is made each time its tab comes forward, and starts where the last
- * one over the file was. A PDF's says, so far.
+ * one over the file was. A PDF's says, so far, and at what size.
  */
 
 import { reactive } from 'vue'
@@ -29,10 +29,12 @@ const keyFor = (/** @type {string} */ documentId) => `file-view:${documentId}:te
  * Where a PDF's view is scrolled to: the page at the top of its panel, and
  * how far down that page the panel's top is, as a part of the page's height.
  * In the space over a page that is under 0, and in the space under it, over 1.
+ * With it, how large the pages were.
  *
  * @typedef {Object} PagePlace
  * @property {number} page - Counted from one
  * @property {number} down
+ * @property {number} [zoom] - A part of the size the file gives its pages
  */
 
 /** Where each file's view was left, by its document. @type {Map<string, PagePlace>} */

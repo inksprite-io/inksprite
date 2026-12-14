@@ -25,36 +25,71 @@
       @previous="step(-1)"
       @close="closeFind"
     />
-    <!-- A stop for the Tab key: the keys scroll the pages from it, and
-         Escape among them is heard. -->
-    <div
-      ref="scroller"
-      class="flex-1 min-h-0 w-full min-w-0 overflow-auto"
-      :class="
-        unrung
-          ? 'outline-none'
-          : 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500'
-      "
-      tabindex="0"
-      data-pdf-view
-      @blur="unrung = false"
-    >
-      <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
-        <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
-      </div>
-      <div v-else ref="stack" class="flex flex-col items-center gap-4 px-4 py-4">
-        <div
-          v-for="page in pages"
-          :key="page.number"
-          :ref="el => sheet(page, el)"
-          class="relative bg-white shadow-md"
-          :style="{ width: `${page.width}px`, height: `${page.height}px` }"
-          :data-pdf-page="page.number"
-          :aria-label="`Page ${page.number}`"
-        >
-          <canvas class="block w-full h-full"></canvas>
-          <div class="textLayer"></div>
+    <div class="relative flex-1 min-h-0 w-full min-w-0">
+      <!-- A stop for the Tab key: the keys scroll the pages from it, and
+           Escape among them is heard. -->
+      <div
+        ref="scroller"
+        class="h-full w-full overflow-auto"
+        :class="
+          unrung
+            ? 'outline-none'
+            : 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500'
+        "
+        tabindex="0"
+        data-pdf-view
+        @blur="unrung = false"
+      >
+        <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
+          <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
         </div>
+        <!-- As wide as the widest page, so a page wider than the panel
+             scrolls across rather than losing its left side. -->
+        <div v-else ref="stack" class="flex flex-col items-center gap-4 p-4 w-max min-w-full">
+          <div
+            v-for="page in pages"
+            :key="page.number"
+            :ref="el => sheet(page, el)"
+            class="relative bg-white shadow-md"
+            :style="{ width: `${page.width}px`, height: `${page.height}px` }"
+            :data-pdf-page="page.number"
+            :aria-label="`Page ${page.number}`"
+          >
+            <canvas class="block w-full h-full"></canvas>
+            <div class="textLayer"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Over the pages, faint until wanted, and leaving the keys with the
+           pages when clicked. -->
+      <div
+        v-if="pages.length > 0"
+        class="absolute top-2 right-5 z-10 flex rounded-full bg-surface-0/70 dark:bg-surface-800/70 shadow-sm opacity-50 hover:opacity-100 focus-within:opacity-100 transition-opacity"
+        data-pdf-zoom
+        @mousedown.prevent
+      >
+        <Button
+          icon="pi pi-minus"
+          severity="secondary"
+          text
+          rounded
+          size="small"
+          aria-label="Zoom out"
+          :disabled="!canZoomOut"
+          data-pdf-zoom-out
+          @click="zoomOut"
+        />
+        <Button
+          icon="pi pi-plus"
+          severity="secondary"
+          text
+          rounded
+          size="small"
+          aria-label="Zoom in"
+          :disabled="!canZoomIn"
+          data-pdf-zoom-in
+          @click="zoomIn"
+        />
       </div>
     </div>
   </div>
@@ -62,7 +97,8 @@
 
 <script setup>
 /* global AbortController, Blob, CSS, Highlight, IntersectionObserver, performance */
-import { markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import Button from 'primevue/button'
 import FindBar from '@/components/common/FindBar.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'
@@ -72,11 +108,16 @@ import { isTextField } from '@/utils/focus.js'
 
 /**
  * A PDF as its pages and nothing else: no toolbar, no side pane, no print
- * button. The pages are stacked and fit to the panel's width, drawn with
- * pdf.js as they scroll into view and let go again as they scroll out, so an
- * eight-hundred-page dissertation costs what the pages on screen cost. Over
- * each drawn page sits pdf.js's text layer, so a passage can be selected and
- * copied into the chat.
+ * button, only a minus and a plus over the pages' corner for their size. The
+ * pages are stacked, drawn with pdf.js as they scroll into view and let go
+ * again as they scroll out, so an eight-hundred-page dissertation costs what
+ * the pages on screen cost. Over each drawn page sits pdf.js's text layer, so
+ * a passage can be selected and copied into the chat.
+ *
+ * Their size is the zoom, a part of the size the file gives its pages, which
+ * is the size they print at: 1 shows a page as large as the paper. A file
+ * opens at its panel's width, or at that size where the panel is wider, and
+ * stays at whatever size it is given while the panel is resized around it.
  *
  * The file's bookmarks are read once it is open and handed up (`outline`),
  * for the contents under the outline to list; `showBookmark` goes to one,
@@ -93,8 +134,8 @@ import { isTextField } from '@/utils/focus.js'
  * outside Chrome. WebKitGTK, on the desktop later, has no viewer at all.
  *
  * A view is made each time its tab comes forward, so it starts where the
- * last one over the file was left (`startAt`), and says where it is as it
- * goes (`scroll`).
+ * last one over the file was left (`startAt`), at the size it was left at,
+ * and says where it is as it goes (`scroll`).
  *
  * @typedef {import('@/composables/useFileView.js').PagePlace} PagePlace
  *
@@ -116,12 +157,12 @@ const props = defineProps({
 const emit = defineEmits(['outline', 'place'])
 
 /**
- * One page's place on the stack: its size at the current width, and what is
+ * One page's place on the stack: its size at the current zoom, and what is
  * drawn on it.
  *
  * @typedef {Object} Sheet
  * @property {number} number - Counted from one
- * @property {number} width - CSS pixels, at the current fit
+ * @property {number} width - CSS pixels, at the current zoom
  * @property {number} height
  * @property {number} ratio - height / width, from the page itself
  * @property {HTMLElement|null} el
@@ -134,6 +175,21 @@ const emit = defineEmits(['outline', 'place'])
 
 /** How far off screen a page is drawn ahead of time: one screen either way. */
 const AHEAD = '100% 0px'
+
+/** CSS pixels to a point, the file's unit: a point is 1/72 inch, a CSS pixel 1/96. */
+const PIXELS_PER_POINT = 96 / 72
+
+/** The zooms the minus and the plus step through, as a browser's do. */
+const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]
+const LEAST = ZOOMS[0]
+const MOST = ZOOMS[ZOOMS.length - 1]
+
+/**
+ * The most pixels a page's canvas is given, past which it is drawn coarser
+ * and stretched to its size: a browser refuses a canvas much larger, and a
+ * page zoomed in on a sharp screen would ask for several times this.
+ */
+const MOST_PIXELS = 2 ** 24
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const root = ref(null)
@@ -150,8 +206,15 @@ const opened = shallowRef(null)
 let watcher = null
 /** @type {ResizeObserver|null} */
 let sizer = null
-/** The width pages are fit to now, so a resize to the same width draws nothing again. */
-let fitWidth = 0
+/** The first page's width in points, which every page is laid out at. */
+let pointsWide = 0
+/**
+ * How large the pages are: a part of the size the file gives them, which is
+ * the size they print at.
+ */
+const zoom = ref(1)
+/** The zoom is the file's or the writer's, not a stand-in until the panel has a width. */
+let zoomChosen = false
 let gone = false
 /** Aborted as the view goes, for what is read apart from it to stop. */
 const leaving = new AbortController()
@@ -164,16 +227,28 @@ const sheet = (page, el) => {
   if (el && watcher) watcher.observe(el)
 }
 
-/** The width a page is drawn at: the panel's, less the gutters. */
+/** The width the panel has for a page: its own, less the gutters. */
 const widthNow = () => {
   const panel = scroller.value
   if (!panel) return 0
   return Math.max(0, Math.floor(panel.clientWidth - 32))
 }
 
-/** Lay the pages out at this width, without drawing any. */
-const layout = width => {
-  fitWidth = width
+/**
+ * The zoom a file opens at: the panel's width, and no more than the page's
+ * own size. Null while the panel has no width to fit.
+ *
+ * @returns {number|null}
+ */
+const fitting = () => {
+  const room = widthNow()
+  if (!room || !pointsWide) return null
+  return Math.min(1, Math.max(LEAST, room / (pointsWide * PIXELS_PER_POINT)))
+}
+
+/** Lay the pages out at the zoom, without drawing any. */
+const layout = () => {
+  const width = Math.round(pointsWide * zoom.value * PIXELS_PER_POINT)
   for (const page of pages.value) {
     page.width = width
     page.height = Math.round(width * page.ratio)
@@ -188,6 +263,7 @@ const open = async () => {
   const first = await pdf.document.getPage(1)
   const { width, height } = first.getViewport({ scale: 1 })
   const ratio = height / width
+  pointsWide = width
   const [, bottom, , top] = first.view
   // A page turned on its side measures its heights across, and a bookmark
   // on one goes to the top of its page.
@@ -211,7 +287,11 @@ const open = async () => {
   pages.value = sheets
   texts = sheets.map(() => null)
   found = sheets.map(() => [])
-  layout(widthNow())
+  const kept = props.startAt?.zoom
+  const chosen = Number.isFinite(kept) && kept > 0 ? kept : fitting()
+  zoomChosen = chosen !== null
+  zoom.value = Math.min(MOST, Math.max(LEAST, chosen ?? 1))
+  layout()
 }
 
 /** Draw a page at the current fit, and its text over it. */
@@ -237,13 +317,14 @@ const draw = async page => {
   const context = canvas.getContext('2d')
   if (!context) return
   const dpr = window.devicePixelRatio || 1
-  canvas.width = Math.floor(viewport.width * dpr)
-  canvas.height = Math.floor(viewport.height * dpr)
+  const sharp = Math.min(dpr, Math.sqrt(MOST_PIXELS / (viewport.width * viewport.height)))
+  canvas.width = Math.floor(viewport.width * sharp)
+  canvas.height = Math.floor(viewport.height * sharp)
 
   const task = source.render({
     canvasContext: context,
     viewport,
-    transform: dpr === 1 ? undefined : [dpr, 0, 0, dpr, 0, 0],
+    transform: sharp === 1 ? undefined : [sharp, 0, 0, sharp, 0, 0],
   })
   // Kept raw: pdf.js's classes have private fields, which a reactive proxy cannot reach.
   page.drawing = markRaw(task)
@@ -307,26 +388,65 @@ const watchPages = () => {
   for (const page of pages.value) if (page.el) watcher.observe(page.el)
 }
 
-/** Fit the pages to the panel again when its width changes. */
-const watchWidth = () => {
-  if (typeof ResizeObserver === 'undefined' || !scroller.value) return
-  sizer = new ResizeObserver(async () => {
-    const panel = scroller.value
-    const width = widthNow()
-    if (!panel || !width || width === fitWidth) return
-    // Every sheet scales alike, so the place kept is a fraction of the whole.
-    const place = panel.scrollHeight > 0 ? panel.scrollTop / panel.scrollHeight : 0
-    for (const page of pages.value) clear(page)
-    layout(width)
-    await nextTick()
-    if (gone) return
-    panel.scrollTop = place * panel.scrollHeight
-    // Watched afresh, so the pages on screen are drawn at the new fit.
-    for (const page of pages.value) {
-      if (!page.el || !watcher) continue
-      watcher.unobserve(page.el)
-      watcher.observe(page.el)
-    }
+/**
+ * Draw the pages at another size, keeping what is in the middle of the panel
+ * where it is.
+ *
+ * @param {number} next - The zoom
+ */
+const zoomTo = async next => {
+  const panel = scroller.value
+  zoomChosen = true
+  sizer?.disconnect()
+  sizer = null
+  if (!panel || !opened.value || next === zoom.value) return
+  const box = panel.getBoundingClientRect()
+  const middle = placeAt(box.top + panel.clientHeight / 2)
+  const across =
+    panel.scrollWidth > 0 ? (panel.scrollLeft + panel.clientWidth / 2) / panel.scrollWidth : 0.5
+  for (const page of pages.value) clear(page)
+  zoom.value = next
+  layout()
+  await nextTick()
+  if (gone) return
+  panel.scrollLeft = across * panel.scrollWidth - panel.clientWidth / 2
+  if (middle) {
+    wanted = { number: middle.page, down: middle.down, rest: panel.clientHeight / 2, mark: -1 }
+    showWanted()
+  }
+  // Watched afresh, so the pages on screen are drawn at the new size.
+  for (const page of pages.value) {
+    if (!page.el || !watcher) continue
+    watcher.unobserve(page.el)
+    watcher.observe(page.el)
+  }
+}
+
+const canZoomIn = computed(() => zoom.value < MOST)
+const canZoomOut = computed(() => zoom.value > LEAST)
+
+/** Step to the next zoom up, from wherever the zoom is between them. */
+const zoomIn = () => {
+  const next = ZOOMS.find(step => step > zoom.value + 0.001)
+  if (next) zoomTo(next)
+}
+
+/** Step to the next zoom down. */
+const zoomOut = () => {
+  const next = ZOOMS.filter(step => step < zoom.value - 0.001).at(-1)
+  if (next) zoomTo(next)
+}
+
+/**
+ * Fit the panel's width once it has one, for a view that opened with no
+ * zoom of its own in a panel that wasn't showing. From then on the pages keep
+ * their size however the panel is resized.
+ */
+const waitForWidth = () => {
+  if (zoomChosen || typeof ResizeObserver === 'undefined' || !scroller.value) return
+  sizer = new ResizeObserver(() => {
+    const fit = fitting()
+    if (fit !== null) zoomTo(fit)
   })
   sizer.observe(scroller.value)
 }
@@ -453,9 +573,22 @@ const startWhereLeft = () => {
 }
 
 /**
+ * The page at a line across the window, and how far down it the line is.
+ *
+ * @param {number} line
+ * @returns {{ page: number, down: number }|null}
+ */
+const placeAt = line => {
+  const at = Math.max(0, placeAmong(pages.value.length, topOf, line))
+  const sheet = pages.value[at]
+  if (!sheet?.el || sheet.height <= 0) return null
+  return { page: sheet.number, down: (line - topOf(at)) / sheet.height }
+}
+
+/**
  * Where the view is scrolled to, for the next view over the file to start
- * at: the page at the panel's top and how far down it, not an offset, since
- * the next view may be another width.
+ * at: the page at the panel's top and how far down it, not an offset, and
+ * the zoom.
  *
  * @returns {PagePlace|null} Null where there is no saying: before the view
  *   has gone to where it starts, or while it is hidden
@@ -463,11 +596,8 @@ const startWhereLeft = () => {
 const scroll = () => {
   const panel = scroller.value
   if (!started || !panel || panel.clientHeight === 0) return null
-  const top = panel.getBoundingClientRect().top
-  const at = Math.max(0, placeAmong(pages.value.length, topOf, top))
-  const sheet = pages.value[at]
-  if (!sheet?.el || sheet.height <= 0) return null
-  return { page: sheet.number, down: (top - topOf(at)) / sheet.height }
+  const place = placeAt(panel.getBoundingClientRect().top)
+  return place && { ...place, zoom: zoom.value }
 }
 
 /**
@@ -928,7 +1058,7 @@ onMounted(async () => {
   if (gone) return
   readOutline().catch(failure => console.error(failure))
   scroller.value?.addEventListener('scroll', following.moved, { passive: true })
-  watchWidth()
+  waitForWidth()
   // The sheets are in the DOM once Vue has drawn the list.
   await new Promise(resolve => requestAnimationFrame(resolve))
   if (gone) return
