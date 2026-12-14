@@ -55,7 +55,8 @@ describe('insertTable', () => {
 
   it('goes after the table it is asked for in, not into a cell', () => {
     const state = run(at('| a | b |\n| --- | --- |\n| 1 | 2 |', '1'), insertTable)
-    expect(blocks(state)).toEqual(['table', 'table'])
+    // With a line after it, as a code block gets, where there was none.
+    expect(blocks(state)).toEqual(['table', 'table', 'paragraph'])
   })
 
   it('goes after the line in a list item, inside the item', () => {

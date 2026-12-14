@@ -14,7 +14,7 @@
 
 import { Fragment } from 'prosemirror-model'
 import { TextSelection } from 'prosemirror-state'
-import { withLinesBeside } from './codeBlocks.js'
+import { withLinesBeside } from './edges.js'
 import { schema } from './schema.js'
 
 /**
@@ -81,13 +81,17 @@ const emptyRow = (/** @type {number} */ columns) =>
 
 /**
  * A table of two columns, a header row and one empty row under it, with the
- * caret in its first cell.
+ * caret in its first cell, and a line to leave it by where there is none.
  *
  * @type {Command}
  */
 export const insertTable = (state, dispatch) =>
   // Into the table, its first row, its first cell.
-  insertBlocks(Fragment.from(table.create(null, [emptyRow(2), emptyRow(2)])), 3)(state, dispatch)
+  insertBlocks(
+    Fragment.from(table.create(null, [emptyRow(2), emptyRow(2)])),
+    3,
+    withLinesBeside
+  )(state, dispatch)
 
 /**
  * A horizontal rule, and a paragraph after it to go on writing in.

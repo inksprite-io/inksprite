@@ -20,10 +20,12 @@
 import { ref, shallowRef } from 'vue'
 import ContextMenu from 'primevue/contextmenu'
 import { NodeSelection, TextSelection } from 'prosemirror-state'
-import { cellAround, deleteColumn, deleteRow, deleteTable } from 'prosemirror-tables'
+import { cellAround, deleteTable } from 'prosemirror-tables'
 import {
   alignColumn,
   alignmentAt,
+  deleteColumns,
+  deleteRows,
   duplicateColumn,
   duplicateRow,
   insertColumn,
@@ -109,9 +111,14 @@ const emit = defineEmits([
 /** How many spelling suggestions are offered. */
 const SUGGESTIONS = 5
 
-/** @type {readonly {label: string, align: 'left'|'center'|'right'}[]} */
+/**
+ * A column's alignments. No alignment is left, as it shows, so Align left
+ * takes any away.
+ *
+ * @type {readonly {label: string, align: 'center'|'right'|null}[]}
+ */
 const ALIGNMENTS = [
-  { label: 'Align left', align: 'left' },
+  { label: 'Align left', align: null },
   { label: 'Align center', align: 'center' },
   { label: 'Align right', align: 'right' },
 ]
@@ -393,16 +400,17 @@ const commandItem = (view, label, command) => ({
 
 /**
  * In a table, its row and its column, each a submenu: rows and columns added,
- * moved, copied and deleted, and a column aligned, its alignment tinted and
- * taken off when it is chosen again; and the table deleted. The keys add a
- * row from the last cell; this is where the rest is done.
+ * moved, copied and deleted, and a column aligned, its alignment tinted as a
+ * select's choice is; and the table deleted. The keys add a row from the
+ * last cell; this is where the rest is done.
  *
  * @param {EditorView} view
  * @returns {MenuItem[]}
  */
 function tableItems(view) {
   if (!cellAround(view.state.selection.$from)) return []
-  const current = alignmentAt(view.state)
+  const aligned = alignmentAt(view.state)
+  const current = aligned === 'left' ? null : aligned
   return [
     {
       label: 'Row',
@@ -412,7 +420,7 @@ function tableItems(view) {
         commandItem(view, 'Move up', moveRow(-1)),
         commandItem(view, 'Move down', moveRow(1)),
         commandItem(view, 'Duplicate', duplicateRow),
-        commandItem(view, 'Delete', deleteRow),
+        commandItem(view, 'Delete', deleteRows),
       ],
     },
     {
@@ -423,10 +431,10 @@ function tableItems(view) {
         commandItem(view, 'Move left', moveColumn(-1)),
         commandItem(view, 'Move right', moveColumn(1)),
         commandItem(view, 'Duplicate', duplicateColumn),
-        commandItem(view, 'Delete', deleteColumn),
+        commandItem(view, 'Delete', deleteColumns),
         { separator: true },
         ...ALIGNMENTS.map(({ label, align }) => ({
-          ...commandItem(view, label, alignColumn(align === current ? null : align)),
+          ...commandItem(view, label, alignColumn(align)),
           current: align === current,
         })),
       ],

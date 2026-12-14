@@ -48,12 +48,14 @@ import { commentDraftPlugin } from './commentDraft.js'
 import { figuresPlugin } from './pictures.js'
 import { streamingPlugin } from './streaming.js'
 import { diagramsPlugin, isDiagramNode } from './diagrams.js'
-import { clearEmptyCode, codeBlockRule, codeBlocksPlugin, leaveCode } from './codeBlocks.js'
+import { clearEmptyCode, codeBlockRule, leaveCode } from './codeBlocks.js'
+import { edgeLines } from './edges.js'
 import { formulaRules, formulasPlugin, insertFormula } from './formulas.js'
 import { toggleList, toggleQuote } from './format.js'
 import { joinListBackward, joinListForward, leaveList } from './lists.js'
 import { diffSequences } from '@/utils/diff.js'
 import {
+  acrossTable,
   cellArrow,
   cellPaste,
   cellShiftArrow,
@@ -127,10 +129,10 @@ export const keys = {
   ArrowDown: chainCommands(leaveCode('down'), cellArrow(1), intoTable(1)),
   ArrowLeft: leaveCode('left'),
   ArrowRight: leaveCode('right'),
-  'Shift-ArrowUp': cellShiftArrow('vert', -1),
-  'Shift-ArrowDown': cellShiftArrow('vert', 1),
-  'Shift-ArrowLeft': cellShiftArrow('horiz', -1),
-  'Shift-ArrowRight': cellShiftArrow('horiz', 1),
+  'Shift-ArrowUp': chainCommands(cellShiftArrow('vert', -1), acrossTable('vert', -1)),
+  'Shift-ArrowDown': chainCommands(cellShiftArrow('vert', 1), acrossTable('vert', 1)),
+  'Shift-ArrowLeft': chainCommands(cellShiftArrow('horiz', -1), acrossTable('horiz', -1)),
+  'Shift-ArrowRight': chainCommands(cellShiftArrow('horiz', 1), acrossTable('horiz', 1)),
 
   'Mod-b': toggleMark(strong),
   'Mod-i': toggleMark(em),
@@ -247,11 +249,13 @@ export function plugins() {
   return [
     formulasPlugin(),
     diagramsPlugin(),
-    codeBlocksPlugin(),
+    edgeLines(),
     inputRules({ rules }),
     cellPaste(),
-    tableEditing(),
+    // Ahead of tableEditing, whose own rule would make a selection from a
+    // cell to the start of a line the cell's text alone.
     tableSelection(),
+    tableEditing(),
     tableViews(),
     keymap(keys),
     keymap(baseKeymap),

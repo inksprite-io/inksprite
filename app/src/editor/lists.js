@@ -15,7 +15,7 @@ import { TextSelection } from 'prosemirror-state'
 import { joinTextblockBackward, joinTextblockForward } from 'prosemirror-commands'
 import { liftListItem } from 'prosemirror-schema-list'
 import { schema } from './schema.js'
-import { cutAfter, cutBefore } from './cuts.js'
+import { cutAfter, cutBefore } from './edges.js'
 
 /**
  * @typedef {import('prosemirror-state').Command} Command

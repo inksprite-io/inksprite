@@ -444,6 +444,147 @@ describe('EditorMenu', () => {
     )
   })
 
+  describe('in a table', () => {
+    const TABLE = '| Name | Role |\n| --- | --- |\n| Tavrek | Pilot |'
+    /** Where a cell's words start, by what they are. */
+    const cellAt = (/** @type {EditorView} */ view, /** @type {string} */ text) => {
+      let found = -1
+      view.state.doc.descendants((node, pos) => {
+        if (node.type.name === 'table_cell' && node.textContent === text) found = pos + 1
+        return found < 0
+      })
+      return found
+    }
+    /** The submenu of a table's item. */
+    const submenu = (wrapper, /** @type {string} */ label) =>
+      /** @type {any[]} */ (item(wrapper, label).items)
+    const greyed = (/** @type {any[]} */ items) =>
+      items.filter(one => one.disabled).map(one => one.label)
+
+    it('puts its row, its column and Delete table first, above the clipboard', async () => {
+      const view = viewOf(TABLE, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'Pilot') + 1)
+      expect(labels(model(wrapper)).slice(0, 5)).toEqual([
+        'Row',
+        'Column',
+        'Delete table',
+        '—',
+        'Cut',
+      ])
+      expect(labels(submenu(wrapper, 'Row'))).toEqual([
+        'Insert above',
+        'Insert below',
+        'Move up',
+        'Move down',
+        'Duplicate',
+        'Delete',
+      ])
+      expect(labels(submenu(wrapper, 'Column'))).toEqual([
+        'Insert left',
+        'Insert right',
+        'Move left',
+        'Move right',
+        'Duplicate',
+        'Delete',
+        '—',
+        'Align left',
+        'Align center',
+        'Align right',
+      ])
+    })
+
+    it("comes after the spelling checker's suggestions on a word in a cell", async () => {
+      const view = await draw(viewOf('| She walkd. He go home. |\n| --- |\n| x |'))
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'She walkd. He go home.') + 6)
+      const shown = labels(model(wrapper))
+      expect(shown.slice(0, 5)).toEqual([
+        'walk',
+        'walked',
+        'Add to dictionary',
+        'Add to project',
+        '—',
+      ])
+      expect(shown.slice(5, 8)).toEqual(['Row', 'Column', 'Delete table'])
+    })
+
+    it('is not offered outside a table', async () => {
+      const view = viewOf(`Before.\n\n${TABLE}`, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, 3)
+      expect(labels(model(wrapper))).not.toContain('Row')
+    })
+
+    it("greys a move past the table's edge, and a delete that would take its every row", async () => {
+      const view = viewOf(TABLE, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'Pilot') + 1)
+      expect(greyed(submenu(wrapper, 'Row'))).toEqual(['Move down'])
+      expect(greyed(submenu(wrapper, 'Column'))).toEqual(['Move right'])
+
+      const header = viewOf('| Name | Role |\n| --- | --- |', [])
+      await openAt(wrapper, header, cellAt(header, 'Name') + 1)
+      expect(greyed(submenu(wrapper, 'Row'))).toEqual(['Move up', 'Move down', 'Delete'])
+      expect(greyed(submenu(wrapper, 'Column'))).toEqual(['Move left'])
+    })
+
+    it('moves, copies and deletes the row and the column it was opened on', async () => {
+      const view = viewOf(TABLE, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'Pilot') + 1)
+      const run = async (/** @type {string} */ menu, /** @type {string} */ label) => {
+        await openAt(wrapper, view, view.state.selection.head)
+        await submenu(wrapper, menu)
+          .find(one => one.label === label)
+          .command()
+      }
+      await run('Row', 'Move up')
+      expect(serializeMarkdown(view.state.doc)).toBe(
+        '| Tavrek | Pilot |\n| --- | --- |\n| Name | Role |'
+      )
+      await run('Column', 'Duplicate')
+      expect(serializeMarkdown(view.state.doc)).toBe(
+        '| Tavrek | Pilot | Pilot |\n| --- | --- | --- |\n| Name | Role | Role |'
+      )
+      await run('Column', 'Delete')
+      expect(serializeMarkdown(view.state.doc)).toBe(
+        '| Tavrek | Pilot |\n| --- | --- |\n| Name | Role |'
+      )
+    })
+
+    it("tints the column's alignment, an unaligned one as left, and aligns it", async () => {
+      const view = viewOf(TABLE, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'Role') + 1)
+      const current = () =>
+        submenu(wrapper, 'Column')
+          .filter(one => one.current)
+          .map(one => one.label)
+      expect(current()).toEqual(['Align left'])
+      await submenu(wrapper, 'Column')
+        .find(one => one.label === 'Align center')
+        .command()
+      expect(serializeMarkdown(view.state.doc)).toBe(
+        '| Name | Role |\n| --- | :---: |\n| Tavrek | Pilot |'
+      )
+      await openAt(wrapper, view, cellAt(view, 'Role') + 1)
+      expect(current()).toEqual(['Align center'])
+      await submenu(wrapper, 'Column')
+        .find(one => one.label === 'Align left')
+        .command()
+      expect(serializeMarkdown(view.state.doc)).toBe(TABLE)
+    })
+
+    it('deletes the table', async () => {
+      const view = viewOf(`Before.\n\n${TABLE}\n\nAfter.`, [])
+      const { wrapper } = mountMenu()
+      await openAt(wrapper, view, cellAt(view, 'Name') + 1)
+      await item(wrapper, 'Delete table').command()
+      expect(serializeMarkdown(view.state.doc)).toBe('Before.\n\nAfter.')
+    })
+  })
+
   describe('spelling', () => {
     it('puts a misspelling first: its suggestions and the dictionaries', async () => {
       const view = await draw(viewOf())

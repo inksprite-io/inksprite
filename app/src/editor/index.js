@@ -44,9 +44,13 @@
  *   in that view; loaded with it too
  * - **size** - `laysOut`, whether a document is short enough for the editor
  *   to lay out, which decides how a long import comes in
- * - **tables** - A table made by typing its header row, the keys that move
- *   through one, rows and columns inserted from the menu, column alignment,
+ * - **tables** - A table made by typing its header row, the keys in and
+ *   around one as Google Docs has them, a selection that takes a table whole,
+ *   rows and columns added, moved, copied, deleted and aligned from the menu,
+ *   columns as wide as their words need (a node view that measures them),
  *   and pasting into a cell
+ * - **edges** - Where blocks meet, for the keys at the edges of lists and
+ *   tables, and the line put beside a code block or a table that has none
  * - **links** - Making, changing, removing and opening links: the commands,
  *   and a view plugin for Mod-K, Mod-click and a pasted link
  * - **pictures** - Pictures in the text: a node view that draws one from

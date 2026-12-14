@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
-import { TextSelection } from 'prosemirror-state'
+import { AllSelection, TextSelection } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 import { GapCursor } from 'prosemirror-gapcursor'
 import { baseKeymap, chainCommands } from 'prosemirror-commands'
@@ -8,12 +8,15 @@ import { createEditorState, keys } from '../../src/editor/state.js'
 import { CellSelection, deleteColumn } from 'prosemirror-tables'
 import { DOMSerializer } from 'prosemirror-model'
 import {
+  acrossTable,
   alignColumn,
   alignmentAt,
   cellArrow,
   cellShiftArrow,
   cellsOfRow,
   columnWidths,
+  deleteColumns,
+  deleteRows,
   duplicateColumn,
   duplicateRow,
   exitTable,
@@ -81,14 +84,31 @@ describe('a typed header row', () => {
 
   it('becomes a table on Enter, with an empty row to type into', () => {
     const state = run(typed('| Name | Age |'), tableFromRow)
-    expect(serializeMarkdown(state.doc)).toBe('| Name | Age |\n| --- | --- |\n|  |  |')
+    expect(serializeMarkdown(state.doc).trim()).toBe('| Name | Age |\n| --- | --- |\n|  |  |')
     expect(state.selection.$head.parent.type.name).toBe('table_cell')
-    expect(state.selection.$head.node(-1)).toBe(state.doc.firstChild.child(1))
+    expect(state.selection.$head.node(-1)).toBe(state.doc.child(1).child(1))
+  })
+
+  it('gets a line on each side that has none, as a code block does', () => {
+    const alone = run(typed('| a |'), tableFromRow)
+    expect(alone.doc.content.content.map(node => node.type.name)).toEqual([
+      'paragraph',
+      'table',
+      'paragraph',
+    ])
+    const between = run(at(createEditorState('Before\n\n| a |\n\nAfter'), '| a |'), tableFromRow)
+    expect(between.doc.content.content.map(node => node.type.name)).toEqual([
+      'paragraph',
+      'table',
+      'paragraph',
+    ])
   })
 
   it('keeps its marks', () => {
     const state = createEditorState('| **Name** |')
-    expect(serializeMarkdown(run(state, tableFromRow).doc)).toBe('| **Name** |\n| --- |\n|  |')
+    expect(serializeMarkdown(run(state, tableFromRow).doc).trim()).toBe(
+      '| **Name** |\n| --- |\n|  |'
+    )
   })
 
   it('stays a line when the caret is not at its end', () => {
@@ -102,7 +122,9 @@ describe('a typed header row', () => {
   })
 
   it('is what Enter does first', () => {
-    expect(serializeMarkdown(run(typed('| a |'), keys.Enter).doc)).toBe('| a |\n| --- |\n|  |')
+    expect(serializeMarkdown(run(typed('| a |'), keys.Enter).doc).trim()).toBe(
+      '| a |\n| --- |\n|  |'
+    )
   })
 })
 
@@ -132,6 +154,13 @@ describe('Enter in a table', () => {
 })
 
 describe('leaving a table', () => {
+  it('goes to the empty line after it, rather than making another', () => {
+    const left = run(at(createEditorState(TABLE), '2'), exitTable)
+    const back = run(at(left, '2'), exitTable)
+    expect(back.doc.content.content.map(n => n.type.name)).toEqual(['table', 'paragraph'])
+    expect(back.selection.$head.parent).toBe(back.doc.lastChild)
+  })
+
   it('puts a paragraph after it, from any cell', () => {
     const state = run(at(createEditorState(`${TABLE}\n\nAfter`), 'a'), exitTable)
     expect(state.doc.content.content.map(n => n.type.name)).toEqual([
@@ -169,6 +198,40 @@ describe('Tab in a table', () => {
   it('stays in the table from the first cell with Shift', () => {
     const state = at(createEditorState(TABLE), 'a')
     expect(previousCell(state)).toBe(true)
+  })
+})
+
+describe('a row added', () => {
+  const ALIGNED = '| a | b |\n| :---: | ---: |\n| 1 | 2 |'
+
+  it("takes its columns' alignment, by Tab or from the menu", () => {
+    const tabbed = run(at(createEditorState(ALIGNED), '2'), nextCell)
+    const aligns = tabbed.doc.firstChild.lastChild.content.content.map(cell => cell.attrs.align)
+    expect(aligns).toEqual(['center', 'right'])
+  })
+
+  it('keeps the alignment when it is added above the header', () => {
+    const above = run(at(createEditorState(ALIGNED), 'a'), insertRow('above'))
+    expect(serializeMarkdown(above.doc)).toBe('|  |  |\n| :---: | ---: |\n| a | b |\n| 1 | 2 |')
+  })
+})
+
+describe('deleting rows and columns', () => {
+  const GRID = '| a | b | c |\n| --- | --- | --- |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |'
+
+  it("puts the caret in the row or column that takes the deleted one's place", () => {
+    const middle = run(at(createEditorState(GRID), '2'), deleteRows)
+    expect(caretIn(middle)).toBe('5')
+    const last = run(at(createEditorState(GRID), '5'), deleteRows)
+    expect(caretIn(last)).toBe('2')
+    const column = run(at(createEditorState(GRID), 'c'), deleteColumns)
+    expect(caretIn(column)).toBe('b')
+    expect(serializeMarkdown(column.doc)).toBe('| a | b |\n| --- | --- |\n| 1 | 2 |\n| 4 | 5 |')
+  })
+
+  it("deletes no table's every row or every column, which Delete table is for", () => {
+    expect(deleteRows(at(createEditorState('| a | b |\n| --- | --- |'), 'a'))).toBe(false)
+    expect(deleteColumns(at(createEditorState('| a |\n| --- |\n| 1 |'), '1'))).toBe(false)
   })
 })
 
@@ -308,6 +371,7 @@ const unmeasured = state => ({
   endOfTextblock: () => true,
   coordsAtPos: () => ({ left: 0, right: 0, top: 0, bottom: 0 }),
   posAtCoords: () => null,
+  domAtPos: () => ({ node: document.createElement('p'), offset: 0 }),
   nodeDOM: () => null,
 })
 
@@ -347,10 +411,13 @@ describe('the arrow keys in a table', () => {
     expect(below.selection.$head.parentOffset).toBe(0)
   })
 
-  it('stop at the gap before a table that begins the document', () => {
-    const state = runWithView(at(createEditorState(TABLE), 'a'), cellArrow(-1))
-    expect(state.selection).toBeInstanceOf(GapCursor)
-    expect(state.selection.head).toBe(0)
+  it('make a line beyond a table that begins or ends the document, and go to it', () => {
+    const above = runWithView(at(createEditorState(TABLE), 'a'), cellArrow(-1))
+    expect(above.doc.firstChild.type.name).toBe('paragraph')
+    expect(above.selection.head).toBe(1)
+    const below = runWithView(at(createEditorState(TABLE), '2'), cellArrow(1))
+    expect(below.doc.lastChild.type.name).toBe('paragraph')
+    expect(below.selection.$head.parent).toBe(below.doc.lastChild)
   })
 
   it('go into a table from the line before and after it', () => {
@@ -384,18 +451,38 @@ describe('Shift and an arrow in a table', () => {
     expect(next.selection.to).toBe(edgeOf(state, 'After', 'start'))
   })
 
-  it('leaves a whole row of cells to prosemirror-tables', () => {
+  it('takes the next row with selected cells, from where they started', () => {
     const state = createEditorState(TABLE)
+    const before = text => at(state, text).selection.$head.before()
     const cells = state.apply(
-      state.tr.setSelection(
-        CellSelection.create(
-          state.doc,
-          at(state, 'a').selection.$head.before(),
-          at(state, 'b').selection.$head.before()
-        )
-      )
+      state.tr.setSelection(CellSelection.create(state.doc, before('a'), before('b')))
     )
-    expect(runWithView(cells, cellShiftArrow('vert', 1))).toBeNull()
+    const next = runWithView(cells, cellShiftArrow('vert', 1))
+    expect(next.selection.ranges.map(r => r.$from.parent.textContent).sort()).toEqual([
+      '1',
+      '2',
+      'a',
+      'b',
+    ])
+  })
+
+  it('takes a whole table from the line beside it, to the edge of the line beyond', () => {
+    const state = createEditorState(SANDWICH)
+    const before = edgeOf(state, 'Before', 'end')
+    const after = edgeOf(state, 'After', 'start')
+    const right = runWithView(select(state, before), acrossTable('horiz', 1))
+    expect([right.selection.anchor, right.selection.head]).toEqual([before, after])
+    const up = runWithView(select(state, after), acrossTable('vert', -1))
+    expect([up.selection.anchor, up.selection.head]).toEqual([after, before])
+    expect(runWithView(select(state, before - 1), acrossTable('horiz', 1))).toBeNull()
+  })
+
+  it('runs out of a table that ends the document to a line it makes', () => {
+    const state = createEditorState(`Before\n\n${TABLE}`)
+    const next = runWithView(at(state, '2'), cellShiftArrow('vert', 1))
+    expect(next.doc.lastChild.type.name).toBe('paragraph')
+    expect(next.selection.from).toBe(edgeOf(state, 'Before', 'end'))
+    expect(next.selection.$to.parent).toBe(next.doc.lastChild)
   })
 })
 
@@ -415,6 +502,12 @@ describe('the edge of a table', () => {
     expect(caretIn(next)).toBe('2')
   })
 
+  it('stops them at a table that ends a quote, as at one on its own', () => {
+    const state = createEditorState(`> ${TABLE.replaceAll('\n', '\n> ')}\n\nAfter`)
+    expect(state.doc.firstChild.type.name).toBe('blockquote')
+    expect(tableEdge(-1)(select(state, edgeOf(state, 'After', 'start')))).toBe(true)
+  })
+
   it('leaves the keys alone away from a table', () => {
     const state = createEditorState('Before\n\nAfter')
     expect(tableEdge(-1)(select(state, edgeOf(state, 'After', 'start')))).toBe(false)
@@ -427,20 +520,39 @@ describe('a selection reaching into a table', () => {
     const state = createEditorState(SANDWICH)
     const before = edgeOf(state, 'Before', 'end')
     const after = edgeOf(state, 'After', 'start')
-    expect(outside(state.doc, edgeOf(state, 'a', 'end'), before)).toBe(after)
-    expect(outside(state.doc, edgeOf(state, '2', 'end'), after + 3)).toBe(before)
+    expect(outside(state.tr, edgeOf(state, 'a', 'end'), before)).toBe(after)
+    expect(outside(state.tr, edgeOf(state, '2', 'end'), after + 3)).toBe(before)
   })
 
   it('stays as it is within one table', () => {
     const state = createEditorState(SANDWICH)
     const inside = edgeOf(state, 'a', 'end')
-    expect(outside(state.doc, inside, edgeOf(state, '2', 'end'))).toBe(inside)
+    expect(outside(state.tr, inside, edgeOf(state, '2', 'end'))).toBe(inside)
   })
 
-  it('stays where the table ends the document, with no line beyond', () => {
+  it('makes a line beyond a table that ends the document, and goes to it', () => {
     const state = createEditorState(`Before\n\n${TABLE}`)
-    const inside = edgeOf(state, 'a', 'end')
-    expect(outside(state.doc, inside, edgeOf(state, 'Before', 'end'))).toBe(inside)
+    const tr = state.tr
+    const end = outside(tr, edgeOf(state, 'a', 'end'), edgeOf(state, 'Before', 'end'))
+    expect(tr.doc.lastChild.type.name).toBe('paragraph')
+    expect(tr.doc.resolve(end).parent).toBe(tr.doc.lastChild)
+  })
+
+  it('takes the table when the selection ends at the start of a cell or a line', () => {
+    const state = createEditorState(SANDWICH)
+    const before = edgeOf(state, 'Before', 'end')
+    const after = edgeOf(state, 'After', 'start')
+    // prosemirror-tables would make each of these the line it began in.
+    const down = select(state, before, edgeOf(state, 'a', 'start'))
+    expect([down.selection.from, down.selection.to]).toEqual([before, after])
+    const up = select(state, after, edgeOf(state, '2', 'end'))
+    expect([up.selection.from, up.selection.to]).toEqual([before, after])
+  })
+
+  it('tints every table when all of the document is selected', () => {
+    const state = createEditorState(SANDWICH)
+    const all = state.apply(state.tr.setSelection(new AllSelection(state.doc)))
+    expect(tableSelection().props.decorations.call(null, all).find()).toHaveLength(1)
   })
 
   it('tints the tables it takes whole', () => {

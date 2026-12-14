@@ -15,11 +15,11 @@
  *
  * - One made by typing three backticks, or from the Insert menu, gets an
  *   empty line before it and one after it, wherever there is no text on that
- *   side to move to (`withLinesBeside`).
+ *   side to move to (`withLinesBeside` in `editor/edges`), as a table does.
  * - Those lines are nothing Markdown keeps, so a block that begins or ends a
  *   document is met again without them. An arrow key pressed against the end
  *   of such a block makes the line and goes to it (`leaveCode`), and so does
- *   a click in the page above or below it (`codeBlocksPlugin`).
+ *   a click in the page above or below it (`edgeLines`).
  * - Backspace or Delete in a block with nothing in it makes it a line of
  *   normal text (`clearEmptyCode`), where they would otherwise do nothing in
  *   a block that begins a document.
@@ -28,8 +28,7 @@
  * and these keys and clicks are the same for one whose text is open.
  */
 
-/* global HTMLElement, Node */
-import { Plugin, PluginKey, Selection, TextSelection } from 'prosemirror-state'
+/* global Node */
 import { InputRule } from 'prosemirror-inputrules'
 import {
   LANGUAGES,
@@ -42,6 +41,7 @@ import {
 } from '@/utils/codeBlocks.js'
 import { isDiagram } from '@/utils/diagrams.js'
 import { schema } from './schema.js'
+import { lineAt, takesLine, textBeside, withLinesBeside } from './edges.js'
 
 /** @typedef {import('prosemirror-model').Node} ProseNode */
 /** @typedef {import('prosemirror-model').ResolvedPos} ResolvedPos */
@@ -51,8 +51,6 @@ import { schema } from './schema.js'
 /** @typedef {import('prosemirror-view').EditorView} EditorView */
 
 const { code_block, paragraph } = schema.nodes
-
-export const codeBlocksKey = new PluginKey('codeBlocks')
 
 /**
  * One of a menu's choices.
@@ -194,43 +192,6 @@ function caretInCode(state) {
 }
 
 /**
- * Whether there is text to put the caret in on a side of a position, anywhere
- * in the document.
- *
- * @param {ResolvedPos} $pos
- * @param {1|-1} direction - After, or before
- */
-const textBeside = ($pos, direction) => !!Selection.findFrom($pos, direction, true)
-
-/**
- * Whether a line of normal text may be put at a position.
- *
- * @param {ResolvedPos} $pos
- */
-const takesLine = $pos => $pos.parent.canReplaceWith($pos.index(), $pos.index(), paragraph)
-
-/**
- * A block just made gets an empty line on each side where there is no text
- * to move to on that side: the caret would have no way out of it there but a
- * key nobody guesses. Nothing where there is text already, which is where
- * the caret goes.
- *
- * @param {Transaction} tr - With the block in it; its selection is kept
- * @param {number} pos - Where the block is
- * @returns {Transaction}
- */
-export function withLinesBeside(tr, pos) {
-  const block = tr.doc.nodeAt(pos)
-  if (!block) return tr
-  // The one after first, which leaves the block where it was.
-  const $after = tr.doc.resolve(pos + block.nodeSize)
-  if (!textBeside($after, 1) && takesLine($after)) tr.insert($after.pos, paragraph.create())
-  const $before = tr.doc.resolve(pos)
-  if (!textBeside($before, -1) && takesLine($before)) tr.insert(pos, paragraph.create())
-  return tr
-}
-
-/**
  * Three backticks on a line of their own make it a code block, with a line
  * to leave it by where there is none.
  *
@@ -299,63 +260,4 @@ export const leaveCode = way => (state, dispatch, view) => {
   if (textBeside($edge, direction) || !takesLine($edge)) return false
   if (dispatch) dispatch(lineAt(state, $edge.pos).scrollIntoView())
   return true
-}
-
-/**
- * An empty line of normal text at a position, with the caret in it.
- *
- * @param {EditorState} state
- * @param {number} pos
- * @returns {Transaction}
- */
-function lineAt(state, pos) {
-  const tr = state.tr.insert(pos, paragraph.create())
-  return tr.setSelection(TextSelection.create(tr.doc, pos + 1))
-}
-
-/**
- * The line a click makes: one in the page below a code block that ends the
- * document, or above one that begins it, where there is nothing else to
- * click on.
- *
- * @param {EditorView} view
- * @param {MouseEvent} event
- * @returns {Transaction|null}
- */
-function lineClicked(view, event) {
-  const { doc } = view.state
-  const ends = /** @type {const} */ ([
-    [doc.lastChild, doc.content.size, 1],
-    [doc.firstChild, 0, -1],
-  ])
-  for (const [block, pos, direction] of ends) {
-    if (block?.type !== code_block) continue
-    const drawn = view.nodeDOM(direction > 0 ? pos - block.nodeSize : pos)
-    if (!(drawn instanceof HTMLElement)) continue
-    const box = drawn.getBoundingClientRect()
-    if (direction > 0 ? event.clientY > box.bottom : event.clientY < box.top) {
-      return lineAt(view.state, pos)
-    }
-  }
-  return null
-}
-
-/**
- * A click in the page beyond a code block at either end of the document.
- *
- * @returns {Plugin}
- */
-export function codeBlocksPlugin() {
-  return new Plugin({
-    key: codeBlocksKey,
-    props: {
-      handleClick(view, _pos, event) {
-        if (!view.editable) return false
-        const tr = lineClicked(view, event)
-        if (!tr) return false
-        view.dispatch(tr.scrollIntoView())
-        return true
-      },
-    },
-  })
 }
