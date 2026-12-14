@@ -1174,6 +1174,34 @@ describe('/roll', () => {
       expect(burden('18, 4, 11\n33').roll).toBeUndefined()
     })
 
+    it('reads a total alone under one die as that die, as its working leaves it', async () => {
+      const lone = (input, result) => answeredCommand({ name: 'roll', input, result })
+
+      expect(lone('d20', '10')).toMatchObject({
+        result: '10',
+        roll: { roll: 'd20', dice: { d20: [10] }, total: 10 },
+      })
+      expect(rollWorking(lone('d20 Does it hit?', '10')).dice).toEqual([
+        { sides: 20, dice: [{ face: 10 }] },
+      ])
+      expect(lone('1d6', '4').roll?.dice).toEqual({ d6: [4] })
+      // A number the die hasn't, or one die among more, is the writer's own.
+      expect(lone('d20', '25')).toEqual(expect.objectContaining({ result: '25' }))
+      expect(lone('d20', '25').roll).toBeUndefined()
+      expect(lone('d20a', '10').roll).toBeUndefined()
+      expect(lone('d20+2', '12').roll).toBeUndefined()
+
+      // So a lone die comes back from an edit as it went in, and one changed
+      // there is the die changed.
+      vi.spyOn(Math, 'random').mockReturnValue(0.5)
+      const rolled = await runCommand({ name: 'roll', input: 'd20' })
+      const [again] = splitInput(formatSegment({ type: 'command', command: rolled }))
+      const kept = answeredCommand(/** @type {any} */ (again), rolled)
+      expect(kept).toMatchObject({ result: '11', roll: { dice: { d20: [11] } } })
+      const changed = answeredCommand({ name: 'roll', input: 'd20', result: '3' }, rolled)
+      expect(changed).toMatchObject({ result: '3', roll: { dice: { d20: [3] }, total: 3 } })
+    })
+
     it('takes anything else as written', () => {
       expect(read('a lot')).toEqual(expect.objectContaining({ result: 'a lot' }))
       expect(read('a lot').roll).toBeUndefined()

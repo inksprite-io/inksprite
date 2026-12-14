@@ -97,6 +97,7 @@ import {
   workingText,
   diceOf,
   totalIsOneDie,
+  isLoneDie,
   DEFAULT_TAROT_DECK,
   LIKELIHOOD_TARGETS,
   MAX_TABLE_OPTIONS,
@@ -420,6 +421,7 @@ function thrownIn(lines, notation) {
  * dice in another order are the same dice, kept as they fell: the working
  * shows the dropped ones first. Dice that are not the ones the notation throws
  * go too, leaving the total. A total left off is worked out from the dice.
+ * A total alone under one die, `d20`, is that die, as the working leaves it.
  * Anything that is not dice and a total is taken as written.
  *
  * @param {string} input - What followed `/roll`
@@ -437,6 +439,9 @@ function readRoll(input, written, before) {
   const asked = parseRoll(input)
   const parsed = 'error' in asked ? null : parseDice(asked.notation)
   const notation = parsed && !('error' in parsed) ? parsed : null
+  if (notation && isLoneDie(notation) && !lines.length && total !== undefined) {
+    lines.push(String(total))
+  }
   const thrown = thrownIn(lines, notation)
   if (!thrown) return { result: written.trim() }
 

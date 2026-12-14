@@ -508,6 +508,19 @@ export function rollDice(notation) {
  */
 
 /**
+ * Whether a notation throws one die and nothing else, as `d20` or `d6` do:
+ * its total is that die as it came up. So no working is written above the
+ * total (`workingOf`), and a total written alone under it is read back as
+ * the die (`ai/commands.js`).
+ *
+ * @param {DiceNotation} asked
+ * @returns {boolean}
+ */
+export function isLoneDie(asked) {
+  return asked.tree.type === 'dice' && asked.dice[0].count === 1
+}
+
+/**
  * A roll's dice term by term, as the working and the dice drawn above a total
  * both show them: the dropped ones first, lowest first, then those that count
  * as they fell.
@@ -515,8 +528,9 @@ export function rollDice(notation) {
  * Null for a roll whose dice this notation doesn't throw.
  *
  * @param {DiceRoll} roll
- * @returns {{alone: boolean, terms: TermThrown[]}|null} `alone` where the
- *   notation is one dice term and nothing else, whose dice make the total
+ * @returns {{alone: boolean, lone: boolean, terms: TermThrown[]}|null} `alone`
+ *   where the notation is one dice term and nothing else, whose dice make the
+ *   total, and `lone` where that term is one die (`isLoneDie`)
  */
 function thrownByTerm(roll) {
   const asked = parseDice(roll.roll)
@@ -527,6 +541,7 @@ function thrownByTerm(roll) {
 
   return {
     alone,
+    lone: isLoneDie(asked),
     terms: asked.dice.map(term => {
       const thrown = faces.get(term) ?? []
       const counted = countedAt(term, thrown)
@@ -559,8 +574,8 @@ function thrownByTerm(roll) {
 export function workingOf(roll) {
   const thrown = thrownByTerm(roll)
   if (!thrown) return []
-  const { alone, terms } = thrown
-  if (alone && terms[0].term.count === 1) return []
+  const { alone, lone, terms } = thrown
+  if (lone) return []
 
   return terms.map(({ term, dropped, kept }) => {
     /** @type {WorkingPart[]} */
