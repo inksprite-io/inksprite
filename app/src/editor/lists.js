@@ -49,6 +49,22 @@ function caretAt(state, edge) {
 }
 
 /**
+ * What a command would dispatch, caught rather than dispatched: nothing where
+ * it can't run.
+ *
+ * @param {Command} command
+ * @param {EditorState} state
+ * @param {import('prosemirror-view').EditorView} [view]
+ * @returns {Transaction[]}
+ */
+function caught(command, state, view) {
+  /** @type {Transaction[]} */
+  const transactions = []
+  command(state, tr => transactions.push(tr), view)
+  return transactions
+}
+
+/**
  * Backspace at the start of a bullet's first line: the bullet leaves every
  * list it is in, as one undo step, and its line is a paragraph at the margin.
  * What the bullet held under its line, and the bullets after it in a nested
@@ -66,13 +82,9 @@ export const leaveList = (state, dispatch) => {
   const tr = state.tr
   let current = state
   while (current.selection.$from.node(-1).type === list_item) {
-    /** @type {Transaction | null} */
-    let lifted = null
-    liftListItem(list_item)(current, next => {
-      lifted = next
-    })
+    const [lifted] = caught(liftListItem(list_item), current)
     if (!lifted) break
-    for (const step of /** @type {Transaction} */ (lifted).steps) tr.step(step)
+    for (const step of lifted.steps) tr.step(step)
     current = current.apply(lifted)
   }
   tr.setSelection(TextSelection.create(tr.doc, current.selection.from))
@@ -93,20 +105,8 @@ export const leaveList = (state, dispatch) => {
  */
 function joinAcross(state, dispatch, view, join, depth) {
   if (!dispatch) return join(state, undefined, view)
-  /** @type {Transaction | null} */
-  let joined = null
-  if (
-    !join(
-      state,
-      tr => {
-        joined = tr
-      },
-      view
-    )
-  ) {
-    return false
-  }
-  const tr = /** @type {Transaction} */ (/** @type {unknown} */ (joined))
+  const [tr] = caught(join, state, view)
+  if (!tr) return false
   const $caret = tr.selection.$from
   if ($caret.depth > depth) {
     const $end = tr.doc.resolve($caret.after(depth + 1))

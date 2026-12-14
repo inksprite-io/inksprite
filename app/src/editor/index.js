@@ -49,6 +49,9 @@
  *   rows and columns added, moved, copied, deleted and aligned from the menu,
  *   columns as wide as their words need (a node view that measures them),
  *   and pasting into a cell
+ * - **lists** - Backspace and Delete at a list's edges, as Google Docs has
+ *   them: a bullet taken out of its lists to the margin, and the lines either
+ *   side of a list's edge joined
  * - **edges** - Where blocks meet, for the keys at the edges of lists and
  *   tables, and the line put beside a code block or a table that has none
  * - **links** - Making, changing, removing and opening links: the commands,

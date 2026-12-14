@@ -168,6 +168,16 @@ describe('Backspace after a list', () => {
     expect(press(start, 'Backspace').shown).toEqual(['ul[li[p(Foo) ul[li[p(Bar|More)]]]]'])
   })
 
+  it("stops at a list that ends in a table, whose cell the line can't join", () => {
+    const { table, table_row, table_cell } = schema.nodes
+    const grid = table.create(null, [
+      table_row.create(null, [table_cell.create(null, schema.text('a'))]),
+    ])
+    const start = at([ul(li(p('Foo'), grid)), p('After')], 2, 'start')
+    const { state } = press(start, 'Backspace')
+    expect(state.doc.eq(start.doc)).toBe(true)
+  })
+
   it('leaves lines that follow no list to the base keymap', () => {
     const start = at([p('One'), p('Two')], 1, 'start')
     expect(joinListBackward(start, () => {})).toBe(false)

@@ -115,16 +115,18 @@ export const keys = {
   'Mod-z': undo,
   'Shift-Mod-z': redo,
   'Mod-y': redo,
+  // A table's edge before a list's: a list can end in a table, whose cell
+  // the line after the list can't join.
   Backspace: chainCommands(
     undoInputRule,
     clearEmptyCode,
     leaveList,
-    joinListBackward,
-    tableEdge(-1)
+    tableEdge(-1),
+    joinListBackward
   ),
-  'Mod-Backspace': chainCommands(clearEmptyCode, leaveList, joinListBackward, tableEdge(-1)),
-  Delete: chainCommands(clearEmptyCode, joinListForward, tableEdge(1)),
-  'Mod-Delete': chainCommands(clearEmptyCode, joinListForward, tableEdge(1)),
+  'Mod-Backspace': chainCommands(clearEmptyCode, leaveList, tableEdge(-1), joinListBackward),
+  Delete: chainCommands(clearEmptyCode, tableEdge(1), joinListForward),
+  'Mod-Delete': chainCommands(clearEmptyCode, tableEdge(1), joinListForward),
   ArrowUp: chainCommands(leaveCode('up'), cellArrow(-1), intoTable(-1)),
   ArrowDown: chainCommands(leaveCode('down'), cellArrow(1), intoTable(1)),
   ArrowLeft: leaveCode('left'),
