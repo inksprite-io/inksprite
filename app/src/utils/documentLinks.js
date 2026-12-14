@@ -343,23 +343,34 @@ export function headingOf(href) {
   }
 }
 
+/** @param {string} text @returns {string} */
+const plainHeading = text => text.trim().replace(/\s+/g, ' ').toLowerCase()
+
+/**
+ * The slug a page on the web makes of a heading's words (`the-crew`): two
+ * headings with the same one are one to a link, which opens the first.
+ *
+ * @param {string} words
+ * @returns {string}
+ */
+export const headingSlug = words =>
+  plainHeading(words)
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s/g, '-')
+
 /**
  * Whether the heading a link names is one with these words: as they are, in
- * any case, or as the slug a page on the web makes of them (`the-crew`).
+ * any case, or as their slug (`headingSlug`).
  *
  * @param {string} named - As `headingOf` reads it
  * @param {string} words - The heading's
  * @returns {boolean}
  */
 export function namesHeading(named, words) {
-  /** @param {string} text */
-  const plain = text => text.trim().replace(/\s+/g, ' ').toLowerCase()
-  /** @param {string} text */
-  const slug = text =>
-    plain(text)
-      .replace(/[^\p{L}\p{N}\s-]/gu, '')
-      .replace(/\s/g, '-')
-  return !!named && (plain(named) === plain(words) || slug(named) === slug(words))
+  return (
+    !!named &&
+    (plainHeading(named) === plainHeading(words) || headingSlug(named) === headingSlug(words))
+  )
 }
 
 /**

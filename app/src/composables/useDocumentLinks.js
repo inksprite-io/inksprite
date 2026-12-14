@@ -21,6 +21,7 @@ import { rootIdFor } from '@/stores/migrations/projectTree.js'
 import {
   documentNamed,
   headingHref,
+  headingSlug,
   headingOf,
   hrefFor,
   isDocumentHref,
@@ -58,8 +59,30 @@ import { useEditorRequest } from './useEditorRequest.js'
  */
 export const SUGGESTIONS_MOST = 200
 
-/** The documents' headings as last read, by document, with the text read. */
+/**
+ * The words of the documents' headings as last read, by document, with the
+ * text they were read from: `##` reads every document's, and parsing a long
+ * one takes a while.
+ *
+ * @type {Map<string, {content: string, titles: string[]}>}
+ */
 const headingsRead = new Map()
+
+/**
+ * How near words are to what was typed: 0 the same, 1 starting so, 2 with a
+ * word in them starting so, 3 with it anywhere in them; -1 not at all. 0 for
+ * nothing typed.
+ *
+ * @param {string} words - In lower case
+ * @param {string} wanted - In lower case
+ * @returns {number}
+ */
+function nearness(words, wanted) {
+  if (!wanted || words === wanted) return 0
+  if (words.startsWith(wanted)) return 1
+  if (words.split(/\s+/).some(word => word.startsWith(wanted))) return 2
+  return words.includes(wanted) ? 3 : -1
+}
 
 /**
  * @param {string} storyId
@@ -195,14 +218,14 @@ export function useDocumentLinks(storyId) {
    */
   const headingsOf = documentId => {
     if (api.get(documentId)?.type !== 'text' || api.isPlain(documentId)) return []
-    let doc = editor.stateOf(documentId)?.doc
-    if (!doc) {
-      const content = api.currentContent(documentId)
-      const read = headingsRead.get(documentId)
-      doc = read?.content === content ? read.doc : parseMarkdown(content)
-      headingsRead.set(documentId, { content, doc })
-    }
-    return headingsIn(doc).map(heading => heading.title)
+    const open = editor.stateOf(documentId)?.doc
+    if (open) return headingsIn(open).map(heading => heading.title)
+    const content = api.currentContent(documentId)
+    const read = headingsRead.get(documentId)
+    if (read?.content === content) return read.titles
+    const titles = headingsIn(parseMarkdown(content)).map(heading => heading.title)
+    headingsRead.set(documentId, { content, titles })
+    return titles
   }
 
   /**
@@ -222,12 +245,8 @@ export function useDocumentLinks(storyId) {
      * @returns {number} How near it is, 0 the nearest; -1 for not at all
      */
     const rankOf = document => {
-      if (!wanted) return 0
-      const title = api.displayTitle(document).toLowerCase()
-      if (title === wanted) return 0
-      if (title.startsWith(wanted)) return 1
-      if (title.split(/\s+/).some(word => word.startsWith(wanted))) return 2
-      if (title.includes(wanted)) return 3
+      const rank = nearness(api.displayTitle(document).toLowerCase(), wanted)
+      if (rank >= 0) return rank
       const path = api.pathOf(document.id).toLowerCase()
       return path === wanted ? 0 : path.includes(wanted) ? 4 : -1
     }
@@ -248,9 +267,72 @@ export function useDocumentLinks(storyId) {
   }
 
   /**
+   * The headings of a document a link can go to, each with which of its
+   * headings it is: one a link would take for an earlier one, with the same
+   * words or slug, left out.
+   * @param {string} documentId
+   * @returns {Array<{words: string, at: number}>}
+   */
+  const headingsToLink = documentId => {
+    const seen = new Set()
+    return headingsOf(documentId).flatMap((words, at) => {
+      const slug = headingSlug(words)
+      if (seen.has(slug)) return []
+      seen.add(slug)
+      return [{ words, at }]
+    })
+  }
+
+  /**
+   * A heading as a suggestion.
+   * @param {Document} document - The one it is in
+   * @param {string} words - Its
+   * @param {number} at - Which of the document's headings it is
+   * @param {string} fromId - The document the link goes in
+   * @returns {LinkSuggestion}
+   */
+  const headingEntry = (document, words, at, fromId) => ({
+    key: `${document.id}#${at}`,
+    title: words,
+    detail: api.displayTitle(document),
+    href: (document.id === fromId ? '' : hrefFor(tree, fromId, document.id)) + headingHref(words),
+    heading: true,
+  })
+
+  /**
+   * The headings of every document that words could be, the likeliest
+   * first, and in the outline's order and each document's among those as
+   * likely: what `##` lists.
+   * @param {string} wanted - In lower case
+   * @param {string} fromId - The document the link goes in
+   * @param {number} limit
+   * @returns {LinkSuggestion[]}
+   */
+  const headingsLike = (wanted, fromId, limit) => {
+    /** @type {Array<{document: Document, words: string, at: number, rank: number, order: number}>} */
+    const found = []
+    /** @param {string} parentId */
+    const visit = parentId => {
+      for (const child of api.childrenOf(parentId)) {
+        for (const { words, at } of headingsToLink(child.id)) {
+          const rank = nearness(words.toLowerCase(), wanted)
+          if (rank >= 0) found.push({ document: child, words, at, rank, order: found.length })
+        }
+        visit(child.id)
+      }
+    }
+    visit(tree.rootId)
+    return found
+      .sort((a, b) => a.rank - b.rank || a.order - b.order)
+      .slice(0, limit)
+      .map(({ document, words, at }) => headingEntry(document, words, at, fromId))
+  }
+
+  /**
    * What a link could go to, for what the writer has typed: the documents
    * it could name, or after a `#` the headings of the document named before
-   * it, or of this one with nothing before it.
+   * it, or of this one with nothing before it, or after `##` with nothing
+   * before it every document's.
    * @param {string} query
    * @param {string} fromId - The document the link goes in
    * @param {{limit?: number, folders?: boolean, words?: boolean}} [options] -
@@ -263,6 +345,8 @@ export function useDocumentLinks(storyId) {
     fromId,
     { limit = SUGGESTIONS_MOST, folders = false, words = false } = {}
   ) => {
+    if (query.startsWith('##'))
+      return headingsLike(query.slice(2).trim().toLowerCase(), fromId, limit)
     const hash = query.indexOf('#')
     if (hash < 0) {
       return documentsLike(query, folders)
@@ -283,18 +367,10 @@ export function useDocumentLinks(storyId) {
       .toLowerCase()
     const document = name ? documentsLike(name)[0] : api.get(fromId)
     if (!document) return []
-    const path = document.id === fromId ? '' : hrefFor(tree, fromId, document.id)
-    return headingsOf(document.id)
-      .map((words, at) => ({ words, at }))
+    return headingsToLink(document.id)
       .filter(({ words }) => !wanted || words.toLowerCase().includes(wanted))
       .slice(0, limit)
-      .map(({ words, at }) => ({
-        key: `${document.id}#${at}`,
-        title: words,
-        detail: api.displayTitle(document),
-        href: path + headingHref(words),
-        heading: true,
-      }))
+      .map(({ words, at }) => headingEntry(document, words, at, fromId))
   }
 
   /**

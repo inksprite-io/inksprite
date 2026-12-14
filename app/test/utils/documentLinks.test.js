@@ -9,6 +9,7 @@ import {
   hrefFor,
   linkOnClipboard,
   namesHeading,
+  headingSlug,
   ownHref,
   projectHref,
   isDocumentHref,
@@ -249,6 +250,11 @@ describe('links to headings', () => {
     expect(namesHeading('the-crew', 'The crew!')).toBe(true)
     expect(namesHeading('The cook', 'The crew')).toBe(false)
     expect(namesHeading('', 'The crew')).toBe(false)
+  })
+
+  it('makes the slug a web page makes of a heading, by which two are one to a link', () => {
+    expect(headingSlug('  The  Crew! ')).toBe('the-crew')
+    expect(headingSlug('Influence [Action]')).toBe(headingSlug('influence (action)'))
   })
 
   it('still finds the document a link to one of its headings goes to', () => {

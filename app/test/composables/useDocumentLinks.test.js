@@ -253,6 +253,78 @@ describe('useDocumentLinks', () => {
     })
   })
 
+  describe('`##`', () => {
+    const two = {
+      id: 'two',
+      parentId: 'drafts',
+      type: 'text',
+      title: 'Chapter 2',
+      content: '# Crew quarters\n\n## Below the crew deck',
+    }
+    beforeEach(() => {
+      two.content = '# Crew quarters\n\n## Below the crew deck'
+      const all = [...docs, two]
+      mockApi.get.mockImplementation(id => all.find(doc => doc.id === id) ?? null)
+      mockApi.childrenOf.mockImplementation(parentId =>
+        all.filter(doc => doc.parentId === parentId)
+      )
+    })
+
+    it("offers every document's headings, the likeliest first, then in the outline's order", () => {
+      const links = useDocumentLinks('s')
+      expect(
+        links.suggest('##crew', 'one').map(entry => [entry.title, entry.detail, entry.href])
+      ).toEqual([
+        ['Crew quarters', 'Chapter 2', 'Chapter%202.md#Crew%20quarters'],
+        ['The crew', 'Cast list', '../Notes/Cast%20list.md#The%20crew'],
+        ['Below the crew deck', 'Chapter 2', 'Chapter%202.md#Below%20the%20crew%20deck'],
+      ])
+      expect(links.suggest('##', 'one').map(entry => entry.title)).toEqual([
+        'Cast list',
+        'The crew',
+        'The cook',
+        'Crew quarters',
+        'Below the crew deck',
+      ])
+      expect(links.suggest('##', 'one', { limit: 2 })).toHaveLength(2)
+    })
+
+    it('offers a heading once where a link to a later one would open the first', () => {
+      two.content =
+        '# Crew quarters\n\n## Initiative\n\n## initiative\n\n## Initiative!\n\n## Initiative order'
+      const links = useDocumentLinks('s')
+      expect(links.suggest('##init', 'one').map(entry => entry.key)).toEqual(['two#1', 'two#4'])
+      expect(links.suggest('Chapter 2#init', 'one').map(entry => entry.title)).toEqual([
+        'Initiative',
+        'Initiative order',
+      ])
+    })
+
+    it('links a heading of this document as its place in it', () => {
+      const links = useDocumentLinks('s')
+      expect(links.suggest('##cook', 'cast')[0]).toMatchObject({
+        key: 'cast#2',
+        href: '#The%20cook',
+        heading: true,
+      })
+    })
+
+    it('offers them in a chat, where a single `#` has no document to list', () => {
+      const links = useDocumentLinks('s')
+      expect(links.suggest('##cook', '')[0].href).toBe('Notes/Cast%20list.md#The%20cook')
+      expect(links.suggest('#cook', '')).toEqual([])
+    })
+
+    it('reads a document again once its text has changed', () => {
+      const links = useDocumentLinks('s')
+      expect(links.suggest('##deck', 'one').map(entry => entry.title)).toEqual([
+        'Below the crew deck',
+      ])
+      two.content = '# Crew quarters\n\n## The lower deck'
+      expect(links.suggest('##deck', 'one').map(entry => entry.title)).toEqual(['The lower deck'])
+    })
+  })
+
   describe('chatLink', () => {
     it('writes a link the app copied as Markdown with the path the tools take', () => {
       const links = useDocumentLinks('s')

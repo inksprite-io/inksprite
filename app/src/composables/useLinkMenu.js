@@ -9,11 +9,13 @@ import { useDocumentLinks } from './useDocumentLinks.js'
  *
  * As in a document (`editor/linkPicker`): typing `[[` lists the project's
  * documents, which narrow as a name is typed after it, and a `#` goes on to
- * a document's headings. Enter puts in the one highlighted in place of the
- * `[[` and what was typed, as the message holds a link (`chatLink`). Tab
- * fills in its name instead, with the list still open, for a `#` and a
- * heading after it, or a folder's and one of its documents; a heading, which
- * nothing comes after, Tab puts in as Enter does, and so too with `@`.
+ * a document's headings, as `[[##` does to every document's (`[[#` lists
+ * nothing in a message, which is no document's). Enter puts in the one
+ * highlighted in place of the `[[` and what was typed, as the message holds
+ * a link (`chatLink`). Tab fills in its name instead, with the list still
+ * open, for a `#` and a heading after it, or a folder's and one of its
+ * documents; a heading, which nothing comes after, Tab puts in as Enter
+ * does, and so too with `@`.
  * Escape puts the list away until the `[[` is typed again. Its keys are the
  * field's own while it is open, as the command menu's are (`useCommandMenu`).
  */

@@ -5,12 +5,13 @@
  * Typing `[[` in a paragraph opens a list of the project's documents under
  * the caret, which narrows as a name is typed after it, and a `#` goes on to
  * a document's headings (`[[Cast list#The crew`, or `[[#The crew` for this
- * one's). Enter puts in the one highlighted as a link, its words the
- * document's name or the heading's, in place of the `[[` and what was typed.
- * Tab fills in a document's name instead, with the list still open, for a
- * `#` and a heading after it, and puts in a heading as Enter does. Escape
- * puts the list away, leaving the text as typed, until the `[[` is typed
- * again. Not in code, where `[[` is code.
+ * one's, or `[[##The crew` for every document's, as Obsidian has them).
+ * Enter puts in the one highlighted as a link, its words the document's name
+ * or the heading's, in place of the `[[` and what was typed. Tab fills in a
+ * document's name instead, with the list still open, for a `#` and a heading
+ * after it, and puts in a heading as Enter does. Escape puts the list away,
+ * leaving the text as typed, until the `[[` is typed again. Not in code,
+ * where `[[` is code.
  *
  * The list is the editor component's to show; this says where it is and
  * what has been typed, takes the keys the list needs while it shows, and

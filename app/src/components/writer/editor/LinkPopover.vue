@@ -141,9 +141,10 @@ import LinkSuggestions from './LinkSuggestions.vue'
  * changing one (see `editor/links`). Placed by the editor, in its page.
  *
  * Typed into, the field lists the documents the words could name, and after
- * a `#` a document's headings, to pick from with the arrows and Enter or a
- * click; a web address typed in full lists nothing. Tab fills in the name of
- * the document highlighted, to type a `#` after, and picks a heading.
+ * a `#` a document's headings, or after `##` every document's, to pick from
+ * with the arrows and Enter or a click; a web address typed in full lists
+ * nothing. Tab fills in the name of the document highlighted, to type a `#`
+ * after, and picks a heading.
  *
  * @typedef {Object} Props
  * @property {string} href - Where the link goes, or the address to start the field with
