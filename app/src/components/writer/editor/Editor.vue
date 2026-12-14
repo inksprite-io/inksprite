@@ -50,6 +50,7 @@
             v-if="linkPopover"
             v-bind="linkPopover"
             :suggest="query => documentLinks.suggest(query, props.documentId)"
+            :complete="entry => documentLinks.completion(entry, props.documentId)"
             @open="documentLinks.open(linkPopover.href, props.documentId)"
             @copy="copyLink"
             @edit="editLink"
@@ -231,7 +232,7 @@ import { useSidebarTab } from '@/composables/useSidebarTab.js'
 import { useFocusMode } from '@/composables/useFocusMode.js'
 import { TINT, skippedRanges, speakerRanges } from '@/tts/highlight.js'
 import { linkAround, links, mapHrefs, removeLink, setLink } from '@/editor/links.js'
-import { linkPicker, putLink } from '@/editor/linkPicker.js'
+import { linkPicker, putLink, putName } from '@/editor/linkPicker.js'
 import { useCopyLink } from '@/composables/useCopyLink.js'
 import { headingAsked, takeHeading } from '@/composables/useEditorRequest.js'
 import { entryAsked, keepPlace, takeEntry } from '@/composables/useContents.js'
@@ -1351,12 +1352,19 @@ const showPicker = (editorView, picking) => {
 
 /**
  * A key for the list `[[` opened.
- * @param {'up'|'down'|'pick'} key
+ * @param {'up'|'down'|'pick'|'complete'} key
  * @returns {boolean} Whether it showed, to take it
  */
 const pickerKey = key => {
   const shown = picker.value
   if (!shown) return false
+  if (key === 'complete') {
+    const entry = shown.entries[shown.active]
+    const name = entry && documentLinks.completion(entry, props.documentId)
+    if (view && name) putName(view, shown.picking, name)
+    else pickLink(shown.active)
+    return true
+  }
   if (key === 'pick') {
     pickLink(shown.active)
     return true

@@ -11,8 +11,11 @@ vi.mock('../../src/composables/useDocumentLinks.js', () => ({
       ),
     chatLink: (href, words) => `[${words}](<${decodeURI(href).replace(/\.md$/, '')}>)`,
     chatPath: href => decodeURI(href).replace(/\.md$/, ''),
+    completion: completion,
   }),
 }))
+
+const completion = vi.hoisted(() => vi.fn(entry => entry.title))
 
 /** @type {import('@vue/test-utils').VueWrapper[]} */
 const mounted = []
@@ -41,6 +44,8 @@ const setup = async ({ message } = {}) => {
   const textFor = vi.fn((entry, before, attach) =>
     before.startsWith('/') ? entry.href : `${attach ? '@' : ''}[${entry.title}](</${entry.href}>)`
   )
+  // A name for the documents, none for the rest, as for a heading.
+  const complete = vi.fn(entry => (entry.key === 'plan' ? null : entry.title))
   let menu
 
   const Host = defineComponent({
@@ -49,7 +54,7 @@ const setup = async ({ message } = {}) => {
       const draft = ref('')
       menu = message
         ? useMessageLinks('story', field, draft, message)
-        : useLinkMenu(field, draft, { suggest, textFor })
+        : useLinkMenu(field, draft, { suggest, textFor, complete })
       return { field, draft }
     },
     render() {
@@ -94,6 +99,8 @@ const setup = async ({ message } = {}) => {
     press,
     sent,
     suggest,
+    complete,
+    caret: () => field.selectionStart,
     draft: () => wrapper.vm.draft,
     open: () => menu.open.value,
     titles: () => menu.entries.value.map(entry => entry.title),
@@ -161,8 +168,35 @@ describe('useLinkMenu', () => {
   it('puts in what the command takes after one', async () => {
     const chat = await setup()
     await chat.type('/explore [[cas')
-    await chat.press('Tab')
+    await chat.press('Enter')
     expect(chat.draft()).toBe('/explore Notes/Cast%20list.md')
+  })
+
+  it('fills in the name of the one highlighted on Tab, the list left open to go on from it', async () => {
+    const chat = await setup()
+    await chat.type('Read [[ca and tell me.', 9)
+    const tab = await chat.press('Tab')
+    expect(tab.defaultPrevented).toBe(true)
+    expect(chat.draft()).toBe('Read [[Cast list and tell me.')
+    expect(chat.caret()).toBe('Read [[Cast list'.length)
+    expect(chat.open()).toBe(true)
+    expect(chat.suggest).toHaveBeenLastCalledWith('Cast list')
+  })
+
+  it('puts in on Tab one with no name to fill in, as a heading', async () => {
+    const chat = await setup()
+    await chat.type('Read [[pl')
+    await chat.press('Tab')
+    expect(chat.draft()).toBe('Read [Plan](</Plan.md>)')
+    expect(chat.open()).toBe(false)
+  })
+
+  it('attaches on Tab what `@` picks, a name being nothing to go on from there', async () => {
+    const chat = await setup()
+    await chat.type('Is @ca')
+    await chat.press('Tab')
+    expect(chat.complete).not.toHaveBeenCalled()
+    expect(chat.draft()).toBe('Is @[Cast list](</Notes/Cast%20list.md>)')
   })
 
   it('puts the list away on Escape, until the `[[` is typed again', async () => {
@@ -198,6 +232,14 @@ describe('useMessageLinks', () => {
     expect(chat.words()).toEqual([120])
     await chat.press('Enter')
     expect(chat.draft()).toBe('Read @[Cast list](</Notes/Cast list>)')
+  })
+
+  it('fills in on Tab the name of a document or a folder, as `[[` lists folders too', async () => {
+    const chat = await setup({ message: {} })
+    await chat.type('Read [[pl')
+    await chat.press('Tab')
+    expect(chat.draft()).toBe('Read [[Plan')
+    expect(completion).toHaveBeenLastCalledWith(DOCUMENTS[1], '', { folders: true })
   })
 
   it('puts in the path after a command, and attaches nothing there', async () => {

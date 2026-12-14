@@ -142,7 +142,8 @@ import LinkSuggestions from './LinkSuggestions.vue'
  *
  * Typed into, the field lists the documents the words could name, and after
  * a `#` a document's headings, to pick from with the arrows and Enter or a
- * click; a web address typed in full lists nothing.
+ * click; a web address typed in full lists nothing. Tab fills in the name of
+ * the document highlighted, to type a `#` after, and picks a heading.
  *
  * @typedef {Object} Props
  * @property {string} href - Where the link goes, or the address to start the field with
@@ -153,6 +154,8 @@ import LinkSuggestions from './LinkSuggestions.vue'
  * @property {boolean} [withText] - The field asks for the link's words too
  * @property {string} [text] - Its words as they are, to change, for a link there
  * @property {(query: string) => import('@/composables/useDocumentLinks.js').LinkSuggestion[]} [suggest]
+ * @property {(entry: import('@/composables/useDocumentLinks.js').LinkSuggestion) => string|null} [complete] -
+ *   What Tab fills in for the one highlighted; null to pick it
  */
 const props = defineProps({
   href: { type: String, required: true },
@@ -163,6 +166,7 @@ const props = defineProps({
   withText: { type: Boolean, default: false },
   text: { type: String, default: '' },
   suggest: { type: Function, default: () => [] },
+  complete: { type: Function, default: () => null },
 })
 
 /** `menu`: its own menu opened (true) or put away (false). */
@@ -254,6 +258,16 @@ const submit = () => {
 }
 
 /**
+ * A document's name in place of what was typed, the caret after it.
+ * @param {string} name
+ */
+const fill = async name => {
+  address.value = name
+  await nextTick()
+  addressField.value?.$el.setSelectionRange(name.length, name.length)
+}
+
+/**
  * The list's keys, while it shows: the arrows move in it, and Escape puts it
  * away before it puts the field away.
  * @param {KeyboardEvent} event
@@ -270,7 +284,9 @@ const onKeydown = event => {
     dismissed.value = true
   } else if (event.key === 'Tab' && !event.shiftKey) {
     event.preventDefault()
-    pick(active.value)
+    const name = props.complete(entries.value[active.value])
+    if (name) fill(name)
+    else pick(active.value)
   }
 }
 

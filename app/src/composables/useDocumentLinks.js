@@ -70,6 +70,7 @@ const headingsRead = new Map()
  *   copiedHref: (href: string, fromId: string) => string,
  *   pastedHref: (href: string, toId: string) => string,
  *   suggest: (query: string, fromId: string, options?: {limit?: number, folders?: boolean, words?: boolean}) => LinkSuggestion[],
+ *   completion: (entry: LinkSuggestion, fromId: string, options?: {folders?: boolean}) => string|null,
  *   chatLink: (href: string, words: string) => string|null,
  *   chatPath: (href: string) => string|null,
  *   onClick: (event: MouseEvent) => void,
@@ -206,36 +207,37 @@ export function useDocumentLinks(storyId) {
 
   /**
    * The project's documents a name could be, the likeliest first: named so,
-   * then a name starting so, then a word in it, then anywhere in its name or
-   * its path. Folders aside, as a link to one goes nowhere, unless they are
-   * asked for: a chat's message may name one for the model to list. Every
-   * document, in the outline's order, for no name.
+   * or with that path, then a name starting so, then a word in it, then
+   * anywhere in its name or its path. Folders aside, as a link to one goes
+   * nowhere, unless they are asked for: a chat's message may name one for
+   * the model to list. Every document, in the outline's order, for no name.
    * @param {string} name
    * @param {boolean} [folders]
    * @returns {Document[]}
    */
   const documentsLike = (name, folders = false) => {
     const wanted = name.trim().toLowerCase()
+    /**
+     * @param {Document} document
+     * @returns {number} How near it is, 0 the nearest; -1 for not at all
+     */
+    const rankOf = document => {
+      if (!wanted) return 0
+      const title = api.displayTitle(document).toLowerCase()
+      if (title === wanted) return 0
+      if (title.startsWith(wanted)) return 1
+      if (title.split(/\s+/).some(word => word.startsWith(wanted))) return 2
+      if (title.includes(wanted)) return 3
+      const path = api.pathOf(document.id).toLowerCase()
+      return path === wanted ? 0 : path.includes(wanted) ? 4 : -1
+    }
     /** @type {Array<{document: Document, rank: number, order: number}>} */
     const found = []
     /** @param {string} parentId */
     const visit = parentId => {
       for (const child of api.childrenOf(parentId)) {
         if (folders || child.type !== 'folder') {
-          const title = api.displayTitle(child).toLowerCase()
-          const rank = !wanted
-            ? 0
-            : title === wanted
-              ? 0
-              : title.startsWith(wanted)
-                ? 1
-                : title.split(/\s+/).some(word => word.startsWith(wanted))
-                  ? 2
-                  : title.includes(wanted)
-                    ? 3
-                    : api.pathOf(child.id).toLowerCase().includes(wanted)
-                      ? 4
-                      : -1
+          const rank = rankOf(child)
           if (rank >= 0) found.push({ document: child, rank, order: found.length })
         }
         visit(child.id)
@@ -296,6 +298,31 @@ export function useDocumentLinks(storyId) {
   }
 
   /**
+   * What Tab fills in for one of the suggestions, in place of the name typed,
+   * to go on from it: a document's name, for a `#` and one of its headings
+   * after it, or its path where its name alone would bring up another first;
+   * a folder's path and a slash, for the documents in it. Null for a heading,
+   * which has nothing after it, and for a name a `#` or a bracket in it would
+   * cut short.
+   * @param {LinkSuggestion} entry
+   * @param {string} fromId - The document the link goes in, as for `suggest`
+   * @param {{folders?: boolean}} [options] - As for `suggest`
+   * @returns {string|null}
+   */
+  const completion = (entry, fromId, { folders = false } = {}) => {
+    const document = entry.heading ? null : target(entry.href, fromId)
+    if (!document) return null
+    const title = api.displayTitle(document)
+    const name =
+      document.type === 'folder'
+        ? `${api.pathOf(document.id)}/`
+        : documentsLike(title, folders)[0]?.id === document.id
+          ? title
+          : api.pathOf(document.id)
+    return /[[\]#\n]/.test(name) ? null : name
+  }
+
+  /**
    * A link to a document as a chat's message holds it, pasted or dropped
    * there: Markdown, its words and the document's path from the top of the
    * project as the document tools take it, which both the writer and the
@@ -338,6 +365,7 @@ export function useDocumentLinks(storyId) {
     copiedHref,
     pastedHref,
     suggest,
+    completion,
     chatLink,
     chatPath,
     onClick,

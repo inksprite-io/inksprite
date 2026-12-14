@@ -197,6 +197,62 @@ describe('useDocumentLinks', () => {
     })
   })
 
+  describe('completion', () => {
+    /** The project, with these documents more in it. */
+    const adding = (/** @type {any[]} */ ...more) => {
+      const all = [...docs, ...more]
+      mockApi.get.mockImplementation(id => all.find(doc => doc.id === id) ?? null)
+      mockApi.childrenOf.mockImplementation(parentId =>
+        all.filter(doc => doc.parentId === parentId)
+      )
+    }
+
+    it("fills in a document's name, for a `#` and one of its headings after it", () => {
+      const links = useDocumentLinks('s')
+      const [entry] = links.suggest('cas', 'one')
+      expect(links.completion(entry, 'one')).toBe('Cast list')
+      expect(links.suggest('Cast list#cr', 'one').map(each => each.title)).toEqual(['The crew'])
+    })
+
+    it('fills in its path where another of its name would come up first', () => {
+      adding({
+        id: 'old',
+        parentId: 'drafts',
+        type: 'text',
+        title: 'Cast list',
+        content: '# Cast list\n\n## The old crew',
+      })
+      const links = useDocumentLinks('s')
+      const [first, second] = links.suggest('cast', 'one')
+      expect(links.completion(first, 'one')).toBe('Cast list')
+      expect(links.completion(second, 'one')).toBe('Drafts/Cast list')
+      // The path brings up that one, and its headings.
+      expect(links.suggest('Drafts/Cast list', 'one')[0].key).toBe('old')
+      expect(links.suggest('Drafts/Cast list#cr', 'one').map(each => each.title)).toEqual([
+        'The old crew',
+      ])
+    })
+
+    it("fills in a folder's path and a slash, for the documents in it", () => {
+      const links = useDocumentLinks('s')
+      const [folder] = links.suggest('notes', '', { folders: true })
+      expect(links.completion(folder, '', { folders: true })).toBe('Notes/')
+      expect(links.suggest('Notes/', '', { folders: true }).map(each => each.key)).toEqual(['cast'])
+    })
+
+    it('fills in nothing for a heading, or for a name a `#` or a bracket would cut short', () => {
+      adding(
+        { id: 'act', parentId: 'drafts', type: 'text', title: 'Act #2' },
+        { id: 'draft', parentId: 'drafts', type: 'text', title: 'Scene [draft]' }
+      )
+      const links = useDocumentLinks('s')
+      const [heading] = links.suggest('Cast list#cr', 'one')
+      expect(links.completion(heading, 'one')).toBeNull()
+      expect(links.completion(links.suggest('act', 'one')[0], 'one')).toBeNull()
+      expect(links.completion(links.suggest('scene', 'one')[0], 'one')).toBeNull()
+    })
+  })
+
   describe('chatLink', () => {
     it('writes a link the app copied as Markdown with the path the tools take', () => {
       const links = useDocumentLinks('s')

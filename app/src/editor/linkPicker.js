@@ -5,10 +5,12 @@
  * Typing `[[` in a paragraph opens a list of the project's documents under
  * the caret, which narrows as a name is typed after it, and a `#` goes on to
  * a document's headings (`[[Cast list#The crew`, or `[[#The crew` for this
- * one's). Enter or Tab puts in the one highlighted as a link, its words the
- * document's name or the heading's, in place of the `[[` and what was typed;
- * Escape puts the list away, leaving the text as typed, until the `[[` is
- * typed again. Not in code, where `[[` is code.
+ * one's). Enter puts in the one highlighted as a link, its words the
+ * document's name or the heading's, in place of the `[[` and what was typed.
+ * Tab fills in a document's name instead, with the list still open, for a
+ * `#` and a heading after it, and puts in a heading as Enter does. Escape
+ * puts the list away, leaving the text as typed, until the `[[` is typed
+ * again. Not in code, where `[[` is code.
  *
  * The list is the editor component's to show; this says where it is and
  * what has been typed, takes the keys the list needs while it shows, and
@@ -78,13 +80,27 @@ export function putLink(view, { from, to }, { href, words }) {
 }
 
 /**
+ * Put a name in place of what was typed after the `[[`, the caret after it:
+ * Tab's, the list left open to go on from it.
+ *
+ * @param {EditorView} view
+ * @param {Picking} picking
+ * @param {string} name
+ */
+export function putName(view, { from, to }, name) {
+  const start = from + 2
+  const tr = view.state.tr.insertText(name, start, to)
+  view.dispatch(tr.setSelection(TextSelection.create(tr.doc, start + name.length)).scrollIntoView())
+}
+
+/**
  * The picker, for a view.
  *
  * @param {Object} options
  * @param {(view: EditorView, picking: Picking|null) => void} options.update -
  *   The `[[` the caret is after, or none: the list shows or goes
- * @param {(key: 'up'|'down'|'pick') => boolean} options.key - A key the list
- *   takes while it shows; false when it showed nothing to take it
+ * @param {(key: 'up'|'down'|'pick'|'complete') => boolean} options.key - A key
+ *   the list takes while it shows; false when it showed nothing to take it
  * @returns {Plugin}
  */
 export function linkPicker({ update, key: take }) {
@@ -111,9 +127,11 @@ export function linkPicker({ update, key: take }) {
             ? 'down'
             : event.key === 'ArrowUp'
               ? 'up'
-              : event.key === 'Enter' || event.key === 'Tab'
+              : event.key === 'Enter'
                 ? 'pick'
-                : null
+                : event.key === 'Tab' && !event.shiftKey
+                  ? 'complete'
+                  : null
         return key !== null && take(key)
       },
       handleDOMEvents: {

@@ -9,8 +9,11 @@ import { useDocumentLinks } from './useDocumentLinks.js'
  *
  * As in a document (`editor/linkPicker`): typing `[[` lists the project's
  * documents, which narrow as a name is typed after it, and a `#` goes on to
- * a document's headings. Enter or Tab puts in the one highlighted in place of
- * the `[[` and what was typed, as the message holds a link (`chatLink`);
+ * a document's headings. Enter puts in the one highlighted in place of the
+ * `[[` and what was typed, as the message holds a link (`chatLink`). Tab
+ * fills in its name instead, with the list still open, for a `#` and a
+ * heading after it, or a folder's and one of its documents; a heading, which
+ * nothing comes after, Tab puts in as Enter does, and so too with `@`.
  * Escape puts the list away until the `[[` is typed again. Its keys are the
  * field's own while it is open, as the command menu's are (`useCommandMenu`).
  */
@@ -55,6 +58,8 @@ export function linkAtCaret(text, caret) {
  *   What a name could be, to link to or to attach
  * @param {(entry: LinkSuggestion, before: string, attach?: true) => string|null} options.textFor -
  *   What goes in for the one picked, given the draft before the `[[` or `@`
+ * @param {(entry: LinkSuggestion) => string|null} [options.complete] - What
+ *   Tab fills in after the `[[` for the one highlighted; null to put it in
  * @returns {{
  *   open: import('vue').ComputedRef<boolean>,
  *   entries: import('vue').ComputedRef<LinkSuggestion[]>,
@@ -63,7 +68,7 @@ export function linkAtCaret(text, caret) {
  *   onKeydown: (event: KeyboardEvent) => void,
  * }}
  */
-export function useLinkMenu(field, draft, { suggest, textFor }) {
+export function useLinkMenu(field, draft, { suggest, textFor, complete }) {
   /** Where the caret is, or null while the field is not focused or holds a selection. */
   const caret = ref(/** @type {number|null} */ (null))
   /** Where the `[[` Escape put the list away for starts. */
@@ -117,6 +122,27 @@ export function useLinkMenu(field, draft, { suggest, textFor }) {
   })
 
   /**
+   * Put text in place of the draft's from a place up to the caret, and the
+   * caret after it.
+   *
+   * @param {number} from
+   * @param {string} text
+   */
+  const put = async (from, text) => {
+    const end = caret.value
+    if (end === null) return
+    const to = from + text.length
+    draft.value = draft.value.slice(0, from) + text + draft.value.slice(end)
+    caret.value = to
+
+    await nextTick()
+    const el = field.value
+    if (!el) return
+    el.focus()
+    el.setSelectionRange(to, to)
+  }
+
+  /**
    * Put the one picked in place of the `[[` and what was typed, and the
    * caret after it.
    *
@@ -125,21 +151,22 @@ export function useLinkMenu(field, draft, { suggest, textFor }) {
   const pick = async index => {
     const at = spot.value
     const entry = entries.value[index]
-    const end = caret.value
-    if (!at || !entry || end === null) return
-    const text = draft.value
-    const before = text.slice(0, at.start)
+    if (!at || !entry || caret.value === null) return
+    const before = draft.value.slice(0, at.start)
     const link = at.attach ? textFor(entry, before, true) : textFor(entry, before)
-    if (!link) return
-    const to = at.start + link.length
-    draft.value = text.slice(0, at.start) + link + text.slice(end)
-    caret.value = to
+    if (link) await put(at.start, link)
+  }
 
-    await nextTick()
-    const el = field.value
-    if (!el) return
-    el.focus()
-    el.setSelectionRange(to, to)
+  /**
+   * Tab: the name of the one highlighted in place of what was typed after
+   * the `[[`, the list left open; or, with no name to fill in, it put in.
+   */
+  const fill = () => {
+    const at = spot.value
+    const entry = entries.value[active.value]
+    const name = at && entry && !at.attach ? complete?.(entry) : null
+    if (at && name) put(at.start + 2, name)
+    else pick(active.value)
   }
 
   /** @param {KeyboardEvent} event */
@@ -155,7 +182,7 @@ export function useLinkMenu(field, draft, { suggest, textFor }) {
         break
       case 'Tab':
         if (event.shiftKey) return
-        pick(active.value)
+        fill()
         break
       case 'Enter':
         if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return
@@ -180,7 +207,9 @@ const commanding = before => /^\s*\//.test(before)
 /**
  * The menu for a field a chat's message is written in: the box, or a message
  * being edited. `[[` opens the documents and folders a link could go to, put
- * in as a pasted link is, or as the path alone after a command. `@` opens the
+ * in as a pasted link is, or as the path alone after a command; Tab fills in
+ * a document's name, or its path where another goes by it, or a folder's
+ * path, to go on to a heading or into the folder. `@` opens the
  * documents alone, and the one picked is attached: its link with the `@`
  * before it. Not in a command, which takes a path, nor where nothing is
  * attached, as in what the model said.
@@ -207,5 +236,6 @@ export function useMessageLinks(storyId, field, draft, { attach: attaches = true
       const link = documentLinks.chatLink(`/${entry.href}`, entry.title)
       return link && attach ? `@${link}` : link
     },
+    complete: entry => documentLinks.completion(entry, '', { folders: true }),
   })
 }

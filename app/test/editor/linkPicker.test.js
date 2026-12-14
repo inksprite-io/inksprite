@@ -4,7 +4,7 @@ import { TextSelection } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 import { serializeMarkdown } from '../../src/editor/markdown.js'
 import { createEditorState } from '../../src/editor/state.js'
-import { linkPicker, pickingAt, putLink } from '../../src/editor/linkPicker.js'
+import { linkPicker, pickingAt, putLink, putName } from '../../src/editor/linkPicker.js'
 
 /** The state with the caret after `words`. */
 const after = (markdown, words) => {
@@ -54,10 +54,10 @@ describe('linkPicker', () => {
     return { view, calls }
   }
 
-  /** @param {EditorView} editorView @param {string} key */
-  const press = (editorView, key) =>
+  /** @param {EditorView} editorView @param {string} key @param {KeyboardEventInit} [init] */
+  const press = (editorView, key, init = {}) =>
     editorView.someProp('handleKeyDown', handle =>
-      handle(editorView, new KeyboardEvent('keydown', { key }))
+      handle(editorView, new KeyboardEvent('keydown', { key, ...init }))
     )
 
   it('says what `[[` opened as the text changes, and takes the list’s keys', () => {
@@ -66,8 +66,10 @@ describe('linkPicker', () => {
     expect(calls.update).toHaveBeenLastCalledWith(view, { from: 5, to: 10, query: 'Cas' })
     expect(press(view, 'ArrowDown')).toBe(true)
     expect(press(view, 'Enter')).toBe(true)
-    expect(calls.key.mock.calls).toEqual([['down'], ['pick']])
+    expect(press(view, 'Tab')).toBe(true)
+    expect(calls.key.mock.calls).toEqual([['down'], ['pick'], ['complete']])
     expect(press(view, 'a')).toBeFalsy()
+    expect(press(view, 'Tab', { shiftKey: true })).toBeFalsy()
   })
 
   it('leaves the keys to the editor when the list shows nothing', () => {
@@ -87,6 +89,17 @@ describe('linkPicker', () => {
     // Typed again, it opens again.
     view.dispatch(view.state.tr.insertText(' [[T'))
     expect(calls.update).toHaveBeenLastCalledWith(view, expect.objectContaining({ query: 'T' }))
+  })
+
+  it('puts a name in place of what was typed after the `[[`, the list still open', () => {
+    const { view, calls } = mount(after('See [[Ca here.', '[[Ca'))
+    putName(view, /** @type {any} */ (pickingAt(view.state)), 'Cast list')
+    expect(serializeMarkdown(view.state.doc)).toBe('See \\[\\[Cast list here.')
+    expect(calls.update).toHaveBeenLastCalledWith(view, {
+      from: 5,
+      to: 16,
+      query: 'Cast list',
+    })
   })
 
   it('puts the link picked in place of the `[[` and what was typed', () => {
