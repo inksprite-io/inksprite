@@ -881,8 +881,11 @@ describe('ChatMessage with a command of its own', () => {
 
   it('shows what a summary was told to favour', () => {
     const wrapper = summary({ input: 'Keep the names', keep: 2 })
+    const box = wrapper.find('[data-command-box]')
 
-    expect(wrapper.find('[data-command-box]').text()).toContain('Keep the names')
+    expect(box.text()).toContain('Keep the names')
+    expect(box.classes()).toContain('callout')
+    expect(box.attributes('data-callout')).toBe('command')
   })
 
   it('shows the box while the summary has not started', () => {

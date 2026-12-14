@@ -48,7 +48,9 @@ const putIn = node => node.marks.some(mark => mark.type.name === 'insertion')
 /**
  * Dice tags a model wrote (`utils/diceTags.js`) as they are said: the dice
  * that count, a list, and spaces after it to the tag's length, so that an
- * offset into the text is still one into the node. Any other text as it is.
+ * offset into the text is still one into the node. A list longer than its
+ * tag, of thirty dice or so, is how many they are, which is as much as a
+ * listener takes in. Any other text as it is.
  *
  * @param {string} text
  * @returns {string}
@@ -56,7 +58,9 @@ const putIn = node => node.marks.some(mark => mark.type.name === 'insertion')
 const diceSaid = text =>
   text.replace(DICE_TAG, tag => {
     const said = spokenDice(tag)
-    return said === null ? tag : said.padEnd(tag.length)
+    if (said === null) return tag
+    const short = said.length <= tag.length ? said : `${said.split(', ').length} dice`
+    return short.padEnd(tag.length)
   })
 
 /**
@@ -88,7 +92,7 @@ function spoken(node) {
 function hidden(quote) {
   const first = quote.firstChild
   if (!first?.isTextblock) return false
-  return Boolean(calloutMarker(first.textContent.trimStart())?.known?.hidden)
+  return Boolean(calloutMarker(spoken(first).trimStart())?.known?.hidden)
 }
 
 /**

@@ -315,5 +315,14 @@ describe('dice tool', () => {
         error: expect.stringMatching(/sides/i),
       })
     })
+
+    it('refuses a roll too long to work out in a moment', async () => {
+      expect(await executeDiceTool({ dice: Array(400).fill('d6').join('+') })).toEqual({
+        error: expect.stringMatching(/too long/i),
+      })
+      expect(await executeDiceTool({ dice: Array(300).fill('d6').join('+') })).not.toHaveProperty(
+        'error'
+      )
+    })
   })
 })

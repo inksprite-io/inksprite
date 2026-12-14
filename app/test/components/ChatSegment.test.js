@@ -1,8 +1,9 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest'
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import ChatSegment from '../../src/components/writer/chats/ChatSegment.vue'
 import { setTrialSkills } from '@/ai/skills/index.js'
+import { runCommand } from '@/ai/commands.js'
 import { TRIAL_SKILLS } from '../../harness/skills/trials.js'
 
 // Interpret's records, as the harness has it: a skill that asks a model.
@@ -79,6 +80,78 @@ describe('ChatSegment', () => {
     ).text()
 
     expect(text).toContain('Is the door locked?')
+  })
+
+  describe('as a callout', () => {
+    afterEach(() => vi.restoreAllMocks())
+
+    /** A roll as `/roll` makes one, every die coming up the same. */
+    const rolled = async (input, random = 0.5) => {
+      vi.spyOn(Math, 'random').mockReturnValue(random)
+      return show(ran(await runCommand({ name: 'roll', input })))
+    }
+
+    it('draws a command the chat knows in a box of its kind, its icon in the gutter', () => {
+      for (const [record, kind, icon] of [
+        [{ name: 'roll', input: '2d6', label: '2d6', result: '7' }, 'roll', 'd20'],
+        [{ name: 'roll-table', input: '"a knife" "a key"', result: 'a key' }, 'roll-table', 'd20'],
+        [
+          { name: 'oracle', input: 'Is it locked?', label: 'Is it locked?', result: 'no' },
+          'oracle',
+          'crystal-ball',
+        ],
+        [{ name: 'tarot', input: '', result: 'The Tower' }, 'tarot', 'tarot'],
+        [{ name: 'name', input: '', result: 'Ada' }, 'names', 'names'],
+      ]) {
+        const box = show(ran(record)).find('.callout')
+        expect(box.attributes('data-callout'), kind).toBe(kind)
+        expect(box.attributes('data-answer'), kind).toBeDefined()
+        expect(box.find('.callout-icon').attributes('data-icon'), kind).toBe(icon)
+      }
+
+      const other = show(
+        ran({ name: 'director', input: 'Wrap it up', result: 'Wrap it up', label: 'Wrap it up' })
+      ).find('.callout')
+      expect(other.attributes('data-callout')).toBe('command')
+      expect(other.attributes('data-answer')).toBeUndefined()
+      expect(other.find('.callout-icon').exists()).toBe(false)
+    })
+
+    it('titles a roll with what was asked, then its dice', async () => {
+      const wrapper = await rolled('d20+3 Does it hit?')
+
+      expect(wrapper.find('.callout-title').text()).toBe('Does it hit? · d20+3')
+    })
+
+    it('draws a group of dice for each term, and the total on a die under the first', async () => {
+      const wrapper = await rolled('3d6 + 2d4 + 1')
+      const groups = wrapper.findAll('[data-dice] .dice-row')
+
+      expect(groups.map(group => group.findAll('.die').length)).toEqual([3, 2])
+      expect(groups[0].find('.die').attributes('data-die')).toBe('d6')
+      expect(groups[1].find('.die').attributes('data-die')).toBe('d4')
+      expect(wrapper.find('[data-total] .die-token.die-total').text()).toBe('19')
+    })
+
+    it('draws a lone die, with no total under one die that is the whole roll', async () => {
+      const d20 = await rolled('d20')
+      expect(d20.findAll('.die').map(die => die.text())).toEqual(['11'])
+      expect(d20.find('[data-total]').exists()).toBe(false)
+
+      const advantage = await rolled('d20a')
+      expect(advantage.findAll('.die')).toHaveLength(2)
+      expect(advantage.findAll('s.die[data-dropped]')).toHaveLength(1)
+      expect(advantage.find('[data-total]').exists()).toBe(false)
+
+      const added = await rolled('d20+2')
+      expect(added.find('[data-total]').text()).toBe('13')
+    })
+
+    it('marks a d20’s natural 20 and natural 1, and no other die’s', async () => {
+      expect((await rolled('d20', 0.99)).find('.die').attributes('data-crit')).toBe('high')
+      expect((await rolled('d20', 0)).find('.die').attributes('data-crit')).toBe('low')
+      expect((await rolled('d6', 0.99)).find('.die').attributes('data-crit')).toBeUndefined()
+    })
   })
 
   it('shows no dice under a total the writer changed', () => {

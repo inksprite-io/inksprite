@@ -44,10 +44,13 @@ export function rollD100() {
  * nothing at a table needs two hundred dice, and a mistyped `300d6` should
  * come back as a mistake rather than as a number nobody wanted. A die can be
  * as large as anybody likes, short of where a total of the most dice would
- * stop being a whole number counted exactly.
+ * stop being a whole number counted exactly. And a line is as long as any
+ * roll needs, short of one that would take the page a while to work out:
+ * the most dice it has room for, all of the largest, still add up exactly.
  */
 const MAX_DICE = 100
 const MAX_SIDES = 1_000_000_000_000
+const MAX_NOTATION = 1000
 
 /**
  * Dice, and any run of advantage and burden letters after them, at the point
@@ -154,6 +157,11 @@ class NotationError extends Error {}
 export function parseDice(notation) {
   const written = (notation || '').trim()
   if (!written) return { error: 'Say what to roll, like 3d6+2.' }
+  if (written.length > MAX_NOTATION) {
+    return {
+      error: `That roll is too long. Keep it under ${MAX_NOTATION.toLocaleString('en-US')} characters.`,
+    }
+  }
 
   // The notation without its spaces, and for each place in it whether a space
   // was written beside it, which a sign there reads.
@@ -363,7 +371,8 @@ function diceTerm(written, count, sides, letters) {
  * next so many, in the order written.
  *
  * Null where the dice are not as many as the notation throws, as in a roll
- * saved by a version that read the notation another way.
+ * saved by a version that read the notation another way, or are not faces
+ * its dice have, as in a chat file made by hand.
  *
  * @param {DiceNotation} asked
  * @param {Record<string, number[]>} dice - What the dice came up, by kind
@@ -377,8 +386,12 @@ function facesByTerm(asked, dice) {
   for (const term of asked.dice) {
     const kind = `d${term.sides}`
     const from = taken[kind] ?? 0
-    const thrown = (dice[kind] ?? []).slice(from, from + term.count)
+    const all = dice && Object.hasOwn(dice, kind) ? dice[kind] : []
+    const thrown = Array.isArray(all) ? all.slice(from, from + term.count) : []
     if (thrown.length !== term.count) return null
+    if (!thrown.every(face => Number.isSafeInteger(face) && face >= 1 && face <= term.sides)) {
+      return null
+    }
     faces.set(term, thrown)
     taken[kind] = from + term.count
   }
@@ -516,7 +529,7 @@ export function rollDice(notation) {
  * @param {DiceNotation} asked
  * @returns {boolean}
  */
-export function isLoneDie(asked) {
+export function throwsOneDie(asked) {
   return asked.tree.type === 'dice' && asked.dice[0].count === 1
 }
 
@@ -528,9 +541,9 @@ export function isLoneDie(asked) {
  * Null for a roll whose dice this notation doesn't throw.
  *
  * @param {DiceRoll} roll
- * @returns {{alone: boolean, lone: boolean, terms: TermThrown[]}|null} `alone`
+ * @returns {{alone: boolean, oneThrown: boolean, terms: TermThrown[]}|null} `alone`
  *   where the notation is one dice term and nothing else, whose dice make the
- *   total, and `lone` where that term is one die (`isLoneDie`)
+ *   total, and `oneThrown` where that term is one die (`throwsOneDie`)
  */
 function thrownByTerm(roll) {
   const asked = parseDice(roll.roll)
@@ -541,7 +554,7 @@ function thrownByTerm(roll) {
 
   return {
     alone,
-    lone: isLoneDie(asked),
+    oneThrown: throwsOneDie(asked),
     terms: asked.dice.map(term => {
       const thrown = faces.get(term) ?? []
       const counted = countedAt(term, thrown)
@@ -574,8 +587,8 @@ function thrownByTerm(roll) {
 export function workingOf(roll) {
   const thrown = thrownByTerm(roll)
   if (!thrown) return []
-  const { alone, lone, terms } = thrown
-  if (lone) return []
+  const { alone, oneThrown, terms } = thrown
+  if (oneThrown) return []
 
   return terms.map(({ term, dropped, kept }) => {
     /** @type {WorkingPart[]} */
@@ -634,7 +647,8 @@ export function diceOf(roll) {
 /**
  * Whether a roll's total is one die as it came up: the notation is one term
  * of dice and nothing else, and one of its dice counts, as in `d20`, `d20a`,
- * `d20b` or `d6`. Its die says all the total would.
+ * `d20b` or `d6`. Its die says all the total would. More than `throwsOneDie`
+ * takes in: a `d20a` throws two.
  *
  * @param {DiceRoll} roll
  * @returns {boolean}

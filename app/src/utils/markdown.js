@@ -44,9 +44,10 @@
  * line as its title, and the rest of the quote in it, read as any quote's
  * words are. Obsidian's `-` after the kind folds it away until it is
  * opened, and `+` lets an open one be folded. A spoiler, `> [!spoiler] GM
- * Notes`, is always folded, in a quiet box of its own: what a reply keeps
+ * Notes`, is a callout folded whatever its marker says: what a reply keeps
  * from the writer until they open it. Being a quote, it is folded from its
- * first line, so nothing in it shows while a reply is still being written. *
+ * first line, so nothing in it shows while a reply is still being written.
+ *
  * A dice tag, `<dice type="d6" results="5 3 6 4" />`, is the one tag drawn
  * rather than escaped (`utils/diceTags.js`), and only when it says dice that
  * could have come up: what goes into the page is its numbers, on dice drawn
@@ -145,10 +146,11 @@ const math = [
   },
 ]
 
-/**
- * A line of nothing but dice tags, and the newline that ends it.
- */
-const DICE_LINE = /^ {0,3}((?:<dice\b[^<>]*>(?:<\/dice>)?[ \t]*)+)(?:\n|$)/i
+/** A line of nothing but dice tags, and the newline that ends it. */
+const DICE_LINE = new RegExp(String.raw`^ {0,3}((?:${DICE_TAG.source}[ \t]*)+)(?:\n|$)`, 'i')
+
+/** A dice tag where reading has got to. */
+const DICE_TAG_AT = new RegExp(`^${DICE_TAG.source}`, 'i')
 
 /**
  * The dice the lines of tags at the start of `src` say, a group for each tag:
@@ -174,6 +176,30 @@ function diceLinesAt(src) {
 }
 
 /**
+ * Lines already judged, by what they say: marked asks where a line of dice
+ * starts from every paragraph before it, and a reply can have thousands.
+ *
+ * @type {Map<string, boolean>}
+ */
+const judged = new Map()
+
+/**
+ * Whether a line is nothing but dice tags, every one of them dice.
+ *
+ * @param {string} line
+ * @returns {boolean}
+ */
+function isDiceLine(line) {
+  let dice = judged.get(line)
+  if (dice === undefined) {
+    if (judged.size >= 1000) judged.clear()
+    dice = Boolean(diceLinesAt(line))
+    judged.set(line, dice)
+  }
+  return dice
+}
+
+/**
  * Dice tags, as marked extensions: lines of them a block of their own, which
  * stops a paragraph where it starts, as a formula's line does, and so stands
  * under a callout's title, a roll's groups of dice side by side where they
@@ -191,9 +217,10 @@ const dice = [
     // at a line nothing then takes.
     start(src) {
       const blank = src.search(/\n[ \t]*\n/)
-      const paragraph = blank < 0 ? src : src.slice(0, blank)
-      for (const line of paragraph.matchAll(/\n(?= {0,3}<dice\b)/gi)) {
-        if (diceLinesAt(src.slice(line.index + 1))) return line.index + 1
+      const end = blank < 0 ? src.length : blank
+      const lines = /\n( {0,3}<dice\b[^\n]*)/gi
+      for (let line = lines.exec(src); line && line.index < end; line = lines.exec(src)) {
+        if (isDiceLine(line[1])) return line.index + 1
       }
       return undefined
     },
@@ -217,7 +244,7 @@ const dice = [
       return at < 0 ? undefined : at
     },
     tokenizer(src) {
-      const tag = /^<dice\b[^<>]*>(?:<\/dice>)?/i.exec(src)
+      const tag = DICE_TAG_AT.exec(src)
       const row = tag && readDiceTag(tag[0])
       return row ? { type: 'dice', raw: /** @type {RegExpExecArray} */ (tag)[0], row } : undefined
     },
@@ -225,8 +252,11 @@ const dice = [
   },
 ]
 
-/** A roll's total as a paragraph has it: a number and nothing else, bold or not. */
-const TOTAL = /^[-−]?\d[\d,]*$/
+/**
+ * A roll's total as a paragraph has it: a number and nothing else, bold or
+ * not, and no longer than the most dice of the largest kind come to.
+ */
+const TOTAL = /^[-−]?\d[\d,]{0,29}$/
 
 /**
  * Mark a roll's total among blocks: a paragraph that is only a number,
@@ -367,9 +397,9 @@ const reader = new Marked({
     // digits, `_` and `-` by its pattern, and escaped all the same. An
     // answer's icon stands in a gutter of its own, beside what was asked and
     // what came back; any other's on its title's line.
-    // One that folds is a `<details>`, its title the summary a click on opens
-    // it by, and a spoiler that in a quiet box of its own, folded whatever
-    // its marker says.
+    // One that folds is a `<details>`, its title the summary a click opens it
+    // by, an answer's icon in it too, since only the summary shows while it
+    // is folded; and a spoiler is one, folded whatever its marker says.
     blockquote(token) {
       const callout = calloutOf(token)
       if (!callout) return false
@@ -377,26 +407,19 @@ const reader = new Marked({
         this.parser.parseInline(callout.title).trim() || escapeHtml(calloutTitle(callout.kind))
       const words = this.parser.parseInline(callout.after).trim()
       const body = (words ? `<p>${words}</p>\n` : '') + this.parser.parse(callout.blocks)
-      if (callout.known?.hidden) {
-        return (
-          `<details class="spoiler" data-callout="${escapeHtml(callout.kind)}">` +
-          `<summary class="spoiler-title">` +
-          `<i class="pi pi-chevron-right spoiler-chevron" aria-hidden="true"></i>` +
-          `<span>${title}</span></summary>` +
-          `<div class="spoiler-body">${body}</div></details>\n`
-        )
-      }
+      const fold = callout.known?.hidden ? '-' : callout.fold
       const answer = Boolean(callout.known?.answer)
       const icon = calloutIcon(callout.known)
-      const [box, head] = callout.fold ? ['details', 'summary'] : ['div', 'p']
-      const fold = callout.fold
+      const [box, head] = fold ? ['details', 'summary'] : ['div', 'p']
+      const [gutter, titled] = answer && !fold ? [icon, ''] : ['', icon]
+      const chevron = fold
         ? '<i class="pi pi-chevron-down callout-fold" aria-hidden="true"></i>'
         : ''
       return (
         `<${box} class="callout" data-callout="${escapeHtml(callout.kind)}"` +
-        `${answer ? ' data-answer' : ''}${callout.fold === '+' ? ' open' : ''}>` +
-        `${answer ? icon : ''}<${head} class="callout-title">${answer ? '' : icon}` +
-        `<span>${title}</span>${fold}</${head}>` +
+        `${answer ? ' data-answer' : ''}${fold === '+' ? ' open' : ''}>` +
+        `${gutter}<${head} class="callout-title">${titled}` +
+        `<span>${title}</span>${chevron}</${head}>` +
         `${body.trim() ? `<div class="callout-body">${body}</div>` : ''}</${box}>\n`
       )
     },

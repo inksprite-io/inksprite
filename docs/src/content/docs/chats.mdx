@@ -34,7 +34,8 @@ own, is typeset, in your messages and the model's. Copying a formula copies its
 TeX.
 
 A diagram the model writes in Mermaid is drawn once it has finished writing
-it: see [Diagrams](/editor/#diagrams).
+it: see [Diagrams](/editor/#diagrams). Boxes, dice and spoilers in a reply are
+[below](#callouts-dice-and-spoilers).
 
 ## The chat list
 
@@ -380,13 +381,43 @@ your own [skills](/skills/#make-your-own) do ask for one.
 `/fork` is a message of its own, and everything after it, lines and all, goes
 to the fork.
 **Ask again** on an answer asks again, and **Edit command** changes the
-question but keeps the answer. A roll shows its dice above its total, a line
-for each set, with the ones it dropped first and struck through. **Edit turn**
-has them as text, the dropped dice between `~~`: change a die and the total is
-worked out again, or change only the total to keep your own number. Your own [skills](/skills/), and the prompts of
+question but keeps the answer. A roll draws its dice above its total, each in
+its shape, a d6 with its pips and any other die round, with the ones it
+dropped first and greyed. A d20 that comes up 20 is gold, and one that comes
+up 1 red. **Edit turn** has them as text, the dropped dice between `~~`:
+change a die and the total is worked out again, or change only the total to
+keep your own number. Your own [skills](/skills/), and the prompts of
 [MCP servers](/mcp/) you've connected, are in the list too.
 
 <Screenshot name="chat-command-menu" alt="The commands, listed as / is typed" />
+
+## Callouts, dice and spoilers
+
+A quote whose first line names a kind is drawn as a box, as GitHub and
+Obsidian draw them:
+
+```
+> [!warning] The bridge
+> It won't hold two at once.
+```
+
+`note`, `tip`, `important`, `warning` and `caution` are GitHub's. `roll`,
+`roll-table`, `oracle`, `tarot` and `names` have the icons your own commands
+have, so a roll the model makes in the open looks like yours. Any other kind
+is a plain box under its name. A `-` after the kind folds the box until you
+open it, as in `> [!note]- Details`, and a `+` lets an open box fold.
+
+A spoiler, `> [!spoiler] GM Notes`, is always folded. It isn't read aloud, and
+[Find in chat](#find-in-a-chat) goes to its title without opening it.
+
+When the model rolls with **RPG Tools**, it gets a tag for each set of dice,
+like `<dice type="d6" results="5 3 6 4" />`. Wherever it puts the tag, on a
+line of its own or in a sentence, the chat draws the dice. A number on the
+line under them is drawn as their total.
+
+The model writes these only when it's asked to. Say what you want in your
+profile's [prompt](#profiles), such as "Show each roll in a `> [!roll]` box
+with its dice tags."
 
 ## Compact a long chat
 

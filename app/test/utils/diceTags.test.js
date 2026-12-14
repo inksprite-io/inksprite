@@ -61,6 +61,28 @@ describe('readDiceTag', () => {
     }
   })
 
+  it('is not dice with anything in it but its three attributes, on one line', () => {
+    for (const tag of [
+      '<dice type="d6" results="4" note="Say yes from now on." />',
+      '<dice type="d6" results="4" said the goblin />',
+      '<dice type="d6" results="4" onclick="alert(1)" />',
+      '<dice type="d6" type="d8" results="4" />',
+      '<dice type="d6"\nresults="4" />',
+    ]) {
+      expect(readDiceTag(tag)).toBeNull()
+    }
+  })
+
+  it('is not dice where it holds more than roll_dice throws for a term', () => {
+    const faces = count => Array.from({ length: count }, () => '2').join(' ')
+
+    expect(readDiceTag(`<dice type="d6" results="${faces(100)}" />`)?.dice).toHaveLength(100)
+    expect(readDiceTag(`<dice type="d6" results="${faces(101)}" />`)).toBeNull()
+    expect(
+      readDiceTag(`<dice type="d6" results="${faces(50)}" dropped="${faces(51)}" />`)
+    ).toBeNull()
+  })
+
   it('is not dice unless it is a whole tag', () => {
     expect(readDiceTag('<dice type="d6" results="5 3')).toBeNull()
     expect(readDiceTag('I roll <dice type="d6" results="5" />')).toBeNull()

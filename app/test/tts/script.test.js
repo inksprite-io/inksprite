@@ -117,6 +117,17 @@ describe('blocksOf', () => {
     ])
   })
 
+  it('says how many dice there are where their list is longer than their tag', () => {
+    const faces = Array.from({ length: 40 }, () => '3').join(' ')
+    const markdown = `> [!roll] A lot\n> <dice type="d6" results="${faces}" />\n> 120`
+    const doc = parseMarkdown(markdown)
+    const [block] = blocksOfDoc(doc)
+
+    expect(block.text.split('\n').map(line => line.trim())).toEqual(['A lot', '40 dice', '120'])
+    // Still in step: the total is read from where it stands.
+    expect(doc.textBetween(block.to - 3, block.to)).toBe('120')
+  })
+
   it('reads nothing a spoiler holds, its title neither', () => {
     const markdown =
       'The cave is quiet.\n\n> [!spoiler] GM Notes\n> The goblins wait.\n>\n> They have a key.\n\nWhat do you do?\n\n> [!note]- Details\n> Mind the gap.'
@@ -126,6 +137,8 @@ describe('blocksOf', () => {
       'What do you do?',
       'Details\nMind the gap.',
     ])
+    // One without a title, its words straight under its marker.
+    expect(textsOf('> [!spoiler]\n> The butler did it.\n\nWho?')).toEqual(['Who?'])
   })
 
   it('keeps nothing empty', () => {

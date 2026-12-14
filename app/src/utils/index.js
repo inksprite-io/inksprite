@@ -13,6 +13,9 @@
  * - **diagramTheme** - How a diagram looks: its colours worked out from the page's ground and its words, in either theme
  * - **diagramSvg** - A drawing as Mermaid makes it, finished to be shown: its lines cut under the words on them, its size written on it
  * - **diagramGuard** - A diagram that stopped the app noted, and not drawn again
+ * - **callouts** - A quote whose first line names a kind, `> [!note]`: its kinds, icons and titles, and whether it folds
+ * - **diceTags** - The `<dice>` tag a reply writes for a term's dice, read strictly, written for `roll_dice`, and said aloud
+ * - **diceDrawing** - Dice drawn as HTML: each die in its shape, a d6 with pips, any other a round token, only whole numbers
  * - **contents** - A document's contents as a list: headings or bookmarks set in under what holds them, no more of somebody else's file than is drawn, and which of them the reader is in as a view scrolls
  * - **partialJson** - The strings in JSON that has not finished arriving
  * - **plainCopy** - A deep copy of a row, as JSON would have it, without writing it out as JSON

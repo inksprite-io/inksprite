@@ -78,6 +78,24 @@ describe('diceHtml', () => {
     expect(kept.tagName).toBe('SPAN')
   })
 
+  it('puts nothing but whole numbers into the page, whatever a stored roll says', () => {
+    const meta = '<meta http-equiv="refresh" content="0;url=https://example.com/">'
+    const holder = document.createElement('div')
+    holder.innerHTML = diceHtml({
+      sides: 6,
+      dice: /** @type {any} */ ([
+        { face: meta },
+        { face: '__proto__' },
+        { face: 2.5 },
+        { face: 3 },
+      ]),
+    })
+
+    expect(holder.querySelector('meta')).toBeNull()
+    expect([...holder.children].map(die => die.textContent)).toEqual(['3'])
+    expect(diceHtml({ sides: /** @type {any} */ ('<b>'), dice: [{ face: 3 }] })).toBe('')
+  })
+
   it('draws the dice in the order given', () => {
     const faces = draw({ sides: 8, dice: [{ face: 2, dropped: true }, { face: 7 }, { face: 5 }] })
 

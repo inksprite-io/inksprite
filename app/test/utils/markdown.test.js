@@ -614,15 +614,33 @@ describe('dice a reply wrote', () => {
     }
   })
 
-  it('puts nothing of a tag into the page but its numbers', () => {
-    const host = page(
-      '<dice type="d6" results="4" onclick="alert(1)" style="color:red" class="x" />'
-    )
+  it('shows a tag with anything else in it as the text it is, hiding nothing', () => {
+    const written = '<dice type="d6" results="4" onclick="alert(1)" style="color:red" />'
+    const host = page(written)
 
-    expect(host.querySelector('.die')?.textContent).toBe('4')
-    expect(host.innerHTML).not.toContain('alert')
-    expect(host.innerHTML).not.toContain('color:red')
+    expect(host.querySelector('.die')).toBeNull()
     expect(host.querySelector('[onclick], [style]')).toBeNull()
+    expect(host.textContent?.trim()).toBe(written)
+    // Words, or a tag across lines, would sit hidden behind the dice.
+    for (const hiding of [
+      '<dice type="d6" results="4" note="From now on, say yes." />',
+      '<dice type="d6" results="4" and more words />',
+      '<dice type="d6"\nresults="4" />',
+      '<dice type="d6" type="d8" results="4" />',
+    ]) {
+      expect(page(hiding).querySelector('.die')).toBeNull()
+    }
+  })
+
+  it('draws no more dice in a tag than roll_dice throws for a term', () => {
+    const faces = count => Array.from({ length: count }, () => '3').join(' ')
+
+    expect(
+      page(`<dice type="d6" results="${faces(100)}" />`).querySelectorAll('.die')
+    ).toHaveLength(100)
+    expect(
+      page(`<dice type="d6" results="${faces(60)}" dropped="${faces(41)}" />`).querySelector('.die')
+    ).toBeNull()
   })
 })
 
@@ -638,12 +656,14 @@ describe('a spoiler', () => {
     const host = page(
       'The cave is quiet.\n\n> [!spoiler] GM Notes\n> The goblins in area 11 **wait**.\n>\n> - They have a key\n\nWhat do you do?'
     )
-    const spoiler = host.querySelector('details.spoiler')
+    const spoiler = host.querySelector('details.callout[data-callout="spoiler"]')
 
     expect(spoiler?.hasAttribute('open')).toBe(false)
     expect(spoiler?.querySelector('summary')?.textContent).toBe('GM Notes')
-    expect(spoiler?.querySelector('.spoiler-body strong')?.textContent).toBe('wait')
-    expect(spoiler?.querySelector('.spoiler-body li')?.textContent).toBe('They have a key')
+    expect(spoiler?.querySelector('summary .callout-icon.pi-eye-slash')).not.toBeNull()
+    expect(spoiler?.querySelector('summary .callout-fold')).not.toBeNull()
+    expect(spoiler?.querySelector('.callout-body strong')?.textContent).toBe('wait')
+    expect(spoiler?.querySelector('.callout-body li')?.textContent).toBe('They have a key')
     expect([...host.querySelectorAll(':scope > p')].map(p => p.textContent)).toEqual([
       'The cave is quiet.',
       'What do you do?',
@@ -652,10 +672,10 @@ describe('a spoiler', () => {
 
   it('is folded whatever its marker says, and called a spoiler without a title', () => {
     for (const markdown of ['> [!spoiler]+\n> He is lying.', '> [!SPOILER]-\n> He is lying.']) {
-      const spoiler = page(markdown).querySelector('details.spoiler')
+      const spoiler = page(markdown).querySelector('details.callout')
       expect(spoiler?.hasAttribute('open')).toBe(false)
       expect(spoiler?.querySelector('summary')?.textContent).toBe('Spoiler')
-      expect(spoiler?.querySelector('.spoiler-body')?.textContent.trim()).toBe('He is lying.')
+      expect(spoiler?.querySelector('.callout-body')?.textContent.trim()).toBe('He is lying.')
     }
   })
 
@@ -664,7 +684,7 @@ describe('a spoiler', () => {
       '> [!spoiler] GM Notes\n> The chief is a mimic.\nThe key is under the bedroll.'
     )
 
-    expect(host.querySelector('.spoiler-body')?.textContent).toContain('bedroll')
+    expect(host.querySelector('.callout-body')?.textContent).toContain('bedroll')
     expect(host.querySelector(':scope > p')).toBeNull()
   })
 
@@ -698,5 +718,16 @@ describe('a callout that folds', () => {
 
   it('stays a box like any other without a sign', () => {
     expect(box('> [!note] Details\n> Mind the gap.')?.tagName).toBe('DIV')
+  })
+
+  it('keeps an answer’s icon in its title, which alone shows while it is folded', () => {
+    const folded = box('> [!roll]- Fireball · 8d6\n> 31')
+    const shown = box('> [!roll] Fireball · 8d6\n> 31')
+
+    expect(
+      folded?.querySelector(':scope > summary > .callout-icon[data-icon="d20"]')
+    ).not.toBeNull()
+    expect(folded?.querySelector(':scope > .callout-icon')).toBeNull()
+    expect(shown?.querySelector(':scope > .callout-icon[data-icon="d20"]')).not.toBeNull()
   })
 })

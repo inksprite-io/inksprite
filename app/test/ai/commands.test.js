@@ -1248,6 +1248,33 @@ describe('/roll', () => {
     expect(renderCommand(fudged)).toBe('<roll>\n3d6\n18\n</roll>')
   })
 
+  it('draws no dice a stored roll says that its dice could not have come up', () => {
+    const stored = dice => ({
+      name: 'roll',
+      input: 'd6',
+      result: '3',
+      roll: { roll: 'd6', dice, total: 3 },
+    })
+
+    for (const dice of [
+      { d6: ['<meta http-equiv="refresh" content="0;url=https://example.com/">'] },
+      { d6: ['__proto__'] },
+      { d6: [9] },
+      { d6: '3' },
+      { d6: 3 },
+      null,
+    ]) {
+      expect(rollWorking(/** @type {any} */ (stored(dice)))).toEqual({
+        dice: [],
+        written: '',
+        oneDie: false,
+      })
+    }
+    expect(rollWorking(/** @type {any} */ (stored({ d6: [3] }))).dice).toEqual([
+      { sides: 6, dice: [{ face: 3 }] },
+    ])
+  })
+
   it('answers a question on one die with the die', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.5)
 

@@ -15,7 +15,10 @@
  * `<dice …></dice>` all read alike; but every number has to be a whole one
  * from 1 to the die's sides, or the tag is not dice and stays the text it was
  * written as. A d6 that came up 9 is a mistake, and should look like one
- * rather than like a roll.
+ * rather than like a roll. So does a tag with anything in it but its three
+ * attributes, one across lines, or one of more dice than `roll_dice` throws
+ * for a term: what a tag holds is hidden behind its dice, and words hidden
+ * there would still reach the model on every later turn.
  *
  * Nothing of a tag goes into the page but its numbers.
  */
@@ -23,31 +26,46 @@
 /** @typedef {import('@/ai/tools/rpg/index.js').DiceRow} DiceRow */
 
 /**
- * A dice tag, wherever it is: the opening tag, closed by itself or by a
- * closing tag straight after. Its attributes are read by `readDiceTag`.
+ * A dice tag, wherever it is: the opening tag, on one line and no longer
+ * than the most dice make one, closed by itself or by a closing tag straight
+ * after. What it says is read by `readDiceTag`.
  */
-export const DICE_TAG = /<dice\b[^<>]*>(?:<\/dice>)?/gi
+export const DICE_TAG = /<dice\b[^<>\n]{0,4000}>(?:<\/dice>)?/gi
 
 /** A whole tag and nothing else, with what is between its name and its end. */
-const WHOLE_TAG = /^<dice\b([^<>]*?)\/?>(?:<\/dice>)?$/i
+const WHOLE_TAG = /^<dice\b([^<>\n]{0,4000})>(?:<\/dice>)?$/i
 
-/** One attribute: its name, and its value in either quote or none. */
-const ATTRIBUTE = /([a-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+))/gi
+/** The most dice a tag says, as many as `roll_dice` throws for a term. */
+const MOST_DICE = 100
 
 /**
- * A tag's attributes by name, in lower case; the first of a name stands.
+ * One of a tag's attributes where reading has got to: its name, and its value
+ * in either quote or none. Only the three a tag has.
+ */
+const ATTRIBUTE = /\s+(type|results|dropped)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+))/iy
+
+/**
+ * A tag's attributes by name, in lower case, if it has nothing else in it:
+ * no other attribute, no words, and none of the three twice.
  *
- * @param {string} written
- * @returns {Map<string, string>}
+ * @param {string} written - What is between the tag's name and its end
+ * @returns {Map<string, string>|null}
  */
 function attributesOf(written) {
   /** @type {Map<string, string>} */
   const found = new Map()
-  for (const [, name, double, single, bare] of written.matchAll(ATTRIBUTE)) {
+  let at = 0
+  for (;;) {
+    ATTRIBUTE.lastIndex = at
+    const one = ATTRIBUTE.exec(written)
+    if (!one) break
+    const [, name, double, single, bare] = one
     const key = name.toLowerCase()
-    if (!found.has(key)) found.set(key, double ?? single ?? bare ?? '')
+    if (found.has(key)) return null
+    found.set(key, double ?? single ?? bare ?? '')
+    at = ATTRIBUTE.lastIndex
   }
-  return found
+  return /^\s*\/?$/.test(written.slice(at)) ? found : null
 }
 
 /**
@@ -79,6 +97,7 @@ export function readDiceTag(tag) {
   const whole = WHOLE_TAG.exec(tag.trim())
   if (!whole) return null
   const attributes = attributesOf(whole[1])
+  if (!attributes) return null
 
   const kind = /^d?(\d+)$/i.exec((attributes.get('type') ?? '').trim())
   const sides = kind ? Number(kind[1]) : NaN
@@ -87,6 +106,7 @@ export function readDiceTag(tag) {
   const results = facesOf(attributes.get('results') ?? '', sides)
   const dropped = facesOf(attributes.get('dropped') ?? '', sides)
   if (!results?.length || !dropped) return null
+  if (results.length + dropped.length > MOST_DICE) return null
 
   return {
     sides,

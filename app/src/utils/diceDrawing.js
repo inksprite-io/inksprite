@@ -13,8 +13,10 @@
  * as text. A d100's 100 is 00, as the die has it; any other die's is 100.
  *
  * HTML rather than a component, so that a roll's box (`ChatSegment`) and
- * markdown made into HTML draw them alike. Only numbers go into it, which
- * have nothing in them to escape. Drawn by `.die` in `style.css`.
+ * markdown made into HTML draw them alike. Only whole numbers go into it,
+ * which have nothing in them to escape: a die whose face isn't one, as a
+ * roll from a chat file made by hand may say, is left out. Drawn by `.die`
+ * in `style.css`.
  */
 
 /** @typedef {import('@/ai/tools/rpg/index.js').DiceRow} DiceRow */
@@ -156,7 +158,8 @@ function dieHtml(sides, { face, dropped }) {
       : ''
   const number = `<span class="die-face">${sides === 100 && face === 100 ? '00' : face}</span>`
 
-  const pips = sides === 6 ? PIPS[/** @type {1|2|3|4|5|6} */ (face)] : undefined
+  const pips =
+    sides === 6 && Object.hasOwn(PIPS, face) ? PIPS[/** @type {1|2|3|4|5|6} */ (face)] : undefined
   if (pips) {
     const dots = pips.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.5"/>`).join('')
     const drawn = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="7" width="86" height="86" rx="18"/>${dots}</svg>`
@@ -180,5 +183,9 @@ function dieHtml(sides, { face, dropped }) {
  * @returns {string} HTML
  */
 export function diceHtml({ sides, dice }) {
-  return dice.map(die => dieHtml(sides, die)).join('')
+  if (!Number.isSafeInteger(sides)) return ''
+  return dice
+    .filter(die => Number.isSafeInteger(die.face))
+    .map(die => dieHtml(sides, die))
+    .join('')
 }

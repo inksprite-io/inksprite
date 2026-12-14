@@ -97,7 +97,7 @@ import {
   workingText,
   diceOf,
   totalIsOneDie,
-  isLoneDie,
+  throwsOneDie,
   DEFAULT_TAROT_DECK,
   LIKELIHOOD_TARGETS,
   MAX_TABLE_OPTIONS,
@@ -439,7 +439,7 @@ function readRoll(input, written, before) {
   const asked = parseRoll(input)
   const parsed = 'error' in asked ? null : parseDice(asked.notation)
   const notation = parsed && !('error' in parsed) ? parsed : null
-  if (notation && isLoneDie(notation) && !lines.length && total !== undefined) {
+  if (notation && throwsOneDie(notation) && !lines.length && total !== undefined) {
     lines.push(String(total))
   }
   const thrown = thrownIn(lines, notation)

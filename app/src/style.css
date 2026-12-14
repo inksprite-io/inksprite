@@ -425,7 +425,8 @@
   padding-left: 3.375rem;
 }
 
-.callout[data-answer] > .callout-icon {
+.callout[data-answer] > .callout-icon,
+.callout[data-answer] > summary > .callout-icon {
   position: absolute;
   top: 0.625rem;
   left: 0.75rem;
@@ -469,13 +470,6 @@
   color: var(--p-surface-100);
 }
 
-/* Dice (utils/diceDrawing.js): each die in its shape, or its pips, or a
-   round token for a die with no shape of its own, which a long number
-   stretches into a pill. Soft in a roll's blue, its number in the size of
-   a roll's total, monospace, whose digits sit in the middle of their room
-   where a 1 or a 7 in the text's face leans; gold for a natural 20 and red
-   for a natural 1, what a reader looks for in the dice; faint where the roll
-   dropped it. */
 /* A roll's dice, a group for each of its terms: groups side by side where
    they fit, further apart than the dice in one, and a group that won't fit
    beside the last on a line of its own, before any group's dice wrap; one
@@ -493,6 +487,12 @@
   min-width: 0;
 }
 
+/* Dice (utils/diceDrawing.js): each die in its shape, its corners rounded,
+   or its pips, or a round token for a die with no shape of its own, which a
+   long number stretches into a pill. Soft in a roll's blue, its number
+   monospace, whose digits sit in the middle of their room where a 1 or a 7
+   in the text's face leans; a d20's natural 20 gold and its natural 1 red,
+   what a reader looks for in the dice; faint where the roll dropped it. */
 .die {
   --die-size: 2.5rem;
   --die-line: var(--p-blue-300);
@@ -684,8 +684,9 @@ p.dice-total {
   border-width: 1px;
 }
 
-/* A callout that folds (`> [!note]- Details`): its title opens it, with a
-   chevron after it that points down while it is open. */
+/* A callout that folds (`> [!note]- Details`), and a spoiler, which always
+   does (`> [!spoiler] GM Notes`): its title opens it, with a chevron after it
+   that points down while it is open. */
 summary.callout-title {
   cursor: pointer;
   list-style: none;
@@ -704,64 +705,6 @@ summary.callout-title::-webkit-details-marker {
 
 details.callout:not([open]) .callout-fold {
   transform: rotate(-90deg);
-}
-
-/* A spoiler a reply wrote, `> [!spoiler] GM Notes` (utils/markdown.js):
-   folded away under its title until it is opened, in a quiet box of its own. */
-.spoiler {
-  border: 1px solid var(--p-surface-200);
-  border-radius: 0.5rem;
-  background-color: color-mix(in srgb, var(--p-surface-500) 6%, transparent);
-  padding: 0.5rem 0.75rem;
-}
-
-.prose .spoiler {
-  margin-block: 1em;
-}
-
-.spoiler-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  list-style: none;
-  cursor: pointer;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-  color: var(--p-surface-600);
-}
-
-.spoiler-title::-webkit-details-marker {
-  display: none;
-}
-
-.spoiler-chevron {
-  font-size: 0.625rem;
-  transition: transform 0.15s;
-}
-
-.spoiler[open] > .spoiler-title {
-  margin-bottom: 0.5rem;
-}
-
-.spoiler[open] > .spoiler-title > .spoiler-chevron {
-  transform: rotate(90deg);
-}
-
-.spoiler-body > :first-child {
-  margin-top: 0;
-}
-
-.spoiler-body > :last-child {
-  margin-bottom: 0;
-}
-
-.dark .spoiler {
-  border-color: color-mix(in srgb, var(--p-surface-700) 50%, transparent);
-}
-
-.dark .spoiler-title {
-  color: var(--p-surface-300);
 }
 
 /* The text the link or comment field is on, while the focus is in the field
