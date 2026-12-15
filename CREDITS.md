@@ -96,6 +96,7 @@ inksprite and are under the GPL with the rest of the code.
 | [dock bottom](https://thenounproject.com/icon/5498091/)     | Gregor Cresnar          | not used yet                        |
 | [Electronics](https://thenounproject.com/icon/3010895/)     | Fauzan Adiima           | `ChipIcon`                          |
 | [Electronics](https://thenounproject.com/icon/381125/)      | Marie Van den Broeck    | not used yet                        |
+| [Fit Width](https://thenounproject.com/icon/5035531/)       | Gregor Cresnar          | `FitWidthIcon`                      |
 | [Full Screen](https://thenounproject.com/icon/446783/)      | Ruben Semedo            | `FullScreenIcon`                    |
 | [in process](https://thenounproject.com/icon/3674578/)      | Laura                   | `InProcessIcon`                     |
 | [Library](https://thenounproject.com/icon/1554694/)         | Rich Paul               | `LibraryIcon`                       |

@@ -107,7 +107,6 @@
         />
         <Button
           v-tooltip.bottom="'Fit to width'"
-          icon="pi pi-expand"
           severity="secondary"
           text
           rounded
@@ -115,7 +114,11 @@
           aria-label="Fit to width"
           data-pdf-fit
           @click="fitWidth"
-        />
+        >
+          <template #icon>
+            <FitWidthIcon :size="14" class="shrink-0" />
+          </template>
+        </Button>
       </div>
     </div>
   </div>
@@ -126,6 +129,7 @@
 import { computed, markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import Button from 'primevue/button'
 import FindBar from '@/components/common/FindBar.vue'
+import FitWidthIcon from '@/components/icons/FitWidthIcon.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
 import { useZoomKeys } from '@/composables/useZoomKeys.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'

@@ -238,6 +238,13 @@ export const ICON_CREDITS = Object.freeze([
     usedAs: [],
   },
   {
+    id: 5035531,
+    title: 'Fit Width',
+    creator: 'Gregor Cresnar',
+    file: 'noun_FitWidth_5035531.svg',
+    usedAs: ['FitWidthIcon'],
+  },
+  {
     id: 446783,
     title: 'Full Screen',
     creator: 'Ruben Semedo',
