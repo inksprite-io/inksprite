@@ -23,7 +23,8 @@ import { folded } from './projectList.js'
  * @property {string} id
  * @property {string} name - Its title, or "Untitled"
  * @property {string[]} folders - The titles above it, the top first
- * @property {number} [edited] - When it last changed
+ * @property {number} [edited] - When its text last changed, or, for one
+ *   from before that was kept, when it last changed at all
  * @property {number} [created]
  * @property {Document} document
  */
@@ -56,7 +57,7 @@ export function documentRows(childrenOf, rootId) {
           id: document.id,
           name,
           folders,
-          edited: document.updated,
+          edited: document.edited ?? document.updated,
           created: document.created,
           document,
         })

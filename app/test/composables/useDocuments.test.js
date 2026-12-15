@@ -1501,6 +1501,21 @@ describe('useDocuments', () => {
       )
     })
 
+    it('keeps when each document it writes links in again was last edited, the moved one’s too', () => {
+      const edited = id => api.get(id).edited
+      const before = { one: edited(made.one.id), cast: edited(made.cast.id) }
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 60 * 60_000)
+      try {
+        api.moveInto(made.plan.id, made.cast.id)
+        api.rename(made.gate.id, 'The North Gate')
+      } finally {
+        clock.mockRestore()
+      }
+      expect(text(made.cast.id)).toBe('Back to [one](../../manuscript/Chapter%20One.md).')
+      expect(text(made.one.id)).toContain('The%20North%20Gate.md')
+      expect({ one: edited(made.one.id), cast: edited(made.cast.id) }).toEqual(before)
+    })
+
     it('leaves a link that still goes where it went as it was written', () => {
       const loose = api.createTextDocument('notes_story_1', 'Loose', 'The [gate](<Plan/the gate>).')
       api.rename(made.one.id, 'Chapter 1')

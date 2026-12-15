@@ -82,6 +82,18 @@ const own = (holder, key) =>
     : undefined
 
 /**
+ * A time a row holds under a key, or 0 where it holds none.
+ *
+ * @param {any} row
+ * @param {string} key
+ * @returns {number}
+ */
+const timeOf = (row, key) => {
+  const value = own(row, key)
+  return typeof value === 'number' && Number.isFinite(value) ? value : 0
+}
+
+/**
  * A row without the fields that are the device's own.
  * @param {any} row
  */
@@ -135,6 +147,9 @@ export function mergeRow(table, base, mine, theirs) {
   if (mine.updated !== undefined || theirs.updated !== undefined) {
     fields.set('updated', Math.max(mine.updated ?? 0, theirs.updated ?? 0))
   }
+  // A document was last edited when either device last edited it.
+  const edited = Math.max(timeOf(mine, 'edited'), timeOf(theirs, 'edited'))
+  if (table === 'documents' && edited > 0) fields.set('edited', edited)
   if (table === 'documents' && fields.get('type') !== 'folder' && fields.has('content')) {
     fields.set('wordCount', countWords(/** @type {string} */ (fields.get('content'))))
   }

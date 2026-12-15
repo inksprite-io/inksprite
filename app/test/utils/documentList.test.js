@@ -52,6 +52,17 @@ describe('documentRows', () => {
     expect(rows[1]).toMatchObject({ edited: 5, created: 2 })
   })
 
+  it('lists a document as edited when its text last changed, or when it last changed at all where that was not kept', () => {
+    const rows = documentRows(
+      treeOf([
+        doc('moved', ROOT, { updated: 90, edited: 20 }),
+        doc('older', ROOT, { updated: 30 }),
+      ]),
+      ROOT
+    )
+    expect(rows.map(row => row.edited)).toEqual([20, 30])
+  })
+
   it('lists what a document holds, under it, and the document too', () => {
     const rows = documentRows(
       treeOf([

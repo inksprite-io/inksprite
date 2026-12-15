@@ -186,6 +186,15 @@ describe('mergeRow', () => {
     expect(mergeRow('documents', doc, mine, theirs).row.title).toBe('Theirs')
   })
 
+  it('takes the later of the two times a document was edited', () => {
+    // Edited here at 60; edited there at 55, then moved there at 70.
+    const base = { ...doc, edited: 5 }
+    const mine = { ...base, content: 'One!\n\nTwo.\n', edited: 60, updated: 60 }
+    const theirs = { ...base, content: 'One.\n\nTwo!\n', title: 'Moved', edited: 55, updated: 70 }
+    expect(mergeRow('documents', base, mine, theirs).row).toMatchObject({ edited: 60, updated: 70 })
+    expect(mergeRow('documents', base, theirs, mine).row).toMatchObject({ edited: 60, updated: 70 })
+  })
+
   it('never compares the device’s own count of saves', () => {
     const mine = { ...doc, version: 9 }
     expect(mergeRow('documents', doc, mine, doc)).toEqual({ row: doc, lost: null })

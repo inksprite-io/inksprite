@@ -539,7 +539,17 @@ export const useDocuments = storyId => {
       changing--
     }
     const changed = targets.size > 0 ? relinked(tree, linkedTexts(), targets) : []
-    for (const { id, content } of changed) editContent(id, content)
+    for (const { id, content } of changed) {
+      // A link written again isn't the writer's words: the document keeps the
+      // time it was last edited, once what was typed in it is written out.
+      editor.flush(id)
+      const was = documentsStore.getDocument(id)
+      const edited = was?.edited ?? was?.updated
+      editContent(id, content)
+      if (edited && documentsStore.getDocument(id)?.edited !== edited) {
+        documentsStore.updateDocument(id, { edited })
+      }
+    }
     return { value, relinked: changed.map(({ id }) => id) }
   }
 

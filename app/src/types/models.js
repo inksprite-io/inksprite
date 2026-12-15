@@ -217,10 +217,14 @@
  *   refresh reads again. See `source/`.
  * @property {DriveLink} [drive] - Text documents only: the Google Doc it was
  *   imported from. Absent on any other document, and on a copy of one.
- * @property {number} [edited] - Roots only: when something in the project last
- *   changed, a document in it or a message in one of its chats, to the minute.
- *   What the project picker shows. Absent on a root written before it was kept,
- *   until the picker works it out.
+ * @property {number} [edited] - When it was last edited. On a text or a file,
+ *   when its text last changed: what Open document lists as "Last edited",
+ *   where `updated` would count a move, a reorder or hiding it too. Absent on
+ *   one written before it was kept, until it is next changed in any way, which
+ *   keeps the `updated` it had. On a root, when something in the project last
+ *   changed, a document in it or a message in one of its chats, to the minute:
+ *   what the project picker shows, and absent on a root written before it was
+ *   kept, until the picker works it out. Never on another folder.
  * @property {boolean} [hidden] - Kept from the model. A hidden document is left out
  *   of the project the AI is shown and out of reach of its tools, and so is
  *   everything under a hidden folder. Absent counts as shown.

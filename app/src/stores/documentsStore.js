@@ -321,6 +321,7 @@ export const useDocumentsStore = defineStore('documents', () => {
 
     const isFolder = type === 'folder'
     const isFile = type === 'file'
+    const now = Date.now()
     /** @type {Document} */
     const document = {
       id: id || generateDocumentId(),
@@ -356,8 +357,9 @@ export const useDocumentsStore = defineStore('documents', () => {
         ? { unshared: Boolean(documents.value.get(parentId)?.unshared) }
         : {}),
       version: 1,
-      created: Date.now(),
-      updated: Date.now(),
+      created: now,
+      updated: now,
+      ...(isFolder ? {} : { edited: now }),
     }
 
     documents.value.set(document.id, document)
@@ -409,6 +411,12 @@ export const useDocumentsStore = defineStore('documents', () => {
       // Version only increments at persist time.
       version: previous.version,
       updated: Date.now(),
+    }
+    if (hasBody) {
+      // Only a change to its text is an edit. One that has no time of its
+      // own yet, from before it was kept, keeps the time it had until now.
+      if ('content' in updates && next.content !== previous.content) next.edited = next.updated
+      else if (next.edited === undefined && previous.updated) next.edited = previous.updated
     }
     if ('content' in updates && hasBody) {
       // The text it had may be due to be kept as a version first.

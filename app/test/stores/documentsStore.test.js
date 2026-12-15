@@ -250,6 +250,49 @@ describe('DocumentsStore', () => {
       expect(updated.version).toBe(1)
     })
 
+    describe('when it was last edited', () => {
+      let now = 1000
+      /** @type {import('vitest').MockInstance} */
+      let clock
+      beforeEach(() => {
+        clock = vi.spyOn(Date, 'now').mockImplementation(() => now)
+      })
+      afterEach(() => clock.mockRestore())
+
+      it('notes it as a document is made, but not a folder', () => {
+        now = 2000
+        expect(text('scene_2', 'part_1').edited).toBe(2000)
+        expect(folder('part_2').edited).toBeUndefined()
+      })
+
+      it('notes a change to its text, and not a move, a rename or hiding it', () => {
+        folder('part_2')
+        now = 3000
+        store.updateDocument('scene_1', { content: 'one two three' })
+        now = 4000
+        store.updateDocument('scene_1', { parentId: 'part_2' })
+        store.updateDocument('scene_1', { title: 'Renamed', hidden: true })
+        store.updateDocument('scene_1', { content: 'one two three' })
+
+        const scene = store.getDocument('scene_1')
+        expect(scene.updated).toBe(4000)
+        expect(scene.edited).toBe(3000)
+      })
+
+      it('keeps the time one from before had, as it is next changed', () => {
+        const { edited: _, ...before } = store.getDocument('scene_1')
+        store.documents.set('scene_1', { ...before, updated: 500 })
+
+        now = 5000
+        store.updateDocument('scene_1', { title: 'Moved on' })
+        expect(store.getDocument('scene_1').edited).toBe(500)
+
+        now = 6000
+        store.updateDocument('scene_1', { content: 'Typed.' })
+        expect(store.getDocument('scene_1').edited).toBe(6000)
+      })
+    })
+
     it('reindexes when a document is reparented', () => {
       folder('part_2')
       store.updateDocument('scene_1', { parentId: 'part_2' })
