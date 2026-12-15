@@ -43,6 +43,17 @@ import { folded } from './projectList.js'
  * @returns {DocumentRow[]}
  */
 export function documentRows(childrenOf, rootId) {
+  const now = Date.now()
+  /**
+   * A time as the list shows it: none later than now, which would hold a
+   * document at the top of the latest for good, and none that isn't one.
+   * Both can come of a row another device synced.
+   *
+   * @param {unknown} time
+   * @returns {number|undefined}
+   */
+  const shown = time =>
+    typeof time === 'number' && Number.isFinite(time) && time > 0 ? Math.min(time, now) : undefined
   /** @type {DocumentRow[]} */
   const rows = []
   /**
@@ -57,8 +68,8 @@ export function documentRows(childrenOf, rootId) {
           id: document.id,
           name,
           folders,
-          edited: document.edited ?? document.updated,
-          created: document.created,
+          edited: shown(document.edited) ?? shown(document.updated),
+          created: shown(document.created),
           document,
         })
       }

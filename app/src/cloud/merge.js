@@ -81,8 +81,11 @@ const own = (holder, key) =>
     ? holder[key]
     : undefined
 
+/** The latest time a date can hold, in ms: past it, `new Date` is no date. */
+const LATEST_TIME = 8.64e15
+
 /**
- * A time a row holds under a key, or 0 where it holds none.
+ * A time a row holds under a key, or 0 where it holds none a date can hold.
  *
  * @param {any} row
  * @param {string} key
@@ -90,7 +93,7 @@ const own = (holder, key) =>
  */
 const timeOf = (row, key) => {
   const value = own(row, key)
-  return typeof value === 'number' && Number.isFinite(value) ? value : 0
+  return typeof value === 'number' && value > 0 && value <= LATEST_TIME ? value : 0
 }
 
 /**

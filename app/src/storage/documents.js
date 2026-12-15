@@ -82,8 +82,11 @@ function fieldsOf(document, carry) {
     if (LEFT_OUT.has(key) || doc[key] === undefined) continue
     fields[key] = doc[key]
   }
+  // Only a time that is a date: a row from somebody else's device can hold
+  // any number, and the file would not be written at all.
   for (const key of TIMES) {
-    if (typeof doc[key] === 'number') fields[key] = new Date(doc[key])
+    const date = typeof doc[key] === 'number' ? new Date(doc[key]) : null
+    if (date && !Number.isNaN(date.getTime())) fields[key] = date
   }
   return fields
 }
