@@ -48,7 +48,7 @@
         <!-- As wide as the widest page, so a page wider than the panel
              scrolls across rather than losing its left side. In the middle
              of the panel until the panel is resized, and then where they
-             were (`holdPlace`). -->
+             were, or as near as shows them whole (`holdPlace`). -->
         <div
           v-else
           ref="stack"
@@ -765,25 +765,42 @@ const onScroll = () => {
 const dragging = () => Boolean(document.querySelector('[data-p-resizing="true"]'))
 
 /**
+ * How long after a drag was last seen a resize is still taken as part of it,
+ * in ms: a drag let go of while still moving is over by the time its last
+ * resize is seen.
+ */
+const DRAG_ENDING_MS = 250
+
+/** When a panel's edge was last seen being dragged. */
+let draggedAt = Number.NEGATIVE_INFINITY
+
+/**
  * Keep the pages where they were in the window as the panel changes size or
  * place: the room left of them where the panel's edge moved away, and
  * scrolled across where it moved over them. A panel's edge dragged slides
- * over them, as the writer asked; otherwise (the window resized, the chat
- * shown or hidden) pages that fit the panel whole are moved as little as
- * brings them all into view, rather than left half under its edge.
+ * over them; otherwise (the window resized, the chat shown or hidden) pages
+ * the panel has room for are moved as little as brings them all into view,
+ * their gutters narrowed where that is what it takes, rather than left half
+ * under its edge. A change of height alone moves nothing.
  */
 const holdPlace = async () => {
   const panel = scroller.value
   const width = pages.value[0]?.width ?? 0
   if (!panel || anchor === null || !width) return
+  const left = panel.getBoundingClientRect().left
+  const wide = panel.clientWidth
+  if (left === held.left && wide === held.width) return
+  if (dragging()) draggedAt = performance.now()
   // Where the pages' left edge goes in the panel, which may be under its edge.
-  let at = anchor - panel.getBoundingClientRect().left
-  if (!dragging() && width + 2 * GUTTER <= panel.clientWidth) {
-    at = Math.min(Math.max(at, GUTTER), panel.clientWidth - width - GUTTER)
+  let at = anchor - left
+  const room = wide - width
+  if (performance.now() - draggedAt > DRAG_ENDING_MS && room >= 0) {
+    const gutter = Math.min(GUTTER, room / 2)
+    at = Math.min(Math.max(at, gutter), wide - width - gutter)
   }
   const lead = Math.max(GUTTER, at)
   const across = lead - at
-  const trail = Math.max(GUTTER, panel.clientWidth + across - lead - width)
+  const trail = Math.max(GUTTER, wide + across - lead - width)
   side.value = { lead, trail }
   await nextTick()
   if (gone) return
