@@ -771,8 +771,17 @@ const dragging = () => Boolean(document.querySelector('[data-p-resizing="true"]'
  */
 const DRAG_ENDING_MS = 250
 
-/** When a panel's edge was last seen being dragged. */
+/** When a panel's edge was last seen being dragged, or let go of. */
 let draggedAt = Number.NEGATIVE_INFINITY
+
+/**
+ * Note a drag being let go of, before the splitter hears of it: a last small
+ * move as it is let go resizes the panel once more after the splitter says
+ * the drag is over, and that resize is the drag's.
+ */
+const onLetGo = () => {
+  if (dragging()) draggedAt = performance.now()
+}
 
 /**
  * Keep the pages where they were in the window as the panel changes size or
@@ -794,13 +803,16 @@ const holdPlace = async () => {
   // Where the pages' left edge goes in the panel, which may be under its edge.
   let at = anchor - left
   const room = wide - width
+  // The room either side: the gutter, or less where that is what shows a
+  // page whole, so that nothing then scrolls across.
+  let floor = GUTTER
   if (performance.now() - draggedAt > DRAG_ENDING_MS && room >= 0) {
-    const gutter = Math.min(GUTTER, room / 2)
-    at = Math.min(Math.max(at, gutter), wide - width - gutter)
+    floor = Math.min(GUTTER, room / 2)
+    at = Math.min(Math.max(at, floor), wide - width - floor)
   }
-  const lead = Math.max(GUTTER, at)
+  const lead = Math.max(floor, at)
   const across = lead - at
-  const trail = Math.max(GUTTER, wide + across - lead - width)
+  const trail = Math.max(floor, wide + across - lead - width)
   side.value = { lead, trail }
   await nextTick()
   if (gone) return
@@ -1451,6 +1463,9 @@ onMounted(async () => {
   readOutline().catch(failure => console.error(failure))
   scroller.value?.addEventListener('scroll', following.moved, { passive: true })
   scroller.value?.addEventListener('scroll', onScroll, { passive: true, signal: leaving.signal })
+  for (const type of ['pointerup', 'mouseup', 'touchend', 'keyup']) {
+    window.addEventListener(type, onLetGo, { capture: true, passive: true, signal: leaving.signal })
+  }
   watchPanel()
   watchPinches()
   // The sheets are in the DOM once Vue has drawn the list.
