@@ -112,133 +112,135 @@
   - [Parameters][108]
 - [libraryDisk][109]
 - [platform/menu][110]
-- [MenuCommand][111]
+- [hasMenuCommands][111]
 - [hasMenuCommands][112]
 - [onMenuCommand][113]
   - [Parameters][114]
 - [][115]
 - [showInMenu][116]
   - [Parameters][117]
-- [platform/open][118]
-- [SCHEMES][119]
-- [openable][120]
-  - [Parameters][121]
-- [openUrl][122]
+- [zoomWindow][118]
+  - [Parameters][119]
+- [platform/open][120]
+- [SCHEMES][121]
+- [openable][122]
   - [Parameters][123]
-- [openLinkClicked][124]
+- [openUrl][124]
   - [Parameters][125]
-- [platform/persistence][126]
-- [asked][127]
-- [askToKeepData][128]
-- [BrowserTraits][129]
-  - [Properties][130]
-- [StorageAdvice][131]
+- [openLinkClicked][126]
+  - [Parameters][127]
+- [platform/persistence][128]
+- [asked][129]
+- [askToKeepData][130]
+- [BrowserTraits][131]
   - [Properties][132]
-- [currentBrowser][133]
-- [storageAdvice][134]
-  - [Parameters][135]
-- [platform/printing][136]
-- [canSavePdf][137]
-- [savePdf][138]
-  - [Parameters][139]
-- [platform/python][140]
-- [hasPython][141]
-- [hasPython][142]
+- [StorageAdvice][133]
+  - [Properties][134]
+- [currentBrowser][135]
+- [storageAdvice][136]
+  - [Parameters][137]
+- [platform/printing][138]
+- [canSavePdf][139]
+- [savePdf][140]
+  - [Parameters][141]
+- [platform/python][142]
 - [hasPython][143]
-- [runPython][144]
-  - [Parameters][145]
-- [platform/serviceWorker][146]
-- [registration][147]
-- [hasServiceWorker][148]
-- [registerServiceWorker][149]
-  - [Parameters][150]
-- [lookForBuild][151]
-- [reloadIntoBuild][152]
-- [platform/settingsFile][153]
-- [settingsFileText][154]
-- [platform/signIn][155]
-- [SIGN_IN_PORT][156]
-- [callbackOrigin][157]
-- [signInInBrowser][158]
-  - [Parameters][159]
-- [platform/terminal][160]
-- [TERMINAL_ORIGIN][161]
-- [TERMINAL_ORIGIN][162]
-- [TERMINAL_ID][163]
-- [isTerminalId][164]
-  - [Parameters][165]
-- [hasTerminal][166]
-- [terminals][167]
-- [createTerminal][168]
-  - [Parameters][169]
-- [listTerminals][170]
-- [terminalSeen][171]
-  - [Parameters][172]
-- [closeTerminal][173]
+- [hasPython][144]
+- [hasPython][145]
+- [runPython][146]
+  - [Parameters][147]
+- [platform/serviceWorker][148]
+- [registration][149]
+- [hasServiceWorker][150]
+- [registerServiceWorker][151]
+  - [Parameters][152]
+- [lookForBuild][153]
+- [reloadIntoBuild][154]
+- [platform/settingsFile][155]
+- [settingsFileText][156]
+- [platform/signIn][157]
+- [SIGN_IN_PORT][158]
+- [callbackOrigin][159]
+- [signInInBrowser][160]
+  - [Parameters][161]
+- [platform/terminal][162]
+- [TERMINAL_ORIGIN][163]
+- [TERMINAL_ORIGIN][164]
+- [TERMINAL_ID][165]
+- [isTerminalId][166]
+  - [Parameters][167]
+- [hasTerminal][168]
+- [terminals][169]
+- [createTerminal][170]
+  - [Parameters][171]
+- [listTerminals][172]
+- [terminalSeen][173]
   - [Parameters][174]
-- [onTerminalEvent][175]
+- [closeTerminal][175]
   - [Parameters][176]
-- [TerminalAppearance][177]
-  - [Properties][178]
-- [terminalFrameUrl][179]
-  - [Parameters][180]
-- [PressedKey][181]
-  - [Properties][182]
-- [IS_MAC][183]
-- [terminalKey][184]
-  - [Parameters][185]
-- [appShortcutFrom][186]
+- [onTerminalEvent][177]
+  - [Parameters][178]
+- [TerminalAppearance][179]
+  - [Properties][180]
+- [terminalFrameUrl][181]
+  - [Parameters][182]
+- [PressedKey][183]
+  - [Properties][184]
+- [IS_MAC][185]
+- [terminalKey][186]
   - [Parameters][187]
-- [platform/updates][188]
-- [downloadUpdate][189]
-- [installUpdate][190]
-- [platform/windows][191]
-- [CHANNEL][192]
-- [CHANNEL][193]
+- [appShortcutFrom][188]
+  - [Parameters][189]
+- [platform/updates][190]
+- [downloadUpdate][191]
+- [installUpdate][192]
+- [platform/windows][193]
 - [CHANNEL][194]
-- [Taken][195]
-- [lockName][196]
-  - [Parameters][197]
-- [held][198]
-- [taking][199]
-- [touched][200]
-- [behind][201]
-- [listeners][202]
-- [channel][203]
-- [locks][204]
-- [theChannel][205]
-- [heard][206]
-  - [Parameters][207]
-- [tellOtherWindows][208]
+- [CHANNEL][195]
+- [CHANNEL][196]
+- [Taken][197]
+- [lockName][198]
+  - [Parameters][199]
+- [held][200]
+- [taking][201]
+- [touched][202]
+- [behind][203]
+- [listeners][204]
+- [channel][205]
+- [locks][206]
+- [theChannel][207]
+- [heard][208]
   - [Parameters][209]
-- [tellThisWindow][210]
+- [tellOtherWindows][210]
   - [Parameters][211]
-- [onNotice][212]
+- [tellThisWindow][212]
   - [Parameters][213]
-- [onTablesWritten][214]
+- [onNotice][214]
   - [Parameters][215]
-- [takeProject][216]
+- [onTablesWritten][216]
   - [Parameters][217]
-- [settled][218]
-- [take][219]
-  - [Parameters][220]
-- [Promise][221]
-- [keep][222]
-  - [Parameters][223]
-- [letGoOfProject][224]
+- [takeProject][218]
+  - [Parameters][219]
+- [settled][220]
+- [take][221]
+  - [Parameters][222]
+- [Promise][223]
+- [keep][224]
   - [Parameters][225]
-- [holdsProject][226]
+- [letGoOfProject][226]
   - [Parameters][227]
-- [heldProjects][228]
-- [projectsElsewhere][229]
-- [askForProject][230]
-  - [Parameters][231]
-- [onProjectAsked][232]
+- [holdsProject][228]
+  - [Parameters][229]
+- [heldProjects][230]
+- [projectsElsewhere][231]
+- [askForProject][232]
   - [Parameters][233]
-- [bringWindowForward][234]
-- [openWindow][235]
-  - [Parameters][236]
-- [resetWindowsForTesting][237]
+- [onProjectAsked][234]
+  - [Parameters][235]
+- [bringWindowForward][236]
+- [openWindow][237]
+  - [Parameters][238]
+- [resetWindowsForTesting][239]
 
 ## platform/apps
 
@@ -264,17 +266,17 @@ without its token, and with where the app reaches this computer
 Whether other apps can be let in here: in the desktop app, one new enough
 to.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## bridge
 
-- Throws **[Error][239]** Outside the desktop app, or in one too old to
+- Throws **[Error][241]** Outside the desktop app, or in one too old to
 
 ## listApps
 
 The connections, and whether their apps can get in.
 
-Returns **[Promise][221]<[AppsState][59]>**&#x20;
+Returns **[Promise][223]<[AppsState][59]>**&#x20;
 
 ## addApp
 
@@ -282,9 +284,9 @@ Make a connection, with a token of its own and no project ticked.
 
 ### Parameters
 
-- `name` **[string][240]**&#x20;
+- `name` **[string][242]**&#x20;
 
-Returns **[Promise][221]<[AppConnection][57]>**&#x20;
+Returns **[Promise][223]<[AppConnection][57]>**&#x20;
 
 ## updateApp
 
@@ -292,10 +294,10 @@ Change a connection's name, its projects, or whether it only reads.
 
 ### Parameters
 
-- `id` **[string][240]**&#x20;
+- `id` **[string][242]**&#x20;
 - `patch` **Partial\<Pick<[AppConnection][57], (`"name"` | `"projects"` | `"readOnly"`)>>**&#x20;
 
-Returns **[Promise][221]<[AppConnection][57]>**&#x20;
+Returns **[Promise][223]<[AppConnection][57]>**&#x20;
 
 ## removeApp
 
@@ -303,9 +305,9 @@ Remove a connection: its token opens nothing from then on.
 
 ### Parameters
 
-- `id` **[string][240]**&#x20;
+- `id` **[string][242]**&#x20;
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## setAppsPort
 
@@ -314,9 +316,9 @@ old address is no longer answered.
 
 ### Parameters
 
-- `port` **[number][241]**&#x20;
+- `port` **[number][243]**&#x20;
 
-Returns **[Promise][221]<[AppsState][59]>**&#x20;
+Returns **[Promise][223]<[AppsState][59]>**&#x20;
 
 ## setAppsEnabled
 
@@ -325,9 +327,9 @@ are kept.
 
 ### Parameters
 
-- `enabled` **[boolean][238]**&#x20;
+- `enabled` **[boolean][240]**&#x20;
 
-Returns **[Promise][221]<[AppsState][59]>**&#x20;
+Returns **[Promise][223]<[AppsState][59]>**&#x20;
 
 ## keptRead
 
@@ -336,10 +338,10 @@ handed it, or null for none.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `document` **[string][240]**&#x20;
+- `connection` **[string][242]**&#x20;
+- `document` **[string][242]**&#x20;
 
-Returns **[Promise][221]<([object][242] | null)>**&#x20;
+Returns **[Promise][223]<([object][244] | null)>**&#x20;
 
 ## keptReads
 
@@ -348,10 +350,10 @@ only the fields named, which spares a caller the text of each.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `fields` **[Array][243]<[string][240]>?**&#x20;
+- `connection` **[string][242]**&#x20;
+- `fields` **[Array][245]<[string][242]>?**&#x20;
 
-Returns **[Promise][221]<[Array][243]<[object][242]>>**&#x20;
+Returns **[Promise][223]<[Array][245]<[object][244]>>**&#x20;
 
 ## keepRead
 
@@ -359,11 +361,11 @@ Keep what a connection now has of a document, in place of what it had.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `document` **[string][240]**&#x20;
-- `record` **[object][242]**&#x20;
+- `connection` **[string][242]**&#x20;
+- `document` **[string][242]**&#x20;
+- `record` **[object][244]**&#x20;
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## forgetReads
 
@@ -374,13 +376,13 @@ connection's, or every connection's where none is named.
 
 - `what` &#x20;
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## deleted
 
 Documents deleted for good that the native side has yet to be told of.
 
-Type: [Set][244]<[string][240]>
+Type: [Set][246]<[string][242]>
 
 ## telling
 
@@ -404,7 +406,7 @@ folder's or a project's are, are told of together.
 
 ### Parameters
 
-- `$0` **[Object][242]**&#x20;
+- `$0` **[Object][244]**&#x20;
   - `$0.document` &#x20;
   - `$0.project` &#x20;
 
@@ -416,10 +418,10 @@ computer by.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `file` **{name: [string][240], bytes: [Uint8Array][245]}**&#x20;
+- `connection` **[string][242]**&#x20;
+- `file` **{name: [string][242], bytes: [Uint8Array][247]}**&#x20;
 
-Returns **[Promise][221]<{id: [string][240]}>**&#x20;
+Returns **[Promise][223]<{id: [string][242]}>**&#x20;
 
 ## awaitAppImport
 
@@ -429,10 +431,10 @@ computer by. What it is for is handed back with it.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `about` **Record<[string][240], unknown>**&#x20;
+- `connection` **[string][242]**&#x20;
+- `about` **Record<[string][242], unknown>**&#x20;
 
-Returns **[Promise][221]<{id: [string][240]}>**&#x20;
+Returns **[Promise][223]<{id: [string][242]}>**&#x20;
 
 ## takeAppImport
 
@@ -440,10 +442,10 @@ The file a connection's app sent by a link, the once.
 
 ### Parameters
 
-- `connection` **[string][240]**&#x20;
-- `id` **[string][240]**&#x20;
+- `connection` **[string][242]**&#x20;
+- `id` **[string][242]**&#x20;
 
-Returns **[Promise][221]<({about: Record<[string][240], unknown>, bytes: [Uint8Array][245]} | null)>** Null
+Returns **[Promise][223]<({about: Record<[string][242], unknown>, bytes: [Uint8Array][247]} | null)>** Null
 before one has come, or after it was taken
 
 ## answerApps
@@ -480,41 +482,41 @@ bridge to the native side there.
 What the native side is asked for a request: the page's `Request`, read
 out.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `url` **[string][240]**&#x20;
-- `method` **[string][240]**&#x20;
-- `headers` **[Array][243]<\[[string][240], [string][240]]>**&#x20;
-- `body` **([Uint8Array][245] | null)**&#x20;
+- `url` **[string][242]**&#x20;
+- `method` **[string][242]**&#x20;
+- `headers` **[Array][245]<\[[string][242], [string][242]]>**&#x20;
+- `body` **([Uint8Array][247] | null)**&#x20;
 - `redirect` **RequestRedirect**&#x20;
 
 ## DesktopResponse
 
 A response's status and headers, without its body.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `status` **[number][241]**&#x20;
-- `statusText` **[string][240]**&#x20;
-- `headers` **[Array][243]<\[[string][240], [string][240]]>**&#x20;
+- `status` **[number][243]**&#x20;
+- `statusText` **[string][242]**&#x20;
+- `headers` **[Array][245]<\[[string][242], [string][242]]>**&#x20;
 
 ## DesktopBodyPart
 
 A piece of a response's body: a chunk of it, or word that it has all come,
 or that it failed.
 
-Type: ({chunk: [Uint8Array][245]} | {done: `true`} | {error: [string][240]})
+Type: ({chunk: [Uint8Array][247]} | {done: `true`} | {error: [string][242]})
 
 ## DesktopBridge
 
 What the desktop app's native side offers the page (`app/electron/src/
 preload.cjs`). Calls that go wrong reject with an Error saying what did.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
@@ -539,66 +541,66 @@ What every window's page is told of a terminal: it was made in a project,
 the program in it named it, it rang, it was looked at since, or it is gone,
 `failed` when its shell never started.
 
-Type: [string][240]
+Type: [string][242]
 
 ## BRIDGE
 
 What a page says to an app's request: its answer, or that another window
 is to be asked, and why (`app/electron/src/appCalls.js`).
 
-Type: [string][240]
+Type: [string][242]
 
 ## BRIDGE
 
 The library: where it is, and the files in it, by paths below it. What is
 done there is `LibraryDisk` in `storage/library.js`.
 
-Type: [string][240]
+Type: [string][242]
 
 ## BRIDGE
 
 Where the bridge is, in the page.
 
-Type: [string][240]
+Type: [string][242]
 
 ## DesktopTerminals
 
 The app's terminals, each a project's (`app/electron/src/terminals.js`). A
 page makes and ends them; it is not what types in them.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ## AppConnection
 
 One app's way into the writer's projects (`app/electron/src/apps.js`).
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `id` **[string][240]**&#x20;
-- `name` **[string][240]** What the writer calls it
-- `token` **[string][240]** What its requests carry
-- `projects` **[Array][243]<[string][240]>** The projects ticked for it, by their ids
-- `readOnly` **[boolean][238]** Whether it only reads: it is offered no tool
+- `id` **[string][242]**&#x20;
+- `name` **[string][242]** What the writer calls it
+- `token` **[string][242]** What its requests carry
+- `projects` **[Array][245]<[string][242]>** The projects ticked for it, by their ids
+- `readOnly` **[boolean][240]** Whether it only reads: it is offered no tool
   that changes anything
-- `created` **[number][241]**&#x20;
+- `created` **[number][243]**&#x20;
 
 ## AppsState
 
 The connections, and whether their apps can get in.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `port` **[number][241]** The port apps reach inksprite on
-- `enabled` **[boolean][238]** Whether apps are let in at all
-- `connections` **[Array][243]<[AppConnection][57]>**&#x20;
-- `listening` **[boolean][238]** Whether the port is listened on, which it
+- `port` **[number][243]** The port apps reach inksprite on
+- `enabled` **[boolean][240]** Whether apps are let in at all
+- `connections` **[Array][245]<[AppConnection][57]>**&#x20;
+- `listening` **[boolean][240]** Whether the port is listened on, which it
   is only while apps are let in and there is a connection
-- `problem` **([string][240] | null)** Why it isn't, though it should be
-- `called` **Record<[string][240], [number][241]>** When each connection last asked
+- `problem` **([string][242] | null)** Why it isn't, though it should be
+- `called` **Record<[string][242], [number][243]>** When each connection last asked
   something, by its id, since the app started
 
 ## DesktopApps
@@ -606,13 +608,13 @@ Type: [Object][242]
 The connections other apps come in by (`app/electron/src/apps.js`), and
 the way this window answers what they ask.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ## DesktopPdf
 
 The page as it prints, saved as a PDF (`app/electron/src/printing.js`).
 
-Type: [Object][242]
+Type: [Object][244]
 
 ## DesktopExportEntry
 
@@ -620,29 +622,29 @@ One thing in an export written to a folder, by its path in the export, the
 export's own folder first: a directory, a text, a file's bytes, or a file
 in the library to copy.
 
-Type: ({path: [string][240], folder: `true`} | {path: [string][240], text: [string][240]} | {path: [string][240], bytes: [Uint8Array][245]} | {path: [string][240], file: [string][240]})
+Type: ({path: [string][242], folder: `true`} | {path: [string][242], text: [string][242]} | {path: [string][242], bytes: [Uint8Array][247]} | {path: [string][242], file: [string][242]})
 
 ## DesktopExportFolder
 
 Exports written to a folder of the writer's (`app/electron/src/exporting.js`).
 
-Type: [Object][242]
+Type: [Object][244]
 
 ## PythonRun
 
 What a run of Python came back with (`app/electron/src/sandbox.js`).
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `stdout` **[string][240]** What the code printed
-- `stderr` **[string][240]** What it wrote to stderr
-- `value` **([string][240] | null)** The `repr` of its last expression, if that
+- `stdout` **[string][242]** What the code printed
+- `stderr` **[string][242]** What it wrote to stderr
+- `value` **([string][242] | null)** The `repr` of its last expression, if that
   had a value
-- `error` **([string][240] | null)** The traceback, if the code raised, or why
+- `error` **([string][242] | null)** The traceback, if the code raised, or why
   the run was stopped
-- `restarted` **[boolean][238]** Whether Python was started again, losing
+- `restarted` **[boolean][240]** Whether Python was started again, losing
   what the session's earlier runs had defined
 
 ## PythonProjectEntry
@@ -653,34 +655,34 @@ the main process reads it from, or one still only on the sync server, by
 its size, which the run's `fetchFile` brings into the library when the code
 reads it.
 
-Type: ({path: [string][240], folder: `true`} | {path: [string][240], id: [string][240], text: [string][240]} | {path: [string][240], id: [string][240], file: [string][240]} | {path: [string][240], id: [string][240], size: [number][241], onServer: `true`})
+Type: ({path: [string][242], folder: `true`} | {path: [string][242], id: [string][242], text: [string][242]} | {path: [string][242], id: [string][242], file: [string][242]} | {path: [string][242], id: [string][242], size: [number][243], onServer: `true`})
 
 ## PythonRunOptions
 
 How a run of Python is run.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `timeoutMs` **([number][241] | null)?** Stopped after this long; never for none
-- `project` **([Array][243]<[PythonProjectEntry][67]> | null)?** What it finds at
+- `timeoutMs` **([number][243] | null)?** Stopped after this long; never for none
+- `project` **([Array][245]<[PythonProjectEntry][67]> | null)?** What it finds at
   `/project`, which it can't change; an empty folder for none
-- `filename` **([string][240] | null)?** What its traceback calls the code, when
+- `filename` **([string][242] | null)?** What its traceback calls the code, when
   it was read from a file
 
 ## DesktopPython
 
 Python, a session for each name the page gives.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ## LibrarySettings
 
 Where the library is, and whether the window's own projects have been
 moved into it.
 
-Type: {path: [string][240], moved: [boolean][238]}
+Type: {path: [string][242], moved: [boolean][240]}
 
 ## isDesktop
 
@@ -689,7 +691,7 @@ Whether the app is running in its desktop window.
 Decided at runtime, not when the app is built: in development the browser
 tab and the window load the same bundle from the same server.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## desktop
 
@@ -714,7 +716,7 @@ A script Mermaid shares with the app is not among them.
 
 - `bundle` &#x20;
 
-Returns **[Array][243]<[string][240]>** Their paths in the build
+Returns **[Array][245]<[string][242]>** Their paths in the build
 
 ##
 
@@ -724,8 +726,8 @@ Every chunk reached from some, never going into those barred.
 
 ### Parameters
 
-- `from` **Iterable<[string][240]>**&#x20;
-- `barred` **[Set][244]<[string][240]>**&#x20;
+- `from` **Iterable<[string][242]>**&#x20;
+- `barred` **[Set][246]<[string][242]>**&#x20;
 
 ## platform/exportFolder
 
@@ -741,7 +743,7 @@ docs, written straight into the checkout. See
 Whether an export can be written to a folder here: in the desktop app, one
 new enough to.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## chooseExportFolder
 
@@ -749,13 +751,13 @@ Ask the writer where to put an export.
 
 ### Parameters
 
-- `name` **[string][240]** The folder's name to start with
+- `name` **[string][242]** The folder's name to start with
 
 <!---->
 
-- Throws **[Error][239]** Outside the desktop app, or in one too old to
+- Throws **[Error][241]** Outside the desktop app, or in one too old to
 
-Returns **[Promise][221]<([string][240] | null)>** Where, or null when they cancelled
+Returns **[Promise][223]<([string][242] | null)>** Where, or null when they cancelled
 
 ## writeExportFolder
 
@@ -764,15 +766,15 @@ goes to the system's trash.
 
 ### Parameters
 
-- `target` **[string][240]** As `chooseExportFolder` gave it
-- `entries` **[Array][243]\<ExportEntry>**&#x20;
+- `target` **[string][242]** As `chooseExportFolder` gave it
+- `entries` **[Array][245]\<ExportEntry>**&#x20;
 
 <!---->
 
-- Throws **[Error][239]** Outside the desktop app, in one too old to, or when it
+- Throws **[Error][241]** Outside the desktop app, in one too old to, or when it
   couldn't be written
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## platform/fetch
 
@@ -809,10 +811,10 @@ page's own does, streamed body and abort signal included.
 
 ### Parameters
 
-- `input` **(RequestInfo | [URL][246])**&#x20;
+- `input` **(RequestInfo | [URL][248])**&#x20;
 - `init` **RequestInit?**&#x20;
 
-Returns **[Promise][221]<[Response][247]>**&#x20;
+Returns **[Promise][223]<[Response][249]>**&#x20;
 
 ## fetchFromWeb
 
@@ -824,12 +826,12 @@ of those itself.
 
 ### Parameters
 
-- `input` **(RequestInfo | [URL][246])**&#x20;
+- `input` **(RequestInfo | [URL][248])**&#x20;
 - `init` **RequestInit?**&#x20;
-- `homeSites` **[Array][243]<[string][240]>?** The sites the writer always allows, which
+- `homeSites` **[Array][245]<[string][242]>?** The sites the writer always allows, which
   may be on their computer or network (optional, default `[]`)
 
-Returns **[Promise][221]<[Response][247]>**&#x20;
+Returns **[Promise][223]<[Response][249]>**&#x20;
 
 ## fetchNatively
 
@@ -838,16 +840,16 @@ comes.
 
 ### Parameters
 
-- `request` **[Request][248]**&#x20;
-- `$1` **[Object][242]** (optional, default `{}`)
+- `request` **[Request][250]**&#x20;
+- `$1` **[Object][244]** (optional, default `{}`)
   - `$1.webOnly` (optional, default `false`)
   - `$1.homeSites` (optional, default `[]`)
 
-Returns **[Promise][221]<[Response][247]>**&#x20;
+Returns **[Promise][223]<[Response][249]>**&#x20;
 
 ## controller
 
-Type: ReadableStreamDefaultController<[Uint8Array][245]>
+Type: ReadableStreamDefaultController<[Uint8Array][247]>
 
 ## onBody
 
@@ -945,7 +947,7 @@ Show the library, or a file in it, in the system's file manager.
 
 ### Parameters
 
-- `path` **[string][240]?** Below the library
+- `path` **[string][242]?** Below the library
 
 ## libraryDisk
 
@@ -958,24 +960,26 @@ Returns **LibraryDisk**&#x20;
 In the desktop app, what its menu asks of the page: a new
 document, a new chat or terminal, the tab the writer is in closed or the
 one closed last opened again, the tabs stepped through, a terminal shown,
-the projects, the settings (`app/electron/src/menu.js`). The menu has the
-keys a browser keeps for its own tabs, so in a browser none of it is
-asked. What it holds of what the page's settings decide, a new chat and
-the terminals, the page tells it.
+a document to open, the projects, the settings, and the zoom
+(`app/electron/src/menu.js`). The menu has the keys a browser keeps for
+its own tabs, so in a browser none of it is asked: the page takes the two
+that open, a document's and the projects', for itself
+(`useMenuCommands`), and the zoom's where a view has a zoom of its own
+(`useZoomKeys`). What it holds of what the page's settings decide, a new
+chat and the terminals, the page tells it. A zoom no view takes, the page
+hands back for the window (`zoomWindow`).
 
-## MenuCommand
+## hasMenuCommands
 
 What the menu asks for, and for `showTab` the tab's place in its strip,
 from 1.
-
-Type: (`"newDocument"` | `"newChat"` | `"newTerminal"` | `"showTerminal"` | `"projects"` | `"settings"` | `"closeTab"` | `"reopenTab"` | `"nextTab"` | `"previousTab"` | `"showTab"`)
 
 ## hasMenuCommands
 
 Whether the menu has keys for the tabs, and the rest: in the desktop app,
 unless it is older than the page it loads.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## onMenuCommand
 
@@ -996,7 +1000,17 @@ than the page.
 
 ### Parameters
 
-- `items` **{chat: [boolean][238], terminal: [boolean][238]}**&#x20;
+- `items` **{chat: [boolean][240], terminal: [boolean][240]}**&#x20;
+
+## zoomWindow
+
+Zoom the window, as the menu did before it asked the page first: in or out
+a step, or back to the app's own size. Nothing in a browser, or in a
+desktop app older than the page.
+
+### Parameters
+
+- `command` &#x20;
 
 ## platform/open
 
@@ -1019,9 +1033,9 @@ The address a link goes to, if it is one that may open.
 
 ### Parameters
 
-- `href` **[string][240]**&#x20;
+- `href` **[string][242]**&#x20;
 
-Returns **([URL][246] | null)**&#x20;
+Returns **([URL][248] | null)**&#x20;
 
 ## openUrl
 
@@ -1029,9 +1043,9 @@ Open a link outside the app.
 
 ### Parameters
 
-- `href` **[string][240]**&#x20;
+- `href` **[string][242]**&#x20;
 
-Returns **[Promise][221]<[boolean][238]>** Whether it was one that may open
+Returns **[Promise][223]<[boolean][240]>** Whether it was one that may open
 
 ## openLinkClicked
 
@@ -1042,7 +1056,7 @@ link, or a click with a modifier somewhere other than this tab.
 
 ### Parameters
 
-- `event` **[MouseEvent][249]**&#x20;
+- `event` **[MouseEvent][251]**&#x20;
 
 ## platform/persistence
 
@@ -1071,20 +1085,20 @@ Whether this page load has asked: once is enough, whatever the answer.
 
 Ask the browser to keep the page's data, once a page load. Never throws.
 
-Returns **[Promise][221]<[boolean][238]>** Whether the data is kept
+Returns **[Promise][223]<[boolean][240]>** Whether the data is kept
 
 ## BrowserTraits
 
 What the page is in, as far as the advice depends on it.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `userAgent` **[string][240]**&#x20;
-- `maxTouchPoints` **[number][241]** An iPad sends a Mac's user agent; only
+- `userAgent` **[string][242]**&#x20;
+- `maxTouchPoints` **[number][243]** An iPad sends a Mac's user agent; only
   its touch screen tells the two apart
-- `standalone` **[boolean][238]** Opened from the Home Screen or the Dock,
+- `standalone` **[boolean][240]** Opened from the Home Screen or the Dock,
   rather than in a browser tab
 
 ## StorageAdvice
@@ -1092,19 +1106,19 @@ Type: [Object][242]
 What the writer is told about keeping their work, beyond that it is in the
 browser.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `clearsAfterAWeek` **[boolean][238]** Safari, which deletes site data after a week of inactivity
-- `homeScreen` **[boolean][238]** Safari in a tab on an iPhone or iPad, where the Home Screen is exempt
-- `desktopApp` **[boolean][238]** A computer, which the desktop app runs on
+- `clearsAfterAWeek` **[boolean][240]** Safari, which deletes site data after a week of inactivity
+- `homeScreen` **[boolean][240]** Safari in a tab on an iPhone or iPad, where the Home Screen is exempt
+- `desktopApp` **[boolean][240]** A computer, which the desktop app runs on
 
 ## currentBrowser
 
 The page's browser, as `storageAdvice` reads it.
 
-Returns **[BrowserTraits][129]**&#x20;
+Returns **[BrowserTraits][131]**&#x20;
 
 ## storageAdvice
 
@@ -1118,9 +1132,9 @@ warned, since its exemption is not documented either.
 
 ### Parameters
 
-- `browser` **[BrowserTraits][129]?** (optional, default `currentBrowser()`)
+- `browser` **[BrowserTraits][131]?** (optional, default `currentBrowser()`)
 
-Returns **[StorageAdvice][131]**&#x20;
+Returns **[StorageAdvice][133]**&#x20;
 
 ## platform/printing
 
@@ -1133,7 +1147,7 @@ a PDF where the writer says, rather than through the print dialog. See
 Whether a PDF can be saved here without the print dialog: in the desktop
 app, one new enough to.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## savePdf
 
@@ -1141,14 +1155,14 @@ Ask where, and save the page there as it prints.
 
 ### Parameters
 
-- `name` **[string][240]** The file's name to start with, without `.pdf`
+- `name` **[string][242]** The file's name to start with, without `.pdf`
 
 <!---->
 
-- Throws **[Error][239]** Outside the desktop app, in one too old to, or when it
+- Throws **[Error][241]** Outside the desktop app, in one too old to, or when it
   couldn't be saved
 
-Returns **[Promise][221]<[boolean][238]>** Whether it was saved; false when the writer
+Returns **[Promise][223]<[boolean][240]>** Whether it was saved; false when the writer
 cancelled
 
 ## platform/python
@@ -1167,7 +1181,7 @@ nothing of the writer's and nothing on the network. See
 Whether Python can be run here: in the desktop app, one new enough to have
 it.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## runPython
 
@@ -1177,22 +1191,22 @@ running out.
 
 ### Parameters
 
-- `session` **[string][240]** The chat's id
-- `code` **[string][240]**&#x20;
-- `options` **[Object][242]?** (optional, default `{}`)
+- `session` **[string][242]** The chat's id
+- `code` **[string][242]**&#x20;
+- `options` **[Object][244]?** (optional, default `{}`)
   - `options.signal` **AbortSignal?**&#x20;
-  - `options.timeoutMs` **([number][241] | null)?** None unless given (optional, default `null`)
-  - `options.project` **([Array][243]<[PythonProjectEntry][67]> | null)?** What the code finds
+  - `options.timeoutMs` **([number][243] | null)?** None unless given (optional, default `null`)
+  - `options.project` **([Array][245]<[PythonProjectEntry][67]> | null)?** What the code finds
     at `/project`, and can't change (optional, default `null`)
-  - `options.filename` **([string][240] | null)?** What its traceback calls the
+  - `options.filename` **([string][242] | null)?** What its traceback calls the
     code, when it was read from a file (optional, default `null`)
   - `options.fetchFile` &#x20;
 
 <!---->
 
-- Throws **[Error][239]** Outside the desktop app, or in one without Python
+- Throws **[Error][241]** Outside the desktop app, or in one without Python
 
-Returns **[Promise][221]<[PythonRun][65]>**&#x20;
+Returns **[Promise][223]<[PythonRun][65]>**&#x20;
 
 ## platform/serviceWorker
 
@@ -1222,7 +1236,7 @@ Type: (ServiceWorkerRegistration | null)
 
 Whether the app keeps its files with a service worker here.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## registerServiceWorker
 
@@ -1237,7 +1251,7 @@ there is no service worker.
 - `onBuild` &#x20;
 - `onRemoved` &#x20;
 
-Returns **[Promise][221]<(ServiceWorkerRegistration | null)>** Null where there is none
+Returns **[Promise][223]<(ServiceWorkerRegistration | null)>** Null where there is none
 
 ## lookForBuild
 
@@ -1245,7 +1259,7 @@ Ask whether there is a new build, which `onBuild` hears of once it has
 been fetched. Browsers ask on their own as the app opens, and only now and
 then after, which leaves a page that stays open behind.
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## reloadIntoBuild
 
@@ -1264,7 +1278,7 @@ the app's data folder for it to import as it opens. See
 The settings file's text, or null when there is none, or no folder to
 leave one in: in a browser.
 
-Returns **[Promise][221]<([string][240] | null)>**&#x20;
+Returns **[Promise][223]<([string][242] | null)>**&#x20;
 
 ## platform/signIn
 
@@ -1285,14 +1299,14 @@ some hold it to exactly that address.
 
 Where the desktop app listens for a sign-in to come back.
 
-Type: [number][241]
+Type: [number][243]
 
 ## callbackOrigin
 
 Where a sign-in comes back to: this page's own origin in a browser, the
 desktop app's listener in its window.
 
-Returns **[string][240]**&#x20;
+Returns **[string][242]**&#x20;
 
 ## signInInBrowser
 
@@ -1304,13 +1318,13 @@ while another is waiting takes its place.
 
 ### Parameters
 
-- `address` **([string][240] | [URL][246])** Where to sign in
-- `path` **[string][240]** Where the service sends the browser back, under
+- `address` **([string][242] | [URL][248])** Where to sign in
+- `path` **[string][242]** Where the service sends the browser back, under
   `callbackOrigin()`: `/connect/mcp`
-- `$2` **[Object][242]** (optional, default `{}`)
+- `$2` **[Object][244]** (optional, default `{}`)
   - `$2.signal` &#x20;
 
-Returns **[Promise][221]\<URLSearchParams>** The query it came back with
+Returns **[Promise][223]\<URLSearchParams>** The query it came back with
 
 ## platform/terminal
 
@@ -1325,20 +1339,20 @@ shortcut pressed in it, read as the frame said it. See
 
 ## TERMINAL_ORIGIN
 
-Type: [string][240]
+Type: [string][242]
 
 ## TERMINAL_ORIGIN
 
 Where a terminal's frame is, and so its origin: the native side's, written
 out again here, as `TERMINAL_ID` is. A test holds each to the other.
 
-Type: [string][240]
+Type: [string][242]
 
 ## TERMINAL_ID
 
 What a terminal's id begins with: how its tab is told from a chat's.
 
-Type: [string][240]
+Type: [string][242]
 
 ## isTerminalId
 
@@ -1348,14 +1362,14 @@ Whether an id is a terminal's.
 
 - `id` **unknown**&#x20;
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## hasTerminal
 
 Whether there are terminals here: in the desktop app, one new enough to
 have them.
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## terminals
 
@@ -1365,16 +1379,16 @@ Make a terminal in a project. Its shell starts when its frame shows it.
 
 ### Parameters
 
-- `project` **[string][240]** The project's id
+- `project` **[string][242]** The project's id
 
-Returns **[Promise][221]<[string][240]>** Its id
+Returns **[Promise][223]<[string][242]>** Its id
 
 ## listTerminals
 
 Every terminal there is, in whichever project: they outlive the window
 that made them, and a reload of the page.
 
-Returns **[Promise][221]<[Array][243]<{id: [string][240], project: [string][240], title: [string][240], rang: [boolean][238]}>>**&#x20;
+Returns **[Promise][223]<[Array][245]<{id: [string][242], project: [string][242], title: [string][242], rang: [boolean][240]}>>**&#x20;
 
 ## terminalSeen
 
@@ -1382,9 +1396,9 @@ Say a terminal that rang has been looked at, which every window then knows.
 
 ### Parameters
 
-- `id` **[string][240]**&#x20;
+- `id` **[string][242]**&#x20;
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## closeTerminal
 
@@ -1392,9 +1406,9 @@ End a terminal, and what runs in it.
 
 ### Parameters
 
-- `id` **[string][240]**&#x20;
+- `id` **[string][242]**&#x20;
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## onTerminalEvent
 
@@ -1410,14 +1424,14 @@ that is gone. There is one listener.
 
 How a terminal looks, which the page hands its frame.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `dark` **[boolean][238]**&#x20;
-- `background` **[string][240]** As `#rrggbb`
-- `foreground` **[string][240]** As `#rrggbb`
-- `fontSize` **[number][241]** In pixels
+- `dark` **[boolean][240]**&#x20;
+- `background` **[string][242]** As `#rrggbb`
+- `foreground` **[string][242]** As `#rrggbb`
+- `fontSize` **[number][243]** In pixels
 
 ## terminalFrameUrl
 
@@ -1425,29 +1439,29 @@ The address of a terminal's frame, looking as given from its first paint.
 
 ### Parameters
 
-- `id` **[string][240]**&#x20;
-- `appearance` **[TerminalAppearance][177]**&#x20;
+- `id` **[string][242]**&#x20;
+- `appearance` **[TerminalAppearance][179]**&#x20;
   - `appearance.dark` &#x20;
   - `appearance.background` &#x20;
   - `appearance.foreground` &#x20;
   - `appearance.fontSize` &#x20;
 
-Returns **[string][240]**&#x20;
+Returns **[string][242]**&#x20;
 
 ## PressedKey
 
 A key pressed, as far as a shortcut goes.
 
-Type: [Object][242]
+Type: [Object][244]
 
 ### Properties
 
-- `key` **[string][240]**&#x20;
-- `code` **[string][240]**&#x20;
-- `metaKey` **[boolean][238]**&#x20;
-- `ctrlKey` **[boolean][238]**&#x20;
-- `shiftKey` **[boolean][238]**&#x20;
-- `altKey` **[boolean][238]**&#x20;
+- `key` **[string][242]**&#x20;
+- `code` **[string][242]**&#x20;
+- `metaKey` **[boolean][240]**&#x20;
+- `ctrlKey` **[boolean][240]**&#x20;
+- `shiftKey` **[boolean][240]**&#x20;
+- `altKey` **[boolean][240]**&#x20;
 
 ## IS_MAC
 
@@ -1466,7 +1480,7 @@ reading them the same (`electron/terminal/keys.js`).
 
 ### Parameters
 
-- `event` **[PressedKey][181]**&#x20;
+- `event` **[PressedKey][183]**&#x20;
   - `event.key` &#x20;
   - `event.code` &#x20;
   - `event.metaKey` &#x20;
@@ -1474,7 +1488,7 @@ reading them the same (`electron/terminal/keys.js`).
   - `event.shiftKey` &#x20;
   - `event.altKey` &#x20;
 
-- `mac` **[boolean][238]?** Whether to read it as a Mac's; this one's, if not given (optional, default `IS_MAC`)
+- `mac` **[boolean][240]?** Whether to read it as a Mac's; this one's, if not given (optional, default `IS_MAC`)
 
 Returns **(`"showTerminal"` | `"newTerminal"` | null)**&#x20;
 
@@ -1489,7 +1503,7 @@ Null for anything else.
 
 - `said` **any**&#x20;
 
-Returns **([PressedKey][181] | null)**&#x20;
+Returns **([PressedKey][183] | null)**&#x20;
 
 ## platform/updates
 
@@ -1504,7 +1518,7 @@ the page, which the service worker fetches (`serviceWorker.js`).
 
 Look for an update and download it, in the desktop app.
 
-Returns **[Promise][221]<([string][240] | null)>** The version downloaded, ready to install;
+Returns **[Promise][223]<([string][242] | null)>** The version downloaded, ready to install;
 null when the app is up to date, or not the desktop app
 
 ## installUpdate
@@ -1512,7 +1526,7 @@ null when the app is up to date, or not the desktop app
 Install the update `downloadUpdate` downloaded, and restart into it. Does
 not return, unless the install fails.
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## platform/windows
 
@@ -1544,7 +1558,7 @@ What a window holds a project for: being open there, being read there for a
 menu's action on it, a job running there, by the job's id, or a connected
 app's call running there (`apps/projects.js`).
 
-Type: [string][240]
+Type: [string][242]
 
 ## CHANNEL
 
@@ -1559,20 +1573,20 @@ What one window tells the others.
 - `cloud` - The sync server has something new, and a window that syncs
   projects of its own is to sync them
 
-Type: [string][240]
+Type: [string][242]
 
 ## CHANNEL
 
 The channel the windows speak on.
 
-Type: [string][240]
+Type: [string][242]
 
 ## Taken
 
 What came of taking a project: whether this window holds it, and whether
 what it kept of it from before is behind (see `takeProject`).
 
-Type: {held: [boolean][238], stale: [boolean][238], first: [boolean][238]}
+Type: {held: [boolean][240], stale: [boolean][240], first: [boolean][240]}
 
 ## lockName
 
@@ -1589,7 +1603,7 @@ of its lock.
 
 ## taking
 
-Type: [Map][250]<[string][240], [Promise][221]\<void>>
+Type: [Map][252]<[string][242], [Promise][223]\<void>>
 
 ## touched
 
@@ -1657,7 +1671,7 @@ rows again. What goes wrong doing so is logged.
 
 ### Parameters
 
-- `tables` **[Array][243]<[string][240]>**&#x20;
+- `tables` **[Array][245]<[string][242]>**&#x20;
 - `reload` &#x20;
 
 ## takeProject
@@ -1674,23 +1688,23 @@ projects, may have been read while another window had it.
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 - `reason` **Reason**&#x20;
 
-Returns **[Promise][221]<[Taken][195]>**&#x20;
+Returns **[Promise][223]<[Taken][197]>**&#x20;
 
 ## settled
 
-Type: [Promise][221]\<void>
+Type: [Promise][223]\<void>
 
 ## take
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 - `reason` **Reason**&#x20;
 
-Returns **[Promise][221]<[Taken][195]>**&#x20;
+Returns **[Promise][223]<[Taken][197]>**&#x20;
 
 ## Promise
 
@@ -1698,7 +1712,7 @@ Returns **[Promise][221]<[Taken][195]>**&#x20;
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 - `reason` **Reason**&#x20;
 - `release` &#x20;
 
@@ -1709,7 +1723,7 @@ let go of, for another window to take.
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 - `reason` **Reason**&#x20;
 
 ## holdsProject
@@ -1718,22 +1732,22 @@ Whether this window holds a project, for any reason, or for this one.
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 - `reason` **Reason?**&#x20;
 
-Returns **[boolean][238]**&#x20;
+Returns **[boolean][240]**&#x20;
 
 ## heldProjects
 
 The projects this window holds.
 
-Returns **[Array][243]<[string][240]>**&#x20;
+Returns **[Array][245]<[string][242]>**&#x20;
 
 ## projectsElsewhere
 
 The projects other windows hold.
 
-Returns **[Promise][221]<[Set][244]<[string][240]>>**&#x20;
+Returns **[Promise][223]<[Set][246]<[string][242]>>**&#x20;
 
 ## askForProject
 
@@ -1742,7 +1756,7 @@ writer asked for a project open in another window.
 
 ### Parameters
 
-- `storyId` **[string][240]**&#x20;
+- `storyId` **[string][242]**&#x20;
 
 ## onProjectAsked
 
@@ -1756,7 +1770,7 @@ When another window asks for a project this one holds, to show it.
 
 Bring this window to the front.
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## openWindow
 
@@ -1765,9 +1779,9 @@ of the desktop app, a new tab in a browser.
 
 ### Parameters
 
-- `path` **[string][240]?** (optional, default `'/'`)
+- `path` **[string][242]?** (optional, default `'/'`)
 
-Returns **[Promise][221]\<void>**&#x20;
+Returns **[Promise][223]\<void>**&#x20;
 
 ## resetWindowsForTesting
 
@@ -1883,143 +1897,145 @@ Forget every hold and listener: for tests.
 [108]: #parameters-24
 [109]: #librarydisk
 [110]: #platformmenu
-[111]: #menucommand
-[112]: #hasmenucommands
+[111]: #hasmenucommands
+[112]: #hasmenucommands-1
 [113]: #onmenucommand
 [114]: #parameters-25
 [115]: #-1
 [116]: #showinmenu
 [117]: #parameters-26
-[118]: #platformopen
-[119]: #schemes
-[120]: #openable
-[121]: #parameters-27
-[122]: #openurl
+[118]: #zoomwindow
+[119]: #parameters-27
+[120]: #platformopen
+[121]: #schemes
+[122]: #openable
 [123]: #parameters-28
-[124]: #openlinkclicked
+[124]: #openurl
 [125]: #parameters-29
-[126]: #platformpersistence
-[127]: #asked
-[128]: #asktokeepdata
-[129]: #browsertraits
-[130]: #properties-7
-[131]: #storageadvice
-[132]: #properties-8
-[133]: #currentbrowser
-[134]: #storageadvice-1
-[135]: #parameters-30
-[136]: #platformprinting
-[137]: #cansavepdf
-[138]: #savepdf
-[139]: #parameters-31
-[140]: #platformpython
-[141]: #haspython
-[142]: #haspython-1
-[143]: #haspython-2
-[144]: #runpython
-[145]: #parameters-32
-[146]: #platformserviceworker
-[147]: #registration
-[148]: #hasserviceworker
-[149]: #registerserviceworker
-[150]: #parameters-33
-[151]: #lookforbuild
-[152]: #reloadintobuild
-[153]: #platformsettingsfile
-[154]: #settingsfiletext
-[155]: #platformsignin
-[156]: #sign_in_port
-[157]: #callbackorigin
-[158]: #signininbrowser
-[159]: #parameters-34
-[160]: #platformterminal
-[161]: #terminal_origin
-[162]: #terminal_origin-1
-[163]: #terminal_id
-[164]: #isterminalid
-[165]: #parameters-35
-[166]: #hasterminal
-[167]: #terminals
-[168]: #createterminal
-[169]: #parameters-36
-[170]: #listterminals
-[171]: #terminalseen
-[172]: #parameters-37
-[173]: #closeterminal
+[126]: #openlinkclicked
+[127]: #parameters-30
+[128]: #platformpersistence
+[129]: #asked
+[130]: #asktokeepdata
+[131]: #browsertraits
+[132]: #properties-7
+[133]: #storageadvice
+[134]: #properties-8
+[135]: #currentbrowser
+[136]: #storageadvice-1
+[137]: #parameters-31
+[138]: #platformprinting
+[139]: #cansavepdf
+[140]: #savepdf
+[141]: #parameters-32
+[142]: #platformpython
+[143]: #haspython
+[144]: #haspython-1
+[145]: #haspython-2
+[146]: #runpython
+[147]: #parameters-33
+[148]: #platformserviceworker
+[149]: #registration
+[150]: #hasserviceworker
+[151]: #registerserviceworker
+[152]: #parameters-34
+[153]: #lookforbuild
+[154]: #reloadintobuild
+[155]: #platformsettingsfile
+[156]: #settingsfiletext
+[157]: #platformsignin
+[158]: #sign_in_port
+[159]: #callbackorigin
+[160]: #signininbrowser
+[161]: #parameters-35
+[162]: #platformterminal
+[163]: #terminal_origin
+[164]: #terminal_origin-1
+[165]: #terminal_id
+[166]: #isterminalid
+[167]: #parameters-36
+[168]: #hasterminal
+[169]: #terminals
+[170]: #createterminal
+[171]: #parameters-37
+[172]: #listterminals
+[173]: #terminalseen
 [174]: #parameters-38
-[175]: #onterminalevent
+[175]: #closeterminal
 [176]: #parameters-39
-[177]: #terminalappearance
-[178]: #properties-9
-[179]: #terminalframeurl
-[180]: #parameters-40
-[181]: #pressedkey
-[182]: #properties-10
-[183]: #is_mac
-[184]: #terminalkey
-[185]: #parameters-41
-[186]: #appshortcutfrom
+[177]: #onterminalevent
+[178]: #parameters-40
+[179]: #terminalappearance
+[180]: #properties-9
+[181]: #terminalframeurl
+[182]: #parameters-41
+[183]: #pressedkey
+[184]: #properties-10
+[185]: #is_mac
+[186]: #terminalkey
 [187]: #parameters-42
-[188]: #platformupdates
-[189]: #downloadupdate
-[190]: #installupdate
-[191]: #platformwindows
-[192]: #channel
-[193]: #channel-1
-[194]: #channel-2
-[195]: #taken
-[196]: #lockname
-[197]: #parameters-43
-[198]: #held
-[199]: #taking
-[200]: #touched
-[201]: #behind
-[202]: #listeners
-[203]: #channel-3
-[204]: #locks
-[205]: #thechannel
-[206]: #heard
-[207]: #parameters-44
-[208]: #tellotherwindows
+[188]: #appshortcutfrom
+[189]: #parameters-43
+[190]: #platformupdates
+[191]: #downloadupdate
+[192]: #installupdate
+[193]: #platformwindows
+[194]: #channel
+[195]: #channel-1
+[196]: #channel-2
+[197]: #taken
+[198]: #lockname
+[199]: #parameters-44
+[200]: #held
+[201]: #taking
+[202]: #touched
+[203]: #behind
+[204]: #listeners
+[205]: #channel-3
+[206]: #locks
+[207]: #thechannel
+[208]: #heard
 [209]: #parameters-45
-[210]: #tellthiswindow
+[210]: #tellotherwindows
 [211]: #parameters-46
-[212]: #onnotice
+[212]: #tellthiswindow
 [213]: #parameters-47
-[214]: #ontableswritten
+[214]: #onnotice
 [215]: #parameters-48
-[216]: #takeproject
+[216]: #ontableswritten
 [217]: #parameters-49
-[218]: #settled
-[219]: #take
-[220]: #parameters-50
-[221]: #promise
-[222]: #keep
-[223]: #parameters-51
-[224]: #letgoofproject
+[218]: #takeproject
+[219]: #parameters-50
+[220]: #settled
+[221]: #take
+[222]: #parameters-51
+[223]: #promise
+[224]: #keep
 [225]: #parameters-52
-[226]: #holdsproject
+[226]: #letgoofproject
 [227]: #parameters-53
-[228]: #heldprojects
-[229]: #projectselsewhere
-[230]: #askforproject
-[231]: #parameters-54
-[232]: #onprojectasked
+[228]: #holdsproject
+[229]: #parameters-54
+[230]: #heldprojects
+[231]: #projectselsewhere
+[232]: #askforproject
 [233]: #parameters-55
-[234]: #bringwindowforward
-[235]: #openwindow
-[236]: #parameters-56
-[237]: #resetwindowsfortesting
-[238]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[239]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[240]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[241]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[242]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[243]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[244]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
-[245]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
-[246]: https://developer.mozilla.org/docs/Web/API/URL/URL
-[247]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
-[248]: https://developer.mozilla.org/Add-ons/SDK/High-Level_APIs/request
-[249]: https://developer.mozilla.org/docs/Web/API/MouseEvent
-[250]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[234]: #onprojectasked
+[235]: #parameters-56
+[236]: #bringwindowforward
+[237]: #openwindow
+[238]: #parameters-57
+[239]: #resetwindowsfortesting
+[240]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[241]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[242]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[243]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[244]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[245]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[246]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[247]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[248]: https://developer.mozilla.org/docs/Web/API/URL/URL
+[249]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
+[250]: https://developer.mozilla.org/Add-ons/SDK/High-Level_APIs/request
+[251]: https://developer.mozilla.org/docs/Web/API/MouseEvent
+[252]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map

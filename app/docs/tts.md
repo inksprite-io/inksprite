@@ -126,69 +126,73 @@
   - [Parameters][122]
 - [Block][123]
   - [Properties][124]
-- [spoken][125]
+- [diceSaid][125]
   - [Parameters][126]
-- [afterMarker][127]
+- [spoken][127]
   - [Parameters][128]
-- [blocksOfDoc][129]
+- [hidden][129]
   - [Parameters][130]
-- [blocks][131]
-- [blocksOf][132]
-  - [Parameters][133]
-- [keyOf][134]
-  - [Parameters][135]
-- [resolveSpeakers][136]
+- [afterMarker][131]
+  - [Parameters][132]
+- [blocksOfDoc][133]
+  - [Parameters][134]
+- [blocks][135]
+- [blocksOf][136]
   - [Parameters][137]
-- [speakers][138]
-- [positions][139]
-- [assignSpeaker][140]
+- [keyOf][138]
+  - [Parameters][139]
+- [resolveSpeakers][140]
   - [Parameters][141]
-- [kept][142]
-- [tts/voices][143]
-- [DEFAULT_VOICES][144]
-- [DEFAULT_VOICES][145]
-- [DEFAULT_VOICES][146]
-- [VOICE_COLORS][147]
-- [nextColor][148]
-  - [Parameters][149]
-- [SAMPLE_TEXT][150]
-- [voicesOf][151]
-  - [Parameters][152]
-- [defaultVoiceOf][153]
-  - [Parameters][154]
-- [][155]
-- [voiceFor][156]
-  - [Parameters][157]
-- [tts/wav][158]
-- [WavFormat][159]
-  - [Properties][160]
-- [tag][161]
-  - [Parameters][162]
-- [tag][163]
-  - [Parameters][164]
-- [Track][165]
-  - [Properties][166]
-- [parseWav][167]
+- [speakers][142]
+- [positions][143]
+- [assignSpeaker][144]
+  - [Parameters][145]
+- [kept][146]
+- [tts/voices][147]
+- [DEFAULT_VOICES][148]
+- [DEFAULT_VOICES][149]
+- [DEFAULT_VOICES][150]
+- [VOICE_COLORS][151]
+- [nextColor][152]
+  - [Parameters][153]
+- [SAMPLE_TEXT][154]
+- [voicesOf][155]
+  - [Parameters][156]
+- [defaultVoiceOf][157]
+  - [Parameters][158]
+- [][159]
+- [voiceFor][160]
+  - [Parameters][161]
+- [tts/wav][162]
+- [WavFormat][163]
+  - [Properties][164]
+- [tag][165]
+  - [Parameters][166]
+- [tag][167]
   - [Parameters][168]
-- [format][169]
-- [bytesPerSecond][170]
-  - [Parameters][171]
-- [durationOf][172]
-  - [Parameters][173]
-- [wavHeader][174]
+- [Track][169]
+  - [Properties][170]
+- [parseWav][171]
+  - [Parameters][172]
+- [format][173]
+- [bytesPerSecond][174]
   - [Parameters][175]
-- [write][176]
+- [durationOf][176]
   - [Parameters][177]
-- [concatParts][178]
+- [wavHeader][178]
   - [Parameters][179]
-- [encodeWav][180]
+- [write][180]
   - [Parameters][181]
-- [joinClips][182]
+- [concatParts][182]
   - [Parameters][183]
-- [data][184]
-- [segments][185]
-- [segmentAt][186]
+- [encodeWav][184]
+  - [Parameters][185]
+- [joinClips][186]
   - [Parameters][187]
+- [data][188]
+- [segments][189]
+- [segmentAt][190]
+  - [Parameters][191]
 
 ## tts/client
 
@@ -203,31 +207,31 @@ server with no such thing lists none, which is not an error.
 Where a request goes, and how: a connection and a model, as
 `speechConnectionOf` makes them.
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `endpoint` **[string][189]** The API's base, e.g. `http://localhost:8880/v1`
-- `apiKey` **[string][189]?** Sent as a bearer token when present
-- `model` **[string][189]** `kokoro`, `tts-1`, `hexgrad/kokoro-82m`
-- `type` **[string][189]?** The connection's type: OpenRouter's and
+- `endpoint` **[string][193]** The API's base, e.g. `http://localhost:8880/v1`
+- `apiKey` **[string][193]?** Sent as a bearer token when present
+- `model` **[string][193]** `kokoro`, `tts-1`, `hexgrad/kokoro-82m`
+- `type` **[string][193]?** The connection's type: OpenRouter's and
   NanoGPT's are asked for MP3
-- `routing` **Record<[string][189], any>?** OpenRouter's or NanoGPT's
+- `routing` **Record<[string][193], any>?** OpenRouter's or NanoGPT's
   `provider` field, as a chat on the connection sends it
-- `inputLimit` **[number][190]?** The most one request may say, in
+- `inputLimit` **[number][194]?** The most one request may say, in
   characters; a longer text is asked for in pieces
 
 ## SpeechRequest
 
 What to say, and how.
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `input` **[string][189]**&#x20;
-- `voice` **[string][189]** Passed through as written: a name, or a Kokoro mix
-- `speed` **[number][190]?** 1 when absent
+- `input` **[string][193]**&#x20;
+- `voice` **[string][193]** Passed through as written: a name, or a Kokoro mix
+- `speed` **[number][194]?** 1 when absent
 
 ## speechConnectionOf
 
@@ -236,7 +240,7 @@ A connection and a model, as a request needs them.
 ### Parameters
 
 - `provider` &#x20;
-- `model` **[string][189]**&#x20;
+- `model` **[string][193]**&#x20;
 - `listed` &#x20;
 
 Returns **[SpeechConnection][2]**&#x20;
@@ -249,10 +253,10 @@ Type: [SpeechConnection][2]
 
 ### Parameters
 
-- `base` **[string][189]**&#x20;
-- `path` **[string][189]**&#x20;
+- `base` **[string][193]**&#x20;
+- `path` **[string][193]**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## speechUrl
 
@@ -260,7 +264,7 @@ Returns **[string][189]**&#x20;
 
 - `connection` **[SpeechConnection][2]**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## voicesUrl
 
@@ -268,20 +272,20 @@ Returns **[string][189]**&#x20;
 
 - `connection` **[SpeechConnection][2]**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## headers
 
 ### Parameters
 
 - `connection` **[SpeechConnection][2]**&#x20;
-- `json` **[boolean][191]** Whether a JSON body follows
+- `json` **[boolean][195]** Whether a JSON body follows
 
-Returns **Record<[string][189], [string][189]>**&#x20;
+Returns **Record<[string][193], [string][193]>**&#x20;
 
 ## out
 
-Type: Record<[string][189], [string][189]>
+Type: Record<[string][193], [string][193]>
 
 ## refusal
 
@@ -289,9 +293,9 @@ What a refusal said, in the server's words where it used any.
 
 ### Parameters
 
-- `response` **[Response][192]**&#x20;
+- `response` **[Response][196]**&#x20;
 
-Returns **[Promise][193]<[string][189]>**&#x20;
+Returns **[Promise][197]<[string][193]>**&#x20;
 
 ## ask
 
@@ -308,11 +312,11 @@ decoded: not every model they serve makes a WAV.
 
 - `signal` **AbortSignal?**&#x20;
 
-Returns **[Promise][193]<[ArrayBuffer][194]>** A WAV file
+Returns **[Promise][197]<[ArrayBuffer][198]>** A WAV file
 
 ## body
 
-Type: Record<[string][189], any>
+Type: Record<[string][193], any>
 
 ## synthesize
 
@@ -328,13 +332,13 @@ pieces joined with no pause.
 
 <!---->
 
-- Throws **[Error][195]** When the server refuses, in its words
+- Throws **[Error][199]** When the server refuses, in its words
 
-Returns **[Promise][193]<[ArrayBuffer][194]>**&#x20;
+Returns **[Promise][197]<[ArrayBuffer][198]>**&#x20;
 
 ## clips
 
-Type: [Array][196]<[ArrayBuffer][194]>
+Type: [Array][200]<[ArrayBuffer][198]>
 
 ## listVoices
 
@@ -350,9 +354,9 @@ does not list voices — OpenAI does not — offers none this way.
 
 <!---->
 
-- Throws **[Error][195]** When the server is there and refuses
+- Throws **[Error][199]** When the server is there and refuses
 
-Returns **[Promise][193]<[Array][196]<[string][189]>>**&#x20;
+Returns **[Promise][197]<[Array][200]<[string][193]>>**&#x20;
 
 ## describeFailure
 
@@ -365,7 +369,7 @@ instead.
 - `error` **unknown**&#x20;
 - `connection` **([SpeechConnection][2] | null)?**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## tts/cut
 
@@ -382,9 +386,9 @@ The sentences of a text, each with the space after it.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
+- `text` **[string][193]**&#x20;
 
-Returns **[Array][196]<[string][189]>**&#x20;
+Returns **[Array][200]<[string][193]>**&#x20;
 
 ## cutBetweenWords
 
@@ -393,22 +397,22 @@ than the limit where it reaches it.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `limit` **[number][190]**&#x20;
+- `text` **[string][193]**&#x20;
+- `limit` **[number][194]**&#x20;
 
-Returns **[Array][196]<[string][189]>**&#x20;
-
-## pieces
-
-Type: [Array][196]<[string][189]>
+Returns **[Array][200]<[string][193]>**&#x20;
 
 ## pieces
 
-Type: [Array][196]<[string][189]>
+Type: [Array][200]<[string][193]>
 
 ## pieces
 
-Type: [Array][196]<[Piece][46]>
+Type: [Array][200]<[string][193]>
+
+## pieces
+
+Type: [Array][200]<[Piece][46]>
 
 ## cutText
 
@@ -417,10 +421,10 @@ sentences allow, each trimmed. A text that fits is one piece, as it is.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `limit` **[number][190]** Characters, more than zero
+- `text` **[string][193]**&#x20;
+- `limit` **[number][194]** Characters, more than zero
 
-Returns **[Array][196]<[string][189]>**&#x20;
+Returns **[Array][200]<[string][193]>**&#x20;
 
 ## tts/decode
 
@@ -434,7 +438,7 @@ audio context.
 
 Samples a second: what Kokoro and OpenAI answer in, so their clips and these join.
 
-Type: [number][190]
+Type: [number][194]
 
 ## decodeToWav
 
@@ -442,13 +446,13 @@ Decode audio into a 16-bit mono WAV file.
 
 ### Parameters
 
-- `audio` **[ArrayBuffer][194]** An MP3, or anything else the browser decodes
+- `audio` **[ArrayBuffer][198]** An MP3, or anything else the browser decodes
 
 <!---->
 
-- Throws **[Error][195]** When the browser can't decode it
+- Throws **[Error][199]** When the browser can't decode it
 
-Returns **[Promise][193]<[ArrayBuffer][194]>**&#x20;
+Returns **[Promise][197]<[ArrayBuffer][198]>**&#x20;
 
 ## tts/filters
 
@@ -459,17 +463,17 @@ a block they take all of is not read. The document keeps it all.
 
 ## Range
 
-Type: {from: [number][190], to: [number][190]}
+Type: {from: [number][194], to: [number][194]}
 
 ## Piece
 
-Type: {text: [string][189], filtered: [boolean][191]}
+Type: {text: [string][193], filtered: [boolean][195]}
 
 ## linesOf
 
 ### Parameters
 
-- `text` **([string][189] | null | [undefined][197])**&#x20;
+- `text` **([string][193] | null | [undefined][201])**&#x20;
 
 ## compile
 
@@ -478,7 +482,7 @@ are the ends of a line, for a block the writer broke into lines.
 
 ### Parameters
 
-- `line` **[string][189]**&#x20;
+- `line` **[string][193]**&#x20;
 
 ## parseFilters
 
@@ -487,9 +491,9 @@ are skipped, and so is a line that is not a regular expression.
 
 ### Parameters
 
-- `text` **([string][189] | null | [undefined][197])**&#x20;
+- `text` **([string][193] | null | [undefined][201])**&#x20;
 
-Returns **[Array][196]<[RegExp][198]>**&#x20;
+Returns **[Array][200]<[RegExp][202]>**&#x20;
 
 ## filtersValid
 
@@ -497,9 +501,9 @@ Whether every line of the text is a regular expression.
 
 ### Parameters
 
-- `text` **([string][189] | null | [undefined][197])**&#x20;
+- `text` **([string][193] | null | [undefined][201])**&#x20;
 
-Returns **[boolean][191]**&#x20;
+Returns **[boolean][195]**&#x20;
 
 ## filteredRanges
 
@@ -508,22 +512,22 @@ or overlap.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `filters` **[Array][196]<[RegExp][198]>**&#x20;
+- `text` **[string][193]**&#x20;
+- `filters` **[Array][200]<[RegExp][202]>**&#x20;
 
-Returns **[Array][196]<[Range][45]>**&#x20;
+Returns **[Array][200]<[Range][45]>**&#x20;
 
 ## found
 
-Type: [Array][196]<[Range][45]>
+Type: [Array][200]<[Range][45]>
 
 ## ranges
 
-Type: [Array][196]<[Range][45]>
+Type: [Array][200]<[Range][45]>
 
 ## ranges
 
-Type: [Array][196]<[SpeakerRange][68]>
+Type: [Array][200]<[SpeakerRange][68]>
 
 ## piecesOf
 
@@ -532,10 +536,10 @@ to show the one apart from the other.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `filters` **[Array][196]<[RegExp][198]>**&#x20;
+- `text` **[string][193]**&#x20;
+- `filters` **[Array][200]<[RegExp][202]>**&#x20;
 
-Returns **[Array][196]<[Piece][46]>**&#x20;
+Returns **[Array][200]<[Piece][46]>**&#x20;
 
 ## applyFilters
 
@@ -544,10 +548,10 @@ all of it, or all of it but space.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `filters` **[Array][196]<[RegExp][198]>**&#x20;
+- `text` **[string][193]**&#x20;
+- `filters` **[Array][200]<[RegExp][202]>**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## tts/highlight
 
@@ -559,38 +563,38 @@ given, in a voice that has a colour.
 
 ## TINT
 
-Type: [string][189]
+Type: [string][193]
 
 ## TINT
 
-Type: [string][189]
+Type: [string][193]
 
 ## TINT
 
 How strongly a voice's colour shows behind text: the alpha, as hex.
 
-Type: [string][189]
+Type: [string][193]
 
 ## SpeakerRange
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `from` **[number][190]** Document position
-- `to` **[number][190]**&#x20;
-- `color` **[string][189]** The voice's colour
-- `name` **[string][189]** The voice's name
+- `from` **[number][194]** Document position
+- `to` **[number][194]**&#x20;
+- `color` **[string][193]** The voice's colour
+- `name` **[string][193]** The voice's name
 
 ## speakerRanges
 
 ### Parameters
 
 - `doc` &#x20;
-- `assignments` **([Array][196]\<SpeakerAssignment> | null | [undefined][197])**&#x20;
-- `voices` **[Array][196]\<TtsVoice>**&#x20;
+- `assignments` **([Array][200]\<SpeakerAssignment> | null | [undefined][201])**&#x20;
+- `voices` **[Array][200]\<TtsVoice>**&#x20;
 
-Returns **[Array][196]<[SpeakerRange][68]>**&#x20;
+Returns **[Array][200]<[SpeakerRange][68]>**&#x20;
 
 ## skippedRanges
 
@@ -599,7 +603,7 @@ Where the filters match in a document, block by block.
 ### Parameters
 
 - `doc` &#x20;
-- `filters` **[Array][196]<[RegExp][198]>**&#x20;
+- `filters` **[Array][200]<[RegExp][202]>**&#x20;
 
 ## tts/hints
 
@@ -610,7 +614,7 @@ keeps its spelling.
 
 ## Hint
 
-Type: {word: [string][189], say: [string][189]}
+Type: {word: [string][193], say: [string][193]}
 
 ## parseHints
 
@@ -619,19 +623,19 @@ lines starting with `#` are skipped, as is anything without both halves.
 
 ### Parameters
 
-- `text` **([string][189] | null | [undefined][197])**&#x20;
+- `text` **([string][193] | null | [undefined][201])**&#x20;
 
-Returns **[Array][196]<[Hint][75]>**&#x20;
+Returns **[Array][200]<[Hint][75]>**&#x20;
 
 ## hints
 
-Type: [Array][196]<[Hint][75]>
+Type: [Array][200]<[Hint][75]>
 
 ## escapeRegExp
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
+- `text` **[string][193]**&#x20;
 
 ## applyHints
 
@@ -641,10 +645,10 @@ a letter or a digit, in any script.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
-- `hints` **[Array][196]<[Hint][75]>**&#x20;
+- `text` **[string][193]**&#x20;
+- `hints` **[Array][200]<[Hint][75]>**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## tts
 
@@ -691,9 +695,9 @@ where the page can make one; a test runner cannot, and gets null.
 
 ### Parameters
 
-- `parts` **[Array][196]\<BlobPart>**&#x20;
+- `parts` **[Array][200]\<BlobPart>**&#x20;
 
-Returns **([string][189] | null)**&#x20;
+Returns **([string][193] | null)**&#x20;
 
 ## release
 
@@ -701,7 +705,7 @@ Let go of an object URL, and the audio behind it.
 
 ### Parameters
 
-- `url` **([string][189] | null)**&#x20;
+- `url` **([string][193] | null)**&#x20;
 
 ## playClip
 
@@ -711,10 +715,10 @@ play the clip at all.
 
 ### Parameters
 
-- `clip` **[ArrayBuffer][194]** A WAV file
+- `clip` **[ArrayBuffer][198]** A WAV file
 - `signal` **AbortSignal?** Stops the playing
 
-Returns **[Promise][193]\<void>**&#x20;
+Returns **[Promise][197]\<void>**&#x20;
 
 ## finish
 
@@ -737,35 +741,35 @@ the filters take all of is skipped: nothing is asked for.
 
 ## BLOCK_GAP
 
-Type: [number][190]
+Type: [number][194]
 
 ## BLOCK_GAP
 
-Type: [number][190]
+Type: [number][194]
 
 ## BLOCK_GAP
 
-Type: [number][190]
+Type: [number][194]
 
 ## BLOCK_GAP
 
 The pause between blocks in a track, in seconds.
 
-Type: [number][190]
+Type: [number][194]
 
 ## Utterance
 
 One request to the speech server: a block, in a voice.
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `index` **[number][190]** The block it is
-- `text` **[string][189]** What is sent, filters and hints applied
+- `index` **[number][194]** The block it is
+- `text` **[string][193]** What is sent, filters and hints applied
 - `voice` **TtsVoice**&#x20;
-- `signature` **[string][189]** What the audio for it is kept under
-- `skipped` **[boolean][191]?** The filters took all of it, and it is not read
+- `signature` **[string][193]** What the audio for it is kept under
+- `skipped` **[boolean][195]?** The filters took all of it, and it is not read
 
 ## BlockState
 
@@ -778,10 +782,10 @@ Type: (`"ready"` | `"missing"` | `"running"` | `"failed"` | `"skipped"`)
 ### Parameters
 
 - `voice` **TtsVoice**&#x20;
-- `text` **[string][189]** As sent
-- `via` **[string][189]?** The connection and model it is asked of (optional, default `''`)
+- `text` **[string][193]** As sent
+- `via` **[string][193]?** The connection and model it is asked of (optional, default `''`)
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## audioKeyOf
 
@@ -790,9 +794,9 @@ was asked for without saying the words, in characters any file name takes.
 
 ### Parameters
 
-- `signature` **[string][189]**&#x20;
+- `signature` **[string][193]**&#x20;
 
-Returns **[Promise][193]<[string][189]>** 64 hex digits
+Returns **[Promise][197]<[string][193]>** 64 hex digits
 
 ## utterancesOf
 
@@ -801,15 +805,15 @@ skipped ones among them.
 
 ### Parameters
 
-- `blocks` **[Array][196]<[Block][123]>**&#x20;
-- `speakers` **[Array][196]<([string][189] | null)>** A voice id per block, as resolved
-- `voices` **[Array][196]\<TtsVoice>**&#x20;
-- `defaultId` **[string][189]** The voice for blocks with no speaker
-- `hints` **[Array][196]<[Hint][75]>**&#x20;
-- `filters` **[Array][196]<[RegExp][198]>?** (optional, default `[]`)
-- `via` **[string][189]?** The connection and model the audio is asked of (optional, default `''`)
+- `blocks` **[Array][200]<[Block][123]>**&#x20;
+- `speakers` **[Array][200]<([string][193] | null)>** A voice id per block, as resolved
+- `voices` **[Array][200]\<TtsVoice>**&#x20;
+- `defaultId` **[string][193]** The voice for blocks with no speaker
+- `hints` **[Array][200]<[Hint][75]>**&#x20;
+- `filters` **[Array][200]<[RegExp][202]>?** (optional, default `[]`)
+- `via` **[string][193]?** The connection and model the audio is asked of (optional, default `''`)
 
-Returns **[Array][196]<[Utterance][99]>**&#x20;
+Returns **[Array][200]<[Utterance][99]>**&#x20;
 
 ## targetsOf
 
@@ -819,17 +823,17 @@ which once everything has some is nothing. A skipped block is never read.
 
 ### Parameters
 
-- `utterances` **[Array][196]<[Utterance][99]>**&#x20;
+- `utterances` **[Array][200]<[Utterance][99]>**&#x20;
 - `has` &#x20;
-- `blocks` **[Array][196]<[number][190]>?** The blocks asked for; none means the document
+- `blocks` **[Array][200]<[number][194]>?** The blocks asked for; none means the document
 
-Returns **[Array][196]<[Utterance][99]>**&#x20;
+Returns **[Array][200]<[Utterance][99]>**&#x20;
 
 ## SAMPLE_LENGTH
 
 About how much a sample says, in characters: half a minute or so.
 
-Type: [number][190]
+Type: [number][194]
 
 ## sampleOf
 
@@ -839,14 +843,14 @@ blocks say nothing, and are passed over.
 
 ### Parameters
 
-- `utterances` **[Array][196]<[Utterance][99]>**&#x20;
-- `length` **[number][190]?** (optional, default `SAMPLE_LENGTH`)
+- `utterances` **[Array][200]<[Utterance][99]>**&#x20;
+- `length` **[number][194]?** (optional, default `SAMPLE_LENGTH`)
 
-Returns **[Array][196]<[number][190]>**&#x20;
+Returns **[Array][200]<[number][194]>**&#x20;
 
 ## indices
 
-Type: [Array][196]<[number][190]>
+Type: [Array][200]<[number][194]>
 
 ## trackKeyOf
 
@@ -856,9 +860,9 @@ this is what the document would join.
 
 ### Parameters
 
-- `included` **[Array][196]<[Utterance][99]>**&#x20;
+- `included` **[Array][200]<[Utterance][99]>**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## blockStatesOf
 
@@ -867,10 +871,10 @@ run failed, or not to be read at all.
 
 ### Parameters
 
-- `utterances` **[Array][196]<[Utterance][99]>** One to a block, in order
+- `utterances` **[Array][200]<[Utterance][99]>** One to a block, in order
 - `reading` &#x20;
 
-Returns **[Array][196]<[BlockState][101]>**&#x20;
+Returns **[Array][200]<[BlockState][101]>**&#x20;
 
 ## tts/script
 
@@ -909,32 +913,58 @@ has changed nothing yet, so it is not read.
 
 - `node` &#x20;
 
-Returns **[boolean][191]**&#x20;
+Returns **[boolean][195]**&#x20;
 
 ## Block
 
 One paragraph, as it is spoken.
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `text` **[string][189]** Its words
-- `from` **[number][190]** Where they start in the document, as the editor counts
-- `to` **[number][190]** Where they end
+- `text` **[string][193]** Its words
+- `from` **[number][194]** Where they start in the document, as the editor counts
+- `to` **[number][194]** Where they end
+
+## diceSaid
+
+Dice tags a model wrote (`utils/diceTags.js`) as they are said: the dice
+that count, a list, and spaces after it to the tag's length, so that an
+offset into the text is still one into the node. A list longer than its
+tag, of thirty dice or so, is how many they are, which is as much as a
+listener takes in. Any other text as it is.
+
+### Parameters
+
+- `text` **[string][193]**&#x20;
+
+Returns **[string][193]**&#x20;
 
 ## spoken
 
 One node's text as it should be spoken: its words with the marks taken
-off, and a line break where the writer ended a line. One character to a
-document position, so an offset into it is an offset into the node. Words
-a suggestion would put in are spaces, the text as it stands.
+off, dice tags as their dice, and a line break where the writer ended a
+line. One character to a document position, so an offset into it is an
+offset into the node. Words a suggestion would put in are spaces, the text
+as it stands.
 
 ### Parameters
 
 - `node` &#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
+
+## hidden
+
+Whether a quote is a callout that keeps what is in it from the writer
+until they open it, a spoiler (`> [!spoiler] GM Notes`), which is not read.
+
+### Parameters
+
+- `quote` &#x20;
+
+Returns **[boolean][195]**&#x20;
 
 ## afterMarker
 
@@ -943,9 +973,9 @@ is a callout's (`> [!roll] d20+4`), which is not something said.
 
 ### Parameters
 
-- `line` **[string][189]** The quote's first paragraph, as it is spoken
+- `line` **[string][193]** The quote's first paragraph, as it is spoken
 
-Returns **[number][190]**&#x20;
+Returns **[number][194]**&#x20;
 
 ## blocksOfDoc
 
@@ -954,7 +984,8 @@ A document's blocks, in reading order, as they are to be spoken.
 Every node that holds text is one — a paragraph proper, a heading, a list
 item, a quoted line — with the markdown taken off. Code is not read aloud,
 nor a table, which is a grid to look along rather than something said; and
-a rule has nothing to say, nor a callout's marker. Nothing empty is kept.
+a rule has nothing to say, nor a callout's marker, nor a spoiler. Nothing
+empty is kept.
 It is read as it stands: what a suggestion would take out is read, and what
 it would put in is not.
 
@@ -962,19 +993,19 @@ it would put in is not.
 
 - `doc` &#x20;
 
-Returns **[Array][196]<[Block][123]>**&#x20;
+Returns **[Array][200]<[Block][123]>**&#x20;
 
 ## blocks
 
-Type: [Array][196]<[Block][123]>
+Type: [Array][200]<[Block][123]>
 
 ## blocksOf
 
 ### Parameters
 
-- `markdown` **([string][189] | null | [undefined][197])**&#x20;
+- `markdown` **([string][193] | null | [undefined][201])**&#x20;
 
-Returns **[Array][196]<[Block][123]>**&#x20;
+Returns **[Array][200]<[Block][123]>**&#x20;
 
 ## keyOf
 
@@ -982,9 +1013,9 @@ A block as an assignment remembers it: its words, one space apart.
 
 ### Parameters
 
-- `text` **[string][189]**&#x20;
+- `text` **[string][193]**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## resolveSpeakers
 
@@ -994,18 +1025,18 @@ to where it was, in the order the assignments were made.
 
 ### Parameters
 
-- `texts` **[Array][196]<[string][189]>** The blocks' texts
-- `assignments` **([Array][196]\<SpeakerAssignment> | null | [undefined][197])**&#x20;
+- `texts` **[Array][200]<[string][193]>** The blocks' texts
+- `assignments` **([Array][200]\<SpeakerAssignment> | null | [undefined][201])**&#x20;
 
-Returns **[Array][196]<([string][189] | null)>** A voice id per block; null is the default voice's
+Returns **[Array][200]<([string][193] | null)>** A voice id per block; null is the default voice's
 
 ## speakers
 
-Type: [Array][196]<([string][189] | null)>
+Type: [Array][200]<([string][193] | null)>
 
 ## positions
 
-Type: [Map][199]<[string][189], [Array][196]<[number][190]>>
+Type: [Map][203]<[string][193], [Array][200]<[number][194]>>
 
 ## assignSpeaker
 
@@ -1015,16 +1046,16 @@ assignment whose block is gone goes with it rather than piling up.
 
 ### Parameters
 
-- `texts` **[Array][196]<[string][189]>** The blocks' texts
-- `speakers` **[Array][196]<([string][189] | null)>** As resolved for these blocks
-- `indices` **[Array][196]<[number][190]>** The blocks changing hands
-- `voiceId` **([string][189] | null)** Their speaker, or null for the default voice
+- `texts` **[Array][200]<[string][193]>** The blocks' texts
+- `speakers` **[Array][200]<([string][193] | null)>** As resolved for these blocks
+- `indices` **[Array][200]<[number][194]>** The blocks changing hands
+- `voiceId` **([string][193] | null)** Their speaker, or null for the default voice
 
-Returns **[Array][196]\<SpeakerAssignment>**&#x20;
+Returns **[Array][200]\<SpeakerAssignment>**&#x20;
 
 ## kept
 
-Type: [Array][196]\<SpeakerAssignment>
+Type: [Array][200]\<SpeakerAssignment>
 
 ## tts/voices
 
@@ -1059,15 +1090,15 @@ one, the next around.
 
 ### Parameters
 
-- `voices` **[Array][196]\<TtsVoice>**&#x20;
+- `voices` **[Array][200]\<TtsVoice>**&#x20;
 
-Returns **[string][189]**&#x20;
+Returns **[string][193]**&#x20;
 
 ## SAMPLE_TEXT
 
 What a voice says when the writer wants to hear it.
 
-Type: [string][189]
+Type: [string][193]
 
 ## voicesOf
 
@@ -1075,9 +1106,9 @@ The project's voices: its own, or the default while it has none.
 
 ### Parameters
 
-- `narration` **(StoryNarration | null | [undefined][197])**&#x20;
+- `narration` **(StoryNarration | null | [undefined][201])**&#x20;
 
-Returns **[Array][196]\<TtsVoice>**&#x20;
+Returns **[Array][200]\<TtsVoice>**&#x20;
 
 ## defaultVoiceOf
 
@@ -1087,14 +1118,14 @@ one while the choice was called the narrator still has it.
 
 ### Parameters
 
-- `narration` **(StoryNarration | null | [undefined][197])**&#x20;
-- `voices` **[Array][196]\<TtsVoice>?** As `voicesOf` gives them (optional, default `voicesOf(narration)`)
+- `narration` **(StoryNarration | null | [undefined][201])**&#x20;
+- `voices` **[Array][200]\<TtsVoice>?** As `voicesOf` gives them (optional, default `voicesOf(narration)`)
 
-Returns **[string][189]** A voice id
+Returns **[string][193]** A voice id
 
 ##
 
-Type: [string][189]
+Type: [string][193]
 
 ## voiceFor
 
@@ -1103,9 +1134,9 @@ there, else the default.
 
 ### Parameters
 
-- `voices` **[Array][196]\<TtsVoice>**&#x20;
-- `voiceId` **([string][189] | null | [undefined][197])** The block's speaker, if any
-- `defaultVoiceId` **[string][189]**&#x20;
+- `voices` **[Array][200]\<TtsVoice>**&#x20;
+- `voiceId` **([string][193] | null | [undefined][201])** The block's speaker, if any
+- `defaultVoiceId` **[string][193]**&#x20;
 
 Returns **TtsVoice**&#x20;
 
@@ -1118,13 +1149,13 @@ audio context and runs the same under test as on the page.
 
 ## WavFormat
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `channels` **[number][190]**&#x20;
-- `sampleRate` **[number][190]**&#x20;
-- `bitsPerSample` **[number][190]**&#x20;
+- `channels` **[number][194]**&#x20;
+- `sampleRate` **[number][194]**&#x20;
+- `bitsPerSample` **[number][194]**&#x20;
 
 ## tag
 
@@ -1139,8 +1170,8 @@ Four ASCII bytes as the chunk id they spell.
 
 ### Parameters
 
-- `view` **[DataView][200]**&#x20;
-- `at` **[number][190]**&#x20;
+- `view` **[DataView][204]**&#x20;
+- `at` **[number][194]**&#x20;
 
 ## Track
 
@@ -1151,13 +1182,13 @@ silences between as they already stand in memory — for a `Blob` to be
 made of. A chapter is tens of megabytes, and joining it into one buffer
 first would hold it all twice.
 
-Type: [Object][188]
+Type: [Object][192]
 
 ### Properties
 
-- `parts` **[Array][196]<[Uint8Array][201]>** One WAV file, in order
-- `segments` **[Array][196]<{start: [number][190], end: [number][190]}>** Each clip's place in the track, in seconds
-- `duration` **[number][190]** The whole track, in seconds
+- `parts` **[Array][200]<[Uint8Array][205]>** One WAV file, in order
+- `segments` **[Array][200]<{start: [number][194], end: [number][194]}>** Each clip's place in the track, in seconds
+- `duration` **[number][194]** The whole track, in seconds
 
 ## parseWav
 
@@ -1170,25 +1201,25 @@ to the end of the file.
 
 ### Parameters
 
-- `buffer` **[ArrayBuffer][194]**&#x20;
+- `buffer` **[ArrayBuffer][198]**&#x20;
 
 <!---->
 
-- Throws **[Error][195]** When it is not a WAV file, or has no data
+- Throws **[Error][199]** When it is not a WAV file, or has no data
 
 Returns **Wav**&#x20;
 
 ## format
 
-Type: ([WavFormat][159] | null)
+Type: ([WavFormat][163] | null)
 
 ## bytesPerSecond
 
 ### Parameters
 
-- `format` **[WavFormat][159]**&#x20;
+- `format` **[WavFormat][163]**&#x20;
 
-Returns **[number][190]** Bytes per second of audio
+Returns **[number][194]** Bytes per second of audio
 
 ## durationOf
 
@@ -1198,7 +1229,7 @@ How long a clip plays.
 
 - `wav` **Wav**&#x20;
 
-Returns **[number][190]** Seconds
+Returns **[number][194]** Seconds
 
 ## wavHeader
 
@@ -1206,16 +1237,16 @@ The 44 bytes that open a PCM WAV file holding so much data.
 
 ### Parameters
 
-- `format` **[WavFormat][159]**&#x20;
-- `dataLength` **[number][190]** Bytes of samples to follow
+- `format` **[WavFormat][163]**&#x20;
+- `dataLength` **[number][194]** Bytes of samples to follow
 
-Returns **[Uint8Array][201]**&#x20;
+Returns **[Uint8Array][205]**&#x20;
 
 ## write
 
 ### Parameters
 
-- `at` **[number][190]** @param {string} text
+- `at` **[number][194]** @param {string} text
 - `text` &#x20;
 
 ## concatParts
@@ -1224,9 +1255,9 @@ Parts as one buffer.
 
 ### Parameters
 
-- `parts` **[Array][196]<[Uint8Array][201]>**&#x20;
+- `parts` **[Array][200]<[Uint8Array][205]>**&#x20;
 
-Returns **[ArrayBuffer][194]**&#x20;
+Returns **[ArrayBuffer][198]**&#x20;
 
 ## encodeWav
 
@@ -1234,10 +1265,10 @@ Write a WAV file: a header, then the parts as given, PCM.
 
 ### Parameters
 
-- `format` **[WavFormat][159]**&#x20;
-- `parts` **[Array][196]<[Uint8Array][201]>**&#x20;
+- `format` **[WavFormat][163]**&#x20;
+- `parts` **[Array][200]<[Uint8Array][205]>**&#x20;
 
-Returns **[ArrayBuffer][194]**&#x20;
+Returns **[ArrayBuffer][198]**&#x20;
 
 ## joinClips
 
@@ -1250,23 +1281,23 @@ sends; 8-bit WAV puts silence at 128, and would get a faint click.
 
 ### Parameters
 
-- `clips` **[Array][196]<[ArrayBuffer][194]>**&#x20;
-- `$1` **[Object][188]** (optional, default `{}`)
+- `clips` **[Array][200]<[ArrayBuffer][198]>**&#x20;
+- `$1` **[Object][192]** (optional, default `{}`)
   - `$1.gap` (optional, default `0.4`)
 
 <!---->
 
-- Throws **[Error][195]** With no clips, or clips that differ in format
+- Throws **[Error][199]** With no clips, or clips that differ in format
 
-Returns **[Track][165]**&#x20;
+Returns **[Track][169]**&#x20;
 
 ## data
 
-Type: [Array][196]<[Uint8Array][201]>
+Type: [Array][200]<[Uint8Array][205]>
 
 ## segments
 
-Type: [Array][196]<{start: [number][190], end: [number][190]}>
+Type: [Array][200]<{start: [number][194], end: [number][194]}>
 
 ## segmentAt
 
@@ -1275,10 +1306,10 @@ about to start during the pause before it.
 
 ### Parameters
 
-- `track` **{segments: [Array][196]<{start: [number][190], end: [number][190]}>}**&#x20;
-- `time` **[number][190]** Seconds into the track
+- `track` **{segments: [Array][200]<{start: [number][194], end: [number][194]}>}**&#x20;
+- `time` **[number][194]** Seconds into the track
 
-Returns **([number][190] | null)** A segment index, or null past the end
+Returns **([number][194] | null)** A segment index, or null past the end
 
 [1]: #ttsclient
 [2]: #speechconnection
@@ -1404,80 +1435,84 @@ Returns **([number][190] | null)** A segment index, or null past the end
 [122]: #parameters-38
 [123]: #block
 [124]: #properties-4
-[125]: #spoken
+[125]: #dicesaid
 [126]: #parameters-39
-[127]: #aftermarker
+[127]: #spoken
 [128]: #parameters-40
-[129]: #blocksofdoc
+[129]: #hidden
 [130]: #parameters-41
-[131]: #blocks
-[132]: #blocksof
-[133]: #parameters-42
-[134]: #keyof
-[135]: #parameters-43
-[136]: #resolvespeakers
+[131]: #aftermarker
+[132]: #parameters-42
+[133]: #blocksofdoc
+[134]: #parameters-43
+[135]: #blocks
+[136]: #blocksof
 [137]: #parameters-44
-[138]: #speakers
-[139]: #positions
-[140]: #assignspeaker
-[141]: #parameters-45
-[142]: #kept
-[143]: #ttsvoices
-[144]: #default_voices
-[145]: #default_voices-1
-[146]: #default_voices-2
-[147]: #voice_colors
-[148]: #nextcolor
-[149]: #parameters-46
-[150]: #sample_text
-[151]: #voicesof
-[152]: #parameters-47
-[153]: #defaultvoiceof
-[154]: #parameters-48
-[155]: #
-[156]: #voicefor
-[157]: #parameters-49
-[158]: #ttswav
-[159]: #wavformat
-[160]: #properties-5
-[161]: #tag
-[162]: #parameters-50
-[163]: #tag-1
-[164]: #parameters-51
-[165]: #track
-[166]: #properties-6
-[167]: #parsewav
-[168]: #parameters-52
-[169]: #format
-[170]: #bytespersecond
-[171]: #parameters-53
-[172]: #durationof
-[173]: #parameters-54
-[174]: #wavheader
+[138]: #keyof
+[139]: #parameters-45
+[140]: #resolvespeakers
+[141]: #parameters-46
+[142]: #speakers
+[143]: #positions
+[144]: #assignspeaker
+[145]: #parameters-47
+[146]: #kept
+[147]: #ttsvoices
+[148]: #default_voices
+[149]: #default_voices-1
+[150]: #default_voices-2
+[151]: #voice_colors
+[152]: #nextcolor
+[153]: #parameters-48
+[154]: #sample_text
+[155]: #voicesof
+[156]: #parameters-49
+[157]: #defaultvoiceof
+[158]: #parameters-50
+[159]: #
+[160]: #voicefor
+[161]: #parameters-51
+[162]: #ttswav
+[163]: #wavformat
+[164]: #properties-5
+[165]: #tag
+[166]: #parameters-52
+[167]: #tag-1
+[168]: #parameters-53
+[169]: #track
+[170]: #properties-6
+[171]: #parsewav
+[172]: #parameters-54
+[173]: #format
+[174]: #bytespersecond
 [175]: #parameters-55
-[176]: #write
+[176]: #durationof
 [177]: #parameters-56
-[178]: #concatparts
+[178]: #wavheader
 [179]: #parameters-57
-[180]: #encodewav
+[180]: #write
 [181]: #parameters-58
-[182]: #joinclips
+[182]: #concatparts
 [183]: #parameters-59
-[184]: #data
-[185]: #segments
-[186]: #segmentat
-[187]: #parameters-60
-[188]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[189]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[190]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[191]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[192]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
-[193]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[194]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-[195]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[196]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[197]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[198]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-[199]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[200]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView
-[201]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[184]: #encodewav
+[185]: #parameters-60
+[186]: #joinclips
+[187]: #parameters-61
+[188]: #data
+[189]: #segments
+[190]: #segmentat
+[191]: #parameters-62
+[192]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[193]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[194]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[195]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[196]: https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5
+[197]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[198]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
+[199]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[200]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[201]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[202]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+[203]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[204]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView
+[205]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array

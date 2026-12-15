@@ -1662,15 +1662,18 @@ the jobs toast lists them all.
   wait on; stoppable and resumable
 - **sections** - A document's section tree, decided before it is converted
 - **convert** - A document's text turned into Markdown, a section at a time
+- **estimate** - About what a conversion comes to before it is asked for:
+  the tokens it reads and writes, and their cost where the model's price
+  is listed
 - **explore** - A folder, a document or the whole project described for the
   model, a digest each: in the background, or while a chat waits, on the
   model the chat runs on
 
 A job is a row in the `jobs` table (`stores/jobsStore.js`) with a plan of
 steps; the runner walks it, and a kind registered here says what a step
-does and what happens at the end. A conversion runs on its workflow's model,
-chosen where it is asked for; an exploration on the model it keeps, the
-chat's.
+does and what happens at the end. A conversion runs on its workflow's model
+and effort, chosen where it is asked for; an exploration on the model it
+keeps, the chat's.
 `useJobs` is the composable the outline and the jobs toast use.
 
 ## CONVERT_WORKFLOW

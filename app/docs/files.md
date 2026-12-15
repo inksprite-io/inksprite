@@ -212,172 +212,177 @@
 - [THREAD_ATTRIBUTES][208]
 - [markdownOfPage][209]
   - [Parameters][210]
-- [files/inspect][211]
-- [PARQUET_MIME][212]
-- [MIME_BY_EXTENSION][213]
-- [UNKNOWN_MIME][214]
-- [mimeOf][215]
-  - [Parameters][216]
-- [extensionFor][217]
-  - [Parameters][218]
-- [isData][219]
-  - [Parameters][220]
-- [PROSE_EXTENSIONS][221]
-- [titleOf][222]
+- [files/icon][211]
+- [leafIcon][212]
+  - [Parameters][213]
+- [leafIcon][214]
+  - [Parameters][215]
+- [files/inspect][216]
+- [PARQUET_MIME][217]
+- [MIME_BY_EXTENSION][218]
+- [UNKNOWN_MIME][219]
+- [mimeOf][220]
+  - [Parameters][221]
+- [extensionFor][222]
   - [Parameters][223]
-- [titleOf][224]
+- [isData][224]
   - [Parameters][225]
-- [isImage][226]
-  - [Parameters][227]
-- [isText][228]
-  - [Parameters][229]
-- [showsAsText][230]
-  - [Parameters][231]
-- [KEPT_AS_BYTES][232]
-- [EPUB_MIME][233]
-- [MAX_TEXT_BYTES][234]
-- [MAX_FILE_BYTES][235]
-- [refuseTooLarge][236]
-  - [Parameters][237]
-- [isUnreadText][238]
-  - [Parameters][239]
-- [hasText][240]
-  - [Parameters][241]
-- [isStructured][242]
-  - [Parameters][243]
-- [sizeLabel][244]
-  - [Parameters][245]
-- [InspectedFile][246]
-  - [Properties][247]
-- [inspectFile][248]
-  - [Parameters][249]
-- [isUnread][250]
-  - [Parameters][251]
-- [files/pdf][252]
-- [library][253]
-- [loadPdfjs][254]
-- [pageMarker][255]
+- [PROSE_EXTENSIONS][226]
+- [titleOf][227]
+  - [Parameters][228]
+- [titleOf][229]
+  - [Parameters][230]
+- [isImage][231]
+  - [Parameters][232]
+- [isText][233]
+  - [Parameters][234]
+- [showsAsText][235]
+  - [Parameters][236]
+- [KEPT_AS_BYTES][237]
+- [EPUB_MIME][238]
+- [MAX_TEXT_BYTES][239]
+- [MAX_FILE_BYTES][240]
+- [refuseTooLarge][241]
+  - [Parameters][242]
+- [isUnreadText][243]
+  - [Parameters][244]
+- [hasText][245]
+  - [Parameters][246]
+- [isStructured][247]
+  - [Parameters][248]
+- [sizeLabel][249]
+  - [Parameters][250]
+- [InspectedFile][251]
+  - [Properties][252]
+- [inspectFile][253]
+  - [Parameters][254]
+- [isUnread][255]
   - [Parameters][256]
-- [pageText][257]
-  - [Parameters][258]
-- [joinPages][259]
-  - [Parameters][260]
-- [imageDecoderAllowed][261]
-  - [Parameters][262]
-- [OpenedPdf][263]
-- [openPdf][264]
+- [files/pdf][257]
+- [library][258]
+- [loadPdfjs][259]
+- [pageMarker][260]
+  - [Parameters][261]
+- [pageText][262]
+  - [Parameters][263]
+- [joinPages][264]
   - [Parameters][265]
-- [extractPdf][266]
+- [imageDecoderAllowed][266]
   - [Parameters][267]
-- [pages][268]
-- [pages][269]
-- [content][270]
-- [content][271]
-- [LayoutLine][272]
-  - [Properties][273]
-- [Bookmark][274]
-  - [Properties][275]
-- [PdfLayout][276]
-  - [Properties][277]
-- [pageLines][278]
-  - [Parameters][279]
-- [lines][280]
-- [sizes][281]
-- [y][282]
-- [MOST_BOOKMARKS][283]
-- [OUTLINE_WAIT][284]
-- [PLACING_WAIT][285]
-- [outlineOf][286]
-  - [Parameters][287]
-- [placedOf][288]
-  - [Parameters][289]
-- [placed][290]
-- [waiting][291]
-- [wait][292]
-  - [Parameters][293]
-- [pop][294]
-- [][295]
-- [bookmarksOf][296]
-  - [Parameters][297]
-- [][298]
-- [within][299]
-- [over][300]
-- [timer][301]
-- [BOLD_FACE][302]
-- [boldFonts][303]
-  - [Parameters][304]
-- [readPdfLayout][305]
-  - [Parameters][306]
-- [files/pdfFind][307]
-- [MatchPlace][308]
-  - [Properties][309]
-- [BROKEN][310]
-- [pageTextOf][311]
-  - [Parameters][312]
-- [page][313]
-- [broke][314]
-- [patternOf][315]
-  - [Parameters][316]
-- [matchesIn][317]
-  - [Parameters][318]
-- [matches][319]
-- [runBefore][320]
+- [OpenedPdf][268]
+- [openPdf][269]
+  - [Parameters][270]
+- [extractPdf][271]
+  - [Parameters][272]
+- [pages][273]
+- [pages][274]
+- [content][275]
+- [content][276]
+- [LayoutLine][277]
+  - [Properties][278]
+- [Bookmark][279]
+  - [Properties][280]
+- [PdfLayout][281]
+  - [Properties][282]
+- [pageLines][283]
+  - [Parameters][284]
+- [lines][285]
+- [sizes][286]
+- [y][287]
+- [MOST_BOOKMARKS][288]
+- [OUTLINE_WAIT][289]
+- [PLACING_WAIT][290]
+- [outlineOf][291]
+  - [Parameters][292]
+- [placedOf][293]
+  - [Parameters][294]
+- [placed][295]
+- [waiting][296]
+- [wait][297]
+  - [Parameters][298]
+- [pop][299]
+- [][300]
+- [bookmarksOf][301]
+  - [Parameters][302]
+- [][303]
+- [within][304]
+- [over][305]
+- [timer][306]
+- [BOLD_FACE][307]
+- [boldFonts][308]
+  - [Parameters][309]
+- [readPdfLayout][310]
+  - [Parameters][311]
+- [files/pdfFind][312]
+- [MatchPlace][313]
+  - [Properties][314]
+- [BROKEN][315]
+- [pageTextOf][316]
+  - [Parameters][317]
+- [page][318]
+- [broke][319]
+- [patternOf][320]
   - [Parameters][321]
-- [placeOf][322]
+- [matchesIn][322]
   - [Parameters][323]
-- [pagedMatch][324]
-  - [Parameters][325]
-- [files/pictures][326]
-- [TakenPicture][327]
-  - [Properties][328]
-- [MARKER][329]
-- [markerFor][330]
-  - [Parameters][331]
-- [TAKEN][332]
-- [withoutPictures][333]
-  - [Parameters][334]
-- [REFERENCE][335]
-- [INLINE][336]
-- [DEFINITION][337]
-- [unescape][338]
+- [matches][324]
+- [runBefore][325]
+  - [Parameters][326]
+- [placeOf][327]
+  - [Parameters][328]
+- [pagedMatch][329]
+  - [Parameters][330]
+- [files/pictures][331]
+- [TakenPicture][332]
+  - [Properties][333]
+- [MARKER][334]
+- [markerFor][335]
+  - [Parameters][336]
+- [TAKEN][337]
+- [withoutPictures][338]
   - [Parameters][339]
-- [takePictures][340]
-  - [Parameters][341]
-- [defined][342]
-- [definitions][343]
-- [take][344]
-  - [Parameters][345]
-- [measurePicture][346]
-  - [Parameters][347]
-- [placePictures][348]
-  - [Parameters][349]
-- [known][350]
-- [picture][351]
-- [files/printPage][352]
-- [PAGE_CLASS][353]
-- [paged][354]
-- [PAGED][355]
-- [printPage][356]
-  - [Parameters][357]
-- [adoptNode][358]
-- [files/write][359]
-- [writeFile][360]
-  - [Parameters][361]
-- [writeFile][362]
-  - [Parameters][363]
-- [writeFile][364]
-  - [Parameters][365]
-- [writeBook][366]
-  - [Parameters][367]
-- [][368]
-- [][369]
-- [][370]
-- [write][371]
+- [REFERENCE][340]
+- [INLINE][341]
+- [DEFINITION][342]
+- [unescape][343]
+  - [Parameters][344]
+- [takePictures][345]
+  - [Parameters][346]
+- [defined][347]
+- [definitions][348]
+- [take][349]
+  - [Parameters][350]
+- [measurePicture][351]
+  - [Parameters][352]
+- [placePictures][353]
+  - [Parameters][354]
+- [known][355]
+- [picture][356]
+- [files/printPage][357]
+- [PAGE_CLASS][358]
+- [paged][359]
+- [PAGED][360]
+- [printPage][361]
+  - [Parameters][362]
+- [adoptNode][363]
+- [files/write][364]
+- [writeFile][365]
+  - [Parameters][366]
+- [writeFile][367]
+  - [Parameters][368]
+- [writeFile][369]
+  - [Parameters][370]
+- [writeBook][371]
   - [Parameters][372]
-- [reextractFile][373]
-  - [Parameters][374]
-- [isScan][375]
-  - [Parameters][376]
+- [][373]
+- [][374]
+- [][375]
+- [write][376]
+  - [Parameters][377]
+- [reextractFile][378]
+  - [Parameters][379]
+- [isScan][380]
+  - [Parameters][381]
 
 ## files/batch
 
@@ -398,12 +403,12 @@ import then drops what nobody meant to import (`withoutJunk`).
 
 A file to import, and where under the chosen root it was.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
 - `file` **File**&#x20;
-- `folders` **[Array][378]<[string][379]>** The folders above it, outermost first; empty
+- `folders` **[Array][383]<[string][384]>** The folders above it, outermost first; empty
   for a file chosen or dropped on its own
 - `base` **[BaseRead][4]?** Where a Google Doc read through the converter
   was read, which with its text is the base the document it becomes keeps
@@ -412,7 +417,7 @@ Type: [Object][377]
 
 The revision and the tab a Google Doc was read at.
 
-Type: {revisionId: [string][379], tabId: [string][379]}
+Type: {revisionId: [string][384], tabId: [string][384]}
 
 ## isJunk
 
@@ -420,9 +425,9 @@ What a file system leaves lying around that nobody meant to import.
 
 ### Parameters
 
-- `name` **[string][379]**&#x20;
+- `name` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## listFiles
 
@@ -437,7 +442,7 @@ gives no paths, and each file lands where it was asked for.
 
 - `files` **ArrayLike\<File>**&#x20;
 
-Returns **[Array][378]<[Gathered][2]>**&#x20;
+Returns **[Array][383]<[Gathered][2]>**&#x20;
 
 ## webkitRelativePath
 
@@ -450,9 +455,9 @@ system's own litter, and anything in a dot-folder.
 
 ### Parameters
 
-- `listed` **[Array][378]<[Gathered][2]>**&#x20;
+- `listed` **[Array][383]<[Gathered][2]>**&#x20;
 
-Returns **[Array][378]<[Gathered][2]>**&#x20;
+Returns **[Array][383]<[Gathered][2]>**&#x20;
 
 ## gatherFiles
 
@@ -462,7 +467,7 @@ The files a chooser handed over, for the ordinary import.
 
 - `files` **ArrayLike\<File>**&#x20;
 
-Returns **[Array][378]<[Gathered][2]>**&#x20;
+Returns **[Array][383]<[Gathered][2]>**&#x20;
 
 ## folderOf
 
@@ -471,9 +476,9 @@ or dropped on its own.
 
 ### Parameters
 
-- `listed` **[Array][378]<[Gathered][2]>**&#x20;
+- `listed` **[Array][383]<[Gathered][2]>**&#x20;
 
-Returns **([string][379] | null)** Its name
+Returns **([string][384] | null)** Its name
 
 ## listDropped
 
@@ -488,27 +493,27 @@ as `.git`, are not walked.
 
 - `transfer` **DataTransfer**&#x20;
 
-Returns **[Promise][381]<[Array][378]<[Gathered][2]>>**&#x20;
+Returns **[Promise][386]<[Array][383]<[Gathered][2]>>**&#x20;
 
 ## out
 
-Type: [Array][378]<[Gathered][2]>
+Type: [Array][383]<[Gathered][2]>
 
 ## out
 
-Type: [Array][378]<[EpubSection][95]>
+Type: [Array][383]<[EpubSection][95]>
 
 ## out
 
-Type: [Array][378]<[string][379]>
+Type: [Array][383]<[string][384]>
 
 ## entries
 
-Type: [Array][378]\<any>
+Type: [Array][383]\<any>
 
 ## entries
 
-Type: [Array][378]<[ExportEntry][143]>
+Type: [Array][383]<[ExportEntry][143]>
 
 ## gatherDropped
 
@@ -518,7 +523,7 @@ The files dropped from the desktop, for the ordinary import.
 
 - `transfer` **DataTransfer**&#x20;
 
-Returns **[Promise][381]<[Array][378]<[Gathered][2]>>**&#x20;
+Returns **[Promise][386]<[Array][383]<[Gathered][2]>>**&#x20;
 
 ## carriesFiles
 
@@ -529,26 +534,26 @@ document being moved within the tree.
 
 - `transfer` **(DataTransfer | null)**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## walk
 
 ### Parameters
 
 - `entry` **any** A FileSystemEntry
-- `folders` **[Array][378]<[string][379]>**&#x20;
-- `out` **[Array][378]<[Gathered][2]>**&#x20;
+- `folders` **[Array][383]<[string][384]>**&#x20;
+- `out` **[Array][383]<[Gathered][2]>**&#x20;
 
 ## walk
 
 ### Parameters
 
-- `node` **[Node][382]**&#x20;
-- `parts` **[Array][378]<[string][379]>**&#x20;
+- `node` **[Node][387]**&#x20;
+- `parts` **[Array][383]<[string][384]>**&#x20;
 
 ## batch
 
-Type: [Array][378]\<any>
+Type: [Array][383]\<any>
 
 ## files/docx
 
@@ -577,7 +582,7 @@ all, is far smaller.
 
 A Word file's media type.
 
-Type: [string][379]
+Type: [string][384]
 
 ## DOCX
 
@@ -589,9 +594,9 @@ Whether a file is a Word file, by its type or its name.
 
 ### Parameters
 
-- `file` **{name: [string][379], type: [string][379]}**&#x20;
+- `file` **{name: [string][384], type: [string][384]}**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## BACK_LINK
 
@@ -604,25 +609,25 @@ A Word file's text as markdown, and the pictures taken out of it.
 
 ### Parameters
 
-- `data` **[ArrayBuffer][383]** The file's bytes
+- `data` **[ArrayBuffer][388]** The file's bytes
 
 <!---->
 
-- Throws **[Error][384]** When it cannot be read as a Word file
+- Throws **[Error][389]** When it cannot be read as a Word file
 
 ## pictures
 
 ## pictures
 
-Type: [Array][378]<[TakenPicture][327]>
+Type: [Array][383]<[TakenPicture][332]>
 
 ## read
 
-Type: ([ArrayBuffer][383] | [Uint8Array][385])
+Type: ([ArrayBuffer][388] | [Uint8Array][390])
 
 ## arrayBuffer
 
-Type: {arrayBuffer: [ArrayBuffer][383]}
+Type: {arrayBuffer: [ArrayBuffer][388]}
 
 ## files/download
 
@@ -643,9 +648,9 @@ keeps it, `photo.jpeg` as well as `photo.jpg`.
 
 ### Parameters
 
-- `document` **Pick<[Document][386], (`"title"` | `"mime"`)>**&#x20;
+- `document` **Pick<[Document][391], (`"title"` | `"mime"`)>**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## downloadBlob
 
@@ -653,8 +658,8 @@ Hand the browser a blob to save.
 
 ### Parameters
 
-- `blob` **[Blob][387]**&#x20;
-- `filename` **[string][379]**&#x20;
+- `blob` **[Blob][392]**&#x20;
+- `filename` **[string][384]**&#x20;
 
 ## files/epub
 
@@ -700,13 +705,13 @@ The most text a book is taken to hold, unpacked: far more than any does.
 
 What is dropped from a page whole: it is never the book's words.
 
-Type: [string][379]
+Type: [string][384]
 
 ## DROPPED
 
 What is dropped whole: it is never the article.
 
-Type: [string][379]
+Type: [string][384]
 
 ## attributesOf
 
@@ -714,13 +719,13 @@ The attributes of a tag, by name, without their namespace prefixes.
 
 ### Parameters
 
-- `tag` **[string][379]** An opening tag, `<item id="c1" href="c1.xhtml"/>`
+- `tag` **[string][384]** An opening tag, `<item id="c1" href="c1.xhtml"/>`
 
-Returns **Record<[string][379], [string][379]>**&#x20;
+Returns **Record<[string][384], [string][384]>**&#x20;
 
 ## found
 
-Type: Record<[string][379], [string][379]>
+Type: Record<[string][384], [string][384]>
 
 ## tagsNamed
 
@@ -728,10 +733,10 @@ Every opening tag of an element, namespace prefix or not.
 
 ### Parameters
 
-- `source` **[string][379]**&#x20;
-- `name` **[string][379]** Without a prefix: `item`, `itemref`
+- `source` **[string][384]**&#x20;
+- `name` **[string][384]** Without a prefix: `item`, `itemref`
 
-Returns **[Array][378]\<Record<[string][379], [string][379]>>**&#x20;
+Returns **[Array][383]\<Record<[string][384], [string][384]>>**&#x20;
 
 ## closedTags
 
@@ -740,9 +745,9 @@ for a tag would go over what is left once for every `<` in it.
 
 ### Parameters
 
-- `source` **[string][379]**&#x20;
+- `source` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## decodeEntities
 
@@ -750,9 +755,9 @@ The five entities XML has, and numeric ones; enough for titles and paths.
 
 ### Parameters
 
-- `text` **[string][379]**&#x20;
+- `text` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## resolvePath
 
@@ -760,23 +765,23 @@ A path inside the zip, from a reference relative to the file it was in.
 
 ### Parameters
 
-- `base` **[string][379]** The referring file's path, `OEBPS/content.opf`
-- `href` **[string][379]** What it referred to, `Text/ch%201.xhtml#start`
+- `base` **[string][384]** The referring file's path, `OEBPS/content.opf`
+- `href` **[string][384]** What it referred to, `Text/ch%201.xhtml#start`
 
-Returns **[string][379]** `OEBPS/Text/ch 1.xhtml`
+Returns **[string][384]** `OEBPS/Text/ch 1.xhtml`
 
 ## EpubPackage
 
 What an epub's package says: its title, its pages in reading order, and
 where its table of contents is.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]**&#x20;
-- `spine` **[Array][378]<[string][379]>** Paths in the zip, in reading order
-- `toc` **([string][379] | null)** Path of the table of contents, nav or NCX
+- `title` **[string][384]**&#x20;
+- `spine` **[Array][383]<[string][384]>** Paths in the zip, in reading order
+- `toc` **([string][384] | null)** Path of the table of contents, nav or NCX
 
 ## readPackage
 
@@ -784,36 +789,36 @@ Read an epub's package from its files.
 
 ### Parameters
 
-- `files` **Record<[string][379], [string][379]>** Path to text, for the files read
+- `files` **Record<[string][384], [string][384]>** Path to text, for the files read
 
 <!---->
 
-- Throws **[Error][384]** When there is no package to read
+- Throws **[Error][389]** When there is no package to read
 
 Returns **[EpubPackage][68]**&#x20;
 
 ## manifest
 
-Type: [Map][388]<[string][379], Record<[string][379], [string][379]>>
+Type: [Map][393]<[string][384], Record<[string][384], [string][384]>>
 
 ##
 
-Type: [string][379]
+Type: [string][384]
 
 ## TocEntry
 
 An entry in a table of contents: a title, the place it points to, and the
 entries under it.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]**&#x20;
-- `path` **[string][379]** The page it opens, as a path in the zip; '' when
+- `title` **[string][384]**&#x20;
+- `path` **[string][384]** The page it opens, as a path in the zip; '' when
   it points nowhere (a heading in the nav with no link)
-- `fragment` **[string][379]** The anchor in that page; '' for its top
-- `children` **[Array][378]<[TocEntry][74]>**&#x20;
+- `fragment` **[string][384]** The anchor in that page; '' for its top
+- `children` **[Array][383]<[TocEntry][74]>**&#x20;
 
 ## labelText
 
@@ -821,15 +826,15 @@ A label as plain text.
 
 ### Parameters
 
-- `label` **[string][379]** What the TOC had between the tags, markup and all
+- `label` **[string][384]** What the TOC had between the tags, markup and all
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## DEEPEST
 
 The most levels a table of contents is read to.
 
-Type: [number][389]
+Type: [number][394]
 
 ## readToc
 
@@ -843,10 +848,10 @@ its first child does.
 
 ### Parameters
 
-- `source` **[string][379]** The NCX or the nav page
-- `path` **[string][379]** Where it is in the zip, for resolving its links
+- `source` **[string][384]** The NCX or the nav page
+- `path` **[string][384]** Where it is in the zip, for resolving its links
 
-Returns **[Array][378]<[TocEntry][74]>**&#x20;
+Returns **[Array][383]<[TocEntry][74]>**&#x20;
 
 ## root
 
@@ -858,21 +863,21 @@ Type: [TocEntry][74]
 
 ##
 
-Type: [string][379]
+Type: [string][384]
 
 ##
 
-Type: [string][379]
+Type: [string][384]
 
 ## navs
 
-Type: [Array][378]<\[[string][379], [string][379]]>
+Type: [Array][383]<\[[string][384], [string][384]]>
 
 ## settle
 
 ### Parameters
 
-- `entries` **[Array][378]<[TocEntry][74]>** @returns {TocEntry\[]}
+- `entries` **[Array][383]<[TocEntry][74]>** @returns {TocEntry\[]}
 
 ## settle
 
@@ -895,10 +900,10 @@ blocks rather than through one.
 
 ### Parameters
 
-- `source` **[string][379]** The page's XHTML
-- `cuts` **[Map][388]<[string][379], [number][389]>?** Anchor ('' for the top) to marker number (optional, default `new Map()`)
+- `source` **[string][384]** The page's XHTML
+- `cuts` **[Map][393]<[string][384], [number][394]>?** Anchor ('' for the top) to marker number (optional, default `new Map()`)
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## lockedPages
 
@@ -907,35 +912,35 @@ publisher may obfuscate without locking the book.
 
 ### Parameters
 
-- `encryption` **([string][379] | [undefined][390])** `META-INF/encryption.xml`
+- `encryption` **([string][384] | [undefined][395])** `META-INF/encryption.xml`
 
-Returns **[Array][378]<[string][379]>**&#x20;
+Returns **[Array][383]<[string][384]>**&#x20;
 
 ## EpubSection
 
 A part of the book as it goes into the tree: a chapter, which is a
 document, or a part of several chapters, which is a folder.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]**&#x20;
-- `text` **[string][379]** A chapter's markdown; for a part, what comes
+- `title` **[string][384]**&#x20;
+- `text` **[string][384]** A chapter's markdown; for a part, what comes
   before its first chapter, when that is more than its title
-- `children` **[Array][378]<[EpubSection][95]>?** A part's chapters; absent for a chapter
+- `children` **[Array][383]<[EpubSection][95]>?** A part's chapters; absent for a chapter
 
 ## ExtractedEpub
 
 An epub read out: its title, its parts and chapters, and its text whole.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]** The title the book gives itself
-- `sections` **[Array][378]<[EpubSection][95]>** In reading order
-- `text` **[string][379]** Markdown, the whole book, each chapter under its title
+- `title` **[string][384]** The title the book gives itself
+- `sections` **[Array][383]<[EpubSection][95]>** In reading order
+- `text` **[string][384]** Markdown, the whole book, each chapter under its title
 
 ## PART_WORDS
 
@@ -949,13 +954,13 @@ many from Project Gutenberg — has no pages to go by, and there an entry
 is a part when it has next to nothing of its own (a "BOOK I" heading)
 and would make a document too long to read whole.
 
-Type: [number][389]
+Type: [number][394]
 
 ## FRONT_MATTER
 
 What the text ahead of the first entry is called: the title page, the copyright.
 
-Type: [string][379]
+Type: [string][384]
 
 ## proseWords
 
@@ -963,9 +968,9 @@ How many words a text has, its headings aside.
 
 ### Parameters
 
-- `text` **[string][379]**&#x20;
+- `text` **[string][384]**&#x20;
 
-Returns **[number][389]**&#x20;
+Returns **[number][394]**&#x20;
 
 ## treeTitle
 
@@ -974,9 +979,9 @@ a folder.
 
 ### Parameters
 
-- `title` **[string][379]**&#x20;
+- `title` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## firstHeading
 
@@ -984,9 +989,9 @@ The first heading of a text, for a chapter the table of contents does not name.
 
 ### Parameters
 
-- `text` **[string][379]**&#x20;
+- `text` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## sectionsOf
 
@@ -1002,9 +1007,9 @@ table of contents is one chapter per page.
 ### Parameters
 
 - `book` &#x20;
-- `files` **Record<[string][379], [string][379]>**&#x20;
+- `files` **Record<[string][384], [string][384]>**&#x20;
 
-Returns **[Array][378]<[EpubSection][95]>**&#x20;
+Returns **[Array][383]<[EpubSection][95]>**&#x20;
 
 ## order
 
@@ -1012,21 +1017,21 @@ Every entry, in the order the table of contents gives them. @type {TocEntry\[]}
 
 ##
 
-Type: [Array][378]<[TocEntry][74]>
+Type: [Array][383]<[TocEntry][74]>
 
 ## markers
 
-Type: [Map][388]<[string][379], [number][389]>
+Type: [Map][393]<[string][384], [number][394]>
 
 ## cutsByPage
 
-Type: [Map][388]<[string][379], [Map][388]<[string][379], [number][389]>>
+Type: [Map][393]<[string][384], [Map][393]<[string][384], [number][394]>>
 
 ## segments
 
 ## segmentOf
 
-Type: [Map][388]<[number][389], [number][389]>
+Type: [Map][393]<[number][394], [number][394]>
 
 ## opening
 
@@ -1038,15 +1043,15 @@ Type: [TocEntry][74]
 
 ##
 
-Type: [number][389]
+Type: [number][394]
 
 ##
 
-Type: [number][389]
+Type: [number][394]
 
 ## startOf
 
-Type: [Map][388]<[TocEntry][74], [number][389]>
+Type: [Map][393]<[TocEntry][74], [number][394]>
 
 ## startFrom
 
@@ -1055,9 +1060,9 @@ placed entry at or after it, or the end of the book.
 
 ### Parameters
 
-- `index` **[number][389]** Into `order`
+- `index` **[number][394]** Into `order`
 
-Returns **[number][389]** A segment
+Returns **[number][394]** A segment
 
 ## size
 
@@ -1069,9 +1074,9 @@ Returns **[number][389]** A segment
 
 ### Parameters
 
-- `list` **[Array][378]<[TocEntry][74]>**&#x20;
+- `list` **[Array][383]<[TocEntry][74]>**&#x20;
 
-Returns **[Array][378]<[EpubSection][95]>**&#x20;
+Returns **[Array][383]<[EpubSection][95]>**&#x20;
 
 ## bookText
 
@@ -1080,9 +1085,9 @@ with a heading of its own — for reading it straight through.
 
 ### Parameters
 
-- `sections` **[Array][378]<[EpubSection][95]>**&#x20;
+- `sections` **[Array][383]<[EpubSection][95]>**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## extractEpub
 
@@ -1090,21 +1095,21 @@ Read an epub's text out of its bytes.
 
 ### Parameters
 
-- `data` **([ArrayBuffer][383] | [Uint8Array][385])**&#x20;
+- `data` **([ArrayBuffer][388] | [Uint8Array][390])**&#x20;
 
 <!---->
 
-- Throws **[Error][384]** When it is not a zip, not an epub, or locked
+- Throws **[Error][389]** When it is not a zip, not an epub, or locked
 
 Returns **[ExtractedEpub][97]**&#x20;
 
 ## raw
 
-Type: Record<[string][379], [Uint8Array][385]>
+Type: Record<[string][384], [Uint8Array][390]>
 
 ## files
 
-Type: Record<[string][379], [string][379]>
+Type: Record<[string][384], [string][384]>
 
 ## files
 
@@ -1120,6 +1125,9 @@ page — and that is what lets the model read, search, pin and summarize a
 paper through the tools it already has, on every model there is.
 
 - **pdf** - A PDF's text, page by page, extracted with pdf.js on demand
+- **pdfFind** - Finding in a PDF's pages: a page's text as it is looked in,
+  what a query finds there and which runs of the page's text it covers, and
+  which page a match in the document's text is on
 - **epub** - An epub's parts and chapters, split where its table of contents
   points, as markdown
 - **html** - A web page's words for the model, and its article as markdown
@@ -1131,6 +1139,8 @@ paper through the tools it already has, on every model there is.
   markdown as data URIs or held in a Word file: taken out with a marker
   where each was, then made the new document's own
 - **inspect** - A file looked at: what it is, and what text is in it
+- **icon** - What a document that is not a folder is drawn as wherever documents are
+  listed: a page, or the kind of file it is
 - **write** - A file written into the project as a document, bytes and all,
   and its text read out again on request
 - **download** - The file handed back, named as it came in
@@ -1146,7 +1156,8 @@ paper through the tools it already has, on every model there is.
 The editor panel shows a file as the file (`FileView.vue`: the picture,
 the PDF, an epub's chapters or a web page's article, or "No preview
 available") and its text on request, in the plain field, where it can be
-corrected.
+corrected. A PDF's pages (`PdfView.vue`) have a find of their own, which
+reads every page, and open where they were left while the app is open.
 
 Design: `.llm/files_design.md`.
 
@@ -1162,7 +1173,7 @@ await writeFile(storyId, found, { parentId })
 
 ## files
 
-Type: [Array][378]<{key: [string][379], blob: [Blob][387]}>
+Type: [Array][383]<{key: [string][384], blob: [Blob][392]}>
 
 ## files/exportDocument
 
@@ -1211,7 +1222,7 @@ The end of a plain text's title that is its file's extension: `.py`, `.json`.
 
 What an export is read from.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
@@ -1222,32 +1233,32 @@ Type: [Object][377]
 One thing in an export, by its path there: a directory, a text, or a
 file's bytes, read or to be copied from the library.
 
-Type: ({path: [string][379], folder: `true`} | {path: [string][379], text: [string][379]} | {path: [string][379], blob: [Blob][387]} | {path: [string][379], file: [string][379]})
+Type: ({path: [string][384], folder: `true`} | {path: [string][384], text: [string][384]} | {path: [string][384], blob: [Blob][392]} | {path: [string][384], file: [string][384]})
 
 ## Export
 
 An export, read and ready to be written.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `name` **[string][379]** What it is called: a folder's directory's name,
+- `name` **[string][384]** What it is called: a folder's directory's name,
   or a document's file's
-- `entries` **[Array][378]<[ExportEntry][143]>** Each directory before what is in it
-- `missing` **[number][389]** The files left out, whose bytes couldn't be had
+- `entries` **[Array][383]<[ExportEntry][143]>** Each directory before what is in it
+- `missing` **[number][394]** The files left out, whose bytes couldn't be had
 
 ## Place
 
 Where a document goes in an export.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `path` **[string][379]** Its file's, or a folder's directory's
-- `dir` **[string][379]** The directory it is in: '' at the top
-- `inside` **[string][379]?** Where what it holds goes: a folder's own
+- `path` **[string][384]** Its file's, or a folder's directory's
+- `dir` **[string][384]** The directory it is in: '' at the top
+- `inside` **[string][384]?** Where what it holds goes: a folder's own
   directory, or the one beside a document that holds others
 
 ## MAY_LINK
@@ -1260,15 +1271,15 @@ The name a document takes in an export, before any `(2)`.
 
 ### Parameters
 
-- `document` **[Document][386]**&#x20;
+- `document` **[Document][391]**&#x20;
 
-Returns **{stem: [string][379], extension: [string][379]}**&#x20;
+Returns **{stem: [string][384], extension: [string][384]}**&#x20;
 
 ## join
 
 ### Parameters
 
-- `dir` **[string][379]** @param {string} name
+- `dir` **[string][384]** @param {string} name
 - `name` &#x20;
 
 ## relative
@@ -1279,10 +1290,10 @@ goes up from it and down again.
 
 ### Parameters
 
-- `fromDir` **[string][379]**&#x20;
-- `toPath` **[string][379]**&#x20;
+- `fromDir` **[string][384]**&#x20;
+- `toPath` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## rewrite
 
@@ -1292,10 +1303,10 @@ picture is a link too.
 
 ### Parameters
 
-- `node` **[Node][382]**&#x20;
+- `node` **[Node][387]**&#x20;
 - `change` &#x20;
 
-Returns **[Node][382]** The node itself when nothing in it changed
+Returns **[Node][387]** The node itself when nothing in it changed
 
 ## relinked
 
@@ -1305,7 +1316,7 @@ Returns **[Node][382]** The node itself when nothing in it changed
 
 ## children
 
-Type: [Array][378]<[Node][382]>
+Type: [Array][383]<[Node][387]>
 
 ## imageSources
 
@@ -1313,13 +1324,13 @@ The sources of every picture in a document's text.
 
 ### Parameters
 
-- `doc` **[Node][382]**&#x20;
+- `doc` **[Node][387]**&#x20;
 
-Returns **[Array][378]<[string][379]>**&#x20;
+Returns **[Array][383]<[string][384]>**&#x20;
 
 ## sources
 
-Type: [Array][378]<[string][379]>
+Type: [Array][383]<[string][384]>
 
 ## exportEntries
 
@@ -1328,14 +1339,14 @@ Read a project, a folder or a document as an export of it.
 ### Parameters
 
 - `source` **[ExportSource][141]**&#x20;
-- `topId` **[string][379]** What is exported: the project's root, a folder, or
+- `topId` **[string][384]** What is exported: the project's root, a folder, or
   a document
 
 <!---->
 
-- Throws **[Error][384]** When there is no such document
+- Throws **[Error][389]** When there is no such document
 
-Returns **[Promise][381]<[Export][144]>**&#x20;
+Returns **[Promise][386]<[Export][144]>**&#x20;
 
 ## taken
 
@@ -1343,24 +1354,24 @@ The names taken in each directory, by `nameKey`. @type {Map\<string, Set<string>
 
 ## taken
 
-Type: [Set][391]<[string][379]>
+Type: [Set][396]<[string][384]>
 
 ## takenIn
 
 ### Parameters
 
-- `dir` **[string][379]**&#x20;
+- `dir` **[string][384]**&#x20;
 
 ## places
 
-Type: [Map][388]<[string][379], [Place][146]>
+Type: [Map][393]<[string][384], [Place][146]>
 
 ## place
 
 ### Parameters
 
-- `document` **[Document][386]**&#x20;
-- `dir` **[string][379]**&#x20;
+- `document` **[Document][391]**&#x20;
+- `dir` **[string][384]**&#x20;
 
 ## shelves
 
@@ -1375,10 +1386,10 @@ show it, and the source they show it by; null when it has no bytes.
 
 ### Parameters
 
-- `dir` **[string][379]**&#x20;
-- `picture` **{documentId: [string][379], name: [string][379]}**&#x20;
+- `dir` **[string][384]**&#x20;
+- `picture` **{documentId: [string][384], name: [string][384]}**&#x20;
 
-Returns **[Promise][381]<([string][379] | null)>**&#x20;
+Returns **[Promise][386]<([string][384] | null)>**&#x20;
 
 ## linkTo
 
@@ -1388,11 +1399,11 @@ a place in the text it is in.
 
 ### Parameters
 
-- `href` **[string][379]**&#x20;
-- `fromId` **[string][379]**&#x20;
-- `fromDir` **[string][379]**&#x20;
+- `href` **[string][384]**&#x20;
+- `fromId` **[string][384]**&#x20;
+- `fromDir` **[string][384]**&#x20;
 
-Returns **([string][379] | null)**&#x20;
+Returns **([string][384] | null)**&#x20;
 
 ## textOf
 
@@ -1400,14 +1411,14 @@ A text as it is exported.
 
 ### Parameters
 
-- `document` **[Document][386]**&#x20;
+- `document` **[Document][391]**&#x20;
 - `at` **[Place][146]**&#x20;
 
-Returns **[Promise][381]<[string][379]>**&#x20;
+Returns **[Promise][386]<[string][384]>**&#x20;
 
 ## shelved
 
-Type: [Map][388]<[string][379], [string][379]>
+Type: [Map][393]<[string][384], [string][384]>
 
 ## fileOf
 
@@ -1417,14 +1428,14 @@ whose bytes can't be had.
 
 ### Parameters
 
-- `document` **[Document][386]**&#x20;
-- `path` **[string][379]**&#x20;
+- `document` **[Document][391]**&#x20;
+- `path` **[string][384]**&#x20;
 
-Returns **[Promise][381]<([ExportEntry][143] | null)>**&#x20;
+Returns **[Promise][386]<([ExportEntry][143] | null)>**&#x20;
 
 ## get
 
-Type: [Document][386]
+Type: [Document][391]
 
 ## get
 
@@ -1464,13 +1475,13 @@ Design: `.llm/mcp_server_design.md`, "The stamp".
 
 The key the stamp is under, in a file's front matter.
 
-Type: [string][379]
+Type: [string][384]
 
 ## STAMP_NOTE
 
 What the stamp tells whoever opens the file.
 
-Type: [string][379]
+Type: [string][384]
 
 ## stamped
 
@@ -1478,14 +1489,14 @@ A document's text as it is exported for another app: stamped.
 
 ### Parameters
 
-- `from` **{project: [string][379], document: [string][379], id: [string][379]}**&#x20;
+- `from` **{project: [string][384], document: [string][384], id: [string][384]}**&#x20;
   - `from.project` &#x20;
   - `from.document` &#x20;
   - `from.id` &#x20;
 
-- `body` **[string][379]**&#x20;
+- `body` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## FRONT
 
@@ -1503,7 +1514,7 @@ A line without the break that ends it.
 
 ### Parameters
 
-- `line` **[string][379]**&#x20;
+- `line` **[string][384]**&#x20;
 
 ## withoutStamp
 
@@ -1517,9 +1528,9 @@ among them, as `stamped` writes it.
 
 ### Parameters
 
-- `text` **[string][379]**&#x20;
+- `text` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## files/html
 
@@ -1537,7 +1548,7 @@ which is also how a Word file's HTML becomes a document.
 What is dropped besides, for reading: anything that would load or play.
 A page's pictures (`img`) go too, unless they were made from the file.
 
-Type: [string][379]
+Type: [string][384]
 
 ## LINKED
 
@@ -1556,21 +1567,21 @@ handed back as it is, which is still text.
 
 ### Parameters
 
-- `source` **[string][379]** The HTML
+- `source` **[string][384]** The HTML
 
-Returns **[string][379]**&#x20;
-
-## parts
-
-Type: [Array][378]<[string][379]>
+Returns **[string][384]**&#x20;
 
 ## parts
 
-Type: [Array][378]<[string][379]>
+Type: [Array][383]<[string][384]>
+
+## parts
+
+Type: [Array][383]<[string][384]>
 
 ## toLowerCase
 
-Type: [Element][392]
+Type: [Element][397]
 
 ## withoutHead
 
@@ -1581,9 +1592,9 @@ one that had no end.
 
 ### Parameters
 
-- `source` **[string][379]** The HTML
+- `source` **[string][384]** The HTML
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## markdownOfHtml
 
@@ -1604,11 +1615,11 @@ file's own, and is kept as a picture.
 
 ### Parameters
 
-- `source` **[string][379]** The HTML
-- `$1` **[Object][377]** (optional, default `{}`)
+- `source` **[string][384]** The HTML
+- `$1` **[Object][382]** (optional, default `{}`)
   - `$1.pictures` (optional, default `false`)
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## THREAD_ATTRIBUTES
 
@@ -1625,9 +1636,32 @@ would be read as text with comments and changes on it.
 
 ### Parameters
 
-- `root` **[Element][392]** The part of the page to read, cleaned of what is not its text
+- `root` **[Element][397]** The part of the page to read, cleaned of what is not its text
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
+
+## files/icon
+
+What a document that is not a folder is drawn as, wherever
+documents are listed: a page, or the kind of file it is.
+
+## leafIcon
+
+### Parameters
+
+- `get` &#x20;
+- `document` &#x20;
+
+## leafIcon
+
+The icon's classes.
+
+### Parameters
+
+- `get` &#x20;
+- `document` **([Document][391] | null | [undefined][395])**&#x20;
+
+Returns **[string][384]**&#x20;
 
 ## files/inspect
 
@@ -1641,7 +1675,7 @@ then decides where it goes; a test asks it the same and checks the answer.
 
 A Parquet file's media type.
 
-Type: [string][379]
+Type: [string][384]
 
 ## MIME_BY_EXTENSION
 
@@ -1649,13 +1683,13 @@ Media types by extension, for the files a browser hands over with an empty
 `type` — which it does for anything it has never heard of, and on some
 systems for everything.
 
-Type: Record<[string][379], [string][379]>
+Type: Record<[string][384], [string][384]>
 
 ## UNKNOWN_MIME
 
 What a file is called when nothing says otherwise.
 
-Type: [string][379]
+Type: [string][384]
 
 ## mimeOf
 
@@ -1664,10 +1698,10 @@ nothing in particular.
 
 ### Parameters
 
-- `name` **[string][379]** The filename
-- `declared` **[string][379]?** The type the browser gave it
+- `name` **[string][384]** The filename
+- `declared` **[string][384]?** The type the browser gave it
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## extensionFor
 
@@ -1675,9 +1709,9 @@ The extension a file of this type is saved with, for handing one back.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[string][379]** Without the dot; '' when nothing is known
+Returns **[string][384]** Without the dot; '' when nothing is known
 
 ## isData
 
@@ -1687,9 +1721,9 @@ code how to read it.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## PROSE_EXTENSIONS
 
@@ -1709,10 +1743,10 @@ and `foo.cpp` and `foo.h` are two files. So too for a data file (`isData`).
 
 ### Parameters
 
-- `name` **[string][379]**&#x20;
-- `mime` **[string][379]?** The type it came in as; without one, the extension goes (optional, default `''`)
+- `name` **[string][384]**&#x20;
+- `mime` **[string][384]?** The type it came in as; without one, the extension goes (optional, default `''`)
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## titleOf
 
@@ -1723,7 +1757,7 @@ is, cut between characters and not through one.
 
 - `title` **unknown**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## isImage
 
@@ -1731,9 +1765,9 @@ Whether a file of this type is a picture.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## isText
 
@@ -1741,9 +1775,9 @@ Whether a file of this type is text that can be read as it is.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## showsAsText
 
@@ -1752,9 +1786,9 @@ picture, a page or a book.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## KEPT_AS_BYTES
 
@@ -1766,7 +1800,7 @@ looked at, in case it is.
 
 An epub's media type.
 
-Type: [string][379]
+Type: [string][384]
 
 ## MAX_TEXT_BYTES
 
@@ -1793,7 +1827,7 @@ Refuse a file too large for a project to keep.
 
 <!---->
 
-- Throws **[Error][384]** Saying so, for the writer to read
+- Throws **[Error][389]** Saying so, for the writer to read
 
 ## isUnreadText
 
@@ -1805,7 +1839,7 @@ was a limit keeps the text it came in with.
 
 - `document` &#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## hasText
 
@@ -1814,9 +1848,9 @@ whether reading it again could give a different answer.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## isStructured
 
@@ -1826,9 +1860,9 @@ Markdown would be paying a model to write out what is already written.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## sizeLabel
 
@@ -1836,25 +1870,25 @@ A size as a person reads one: `2 GB`, `1.2 MB`, `640 KB`, `12 bytes`.
 
 ### Parameters
 
-- `bytes` **[number][389]**&#x20;
+- `bytes` **[number][394]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## InspectedFile
 
 A file, looked at.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]** What the document will be called
-- `mime` **[string][379]**&#x20;
-- `size` **[number][389]** Bytes
-- `text` **[string][379]** What could be read out of it: a PDF's text page
+- `title` **[string][384]** What the document will be called
+- `mime` **[string][384]**&#x20;
+- `size` **[number][394]** Bytes
+- `text` **[string][384]** What could be read out of it: a PDF's text page
   by page, a text file as it is, nothing for an image
-- `pages` **[number][389]?** For a format that has pages
-- `blob` **[Blob][387]** The file itself
+- `pages` **[number][394]?** For a format that has pages
+- `blob` **[Blob][392]** The file itself
 
 ## inspectFile
 
@@ -1883,10 +1917,10 @@ to type it, and it comes in with no text.
 
 <!---->
 
-- Throws **[Error][384]** When a PDF or an epub cannot be opened, or the file is too
+- Throws **[Error][389]** When a PDF or an epub cannot be opened, or the file is too
   large for a project to keep
 
-Returns **[Promise][381]<[InspectedFile][246]>**&#x20;
+Returns **[Promise][386]<[InspectedFile][251]>**&#x20;
 
 ## isUnread
 
@@ -1895,9 +1929,9 @@ text by its type, not a picture, and not a type kept as bytes on purpose.
 
 ### Parameters
 
-- `mime` **[string][379]**&#x20;
+- `mime` **[string][384]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## files/pdf
 
@@ -1940,9 +1974,9 @@ How a page is marked in the text: on a line of its own, ahead of the page.
 
 ### Parameters
 
-- `page` **[number][389]** Counted from one, as a reader would
+- `page` **[number][394]** Counted from one, as a reader would
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## pageText
 
@@ -1958,7 +1992,7 @@ model reads through them.
 
 - `items` &#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## joinPages
 
@@ -1967,9 +2001,9 @@ nothing on any of them.
 
 ### Parameters
 
-- `pages` **[Array][378]<[string][379]>** Each page's text, in order
+- `pages` **[Array][383]<[string][384]>** Each page's text, in order
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## imageDecoderAllowed
 
@@ -1982,15 +2016,15 @@ any JPEG the API cannot take.
 
 ### Parameters
 
-- `userAgent` **[string][379]?**&#x20;
+- `userAgent` **[string][384]?**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## OpenedPdf
 
 A PDF opened for reading its pages, and the way to let it go.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ## openPdf
 
@@ -2001,15 +2035,15 @@ text. Fonts are laid out only when asked, since the text needs none.
 
 ### Parameters
 
-- `data` **([ArrayBuffer][383] | [Uint8Array][385])** The file
-- `options` **[Object][377]?** (optional, default `{}`)
-  - `options.fonts` **[boolean][380]?** Lay out the fonts the pages name; for drawing (optional, default `false`)
+- `data` **([ArrayBuffer][388] | [Uint8Array][390])** The file
+- `options` **[Object][382]?** (optional, default `{}`)
+  - `options.fonts` **[boolean][385]?** Lay out the fonts the pages name; for drawing (optional, default `false`)
 
 <!---->
 
-- Throws **[Error][384]** When the file is not a PDF pdf.js can open
+- Throws **[Error][389]** When the file is not a PDF pdf.js can open
 
-Returns **[Promise][381]<[OpenedPdf][263]>**&#x20;
+Returns **[Promise][386]<[OpenedPdf][268]>**&#x20;
 
 ## extractPdf
 
@@ -2017,18 +2051,18 @@ Read a PDF's text.
 
 ### Parameters
 
-- `data` **([ArrayBuffer][383] | [Uint8Array][385])** The file
+- `data` **([ArrayBuffer][388] | [Uint8Array][390])** The file
 
 <!---->
 
-- Throws **[Error][384]** When the file is not a PDF pdf.js can open
+- Throws **[Error][389]** When the file is not a PDF pdf.js can open
 
-Returns **[Promise][381]<{pages: [number][389], text: [string][379]}>** How many pages it has, and
+Returns **[Promise][386]<{pages: [number][394], text: [string][384]}>** How many pages it has, and
 their text under markers — '' when no page has any
 
 ## pages
 
-Type: [Array][378]<[string][379]>
+Type: [Array][383]<[string][384]>
 
 ## pages
 
@@ -2036,21 +2070,21 @@ Type: [Array][378]<[string][379]>
 
 ## content
 
-Type: [Array][378]\<any>
+Type: [Array][383]\<any>
 
 ## LayoutLine
 
 A line of a page as it was set: its text, the size most of it is set in,
 and how far up the page it sits.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `text` **[string][379]** '' for a blank line between paragraphs
-- `size` **[number][389]** In the page's units; a heading is set larger than the body
-- `y` **[number][389]** Its baseline, measured from the bottom of the page
-- `bold` **[boolean][380]?** Set in a bold face throughout: a heading at the
+- `text` **[string][384]** '' for a blank line between paragraphs
+- `size` **[number][394]** In the page's units; a heading is set larger than the body
+- `y` **[number][394]** Its baseline, measured from the bottom of the page
+- `bold` **[boolean][385]?** Set in a bold face throughout: a heading at the
   body's size can be told from the body by its weight
 
 ## Bookmark
@@ -2058,26 +2092,26 @@ Type: [Object][377]
 A bookmark from the PDF's own outline, placed: the page it points at, and
 where on that page when the PDF says.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `title` **[string][379]**&#x20;
-- `level` **[number][389]** 1 for a bookmark at the top of the outline
-- `page` **[number][389]** Counted from one
-- `top` **([number][389] | null)** The height on the page it points at, or null for the page as a whole
+- `title` **[string][384]**&#x20;
+- `level` **[number][394]** 1 for a bookmark at the top of the outline
+- `page` **[number][394]** Counted from one
+- `top` **([number][394] | null)** The height on the page it points at, or null for the page as a whole
 
 ## PdfLayout
 
 What a PDF's layout says about its structure, beyond its words.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `pages` **[Array][378]<{number: [number][389], height: [number][389], lines: [Array][378]<[LayoutLine][272]>}>** Each
+- `pages` **[Array][383]<{number: [number][394], height: [number][394], lines: [Array][383]<[LayoutLine][277]>}>** Each
   page's height, in the units its lines' heights are measured in, and its lines
-- `outline` **[Array][378]<[Bookmark][274]>** In outline order; empty when the PDF has none
+- `outline` **[Array][383]<[Bookmark][279]>** In outline order; empty when the PDF has none
 
 ## pageLines
 
@@ -2089,21 +2123,21 @@ where a bookmark on the page points.
 ### Parameters
 
 - `items` &#x20;
-- `bold` **[Set][391]<[string][379]>?** The page's fonts that are bold faces, by the names its items use (optional, default `new Set()`)
+- `bold` **[Set][396]<[string][384]>?** The page's fonts that are bold faces, by the names its items use (optional, default `new Set()`)
 
-Returns **[Array][378]<[LayoutLine][272]>**&#x20;
+Returns **[Array][383]<[LayoutLine][277]>**&#x20;
 
 ## lines
 
-Type: [Array][378]<[LayoutLine][272]>
+Type: [Array][383]<[LayoutLine][277]>
 
 ## sizes
 
-Type: [Map][388]<[number][389], [number][389]>
+Type: [Map][393]<[number][394], [number][394]>
 
 ## y
 
-Type: ([number][389] | null)
+Type: ([number][394] | null)
 
 ## MOST_BOOKMARKS
 
@@ -2112,7 +2146,7 @@ it has a million bookmarks, each a page long: no more than these are
 placed, no more than a few times as many looked at (one that points nowhere
 is looked at and left out), and a title is its first so many characters.
 
-Type: [number][389]
+Type: [number][394]
 
 ## OUTLINE_WAIT
 
@@ -2122,7 +2156,7 @@ bound, and a file can make that the work of minutes and of gigabytes; and
 one nested past what pdf.js can hand over it never answers for at all,
 with the outline or with an error.
 
-Type: [number][389]
+Type: [number][394]
 
 ## PLACING_WAIT
 
@@ -2131,7 +2165,7 @@ the outline is read, in milliseconds. Each is a question to the worker, and
 a long outline on a slow computer takes a while over them; but there are
 only so many (`MOST_LOOKED_AT`), and nothing a file says makes one large.
 
-Type: [number][389]
+Type: [number][394]
 
 ## outlineOf
 
@@ -2148,7 +2182,7 @@ an outline can be nested deeper than a browser can call.
 
 - `pdf` &#x20;
 
-Returns **[Promise][381]<[Array][378]<[Bookmark][274]>>**&#x20;
+Returns **[Promise][386]<[Array][383]<[Bookmark][279]>>**&#x20;
 
 ## placedOf
 
@@ -2159,11 +2193,11 @@ An outline's bookmarks, each placed on its page, as `outlineOf` has them.
 - `pdf` &#x20;
 - `outline` **unknown** As pdf.js read it
 
-Returns **[Promise][381]<[Array][378]<[Bookmark][274]>>**&#x20;
+Returns **[Promise][386]<[Array][383]<[Bookmark][279]>>**&#x20;
 
 ## placed
 
-Type: [Array][378]<[Bookmark][274]>
+Type: [Array][383]<[Bookmark][279]>
 
 ## waiting
 
@@ -2174,15 +2208,15 @@ What is still to read, the next on top. @type {Array<{ item: any, level: number 
 ### Parameters
 
 - `items` **unknown**&#x20;
-- `level` **[number][389]**&#x20;
+- `level` **[number][394]**&#x20;
 
 ## pop
 
-Type: {item: any, level: [number][389]}
+Type: {item: any, level: [number][394]}
 
 ##
 
-Type: [number][389]
+Type: [number][394]
 
 ## bookmarksOf
 
@@ -2206,14 +2240,14 @@ the page, which can be neither ended nor timed. Nothing is read there.
 
 ### Parameters
 
-- `data` **([ArrayBuffer][383] | [Uint8Array][385])** The file. pdf.js takes it: it is no
+- `data` **([ArrayBuffer][388] | [Uint8Array][390])** The file. pdf.js takes it: it is no
   good to the caller after
-- `options` **[object][377]?** (optional, default `{}`)
-  - `options.wait` **[number][389]?** How long to wait for the outline, in milliseconds (optional, default `OUTLINE_WAIT`)
-  - `options.placing` **[number][389]?** How long to wait for its bookmarks to be placed (optional, default `PLACING_WAIT`)
+- `options` **[object][382]?** (optional, default `{}`)
+  - `options.wait` **[number][394]?** How long to wait for the outline, in milliseconds (optional, default `OUTLINE_WAIT`)
+  - `options.placing` **[number][394]?** How long to wait for its bookmarks to be placed (optional, default `PLACING_WAIT`)
   - `options.signal` **AbortSignal?** Aborted when nobody wants them any more
 
-Returns **[Promise][381]<[Array][378]<[Bookmark][274]>>**&#x20;
+Returns **[Promise][386]<[Array][383]<[Bookmark][279]>>**&#x20;
 
 ##
 
@@ -2223,7 +2257,7 @@ Give what is being waited for so long from now.
 
 ## over
 
-Type: [Promise][381]<[Array][378]<[Bookmark][274]>>
+Type: [Promise][386]<[Array][383]<[Bookmark][279]>>
 
 ## timer
 
@@ -2240,9 +2274,9 @@ drawing has been read, which loads the fonts it uses.
 ### Parameters
 
 - `page` &#x20;
-- `content` **{items: [Array][378]\<any>}**&#x20;
+- `content` **{items: [Array][383]\<any>}**&#x20;
 
-Returns **[Promise][381]<[Set][391]<[string][379]>>**&#x20;
+Returns **[Promise][386]<[Set][396]<[string][384]>>**&#x20;
 
 ## readPdfLayout
 
@@ -2252,15 +2286,15 @@ from; the importer's text is the same words without the layout.
 
 ### Parameters
 
-- `data` **([ArrayBuffer][383] | [Uint8Array][385])** The file
-- `options` **[object][377]?** (optional, default `{}`)
-  - `options.outlineWait` **[number][389]?** How long to wait for the outline, in milliseconds (optional, default `OUTLINE_WAIT`)
+- `data` **([ArrayBuffer][388] | [Uint8Array][390])** The file
+- `options` **[object][382]?** (optional, default `{}`)
+  - `options.outlineWait` **[number][394]?** How long to wait for the outline, in milliseconds (optional, default `OUTLINE_WAIT`)
 
 <!---->
 
-- Throws **[Error][384]** When the file is not a PDF pdf.js can open
+- Throws **[Error][389]** When the file is not a PDF pdf.js can open
 
-Returns **[Promise][381]<[PdfLayout][276]>**&#x20;
+Returns **[Promise][386]<[PdfLayout][281]>**&#x20;
 
 ## files/pdfFind
 
@@ -2281,22 +2315,22 @@ any run of space, a line's end among it.
 
 ## MatchPlace
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `text` **[string][379]**&#x20;
-- `runs` **[Array][378]<[number][389]>** Each run's place among all the page's runs,
+- `text` **[string][384]**&#x20;
+- `runs` **[Array][383]<[number][394]>** Each run's place among all the page's runs,
   which is its element's place in the text layer
-- `starts` **[Array][378]<[number][389]>** Where each starts in `text`
-- `lengths` **[Array][378]<[number][389]>** How much of `text` is its: all of the run,
+- `starts` **[Array][383]<[number][394]>** Where each starts in `text`
+- `lengths` **[Array][383]<[number][394]>** How much of `text` is its: all of the run,
   or all but the hyphen that broke a word
-- `downs` **[Array][378]<[number][389]>** How far down the page each is, from 0 at the
+- `downs` **[Array][383]<[number][394]>** How far down the page each is, from 0 at the
   page's top to 1 at its footA place in a run's text: the run, by its place among all the page's, and
   how many characters into it.
 - `from` **RunPoint**&#x20;
 - `to` **RunPoint**&#x20;
-- `down` **[number][389]** How far down the page it starts, from 0 to 1
+- `down` **[number][394]** How far down the page it starts, from 0 to 1
 
 ## BROKEN
 
@@ -2328,10 +2362,10 @@ space in it, which finds nothing.
 
 ### Parameters
 
-- `query` **[string][379]**&#x20;
+- `query` **[string][384]**&#x20;
 - `options` **SearchOptions?** (optional, default `{}`)
 
-Returns **([RegExp][393] | null)**&#x20;
+Returns **([RegExp][398] | null)**&#x20;
 
 ## matchesIn
 
@@ -2340,13 +2374,13 @@ Every place a pattern is found in a page's text, in order.
 ### Parameters
 
 - `page` **PageText**&#x20;
-- `pattern` **[RegExp][393]** From `patternOf`
+- `pattern` **[RegExp][398]** From `patternOf`
 
-Returns **[Array][378]\<Match>**&#x20;
+Returns **[Array][383]\<Match>**&#x20;
 
 ## matches
 
-Type: [Array][378]\<Match>
+Type: [Array][383]\<Match>
 
 ## runBefore
 
@@ -2355,9 +2389,9 @@ The last of a page's runs that starts at or before a place in its text.
 ### Parameters
 
 - `page` **PageText**&#x20;
-- `at` **[number][389]**&#x20;
+- `at` **[number][394]**&#x20;
 
-Returns **[number][389]** Its place among the runs kept
+Returns **[number][394]** Its place among the runs kept
 
 ## placeOf
 
@@ -2372,7 +2406,7 @@ two lines starts at the next run, or ends with the one before.
   - `match.from` &#x20;
   - `match.to` &#x20;
 
-Returns **([MatchPlace][308] | null)** Null on a page with no text
+Returns **([MatchPlace][313] | null)** Null on a page with no text
 
 ## pagedMatch
 
@@ -2382,12 +2416,12 @@ finds in that text, and the PDF's own find goes to the same match by this.
 
 ### Parameters
 
-- `text` **[string][379]** The document's text, each page under its marker
-- `query` **[string][379]**&#x20;
+- `text` **[string][384]** The document's text, each page under its marker
+- `query` **[string][384]**&#x20;
 - `options` **SearchOptions**&#x20;
-- `at` **[number][389]** Where the match starts in the text
+- `at` **[number][394]** Where the match starts in the text
 
-Returns **{page: [number][389], nth: [number][389]}** The page, counted from one, and
+Returns **{page: [number][394], nth: [number][394]}** The page, counted from one, and
 how many of the page's matches come before
 
 ## files/pictures
@@ -2412,22 +2446,22 @@ Design: `.llm/images_design.md`.
 
 A picture taken out of what was imported.
 
-Type: [Object][377]
+Type: [Object][382]
 
 ### Properties
 
-- `marker` **[string][379]** The destination that stands for it in the markdown
-- `name` **[string][379]?** What it was called where it came from, a Doc's `image1`
-- `mime` **[string][379]** Its media type
-- `bytes` **[Uint8Array][385]** The picture
-- `docsId` **[string][379]?** A Google Doc's id for it, an inline object's,
+- `marker` **[string][384]** The destination that stands for it in the markdown
+- `name` **[string][384]?** What it was called where it came from, a Doc's `image1`
+- `mime` **[string][384]** Its media type
+- `bytes` **[Uint8Array][390]** The picture
+- `docsId` **[string][384]?** A Google Doc's id for it, an inline object's,
   which its entry on the row keeps
 
 ## MARKER
 
 What a marker starts with: a path no document has, which the schema keeps.
 
-Type: [string][379]
+Type: [string][384]
 
 ## markerFor
 
@@ -2435,9 +2469,9 @@ The marker for the nth picture taken.
 
 ### Parameters
 
-- `n` **[number][389]** From 1
+- `n` **[number][394]** From 1
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## TAKEN
 
@@ -2451,9 +2485,9 @@ which is shown from its bytes.
 
 ### Parameters
 
-- `markdown` **[string][379]**&#x20;
+- `markdown` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## REFERENCE
 
@@ -2472,9 +2506,9 @@ A definition holding a picture: `[label]: <data:…>`, on a line of its own.
 
 ### Parameters
 
-- `text` **[string][379]**&#x20;
+- `text` **[string][384]**&#x20;
 
-Returns **[string][379]**&#x20;
+Returns **[string][384]**&#x20;
 
 ## takePictures
 
@@ -2486,21 +2520,21 @@ definition no use names goes with its bytes.
 
 ### Parameters
 
-- `markdown` **[string][379]**&#x20;
+- `markdown` **[string][384]**&#x20;
 
-Returns **{markdown: [string][379], pictures: [Array][378]<[TakenPicture][327]>}**&#x20;
+Returns **{markdown: [string][384], pictures: [Array][383]<[TakenPicture][332]>}**&#x20;
 
 ## defined
 
 ## definitions
 
-Type: [Set][391]<[number][389]>
+Type: [Set][396]<[number][394]>
 
 ## take
 
 ### Parameters
 
-- `picture` **Omit<[TakenPicture][327], `"marker"`>**&#x20;
+- `picture` **Omit<[TakenPicture][332], `"marker"`>**&#x20;
 
 ## measurePicture
 
@@ -2509,7 +2543,7 @@ it: an iPhone's HEIC in Chromium.
 
 ### Parameters
 
-- `blob` **[Blob][387]**&#x20;
+- `blob` **[Blob][392]**&#x20;
 
 ## placePictures
 
@@ -2519,9 +2553,9 @@ and its path put where its marker was.
 
 ### Parameters
 
-- `markdown` **[string][379]** With the markers in it
-- `pictures` **[Array][378]<[TakenPicture][327]>**&#x20;
-- `documentId` **[string][379]** The document they will be in
+- `markdown` **[string][384]** With the markers in it
+- `pictures` **[Array][383]<[TakenPicture][332]>**&#x20;
+- `documentId` **[string][384]** The document they will be in
 
 ## known
 
@@ -2561,7 +2595,7 @@ is asked for by the path in the text.
 The page's classes: the editor's for its text (`Editor.vue`), at the one
 size, without the dark theme's.
 
-Type: [string][379]
+Type: [string][384]
 
 ## paged
 
@@ -2571,13 +2605,13 @@ and prints no header or footer unless asked. Asked here rather than in
 `style.css`, whose build would count Safari's prefixed property, which
 clones the edges of words alone.
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 ## PAGED
 
 The page's margins above and below, where its text brings its own room.
 
-Type: [string][379]
+Type: [string][384]
 
 ## printPage
 
@@ -2585,14 +2619,14 @@ A document's page, ready to be put in the app's.
 
 ### Parameters
 
-- `content` **[string][379]** The document's markdown
+- `content` **[string][384]** The document's markdown
 - `picture` &#x20;
 
-Returns **[Promise][381]<[HTMLElement][394]>**&#x20;
+Returns **[Promise][386]<[HTMLElement][399]>**&#x20;
 
 ## adoptNode
 
-Type: [HTMLElement][394]
+Type: [HTMLElement][399]
 
 ## files/write
 
@@ -2616,7 +2650,7 @@ reading was not good enough — `reextractFile`.
 
 - `storyId` &#x20;
 - `file` &#x20;
-- `$2` **[Object][377]** (optional, default `{}`)
+- `$2` **[Object][382]** (optional, default `{}`)
   - `$2.parentId` &#x20;
 
 ## writeFile
@@ -2625,7 +2659,7 @@ reading was not good enough — `reextractFile`.
 
 - `storyId` &#x20;
 - `file` &#x20;
-- `$2` **[Object][377]** (optional, default `{}`)
+- `$2` **[Object][382]** (optional, default `{}`)
   - `$2.parentId` &#x20;
 
 ## writeFile
@@ -2639,12 +2673,12 @@ written holding them: `writeBook`.
 
 ### Parameters
 
-- `storyId` **[string][379]**&#x20;
-- `file` **[InspectedFile][246]**&#x20;
-- `options` **[Object][377]?** (optional, default `{}`)
-  - `options.parentId` **[string][379]?** Where to put it; the project root otherwise
+- `storyId` **[string][384]**&#x20;
+- `file` **[InspectedFile][251]**&#x20;
+- `options` **[Object][382]?** (optional, default `{}`)
+  - `options.parentId` **[string][384]?** Where to put it; the project root otherwise
 
-Returns **[Promise][381]\<Written>**&#x20;
+Returns **[Promise][386]\<Written>**&#x20;
 
 ## writeBook
 
@@ -2660,31 +2694,31 @@ its chapters, and one that says nothing is an ordered folder of them.
 
 ### Parameters
 
-- `storyId` **[string][379]**&#x20;
-- `file` **[InspectedFile][246]**&#x20;
+- `storyId` **[string][384]**&#x20;
+- `file` **[InspectedFile][251]**&#x20;
 - `sections` &#x20;
-- `parent` **[string][379]**&#x20;
+- `parent` **[string][384]**&#x20;
 
-Returns **[Promise][381]\<Written>**&#x20;
-
-##
-
-Type: [string][379]
+Returns **[Promise][386]\<Written>**&#x20;
 
 ##
 
-Type: [string][379]
+Type: [string][384]
 
 ##
 
-Type: [string][379]
+Type: [string][384]
+
+##
+
+Type: [string][384]
 
 ## write
 
 ### Parameters
 
 - `list` &#x20;
-- `parentId` **[string][379]**&#x20;
+- `parentId` **[string][384]**&#x20;
 
 ## reextractFile
 
@@ -2698,14 +2732,14 @@ is.
 
 ### Parameters
 
-- `storyId` **[string][379]**&#x20;
-- `documentId` **[string][379]** A file document
+- `storyId` **[string][384]**&#x20;
+- `documentId` **[string][384]** A file document
 
 <!---->
 
-- Throws **[Error][384]** When the file cannot be opened, as at import
+- Throws **[Error][389]** When the file cannot be opened, as at import
 
-Returns **[Promise][381]<([InspectedFile][246] | null)>** What was read, or null when there
+Returns **[Promise][386]<([InspectedFile][251] | null)>** What was read, or null when there
 were no bytes to read it from
 
 ## isScan
@@ -2715,9 +2749,9 @@ can't see the file has nothing of to read.
 
 ### Parameters
 
-- `file` **[InspectedFile][246]**&#x20;
+- `file` **[InspectedFile][251]**&#x20;
 
-Returns **[boolean][380]**&#x20;
+Returns **[boolean][385]**&#x20;
 
 [1]: #filesbatch
 [2]: #gathered
@@ -2929,187 +2963,192 @@ Returns **[boolean][380]**&#x20;
 [208]: #thread_attributes
 [209]: #markdownofpage
 [210]: #parameters-54
-[211]: #filesinspect
-[212]: #parquet_mime
-[213]: #mime_by_extension
-[214]: #unknown_mime
-[215]: #mimeof
-[216]: #parameters-55
-[217]: #extensionfor
-[218]: #parameters-56
-[219]: #isdata
-[220]: #parameters-57
-[221]: #prose_extensions
-[222]: #titleof
+[211]: #filesicon
+[212]: #leaficon
+[213]: #parameters-55
+[214]: #leaficon-1
+[215]: #parameters-56
+[216]: #filesinspect
+[217]: #parquet_mime
+[218]: #mime_by_extension
+[219]: #unknown_mime
+[220]: #mimeof
+[221]: #parameters-57
+[222]: #extensionfor
 [223]: #parameters-58
-[224]: #titleof-1
+[224]: #isdata
 [225]: #parameters-59
-[226]: #isimage
-[227]: #parameters-60
-[228]: #istext
-[229]: #parameters-61
-[230]: #showsastext
-[231]: #parameters-62
-[232]: #kept_as_bytes
-[233]: #epub_mime
-[234]: #max_text_bytes
-[235]: #max_file_bytes
-[236]: #refusetoolarge
-[237]: #parameters-63
-[238]: #isunreadtext
-[239]: #parameters-64
-[240]: #hastext
-[241]: #parameters-65
-[242]: #isstructured
-[243]: #parameters-66
-[244]: #sizelabel
-[245]: #parameters-67
-[246]: #inspectedfile
-[247]: #properties-8
-[248]: #inspectfile
-[249]: #parameters-68
-[250]: #isunread
-[251]: #parameters-69
-[252]: #filespdf
-[253]: #library
-[254]: #loadpdfjs
-[255]: #pagemarker
-[256]: #parameters-70
-[257]: #pagetext
-[258]: #parameters-71
-[259]: #joinpages
-[260]: #parameters-72
-[261]: #imagedecoderallowed
-[262]: #parameters-73
-[263]: #openedpdf
-[264]: #openpdf
+[226]: #prose_extensions
+[227]: #titleof
+[228]: #parameters-60
+[229]: #titleof-1
+[230]: #parameters-61
+[231]: #isimage
+[232]: #parameters-62
+[233]: #istext
+[234]: #parameters-63
+[235]: #showsastext
+[236]: #parameters-64
+[237]: #kept_as_bytes
+[238]: #epub_mime
+[239]: #max_text_bytes
+[240]: #max_file_bytes
+[241]: #refusetoolarge
+[242]: #parameters-65
+[243]: #isunreadtext
+[244]: #parameters-66
+[245]: #hastext
+[246]: #parameters-67
+[247]: #isstructured
+[248]: #parameters-68
+[249]: #sizelabel
+[250]: #parameters-69
+[251]: #inspectedfile
+[252]: #properties-8
+[253]: #inspectfile
+[254]: #parameters-70
+[255]: #isunread
+[256]: #parameters-71
+[257]: #filespdf
+[258]: #library
+[259]: #loadpdfjs
+[260]: #pagemarker
+[261]: #parameters-72
+[262]: #pagetext
+[263]: #parameters-73
+[264]: #joinpages
 [265]: #parameters-74
-[266]: #extractpdf
+[266]: #imagedecoderallowed
 [267]: #parameters-75
-[268]: #pages
-[269]: #pages-1
-[270]: #content
-[271]: #content-1
-[272]: #layoutline
-[273]: #properties-9
-[274]: #bookmark
-[275]: #properties-10
-[276]: #pdflayout
-[277]: #properties-11
-[278]: #pagelines
-[279]: #parameters-76
-[280]: #lines
-[281]: #sizes
-[282]: #y
-[283]: #most_bookmarks
-[284]: #outline_wait
-[285]: #placing_wait
-[286]: #outlineof
-[287]: #parameters-77
-[288]: #placedof
-[289]: #parameters-78
-[290]: #placed
-[291]: #waiting
-[292]: #wait
-[293]: #parameters-79
-[294]: #pop
-[295]: #-7
-[296]: #bookmarksof
-[297]: #parameters-80
-[298]: #-8
-[299]: #within
-[300]: #over
-[301]: #timer
-[302]: #bold_face
-[303]: #boldfonts
-[304]: #parameters-81
-[305]: #readpdflayout
-[306]: #parameters-82
-[307]: #filespdffind
-[308]: #matchplace
-[309]: #properties-12
-[310]: #broken
-[311]: #pagetextof
-[312]: #parameters-83
-[313]: #page
-[314]: #broke
-[315]: #patternof
-[316]: #parameters-84
-[317]: #matchesin
-[318]: #parameters-85
-[319]: #matches
-[320]: #runbefore
+[268]: #openedpdf
+[269]: #openpdf
+[270]: #parameters-76
+[271]: #extractpdf
+[272]: #parameters-77
+[273]: #pages
+[274]: #pages-1
+[275]: #content
+[276]: #content-1
+[277]: #layoutline
+[278]: #properties-9
+[279]: #bookmark
+[280]: #properties-10
+[281]: #pdflayout
+[282]: #properties-11
+[283]: #pagelines
+[284]: #parameters-78
+[285]: #lines
+[286]: #sizes
+[287]: #y
+[288]: #most_bookmarks
+[289]: #outline_wait
+[290]: #placing_wait
+[291]: #outlineof
+[292]: #parameters-79
+[293]: #placedof
+[294]: #parameters-80
+[295]: #placed
+[296]: #waiting
+[297]: #wait
+[298]: #parameters-81
+[299]: #pop
+[300]: #-7
+[301]: #bookmarksof
+[302]: #parameters-82
+[303]: #-8
+[304]: #within
+[305]: #over
+[306]: #timer
+[307]: #bold_face
+[308]: #boldfonts
+[309]: #parameters-83
+[310]: #readpdflayout
+[311]: #parameters-84
+[312]: #filespdffind
+[313]: #matchplace
+[314]: #properties-12
+[315]: #broken
+[316]: #pagetextof
+[317]: #parameters-85
+[318]: #page
+[319]: #broke
+[320]: #patternof
 [321]: #parameters-86
-[322]: #placeof
+[322]: #matchesin
 [323]: #parameters-87
-[324]: #pagedmatch
-[325]: #parameters-88
-[326]: #filespictures
-[327]: #takenpicture
-[328]: #properties-13
-[329]: #marker
-[330]: #markerfor
-[331]: #parameters-89
-[332]: #taken-2
-[333]: #withoutpictures
-[334]: #parameters-90
-[335]: #reference
-[336]: #inline
-[337]: #definition
-[338]: #unescape
-[339]: #parameters-91
-[340]: #takepictures
-[341]: #parameters-92
-[342]: #defined
-[343]: #definitions
-[344]: #take
-[345]: #parameters-93
-[346]: #measurepicture
-[347]: #parameters-94
-[348]: #placepictures
-[349]: #parameters-95
-[350]: #known
-[351]: #picture
-[352]: #filesprintpage
-[353]: #page_class
-[354]: #paged
-[355]: #paged-1
-[356]: #printpage
-[357]: #parameters-96
-[358]: #adoptnode
-[359]: #fileswrite
-[360]: #writefile
-[361]: #parameters-97
-[362]: #writefile-1
-[363]: #parameters-98
-[364]: #writefile-2
-[365]: #parameters-99
-[366]: #writebook
-[367]: #parameters-100
-[368]: #-9
-[369]: #-10
-[370]: #-11
-[371]: #write
-[372]: #parameters-101
-[373]: #reextractfile
-[374]: #parameters-102
-[375]: #isscan
-[376]: #parameters-103
-[377]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[378]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
-[379]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-[380]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
-[381]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
-[382]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
-[383]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-[384]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
-[385]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
-[386]: https://developer.mozilla.org/docs/Web/API/Document
-[387]: https://developer.mozilla.org/docs/Web/API/Blob
-[388]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
-[389]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
-[390]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
-[391]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
-[392]: https://developer.mozilla.org/docs/Web/API/Element
-[393]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-[394]: https://developer.mozilla.org/docs/Web/HTML/Element
+[324]: #matches
+[325]: #runbefore
+[326]: #parameters-88
+[327]: #placeof
+[328]: #parameters-89
+[329]: #pagedmatch
+[330]: #parameters-90
+[331]: #filespictures
+[332]: #takenpicture
+[333]: #properties-13
+[334]: #marker
+[335]: #markerfor
+[336]: #parameters-91
+[337]: #taken-2
+[338]: #withoutpictures
+[339]: #parameters-92
+[340]: #reference
+[341]: #inline
+[342]: #definition
+[343]: #unescape
+[344]: #parameters-93
+[345]: #takepictures
+[346]: #parameters-94
+[347]: #defined
+[348]: #definitions
+[349]: #take
+[350]: #parameters-95
+[351]: #measurepicture
+[352]: #parameters-96
+[353]: #placepictures
+[354]: #parameters-97
+[355]: #known
+[356]: #picture
+[357]: #filesprintpage
+[358]: #page_class
+[359]: #paged
+[360]: #paged-1
+[361]: #printpage
+[362]: #parameters-98
+[363]: #adoptnode
+[364]: #fileswrite
+[365]: #writefile
+[366]: #parameters-99
+[367]: #writefile-1
+[368]: #parameters-100
+[369]: #writefile-2
+[370]: #parameters-101
+[371]: #writebook
+[372]: #parameters-102
+[373]: #-9
+[374]: #-10
+[375]: #-11
+[376]: #write
+[377]: #parameters-103
+[378]: #reextractfile
+[379]: #parameters-104
+[380]: #isscan
+[381]: #parameters-105
+[382]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[383]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+[384]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+[385]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+[386]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[387]: https://developer.mozilla.org/docs/Web/API/Node/nextSibling
+[388]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
+[389]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error
+[390]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
+[391]: https://developer.mozilla.org/docs/Web/API/Document
+[392]: https://developer.mozilla.org/docs/Web/API/Blob
+[393]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map
+[394]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[395]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/undefined
+[396]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Set
+[397]: https://developer.mozilla.org/docs/Web/API/Element
+[398]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+[399]: https://developer.mozilla.org/docs/Web/HTML/Element
