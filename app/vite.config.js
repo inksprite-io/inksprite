@@ -134,7 +134,7 @@ function allowedHosts() {
 }
 
 /**
- * The site's price list (api/prices.js), answered by the dev server as the
+ * The site's price list (worker.js), answered by the dev server as the
  * site answers it, so a model's price shows here as it does there.
  * @type {import('vite').Plugin}
  */

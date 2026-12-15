@@ -7,13 +7,13 @@
  * OpenRouter lists every model with its price, publicly, and charges what
  * the makers do, so their prices are read off its list. Not by the app,
  * though: a writer with a key of Anthropic's and nothing of OpenRouter's
- * would be telling OpenRouter they are there. The site does it
- * (`api/prices.js`), keeps what it read for a day, and the app asks the
- * site, which it was loaded from anyway. A copy of the app served without
- * that function shows no prices for those models, and nothing else changes.
+ * would be telling OpenRouter they are there. The site does it (its Worker,
+ * `worker.js`), keeps what it read for a day, and the app asks the site,
+ * which it was loaded from anyway. A copy of the app served without that
+ * Worker shows no prices for those models, and nothing else changes.
  *
- * Nothing here reaches for the rest of the app: the function on the site
- * and the dev server (`vite.config.js`) run it as it is.
+ * Nothing here reaches for the rest of the app: the site's Worker and the
+ * dev server (`vite.config.js`) run it as it is.
  */
 
 /** Where the site answers with the prices, as `makerPrices` gives them. */

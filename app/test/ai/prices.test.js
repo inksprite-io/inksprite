@@ -1,13 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, vi } from 'vitest'
-import {
-  PRICES_PATH,
-  makerPrices,
-  plainModelId,
-  priceListResponse,
-  pricingOf,
-} from '@/ai/prices.js'
-import { GET } from '../../api/prices.js'
+import { makerPrices, plainModelId, priceListResponse, pricingOf } from '@/ai/prices.js'
 
 const LIST = [
   { id: 'anthropic/claude-sonnet-4.5', pricing: { prompt: '0.000003', completion: '0.000015' } },
@@ -78,14 +71,5 @@ describe('the site’s answer', () => {
       expect(response.headers.get('cache-control')).toBe('no-store')
       expect(await response.json()).toEqual({ error: 'The prices could not be read.' })
     }
-  })
-
-  it('is what the site’s function answers with, at the path the app asks', async () => {
-    vi.stubGlobal('fetch', answering({ data: LIST }))
-    const response = await GET()
-    vi.unstubAllGlobals()
-
-    expect(PRICES_PATH).toBe('/api/prices')
-    expect(await response.json()).toEqual(makerPrices(LIST))
   })
 })

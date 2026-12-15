@@ -97,7 +97,6 @@ jobs:
         working-directory: app
         run: npm ci
 
-      # VITE_VERCEL_ANALYTICS is left unset, so the desktop build has none.
       # The desktop Google client is the release environment's; unset, the
       # build has no import from Google Drive. The version is the one About
       # shows.

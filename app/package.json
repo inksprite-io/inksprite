@@ -74,7 +74,6 @@
     "@modelcontextprotocol/client": "^2.4.0",
     "@primeuix/themes": "^1.2.5",
     "@tailwindcss/typography": "^0.5.16",
-    "@vercel/analytics": "^1.5.0",
     "dexie": "^4.0.11",
     "fflate": "^0.8.3",
     "fuse.js": "^7.1.0",
