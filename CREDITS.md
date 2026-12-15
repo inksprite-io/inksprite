@@ -11,6 +11,22 @@ Settings › About.
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The app
 loads its WebAssembly build from the `harper.js` package, unchanged.
 
+## Diagrams
+
+[Mermaid](https://mermaid.js.org), by Knut Sveidqvist and contributors, under
+the [MIT License](https://github.com/mermaid-js/mermaid/blob/develop/LICENSE).
+The app draws diagrams with it, unchanged, and with two of the packages it brings:
+
+- [elkjs](https://github.com/kieler/elkjs), by the Eclipse Layout Kernel contributors,
+  under the
+  [Eclipse Public License 2.0 or GPL 3.0 or later](https://github.com/kieler/elkjs/blob/master/LICENSE.md),
+  which inksprite takes under the GPL. It lays out flowcharts and the other
+  diagrams of boxes and arrows.
+- [khroma](https://github.com/fabiospampinato/khroma), by Fabio Spampinato and Andrew Maney,
+  under the
+  [MIT License](https://github.com/fabiospampinato/khroma/blob/master/license).
+  It works out a diagram's colours.
+
 ## Python
 
 [Pyodide](https://github.com/pyodide/pyodide), by the Pyodide contributors,

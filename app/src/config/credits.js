@@ -14,6 +14,11 @@
  * The spelling and grammar checker is Harper, under the Apache License 2.0,
  * which asks that a copy of the license go with it.
  *
+ * Diagrams are drawn by Mermaid, under the MIT License, with two of the
+ * packages it brings: elkjs, under the Eclipse Public License 2.0 or the GPL 3.0 or
+ * later, which inksprite takes under the GPL, and khroma, under the MIT
+ * License. Both MIT licenses ask that their notice go with the program.
+ *
  * The desktop app's Python is Pyodide, under the Mozilla Public License 2.0,
  * which asks that whoever receives it be told where its source is: its credit
  * links there. CREDITS.md also names the CPython its build holds, and the
@@ -52,6 +57,36 @@ export const PROGRAM_CREDITS = Object.freeze([
     by: 'Automattic',
     use: 'Spelling and grammar',
     license: { name: 'Apache License 2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0' },
+  },
+  {
+    name: 'Mermaid',
+    url: 'https://mermaid.js.org',
+    by: 'Knut Sveidqvist and contributors',
+    use: 'Diagrams',
+    license: {
+      name: 'MIT License',
+      url: 'https://github.com/mermaid-js/mermaid/blob/develop/LICENSE',
+    },
+  },
+  {
+    name: 'elkjs',
+    url: 'https://github.com/kieler/elkjs',
+    by: 'the Eclipse Layout Kernel contributors',
+    use: 'Diagram layout',
+    license: {
+      name: 'Eclipse Public License 2.0 or GPL 3.0 or later',
+      url: 'https://github.com/kieler/elkjs/blob/master/LICENSE.md',
+    },
+  },
+  {
+    name: 'khroma',
+    url: 'https://github.com/fabiospampinato/khroma',
+    by: 'Fabio Spampinato and Andrew Maney',
+    use: 'Diagram colours',
+    license: {
+      name: 'MIT License',
+      url: 'https://github.com/fabiospampinato/khroma/blob/master/license',
+    },
   },
   {
     name: 'Pyodide',
