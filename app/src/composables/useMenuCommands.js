@@ -29,15 +29,18 @@
  * The menu is told what it holds of what the settings decide: a new chat
  * while the AI is on, and the terminals while their extension is.
  *
- * While a dialog is open, none of it is done: what the key would change is
- * behind the dialog. And one that can't apply, a tab closed with none open,
+ * The zoom keys zoom a PDF's pages while the writer is in them, and the
+ * window anywhere else (`useZoomKeys`).
+ *
+ * While a dialog is open, none of it is done but the window's zoom: what the
+ * key would change is behind the dialog. And one that can't apply, a tab closed with none open,
  * a chat with the AI switched off, a tab's key with neither panel on screen,
  * does nothing.
  */
 
 /* global Element, HTMLElement */
 import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
-import { hasMenuCommands, onMenuCommand, showInMenu } from '@/platform/menu.js'
+import { hasMenuCommands, onMenuCommand, showInMenu, zoomWindow } from '@/platform/menu.js'
 import { hasTerminal, isTerminalId, terminalKey } from '@/platform/terminal.js'
 import { tabAt, tabBeside } from '@/utils/tabs.js'
 import { useApplicationState } from './useApplicationState.js'
@@ -51,6 +54,7 @@ import { useProjectsDialog } from './useProjectsDialog.js'
 import { useSettingsPanel } from './useSettingsPanel.js'
 import { useToast } from './useToast.js'
 import { watchWriterPanel, writerPanel } from './useWriterPanel.js'
+import { isZoomCommand, zoomInView } from './useZoomKeys.js'
 
 /** @typedef {import('@/platform/menu.js').MenuCommand} MenuCommand */
 
@@ -171,6 +175,10 @@ export function useMenuCommands({ storyId, showEditor, showChat }) {
    * @param {number} [detail] - For `showTab`, the tab's place, from 1
    */
   const run = (command, detail) => {
+    if (isZoomCommand(command)) {
+      if (dialogOpen() || !zoomInView(command)) zoomWindow(command)
+      return
+    }
     if (dialogOpen()) return
     if (command === 'settings') return settings.open()
     if (command === 'projects') return projects.open()

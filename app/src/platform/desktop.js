@@ -60,6 +60,10 @@
  * @property {(items: {chat: boolean, terminal: boolean}) => void} [showInMenu] -
  *   Have the menu hold a new chat, and the terminals, or not. Missing from a
  *   desktop app older than the page it loads.
+ * @property {(command: string) => void} [zoomWindow] - Zoom the window in or
+ *   out a step, or back to its own size, for a zoom the menu asked of the
+ *   page that nothing in it took. Missing from a desktop app older than the
+ *   page it loads.
  * @property {DesktopLibrary} library - The folder the projects are kept in
  * @property {DesktopPython} [python] - Python for the model to run code in,
  *   a session for each chat. Missing from a desktop app older than the page

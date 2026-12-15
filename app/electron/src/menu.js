@@ -87,7 +87,9 @@ let newWindowAction = null
  * Electron, and with the app's own in File, Window and, on a Mac, the app's
  * menu. Its Edit menu is what makes the clipboard's keys work on a Mac, and
  * its View menu has the Web Inspector: its console is where a failure the
- * app doesn't show is logged. Windows and Linux show the bar only while Alt
+ * app doesn't show is logged. The View menu's zoom asks the page, which
+ * zooms a PDF the writer is in, and hands any other zoom back for the
+ * window (`zoomWindow`). Windows and Linux show the bar only while Alt
  * is down, though its keys work all the same, so the page has a way of its
  * own to everything here. On a Mac the Dock's menu has New Window too.
  *
@@ -173,7 +175,7 @@ function buildMenu() {
       ],
     },
     mac ? { label: 'Edit', submenu: macEditMenu() } : { role: 'editMenu' },
-    { role: 'viewMenu' },
+    viewMenu(),
     windowMenu(mac, shown.terminal),
   ]
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
@@ -203,6 +205,44 @@ function macAppMenu(settings) {
       { role: 'quit' },
     ],
   }
+}
+
+/**
+ * The View menu: what Electron's holds, with the zoom asking the page first.
+ * Command-equals zooms in too, as in a browser: it is plus without Shift.
+ *
+ * @returns {Electron.MenuItemConstructorOptions}
+ */
+function viewMenu() {
+  return {
+    label: 'View',
+    submenu: [
+      { role: 'reload' },
+      { role: 'forceReload' },
+      { role: 'toggleDevTools' },
+      { type: 'separator' },
+      asks('Actual Size', 'CmdOrCtrl+0', 'actualSize'),
+      asks('Zoom In', 'CmdOrCtrl+Plus', 'zoomIn'),
+      asks('Zoom Out', 'CmdOrCtrl+-', 'zoomOut'),
+      alsoAsks('CmdOrCtrl+=', 'zoomIn'),
+      { type: 'separator' },
+      { role: 'togglefullscreen' },
+    ],
+  }
+}
+
+/**
+ * Zoom a window's page as Electron's own View menu did: in or out half a
+ * level, or back to its own size. For a zoom the menu asked of the page
+ * that nothing in it took (`useMenuCommands`).
+ *
+ * @param {Electron.WebContents} contents
+ * @param {unknown} command
+ */
+export function zoomWindow(contents, command) {
+  if (command === 'actualSize') contents.zoomLevel = 0
+  else if (command === 'zoomIn') contents.zoomLevel += 0.5
+  else if (command === 'zoomOut') contents.zoomLevel -= 0.5
 }
 
 /**

@@ -10,6 +10,9 @@
  * it focused the one last clicked or touched, and only when the panel has a
  * find of its own to open. Anywhere else, in a dialog, the key is still the
  * browser's.
+ *
+ * Which panel the writer is in, decided that way, the zoom keys go by too
+ * (`writerIsIn`, `useZoomKeys`).
  */
 
 /* global Node */
@@ -27,6 +30,29 @@ let listening = false
 /** @param {PointerEvent} event */
 const remember = event => {
   pressed = event.target
+}
+
+/** Note what is clicked or touched from now on, for `writerIsIn`. */
+export const watchPresses = () => {
+  if (listening) return
+  document.addEventListener('pointerdown', remember, true)
+  listening = true
+}
+
+/**
+ * Whether the writer is in a panel: the focus is in it, or the focus is on
+ * nothing, or on something around the panel that a click inside it focused,
+ * such as the split the panel is in, and the panel was last clicked or
+ * touched.
+ *
+ * @param {Element} panel
+ * @returns {boolean}
+ */
+export function writerIsIn(panel) {
+  const focused = document.activeElement
+  return focused && focused !== document.body && !focused.contains(panel)
+    ? panel.contains(focused)
+    : pressed instanceof Node && panel.contains(pressed)
 }
 
 /**
@@ -53,21 +79,11 @@ export function useFindKey(root, open) {
     if (event.defaultPrevented || !isFindKey(event)) return
     const panel = root()
     if (!panel?.isConnected) return
-    // The focus decides, unless it is on nothing, or on something around the
-    // panel that a click inside it focused, such as the split the panel is in.
-    const focused = document.activeElement
-    const within =
-      focused && focused !== document.body && !focused.contains(panel)
-        ? panel.contains(focused)
-        : pressed instanceof Node && panel.contains(pressed)
-    if (within && open()) event.preventDefault()
+    if (writerIsIn(panel) && open()) event.preventDefault()
   }
 
   onMounted(() => {
-    if (!listening) {
-      document.addEventListener('pointerdown', remember, true)
-      listening = true
-    }
+    watchPresses()
     document.addEventListener('keydown', onKeyDown)
   })
 

@@ -26,7 +26,7 @@ import { bringForward } from './windows.js'
 import { PythonSessions } from './sandbox.js'
 import { handleApps } from './apps.js'
 import { handleTerminals } from './terminals.js'
-import { showInMenu } from './menu.js'
+import { showInMenu, zoomWindow } from './menu.js'
 
 /** Statuses whose response has no body. */
 const NO_BODY = new Set([101, 103, 204, 205, 304])
@@ -281,6 +281,8 @@ export function handleBridge(origin, { openWindow }, { appPatience } = {}) {
   // What the menu holds that the page's settings decide: a new chat while the
   // AI is on, terminals while their extension is (`menu.js`).
   on('menu:items', (_, items) => showInMenu(items))
+  // A zoom the menu asked of the page that nothing in it took: the window's.
+  on('menu:zoom', (event, command) => zoomWindow(event.sender, command))
 
   /** The windows on the app's own page, the one in front first. */
   const pages = () => {

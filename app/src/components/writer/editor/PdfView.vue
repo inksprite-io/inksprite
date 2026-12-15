@@ -30,7 +30,7 @@
            Escape among them is heard. -->
       <div
         ref="scroller"
-        class="h-full w-full overflow-auto"
+        class="h-full w-full overflow-auto touch-pan-x touch-pan-y"
         :class="
           unrung
             ? 'outline-none'
@@ -101,6 +101,7 @@ import { computed, markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRe
 import Button from 'primevue/button'
 import FindBar from '@/components/common/FindBar.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
+import { useZoomKeys } from '@/composables/useZoomKeys.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'
 import { matchesIn, pageTextOf, patternOf, placeOf } from '@/files/pdfFind.js'
 import { REST, placeAmong, placeFollower, placeIn } from '@/utils/contents.js'
@@ -118,6 +119,12 @@ import { isTextField } from '@/utils/focus.js'
  * is the size they print at: 1 shows a page as large as the paper. A file
  * opens at its panel's width, or at that size where the panel is wider, and
  * stays at whatever size it is given while the panel is resized around it.
+ * Besides the buttons, the zoom keys change it while the writer is in the
+ * pages (`useZoomKeys`), Command-0 to the paper's size, and so does a pinch,
+ * on a trackpad or a touch screen, or Control and the wheel, about the point
+ * pinched. A page changing size keeps what is drawn on it, stretched, and is
+ * drawn again at its new size once the zoom has stopped changing, so a pinch
+ * is drawn once, at its end; the text over it follows at once.
  *
  * The file's bookmarks are read once it is open and handed up (`outline`),
  * for the contents under the outline to list; `showBookmark` goes to one,
@@ -166,11 +173,15 @@ const emit = defineEmits(['outline', 'place'])
  * @property {number} height
  * @property {number} ratio - height / width, from the page itself
  * @property {HTMLElement|null} el
+ * @property {number} points - The page's own width, in points
  * @property {{cancel(): void}|null} drawing - The render in flight, if any
- * @property {{cancel(): void}|null} text - The text layer in flight, if any
+ * @property {number} drawingAt - The width it is being drawn at, or 0
+ * @property {number} drawnAt - The width it was last drawn at, or 0 for not
+ *   drawn: at any other, what is drawn is stretched to the page's size
+ * @property {any} text - pdf.js's text layer over the page, from its first
+ *   drawing until it is cleared
  * @property {HTMLElement[]|null} runs - The text layer's elements once it is
  *   drawn, one for each run of the page's text, in the page's order
- * @property {boolean} drawn
  */
 
 /** How far off screen a page is drawn ahead of time: one screen either way. */
@@ -191,6 +202,12 @@ const MOST = ZOOMS[ZOOMS.length - 1]
  */
 const MOST_PIXELS = 2 ** 24
 
+/**
+ * How long after the zoom last changed the pages are drawn again at their
+ * new size, in ms: long enough for a pinch to be drawn once, at its end.
+ */
+const REDRAW_MS = 150
+
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const root = ref(null)
 /** @type {import('vue').Ref<HTMLElement|null>} */
@@ -204,6 +221,10 @@ const error = ref('')
 const opened = shallowRef(null)
 /** @type {IntersectionObserver|null} */
 let watcher = null
+/** The pages on screen, or near enough to it to be drawn. @type {Set<Sheet>} */
+const near = new Set()
+/** The redraw waiting for the zoom to stop changing, if one is. */
+let redrawTimer = 0
 /** @type {ResizeObserver|null} */
 let sizer = null
 /** The first page's width in points, which every page is laid out at. */
@@ -252,8 +273,13 @@ const layout = () => {
   for (const page of pages.value) {
     page.width = width
     page.height = Math.round(width * page.ratio)
+    // The text over a page drawn follows at once, as the drawing stretches.
+    textLayerOf(page)?.style.setProperty('--scale-factor', String(width / page.points))
   }
 }
+
+/** @param {Sheet} page @returns {HTMLElement|null} */
+const textLayerOf = page => page.el?.querySelector('.textLayer') ?? null
 
 /** Open the file and set up a sheet for each page, sized from the first. */
 const open = async () => {
@@ -278,10 +304,12 @@ const open = async () => {
       height: 0,
       ratio,
       el: null,
+      points: width,
       drawing: null,
+      drawingAt: 0,
+      drawnAt: 0,
       text: null,
       runs: null,
-      drawn: false,
     })
   }
   pages.value = sheets
@@ -294,32 +322,48 @@ const open = async () => {
   layout()
 }
 
-/** Draw a page at the current fit, and its text over it. */
+/**
+ * Draw a page at its size, and lay its text over it the first time. It is
+ * drawn apart and put on the page once done, so that until then the page
+ * keeps what it had, stretched to its new size. A drawing at another size
+ * still going is let go.
+ *
+ * @param {Sheet} page
+ */
 const draw = async page => {
   const pdf = opened.value
-  if (!pdf || !page.el || page.drawn || page.drawing) return
-  const canvas = page.el.querySelector('canvas')
-  const layer = page.el.querySelector('.textLayer')
-  if (!canvas || !layer) return
+  const width = page.width
+  if (!pdf || !page.el || !width || page.drawnAt === width || page.drawingAt === width) return
+  page.drawing?.cancel()
+  page.drawing = null
+  page.drawingAt = width
 
   const source = await pdf.document.getPage(page.number)
-  if (gone || page.el === null) return
+  // Cleared, or drawn at another size, meanwhile.
+  if (gone || page.el === null || page.drawingAt !== width) return
   const base = source.getViewport({ scale: 1 })
+  page.points = base.width
   // A page of another size than the first takes its own; the stack shifts a
   // little, which is better than a page drawn squashed.
   const ratio = base.height / base.width
   if (Math.abs(ratio - page.ratio) > 0.001) {
     page.ratio = ratio
-    page.height = Math.round(page.width * ratio)
+    page.height = Math.round(width * ratio)
   }
-  const scale = page.width / base.width
+  const scale = width / base.width
   const viewport = source.getViewport({ scale })
-  const context = canvas.getContext('2d')
-  if (!context) return
   const dpr = window.devicePixelRatio || 1
   const sharp = Math.min(dpr, Math.sqrt(MOST_PIXELS / (viewport.width * viewport.height)))
-  canvas.width = Math.floor(viewport.width * sharp)
-  canvas.height = Math.floor(viewport.height * sharp)
+  const apart = document.createElement('canvas')
+  apart.width = Math.floor(viewport.width * sharp)
+  apart.height = Math.floor(viewport.height * sharp)
+  const canvas = page.el.querySelector('canvas')
+  const layer = textLayerOf(page)
+  const context = apart.getContext('2d')
+  if (!canvas || !layer || !context) {
+    page.drawingAt = 0
+    return
+  }
 
   const task = source.render({
     canvasContext: context,
@@ -328,35 +372,75 @@ const draw = async page => {
   })
   // Kept raw: pdf.js's classes have private fields, which a reactive proxy cannot reach.
   page.drawing = markRaw(task)
-  layer.replaceChildren()
   layer.style.setProperty('--scale-factor', String(scale))
-  const text = new pdf.lib.TextLayer({
-    textContentSource: source.streamTextContent(),
-    container: layer,
-    viewport,
-  })
-  page.text = markRaw(text)
+  if (!page.text) layText(pdf, page, source, layer, viewport)
+  // Laid out already: measured again at the new size, which it was stretched to.
+  else if (page.runs) page.text.update({ viewport })
   try {
-    await Promise.all([task.promise, text.render()])
-    page.drawn = true
-    page.runs = markRaw(text.textDivs ?? [])
-    repaint()
+    await task.promise
+    const shown = canvas.getContext('2d')
+    if (!shown) return
+    canvas.width = apart.width
+    canvas.height = apart.height
+    shown.drawImage(apart, 0, 0)
+    page.drawnAt = width
   } catch (failure) {
-    // A cancelled draw is the page scrolling away, not a fault.
+    // A cancelled draw is the page scrolling away, or zoomed again, not a fault.
     if (!/cancel|abort/i.test(String(failure?.name || failure))) console.error(failure)
   } finally {
-    if (page.drawing === task) page.drawing = null
-    if (page.text === text) page.text = null
+    if (page.drawing === task) {
+      page.drawing = null
+      page.drawingAt = 0
+    }
+    apart.width = 0
+    apart.height = 0
   }
 }
 
-/** Let a page's drawing go, so it can be drawn again or forgotten. */
+/**
+ * Lay a page's text over it, for selecting and for the find, kept until the
+ * page is cleared, whatever size it is drawn at after.
+ *
+ * @param {import('@/files/pdf.js').OpenedPdf} pdf
+ * @param {Sheet} page
+ * @param {any} source - pdf.js's page
+ * @param {HTMLElement} layer
+ * @param {any} viewport
+ */
+const layText = (pdf, page, source, layer, viewport) => {
+  layer.replaceChildren()
+  const text = markRaw(
+    new pdf.lib.TextLayer({
+      textContentSource: source.streamTextContent(),
+      container: layer,
+      viewport,
+    })
+  )
+  page.text = text
+  text.render().then(
+    () => {
+      if (page.text !== text) return
+      page.runs = markRaw(text.textDivs ?? [])
+      repaint()
+    },
+    (/** @type {any} */ failure) => {
+      if (!/cancel|abort/i.test(String(failure?.name || failure))) console.error(failure)
+    }
+  )
+}
+
+/**
+ * Let a page's drawing go, so it can be drawn again or forgotten.
+ *
+ * @param {Sheet} page
+ */
 const clear = page => {
   page.drawing?.cancel()
   page.text?.cancel()
   page.drawing = null
+  page.drawingAt = 0
+  page.drawnAt = 0
   page.text = null
-  page.drawn = false
   if (page.runs) repaint()
   page.runs = null
   const canvas = page.el?.querySelector('canvas')
@@ -364,14 +448,17 @@ const clear = page => {
     canvas.width = 0
     canvas.height = 0
   }
-  page.el?.querySelector('.textLayer')?.replaceChildren()
+  textLayerOf(page)?.replaceChildren()
 }
 
 /** Watch the pages come and go, drawing and clearing as they do. */
 const watchPages = () => {
   if (typeof IntersectionObserver === 'undefined') {
     // Nowhere to watch from — under test — so every page is drawn.
-    for (const page of pages.value) draw(page)
+    for (const page of pages.value) {
+      near.add(page)
+      draw(page)
+    }
     return
   }
   watcher = new IntersectionObserver(
@@ -379,8 +466,14 @@ const watchPages = () => {
       for (const entry of entries) {
         const page = pages.value.find(candidate => candidate.el === entry.target)
         if (!page) continue
-        if (entry.isIntersecting) draw(page)
-        else clear(page)
+        if (entry.isIntersecting) {
+          near.add(page)
+          // While the zoom is changing, once it stops.
+          if (!redrawTimer) draw(page)
+        } else {
+          near.delete(page)
+          clear(page)
+        }
       }
     },
     { root: scroller.value, rootMargin: AHEAD }
@@ -388,53 +481,185 @@ const watchPages = () => {
   for (const page of pages.value) if (page.el) watcher.observe(page.el)
 }
 
+/** Draw the pages near the screen at their size, once the zoom has stopped changing. */
+const redrawSoon = () => {
+  clearTimeout(redrawTimer)
+  redrawTimer = window.setTimeout(() => {
+    redrawTimer = 0
+    for (const page of near) draw(page)
+  }, REDRAW_MS)
+}
+
 /**
- * Draw the pages at another size, keeping what is in the middle of the panel
- * where it is.
+ * Make the pages another size, keeping the point at `at` where it is: the
+ * middle of the panel, or where a pinch is. What is drawn is stretched to the
+ * new size at once, and drawn again once the zoom stops changing.
  *
- * @param {number} next - The zoom
+ * @param {number} next - The zoom, held between the least and the most
+ * @param {{x: number, y: number}} [at] - In the window's coordinates
  */
-const zoomTo = async next => {
+const zoomTo = async (next, at) => {
   const panel = scroller.value
   zoomChosen = true
   sizer?.disconnect()
   sizer = null
-  if (!panel || !opened.value || next === zoom.value) return
+  const to = Math.min(MOST, Math.max(LEAST, next))
+  if (!panel || !opened.value || Math.abs(to - zoom.value) < 0.0005) return
   const box = panel.getBoundingClientRect()
-  const middle = placeAt(box.top + panel.clientHeight / 2)
+  const x = at?.x ?? box.left + panel.clientWidth / 2
+  const y = at?.y ?? box.top + panel.clientHeight / 2
+  // The point as a place on a page, which stays the same place at any size.
+  const under = placeAt(y)
+  const sheet = under ? pages.value[under.page - 1] : null
   const across =
-    panel.scrollWidth > 0 ? (panel.scrollLeft + panel.clientWidth / 2) / panel.scrollWidth : 0.5
-  for (const page of pages.value) clear(page)
-  zoom.value = next
+    sheet?.el && sheet.width > 0 ? (x - sheet.el.getBoundingClientRect().left) / sheet.width : 0
+  zoom.value = to
   layout()
+  redrawSoon()
   await nextTick()
-  if (gone) return
-  panel.scrollLeft = across * panel.scrollWidth - panel.clientWidth / 2
-  if (middle) {
-    wanted = { number: middle.page, down: middle.down, rest: panel.clientHeight / 2, mark: -1 }
-    showWanted()
-  }
-  // Watched afresh, so the pages on screen are drawn at the new size.
-  for (const page of pages.value) {
-    if (!page.el || !watcher) continue
-    watcher.unobserve(page.el)
-    watcher.observe(page.el)
-  }
+  if (gone || !under || !sheet?.el) return
+  const now = sheet.el.getBoundingClientRect()
+  panel.scrollLeft += now.left + across * sheet.width - x
+  panel.scrollTop += now.top + under.down * sheet.height - y
 }
 
 const canZoomIn = computed(() => zoom.value < MOST)
 const canZoomOut = computed(() => zoom.value > LEAST)
 
-/** Step to the next zoom up, from wherever the zoom is between them. */
-const zoomIn = () => {
-  const next = ZOOMS.find(step => step > zoom.value + 0.001)
-  if (next) zoomTo(next)
+/**
+ * Step to the next zoom up or down, from wherever the zoom is between them.
+ *
+ * @param {1|-1} by
+ * @param {{x: number, y: number}} [at]
+ */
+const stepZoom = (by, at) => {
+  const next =
+    by > 0
+      ? ZOOMS.find(step => step > zoom.value + 0.001)
+      : ZOOMS.filter(step => step < zoom.value - 0.001).at(-1)
+  if (next) zoomTo(next, at)
 }
 
-/** Step to the next zoom down. */
-const zoomOut = () => {
-  const next = ZOOMS.filter(step => step < zoom.value - 0.001).at(-1)
-  if (next) zoomTo(next)
+const zoomIn = () => stepZoom(1)
+const zoomOut = () => stepZoom(-1)
+
+useZoomKeys(
+  () => root.value,
+  command => {
+    if (command === 'zoomIn') zoomIn()
+    else if (command === 'zoomOut') zoomOut()
+    else zoomTo(1)
+  }
+)
+
+/** A pinch on a trackpad in Safari, which says so in gestures of its own: the zoom it started at. */
+let gestureFrom = 0
+
+/**
+ * A pinch on a touch screen: the zoom it started at, how far apart the
+ * fingers were then, and where their middle was last.
+ *
+ * @type {{ from: number, apart: number, x: number, y: number }|null}
+ */
+let touchPinch = null
+
+/**
+ * A pinch on a trackpad, which a browser hands the page as the wheel turned
+ * with Control down, or Control and the wheel itself: by little and often
+ * from a trackpad, and a step at a time from a wheel's notches.
+ *
+ * @param {WheelEvent} event
+ */
+const onWheel = event => {
+  if (!event.ctrlKey || !opened.value) return
+  event.preventDefault()
+  if (gestureFrom) return
+  const at = { x: event.clientX, y: event.clientY }
+  if (event.deltaMode !== 0 || Math.abs(event.deltaY) >= 50) stepZoom(event.deltaY < 0 ? 1 : -1, at)
+  else zoomTo(zoom.value * Math.exp(-event.deltaY / 100), at)
+}
+
+/** @param {any} event - Safari's GestureEvent */
+const onGestureStart = event => {
+  event.preventDefault()
+  if (!touchPinch) gestureFrom = zoom.value
+}
+
+/** @param {any} event */
+const onGestureChange = event => {
+  event.preventDefault()
+  if (gestureFrom && !touchPinch) {
+    zoomTo(gestureFrom * event.scale, { x: event.clientX, y: event.clientY })
+  }
+}
+
+/** @param {any} event */
+const onGestureEnd = event => {
+  event.preventDefault()
+  gestureFrom = 0
+}
+
+/**
+ * Two fingers' middle, and how far apart they are.
+ *
+ * @param {TouchEvent} event
+ */
+const fingers = event => {
+  const [one, two] = [event.touches[0], event.touches[1]]
+  return {
+    x: (one.clientX + two.clientX) / 2,
+    y: (one.clientY + two.clientY) / 2,
+    apart: Math.hypot(one.clientX - two.clientX, one.clientY - two.clientY),
+  }
+}
+
+/** @param {TouchEvent} event */
+const onTouchStart = event => {
+  if (event.touches.length !== 2 || !opened.value) return
+  const { x, y, apart } = fingers(event)
+  touchPinch = { from: zoom.value, apart, x, y }
+}
+
+/**
+ * Two fingers moving: the pages grow or shrink about their middle, and follow
+ * it as it moves. One finger scrolls as it always does.
+ *
+ * @param {TouchEvent} event
+ */
+const onTouchMove = event => {
+  const pinch = touchPinch
+  const panel = scroller.value
+  if (!pinch || !panel || event.touches.length !== 2) return
+  const { x, y, apart } = fingers(event)
+  // Where the browser was already scrolling, it moves the pages itself.
+  if (event.cancelable) {
+    event.preventDefault()
+    panel.scrollLeft -= x - pinch.x
+    panel.scrollTop -= y - pinch.y
+  }
+  pinch.x = x
+  pinch.y = y
+  if (pinch.apart > 0) zoomTo((pinch.from * apart) / pinch.apart, { x, y })
+}
+
+/** @param {TouchEvent} event */
+const onTouchEnd = event => {
+  if (event.touches.length < 2) touchPinch = null
+}
+
+/** Listen for pinches on the pages, until the view goes. */
+const watchPinches = () => {
+  const panel = scroller.value
+  if (!panel) return
+  const { signal } = leaving
+  panel.addEventListener('wheel', onWheel, { passive: false, signal })
+  panel.addEventListener('gesturestart', onGestureStart, { passive: false, signal })
+  panel.addEventListener('gesturechange', onGestureChange, { passive: false, signal })
+  panel.addEventListener('gestureend', onGestureEnd, { passive: false, signal })
+  panel.addEventListener('touchstart', onTouchStart, { passive: true, signal })
+  panel.addEventListener('touchmove', onTouchMove, { passive: false, signal })
+  panel.addEventListener('touchend', onTouchEnd, { passive: true, signal })
+  panel.addEventListener('touchcancel', onTouchEnd, { passive: true, signal })
 }
 
 /**
@@ -1059,6 +1284,7 @@ onMounted(async () => {
   readOutline().catch(failure => console.error(failure))
   scroller.value?.addEventListener('scroll', following.moved, { passive: true })
   waitForWidth()
+  watchPinches()
   // The sheets are in the DOM once Vue has drawn the list.
   await new Promise(resolve => requestAnimationFrame(resolve))
   if (gone) return
@@ -1074,6 +1300,8 @@ onBeforeUnmount(() => {
   following.stop()
   watcher?.disconnect()
   sizer?.disconnect()
+  clearTimeout(redrawTimer)
+  near.clear()
   for (const page of pages.value) clear(page)
   registry()?.delete(FOUND)
   registry()?.delete(ON)

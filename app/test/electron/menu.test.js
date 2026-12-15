@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { Menu, app } from 'electron'
-import { setMenu, showInMenu } from '../../electron/src/menu.js'
+import { setMenu, showInMenu, zoomWindow } from '../../electron/src/menu.js'
 
 const platform = process.platform
 
@@ -204,6 +204,34 @@ describe('setMenu', () => {
     ])
   })
 
+  it('has Electron’s View menu, with its zoom asking the page first, Command-equals too', () => {
+    onPlatform('darwin')
+    setMenu({ newWindow: vi.fn() })
+    const window = windowInFront()
+    const menu = menuOf('View')
+
+    expect(listed(menu)).toEqual([
+      'reload',
+      'forceReload',
+      'toggleDevTools',
+      'separator',
+      'Actual Size',
+      'Zoom In',
+      'Zoom Out',
+      'separator',
+      'togglefullscreen',
+    ])
+    const asked = accelerator => {
+      window.webContents.send.mockClear()
+      menu.submenu.find(item => item.accelerator === accelerator).click({}, window)
+      return window.webContents.send.mock.calls[0].slice(1)
+    }
+    expect(asked('CmdOrCtrl+0')).toEqual(['actualSize', undefined])
+    expect(asked('CmdOrCtrl+Plus')).toEqual(['zoomIn', undefined])
+    expect(asked('CmdOrCtrl+=')).toEqual(['zoomIn', undefined])
+    expect(asked('CmdOrCtrl+-')).toEqual(['zoomOut', undefined])
+  })
+
   it('keeps Electron’s own Edit menu elsewhere, which has Shift-Control-V already', () => {
     onPlatform('win32')
     setMenu({ newWindow: vi.fn() })
@@ -306,5 +334,25 @@ describe('setMenu', () => {
       expect(Menu.setApplicationMenu).toHaveBeenCalledTimes(1)
       expect(listed(menuOf('File'))).toContain('New Chat')
     })
+  })
+})
+
+describe('zoomWindow', () => {
+  it('zooms a page as Electron’s own View menu did: half a level, and back to its own size', () => {
+    const contents = { zoomLevel: 0 }
+    zoomWindow(contents, 'zoomIn')
+    zoomWindow(contents, 'zoomIn')
+    expect(contents.zoomLevel).toBe(1)
+    zoomWindow(contents, 'zoomOut')
+    expect(contents.zoomLevel).toBe(0.5)
+    zoomWindow(contents, 'actualSize')
+    expect(contents.zoomLevel).toBe(0)
+  })
+
+  it('does nothing for anything else', () => {
+    const contents = { zoomLevel: 2 }
+    zoomWindow(contents, 'zoomAll')
+    zoomWindow(contents, null)
+    expect(contents.zoomLevel).toBe(2)
   })
 })

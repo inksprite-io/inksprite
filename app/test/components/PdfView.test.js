@@ -12,7 +12,7 @@ const calls = { rendered: [], textLayers: [], cleaned: 0, closed: 0, cancelled: 
  */
 class FakeRenderTask {
   #done = false
-  promise = Promise.resolve()
+  promise = slow ? new Promise(() => {}) : Promise.resolve()
   cancel() {
     if (this.#done) return
     this.#done = true
@@ -35,7 +35,7 @@ const fakePage = (width, height) => ({
 
 let pages = [fakePage(600, 800), fakePage(600, 800), fakePage(800, 600)]
 let openFails = false
-/** Text layers that never finish, for a view taken down mid-draw. */
+/** Drawings and text layers that never finish, for a view taken down mid-draw. */
 let slow = false
 
 /** The file's bookmarks, and a hold on reading them for a test to let go of. */
@@ -81,7 +81,7 @@ vi.mock('@/files/pdf.js', () => ({
 }))
 
 /** A 2D context, which happy-dom's canvas does not have. */
-const context = {}
+const context = { drawImage: () => {} }
 
 const mountView = () =>
   mount(PdfView, {

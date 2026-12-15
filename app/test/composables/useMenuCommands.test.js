@@ -8,6 +8,7 @@ let heard = null
 const stopListening = vi.fn()
 const inDesktop = { value: true }
 const showInMenu = vi.fn()
+const zoomWindow = vi.fn()
 vi.mock('@/platform/menu.js', () => ({
   hasMenuCommands: () => inDesktop.value,
   onMenuCommand: listener => {
@@ -15,6 +16,17 @@ vi.mock('@/platform/menu.js', () => ({
     return stopListening
   },
   showInMenu: items => showInMenu(items),
+  zoomWindow: command => zoomWindow(command),
+}))
+
+/** Whether a view with a zoom of its own has the writer in it, and what it was asked. */
+const zoomingView = { here: false, zoom: vi.fn() }
+vi.mock('@/composables/useZoomKeys.js', async original => ({
+  ...(await original()),
+  zoomInView: command => {
+    if (zoomingView.here) zoomingView.zoom(command)
+    return zoomingView.here
+  },
 }))
 
 const panel = ref('editor')
@@ -111,6 +123,7 @@ describe('useMenuCommands', () => {
     terminal.value = true
     hasTerminals.value = true
     focused.value = false
+    zoomingView.here = false
     storyId.value = 'story_1'
     useSettingsPanel().visible.value = false
     useProjectsDialog().visible.value = false
@@ -312,6 +325,29 @@ describe('useMenuCommands', () => {
     expect(useSettingsPanel().visible.value).toBe(false)
     expect(useProjectsDialog().visible.value).toBe(false)
     expect(useOpenDocumentDialog().visible.value).toBe(false)
+  })
+
+  it('zooms the view the writer is in, a PDF’s pages, and the window anywhere else', () => {
+    zoomingView.here = true
+    heard('zoomIn')
+    heard('actualSize')
+    expect(zoomingView.zoom.mock.calls).toEqual([['zoomIn'], ['actualSize']])
+    expect(zoomWindow).not.toHaveBeenCalled()
+
+    zoomingView.here = false
+    heard('zoomOut')
+    expect(zoomWindow).toHaveBeenCalledWith('zoomOut')
+  })
+
+  it('zooms the window under a dialog, and nothing behind it', () => {
+    zoomingView.here = true
+    const mask = document.createElement('div')
+    mask.className = 'p-dialog-mask'
+    document.body.append(mask)
+
+    heard('zoomIn')
+    expect(zoomWindow).toHaveBeenCalledWith('zoomIn')
+    expect(zoomingView.zoom).not.toHaveBeenCalled()
   })
 
   describe('the keys that open, in a browser', () => {

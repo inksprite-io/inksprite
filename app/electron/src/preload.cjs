@@ -187,6 +187,8 @@ function exposeDesktop() {
 
     showInMenu: items => ipcRenderer.send('menu:items', items),
 
+    zoomWindow: command => ipcRenderer.send('menu:zoom', command),
+
     python: {
       run(session, code, options, fetchFile) {
         if (fetchFile) fetchers.set(session, fetchFile)

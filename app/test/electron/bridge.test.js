@@ -21,7 +21,7 @@ vi.mock('../../electron/src/sandbox.js', () => ({
 
 const apps = vi.hoisted(() => ({ handleApps: vi.fn() }))
 vi.mock('../../electron/src/apps.js', () => apps)
-const menu = vi.hoisted(() => ({ showInMenu: vi.fn() }))
+const menu = vi.hoisted(() => ({ showInMenu: vi.fn(), zoomWindow: vi.fn() }))
 vi.mock('../../electron/src/menu.js', () => menu)
 
 import { handleBridge, projectFiles } from '../../electron/src/bridge.js'
@@ -439,6 +439,15 @@ describe('python', () => {
 
     listeners['menu:items'](page(), { chat: false, terminal: true })
     expect(menu.showInMenu).toHaveBeenCalledWith({ chat: false, terminal: true })
+  })
+
+  it('zooms the window a zoom the page handed back came from, and only for the page', () => {
+    listeners['menu:zoom'](page({ url: 'https://elsewhere.example/' }), 'zoomIn')
+    expect(menu.zoomWindow).not.toHaveBeenCalled()
+
+    const asking = page()
+    listeners['menu:zoom'](asking, 'zoomIn')
+    expect(menu.zoomWindow).toHaveBeenCalledWith(asking.sender, 'zoomIn')
   })
 })
 
