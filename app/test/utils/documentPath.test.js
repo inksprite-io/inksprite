@@ -18,6 +18,18 @@ describe('documentPath', () => {
     expect(documentPath(get, get('elara'))).toBe('Characters/Elara')
   })
 
+  it('comes to an end where two folders are each in the other, until sync puts them right', () => {
+    const looped = new Map(
+      [
+        { id: 'a', storyId: 's', parentId: 'b', type: 'folder', title: 'A' },
+        { id: 'b', storyId: 's', parentId: 'a', type: 'folder', title: 'B' },
+        { id: 'doc', storyId: 's', parentId: 'a', type: 'text', title: 'Doc' },
+      ].map(doc => [doc.id, doc])
+    )
+    const at = id => looped.get(id) ?? null
+    expect(documentPath(at, at('doc'))).toBe('B/A/Doc')
+  })
+
   it('reads an unnamed document as Untitled', () => {
     expect(documentPath(get, get('unnamed'))).toBe('Characters/Untitled')
   })

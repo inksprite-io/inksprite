@@ -12,12 +12,15 @@ const parts = binding =>
 describe('editor/shortcuts', () => {
   it('lists only keys the editor has', () => {
     // Bound elsewhere than the state's keymap: links, comments, the find,
-    // the project's search, focus mode, and this list itself.
+    // the project's search, Open document and Projects…, focus mode, and
+    // this list itself.
     const elsewhere = [
       'Mod-k',
       'Mod-Shift-m',
       'Mod-f',
       'Mod-Shift-f',
+      'Mod-o',
+      'Mod-Shift-o',
       'Mod-Alt-f',
       'Mod-p',
       'Mod-/',
@@ -47,6 +50,8 @@ describe('editor/shortcuts', () => {
     expect(actions(true)).toContain('New chat')
     expect(actions(false)).not.toContain('New chat')
     expect(actions(false)).toContain('Close tab')
+    // Open document and Projects… are the page's own, in a browser too.
+    expect(actions(true)).not.toContain('Projects')
   })
 
   it('lists the terminal’s keys only with the Terminal extension on, a Mac’s on a Mac', () => {

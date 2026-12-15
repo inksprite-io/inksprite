@@ -88,6 +88,10 @@ export function refusal(collection, payload, { own = false } = {}) {
   if (table === 'messages') {
     if (typeof row.chatId !== 'string' || row.chatId === '') return 'shape'
   } else if (table !== 'stories' && row.storyId !== storyId) return 'project'
+  // A root sits under its project, never under a document of its own.
+  if (table === 'documents' && id === rootIdFor(storyId) && row.parentId !== storyId) {
+    return 'project'
+  }
   // A chat in a project others are in is its writer's own, and only they can seal one so.
   if (OWN.has(table) && withOthers(collection) && !own) return 'own'
   return null

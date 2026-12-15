@@ -105,7 +105,7 @@
         <div v-for="row in rows" :key="row.index" class="relative">
           <button
             type="button"
-            class="w-full flex items-center py-1 max-md:py-2.5 pr-1 rounded text-left text-sm cursor-pointer select-none hover:bg-surface-200 dark:hover:bg-surface-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
+            class="w-full flex items-center py-1 max-md:py-2.5 pr-1 rounded text-left text-sm cursor-pointer select-none hover:bg-surface-150 dark:hover:bg-surface-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
             :class="
               row.index === shown
                 ? 'text-primary-600 dark:text-primary-400'

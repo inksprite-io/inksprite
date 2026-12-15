@@ -9,6 +9,7 @@ import {
   findMatches,
   findNext,
   inCaseOf,
+  LONGEST_LOOSE,
   replaceAll,
   replaceCurrent,
   searchOf,
@@ -323,6 +324,13 @@ describe('quotes and dashes', () => {
   it('finds an em dash for two hyphens and an ellipsis for three dots, and the other way round', () => {
     expect(found(`wait${EM_DASH}no…`, 'wait--no...')).toEqual([`wait${EM_DASH}no…`])
     expect(found('wait--no...', `wait${EM_DASH}no…`)).toEqual(['wait--no...'])
+  })
+
+  it('finds a query too long for its pattern as it is written', () => {
+    const query = `the caf${'é'} - it's `.repeat(2000)
+    expect(query.length).toBeGreaterThan(LONGEST_LOOSE)
+    expect(found(query + 'end', query)).toEqual([query])
+    expect(found(query.replaceAll("'", '’'), query)).toEqual([])
   })
 
   it('does not take one hyphen for an em dash', () => {

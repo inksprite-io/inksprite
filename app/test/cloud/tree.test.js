@@ -83,6 +83,12 @@ describe('putting a merged tree right', () => {
     expect(treeFixes(tree, STORY, 5000)[0].parentId).toBe(ROOT)
   })
 
+  it('puts a root under one of its own documents back under its project', () => {
+    const tree = [{ ...root, parentId: 'ch1' }, doc('ch1', ROOT)]
+    expect(treeFixes(tree, STORY, 5000)).toEqual([{ ...root, updated: 5000 }])
+    expect(treeFixes([...tree].reverse(), STORY, 5000)).toEqual([{ ...root, updated: 5000 }])
+  })
+
   it('makes no fixes in a tree without its root', () => {
     expect(treeFixes([doc('ch2', 'gone_folder')], STORY, 5000)).toEqual([])
   })

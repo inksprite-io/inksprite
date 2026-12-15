@@ -16,7 +16,7 @@
       ref="rowEl"
       class="group relative flex items-center gap-1 py-1 pr-1 rounded cursor-pointer select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
       :class="[
-        !isDragging && 'hover:bg-surface-200 dark:hover:bg-surface-700',
+        !isDragging && !isSelected && 'hover:bg-surface-150 dark:hover:bg-surface-700',
         isSelected && 'bg-surface-200 dark:bg-surface-600',
         isCarried && 'opacity-50',
       ]"
@@ -265,6 +265,7 @@ import { inRepository, isRepository, repositoryOf } from '@/source/tree.js'
 import { reextractFile } from '@/files/write.js'
 import { isDesktop } from '@/platform/desktop.js'
 import { openUrl } from '@/platform/open.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 defineOptions({ name: 'DocumentNode' })
 
@@ -579,9 +580,8 @@ const { chat, update: updateChat } = useChatSettings(props.storyId, () => chatId
  * dims the row, rather than waiting for something else to make a new reader.
  */
 const visibility = computed(() => {
-  for (let above = node.value; above; above = above.parentId ? api.get(above.parentId) : null) {
-    void above.hidden
-  }
+  void node.value?.hidden
+  for (const above of ancestorsOf(api.get, node.value)) void above.hidden
   return chatVisibility(chat.value, api.get)
 })
 
@@ -748,9 +748,7 @@ const toggleExpanded = () => {
 const holdsActive = computed(() => {
   const id = props.activeDocumentId
   if (!id || id === props.documentId) return false
-  for (let at = api.get(id); at; at = api.get(at.parentId)) {
-    if (at.parentId === props.documentId) return true
-  }
+  for (const at of ancestorsOf(api.get, api.get(id))) if (at.id === props.documentId) return true
   return false
 })
 
@@ -883,8 +881,9 @@ const handleClick = event => {
   if (isRenaming.value) return
   const how = event && selectKeyOf(event)
   if (how) return void select(how)
-  // A plain click leaves the selection to the document open, as it was.
-  selection.clear()
+  // A plain click leaves the selection to the document open, as it was. A
+  // folder twisted from the keys keeps it, which the arrows brought there.
+  if (event || !isFolder.value) selection.clear()
   // Clicking a folder twists it; clicking a document opens it, or names the
   // one already open.
   if (isFolder.value) toggleExpanded()
@@ -961,32 +960,45 @@ const select = how => {
 const handleKeydown = event => {
   if (event.target !== event.currentTarget || isRenaming.value) return
   const row = /** @type {HTMLElement} */ (event.currentTarget)
+
+  /**
+   * The focus to another row, and the selection with it.
+   * @param {HTMLElement|undefined} next
+   */
+  const goTo = next => {
+    if (!next) return
+    next.focus()
+    const [nextId] = idsOf([next])
+    if (nextId) selection.moveTo(nextId)
+  }
+
   /** @param {number} step */
   const move = step => {
     const rows = visibleRows(row)
-    const next = rows[rows.indexOf(row) + step]
-    if (next) next.focus()
+    goTo(rows[rows.indexOf(row) + step])
   }
 
   /**
-   * Up and down, and with Shift the rows passed over are added to the
-   * selection, from the row the run started on.
+   * Up and down, the selection going with the focus; with Shift the rows
+   * passed over are added to it, from the row the run started on, which is
+   * the row with the focus when a run starts.
    * @param {number} step
    */
   const walk = step => {
     const rows = visibleRows(row)
     const next = rows[rows.indexOf(row) + step]
-    if (!next) return
+    if (!next || !event.shiftKey) return void goTo(next)
     next.focus()
-    const rowIds = idsOf(rows)
     const [nextId] = idsOf([next])
-    if (event.shiftKey) selection.extend(rowIds, nextId, openOnScreen(rowIds), props.documentId)
-    else selection.letGo()
+    selection.extend(idsOf(rows), nextId, null, props.documentId)
   }
 
+  // The key deletes what is selected, never a row with the focus but not the
+  // tint, as a folder just clicked is; the selection then goes on to the row
+  // the focus goes to, for the key to go on with.
   if (isDeleteKey(event)) {
-    if (inMany.value) trashSelected()
-    else if (props.canDelete) moveToTrash()
+    if (inMany.value) trashSelected(true)
+    else if (isSelected.value && props.canDelete) trashAll([props.documentId], true)
     event.preventDefault()
     return
   }
@@ -1027,14 +1039,14 @@ const handleKeydown = event => {
           child => child.getAttribute('role') === 'treeitem'
         )
       )
-      if (parent) parent.focus()
+      goTo(parent)
       break
     }
     case 'Home':
-      visibleRows(row)[0]?.focus()
+      goTo(visibleRows(row)[0])
       break
     case 'End':
-      visibleRows(row).at(-1)?.focus()
+      goTo(visibleRows(row).at(-1))
       break
     case 'F2':
       startRename()
@@ -1096,21 +1108,31 @@ const rowAfter = ids => {
  * Move documents to the trash, without asking: they can be restored from
  * there, and taken back with Command-Z, all of them at once.
  * @param {string[]} ids
+ * @param {boolean} [carry] - Whether the selection goes with the focus to
+ *   the row after, as it does from the keys
  */
-const trashAll = ids => {
+const trashAll = (ids, carry = false) => {
   if (ids.length === 0) return
   const next = rowAfter(ids)
   history.trash(...ids)
-  nextTick(() => next?.focus())
+  nextTick(() => {
+    next?.focus()
+    const [nextId] = next ? idsOf([next]) : []
+    if (carry && nextId) selection.moveTo(nextId)
+  })
 }
 
 const moveToTrash = () => trashAll([props.documentId])
 
-/** Delete the rows selected, which leaves the selection to the document open. */
-const trashSelected = () => {
+/**
+ * Delete the rows selected, which leaves the selection to the document open,
+ * or from the keys to the row the focus goes to.
+ * @param {boolean} [carry] - From the keys
+ */
+const trashSelected = (carry = false) => {
   const ids = selection.chosen()
   selection.clear()
-  trashAll(ids)
+  trashAll(ids, carry)
 }
 
 /**

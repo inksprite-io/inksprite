@@ -31,6 +31,7 @@ import { inspectFile } from '@/files/inspect.js'
 import { withoutPictures } from '@/files/pictures.js'
 import { languageOf } from './language.js'
 import { keptWhole } from './tree.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 /** @typedef {import('@/types/models.js').Document} Document */
 /** @typedef {import('@/types/models.js').RepositorySource} RepositorySource */
@@ -317,7 +318,5 @@ export async function refreshRepository(storyId, folderId, { source, files, sign
  * @param {Document} document
  */
 function depthOf(get, document) {
-  let depth = 0
-  for (let at = get(document.parentId); at; at = get(at.parentId)) depth++
-  return depth
+  return [...ancestorsOf(get, document)].length
 }

@@ -30,6 +30,7 @@ import { settleThreads } from '@/editor/comments.js'
 import { orderSiblings } from '@/utils/siblingOrder.js'
 import { pictureKey, picturesIn, unreferencedPictures } from '@/utils/pictures.js'
 import { expired, trashedIds } from '@/utils/trash.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 import { sharing } from '@/cloud/people.js'
 import { forgetReadsOf } from '@/platform/apps.js'
 
@@ -213,7 +214,7 @@ export const useDocumentsStore = defineStore('documents', () => {
 
   /**
    * Get the children of a parent, unsorted
-   * @param {string} parentId - A document id, or a storyId for root documents
+   * @param {string} parentId - A document's id: a root is never anyone's child
    * @returns {Document[]}
    */
   function getChildren(parentId) {
@@ -223,7 +224,9 @@ export const useDocumentsStore = defineStore('documents', () => {
     const out = []
     for (const id of ids) {
       const doc = documents.value.get(id)
-      if (doc) out.push(doc)
+      // Never a root, whatever a row from elsewhere says its parent is: the
+      // tree drawn from it would come round to it again.
+      if (doc && doc.id !== rootIdFor(doc.storyId)) out.push(doc)
     }
     return out
   }
@@ -252,11 +255,10 @@ export const useDocumentsStore = defineStore('documents', () => {
    * @returns {boolean}
    */
   function containsDocument(documentId, candidateId) {
-    let current = documents.value.get(candidateId)
-    while (current) {
-      if (current.id === documentId) return true
-      current = documents.value.get(current.parentId)
-    }
+    const candidate = documents.value.get(candidateId)
+    if (candidate?.id === documentId) return true
+    const get = (/** @type {string} */ id) => documents.value.get(id)
+    for (const at of ancestorsOf(get, candidate)) if (at.id === documentId) return true
     return false
   }
 
@@ -853,6 +855,12 @@ export const useDocumentsStore = defineStore('documents', () => {
    */
   function ensureRoot(storyId, storyTitle) {
     const existing = documents.value.get(rootIdFor(storyId))
+    // A root is under its project. One a device took from a member's row
+    // under a document of its own goes back as soon as its tree is read,
+    // as sync would put it back once another device writes (`cloud/tree.js`).
+    if (existing && existing.parentId !== storyId) {
+      return updateDocument(existing.id, { parentId: storyId })
+    }
     if (existing) return existing
 
     const root = rootNode(storyId, storyTitle)

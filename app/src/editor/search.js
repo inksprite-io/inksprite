@@ -123,6 +123,9 @@ function accentedLetters() {
   return found
 }
 
+/** The longest query whose quotes, dashes and accents are found in each form. */
+export const LONGEST_LOOSE = 1000
+
 /**
  * What each kindred mark, run or letter in a query is found as.
  * @type {Map<string, string>}
@@ -142,6 +145,9 @@ for (const run of RUNS) {
  * a PDF's does. Accents don't count either: `cafe` finds `café` and `café`
  * finds `cafe`, and `Bjorn` finds `Bjørn`.
  *
+ * A query longer than `LONGEST_LOOSE` is found as it is written: its pattern
+ * would be too long for the browser to run.
+ *
  * For whole words, an end of the query that is part of a word may not run on
  * into more of one; an end that is not, a space or a dash, already stops
  * where it stops.
@@ -152,9 +158,11 @@ for (const run of RUNS) {
  */
 export const patternFor = (query, { matchCase, wholeWord }) => {
   // A letter typed with its accent as a mark after it is found as the letter.
-  let source = query
-    .normalize('NFC')
-    .replace(PIECE, piece => FOUND_AS.get(piece) ?? escapeRegExp(piece))
+  const typed = query.normalize('NFC')
+  let source =
+    typed.length > LONGEST_LOOSE
+      ? escapeRegExp(typed)
+      : typed.replace(PIECE, piece => FOUND_AS.get(piece) ?? escapeRegExp(piece))
   if (wholeWord) {
     if (WORD.test(query[0])) source = `(?<![\\p{L}\\p{M}\\p{N}_])${source}`
     if (WORD.test(query[query.length - 1])) source = `${source}(?![\\p{L}\\p{M}\\p{N}_])`

@@ -37,6 +37,7 @@
  * - **obfuscate** - A chat export with its words taken out, for sharing its shape (the Export obfuscated menu item, with Debug on)
  * - **focus** - Whether the writer is typing somewhere already
  * - **documentPath** - How a document is addressed: by its titles from the root down
+ * - **ancestors** - The documents above a document, by a walk up the tree that stops where a loop would come round again
  * - **documentLinks** - Links from one document to another, written as Markdown files link to
  *   the files beside them, and followed back
  * - **linkUpdates** - The links a rename or a move would break, written again to where their
@@ -87,6 +88,7 @@ export * from './wordCount.js'
 export * from './turns.js'
 export * from './focus.js'
 export * from './documentPath.js'
+export * from './ancestors.js'
 export * from './compareNames.js'
 export * from './projectList.js'
 export * from './siblingOrder.js'

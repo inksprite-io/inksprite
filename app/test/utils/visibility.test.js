@@ -142,6 +142,17 @@ describe('chatVisibility', () => {
   it('does not see nothing', () => {
     expect(chatVisibility(null, get).sees(null)).toBe(false)
   })
+
+  it('comes to an end where two folders are each in the other, until sync puts them right', () => {
+    const looped = {
+      a: { id: 'a', parentId: 'b', type: 'folder', hidden: true },
+      b: { id: 'b', parentId: 'a', type: 'folder' },
+      doc: { id: 'doc', parentId: 'b', type: 'text' },
+    }
+    const visibility = chatVisibility({ shownIds: ['b'] }, id => looped[id])
+    expect(visibility.sees(looped.doc)).toBe(false)
+    expect(visibility.hiddenEverywhere(looped.doc)).toBe(true)
+  })
 })
 
 describe('withSight', () => {

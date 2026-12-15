@@ -48,11 +48,19 @@ describe('a record of a project', () => {
   })
 
   it('is not taken as another project’s root, even to remove it', () => {
-    expect(refusal(mine, record({ id: 'root_story_a', storyId: 'story_a' }))).toBeNull()
-    expect(refusal(mine, record({ id: 'root_story_b', storyId: 'story_a' }))).toBe('project')
+    const root = { id: 'root_story_a', storyId: 'story_a', parentId: 'story_a' }
+    expect(refusal(mine, record(root))).toBeNull()
+    expect(refusal(mine, record({ ...root, id: 'root_story_b' }))).toBe('project')
     expect(
       refusal(mine, { table: 'documents', id: 'root_story_b', schema: 32, deleted: true })
     ).toBe('project')
+  })
+
+  it('is not taken as a root under anything but its project', () => {
+    const root = { id: 'root_story_a', storyId: 'story_a', parentId: 'story_a' }
+    expect(refusal(shared, record({ ...root, parentId: 'doc_1' }))).toBe('project')
+    expect(refusal(shared, record({ ...root, parentId: undefined }))).toBe('project')
+    expect(refusal(shared, record({ ...root, parentId: 'story_b' }))).toBe('project')
   })
 
   it('is not taken under an id its row doesn’t have', () => {

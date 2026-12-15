@@ -19,6 +19,7 @@
 
 import { computed, shallowRef } from 'vue'
 import { useDocuments } from '@/composables/useDocuments.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 const isMac = /Mac|iP(hone|ad|od)/.test(
   (typeof navigator !== 'undefined' && (navigator.platform || navigator.userAgent)) || ''
@@ -136,9 +137,16 @@ const makeSelection = api => {
    */
   const openOf = activeId => opening ?? activeId
 
-  /** The next run of rows starts afresh, from wherever it is begun. */
-  const letGo = () => {
+  /**
+   * The focus moved to a row with a plain arrow: the row alone is selected,
+   * so that what a key acts on is the row with the focus, and the next run
+   * starts afresh from it. The project's own row selects nothing.
+   * @param {string} documentId
+   */
+  const moveTo = documentId => {
+    picked.value = documentId === rootId() ? [] : [documentId]
     anchor = null
+    base = picked.value
   }
 
   /**
@@ -202,9 +210,7 @@ const makeSelection = api => {
    * @param {string} folderId
    */
   const isUnder = (documentId, folderId) => {
-    for (let at = api.get(api.get(documentId)?.parentId ?? ''); at; at = api.get(at.parentId)) {
-      if (at.id === folderId) return true
-    }
+    for (const at of ancestorsOf(api.get, api.get(documentId))) if (at.id === folderId) return true
     return false
   }
 
@@ -262,7 +268,7 @@ const makeSelection = api => {
     open,
     opened,
     openOf,
-    letGo,
+    moveTo,
     toggle,
     extend,
     forgetUnder,

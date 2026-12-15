@@ -43,6 +43,7 @@ import { parseMarkdown, serializeMarkdown } from '@/editor/markdown.js'
 import { measurePicture } from '@/files/pictures.js'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'
 import { storage } from '@/storage/index.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 import { useDocumentsStore } from '@/stores/documentsStore.js'
 import { useFilesStore } from '@/stores/filesStore.js'
 import { useVersionsStore } from '@/stores/versionsStore.js'
@@ -174,10 +175,9 @@ export function useDriveSync(storyId) {
     const row = api.get(documentId)
     /** @type {Array<{id: string, title: string}>} */
     const folders = []
-    let parent = row?.parentId ? api.get(row.parentId) : null
-    while (parent && parent.id !== api.root.value?.id) {
+    for (const parent of ancestorsOf(api.get, row)) {
+      if (parent.id === api.root.value?.id) break
       folders.unshift({ id: parent.id, title: api.displayTitle(parent) })
-      parent = parent.parentId ? api.get(parent.parentId) : null
     }
     return {
       project: { id: storyId, title: api.displayTitle(api.root.value) },

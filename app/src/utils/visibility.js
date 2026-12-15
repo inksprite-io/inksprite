@@ -107,6 +107,9 @@ export function chatVisibility(chat, get) {
   const settle = document => {
     const had = known.get(document.id)
     if (had) return had
+    // Known as itself before what is above it is asked, so that a tree in a
+    // loop, which sync puts right in a while, comes round to it and stops.
+    known.set(document.id, { hidden: Boolean(document.hidden), mark: markOf(chat, document.id) })
 
     const parent = document.parentId ? get(document.parentId) : null
     const above = parent ? settle(parent) : { hidden: false, mark: null }

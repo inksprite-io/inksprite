@@ -16,6 +16,7 @@
 
 import { useDocuments } from '@/composables/useDocuments'
 import { rootIdFor } from '@/stores/migrations/projectTree.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 import { readCard } from './card.js'
 import { SHELF_KINDS } from './write.js'
 
@@ -163,8 +164,7 @@ export async function readCardChat(storyId, folderId) {
   // The shelf every character is on, when this one is on it: hidden, and this
   // card shown under it, so a chat on one character sees no other — including
   // one imported after the chat started. A card somewhere else hides nothing.
-  let shelf = api.get(folder.parentId)
-  while (shelf && shelf.kind !== SHELF_KINDS.characters) shelf = api.get(shelf.parentId)
+  const shelf = [...ancestorsOf(api.get, folder)].find(at => at.kind === SHELF_KINDS.characters)
 
   // The greetings are the chat's opening, or scenes it didn't open on. A model
   // reading up on the card would take them for what has happened, or read the

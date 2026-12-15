@@ -72,6 +72,8 @@ export function treeFixes(documents, storyId, now) {
   const placed = (/** @type {Document} */ document) =>
     byId.has(document.parentId) || document.parentId === storyId
 
+  // A root is under its project, whatever a row from elsewhere says.
+  if (current(rootId).parentId !== storyId) change(rootId, { parentId: storyId })
   for (const id of ids) if (id !== rootId && !placed(current(id))) toRoot(id)
 
   /** @type {Set<string>} */

@@ -165,6 +165,7 @@ import { mayHoldProject, packageOfFolder, packageOfZip } from '@/scrivener/packa
 import { openProject, writeProject } from '@/scrivener/project.js'
 import { useApplicationState } from '@/composables/useApplicationState'
 import { useCardLibraryPanel } from '@/composables/useCardLibraryPanel.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 const props = defineProps({
   storyId: { type: String, required: true },
@@ -491,7 +492,9 @@ const targetOf = event => {
   let document = id ? api.get(id) : null
   // A drop on a document lands in its folder, past any document holding it
   // but a card, which takes it as a folder does.
-  while (document && !api.takesDocuments(document)) document = api.get(document.parentId)
+  if (document && !api.takesDocuments(document)) {
+    document = [...ancestorsOf(api.get, document)].find(at => api.takesDocuments(at)) ?? null
+  }
   // Nothing is imported into a repository; a drop on one lands beside it.
   const repository = repositoryOf(api.get, document)
   if (repository) document = api.get(repository.parentId) || root.value
@@ -650,13 +653,16 @@ const treeEl = ref(null)
  * Show the writer the document a step was taken on, and give its row the
  * keys, when it is on screen.
  * @param {string} documentId
+ * @returns {Promise<boolean>} Whether its row was on screen to take them
  */
 const focusRow = documentId =>
-  nextTick(() =>
-    /** @type {HTMLElement|null|undefined} */ (
+  nextTick(() => {
+    const row = /** @type {HTMLElement|null|undefined} */ (
       treeEl.value?.querySelector(`[role="treeitem"][data-document-id="${documentId}"]`)
-    )?.focus()
-  )
+    )
+    row?.focus()
+    return Boolean(row)
+  })
 
 /**
  * Take a step back, or do it again. One whose document has changed since
@@ -665,7 +671,12 @@ const focusRow = documentId =>
  */
 const take = way => {
   const taken = history[way]()
-  if (taken?.done) focusRow(taken.documentId)
+  if (!taken?.done) return
+  // The selection goes with the focus, where the row is on screen to take
+  // it: one brought back inside a shut folder leaves it as it was.
+  focusRow(taken.documentId).then(found => {
+    if (found) selection.moveTo(taken.documentId)
+  })
 }
 
 /**

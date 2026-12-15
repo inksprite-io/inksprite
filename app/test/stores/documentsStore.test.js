@@ -195,6 +195,36 @@ describe('DocumentsStore', () => {
     })
   })
 
+  describe('ensureRoot on a root synced under its own folder', () => {
+    it('puts a root synced under a document of its own back under its project', () => {
+      folder('root_story_1', 'part_1')
+      folder('part_1', 'root_story_1')
+      expect(store.ensureRoot('story_1').parentId).toBe('story_1')
+      expect(store.getDocument('root_story_1').parentId).toBe('story_1')
+      expect(store.getChildren('story_1').map(child => child.id)).toEqual([])
+      expect(store.getChildren('part_1')).toEqual([])
+    })
+  })
+
+  describe('getChildren of a root under its own folder', () => {
+    it('never lists the root, whatever its row says its parent is', () => {
+      folder('part_1', 'root_story_1')
+      folder('root_story_1', 'part_1')
+      expect(store.getChildren('part_1')).toEqual([])
+      expect(store.getChildren('root_story_1').map(child => child.id)).toEqual(['part_1'])
+    })
+  })
+
+  describe('containsDocument', () => {
+    it('comes to an end where a synced tree loops before it is put right', () => {
+      folder('part_1', 'part_2')
+      folder('part_2', 'part_1')
+      text('scene_1', 'part_1')
+      expect(store.containsDocument('part_2', 'scene_1')).toBe(true)
+      expect(store.containsDocument('elsewhere', 'scene_1')).toBe(false)
+    })
+  })
+
   describe('updateDocument', () => {
     beforeEach(() => {
       folder('part_1')

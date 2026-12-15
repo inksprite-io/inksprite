@@ -27,6 +27,7 @@
 
 import { filenameFor } from '@/files/download.js'
 import { nameKey, safeName, splitExtension } from '@/storage/names.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 /** @typedef {import('@/types/models.js').Document} Document */
 
@@ -265,10 +266,12 @@ export function readableHref(href) {
 function lineage(tree, id) {
   /** @type {Document[]} */
   const out = []
-  let at = tree.get(id)
-  while (at && at.id !== tree.rootId) {
+  const document = tree.get(id)
+  if (!document || document.id === tree.rootId) return out
+  out.push(document)
+  for (const at of ancestorsOf(tree.get, document)) {
+    if (at.id === tree.rootId) break
     out.unshift(at)
-    at = tree.get(at.parentId)
   }
   return out
 }

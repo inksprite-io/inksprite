@@ -13,6 +13,7 @@
  */
 
 import { rootIdFor } from '@/stores/migrations/projectTree.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 
 /** @typedef {import('@/types/models.js').Document} Document */
 
@@ -30,10 +31,9 @@ export function documentTitles(get, document) {
   if (document.id === rootId) return []
 
   const names = [document.title || 'Untitled']
-  let current = get(document.parentId)
-  while (current && current.id !== rootId) {
-    names.unshift(current.title || 'Untitled')
-    current = get(current.parentId)
+  for (const at of ancestorsOf(get, document)) {
+    if (at.id === rootId) break
+    names.unshift(at.title || 'Untitled')
   }
   return names
 }

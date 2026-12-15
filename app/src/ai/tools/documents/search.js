@@ -7,6 +7,7 @@ import { defineTool } from '../defined.js'
 import { isLong, pageAt, sectionsOfText } from '../slices.js'
 import { sectionIndexAt, sectionPath, slugOf } from '@/utils/sections.js'
 import { isSourceFile } from '@/source/tree.js'
+import { ancestorsOf } from '@/utils/ancestors.js'
 import { findByPath, norm, open, pathOf, sizeOf, visibleDocuments } from './project.js'
 
 /** @typedef {import('../registry.js').ToolDefinition} ToolDefinition */
@@ -79,9 +80,7 @@ function linesSaying(text, needle) {
  * @param {string} folderId
  */
 function isUnder(api, document, folderId) {
-  for (let at = api.get(document.parentId); at; at = api.get(at.parentId)) {
-    if (at.id === folderId) return true
-  }
+  for (const at of ancestorsOf(api.get, document)) if (at.id === folderId) return true
   return false
 }
 

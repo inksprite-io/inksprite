@@ -561,6 +561,22 @@ describe('DocumentNode', () => {
     wrapper.unmount()
   })
 
+  it('draws the tree while two folders are each in the other, the document open in them', () => {
+    // As two devices' moves merged can leave it until sync puts it right.
+    const store = useDocumentsStore()
+    for (const [id, parentId] of [
+      ['loop_a', 'loop_b'],
+      ['loop_b', 'loop_a'],
+    ]) {
+      store.createDocument({ id, storyId: 'story_1', parentId, type: 'folder', title: id })
+    }
+    const inside = api.createTextDocument('loop_a', 'Inside')
+    const wrapper = mountInTree('root_story_1', { activeDocumentId: inside.id })
+
+    expect(row(wrapper, 'manuscript_story_1').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
   it('opens a rename input for a freshly created document', async () => {
     const created = api.createTextDocument('notes_story_1', '')
     api.requestRename(created.id)

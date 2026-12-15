@@ -138,11 +138,25 @@ describe('useTreeSelection', () => {
       expect(selection.picked.value).toEqual(['b'])
     })
 
-    it('starts afresh once let go of, from where it is begun, keeping what is selected', () => {
-      selection.extend(rows, 'b', 'a')
-      selection.letGo()
-      selection.extend(rows, 'e', 'a', 'd')
-      expect(selection.picked.value).toEqual(['a', 'b', 'd', 'e'])
+    it('starts afresh from a row the focus moved to, which alone is selected', () => {
+      selection.extend(rows, 'c', 'a')
+      selection.moveTo('d')
+      expect(selection.picked.value).toEqual(['d'])
+      expect(selection.isSelected('a', 'a')).toBe(false)
+
+      selection.extend(rows, 'e', null, 'd')
+      expect(selection.picked.value).toEqual(['d', 'e'])
+    })
+
+    it('runs from the row with the focus alone, not the document open', () => {
+      selection.extend(rows, 'e', null, 'd')
+      expect(selection.picked.value).toEqual(['d', 'e'])
+    })
+
+    it('selects nothing on the project’s own row', () => {
+      selection.moveTo(ROOT)
+      expect(selection.picked.value).toEqual([])
+      expect(selection.chosen()).toEqual([])
     })
   })
 
@@ -194,6 +208,27 @@ describe('useTreeSelection', () => {
       api.trash(a.id)
 
       expect(selection.chosen()).toEqual(['manuscript_story_1'])
+    })
+
+    it('comes to an end where a synced tree loops before it is put right', () => {
+      const store = useDocumentsStore()
+      store.createDocument({
+        id: 'a',
+        storyId: 'story_1',
+        parentId: 'b',
+        type: 'folder',
+        title: 'a',
+      })
+      store.createDocument({
+        id: 'b',
+        storyId: 'story_1',
+        parentId: 'a',
+        type: 'folder',
+        title: 'b',
+      })
+      selection.toggle('a', null)
+      selection.toggle('notes_story_1', null)
+      expect(selection.chosen()).toEqual(['a', 'notes_story_1'])
     })
 
     it('is in the order of the rows, where they are given', () => {

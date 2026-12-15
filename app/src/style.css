@@ -14,6 +14,9 @@
   /* The chat's message box in the dark, a step lighter than the page as it
      was before the page lightened. */
   --color-surface-750: color-mix(in srgb, var(--p-surface-700), var(--p-surface-800));
+  /* A row under the pointer in the light, between the sidebar's 100 and a
+     selected row's 200, as the dark's 700 is between its 800 and 600. */
+  --color-surface-150: color-mix(in srgb, var(--p-surface-100), var(--p-surface-200));
   /* A comment's colour: tinted for its passage's highlight in the text and
      the line under it, and plain for the passage's edge in the Comments tab. */
   --color-comment: var(--p-violet-400);

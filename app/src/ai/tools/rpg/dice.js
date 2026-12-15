@@ -159,7 +159,7 @@ export function parseDice(notation) {
   if (!written) return { error: 'Say what to roll, like 3d6+2.' }
   if (written.length > MAX_NOTATION) {
     return {
-      error: `That roll is too long. Keep it under ${MAX_NOTATION.toLocaleString('en-US')} characters.`,
+      error: `That roll is too long. Keep it to ${MAX_NOTATION.toLocaleString('en-US')} characters.`,
     }
   }
 
