@@ -6,6 +6,117 @@ published, not with each change. The release workflow puts the section
 for its tag at the top of the release's notes.
 -->
 
+## v0.1.0-dev.37
+
+Tables and lists work with the keyboard as they do in Google Docs. You can
+select several documents in the outline at once, zoom a PDF, and open a
+document by its path with Command-O. A roll's dice are drawn as dice, your
+own and the model's.
+
+- In a table, the up and down arrows move from row to row, and into and out
+  of the table. They used to go from cell to cell along a row.
+- Shift with an arrow key selects whole cells. From the line before or after
+  a table it selects the whole table, and Backspace then deletes it. That
+  used to take three Backspaces from the line after the table.
+- Backspace at the start of the line after a table, or Delete at the end of
+  the line before one, does nothing. Backspace used to select the table.
+- Tab in a table's last cell adds a row.
+- Every cell of a table is ruled, so an empty table shows.
+- A table's columns share the page's width equally, and a column whose text
+  needs more room to stay on one line takes it from the others. When there
+  isn't room for all of it, the longest text wraps. Columns used to change
+  width as you typed.
+- Right-click a cell for **Row** and **Column**, to insert, move, duplicate
+  or delete the row or the column, or to align the column's text. **Delete
+  table** is beside them. They used to be in a **Table** submenu.
+- A row you add keeps its columns' alignment. A row added above the header
+  used to take it away.
+- A table that begins or ends a document has a line beside it, so you can
+  get out of it, as a code block does.
+- In a list, Backspace at the start of an item takes it out of the list, to
+  the margin.
+- Backspace or Delete across a list's edge joins the lines on either side,
+  as it does between two paragraphs. The line outside the list used to go
+  into it, under the last item or as an item of its own. Delete at the end
+  of an item joins the next item to it.
+- Command-click (Control-click on Windows and Linux) or Shift-click rows in
+  the outline to select several, or press Shift with the up or down arrow.
+  Right-click one of them to share, hide or delete them all, or drag one to
+  move them all. Command-Z takes back a delete or a move of all of them at
+  once. Escape clears the selection.
+- In the outline, Command-Backspace (Delete on Windows and Linux) moves the
+  row you're on to the trash, or every row selected.
+- In the outline, the arrow keys take the selection with them, so a key acts
+  on the row you've moved to. The selection used to stay on the open
+  document.
+- In the outline, a folder's arrow and a document's icon line up, what a
+  folder holds is set further in, and a faint line runs down beside it while
+  the folder is open.
+- Command-O (Control-O on Windows and Linux) opens **Open document**, the
+  project's documents by path, to search as you type. Its **Last edited** is
+  when a document's text last changed: moving or hiding one doesn't count.
+  **Projects…** moves to Shift-Command-O (Control-Shift-O). Both keys work in
+  a browser too.
+- Expanding the editor or the chat leaves the sidebar on the list it shows.
+  It used to switch to the other list.
+- You can zoom a PDF with the minus and plus over its pages, a pinch,
+  Control and the wheel, or Command-plus and Command-minus (Control on
+  Windows and Linux) while you're in it. Command-0 shows it at its actual
+  size. It opens at its panel's width, but no larger than its actual size.
+  **Fit to width**, beside the minus and plus, makes it the panel's width
+  again. It used to fit the panel's width always.
+- A PDF's pages stay where they are when you drag the outline's or the
+  chat's edge: the panel slides over them, and you can scroll to what it
+  covers. They used to move with the panel. Resizing the window or showing
+  or hiding the chat leaves them in place too, unless that would hide part
+  of a page that fits.
+- Find, in a document, a PDF, a chat or the whole project, no longer minds
+  curly quotes or accents: `'` finds `’`, and `cafe` finds `café`. A hyphen
+  finds an en dash or a minus, `--` an em dash and `...` an ellipsis, and
+  each the other way round.
+- In the `[[` list, in a document or a chat, and in the link field, Tab
+  fills in the highlighted document's name, so you can go on with `#` to one
+  of its headings. It used to put the link in, as Enter does, and on a
+  heading it still does.
+- `[[##` lists the headings of every document in the project, as in
+  Obsidian. `[[#` still lists this document's.
+- A tilde is saved as you typed it, as in "(~25 min)", where no app would
+  read it as strikethrough. It used to be saved as "(\~25 min)".
+
+- **Settings** › **About** credits Mermaid, which draws diagrams, and the two
+  packages it brings.
+
+Chats:
+
+- Your own `/roll` shows its dice above its total again, with no click on
+  its die. The six usual dice, d4 to d20, are drawn in their shapes, a d6
+  with its pips, and any other die is round. A d20 that comes up 20 is gold
+  and one that comes up 1 red, and a d100's 100 shows as 00. The total sits
+  under the first die. A roll that comes down to one die, like `d20` or
+  `d20a`, shows no total, since the die says it. A roll's sets of dice sit
+  side by side where they fit.
+- A die can have up to a trillion sides. It used to be 1,000.
+- When the model rolls with **RPG Tools**, it's given a tag for each set of
+  dice, and the chat draws the dice wherever the model puts the tag. Ask for
+  them in your profile's prompt, with a line like "Show each roll in a
+  `> [!roll]` box with its dice tags."
+- A spoiler the model writes as `> [!spoiler] GM Notes` is folded until you
+  open it, isn't read aloud, and **Find in chat** goes to its title without
+  opening it.
+- A box with a `-` after its kind, like `> [!note]- Details`, is folded until
+  you open it, and one with a `+` can be folded, as in Obsidian.
+- Text is struck through only between two tildes, so "(~25 min) and (~25
+  min)" no longer strikes out the words between.
+
+Sync:
+
+- On a device that hasn't been updated, a spoiler in a chat shows open, and
+  the model's dice tags show as text.
+- On a device that hasn't been updated, saving a document puts the
+  backslash back before a tilde: `\~`.
+- A document edited on a device that hasn't been updated keeps the **Last
+  edited** it had in **Open document**.
+
 ## v0.1.0-dev.36
 
 Find in a PDF, contents you can fold and search, a bar on every code block
