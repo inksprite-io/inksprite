@@ -375,6 +375,15 @@ const reader = new Marked({
 
   hooks: { processAllTokens: markTotals },
 
+  // Strikethrough is between two tildes only, as the editor has it. A single
+  // tilde is "about" in a sentence, as in "Light (~25 min), Mage Hand (~25
+  // min)", and marked would strike everything between two of them. `false`
+  // hands a double tilde to marked's own; nothing returned leaves the tilde
+  // as a character.
+  tokenizer: {
+    del: src => (src.startsWith('~~') ? false : undefined),
+  },
+
   renderer: {
     html: ({ text }) => escapeHtml(text),
 

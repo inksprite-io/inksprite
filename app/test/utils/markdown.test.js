@@ -54,6 +54,20 @@ describe('renderMarkdown', () => {
       expect(renderMarkdown('~~gone~~')).toContain('<del>gone</del>')
     })
 
+    it('strikes through between two tildes only, leaving a single one as it is', () => {
+      for (const text of [
+        'Light (~25 min), Mage Hand (~25 min).',
+        'Ranges of 10~20 feet and 30~40 feet.',
+        'a ~short~ word',
+      ]) {
+        expect(renderMarkdown(text)).not.toContain('<del>')
+        expect(renderMarkdown(text)).toContain('~')
+      }
+      expect(renderMarkdown('at ~15 feet, ~~not~~ ~60')).toBe(
+        '<p>at ~15 feet, <del>not</del> ~60</p>\n'
+      )
+    })
+
     it('leaves a fenced block as the text it is', () => {
       // Already escaped by marked, and the one place raw-looking text is meant
       // to survive intact.
