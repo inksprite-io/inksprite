@@ -16,7 +16,7 @@
  *   reversed. It is not a tool: the card is a prompt to be read, and a model
  *   that reads it in the same breath as it narrates spends the turn arguing
  *   with it. The `interpret` skill draws it out of sight and hands back only
- *   what it made of it. See ../skills/interpret.
+ *   what it made of it. See harness/skills/interpret, the harness's while it is tuned.
  *
  * - `roll_table(options)` picks one entry from a table the model supplies, for
  *   the ad-hoc tables a GM improvises at the table.

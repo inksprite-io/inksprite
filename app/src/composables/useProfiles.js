@@ -6,13 +6,13 @@
  * reason: they are what a chat falls back to, and a list whose first entries
  * move as saved ones come and go is a list nobody can point at.
  *
- * A built-in's wording cannot be edited. Saving a chat's settings to one makes
- * a copy of the writer's own, `Default - Custom`, and moves the chat onto it;
- * a copy of one of the writer's own is numbered, `Notes (2)`, as copies are
- * everywhere else. What a pick in a chat leaves on a profile, its model, its
- * effort, whether edits wait and its tools, is kept on a built-in all the
- * same, in the application state beside it (`builtInProfiles`), so it is
- * never copied for that.
+ * A built-in is saved to in place: what the writer saves to one, and what a
+ * pick in a chat leaves on it, its model, its effort, whether edits wait and
+ * its tools, is kept in the application state beside it (`builtInProfiles`)
+ * and laid over what it ships with, never copied. `duplicateProfile` still
+ * makes a copy under a new name, `Default - Custom` for a built-in's and the
+ * next number, `Notes (2)`, for one of the writer's own, though nothing in
+ * the app asks for one now.
  *
  * Every profile has a preset its chats start on. One never picked on starts
  * them on the preset chats ran on before profiles kept their own, while it is

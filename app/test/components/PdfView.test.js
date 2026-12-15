@@ -998,6 +998,16 @@ describe('PdfView, where it starts', () => {
     }
   })
 
+  it('goes to a bookmark whose file’s bookmarks are read before the view has started', async () => {
+    outline = [{ title: 'The middle', level: 1, page: 2, top: 400 }]
+    const wrapper = mountReader({ startAt: { page: 4, down: 0.5 } })
+    wrapper.vm.showBookmark(0)
+    await settle()
+
+    const { top, height } = sheetOf(wrapper, 2).getBoundingClientRect()
+    expect(top + height / 2).toBe(16)
+  })
+
   it('goes to a bookmark asked for, not where the last view was left', async () => {
     let finish
     reading = new Promise(resolve => (finish = resolve))

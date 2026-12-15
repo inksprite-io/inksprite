@@ -39,7 +39,7 @@ import {
 } from '@/ai/wire.js'
 import { getEnabledToolDefinitions, getToolDefinitionsFor, executeTool } from '@/ai/tools/index.js'
 import { SKILL_MAX_ROUNDS } from '@/ai/skills/index.js'
-import ADVENTURE_PROMPT from '@/ai/prompts/adventure.md?raw'
+import ADVENTURE_PROMPT from '../harness/prompts/adventure.md?raw'
 
 /**
  * How a turn says its own thinking back to itself after a tool call.

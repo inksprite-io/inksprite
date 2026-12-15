@@ -58,6 +58,9 @@
  *   tables, and the line put beside a code block or a table that has none
  * - **links** - Making, changing, removing and opening links: the commands,
  *   and a view plugin for Mod-K, Mod-click and a pasted link
+ * - **linkPicker** - `[[` and a name in a paragraph, for a link to another document or a
+ *   heading: the list under the caret, narrowed as the name is typed, Enter putting the link in
+ *   and Tab filling in the name
  * - **pictures** - Pictures in the text: a node view that draws one from
  *   what the editor component says its path is, a picture from the web as a
  *   placeholder that fetches nothing, figures, and the object URLs the bytes

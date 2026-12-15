@@ -2,8 +2,8 @@
  * @module composables/useFileView
  * @description Whether a file is showing as the file, or as its text.
  *
- * A file's tab opens on the file: the picture, the PDF in the browser's
- * viewer, or a line saying there is no preview of this kind. Its text — what
+ * A file's tab opens on the file: the picture, the PDF's pages as the app
+ * draws them (`PdfView`), or a line saying there is no preview of this kind. Its text — what
  * was read out of it at import, and what the model reads — is a switch away,
  * in the same field a plain document is edited in, and editable there: the
  * extraction is the writer's to correct or cut down. The switch is remembered

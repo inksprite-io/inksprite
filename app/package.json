@@ -54,7 +54,7 @@
     "docs:utils": "mkdir -p docs && documentation build src/utils/index.js src/utils/*.js -f md > docs/utils.md && prettier --write --log-level warn docs/utils.md",
     "docs:editor": "mkdir -p docs && documentation build src/editor/index.js src/editor/*.js -f md > docs/editor.md && prettier --write --log-level warn docs/editor.md",
     "docs:tts": "mkdir -p docs && documentation build src/tts/index.js src/tts/*.js -f md > docs/tts.md && prettier --write --log-level warn docs/tts.md",
-    "docs:ai": "mkdir -p docs && documentation build src/ai/index.js src/ai/*.js src/ai/context/*.js src/ai/profiles/*.js src/ai/prompts/*.js src/ai/skills/*.js src/ai/skills/*/*.js src/ai/tools/*.js src/ai/tools/data/*.js -f md > docs/ai.md 2>/dev/null && prettier --write --log-level warn docs/ai.md",
+    "docs:ai": "mkdir -p docs && documentation build src/ai/index.js src/ai/*.js src/ai/context/*.js src/ai/profiles/*.js src/ai/prompts/*.js src/ai/skills/*.js src/ai/skills/*/*.js src/ai/tools/*.js src/ai/tools/*/*.js -f md > docs/ai.md 2>/dev/null && prettier --write --log-level warn docs/ai.md",
     "docs:cards": "mkdir -p docs && documentation build src/cards/index.js src/cards/*.js -f md > docs/cards.md && prettier --write --log-level warn docs/cards.md",
     "docs:extensions": "mkdir -p docs && documentation build src/extensions/index.js -f md > docs/extensions.md && prettier --write --log-level warn docs/extensions.md",
     "docs:components": "mkdir -p docs && { documentation build src/components/index.js src/components/**/*.js src/components/**/*.vue -f md > docs/components.md 2>/dev/null && prettier --write --log-level warn docs/components.md; } || true",
