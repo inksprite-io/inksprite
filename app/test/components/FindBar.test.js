@@ -33,6 +33,25 @@ describe('FindBar', () => {
     expect(wrapper.emitted('update:wholeWord')).toEqual([[true]])
   })
 
+  it('says there are no results only once the panel has stopped looking', async () => {
+    const wrapper = mountBar({ count: 0, current: -1, searching: true })
+    expect(status(wrapper)).toBe('')
+    expect(wrapper.find('[data-action="next"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-action="previous"]').attributes('disabled')).toBeDefined()
+
+    await wrapper.setProps({ searching: false })
+    expect(status(wrapper)).toBe('No results')
+  })
+
+  it('counts what the panel has found while it is still looking', async () => {
+    const wrapper = mountBar({ count: 2, current: -1, searching: true })
+    expect(status(wrapper)).toBe('2 found')
+    expect(wrapper.find('[data-action="next"]').attributes('disabled')).toBeUndefined()
+
+    await wrapper.setProps({ count: 5, current: 0 })
+    expect(status(wrapper)).toBe('1 of 5')
+  })
+
   it('says how many Replace all replaced, until the writer is on a match again', async () => {
     const wrapper = mountBar({ replaceable: true })
     await wrapper.find('[data-action="toggle-replace"]').trigger('click')

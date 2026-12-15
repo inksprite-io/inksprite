@@ -12,6 +12,9 @@
  * paper through the tools it already has, on every model there is.
  *
  * - **pdf** - A PDF's text, page by page, extracted with pdf.js on demand
+ * - **pdfFind** - Finding in a PDF's pages: a page's text as it is looked in,
+ *   what a query finds there and which runs of the page's text it covers, and
+ *   which page a match in the document's text is on
  * - **epub** - An epub's parts and chapters, split where its table of contents
  *   points, as markdown
  * - **html** - A web page's words for the model, and its article as markdown
@@ -40,7 +43,8 @@
  * The editor panel shows a file as the file (`FileView.vue`: the picture,
  * the PDF, an epub's chapters or a web page's article, or "No preview
  * available") and its text on request, in the plain field, where it can be
- * corrected.
+ * corrected. A PDF's pages (`PdfView.vue`) have a find of their own, which
+ * reads every page, and open where they were left while the app is open.
  *
  * Design: `.llm/files_design.md`.
  *

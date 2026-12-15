@@ -4,6 +4,8 @@ import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import FileView from '@/components/writer/editor/FileView.vue'
 import { clearContents, goToEntry, useContents } from '@/composables/useContents.js'
+import { goToMatch } from '@/composables/useProjectSearch.js'
+import { clearFileViews, placeLeft, rememberPlace } from '@/composables/useFileView.js'
 import { minimalDocx, minimalEpub } from '../files/helpers.js'
 
 const documents = new Map()
@@ -433,6 +435,132 @@ describe('FileView', () => {
 
       expect(showBookmark).toHaveBeenCalledTimes(1)
       expect(showBookmark).toHaveBeenCalledWith(2)
+    })
+  })
+
+  describe('a PDF’s find, and where it was left', () => {
+    /** The pages, as what they are asked for and where they say they are. */
+    const showMatch = vi.fn()
+    const openFind = vi.fn(() => true)
+    /** Where the pages say they are scrolled to, or null where they can't say. */
+    let at = null
+    const Pages = {
+      name: 'PdfView',
+      props: ['blob', 'startAt', 'caret'],
+      setup(_, { expose }) {
+        expose({ showBookmark: vi.fn(), showMatch, openFind, scroll: () => at })
+        return {}
+      },
+      template: '<div data-pdf-stub />',
+    }
+
+    /** @param {string} [documentId] */
+    const mountPdf = (documentId = 'pdf') =>
+      mount(FileView, {
+        props: { storyId: 'story_1', documentId },
+        global: { plugins: [PrimeVue], stubs: { PdfView: Pages } },
+      })
+
+    /** Where the pages were told to start. */
+    const startedAt = wrapper => wrapper.findComponent(Pages).props('startAt')
+
+    /** A PDF's text as the import keeps it, each page under its marker. */
+    const TEXT = '[p.1]\nA ferry leaves.\n\n[p.2]\nThe ferry, and then the ferry.'
+
+    beforeEach(() => {
+      clearFileViews()
+      at = null
+      documents.get('pdf').content = TEXT
+      documents.set('pdf2', { id: 'pdf2', type: 'file', title: 'Notes', mime: 'application/pdf' })
+    })
+
+    it('opens the PDF’s own find from the tabs’ Find, and none for a file without one', async () => {
+      const pdf = mountPdf()
+      await flushPromises()
+      expect(pdf.vm.findable).toBe(true)
+      expect(pdf.vm.openFind()).toBe(true)
+      expect(openFind).toHaveBeenCalledTimes(1)
+
+      const picture = mountView('img')
+      await flushPromises()
+      expect(picture.vm.findable).toBe(false)
+      expect(picture.vm.openFind()).toBe(false)
+    })
+
+    it('hands a match picked in the project’s search to the pages: its page, and which of the page’s it is', async () => {
+      // The second page's second "ferry", picked before the file was open.
+      goToMatch({
+        documentId: 'pdf',
+        query: 'ferry',
+        options: { wholeWord: true },
+        index: 2,
+        at: TEXT.lastIndexOf('ferry'),
+      })
+      const wrapper = mountPdf()
+      await flushPromises()
+      expect(showMatch).toHaveBeenCalledTimes(1)
+      expect(showMatch).toHaveBeenCalledWith('ferry', { wholeWord: true }, 2, 1)
+
+      // One picked while it is open, the first page's.
+      goToMatch({
+        documentId: 'pdf',
+        query: 'ferry',
+        options: {},
+        index: 0,
+        at: TEXT.indexOf('ferry'),
+      })
+      await flushPromises()
+      expect(showMatch).toHaveBeenLastCalledWith('ferry', {}, 1, 0)
+
+      // Another document's is not this view's to show, and none is taken twice.
+      goToMatch({ documentId: 'docx', query: 'ferry', options: {}, index: 0, at: 0 })
+      await flushPromises()
+      wrapper.unmount()
+      mountPdf()
+      await flushPromises()
+      expect(showMatch).toHaveBeenCalledTimes(2)
+    })
+
+    it('keeps where the pages were left as they go, and starts the next view over the file there', async () => {
+      const first = mountPdf()
+      await flushPromises()
+      expect(startedAt(first)).toBeNull()
+
+      at = { page: 5, down: 0.3 }
+      first.unmount()
+      expect(placeLeft('pdf')).toEqual({ page: 5, down: 0.3 })
+
+      const again = mountPdf()
+      await flushPromises()
+      expect(startedAt(again)).toEqual({ page: 5, down: 0.3 })
+    })
+
+    it('keeps each file’s place under its own file as the tab moves from one to another', async () => {
+      const wrapper = mountPdf()
+      await flushPromises()
+
+      at = { page: 5, down: 0.3 }
+      await wrapper.setProps({ documentId: 'pdf2' })
+      await flushPromises()
+      expect(startedAt(wrapper)).toBeNull()
+
+      at = { page: 2, down: 0.9 }
+      await wrapper.setProps({ documentId: 'pdf' })
+      await flushPromises()
+      expect(startedAt(wrapper)).toEqual({ page: 5, down: 0.3 })
+      expect(placeLeft('pdf2')).toEqual({ page: 2, down: 0.9 })
+    })
+
+    it('keeps the place it had when the pages can’t say where they are', async () => {
+      rememberPlace('pdf', { page: 7, down: 0.5 })
+      const wrapper = mountPdf()
+      await flushPromises()
+      expect(startedAt(wrapper)).toEqual({ page: 7, down: 0.5 })
+
+      // Hidden, or not yet started.
+      at = null
+      wrapper.unmount()
+      expect(placeLeft('pdf')).toEqual({ page: 7, down: 0.5 })
     })
   })
 })
