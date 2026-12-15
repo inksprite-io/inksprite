@@ -195,11 +195,13 @@ describe('mergeRow', () => {
     expect(mergeRow('documents', base, theirs, mine).row).toMatchObject({ edited: 60, updated: 70 })
   })
 
-  it('takes no time a date can’t hold, which another device may have written', () => {
+  it('takes no time a row can’t keep, which another device may have written', () => {
     const base = { ...doc, edited: 5 }
     const mine = { ...base, content: 'One!\n\nTwo.\n', edited: 60, updated: 60 }
-    const theirs = { ...base, title: 'Other', edited: 1e300, updated: 70 }
-    expect(mergeRow('documents', base, mine, theirs).row.edited).toBe(60)
+    for (const edited of [1e300, 1e15]) {
+      const theirs = { ...base, title: 'Other', edited, updated: 70 }
+      expect(mergeRow('documents', base, mine, theirs).row.edited).toBe(60)
+    }
   })
 
   it('never compares the device’s own count of saves', () => {

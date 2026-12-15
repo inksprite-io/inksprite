@@ -63,18 +63,20 @@ describe('documentRows', () => {
     expect(rows.map(row => row.edited)).toEqual([20, 30])
   })
 
-  it('lists no time later than now, and none that isn’t one, as a synced row may hold', () => {
+  it('lists a time a little ahead as now, and none far ahead or that isn’t one, as a synced row may hold', () => {
     const now = Date.now()
     const rows = documentRows(
       treeOf([
-        doc('ahead', ROOT, { edited: now + 1e12, created: 7 }),
+        doc('skewed', ROOT, { edited: now + 60_000, created: 7 }),
+        doc('ahead', ROOT, { edited: Date.UTC(2100, 0, 1), updated: 40 }),
         doc('word', ROOT, { edited: /** @type {any} */ ('x'), updated: 30, created: NaN }),
       ]),
       ROOT
     )
-    expect(rows[0].edited).toBeLessThanOrEqual(Date.now())
     expect(rows[0].edited).toBeGreaterThanOrEqual(now)
-    expect(rows[1]).toMatchObject({ edited: 30, created: undefined })
+    expect(rows[0].edited).toBeLessThanOrEqual(Date.now())
+    expect(rows[1].edited).toBe(40)
+    expect(rows[2]).toMatchObject({ edited: 30, created: undefined })
   })
 
   it('lists what a document holds, under it, and the document too', () => {

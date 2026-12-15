@@ -13,6 +13,10 @@
 
 import { compareNames } from './compareNames.js'
 import { folded } from './projectList.js'
+import { isTime } from './times.js'
+
+/** A day, in ms: how far ahead of this device's clock a time is still taken as now. */
+const DAY = 24 * 60 * 60 * 1000
 
 /** @typedef {import('@/types/models.js').Document} Document */
 
@@ -45,15 +49,16 @@ import { folded } from './projectList.js'
 export function documentRows(childrenOf, rootId) {
   const now = Date.now()
   /**
-   * A time as the list shows it: none later than now, which would hold a
-   * document at the top of the latest for good, and none that isn't one.
-   * Both can come of a row another device synced.
+   * A time as the list shows it, as a row another device synced may hold
+   * anything: none that isn't one, and none more than a day ahead of now,
+   * which would hold a document at the top of the latest for good. A clock
+   * a little ahead of this one's shows as now.
    *
    * @param {unknown} time
    * @returns {number|undefined}
    */
   const shown = time =>
-    typeof time === 'number' && Number.isFinite(time) && time > 0 ? Math.min(time, now) : undefined
+    isTime(time) && time > 0 && time <= now + DAY ? Math.min(time, now) : undefined
   /** @type {DocumentRow[]} */
   const rows = []
   /**

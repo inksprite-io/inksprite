@@ -18,6 +18,7 @@
 
 import { withFrontmatter, readFrontmatter } from './frontmatter.js'
 import { countWords } from '@/utils/wordCount.js'
+import { isTime } from '@/utils/times.js'
 
 /** @typedef {import('../types/models.js').Document} Document */
 
@@ -82,11 +83,11 @@ function fieldsOf(document, carry) {
     if (LEFT_OUT.has(key) || doc[key] === undefined) continue
     fields[key] = doc[key]
   }
-  // Only a time that is a date: a row from somebody else's device can hold
-  // any number, and the file would not be written at all.
+  // Only a time a file can hold and read back: a row from somebody else's
+  // device can hold any number, and past the year 9999 the file would read
+  // back as one with no id (`utils/times.js`).
   for (const key of TIMES) {
-    const date = typeof doc[key] === 'number' ? new Date(doc[key]) : null
-    if (date && !Number.isNaN(date.getTime())) fields[key] = date
+    if (isTime(doc[key])) fields[key] = new Date(doc[key])
   }
   return fields
 }

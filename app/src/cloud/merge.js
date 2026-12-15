@@ -29,6 +29,7 @@
 import { diff3 } from '@/utils/diff.js'
 import { countWords } from '@/utils/wordCount.js'
 import { stableJson } from './crypto.js'
+import { isTime } from '@/utils/times.js'
 
 /**
  * The text that lost a clash: the other device's, whole.
@@ -81,11 +82,9 @@ const own = (holder, key) =>
     ? holder[key]
     : undefined
 
-/** The latest time a date can hold, in ms: past it, `new Date` is no date. */
-const LATEST_TIME = 8.64e15
-
 /**
- * A time a row holds under a key, or 0 where it holds none a date can hold.
+ * A time a row holds under a key, or 0 where it holds none a row can keep
+ * (`utils/times.js`).
  *
  * @param {any} row
  * @param {string} key
@@ -93,7 +92,7 @@ const LATEST_TIME = 8.64e15
  */
 const timeOf = (row, key) => {
   const value = own(row, key)
-  return typeof value === 'number' && value > 0 && value <= LATEST_TIME ? value : 0
+  return isTime(value) ? value : 0
 }
 
 /**
