@@ -3,10 +3,10 @@
  * @description Times as a row keeps them: milliseconds since 1970.
  *
  * A row from another device may hold any number as a time. A time past the
- * year 9999 is still a date, but the desktop library writes it into a file's
- * front matter with a sign and six figures, which reads back as no date at
- * all, and the file as one with no id. So a time is only taken as one up to
- * the end of that year.
+ * year 9999 is still a date, but the desktop library would write it into a
+ * file's front matter with a sign and six figures, which reads back as no
+ * date at all, and the file as one with no id. So a time is only taken as
+ * one up to the end of that year.
  */
 
 /** The last moment a time is taken for: the end of the year 9999. */

@@ -49,10 +49,10 @@ const DAY = 24 * 60 * 60 * 1000
 export function documentRows(childrenOf, rootId) {
   const now = Date.now()
   /**
-   * A time as the list shows it, as a row another device synced may hold
-   * anything: none that isn't one, and none more than a day ahead of now,
-   * which would hold a document at the top of the latest for good. A clock
-   * a little ahead of this one's shows as now.
+   * A time as the list shows it. A row another device synced may hold
+   * anything, so the list shows no time that isn't one, and none more than a
+   * day ahead of now, which would hold a document at the top of the latest for good. A
+   * clock a little ahead of this one's shows as now.
    *
    * @param {unknown} time
    * @returns {number|undefined}

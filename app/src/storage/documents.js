@@ -18,7 +18,7 @@
 
 import { withFrontmatter, readFrontmatter } from './frontmatter.js'
 import { countWords } from '@/utils/wordCount.js'
-import { isTime } from '@/utils/times.js'
+import { LATEST_TIME, isTime } from '@/utils/times.js'
 
 /** @typedef {import('../types/models.js').Document} Document */
 
@@ -88,6 +88,9 @@ function fieldsOf(document, carry) {
   // back as one with no id (`utils/times.js`).
   for (const key of TIMES) {
     if (isTime(doc[key])) fields[key] = new Date(doc[key])
+    // A document in the trash stays there, whatever its time says: given the
+    // latest time a file can hold, it is never old enough to be emptied.
+    else if (key === 'trashed' && doc.trashed) fields.trashed = new Date(LATEST_TIME)
   }
   return fields
 }
