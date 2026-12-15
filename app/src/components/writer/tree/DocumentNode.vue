@@ -1182,7 +1182,7 @@ const manyItems = computed(() => {
   }
 
   if (items.length > 0) items.push({ separator: true })
-  items.push({ label: 'Delete', icon: 'pi pi-trash', command: trashSelected })
+  items.push({ label: 'Delete', icon: 'pi pi-trash', command: () => trashSelected() })
   return items
 })
 

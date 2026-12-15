@@ -1459,6 +1459,22 @@ describe('DocumentNode', () => {
       expect(wrapper.findComponent(DocumentNode).emitted('open')).toBeUndefined()
     })
 
+    it('leaves the selection to the document open after Delete from the menu of several', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      await rowNamed('Birch').trigger('click', { ctrlKey: true })
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+      await rowNamed('Ash').trigger('click', { ctrlKey: true })
+
+      const item = menuOf(ids.Birch)
+        .props('model')
+        .find(entry => entry.label === 'Delete')
+      // As PrimeVue calls a menu item's command.
+      item.command({ originalEvent: new window.MouseEvent('click'), item })
+      await flushPromises()
+
+      expect(selected()).toEqual(['Ash'])
+    })
+
     it('adds the rows up to one Shift-clicked, and changes that run alone on the next', async () => {
       outline({ activeDocumentId: ids.Ash })
 
