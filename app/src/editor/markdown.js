@@ -29,7 +29,9 @@
  * Text is escaped where the reference would leave it to come back as
  * something else: an entity as its character, an address in angle brackets as
  * a link, `1)` at the start of a line as a list, a `#` ending a heading as
- * its closing. A space between words is bold, italic or struck only where
+ * its closing. A tilde is escaped only where it could be read as
+ * strikethrough, here or elsewhere: beside another, or after a word, so
+ * "(~25 min)" is written as it is. A space between words is bold, italic or struck only where
  * the words on both sides of it are: one left in bold after bold italic
  * would sit between the delimiters, and markdown would read them as text.
  *
@@ -659,6 +661,48 @@ function escapeMore(text, startOfLine, endsHeading) {
   return out
 }
 
+/** What escaped text is written as, a character at a time: escaped or not. */
+const WRITTEN = /\\[\s\S]|[\s\S]/gu
+
+/** Whitespace and punctuation as CommonMark has them, to tell a delimiter's flanks. */
+const SPACE = /\s/u
+const PUNCTUATION = /[\p{P}\p{S}]/u
+
+/**
+ * The text's tildes, which the reference escapes every one of, left bare
+ * where nothing reads them as strikethrough: "Light (~25 min)" stays as it
+ * is. markdown-it, and so the editor, strikes through only between runs of
+ * two, so a tilde beside another stays escaped. GitHub and others strike
+ * through between single tildes too, so one that could close a run stays
+ * escaped as well: one after a word, as in `10~20 and 30~40`. At either end
+ * of the text, what is written beside it is the line's start or end, a
+ * mark's delimiter, or another text that may end or start with a tilde, so
+ * `before` and `after` stand in for it where it is known, and a tilde there
+ * stays escaped where it isn't.
+ *
+ * @param {string} text - Escaped
+ * @param {string|null} before - What is written before the text, or null if not known
+ * @param {string|null} after - What is written after it, or null if not known
+ * @returns {string}
+ */
+function withBareTildes(text, before, after) {
+  if (!text.includes('\\~')) return text
+  const written = text.match(WRITTEN) ?? []
+  const chars = written.map(piece => (piece[0] === '\\' ? piece.slice(1) : piece))
+  return written
+    .map((piece, i) => {
+      if (piece !== '\\~') return piece
+      const left = i > 0 ? chars[i - 1] : before
+      const right = i + 1 < chars.length ? chars[i + 1] : after
+      if (left === null || right === null || left === '~' || right === '~') return piece
+      const closes =
+        !SPACE.test(left) &&
+        (!PUNCTUATION.test(left) || SPACE.test(right) || PUNCTUATION.test(right))
+      return closes ? piece : '~'
+    })
+    .join('')
+}
+
 /**
  * A callout's marker as it was written, at the start of a block: `[!roll]`,
  * which the reference escapes as it does any bracket. Followed by a space or
@@ -822,7 +866,17 @@ export const serializer = new LinearSerializer(
       const afterBreak = index > 0 && parent.child(index - 1).type.name === 'hard_break'
       const startOfLine = Boolean(atBlockStart) || afterBreak
       const endsHeading = parent.type.name === 'heading' && endsLine(parent, index)
-      const escaped = escapeMore(state.esc(node.text || '', startOfLine), startOfLine, endsHeading)
+      // Beside the text, the line's start or end, or a mark's delimiter; a
+      // strikethrough's is tildes.
+      const struck = node.marks.some(mark => mark.type === schema.marks.strikethrough)
+      const outside = node.marks.length > 0 ? '*' : ' '
+      const before = (startOfLine || index === 0) && !struck ? outside : null
+      const after = endsLine(parent, index) && !struck ? outside : null
+      const escaped = withBareTildes(
+        escapeMore(state.esc(node.text || '', startOfLine), startOfLine, endsHeading),
+        before,
+        after
+      )
       const text = atBlockStart && index === 0 ? withCalloutMarker(escaped) : escaped
       state.text(dollarsIn(state, text), false)
     },

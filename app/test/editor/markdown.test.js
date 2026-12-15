@@ -474,6 +474,46 @@ describe('serializeMarkdown', () => {
     expect(serializeMarkdown(broken)).toBe('## Take \\#')
   })
 
+  it('writes a tilde as it is where nothing reads it as strikethrough', () => {
+    expect(settle('Light (\\~25 min), Comprehend Languages (\\~25 min).')).toBe(
+      'Light (~25 min), Comprehend Languages (~25 min).'
+    )
+    expect(settle('\\~25 min left, about \\~')).toBe('~25 min left, about ~')
+    expect(settle('- \\~3 torches\n- **\\~4** ropes')).toBe('- ~3 torches\n- **~4** ropes')
+    expect(settle('| a |\n| --- |\n| \\~5 |')).toBe('| a |\n| --- |\n| ~5 |')
+    expect(settle('a back\\\\slash and a \\\\\\~tilde')).toBe('a back\\\\slash and a \\\\~tilde')
+  })
+
+  it('keeps a tilde escaped where it could be read as strikethrough', () => {
+    // Two together are a delimiter to the editor, and one after a word could
+    // close one to GitHub, which strikes through between single tildes.
+    expect(settle('two \\~\\~ together')).toBe('two \\~\\~ together')
+    expect(settle('10\\~20 and 30\\~40')).toBe('10\\~20 and 30\\~40')
+    expect(settle('hello\\~')).toBe('hello\\~')
+
+    // Beside a strikethrough's own tildes, inside it or out.
+    const strike = schema.marks.strikethrough.create()
+    const doc = schema.node('doc', null, [
+      schema.node('paragraph', null, [schema.text('~struck', [strike]), schema.text('~ not')]),
+    ])
+    const { markdown, doc: back } = roundTrip(doc)
+    expect(markdown).toBe('~~\\~struck~~\\~ not')
+    expect(back.eq(doc)).toBe(true)
+  })
+
+  it('reads back every text of tildes as it was written', () => {
+    let texts = ['']
+    const all = []
+    for (let length = 1; length <= 4; length++) {
+      texts = texts.flatMap(text => ['~', 'a', '1', '(', ' ', '\\'].map(c => text + c))
+      all.push(...texts.filter(text => text.includes('~') && !/^ | $/.test(text)))
+    }
+    for (const text of all) {
+      const doc = schema.node('doc', null, [schema.node('paragraph', null, [schema.text(text)])])
+      expect(parseMarkdown(serializeMarkdown(doc)).textContent).toBe(text)
+    }
+  })
+
   it('writes a space without the bold or italic the text after it lacks', () => {
     const strong = schema.marks.strong.create()
     const em = schema.marks.em.create()
@@ -717,6 +757,7 @@ describe('round trip', () => {
     italic: '*italic*',
     code: '`code`',
     strike: '~~gone~~',
+    tildes: 'Light (~25 min), ~~gone~~, 10\\~20 and \\~\\~',
     link: '[link](https://example.com)',
     'picture alone': '![A map of the quarter](.images/doc_a1/market%20map.png)',
     'picture in a sentence': 'The gate ![](Maps/gate.png) stood open.',
