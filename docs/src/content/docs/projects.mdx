@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: Switch between projects, arrange a project's documents, get back what you deleted, export your work as files, and back up everything.
+description: Switch between projects, open a document by its name, arrange a project's documents, get back what you deleted, export your work as files, and back up everything.
 ---
 
 import Screenshot from '../../components/Screenshot.astro';
@@ -11,10 +11,12 @@ its chats.
 ## Switch projects
 
 Click **Projects**, the menu at the top left of the outline. **Recent projects**
-lists the ones you edited last, and **Projects…** lists them all in a
-table: search it by name, and click a column to sort by name, last edited or
-created. Click a project to open it where you left it, or hold Command or Ctrl
-to open it in a new window. inksprite starts on the project you were last in.
+lists the ones you edited last, and **Projects…**, or <kbd>⌘</kbd> <kbd>⇧</kbd>
+<kbd>O</kbd> (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>O</kbd> on Windows and
+Linux), lists them all in a table: search it by name, and click a column to
+sort by name, last edited or created. Click a project to open it where you left
+it, or hold Command or Ctrl to open it in a new window. inksprite starts on the
+project you were last in.
 Once you [share](/sync/#share-a-project) projects, the table also says whose
 each one is and who else is in it, and starts with any invitations waiting.
 
@@ -35,6 +37,21 @@ A project with a name another already has gets a number: a second
 *Thief* is *Thief (2)*.
 
 <Screenshot name="projects-switcher" alt="The table of projects, with when each was last edited and created" />
+
+## Open a document by its name
+
+Press <kbd>⌘</kbd> <kbd>O</kbd> (<kbd>Ctrl</kbd> <kbd>O</kbd> on Windows and
+Linux) for **Open document**, a table of every document in the project by its
+path, such as *Draft/Chapter 2*, with when each was last edited and created. In
+the desktop app it's also **File** › **Open Document…**.
+
+Type words of a document's name, or of a folder it's in, to find it: documents
+with the words in their own names come first. Click a column to sort by it.
+The table shows 500 documents at most, so type to find the rest.
+
+Click a document, or choose it with <kbd>↑</kbd> and <kbd>↓</kbd> and press
+<kbd>Enter</kbd>, to open it in a tab that stays open. To start with, the top
+document other than the one you're in is chosen, so <kbd>Enter</kbd> opens it.
 
 ## Project settings
 
@@ -82,6 +99,24 @@ opens if you hold it there. Drop it between two rows to put it in their
 folder. The folder it would go into is shaded while you drag. In a folder kept
 in order, it stays where you drop it.
 
+### Select several rows
+
+Hold <kbd>⌘</kbd> (<kbd>Ctrl</kbd> on Windows and Linux) and click rows to
+select several, or click one again to leave it out. Hold <kbd>Shift</kbd> and
+click to add every row from the last one you picked to the one you click;
+before you've picked one, they start from the document that's open.
+<kbd>Shift</kbd> with <kbd>↑</kbd> or <kbd>↓</kbd>
+adds rows as you move. Until you pick, the document that's open is the one
+selected.
+
+Right-click any of them to delete them all, hide them from chats or, in a
+project you share only some documents of, share them. Drag one and the rest
+come with it, to just after it.
+
+<kbd>Esc</kbd>, a click without <kbd>⌘</kbd> or <kbd>Shift</kbd>, or opening
+another document anywhere, goes back to selecting just the document that's
+open.
+
 ### Documents that hold others
 
 Some documents hold others, as a folder does: a book you import holds its
@@ -119,23 +154,27 @@ moved, imported or copied into a folder that has its name gets a number:
   [PDFs, Images, and Ebooks](/files/).
 
 From the keyboard, the arrow keys move along the outline and open and close
-folders, and <kbd>Enter</kbd> opens a document.
+folders, and <kbd>Enter</kbd> opens a document. The row you move to is the one
+selected. See [Keyboard Shortcuts](/keyboard-shortcuts/#the-outline) for the
+rest.
 
 ### Undo
 
 <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows and Linux)
 in the outline takes back the last rename, move, delete or new document, and
 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Shift</kbd>
-<kbd>Z</kbd>) does it again. Taking back a new document moves it, and
-whatever you wrote in it, to the trash. In the editor the same keys
-undo your typing.
+<kbd>Z</kbd>) does it again. A delete or a move of several rows is one step.
+Taking back a new document moves it, and whatever you wrote in it, to the
+trash. In the editor the same keys undo your typing.
 
 ## Delete and the trash
 
-Choose **Delete** from the row's menu. A folder goes with everything in it. To
-delete a whole project and its chats, choose **Remove** from
-**Projects** or the project's menu, and **Undo** in the notice that follows
-brings it back. A chat is deleted from its menu in the
+Choose **Delete** from the row's menu, or select the row and press
+<kbd>⌘</kbd> <kbd>Backspace</kbd> (<kbd>Delete</kbd> on Windows and Linux). To
+delete several at once, [select them](#select-several-rows) first. A folder goes
+with everything in it. To delete a whole project and its chats, choose
+**Remove** from **Projects** or the project's menu, and **Undo** in the notice
+that follows brings it back. A chat is deleted from its menu in the
 [chat list](/chats/#the-chat-list).
 
 Nothing asks first: what you delete goes to the trash, and is kept there for

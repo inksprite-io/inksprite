@@ -1,6 +1,7 @@
 /* global Event */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import { setActivePinia, createPinia } from 'pinia'
 import { unzipSync } from 'fflate'
 import PrimeVue from 'primevue/config'
@@ -98,13 +99,14 @@ const mountNode = (documentId, props = {}) =>
 
 /**
  * A node inside a tree on the page, so that the arrows have rows to move
- * between and focus somewhere to go.
+ * between and focus somewhere to go, with the badge a drag of several shows.
  */
 const mountInTree = (documentId, props = {}) =>
   mount(
     {
       components: { DocumentNode },
-      template: '<div role="tree"><DocumentNode v-bind="$attrs" /></div>',
+      template:
+        '<div data-document-tree><div role="tree"><DocumentNode v-bind="$attrs" /></div><div data-drag-count /></div>',
       inheritAttrs: false,
     },
     {
@@ -295,6 +297,46 @@ describe('DocumentNode', () => {
     const first = id => mountNode(id).find('.group').element.firstElementChild
     expect(first(act.id).tagName).toBe('BUTTON')
     expect(first(chapter.id).hasAttribute('data-node-icon')).toBe(true)
+    // In boxes of one width, so the two are in one column.
+    expect(first(act.id).classList).toContain('w-4')
+    expect(first(chapter.id).classList).toContain('w-4')
+  })
+
+  describe('set in by depth', () => {
+    /** Where a row starts, in pixels. */
+    const insetOf = (wrapper, id) => parseInt(row(wrapper, id).element.style.paddingLeft, 10)
+    /** The list of what a folder holds. */
+    const listOf = (wrapper, id) => wrapper.find(`[role="group"][data-folder-id="${id}"]`).element
+
+    it('sets each level in by as much again, the project at the edge', () => {
+      const act = api.createFolder('manuscript_story_1', 'First Act')
+      const scene = api.createTextDocument(act.id, 'Scene')
+      const wrapper = mountInTree('root_story_1')
+
+      expect(insetOf(wrapper, 'root_story_1')).toBe(4)
+      expect(insetOf(wrapper, 'manuscript_story_1')).toBe(20)
+      expect(insetOf(wrapper, act.id)).toBe(36)
+      expect(insetOf(wrapper, scene.id)).toBe(52)
+      wrapper.unmount()
+    })
+
+    it('draws a folder’s line down from under its twisty, beside what it holds', () => {
+      const act = api.createFolder('manuscript_story_1', 'First Act')
+      const scene = api.createTextDocument(act.id, 'Scene')
+      const wrapper = mountInTree('root_story_1')
+      const list = listOf(wrapper, act.id)
+      const guide = parseInt(list.style.getPropertyValue('--tree-guide'), 10)
+      const twisty = insetOf(wrapper, act.id)
+
+      // Inside the twisty's box, which is 16 pixels wide, at its middle.
+      expect(guide).toBe(twisty + 7)
+      expect(list.classList).toContain('tree-guide')
+      // A row dragged into the list is drawn where the list's own rows are.
+      expect(parseInt(list.style.getPropertyValue('--tree-indent'), 10)).toBe(
+        insetOf(wrapper, scene.id)
+      )
+      wrapper.unmount()
+    })
   })
 
   it('keeps a rename, a delete and a drag to take back', async () => {
@@ -542,6 +584,9 @@ describe('DocumentNode', () => {
 
     expect(active.find('.group').classes()).toContain('bg-surface-200')
     expect(inactive.find('.group').classes()).not.toContain('bg-surface-200')
+    // The pointer over a row tints it a shade lighter, and a selected row not at all.
+    expect(inactive.find('.group').classes()).toContain('hover:bg-surface-150')
+    expect(active.find('.group').classes()).not.toContain('hover:bg-surface-150')
   })
 
   it('marks the folders the active document is in, but not the project', () => {
@@ -1349,6 +1394,292 @@ describe('DocumentNode', () => {
     })
   })
 
+  // Off a Mac, as the tests run: Control picks a row, and Delete deletes.
+  // DocumentNode.mac.test.js has a Mac's keys.
+  describe('selecting several rows', () => {
+    /** The documents in notes, which sorts them by name. @type {Record<string, string>} */
+    let ids
+    /** @type {import('@vue/test-utils').VueWrapper<any>|null} */
+    let wrapper = null
+
+    beforeEach(() => {
+      ids = Object.fromEntries(
+        ['Ash', 'Birch', 'Cedar', 'Elm'].map(title => [
+          title,
+          api.createTextDocument('notes_story_1', title).id,
+        ])
+      )
+    })
+
+    afterEach(() => {
+      wrapper?.unmount()
+      wrapper = null
+    })
+
+    /** The whole outline, on the page. */
+    const outline = (props = {}) => (wrapper = mountInTree('root_story_1', props))
+
+    /** @param {string} title */
+    const rowNamed = title => wrapper.find(`[role="treeitem"][aria-label="${title}"]`)
+
+    /** The rows tinted as selected, by title, top to bottom. */
+    const selected = () =>
+      wrapper
+        .findAll('[role="treeitem"][aria-selected="true"]')
+        .map(selectedRow => selectedRow.attributes('aria-label'))
+
+    /** Press a key where the focus is, as the keyboard does. */
+    const press = async (key, fields = {}) => {
+      const event = new window.KeyboardEvent('keydown', {
+        key,
+        bubbles: true,
+        cancelable: true,
+        ...fields,
+      })
+      document.activeElement.dispatchEvent(event)
+      await flushPromises()
+      return event
+    }
+
+    /** @param {string} id */
+    const menuOf = id =>
+      wrapper
+        .findAllComponents(DocumentNode)
+        .find(node => node.props('documentId') === id)
+        .findComponent({ name: 'ContextMenu' })
+
+    it('adds a row to the document open on Control-click, and takes one out, opening nothing', async () => {
+      outline({ activeDocumentId: ids.Ash })
+
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+      expect(selected()).toEqual(['Ash', 'Cedar'])
+
+      await rowNamed('Ash').trigger('click', { ctrlKey: true })
+      expect(selected()).toEqual(['Cedar'])
+      expect(wrapper.findComponent(DocumentNode).emitted('open')).toBeUndefined()
+    })
+
+    it('adds the rows up to one Shift-clicked, and changes that run alone on the next', async () => {
+      outline({ activeDocumentId: ids.Ash })
+
+      await rowNamed('Elm').trigger('click', { ctrlKey: true })
+      await rowNamed('Birch').trigger('click', { shiftKey: true })
+      expect(selected()).toEqual(['Ash', 'Birch', 'Cedar', 'Elm'])
+
+      await rowNamed('Cedar').trigger('click', { shiftKey: true })
+      expect(selected()).toEqual(['Ash', 'Cedar', 'Elm'])
+      expect(wrapper.findComponent(DocumentNode).emitted('open')).toBeUndefined()
+    })
+
+    it('goes back to the document a plain click opens', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+
+      await rowNamed('Elm').trigger('click')
+
+      expect(wrapper.findComponent(DocumentNode).emitted('open')).toEqual([[ids.Elm]])
+      expect(selected()).toEqual(['Ash'])
+    })
+
+    it('adds the rows passed with Shift and an arrow, from the row with the focus, not the document open', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      rowNamed('Birch').element.focus()
+
+      await press('ArrowDown', { shiftKey: true })
+      expect(selected()).toEqual(['Birch', 'Cedar'])
+      expect(document.activeElement).toBe(rowNamed('Cedar').element)
+
+      await press('ArrowDown', { shiftKey: true })
+      expect(selected()).toEqual(['Birch', 'Cedar', 'Elm'])
+
+      await press('ArrowUp', { shiftKey: true })
+      await press('ArrowUp', { shiftKey: true })
+      expect(selected()).toEqual(['Birch'])
+    })
+
+    it('takes the selection with the focus on a plain arrow, Home and End, and into and out of a folder', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      await rowNamed('Birch').trigger('click', { ctrlKey: true })
+      rowNamed('Birch').element.focus()
+
+      // In place of the several selected, as in Finder.
+      await press('ArrowDown')
+      expect(selected()).toEqual(['Cedar'])
+
+      await press('End')
+      expect(selected()).toEqual(['Elm'])
+
+      await press('ArrowLeft')
+      expect(document.activeElement).toBe(rowNamed('notes').element)
+      expect(selected()).toEqual(['notes'])
+
+      await press('ArrowRight')
+      expect(selected()).toEqual(['Ash'])
+
+      // The project's own row is never selected, so nothing is.
+      await press('Home')
+      expect(document.activeElement).toBe(rowNamed('My Novel').element)
+      expect(selected()).toEqual([])
+    })
+
+    it('goes back to the document open on Escape, and leaves Escape alone with nothing picked', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      rowNamed('Cedar').element.focus()
+      expect((await press('Escape')).defaultPrevented).toBe(false)
+
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+      expect((await press('Escape')).defaultPrevented).toBe(true)
+
+      expect(selected()).toEqual(['Ash'])
+    })
+
+    it('deletes what is selected on Delete, as one step, and selects the row the focus goes to', async () => {
+      const history = useTreeHistory('story_1')
+      outline()
+      await rowNamed('Birch').trigger('click', { ctrlKey: true })
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+      rowNamed('Cedar').element.focus()
+
+      expect((await press('Delete')).defaultPrevented).toBe(true)
+
+      expect(api.get(ids.Birch)).toBeNull()
+      expect(api.get(ids.Cedar)).toBeNull()
+      expect(document.querySelector('.p-confirmdialog')).toBeNull()
+      expect(history.labelOf(history.nextUndo())).toBe('Delete 2 items')
+      expect(document.activeElement).toBe(rowNamed('Elm').element)
+      expect(selected()).toEqual(['Elm'])
+
+      // And the key goes on from there.
+      await press('Delete')
+      expect(api.get(ids.Elm)).toBeNull()
+      expect(selected()).toEqual(['Ash'])
+    })
+
+    it('deletes nothing on Delete from a row with the focus but not the tint', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      // A folder clicked twists, and is not selected.
+      await rowNamed('manuscript').trigger('click')
+      rowNamed('manuscript').element.focus()
+      await press('Delete')
+
+      rowNamed('My Novel').element.focus()
+      await press('Delete')
+
+      expect(api.get('manuscript_story_1')).not.toBeNull()
+      expect(api.trashed.value).toEqual([])
+    })
+
+    it('offers on the menu of any row selected what can be done to them all', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+      const labels = () =>
+        menuOf(ids.Cedar)
+          .props('model')
+          .map(item => item.label)
+      expect(labels()).toEqual(['Hide from all chats', undefined, 'Delete'])
+
+      menuOf(ids.Cedar)
+        .props('model')
+        .find(item => item.label === 'Hide from all chats')
+        .command()
+      await nextTick()
+      expect([ids.Ash, ids.Birch, ids.Cedar].map(id => api.isHidden(id))).toEqual([
+        true,
+        false,
+        true,
+      ])
+      expect(labels()[0]).toBe('Unhide in all chats')
+
+      menuOf(ids.Ash)
+        .props('model')
+        .find(item => item.label === 'Delete')
+        .command()
+      expect(api.get(ids.Ash)).toBeNull()
+      expect(api.get(ids.Cedar)).toBeNull()
+      expect(api.get(ids.Birch)).not.toBeNull()
+    })
+
+    it('lets the selection go on a right-click outside it, which opens that row’s own menu', async () => {
+      outline({ activeDocumentId: ids.Ash })
+      await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+
+      await rowNamed('Elm').trigger('contextmenu')
+
+      expect(selected()).toEqual(['Ash'])
+      expect(
+        menuOf(ids.Elm)
+          .props('model')
+          .map(item => item.label)
+      ).toContain('Rename')
+    })
+
+    describe('dragged', () => {
+      const notesList = () =>
+        wrapper
+          .findAllComponents({ name: 'Draggable' })
+          .find(list => list.attributes('data-folder-id') === 'notes_story_1')
+      /** What the lists move about: a row's node. */
+      const itemOf = title => rowNamed(title).element.parentElement
+
+      it('carries the rest of the selection, dimmed where it was, to just after the row dropped', async () => {
+        const history = useTreeHistory('story_1')
+        outline()
+        await rowNamed('Birch').trigger('click', { ctrlKey: true })
+        await rowNamed('Elm').trigger('click', { ctrlKey: true })
+        const list = notesList()
+        const item = itemOf('Birch')
+
+        // Under the pointer, how many go.
+        const data = { setData: vi.fn(), setDragImage: vi.fn() }
+        const setData = list.vm.$attrs.setData ?? list.vm.$attrs['set-data']
+        setData(data, item)
+        const badge = wrapper.find('[data-drag-count]').element
+        expect(badge.textContent).toBe('2')
+        expect(data.setDragImage).toHaveBeenCalledWith(badge, -8, -8)
+
+        list.vm.$emit('start', { item })
+        await nextTick()
+        expect(rowNamed('Elm').classes()).toContain('opacity-50')
+        expect(rowNamed('Cedar').classes()).not.toContain('opacity-50')
+
+        api.moveInto('manuscript_story_1', ids.Birch)
+        list.vm.$emit('end', { item })
+        await nextTick()
+
+        expect(api.childrenOf('manuscript_story_1').map(child => child.title)).toEqual([
+          'Birch',
+          'Elm',
+        ])
+        expect(rowNamed('Elm').classes()).not.toContain('opacity-50')
+        expect(history.labelOf(history.nextUndo())).toBe('Move 2 items')
+        history.undo()
+        expect(api.childrenOf('notes_story_1').map(child => child.title)).toEqual([
+          'Ash',
+          'Birch',
+          'Cedar',
+          'Elm',
+        ])
+      })
+
+      it('drags a row outside the selection alone, letting the selection go', async () => {
+        outline({ activeDocumentId: ids.Ash })
+        await rowNamed('Elm').trigger('click', { ctrlKey: true })
+        const list = notesList()
+        const item = itemOf('Cedar')
+
+        list.vm.$emit('start', { item })
+        await nextTick()
+        expect(selected()).toEqual(['Ash'])
+        expect(rowNamed('Elm').classes()).not.toContain('opacity-50')
+
+        api.moveInto('manuscript_story_1', ids.Cedar)
+        list.vm.$emit('end', { item })
+
+        expect(api.get(ids.Elm).parentId).toBe('notes_story_1')
+      })
+    })
+  })
+
   describe('a file', () => {
     const fileNode = (mime, content = '') =>
       useDocumentsStore().createDocument({
@@ -2079,6 +2410,37 @@ describe('DocumentNode in a project shared with only some of its documents', () 
     expect(store.getDocument(arrival.id).unshared).toBe(false)
     expect(store.getDocument(chapter.id).unshared).toBe(false)
     expect(store.getDocument(escape.id).unshared).toBe(true)
+  })
+
+  it('shares several selected together, while any of them is unshared, and stops', async () => {
+    const chapter = api.createTextDocument('root_story_1', 'Chapter 1')
+    const plan = api.createTextDocument('root_story_1', 'The plan')
+    const other = api.createTextDocument('root_story_1', 'Other')
+    unshare(plan.id)
+    unshare(other.id)
+    const wrapper = mountInTree('root_story_1', { activeDocumentId: chapter.id })
+    await row(wrapper, plan.id).trigger('click', { ctrlKey: true })
+    const menu = () =>
+      wrapper
+        .findAllComponents(DocumentNode)
+        .find(node => node.props('documentId') === plan.id)
+        .findComponent({ name: 'ContextMenu' })
+        .props('model')
+
+    menu()
+      .find((/** @type {any} */ item) => item.label === 'Share')
+      .command()
+    await wrapper.vm.$nextTick()
+    expect(store.getDocument(plan.id).unshared).toBe(false)
+    expect(store.getDocument(other.id).unshared).toBe(true)
+
+    menu()
+      .find((/** @type {any} */ item) => item.label === 'Stop sharing')
+      .command()
+    await wrapper.vm.$nextTick()
+    expect(store.getDocument(chapter.id).unshared).toBe(true)
+    expect(store.getDocument(plan.id).unshared).toBe(true)
+    wrapper.unmount()
   })
 
   it('marks its rows and offers to stop sharing one before anyone else is in the project', () => {

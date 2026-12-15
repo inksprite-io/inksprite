@@ -57,6 +57,7 @@
  * - **useNearTurns** - Which of a chat's turns are in the page: those near the screen, the newest two, and any with an editor open; plus the state a turn keeps while it is away
  * - **useSettingsPanel** - Opening the settings, on a section and a part of it, from anywhere in the writer
  * - **useProjectsDialog** - Opening Projects…, the table of every project, from anywhere in the writer
+ * - **useOpenDocumentDialog** - Opening Open document, the table of the project's documents by path, from anywhere in the writer
  * - **useCardLibraryPanel** - Opening the card library, to browse or to pick a card for a folder, from anywhere in the writer
  * - **useSidebarTab** - Showing a sidebar list, such as the narration, from anywhere in the writer
  * - **useEditorRequest** - Showing the editor, having opened a tab in it, from anywhere in the writer
@@ -78,6 +79,8 @@
  *   one held over opens; the folder a drop would go into, shown whole
  * - **useTreeHistory** - Command-Z and Shift-Command-Z for what the writer does in the outline:
  *   making, renaming, moving and deleting documents
+ * - **useTreeSelection** - The rows selected in a project's outline, to delete, drag, share and hide together:
+ *   the document open until others are picked, with Command- or Shift-click and the arrows
  * - **useFindKey** - Command-F (Control-F off a Mac) opens the find of the panel the writer is in
  * - **useMenuCommands** - What the desktop app's menu asks of the writer, done: a new document or chat, the
  *   tab the writer is in closed, reopened or stepped from, the projects and the settings; the terminal's

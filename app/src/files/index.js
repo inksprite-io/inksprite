@@ -23,6 +23,8 @@
  *   markdown as data URIs or held in a Word file: taken out with a marker
  *   where each was, then made the new document's own
  * - **inspect** - A file looked at: what it is, and what text is in it
+ * - **icon** - What a document that is not a folder is drawn as wherever documents are
+ *   listed: a page, or the kind of file it is
  * - **write** - A file written into the project as a document, bytes and all,
  *   and its text read out again on request
  * - **download** - The file handed back, named as it came in

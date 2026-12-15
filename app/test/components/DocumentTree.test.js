@@ -846,4 +846,127 @@ describe('DocumentTree undo', () => {
     expect(api.get(chapter.id).title).toBe('Vess')
     expect(toastAdd).not.toHaveBeenCalled()
   })
+
+  describe('the selection', () => {
+    const selected = () =>
+      [...document.querySelectorAll('[role="treeitem"][aria-selected="true"]')].map(row =>
+        row.getAttribute('aria-label')
+      )
+
+    it('goes to the row a step brings back', async () => {
+      const open = api.createTextDocument(api.root.value.id, 'Elara')
+      const gone = api.createTextDocument(api.root.value.id, 'Mira')
+      history.trash(gone.id)
+      await mountOnPage()
+      await wrapper.setProps({ documentId: open.id })
+      rowOf(open.id).focus()
+
+      press('z')
+      await flushPromises()
+
+      expect(document.activeElement).toBe(rowOf(gone.id))
+      expect(selected()).toEqual(['Mira'])
+    })
+
+    it('stays where it was when the row comes back inside a shut folder', async () => {
+      const open = api.createTextDocument(api.root.value.id, 'Elara')
+      const folder = api.createFolder(api.root.value.id, 'Places')
+      const gone = api.createTextDocument(folder.id, 'Harbor')
+      history.trash(gone.id)
+      await mountOnPage()
+      await wrapper.setProps({ documentId: open.id })
+      await wrapper
+        .find(`[data-document-id="${folder.id}"] button[aria-label="Collapse"]`)
+        .trigger('click')
+      rowOf(open.id).focus()
+
+      press('z')
+      await flushPromises()
+
+      expect(api.get(gone.id)?.parentId).toBe(folder.id)
+      expect(selected()).toEqual(['Elara'])
+    })
+  })
+})
+
+describe('DocumentTree selection', () => {
+  /** @type {ReturnType<typeof useDocuments>} */
+  let api
+  /** @type {Record<string, string>} */
+  let ids
+  /** @type {import('@vue/test-utils').VueWrapper<any>|null} */
+  let wrapper = null
+
+  beforeEach(async () => {
+    setActivePinia(createPinia())
+    clearDocumentInstances()
+    clearChatsInstances()
+    vi.clearAllMocks()
+    api = useDocuments('story_1')
+    await api.init()
+    ids = Object.fromEntries(
+      ['Ash', 'Birch', 'Cedar'].map(title => [
+        title,
+        api.createTextDocument(api.root.value.id, title).id,
+      ])
+    )
+    wrapper = mount(DocumentTree, {
+      props: { storyId: 'story_1', documentId: ids.Ash },
+      attachTo: document.body,
+      global: {
+        plugins: [PrimeVue, ConfirmationService, ToastService],
+        directives: { tooltip: Tooltip },
+        stubs: { ProjectMenu },
+      },
+    })
+    await flushPromises()
+  })
+
+  afterEach(() => {
+    wrapper?.unmount()
+    wrapper = null
+  })
+
+  /** @param {string} title */
+  const rowNamed = title => wrapper.find(`[role="treeitem"][aria-label="${title}"]`)
+
+  const selected = () =>
+    wrapper
+      .findAll('[role="treeitem"][aria-selected="true"]')
+      .map(row => row.attributes('aria-label'))
+
+  it('is the document open, and the rows picked are kept as the click reaches the outline', async () => {
+    expect(selected()).toEqual(['Ash'])
+
+    await rowNamed('Birch').trigger('click', { ctrlKey: true })
+    await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+
+    expect(selected()).toEqual(['Ash', 'Birch', 'Cedar'])
+  })
+
+  it('goes back to the document open when another is opened, from anywhere', async () => {
+    await rowNamed('Birch').trigger('click', { ctrlKey: true })
+
+    await wrapper.setProps({ documentId: ids.Cedar })
+
+    expect(selected()).toEqual(['Cedar'])
+  })
+
+  it('keeps the rows picked while the document clicked is opening', async () => {
+    await rowNamed('Birch').trigger('click')
+    expect(wrapper.emitted('open')).toEqual([[ids.Birch]])
+    await rowNamed('Cedar').trigger('click', { ctrlKey: true })
+
+    await wrapper.setProps({ documentId: ids.Birch })
+
+    expect(selected()).toEqual(['Birch', 'Cedar'])
+  })
+
+  it('goes back to the document open on a click under the rows', async () => {
+    await rowNamed('Birch').trigger('click', { ctrlKey: true })
+
+    await wrapper.find('[role="tree"]').trigger('click')
+
+    expect(selected()).toEqual(['Ash'])
+  })
 })

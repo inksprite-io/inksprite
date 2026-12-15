@@ -23,6 +23,7 @@
  * - **lineDiff** - What changed between two texts line by line, as a patch's hunks, for a model that has the first
  * - **compareNames** - Names in the order a person expects, numbers by value
  * - **projectList** - The projects as listed for picking one: found by name, and in an order
+ * - **documentList** - A project's documents as listed for opening one: by path, found by words of it, and in an order
  * - **siblingOrder** - The order a folder's children are shown in
  * - **trash** - How long the trash keeps what is in it, and which of a project's documents are there
  * - **versions** - When a document's version is due, and which go as they age
