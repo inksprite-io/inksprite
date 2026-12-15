@@ -1,5 +1,5 @@
 <template>
-  <ChatChip
+  <ChipButton
     v-bind="$attrs"
     ref="chip"
     :style="held ? { maxWidth: `${held}px` } : undefined"
@@ -32,7 +32,7 @@
       >
     </span>
     <span v-else class="truncate">Choose a model</span>
-  </ChatChip>
+  </ChipButton>
   <Popover
     :id="popoverId"
     ref="popover"
@@ -141,7 +141,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } fro
 import Button from 'primevue/button'
 import Popover from 'primevue/popover'
 import Select from 'primevue/select'
-import ChatChip from '../chats/ChatChip.vue'
+import ChipButton from '@/components/common/ChipButton.vue'
 import SlidersIcon from '@/components/icons/SlidersIcon.vue'
 import { useAIConfig } from '@/composables/useAIConfig'
 import { useApplicationState } from '@/composables/useApplicationState'

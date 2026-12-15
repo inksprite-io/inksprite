@@ -376,6 +376,45 @@ describe('CardLibrary', () => {
       await flushPromises()
       expect(detail().find('img[data-blurred]').exists()).toBe(true)
     })
+
+    it('shows them all from the eye beside the search, and blurs them again from it', async () => {
+      const maren = pictured('Maren', ['NSFW'])
+      pictured('Iska', ['nsfl'])
+      const wrapper = await mountLibrary()
+      const eye = () => wrapper.find('[data-action="blur-nsfw"]')
+      expect(eye().attributes('aria-label')).toBe('Blur NSFW pictures')
+      expect(eye().attributes('aria-pressed')).toBe('true')
+      expect(eye().find('i').classes()).toContain('pi-eye-slash')
+
+      await eye().trigger('click')
+      expect(eye().attributes('aria-pressed')).toBe('false')
+      expect(eye().find('i').classes()).toContain('pi-eye')
+      expect(blurredIn(wrapper)).toHaveLength(0)
+      expect(wrapper.findAll('[data-card] img')).toHaveLength(2)
+
+      // A card opened shows its picture as the grid did.
+      await wrapper.find(`[data-card="${maren}"]`).trigger('click')
+      await flushPromises()
+      expect(wrapper.find('[data-card-detail] img[data-blurred]').exists()).toBe(false)
+      expect(wrapper.find('[data-card-detail] img').exists()).toBe(true)
+      await wrapper.find('[data-action="back"]').trigger('click')
+      await flushPromises()
+
+      await eye().trigger('click')
+      expect(blurredIn(wrapper)).toHaveLength(2)
+    })
+
+    it('blurs them again the next time it opens, whatever the eye was left at', async () => {
+      pictured('Maren', ['NSFW'])
+      const first = await mountLibrary()
+      await first.find('[data-action="blur-nsfw"]').trigger('click')
+      expect(blurredIn(first)).toHaveLength(0)
+      first.unmount()
+
+      const again = await mountLibrary()
+      expect(again.find('[data-action="blur-nsfw"]').attributes('aria-pressed')).toBe('true')
+      expect(blurredIn(again).map(tile => tile.attributes('aria-label'))).toEqual(['Maren'])
+    })
   })
 
   describe("a card's menu", () => {

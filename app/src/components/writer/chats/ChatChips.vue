@@ -3,21 +3,21 @@
        runs on, its model and how hard it thinks, and whether its edits wait.
        The rest of the chat's settings are in the settings. -->
   <div class="@container flex items-center gap-1 min-w-0" data-chat-chips>
-    <ChatChip
+    <ChipButton
       :aria-label="`Profile: ${selectedProfile?.name ?? ''}`"
       :aria-controls="profileMenuId"
       data-chat-profile-chip
       @click="profileMenu?.toggle($event)"
     >
       <span class="truncate font-medium">{{ selectedProfile?.name }}</span>
-    </ChatChip>
+    </ChipButton>
     <ProfileMenu :id="profileMenuId" ref="profileMenu" :story-id="storyId" :chat-id="chatId" />
 
     <!-- The model and the edits to the right, the profile on its own to the
          left, in whatever room is left once each has all it needs. -->
     <ChatModelChip ref="modelChip" class="ml-auto" :story-id="storyId" :chat-id="chatId" />
 
-    <ChatChip
+    <ChipButton
       v-if="editsDocuments"
       :aria-label="`Document edits: ${editsName}`"
       :aria-controls="editsMenuId"
@@ -25,7 +25,7 @@
       @click="editsMenu?.toggle($event)"
     >
       <span class="truncate font-medium">{{ editsName }}</span>
-    </ChatChip>
+    </ChipButton>
     <Menu
       v-if="editsDocuments"
       :id="editsMenuId"
@@ -58,7 +58,7 @@
 <script setup>
 import { computed, ref, useId } from 'vue'
 import Menu from 'primevue/menu'
-import ChatChip from './ChatChip.vue'
+import ChipButton from '@/components/common/ChipButton.vue'
 import ChatModelChip from './ChatModelChip.vue'
 import ProfileMenu from './ProfileMenu.vue'
 import { useChatSettings } from '@/composables/useChatSettings'

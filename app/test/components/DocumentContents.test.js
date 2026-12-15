@@ -2,17 +2,19 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
 import { mount } from '@vue/test-utils'
+import PrimeVue from 'primevue/config'
 import DocumentContents from '@/components/writer/tree/DocumentContents.vue'
 import { useApplicationState } from '@/composables/useApplicationState'
+import { clearContents } from '@/composables/useContents.js'
 
 // What each document lists and where the writer is in it: the documents and
-// the views that say so are `useContents`'s own business.
+// the views that say so are `useContents`'s own business. What is folded is
+// kept there as it is in the app.
 const contents = reactive({ entries: {}, places: {} })
 const goToEntry = vi.fn()
-vi.mock('@/composables/useContents.js', () => ({
+vi.mock('@/composables/useContents.js', async importOriginal => ({
+  ...(await importOriginal()),
   goToEntry: (...args) => goToEntry(...args),
-  foldedIn: () => new Set(),
-  setFolded: () => {},
   useContents: () => ({
     entriesOf: id => contents.entries[id] ?? [],
     placeOf: id => contents.places[id] ?? -1,
@@ -51,7 +53,7 @@ const mountContents = (documentId = 'doc_1') =>
   mount(Panel, {
     props: { documentId },
     attachTo: document.body,
-    global: { stubs: { ScrollPanel } },
+    global: { plugins: [PrimeVue], directives: { tooltip: {} }, stubs: { ScrollPanel } },
   })
 
 const list = wrapper => wrapper.find('[data-contents-list]')
@@ -67,6 +69,7 @@ describe('DocumentContents', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    clearContents()
     contents.entries = { doc_1: HEIST, doc_2: [] }
     contents.places = {}
     setState('ui.contentsFolded', false)
@@ -378,5 +381,326 @@ describe('DocumentContents', () => {
     for (const row of rows(wrapper)) {
       expect(row.classes()).toEqual(expect.arrayContaining(['py-1', 'max-md:py-2.5']))
     }
+  })
+
+  describe('folding', () => {
+    const titles = wrapper => rows(wrapper).map(row => row.text())
+    /** The twisty before an entry, by the entry's place in the document. */
+    const twisty = (wrapper, index) =>
+      wrapper.find(`[data-contents-entry="${index}"] + [data-action="fold-entry"]`)
+    const foldAll = wrapper => wrapper.find('[data-action="fold-all"]')
+    const focused = () => document.activeElement?.getAttribute('data-contents-entry')
+
+    it('has a twisty on each entry that holds others, which folds it and opens it again', async () => {
+      const wrapper = mountContents()
+      expect(wrapper.findAll('[data-action="fold-entry"]')).toHaveLength(2)
+      expect(rows(wrapper).map(row => row.attributes('aria-expanded'))).toEqual([
+        'true',
+        undefined,
+        'true',
+        undefined,
+        undefined,
+      ])
+      // The mouse's, as the outline's are: the keys fold from the entry.
+      expect(twisty(wrapper, 0).attributes('tabindex')).toBe('-1')
+
+      await twisty(wrapper, 0).trigger('click')
+      expect(titles(wrapper)).toEqual(['The vault', 'Aftermath'])
+      expect(rows(wrapper)[0].attributes('aria-expanded')).toBe('false')
+      expect(twisty(wrapper, 0).attributes('aria-label')).toBe('Expand')
+
+      await twisty(wrapper, 0).trigger('click')
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+      expect(twisty(wrapper, 0).attributes('aria-label')).toBe('Collapse')
+    })
+
+    it('folds everything in an entry with Option held, which opens one level at a time after', async () => {
+      const wrapper = mountContents()
+
+      await twisty(wrapper, 0).trigger('click', { altKey: true })
+      expect(titles(wrapper)).toEqual(['The vault', 'Aftermath'])
+
+      // Opened without Option: what was in it is still folded.
+      await twisty(wrapper, 0).trigger('click')
+      expect(titles(wrapper)).toEqual(['The vault', 'Getting in', 'The guard', 'Aftermath'])
+
+      // Opened with it: all of it.
+      await twisty(wrapper, 0).trigger('click')
+      await twisty(wrapper, 0).trigger('click', { altKey: true })
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+    })
+
+    it('keeps what is folded for its document, across documents and while the app is open', async () => {
+      contents.entries = { doc_1: HEIST, doc_2: HEIST }
+      const wrapper = mountContents()
+      await twisty(wrapper, 2).trigger('click')
+      expect(titles(wrapper)).not.toContain('His dog')
+
+      // The same headings in another document are its own to fold.
+      await wrapper.setProps({ documentId: 'doc_2' })
+      expect(titles(wrapper)).toContain('His dog')
+
+      await wrapper.setProps({ documentId: 'doc_1' })
+      expect(titles(wrapper)).not.toContain('His dog')
+
+      // The panel made again, as it is with another project open in between.
+      wrapper.unmount()
+      expect(titles(mountContents())).not.toContain('His dog')
+    })
+
+    it('tints the entry the writer’s place is folded under, and the place again once it shows', async () => {
+      contents.places = { doc_1: 3 }
+      const wrapper = mountContents()
+      const tinted = () => wrapper.find('[aria-current="location"]').text()
+      expect(tinted()).toBe('His dog')
+
+      await twisty(wrapper, 2).trigger('click')
+      expect(tinted()).toBe('The guard')
+      await twisty(wrapper, 0).trigger('click')
+      expect(tinted()).toBe('The vault')
+      // The Tab key comes to it.
+      expect(rows(wrapper)[0].attributes('tabindex')).toBe('0')
+
+      await twisty(wrapper, 0).trigger('click', { altKey: true })
+      expect(tinted()).toBe('His dog')
+    })
+
+    it('unfolds on the right arrow, and goes into an entry that is open', async () => {
+      const wrapper = mountContents()
+      await twisty(wrapper, 0).trigger('click')
+      rows(wrapper)[0].element.focus()
+
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowRight' })
+      expect(titles(wrapper)).toHaveLength(5)
+      // The entry keeps the keys as it opens.
+      expect(focused()).toBe('0')
+
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowRight' })
+      expect(focused()).toBe('1')
+
+      // An entry holding nothing has nothing to open.
+      await rows(wrapper)[1].trigger('keydown', { key: 'ArrowRight' })
+      expect(focused()).toBe('1')
+    })
+
+    it('folds on the left arrow, and goes out to the entry that holds one', async () => {
+      const wrapper = mountContents()
+      rows(wrapper)[3].element.focus()
+
+      // From His dog out to The guard, which folds, then out to The vault.
+      await rows(wrapper)[3].trigger('keydown', { key: 'ArrowLeft' })
+      expect(focused()).toBe('2')
+      await rows(wrapper)[2].trigger('keydown', { key: 'ArrowLeft' })
+      expect(titles(wrapper)).not.toContain('His dog')
+      expect(focused()).toBe('2')
+      await rows(wrapper)[2].trigger('keydown', { key: 'ArrowLeft' })
+      expect(focused()).toBe('0')
+
+      // At the top there is no further out.
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowLeft' })
+      expect(titles(wrapper)).toEqual(['The vault', 'Aftermath'])
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowLeft' })
+      expect(focused()).toBe('0')
+    })
+
+    it('goes down and up past what is folded', async () => {
+      const wrapper = mountContents()
+      await twisty(wrapper, 0).trigger('click')
+      rows(wrapper)[0].element.focus()
+
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowDown' })
+      expect(focused()).toBe('4')
+    })
+
+    it('folds every entry from the heading, or with none left open, opens every one', async () => {
+      const wrapper = mountContents()
+      expect(foldAll(wrapper).attributes('aria-label')).toBe('Collapse all')
+
+      await foldAll(wrapper).trigger('click')
+      expect(titles(wrapper)).toEqual(['The vault', 'Aftermath'])
+      expect(foldAll(wrapper).attributes('aria-label')).toBe('Expand all')
+      // Each one is folded, not only the outermost.
+      await twisty(wrapper, 0).trigger('click')
+      expect(titles(wrapper)).not.toContain('His dog')
+      expect(foldAll(wrapper).attributes('aria-label')).toBe('Collapse all')
+
+      await foldAll(wrapper).trigger('click')
+      await foldAll(wrapper).trigger('click')
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+    })
+
+    it('has nothing to fold all in a list where nothing holds others', async () => {
+      contents.entries = {
+        doc_1: [
+          { title: 'One', depth: 0 },
+          { title: 'Two', depth: 0 },
+        ],
+      }
+      const wrapper = mountContents()
+
+      expect(foldAll(wrapper).exists()).toBe(false)
+      expect(wrapper.find('[data-action="fold-entry"]').exists()).toBe(false)
+    })
+  })
+
+  describe('the search', () => {
+    const titles = wrapper => rows(wrapper).map(row => row.text())
+    const field = wrapper => wrapper.find('input[data-contents-query]')
+    const magnifier = wrapper => wrapper.find('[data-action="search-contents"]')
+    const marked = wrapper => wrapper.findAll('mark').map(mark => mark.text())
+
+    /** Open the search and type in it. */
+    const search = async (wrapper, words) => {
+      await magnifier(wrapper).trigger('click')
+      await nextTick()
+      await field(wrapper).setValue(words)
+    }
+
+    it('opens on the magnifier, its field in the heading’s place and the keys in it', async () => {
+      const wrapper = mountContents()
+      const heading = wrapper.find('[data-action="fold-contents"]')
+      expect(heading.text()).toBe('Contents')
+
+      await magnifier(wrapper).trigger('click')
+      await nextTick()
+
+      expect(document.activeElement).toBe(field(wrapper).element)
+      expect(field(wrapper).attributes('placeholder')).toBe('Search contents')
+      // The heading's words give way, and it is still named for what it folds.
+      expect(heading.text()).toBe('')
+      expect(heading.attributes('aria-label')).toBe('Contents')
+      expect(magnifier(wrapper).exists()).toBe(false)
+      expect(wrapper.find('[data-action="fold-all"]').exists()).toBe(false)
+      // Nothing typed, nothing narrowed.
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+    })
+
+    it('has no magnifier with nothing to search', () => {
+      expect(magnifier(mountContents('doc_2')).exists()).toBe(false)
+    })
+
+    it('lists the entries found, each under those that hold it, greyed, and marks what was found', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'DOG')
+
+      expect(titles(wrapper)).toEqual(['The vault', 'The guard', 'His dog'])
+      expect(rows(wrapper).map(row => row.classes().includes('text-surface-400'))).toEqual([
+        true,
+        true,
+        false,
+      ])
+      expect(marked(wrapper)).toEqual(['dog'])
+      // Each where it stands in the document.
+      expect(rows(wrapper).map(row => row.element.style.paddingLeft)).toEqual([
+        '24px',
+        '36px',
+        '48px',
+      ])
+    })
+
+    it('finds what is folded away, with no twisties in what it lists', async () => {
+      const wrapper = mountContents()
+      await wrapper.find('[data-action="fold-all"]').trigger('click')
+      await search(wrapper, 'the')
+
+      expect(titles(wrapper)).toEqual(['The vault', 'The guard'])
+      expect(wrapper.find('[data-action="fold-entry"]').exists()).toBe(false)
+      expect(marked(wrapper)).toEqual(['The', 'The'])
+    })
+
+    it('lists nothing when nothing is found', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'crowbar')
+
+      expect(rows(wrapper)).toHaveLength(0)
+      expect(wrapper.find('[data-contents-list]').exists()).toBe(true)
+    })
+
+    it('shows what it found from the top', async () => {
+      const wrapper = mountContents()
+      scrolling(wrapper).scrollTop = 100
+      await search(wrapper, 'a')
+      await nextTick()
+
+      expect(scrolling(wrapper).scrollTop).toBe(0)
+    })
+
+    it('goes to the first entry found on Enter, not one that holds it', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'dog')
+
+      await field(wrapper).trigger('keydown', { key: 'Enter' })
+
+      expect(goToEntry).toHaveBeenCalledWith('doc_1', 3)
+      expect(wrapper.emitted('open-document')).toEqual([['doc_1']])
+    })
+
+    it('goes nowhere on Enter with nothing typed', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, '   ')
+
+      await field(wrapper).trigger('keydown', { key: 'Enter' })
+      expect(goToEntry).not.toHaveBeenCalled()
+    })
+
+    it('goes from the field into the list on the down arrow, and back up to it from the first row', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'g')
+
+      await field(wrapper).trigger('keydown', { key: 'ArrowDown' })
+      expect(document.activeElement).toBe(rows(wrapper)[0].element)
+
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowDown' })
+      expect(document.activeElement).toBe(rows(wrapper)[1].element)
+      await rows(wrapper)[1].trigger('keydown', { key: 'ArrowUp' })
+      await rows(wrapper)[0].trigger('keydown', { key: 'ArrowUp' })
+      expect(document.activeElement).toBe(field(wrapper).element)
+    })
+
+    it('closes on Escape in its field, and nothing else does, the keys going back to the magnifier', async () => {
+      const wrapper = mountContents()
+      const outside = vi.fn()
+      document.body.addEventListener('keydown', outside)
+      await search(wrapper, 'dog')
+
+      await field(wrapper).trigger('keydown', { key: 'Escape' })
+      await nextTick()
+
+      expect(field(wrapper).exists()).toBe(false)
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+      expect(wrapper.find('[data-action="fold-contents"]').text()).toBe('Contents')
+      expect(document.activeElement).toBe(magnifier(wrapper).element)
+      expect(outside).not.toHaveBeenCalled()
+      document.body.removeEventListener('keydown', outside)
+
+      // Opened again, it has forgotten what it looked for.
+      await magnifier(wrapper).trigger('click')
+      await nextTick()
+      expect(field(wrapper).element.value).toBe('')
+    })
+
+    it('closes on its ×, and on another document', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'dog')
+      await wrapper.find('[data-action="close-contents-search"]').trigger('click')
+      expect(field(wrapper).exists()).toBe(false)
+
+      contents.entries = { doc_1: HEIST, doc_2: HEIST }
+      await search(wrapper, 'dog')
+      await wrapper.setProps({ documentId: 'doc_2' })
+      expect(field(wrapper).exists()).toBe(false)
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+    })
+
+    it('closes as the panel folds', async () => {
+      const wrapper = mountContents()
+      await search(wrapper, 'dog')
+
+      await wrapper.find('[data-action="fold-contents"]').trigger('click')
+      await wrapper.find('[data-action="fold-contents"]').trigger('click')
+
+      expect(field(wrapper).exists()).toBe(false)
+      expect(titles(wrapper)).toEqual(HEIST.map(entry => entry.title))
+    })
   })
 })
