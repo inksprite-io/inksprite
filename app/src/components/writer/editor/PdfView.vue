@@ -37,6 +37,8 @@
             : 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500'
         "
         tabindex="0"
+        role="region"
+        :aria-label="label || 'PDF'"
         data-pdf-view
         @blur="unrung = false"
       >
@@ -44,8 +46,18 @@
           <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
         </div>
         <!-- As wide as the widest page, so a page wider than the panel
-             scrolls across rather than losing its left side. -->
-        <div v-else ref="stack" class="flex flex-col items-center gap-4 p-4 w-max min-w-full">
+             scrolls across rather than losing its left side. In the middle
+             of the panel until the panel is resized, and then where they
+             were (`holdPlace`). -->
+        <div
+          v-else
+          ref="stack"
+          class="flex flex-col gap-4 w-max min-w-full"
+          :class="side ? 'items-start py-4' : 'items-center p-4'"
+          :style="
+            side ? { paddingLeft: `${side.lead}px`, paddingRight: `${side.trail}px` } : undefined
+          "
+        >
           <div
             v-for="page in pages"
             :key="page.number"
@@ -53,6 +65,7 @@
             class="relative bg-white shadow-md"
             :style="{ width: `${page.width}px`, height: `${page.height}px` }"
             :data-pdf-page="page.number"
+            role="group"
             :aria-label="`Page ${page.number}`"
           >
             <canvas class="block w-full h-full"></canvas>
@@ -69,6 +82,7 @@
         @mousedown.prevent
       >
         <Button
+          v-tooltip.bottom="'Zoom out'"
           icon="pi pi-minus"
           severity="secondary"
           text
@@ -80,6 +94,7 @@
           @click="zoomOut"
         />
         <Button
+          v-tooltip.bottom="'Zoom in'"
           icon="pi pi-plus"
           severity="secondary"
           text
@@ -89,6 +104,17 @@
           :disabled="!canZoomIn"
           data-pdf-zoom-in
           @click="zoomIn"
+        />
+        <Button
+          v-tooltip.bottom="'Fit to width'"
+          icon="pi pi-expand"
+          severity="secondary"
+          text
+          rounded
+          size="small"
+          aria-label="Fit to width"
+          data-pdf-fit
+          @click="fitWidth"
         />
       </div>
     </div>
@@ -109,7 +135,7 @@ import { isTextField } from '@/utils/focus.js'
 
 /**
  * A PDF as its pages and nothing else: no toolbar, no side pane, no print
- * button, only a minus and a plus over the pages' corner for their size. The
+ * button, only a minus, a plus and Fit over the pages' corner for their size. The
  * pages are stacked, drawn with pdf.js as they scroll into view and let go
  * again as they scroll out, so an eight-hundred-page dissertation costs what
  * the pages on screen cost. Over each drawn page sits pdf.js's text layer, so
@@ -118,7 +144,13 @@ import { isTextField } from '@/utils/focus.js'
  * Their size is the zoom, a part of the size the file gives its pages, which
  * is the size they print at: 1 shows a page as large as the paper. A file
  * opens at its panel's width, or at that size where the panel is wider, and
- * stays at whatever size it is given while the panel is resized around it.
+ * stays at whatever size it is given while the panel is resized around it;
+ * Fit makes it the panel's width again, however wide that is. The pages stay
+ * where they are on the screen as the panel is resized, too: a panel dragged
+ * beside them slides over them rather than pushing them across, and what goes
+ * under its edge is scrolled to; pages that fit the panel whole are kept in
+ * view when the window or the chat changes it. A zoom, or Fit, puts them back
+ * in the middle.
  * Besides the buttons, the zoom keys change it while the writer is in the
  * pages (`useZoomKeys`), Command-0 to the paper's size, and so does a pinch,
  * on a trackpad or a touch screen, or Control and the wheel, about the point
@@ -155,6 +187,8 @@ const props = defineProps({
   blob: { type: Blob, required: true },
   startAt: { type: Object, default: null },
   caret: { type: Boolean, default: true },
+  /** What a screen reader calls the pages: the file's name. */
+  label: { type: String, default: '' },
 })
 
 /**
@@ -186,6 +220,9 @@ const emit = defineEmits(['outline', 'place'])
 
 /** How far off screen a page is drawn ahead of time: one screen either way. */
 const AHEAD = '100% 0px'
+
+/** The room either side of the pages, in CSS pixels: the stack's padding. */
+const GUTTER = 16
 
 /** CSS pixels to a point, the file's unit: a point is 1/72 inch, a CSS pixel 1/96. */
 const PIXELS_PER_POINT = 96 / 72
@@ -236,6 +273,17 @@ let pointsWide = 0
 const zoom = ref(1)
 /** The zoom is the file's or the writer's, not a stand-in until the panel has a width. */
 let zoomChosen = false
+/**
+ * Where the pages are held across the panel: the room left of them and right
+ * of them, or null for the middle.
+ *
+ * @type {import('vue').Ref<{lead: number, trail: number}|null>}
+ */
+const side = ref(null)
+/** The pages' left edge in the window, where they are held as the panel is resized. */
+let anchor = /** @type {number|null} */ (null)
+/** The panel's left edge and width when the pages were last put there. */
+let held = { left: 0, width: 0 }
 let gone = false
 /** Aborted as the view goes, for what is read apart from it to stop. */
 const leaving = new AbortController()
@@ -252,7 +300,7 @@ const sheet = (page, el) => {
 const widthNow = () => {
   const panel = scroller.value
   if (!panel) return 0
-  return Math.max(0, Math.floor(panel.clientWidth - 32))
+  return Math.max(0, Math.floor(panel.clientWidth - 2 * GUTTER))
 }
 
 /**
@@ -501,8 +549,6 @@ const redrawSoon = () => {
 const zoomTo = async (next, at) => {
   const panel = scroller.value
   zoomChosen = true
-  sizer?.disconnect()
-  sizer = null
   const to = Math.min(MOST, Math.max(LEAST, next))
   if (!panel || !opened.value || Math.abs(to - zoom.value) < 0.0005) return
   const box = panel.getBoundingClientRect()
@@ -514,13 +560,34 @@ const zoomTo = async (next, at) => {
   const across =
     sheet?.el && sheet.width > 0 ? (x - sheet.el.getBoundingClientRect().left) / sheet.width : 0
   zoom.value = to
+  side.value = null
   layout()
   redrawSoon()
   await nextTick()
-  if (gone || !under || !sheet?.el) return
-  const now = sheet.el.getBoundingClientRect()
-  panel.scrollLeft += now.left + across * sheet.width - x
-  panel.scrollTop += now.top + under.down * sheet.height - y
+  if (gone) return
+  if (under && sheet?.el) {
+    const now = sheet.el.getBoundingClientRect()
+    panel.scrollLeft += now.left + across * sheet.width - x
+    panel.scrollTop += now.top + under.down * sheet.height - y
+  }
+  noteAnchor()
+}
+
+/**
+ * Make the pages as wide as the panel, whatever size that comes to, and put
+ * them back in its middle.
+ */
+const fitWidth = async () => {
+  const panel = scroller.value
+  const room = widthNow()
+  if (!panel || !room || !pointsWide) return
+  await zoomTo(room / (pointsWide * PIXELS_PER_POINT))
+  if (gone || !side.value) return
+  // At the size already, and held off the middle by a resize.
+  side.value = null
+  await nextTick()
+  panel.scrollLeft = 0
+  noteAnchor()
 }
 
 const canZoomIn = computed(() => zoom.value < MOST)
@@ -663,15 +730,86 @@ const watchPinches = () => {
 }
 
 /**
- * Fit the panel's width once it has one, for a view that opened with no
- * zoom of its own in a panel that wasn't showing. From then on the pages keep
- * their size however the panel is resized.
+ * Note where the pages are in the window, and the panel they are in, for
+ * the panel's next resize to hold them there. Nothing while the panel shows
+ * nothing.
  */
-const waitForWidth = () => {
-  if (zoomChosen || typeof ResizeObserver === 'undefined' || !scroller.value) return
+const noteAnchor = () => {
+  const panel = scroller.value
+  const left = pages.value[0]?.el?.getBoundingClientRect().left
+  if (!panel || left === undefined || panel.clientWidth === 0) {
+    anchor = null
+    return
+  }
+  anchor = left
+  held = { left: panel.getBoundingClientRect().left, width: panel.clientWidth }
+}
+
+/**
+ * A scroll across moves the pages, and they are held where it leaves them
+ * from then on. One that comes of a resize not yet seen to is the browser
+ * keeping the scroll inside the panel, not the writer, and is left to it.
+ */
+const onScroll = () => {
+  const panel = scroller.value
+  if (!panel || anchor === null) return
+  if (panel.clientWidth !== held.width || panel.getBoundingClientRect().left !== held.left) return
+  noteAnchor()
+}
+
+/** Whether a panel's edge is being dragged: PrimeVue's splitter says so while it is. */
+const dragging = () => Boolean(document.querySelector('[data-p-resizing="true"]'))
+
+/**
+ * Keep the pages where they were in the window as the panel changes size or
+ * place: the room left of them where the panel's edge moved away, and
+ * scrolled across where it moved over them. A panel's edge dragged slides
+ * over them, as the writer asked; otherwise (the window resized, the chat
+ * shown or hidden) pages that fit the panel whole are moved as little as
+ * brings them all into view, rather than left half under its edge.
+ */
+const holdPlace = async () => {
+  const panel = scroller.value
+  const width = pages.value[0]?.width ?? 0
+  if (!panel || anchor === null || !width) return
+  // Where the pages' left edge goes in the panel, which may be under its edge.
+  let at = anchor - panel.getBoundingClientRect().left
+  if (!dragging() && width + 2 * GUTTER <= panel.clientWidth) {
+    at = Math.min(Math.max(at, GUTTER), panel.clientWidth - width - GUTTER)
+  }
+  const lead = Math.max(GUTTER, at)
+  const across = lead - at
+  const trail = Math.max(GUTTER, panel.clientWidth + across - lead - width)
+  side.value = { lead, trail }
+  await nextTick()
+  if (gone) return
+  panel.scrollLeft = across
+  noteAnchor()
+}
+
+/**
+ * Watch the panel's size: fit its width once it has one, for a view that
+ * opened with no zoom of its own in a panel that wasn't showing, and from
+ * then on keep the pages' size and their place in the window as it changes.
+ * A panel that showed nothing in between has them in its middle again.
+ */
+const watchPanel = () => {
+  if (typeof ResizeObserver === 'undefined' || !scroller.value) return
   sizer = new ResizeObserver(() => {
-    const fit = fitting()
-    if (fit !== null) zoomTo(fit)
+    const panel = scroller.value
+    if (!panel || panel.clientWidth === 0) {
+      anchor = null
+      return
+    }
+    if (!zoomChosen) {
+      const fit = fitting()
+      if (fit !== null) zoomTo(fit)
+    } else if (anchor === null) {
+      side.value = null
+      nextTick(noteAnchor)
+    } else {
+      holdPlace()
+    }
   })
   sizer.observe(scroller.value)
 }
@@ -703,6 +841,12 @@ let markPlaces = /** @type {number[]} */ ([])
  */
 let wanted = null
 
+/**
+ * A page, a bookmark or a match was asked for: the view starts there, not
+ * where the last one was left, though it was gone to before the view started.
+ */
+let placeAsked = false
+
 /** Bring the place asked for to the top of the panel, once there is one to. */
 const showWanted = () => {
   if (!wanted) return
@@ -727,6 +871,7 @@ const showWanted = () => {
  * @param {number} number
  */
 const showPage = number => {
+  placeAsked = true
   wanted = { number, down: 0, rest: REST, mark: -1 }
   showWanted()
 }
@@ -769,6 +914,7 @@ const takeFocus = () => {
  * @param {number} index
  */
 const showBookmark = index => {
+  placeAsked = true
   wantedMark = index
   showWantedMark()
   takeFocus()
@@ -790,7 +936,7 @@ let started = false
  */
 const startWhereLeft = () => {
   const left = props.startAt
-  if (!wanted && left && pages.value[left.page - 1] && Number.isFinite(left.down)) {
+  if (!placeAsked && left && pages.value[left.page - 1] && Number.isFinite(left.down)) {
     wanted = { number: left.page, down: left.down, rest: 0, mark: -1 }
   }
   showWanted()
@@ -1283,7 +1429,8 @@ onMounted(async () => {
   if (gone) return
   readOutline().catch(failure => console.error(failure))
   scroller.value?.addEventListener('scroll', following.moved, { passive: true })
-  waitForWidth()
+  scroller.value?.addEventListener('scroll', onScroll, { passive: true, signal: leaving.signal })
+  watchPanel()
   watchPinches()
   // The sheets are in the DOM once Vue has drawn the list.
   await new Promise(resolve => requestAnimationFrame(resolve))
@@ -1291,6 +1438,7 @@ onMounted(async () => {
   startWhereLeft()
   watchPages()
   showAsked()
+  noteAnchor()
 })
 
 onBeforeUnmount(() => {
