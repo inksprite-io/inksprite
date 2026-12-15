@@ -23,7 +23,13 @@
  * A skill's wording is the profile's: reworded in Settings › Skills, it is
  * changed on the profile the chat showing runs on, and every chat on it reads
  * it. A chat given wording of its own before that (`Chat.skills`) keeps it
- * until the skill is changed on its profile from it.
+ * until the skill is changed on its profile from it. A built-in profile may
+ * ship a wording of a built-in skill, as the Roleplay profiles do Compact's:
+ * a copy of the skill's SKILL.md beside the skill, under the profile's id
+ * (`ai/skills/compact/overrides/<profile id>/SKILL.md`), which
+ * `shippedSkills` reads into its `settings.skills`. The writer's wording goes
+ * over it, kept beside the built-in (`system.builtInProfiles`), and a reset
+ * goes back to it.
  *
  * The model and the tools are the exception the other way. A chat keeps the
  * model it was started on, how hard the model thinks, whether its edits wait
@@ -32,10 +38,10 @@
  * (`useChatSettings`). A chat already going never changes because another
  * one did. See `.llm/ai_setup_design.md` and `.llm/tools_design.md`.
  *
- * These ship as source rather than data, like the prompts in `ai/prompts`, so
- * an improvement reaches chats that have not been created yet when the app
- * updates. The writer's own profiles will live in the database beside them; see
- * `.llm/character_cards_design.md`.
+ * These ship as source rather than data, their words in `ai/prompts` and
+ * `ai/skills`, so an improvement reaches chats that have not been created yet
+ * when the app updates. The writer's own profiles live in the database
+ * (stores/chatProfileStore.js); see composables/useProfiles.js.
  *
  * Not to be confused with the AI preset (`stores/aiPresetStore.js`), which is
  * the provider and the model. A profile says how a chat is run; a preset says

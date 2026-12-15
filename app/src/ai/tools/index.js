@@ -1,30 +1,48 @@
 /**
  * @module ai/tools
- * @description Tool registry and exports for AI tools.
- * Tools allow the model to perform actions and get results during chat.
+ * @description The tools the model can call in a chat, registered here by
+ * group, and what the rest of the app asks of them.
  *
- * ## Adding New Tools
+ * ## The files, by group
  *
- * To add a new tool:
- * 1. Create a new file in this directory (e.g., `myTool.js`)
- * 2. Export the tool definition and execute function
- * 3. Import and register it in this file
+ * A tool is a file of its own in its group's folder, `<group>/<tool>.js`:
+ * what it takes and what it does. What the model is told of it, its
+ * description and each parameter's, is a Markdown file of the same name under
+ * `ai/prompts/tools/<group>/`, and `defineTool` (./defined.js) puts the two
+ * together, refusing a parameter that one has and the other doesn't.
  *
- * @example
- * // In myTool.js
- * export const myToolDefinition = {
- *   type: 'function',
- *   function: {
- *     name: 'my_tool',
- *     description: 'Does something useful',
- *     parameters: { type: 'object', properties: { ... }, required: [...] }
- *   }
- * }
- * export async function executeMyTool(args) { ... }
+ * - `documents/`: the project's documents. `read_document`,
+ *   `describe_document`, `list_documents`, `search_documents`,
+ *   `create_document`, `create_folder` (folder.js), `update_document`,
+ *   `edit_document`, `append_document`, `move_document`, `delete_document`
+ *   and `explore_documents`, a file each; and what they share: the project
+ *   as a chat sees it and a write recorded (project.js, common.js), a change
+ *   suggested in the text (suggestions.js), the writer's Accept for one
+ *   proposed (proposals.js), and where a page kept from the web goes
+ *   (kept.js). Its index.js says how they see the project.
+ * - `comments/`: `list_comments`, `add_comment`, `reply_comment` and
+ *   `resolve_comment`, in the documents group and exported with them.
+ * - `web/`: `web_search` (search.js), `read_web_page` (read.js) and
+ *   `save_web_page` (save.js).
+ * - `python/run.js`: `run_python`.
+ * - `skills/use_skill.js`: `use_skill`. The skills the model calls by name
+ *   have no file here; they are made from their SKILL.md (../skills).
+ * - `rpg/`: `roll_dice` (roll.js, over dice.js, the roll `/roll` makes too),
+ *   `oracle`, `roll_table` (table.js), `draw_tarot` (tarot.js) and
+ *   `generate_names` (names.js), with the deck and the names they draw from
+ *   in `data/`.
  *
- * // In index.js
- * import { myToolDefinition, executeMyTool } from './myTool.js'
- * toolRegistry.register('my_tool', myToolDefinition, executeMyTool)
+ * Beside them: the registry (./registry.js), which tools a chat has on
+ * (./choice.js) and which are off for the whole app (./everywhere.js), a long
+ * document read a slice at a time (./slices.js), and the comments a read lists
+ * (./commentReads.js).
+ *
+ * A tool more is its file, exporting its definition, made with
+ * `defineTool('tools/<group>/<tool>', name, parameters)`, and what it runs;
+ * its prompt file; and a line below registering it in its group.
+ * `npm run prompts` shows it as the model will see it. A connected app is
+ * offered the document tools too, worded for an app where they need to be
+ * (`ai/prompts/apps/`, apps/tools.js).
  *
  * ## Skills
  *

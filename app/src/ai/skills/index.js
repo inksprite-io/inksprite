@@ -8,8 +8,16 @@
  * on its own or joins its caller's conversation, and, when it runs on its own,
  * where its answer goes. The file format is ./format.js; the one that ships
  * with the app, Compact, has a folder here, its SKILL.md beside the code for
- * what a file cannot say, as the Director does, which is not offered. See
- * `.llm/skills_design.md`.
+ * what a file cannot say, as the Director does, which is not offered. A
+ * skill's SKILL.md stays beside its code, though every other word a model is
+ * sent is in ai/prompts: the file is the skill, as a writer's own skill is
+ * its file. See `.llm/skills_design.md`.
+ *
+ * A built-in profile that words a built-in skill its own way ships that
+ * wording beside the skill too, as a whole copy of its SKILL.md under the
+ * profile's id: `compact/overrides/builtin_profile_roleplay/SKILL.md`, which
+ * is how the Roleplay profiles compact a scene. ./overrides.js reads them into
+ * the profiles' settings (`shippedSkills`, ai/profiles).
  *
  * A file the writer brings or writes is read forgivingly: only frontmatter
  * that can't be read, a name that can't be one, and no description or
@@ -69,8 +77,9 @@
  *
  * The wording is the writer's to change, for the chats on one profile. It is
  * an override, never a copy: a skill whose prompt the writer has not touched
- * reads the one its file has, and keeps picking up improvements to it — the
- * reason a profile made today is not stranded on today's wording. See
+ * reads what its profile ships with, its own file's or a built-in profile's
+ * copy, and keeps picking up improvements to it — the reason a profile made
+ * today is not stranded on today's wording. A reset goes back to it. See
  * `skillPrompt`. The app-wide wordings of the built-ins there once were
  * (the `skillWordings` table) are no longer read.
  */

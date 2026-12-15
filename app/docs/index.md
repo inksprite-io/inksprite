@@ -52,8 +52,9 @@ A document read aloud by a speech server, in the project's voices:
 Everything a request is made of, and the skills it can be handed to:
 
 - The messages a turn sends, the request a provider sees, and the settings it is sampled with
-- The chat profiles a chat runs under, and the skills a turn hands work to, each a SKILL.md
-- The tools the model can reach, the registry it finds them in, and the commands the writer types
+- Every word a model is sent, in Markdown files: the profiles' prompts, the jobs', each tool's description, and what a connected app is told
+- The chat profiles a chat runs under, and the skills a turn hands work to, each a SKILL.md, with a built-in profile's wording of one beside it
+- The tools the model can reach, a file each by group, the registry it finds them in, and the commands the writer types
 
 ### 🃏 [Cards](./cards.md)
 
@@ -236,10 +237,18 @@ Frontend (Vue 3 + Vite)
 ├── AI (src/ai)
 │   ├── context - Builds the messages a request is made of
 │   ├── wire - The request, as a provider should see it
-│   ├── prompts - System prompts, as markdown
+│   ├── prompts - Every word a model is sent, as Markdown, and text.js, which reads it
+│   │   ├── profiles - Each built-in profile's system prompt, and a roleplay chat's author's note
+│   │   ├── jobs - What a job asks a model: Convert, a PDF's headings, explore, a chat's title
+│   │   ├── tools - Each tool's description and its parameters', a file per tool by group
+│   │   └── apps - What a connected app is told, and its tools worded for it
 │   ├── profiles - How a chat is run: its prompt, tools, and its wording for each skill
-│   ├── tools - What the model can do, and the registry it is found in
+│   ├── tools - What the model can do, a file per tool, and the registry it is found in
+│   │   ├── documents, comments - The project's documents and their comments
+│   │   ├── web, python, rpg, skills - The other groups: the web, run_python, the dice and draws, use_skill
+│   │   └── defined - A tool's definition, from its code's parameters and its prompt file
 │   └── skills - The registry of skills, each a SKILL.md and its code, and the format they are read from
+│       └── overrides - A built-in profile's wording of a skill, a copy of its SKILL.md beside it
 ├── MCP (src/mcp)
 │   ├── client - The connection to a server, from the page
 │   ├── auth - Signing in to a server, the way the spec has it
@@ -322,7 +331,8 @@ Frontend (Vue 3 + Vite)
 ├── Types (JSDoc Typedefs)
 │   └── Type definitions
 └── Scripts (Node, run through vite-node)
-    └── chat-harness - Runs a turn against a real endpoint, from the terminal
+    ├── chat-harness - Runs a turn against a real endpoint, from the terminal
+    └── prompts - Every tool as the model sees it, from the prompt files (npm run prompts)
 ```
 
 ## Type Checking
