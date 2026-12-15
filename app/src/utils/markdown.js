@@ -31,8 +31,9 @@
  * end to draw to. Until it is drawn, and where Mermaid can't read it, it
  * stays the code block it was written as. A code block carries a bar
  * (`utils/codeBlocks.js`), the one element here that markdown didn't ask for:
- * its buttons, the same every time, and its language as an attribute, escaped
- * as everything else is.
+ * its buttons, which hold nothing of the block, Wrap lines saying only
+ * whether blocks wrapped as it was drawn, and its language as an attribute,
+ * escaped as everything else is.
  *
  * Math is TeX, as models write it: `$$…$$` or `\[…\]` for a formula set on
  * its own, `$…$` or `\(…\)` for one in a sentence, found as a document finds

@@ -14,6 +14,12 @@
  * With case not counting, a replacement typed in lower case takes the
  * capitals of what it replaces, so "he" for "she" makes "He" "She".
  *
+ * Nor do quotes, dashes or accents: a straight quote finds a curly one, a
+ * hyphen a dash, `--` an em dash and `...` an ellipsis, each the other way
+ * round too, and `cafe` finds `café` (`patternFor`, Latin letters only).
+ * Every find in the app looks for its query through that pattern: the
+ * project's search, a PDF's, a plain document's and a chat's as well.
+ *
  * Moving to a match selects it, which is where the caret is when the find is
  * closed, and where a replace or the next search starts from. The commands
  * leave scrolling to the view, which knows how much of the page there is to

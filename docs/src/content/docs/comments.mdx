@@ -106,7 +106,8 @@ file in the desktop app:
 
 `{==…==}` holds the passage and `{>>…<<}` the comment's id. A comment on
 words inside another's sits inside its markup. Where two only partly overlap,
-one of them is written in two pieces with the same id.
+one of them is written in two pieces with the same id. A comment on several
+lines of a code block is written on each line, with the same id.
 
 A resolved comment keeps its markup while its words are in the text, which
 is how **Reopen** finds its passage. Deleting the comment takes the markup
@@ -179,7 +180,8 @@ above its reply to see each change it made.
 In a chat set to [**Suggesting**](/chats/#document-edits), the chip under its
 message box, the model's changes to a document come as suggestions
 in the text. Nothing changes until you accept them. Each change is a
-suggestion of its own: a word cut, a phrase replaced, a sentence rewritten.
+suggestion of its own: a word cut, a phrase replaced, a sentence rewritten,
+lines of code changed.
 
 In the editor, what a suggestion puts in is green and underlined, and what it
 takes out is struck through. Put the caret in one, and the cross (**Reject**)

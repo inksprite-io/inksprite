@@ -27,7 +27,9 @@
  * - **state** - `createEditorState`, the keys and typed shortcuts, and the
  *   `replaceContent` and `appendContent` transactions an outside writer asks for
  * - **search** - Find and replace: the matches as a plugin's state, drawn as
- *   decorations, and the commands that move between and replace them
+ *   decorations, and the commands that move between and replace them; and
+ *   the pattern every find looks through, which a straight quote, a hyphen
+ *   or a letter without its accent finds the others by (`patternFor`)
  * - **spelling** - What the spelling checker found, drawn under the text, and
  *   the commands its menu runs; see `spelling/`
  * - **clipboard** - The selection as markdown, markdown pasted as what it
@@ -62,6 +64,10 @@
  *   are shown on
  * - **formulas** - TeX typeset where it stands, opened as it is written in a
  *   field in its place, typed as `$x^2$` or `$$`, and put in from the menu
+ * - **codeBlocks** - A code block's view: the bar across its top (its
+ *   language a menu, Wrap lines and Copy; see `utils/codeBlocks`), three
+ *   backticks that make one with a line beside it, and the arrow keys,
+ *   Backspace and Delete that leave one or make it a line of text
  * - **diagrams** - A code block in Mermaid drawn where it stands, its text
  *   under it while the caret is in it, and the keys and commands that open,
  *   select and delete one

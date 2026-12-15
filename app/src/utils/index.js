@@ -7,6 +7,7 @@
  * ### Text Processing
  * - **formatters** - Text formatting utilities
  * - **markdown** - Markdown parsing and rendering
+ * - **codeBlocks** - A code block's bar wherever one is drawn, the editor or rendered Markdown: the languages, Wrap lines for every block at once, and Copy
  * - **math** - TeX in markdown typeset with KaTeX, loaded the first time a formula needs it
  * - **tex** - Where a formula is in markdown, by the delimiters the chat and a document read
  * - **diagrams** - A code block in Mermaid drawn as a picture: Mermaid loaded the first time one is asked for, one drawing at a time, kept by its text and theme

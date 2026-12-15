@@ -39,7 +39,7 @@ Type the Markdown and it turns into what it stands for:
 | `-` or `*` and a space | A bulleted list |
 | `1.` and a space | A numbered list |
 | `>` and a space | A quote |
-| ` ``` ` | A code block |
+| ` ``` ` | A code block: see [Code blocks](#code-blocks) |
 | `---` on a line of its own | A horizontal rule |
 | `**bold**` | **bold** |
 | `*italic*` | *italic* |
@@ -115,6 +115,34 @@ line before it press <kbd>Shift</kbd> <kbd>↓</kbd>, or from the start of the
 line after it press <kbd>Shift</kbd> <kbd>↑</kbd>. Then press
 <kbd>Backspace</kbd>.
 
+## Code blocks
+
+Type ` ``` ` on an empty line, press <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>C</kbd>
+(<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>C</kbd> on Windows and Linux), or
+right-click and choose **Insert** › **Code block**. What you type in a code block stays as you type it, and
+<kbd>Enter</kbd> starts a new line.
+
+The bar across the top of a block has its language on the left: click it to
+choose another, or **Text** for none. On the right:
+
+- **Copy** copies the block's code.
+- **Wrap lines**, on to start, wraps long lines at the edge of the block.
+  Turned off, lines run on and a wide block scrolls sideways. It switches
+  every code block at once, in documents and in chats, and stays as you left
+  it on this device. Your other devices keep their own.
+
+To leave a block, press <kbd>Shift</kbd> <kbd>Enter</kbd>, or an arrow key
+past its first or last line. Where a block begins or ends the document, the
+arrow key, or a click above or below the block, makes a line of normal text
+there.
+
+To make a block normal text again, select its code and choose **Normal text**
+from the style in the bar under it. In an empty block, <kbd>Backspace</kbd>
+does the same.
+
+In the Markdown, the language follows the three backticks that open the
+block, as in ` ```python `.
+
 ## Links
 
 Select some words and press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd>
@@ -140,8 +168,11 @@ in your usual browser.
 Type `[[` and the start of a document's name, and the documents it could be
 are listed under it. Pick one with the arrow keys and <kbd>Enter</kbd>, or
 click it, and a link to it goes in, the document's name as its words.
-<kbd>Esc</kbd> puts the list away and leaves what you typed. The link field
-lists documents the same way as you type in it.
+<kbd>Tab</kbd> fills in the highlighted document's name instead, so you can
+type `#` and pick one of its headings. If another document has the same name,
+it fills in the path. <kbd>Esc</kbd> puts the list away and leaves what you typed. The link
+field lists documents the same way as you type in it, and takes the same
+keys.
 
 You can also right-click a document in the outline, or its tab, choose **Copy
 link**, and paste it: over selected words it links them, and on its own it
@@ -159,10 +190,13 @@ document. Renaming or moving a document changes the links to it to match.
 ### Link to a heading
 
 After a document's name, type `#` and the list shows its headings instead, as
-in `[[Cast list#The crew`; `[[#` lists this document's own. The link opens the
-document at that heading, and is written as Obsidian writes one:
-`Cast%20list.md#The%20crew`. If the heading's words change, the link still
-opens the document.
+in `[[Cast list#The crew`. `[[#` lists this document's own headings, and
+`[[##` every document's. <kbd>Tab</kbd> on a heading puts the link in, as
+<kbd>Enter</kbd> does.
+
+The link opens the document at that heading, and is written as Obsidian
+writes one: `Cast%20list.md#The%20crew`. If the heading's words change, the
+link still opens the document.
 
 ## Pictures
 
@@ -279,6 +313,11 @@ Type what to find. Every match is marked, and the bar says how many there are.
 <kbd>Enter</kbd> goes to the next and <kbd>Shift</kbd> <kbd>Enter</kbd> to the
 one before. **Aa** (**Match case**) finds only text in the case you typed, and
 **Whole words** stops *he* matching *the*.
+
+Find doesn't tell quotes, dashes or accents apart. A straight quote finds a
+curly one, a hyphen finds an en dash, `--` finds an em dash and `...` an
+ellipsis, and the other way round. *cafe* finds *café*, and *café* finds
+*cafe*.
 
 To replace, click the arrow at the left of the bar and type the replacement.
 **Replace** changes the match you're on and moves to the next; **All** changes

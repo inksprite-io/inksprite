@@ -348,8 +348,12 @@ function markersFor(text, runs) {
  * passage of code could not be commented on, and a suggestion's, or code
  * could not be changed a line at a time. A comment's is read here as
  * `parseMarkup` reads it everywhere the text is read without the editor, so
- * the two never disagree on which words a comment is on, and a suggestion's
- * in what that leaves (`halvesInCode`).
+ * the two agree on which words a comment inside a fence is on. Not on one
+ * whose marker runs across the fence's edge, which is text here and a
+ * comment to them, nor on one over several lines of a block in a quote or a
+ * list, whose words hold the line starts to them until it is written again
+ * a line at a time. A suggestion's is read in what that leaves
+ * (`halvesInCode`).
  *
  * @param {(token: Token) => Record<string, unknown>|null} attrsOf
  * @returns {(state: any, token: Token) => void}

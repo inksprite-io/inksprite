@@ -119,6 +119,54 @@ describe('LinkPopover', () => {
     ])
   })
 
+  it('fills in the name of the document highlighted on Tab, to go on to its headings', async () => {
+    const documents = [
+      { key: 'cast', title: 'Cast list', detail: 'Notes', href: '../Notes/Cast%20list.md' },
+      { key: 'crew', title: 'Crew', detail: 'Notes', href: '../Notes/Crew.md' },
+    ]
+    const headings = [
+      {
+        key: 'cast#0',
+        title: 'The crew',
+        detail: 'Cast list',
+        href: '../Notes/Cast%20list.md#The%20crew',
+        heading: true,
+      },
+    ]
+    const suggest = query => (query.includes('#') ? headings : documents)
+    const complete = entry => (entry.heading ? null : entry.title)
+    const popover = await show({ editing: true, href: '', suggest, complete })
+    const field = /** @type {HTMLInputElement} */ (popover.find('[data-link-address]').element)
+    await popover.find('[data-link-address]').setValue('c')
+    await popover.find('[data-link-address]').trigger('input')
+    await popover.find('form').trigger('keydown', { key: 'ArrowDown' })
+
+    const tab = new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    field.dispatchEvent(tab)
+    await flushPromises()
+    // The focus stays in the field, with the caret after the name and the list still there.
+    expect(tab.defaultPrevented).toBe(true)
+    expect(field.value).toBe('Crew')
+    expect(field.selectionStart).toBe(4)
+    expect(popover.find('[data-link-suggestions]').exists()).toBe(true)
+    expect(popover.emitted('apply')).toBeUndefined()
+
+    // A heading has nothing after it: Tab makes the link to it, as Enter does.
+    await popover.find('[data-link-address]').setValue('Cast list#cr')
+    await popover.find('form').trigger('keydown', { key: 'Tab' })
+    expect(popover.emitted('apply')).toEqual([
+      [{ href: '../Notes/Cast%20list.md#The%20crew', text: 'The crew' }],
+    ])
+  })
+
+  it('leaves Tab to the page while nothing is listed', async () => {
+    const popover = await show({ editing: true, complete: () => 'Cast list' })
+    const tab = new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    popover.find('[data-link-address]').element.dispatchEvent(tab)
+    expect(tab.defaultPrevented).toBe(false)
+    expect(popover.emitted('apply')).toBeUndefined()
+  })
+
   it('puts the list away on Escape before the field', async () => {
     const entries = [{ key: 'cast', title: 'Cast list', detail: '', href: 'Cast%20list.md' }]
     const popover = await show({ editing: true, suggest: () => entries })

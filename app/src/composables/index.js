@@ -82,6 +82,7 @@
  * - **useTreeSelection** - The rows selected in a project's outline, to delete, drag, share and hide together:
  *   the document open until others are picked, with Command- or Shift-click and the arrows
  * - **useFindKey** - Command-F (Control-F off a Mac) opens the find of the panel the writer is in
+ * - **useCodeBlocks** - A code block's Wrap lines and Copy answered wherever a block is drawn, and every block wrapping its lines or not as the app's state says
  * - **useMenuCommands** - What the desktop app's menu asks of the writer, done: a new document or chat, the
  *   tab the writer is in closed, reopened or stepped from, the projects and the settings; the terminal's
  *   keys, from the page and from inside a terminal; and the menu told what it holds

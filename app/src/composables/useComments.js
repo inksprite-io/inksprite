@@ -579,8 +579,8 @@ export function useComments(storyId) {
    * How to put a thread's marker back on its passage (`placeThread`), for a
    * comment resolved when resolving still took the marker off, or null where
    * that can't be done: the passage can't be told, or its words stand in
-   * something that reads no markup, a code block, a link's address or a
-   * formula, where the marker would be characters among them.
+   * something that reads no markup, a link's address, a formula or a code
+   * block's language, where the marker would be characters among them.
    *
    * In a document open in the editor the marker is a mark put on the
    * passage where it stands, and nothing of the text is replaced, while the

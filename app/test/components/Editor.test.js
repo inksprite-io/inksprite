@@ -108,6 +108,7 @@ const { mockLinks, mockCopy } = vi.hoisted(() => ({
     addressFor: vi.fn(),
     onClick: vi.fn(),
     suggest: vi.fn(() => []),
+    completion: vi.fn(() => null),
     pastedHref: vi.fn(href => href),
   },
   mockCopy: { copyHref: vi.fn() },
@@ -419,6 +420,63 @@ describe('Editor', () => {
         'See [the cast](../Notes/Cast%20list.md) first. [Tide tables](../Notes/Tide%20tables.md)'
       )
       expect(wrapper.find('[data-link-suggestions]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('fills in the name highlighted in the `[[` list on Tab, and puts in a heading', async () => {
+      const documents = [
+        { key: 'plan', title: 'Plan', detail: '', href: '../Plan.md' },
+        { key: 'tides', title: 'Tide tables', detail: 'Notes', href: '../Notes/Tide%20tables.md' },
+      ]
+      const headings = [
+        {
+          key: 'tides#0',
+          title: 'High water',
+          detail: 'Tide tables',
+          href: '../Notes/Tide%20tables.md#High%20water',
+          heading: true,
+        },
+      ]
+      mockLinks.suggest.mockImplementation(query => (query.includes('#') ? headings : documents))
+      mockLinks.completion.mockImplementation(entry => (entry.heading ? null : entry.title))
+      const wrapper = await mountLinked()
+      const editor = useEditor()
+      const page = wrapper.find('.ProseMirror').element
+      page.focus()
+      const state = editor.stateOf('doc_link')
+      const end = state.doc.firstChild.nodeSize - 1
+      editor.dispatch(
+        'doc_link',
+        state.tr.setSelection(TextSelection.create(state.doc, end)).insertText(' [[ti')
+      )
+      await flushPromises()
+      /** Press a key in the text, as the writer would. */
+      const press = async key => {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+        page.dispatchEvent(event)
+        await flushPromises()
+        return event
+      }
+      const firstLine = () => editor.stateOf('doc_link').doc.firstChild.textContent
+
+      await press('ArrowDown')
+      expect((await press('Tab')).defaultPrevented).toBe(true)
+      // The name in place of what was typed, the list still open to go on from it.
+      expect(firstLine()).toBe('See the cast first. [[Tide tables')
+      expect(mockLinks.completion).toHaveBeenLastCalledWith(documents[1], 'doc_link')
+      expect(mockLinks.suggest).toHaveBeenLastCalledWith('Tide tables', 'doc_link')
+      expect(wrapper.find('[data-link-suggestions]').exists()).toBe(true)
+
+      editor.dispatch('doc_link', editor.stateOf('doc_link').tr.insertText('#hi'))
+      await flushPromises()
+      expect(wrapper.findAll('[data-link-suggestions] [role="option"]')).toHaveLength(1)
+      await press('Tab')
+      expect(editor.markdown('doc_link').split('\n')[0]).toBe(
+        'See [the cast](../Notes/Cast%20list.md) first. [High water](../Notes/Tide%20tables.md#High%20water)'
+      )
+      expect(wrapper.find('[data-link-suggestions]').exists()).toBe(false)
+      mockLinks.suggest.mockImplementation(() => [])
+      mockLinks.completion.mockImplementation(() => null)
       wrapper.unmount()
     })
 
@@ -992,6 +1050,28 @@ describe('Editor', () => {
       expect(wrapper.findAll('[data-comment-popover]')).toHaveLength(1)
       wrapper.unmount()
       phone.mockRestore()
+    })
+
+    it('opens no field on a phone where a comment would be on nothing, and makes none', async () => {
+      onPhone()
+      const wrapper = await mountAttached('doc_1')
+      const bar = () => wrapper.find('[data-comment-bar]')
+      wrapper.find('.ProseMirror').element.focus()
+
+      // The space in "Snow fell.", and the break between the heading and the paragraph.
+      for (const [from, to] of [
+        [10, 11],
+        [4, 6],
+      ]) {
+        select('doc_1', from, to)
+        await flushPromises()
+        await bar().find('[data-comment-button]').trigger('click')
+        await flushPromises()
+        expect(wrapper.find('[data-comment-field]').exists()).toBe(false)
+      }
+      expect(marked('doc_1')).toEqual([])
+      expect(mockDocuments.get('doc_1').comments).toBeUndefined()
+      wrapper.unmount()
     })
 
     it('begins a comment on the selection with Mod-Shift-M, and the list can drop it', async () => {
