@@ -15,7 +15,8 @@ loads its WebAssembly build from the `harper.js` package, unchanged.
 
 [Mermaid](https://mermaid.js.org), by Knut Sveidqvist and contributors, under
 the [MIT License](https://github.com/mermaid-js/mermaid/blob/develop/LICENSE).
-The app draws diagrams with it, unchanged, and with two of the packages it brings:
+The app draws diagrams with it, unchanged, and with two of the packages it
+brings:
 
 - [elkjs](https://github.com/kieler/elkjs), by the Eclipse Layout Kernel contributors,
   under the

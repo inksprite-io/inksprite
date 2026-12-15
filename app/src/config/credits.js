@@ -15,9 +15,9 @@
  * which asks that a copy of the license go with it.
  *
  * Diagrams are drawn by Mermaid, under the MIT License, with two of the
- * packages it brings: elkjs, under the Eclipse Public License 2.0 or the GPL 3.0 or
- * later, which inksprite takes under the GPL, and khroma, under the MIT
- * License. Both MIT licenses ask that their notice go with the program.
+ * packages it brings: elkjs, under the Eclipse Public License 2.0 or the GPL
+ * 3.0 or later, which inksprite takes under the GPL, and khroma, under the
+ * MIT License. Both MIT licenses ask that their notice go with the program.
  *
  * The desktop app's Python is Pyodide, under the Mozilla Public License 2.0,
  * which asks that whoever receives it be told where its source is: its credit
