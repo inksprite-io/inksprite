@@ -47,6 +47,38 @@ const LOREBOOK = 'Divided Skies'
 const ANTHROPIC_KEY = 'sk-ant-made-up-for-the-guide'
 
 /**
+ * A turn after the game, made up for the chats guide's picture of callouts:
+ * a roll shown in the open with its dice, a note, and a spoiler folded away.
+ * Not one the game played.
+ *
+ * @type {Turn}
+ */
+const CALLOUTS = {
+  say: ['I cut the rope before it drags us into the chimneys.'],
+  steps: [
+    {
+      text: [
+        "*You get the knife under the rope as Chorizo dips again. It's tarred, thick and humming with strain.*",
+        '',
+        '> [!roll] Cut the rope in time · d20a+1',
+        '> <dice type="d20" results="14" dropped="6" />',
+        '> 15',
+        '',
+        '*The last strands part with a crack like a pistol shot. Chorizo bucks upward, and the crate goes tumbling off the roof with Ridge still wrapped round it.*',
+        '',
+        '"**My crate!**" *Pif lunges at the rail, far too late.* "That was a whole year\'s rent, Tal!"',
+        '',
+        '> [!note] Chorizo',
+        '> The engine is smoking. One more hard climb and it stalls.',
+        '',
+        '> [!spoiler] GM notes',
+        "> The crate held a golem's heart, still warm. Ridge's crew will come for it before morning.",
+      ].join('\n'),
+    },
+  ],
+}
+
+/**
  * @typedef {{
  *   say: string[],
  *   randoms?: number[],
@@ -105,6 +137,7 @@ export async function roleplay(ui, { standIn, context }) {
       standIn.script({ match: matchOf(turn), steps: turn.steps })
     }
   }
+  standIn.script({ match: matchOf(CALLOUTS), steps: CALLOUTS.steps })
 
   const button = (/** @type {string} */ name) => page.getByRole('button', { name, exact: true })
   const dialog = (/** @type {string} */ name) => page.getByRole('dialog', { name })
@@ -301,4 +334,9 @@ export async function roleplay(ui, { standIn, context }) {
     }
   }
   await ui.shot('roleplay-after-summary')
+
+  // Callouts, for the chats guide: a turn after the game's.
+  await take(CALLOUTS, minute)
+  await scrollTo('I cut the rope before')
+  await ui.shot('chat-callouts')
 }
