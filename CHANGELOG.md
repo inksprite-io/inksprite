@@ -70,10 +70,17 @@ own and the model's.
   covers. They used to move with the panel. Resizing the window or showing
   or hiding the chat leaves them in place too, unless that would hide part
   of a page that fits.
+- A PDF's pages no longer show a ring when you press a key in them.
+- An EPUB, a Word file, a web page or a file of code or data opens where you
+  left it, as a PDF does, until you close inksprite. It used to open at its
+  start.
 - Find, in a document, a PDF, a chat or the whole project, no longer minds
   curly quotes or accents: `'` finds `’`, and `cafe` finds `café`. A hyphen
   finds an en dash or a minus, `--` an em dash and `...` an ellipsis, and
   each the other way round.
+- With nothing selected, find opens on what you last looked for, even if
+  that was in another document or a PDF. It marks the matches without moving
+  you, and Enter goes to the next one.
 - In the `[[` list, in a document or a chat, and in the link field, Tab
   fills in the highlighted document's name, so you can go on with `#` to one
   of its headings. It used to put the link in, as Enter does, and on a
@@ -82,7 +89,6 @@ own and the model's.
   Obsidian. `[[#` still lists this document's.
 - A tilde is saved as you typed it, as in "(~25 min)", where no app would
   read it as strikethrough. It used to be saved as "(\~25 min)".
-
 - **Settings** › **About** credits Mermaid, which draws diagrams, and the two
   packages it brings.
 
