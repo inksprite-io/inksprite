@@ -82,6 +82,8 @@
  * - **useTreeSelection** - The rows selected in a project's outline, to delete, drag, share and hide together:
  *   the document open until others are picked, with Command- or Shift-click and the arrows
  * - **useFindKey** - Command-F (Control-F off a Mac) opens the find of the panel the writer is in
+ * - **usePdfFind** - A PDF's find: every page's text read once, what is found counted as it is
+ *   read, marked over the pages drawn, and gone to by where it is on its page
  * - **useLastFind** - What was last looked for, one search for every document's find, so a find
  *   opened with nothing selected starts on it
  * - **useZoomKeys** - Command-plus, minus and 0 zoom a PDF's pages while the writer is in them, and
