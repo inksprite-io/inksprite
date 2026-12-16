@@ -239,6 +239,14 @@ const MOST = ZOOMS[ZOOMS.length - 1]
 const MOST_PIXELS = 2 ** 24
 
 /**
+ * The most pixels the pages near the screen are given together, past which
+ * each is drawn coarser: four times a page's most, about 270 MB. Short, wide
+ * pages zoomed in are many on and near the screen at once, each as large as
+ * a page can be.
+ */
+const MOST_PIXELS_NEAR = 2 ** 26
+
+/**
  * How long after the zoom last changed the pages are drawn again at their
  * new size, in ms: long enough for a pinch to be drawn once, at its end.
  */
@@ -370,6 +378,25 @@ const open = async () => {
 }
 
 /**
+ * How many canvas pixels a page is drawn with to each CSS pixel: the
+ * screen's own, unless that would pass the most a page is given, or the
+ * most the pages near the screen are given together, as large as they are.
+ *
+ * @param {Sheet} page
+ * @param {number} area - The page's, in CSS pixels
+ * @returns {number}
+ */
+const sharpness = (page, area) => {
+  let together = area
+  for (const other of near) if (other !== page) together += other.width * other.height
+  return Math.min(
+    window.devicePixelRatio || 1,
+    Math.sqrt(MOST_PIXELS / area),
+    Math.sqrt(MOST_PIXELS_NEAR / together)
+  )
+}
+
+/**
  * Draw a page at its size, and lay its text over it the first time. It is
  * drawn apart and put on the page once done, so that until then the page
  * keeps what it had, stretched to its new size. A drawing at another size
@@ -399,8 +426,7 @@ const draw = async page => {
   }
   const scale = width / base.width
   const viewport = source.getViewport({ scale })
-  const dpr = window.devicePixelRatio || 1
-  const sharp = Math.min(dpr, Math.sqrt(MOST_PIXELS / (viewport.width * viewport.height)))
+  const sharp = sharpness(page, viewport.width * viewport.height)
   const apart = document.createElement('canvas')
   apart.width = Math.floor(viewport.width * sharp)
   apart.height = Math.floor(viewport.height * sharp)

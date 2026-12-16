@@ -202,6 +202,30 @@ describe('PdfView', () => {
     wrapper.unmount()
   })
 
+  it('draws as sharp as the screen, until the pages near it would together pass 2^26 pixels', async () => {
+    const ratio = window.devicePixelRatio
+    window.devicePixelRatio = 2
+    try {
+      const few = mountView()
+      await settle()
+      expect(calls.rendered.map(options => options.transform?.[0])).toEqual([2, 2, 2])
+      few.unmount()
+
+      // Forty pages of 600 by 800, every one of them near the screen under
+      // test: 19.2 million CSS pixels, so a little under 2 to each.
+      calls.rendered = []
+      pages = Array.from({ length: 40 }, () => fakePage(600, 800))
+      const many = mountView()
+      await settle()
+      const sharp = Math.sqrt(2 ** 26 / (40 * 600 * 800))
+      expect(calls.rendered).toHaveLength(40)
+      for (const options of calls.rendered) expect(options.transform[0]).toBeCloseTo(sharp, 6)
+      many.unmount()
+    } finally {
+      window.devicePixelRatio = ratio
+    }
+  })
+
   it('takes a page of another shape at its own height', async () => {
     const wrapper = mountView()
     await settle()
