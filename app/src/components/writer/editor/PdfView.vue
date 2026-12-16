@@ -27,20 +27,14 @@
     />
     <div class="relative flex-1 min-h-0 w-full min-w-0">
       <!-- A stop for the Tab key: the keys scroll the pages from it, and
-           Escape among them is heard. -->
+           Escape among them is heard. No ring, as a text document has none. -->
       <div
         ref="scroller"
-        class="h-full w-full overflow-auto touch-pan-x touch-pan-y"
-        :class="
-          unrung
-            ? 'outline-none'
-            : 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500'
-        "
+        class="h-full w-full overflow-auto touch-pan-x touch-pan-y outline-none"
         tabindex="0"
         role="region"
         :aria-label="label || 'PDF'"
         data-pdf-view
-        @blur="unrung = false"
       >
         <div v-if="error" class="h-full flex items-center justify-center px-4 text-center">
           <p class="text-surface-500 dark:text-surface-400" data-pdf-error>{{ error }}</p>
@@ -922,13 +916,6 @@ const showWantedMark = () => {
 }
 
 /**
- * Whether the focus the view took draws no ring: it came from nowhere, as
- * when the app opens on the file, and a browser rings that as it would a
- * key's. Until the focus next leaves.
- */
-const unrung = ref(false)
-
-/**
  * Take the focus, as a text document takes the caret, so that the keys are
  * the view's: the find's among them, which goes to whichever panel has the
  * focus. Not from a field the writer is typing in.
@@ -936,7 +923,6 @@ const unrung = ref(false)
 const takeFocus = () => {
   const panel = scroller.value
   if (!panel || isTextField() || document.activeElement === panel) return
-  unrung.value = !document.activeElement || document.activeElement === document.body
   panel.focus({ preventScroll: true })
 }
 

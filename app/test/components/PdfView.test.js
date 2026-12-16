@@ -238,11 +238,10 @@ describe('PdfView', () => {
 
     const panel = wrapper.find('[data-pdf-view]')
     expect(document.activeElement).toBe(panel.element)
-    // From nowhere, so with no ring, until the focus has left and come back.
+    // With no ring, whatever the focus came from.
     expect(panel.classes()).toContain('outline-none')
     await panel.trigger('blur')
-    expect(panel.classes()).not.toContain('outline-none')
-    expect(panel.classes()).toContain('focus-visible:outline-2')
+    expect(panel.classes()).toContain('outline-none')
     wrapper.unmount()
   })
 
@@ -393,8 +392,6 @@ describe('PdfView, the file’s bookmarks', () => {
     wrapper.vm.showBookmark(1)
     await flushPromises()
     expect(document.activeElement).toBe(panel)
-    // From the entry clicked, so the browser decides on the ring.
-    expect(panel.classList.contains('outline-none')).toBe(false)
     wrapper.unmount()
     row.remove()
   })
