@@ -235,6 +235,20 @@ const firstFrom = (matches, pos) => {
 }
 
 /**
+ * The match a step from a position goes to, with none chosen: the first at or
+ * after it going on, the last before it going back, round the ends.
+ *
+ * @param {Match[]} matches - At least one
+ * @param {number} pos
+ * @param {1|-1} step
+ */
+const stepFrom = (matches, pos, step) => {
+  if (step > 0) return firstFrom(matches, pos)
+  const after = matches.findIndex(match => match.from >= pos)
+  return (after === -1 ? matches.length : after) - 1
+}
+
+/**
  * @param {Node} doc
  * @param {string} query
  * @param {SearchOptions} options
@@ -329,6 +343,24 @@ export const find =
   }
 
 /**
+ * Look for something without going to it: every match marked and none
+ * chosen, the selection left where it is. The find opening on what was last
+ * looked for, so that the writer stays where they are until the next match
+ * is asked for.
+ *
+ * @param {string} query
+ * @param {SearchOptions} [options]
+ * @returns {Command}
+ */
+export const mark =
+  (query, options = {}) =>
+  (state, dispatch) => {
+    const matches = findMatches(state.doc, query, options)
+    dispatch?.(state.tr.setMeta(searchKey, { query, options, matches, current: -1 }))
+    return true
+  }
+
+/**
  * Look for something and go to one of its matches, by where it comes among
  * them: the third is the third the find comes to from the top, which is how
  * a search across the project names a match. Past the last, the last.
@@ -347,7 +379,8 @@ export const findAt = (query, options, index) => (state, dispatch) => {
 
 /**
  * Move to the match after the one the writer is on, or before it, going round
- * at the ends. Nothing to do without a match.
+ * at the ends; with none chosen, to the first after the selection, or the
+ * last before it. Nothing to do without a match.
  *
  * @param {1|-1} [step]
  * @returns {Command}
@@ -357,7 +390,7 @@ export const findNext =
   (state, dispatch) => {
     const { query, options, matches, current } = searchOf(state)
     if (matches.length === 0) return false
-    const next = current === -1 ? firstFrom(matches, state.selection.from) : current + step
+    const next = current === -1 ? stepFrom(matches, state.selection.from, step) : current + step
     const at = (next + matches.length) % matches.length
     dispatch?.(withSearch(state.tr, query, options, matches, at))
     return true
@@ -411,13 +444,15 @@ const replaceText = (tr, { from, to }, text, options) => {
 
 /**
  * Replace the match the writer is on, and move to the next one after what
- * went in, so that a replacement holding the query is not found again.
+ * went in, so that a replacement holding the query is not found again. With
+ * none chosen, go to the next one first, for the writer to see what goes.
  *
  * @param {string} replacement
  * @returns {Command}
  */
 export const replaceCurrent = replacement => (state, dispatch) => {
   const { query, options, matches, current } = searchOf(state)
+  if (current === -1) return findNext(1)(state, dispatch)
   const match = matches[current]
   if (!match) return false
   if (dispatch) {

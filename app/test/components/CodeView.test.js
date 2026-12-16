@@ -117,6 +117,31 @@ describe('CodeView', () => {
       wrapper.unmount()
     })
 
+    it('opens marked, not on a match the find left that is off the screen', async () => {
+      const wrapper = mountView({ content: long, filename: 'long.js' })
+      await flushPromises()
+      wrapper.vm.openFind()
+      await flushPromises()
+      const bar = wrapper.findComponent(FindBar)
+      bar.vm.$emit('update:query', 'needle')
+      await flushPromises()
+      expect(bar.props('current')).toBe(0)
+      bar.vm.$emit('close')
+      await flushPromises()
+
+      // The match stays selected, out of sight: here every line past the
+      // first is, as nothing is laid out.
+      const view = viewIn(wrapper)
+      expect(view.state.doc.lineAt(view.state.selection.main.from).number).toBe(2901)
+      wrapper.vm.openFind()
+      await flushPromises()
+      const again = wrapper.findComponent(FindBar)
+      expect(again.props('count')).toBe(1)
+      expect(again.props('current')).toBe(-1)
+      expect(view.state.selection.main.from).toBe(0)
+      wrapper.unmount()
+    })
+
     it('goes round from the last match to the first', async () => {
       const wrapper = mountView({ content: 'a\nb a\nc a', filename: 'a.txt' })
       await flushPromises()

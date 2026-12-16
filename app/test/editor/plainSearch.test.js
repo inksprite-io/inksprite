@@ -7,6 +7,7 @@ import {
   findAt,
   findMatches,
   findNext,
+  mark,
   plainSearch,
   replaceAll,
   replaceCurrent,
@@ -142,6 +143,46 @@ describe('findAt', () => {
     expect(searchOf(view.state).current).toBe(3)
     findAt('nowhere', {}, 0)(view)
     expect(searchOf(view.state).current).toBe(-1)
+  })
+})
+
+describe('mark', () => {
+  /** A view with the caret inside the second "road", which is the second match. */
+  const inSecond = () => {
+    const second = findMatches(EditorState.create({ doc: DOC }).doc, 'road')[1]
+    return viewOf(DOC, second.from + 1)
+  }
+
+  it('marks every match, chooses none, and leaves the selection where it is', () => {
+    const view = inSecond()
+    const caret = view.state.selection.main.from
+    mark('road')(view)
+    expect(texts(view)).toHaveLength(4)
+    expect(searchOf(view.state).current).toBe(-1)
+    expect(view.state.selection.main.from).toBe(caret)
+    expect(view.state.selection.main.empty).toBe(true)
+    expect(document.querySelectorAll('.find-match-current')).toHaveLength(0)
+  })
+
+  it('leaves the next match, or the one before, to be gone to from the caret', () => {
+    const view = inSecond()
+    mark('road')(view)
+    findNext()(view)
+    expect(searchOf(view.state).current).toBe(2)
+    expect(selected(view)).toBe('road')
+
+    const back = inSecond()
+    mark('road')(back)
+    findNext(-1)(back)
+    expect(searchOf(back.state).current).toBe(1)
+  })
+
+  it('has Replace go to the next match first, replacing nothing', () => {
+    const view = inSecond()
+    mark('road')(view)
+    replaceCurrent('path')(view)
+    expect(view.state.doc.toString()).toBe(DOC)
+    expect(searchOf(view.state).current).toBe(2)
   })
 })
 

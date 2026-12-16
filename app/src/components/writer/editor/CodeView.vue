@@ -41,7 +41,15 @@ import '@/editor/codeTokens.css'
 import FindBar from '@/components/common/FindBar.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
 import { useLastFind } from '@/composables/useLastFind.js'
-import { find, findAt, findNext, plainSearch, reveal, searchOf } from '@/editor/plainSearch.js'
+import {
+  find,
+  findAt,
+  findNext,
+  mark,
+  plainSearch,
+  reveal,
+  searchOf,
+} from '@/editor/plainSearch.js'
 
 /**
  * A file's text as code: read-only, with line numbers, highlighted for the
@@ -153,10 +161,21 @@ const refine = change => {
 const openFind = () => {
   if (!view) return false
   const { from, to } = view.state.selection.main
-  const selected = view.state.sliceDoc(from, to)
-  if (selected && !selected.includes('\n') && selected.length <= 200) query.value = selected
+  // The file is read, not typed in, and shows no caret: a selection wholly
+  // off the screen, the caret or a match the find left, is not the reader's,
+  // and goes to the top of what shows, for Enter to go on from there.
+  const box = view.scrollDOM.getBoundingClientRect()
+  const top = view.lineBlockAtHeight(box.top - view.documentTop)
+  const bottom = view.lineBlockAtHeight(box.bottom - view.documentTop)
+  const away = to < top.from || from > bottom.to
+  const selected = away ? '' : view.state.sliceDoc(from, to)
   finding.value = true
-  lookFor(query.value)
+  // What is selected is gone to; what was looked for last is only marked.
+  if (selected && !selected.includes('\n') && selected.length <= 200) lookFor(selected)
+  else {
+    if (away) view.dispatch({ selection: { anchor: top.from } })
+    run(mark(query.value, { matchCase: matchCase.value, wholeWord: wholeWord.value }))
+  }
   nextTick(() => findBar.value?.focus())
   return true
 }

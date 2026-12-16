@@ -52,6 +52,15 @@ describe('FindBar', () => {
     expect(status(wrapper)).toBe('1 of 5')
   })
 
+  it('offers Replace with matches but none chosen, and not with none', async () => {
+    const marked = mountBar({ replaceable: true, current: -1 })
+    await marked.find('[data-action="toggle-replace"]').trigger('click')
+    expect(marked.find('[data-action="replace"]').attributes('disabled')).toBeUndefined()
+    const none = mountBar({ replaceable: true, count: 0, current: -1 })
+    await none.find('[data-action="toggle-replace"]').trigger('click')
+    expect(none.find('[data-action="replace"]').attributes('disabled')).toBeDefined()
+  })
+
   it('says how many Replace all replaced, until the writer is on a match again', async () => {
     const wrapper = mountBar({ replaceable: true })
     await wrapper.find('[data-action="toggle-replace"]').trigger('click')

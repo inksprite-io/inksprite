@@ -417,11 +417,21 @@ const draw = async page => {
   const base = source.getViewport({ scale: 1 })
   page.points = base.width
   // A page of another size than the first takes its own; the stack shifts a
-  // little, which is better than a page drawn squashed.
+  // little, which is better than a page drawn squashed. Where the pages near
+  // the screen could come to more than they are given together at its size,
+  // it is drawn once they are known at their own sizes: a file can make its
+  // first page a strip, every page laid out as a strip, and a hundred of them
+  // near the screen at once.
   const ratio = base.height / base.width
   if (Math.abs(ratio - page.ratio) > 0.001) {
     page.ratio = ratio
     page.height = Math.round(width * ratio)
+    const could = (window.devicePixelRatio || 1) ** 2 * width * page.height * near.size
+    if (could > MOST_PIXELS_NEAR) {
+      page.drawingAt = 0
+      redrawSoon()
+      return
+    }
   }
   const scale = width / base.width
   const viewport = source.getViewport({ scale })

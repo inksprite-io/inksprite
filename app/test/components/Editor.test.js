@@ -23,6 +23,7 @@ import { parseFilters } from '@/tts/filters.js'
 import { TextSelection } from 'prosemirror-state'
 import { useEditorRequest } from '@/composables/useEditorRequest.js'
 import { clearContents, goToEntry, useContents } from '@/composables/useContents.js'
+import { useLastFind } from '@/composables/useLastFind.js'
 
 const { mockUpdateDocument, mockGetDocument, mockApi, mockDocuments, resetComments } = vi.hoisted(
   () => {
@@ -155,6 +156,37 @@ describe('Editor', () => {
     mockSpelling.addWord = vi.fn()
     mockSpelling.addProjectWord = vi.fn()
     mockSpelling.ignore = vi.fn()
+  })
+
+  it('opens the find on what was last looked for with its matches marked, none gone to and the caret left', async () => {
+    useLastFind().query.value = 'fell'
+    // The find's bar is PrimeVue's.
+    const wrapper = mount(Editor, {
+      props: { storyId: 'story_1', documentId: 'doc_1' },
+      global: {
+        plugins: [PrimeVue],
+        directives: { tooltip: Tooltip },
+        stubs: { ScrollPanel: { template: '<div><slot /></div>' } },
+      },
+    })
+    await flushPromises()
+    const editor = useEditor()
+    const caret = editor.stateOf('doc_1').selection
+
+    expect(wrapper.vm.openFind()).toBe(true)
+    await flushPromises()
+    expect(wrapper.find('[data-find-query]').element.value).toBe('fell')
+    expect(wrapper.find('[data-find-status]').text()).toBe('1 found')
+    expect(wrapper.findAll('.find-match')).toHaveLength(1)
+    expect(wrapper.findAll('.find-match-current')).toHaveLength(0)
+    expect(editor.stateOf('doc_1').selection.eq(caret)).toBe(true)
+
+    // Enter goes to it.
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(wrapper.find('[data-find-status]').text()).toBe('1 of 1')
+    const { from, to } = editor.stateOf('doc_1').selection
+    expect(editor.stateOf('doc_1').doc.textBetween(from, to)).toBe('fell')
   })
 
   it('opens the document into the editor on mount and renders it', async () => {

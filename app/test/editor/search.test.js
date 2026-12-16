@@ -10,6 +10,7 @@ import {
   findNext,
   inCaseOf,
   LONGEST_LOOSE,
+  mark,
   replaceAll,
   replaceCurrent,
   searchOf,
@@ -121,6 +122,51 @@ describe('find', () => {
     state = run(state, find(''))
     expect(searchOf(state).matches).toEqual([])
     expect(searchOf(state).decorations.find()).toEqual([])
+  })
+})
+
+describe('mark', () => {
+  /** The caret inside the second "road", which is the second match. */
+  const inSecond = () => {
+    const state = createEditorState(DOC)
+    const second = findMatches(state.doc, 'road')[1]
+    return state.apply(state.tr.setSelection(TextSelection.create(state.doc, second.from + 1)))
+  }
+
+  it('marks every match, chooses none, and leaves the selection where it is', () => {
+    const state = inSecond()
+    const marked = run(state, mark('road'))
+    expect(texts(marked)).toHaveLength(4)
+    expect(searchOf(marked).current).toBe(-1)
+    expect(marked.selection.eq(state.selection)).toBe(true)
+    const classes = searchOf(marked)
+      .decorations.find()
+      .map(decoration => decoration.spec.class ?? decoration.type.attrs.class)
+    expect(classes).toEqual(Array(4).fill('find-match'))
+  })
+
+  it('leaves the next match, or the one before, to be gone to from the caret', () => {
+    const marked = run(inSecond(), mark('road'))
+    const on = run(marked, findNext())
+    expect(searchOf(on).current).toBe(2)
+    expect(selected(on)).toBe('road')
+    const back = run(marked, findNext(-1))
+    expect(searchOf(back).current).toBe(1)
+  })
+
+  it('goes round the ends from a caret past the last match, or before the first', () => {
+    const marked = run(createEditorState(DOC), mark('road'))
+    expect(searchOf(run(marked, findNext())).current).toBe(0)
+    const fromStart = run(atStart(createEditorState(DOC)), mark('road'))
+    expect(searchOf(run(fromStart, findNext(-1))).current).toBe(3)
+  })
+
+  it('has Replace go to the next match first, replacing nothing', () => {
+    const marked = run(inSecond(), mark('road'))
+    const on = run(marked, replaceCurrent('path'))
+    expect(serializeMarkdown(on.doc)).toBe(serializeMarkdown(marked.doc))
+    expect(searchOf(on).current).toBe(2)
+    expect(selected(on)).toBe('road')
   })
 })
 

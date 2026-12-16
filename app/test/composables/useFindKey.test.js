@@ -88,6 +88,18 @@ describe('useFindKey', () => {
     expect(mounted.open).toHaveBeenCalledOnce()
   })
 
+  it('goes by the panel last clicked in though what was clicked has gone from the page, as a line of code scrolled far from goes', () => {
+    mounted = layout()
+    const text = mounted.at('[data-text]')
+    pointAt(text)
+    text.remove()
+    document.activeElement?.blur()
+
+    press(document.body)
+
+    expect(mounted.open).toHaveBeenCalledOnce()
+  })
+
   it('leaves the key to the browser when the panel has no find to open', () => {
     mounted = layout(vi.fn(() => false))
     mounted.at('[data-field]').focus()

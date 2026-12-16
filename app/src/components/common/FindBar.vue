@@ -127,7 +127,7 @@
         text
         size="small"
         class="flex-none"
-        :disabled="current < 0"
+        :disabled="count === 0"
         data-action="replace"
         @click="afterward('replace')"
       />
@@ -160,7 +160,8 @@ import { useScreenSize } from '@/composables/useScreenSize'
  *
  * Enter goes to the next match and Shift-Enter to the one before, as in the
  * browser's own find; Enter in the replacement replaces the match the writer
- * is on. Replace all says how many it replaced, until the writer moves on.
+ * is on, or with none chosen only goes to the next one. Replace all says how
+ * many it replaced, until the writer moves on.
  *
  * @typedef {Object} Props
  * @property {string} query

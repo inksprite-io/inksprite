@@ -53,6 +53,7 @@ import {
   find,
   findAt,
   findNext,
+  mark,
   plainSearch,
   replaceAll,
   replaceCurrent,
@@ -171,8 +172,7 @@ const layout = EditorView.theme({
 })
 
 const finding = ref(false)
-const { query, matchCase, wholeWord } = useLastFind()
-const replacement = ref('')
+const { query, matchCase, wholeWord, replacement } = useLastFind()
 /** The search the view holds, for the bar to count. */
 const search = shallowRef(
   /** @type {import('@/editor/plainSearch.js').Found} */ ({
@@ -221,9 +221,10 @@ const openFind = () => {
   if (!view) return false
   const { from, to } = view.state.selection.main
   const selected = view.state.sliceDoc(from, to)
-  if (selected && !selected.includes('\n') && selected.length <= 200) query.value = selected
   finding.value = true
-  lookFor(query.value)
+  // What is selected is gone to; what was looked for last is only marked.
+  if (selected && !selected.includes('\n') && selected.length <= 200) lookFor(selected)
+  else run(mark(query.value, { matchCase: matchCase.value, wholeWord: wholeWord.value }))
   nextTick(() => findBar.value?.focus())
   return true
 }

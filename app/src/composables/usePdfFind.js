@@ -71,11 +71,17 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
   let on = null
   /**
    * Where a search starts: a page, and how far into its text, or which of its
-   * matches.
+   * matches; or, going back, the pages before it.
    *
-   * @type {{ page: number, from?: number, nth?: number }}
+   * @type {{ page: number, from?: number, nth?: number, back?: boolean }}
    */
   let start = { page: 0, from: 0 }
+  /**
+   * Whether a match is to be chosen as the pages are read: not while the find
+   * has opened on what was looked for last, which it only marks until the
+   * reader types or asks for the next match.
+   */
+  let choosing = true
   /** When a match was last gone to, in the page's own time. */
   let wentAt = 0
   /**
@@ -169,7 +175,19 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
    */
   const pick = () => {
     const total = texts.length
-    if (on || !pattern || total === 0) return
+    if (on || !pattern || total === 0 || !choosing) return
+    if (start.back) {
+      for (let step = 1; step <= total; step++) {
+        const at = (start.page - step + total) % total
+        if (!texts[at]) return
+        if (found[at].length === 0) continue
+        on = { page: at, index: found[at].length - 1 }
+        show()
+        repaint()
+        return
+      }
+      return
+    }
     for (let step = 0; step <= total; step++) {
       const at = (start.page + step) % total
       if (!texts[at]) return
@@ -185,6 +203,7 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
       if (index < 0 || index >= list.length) continue
       on = { page: at, index }
       show()
+      repaint()
       return
     }
   }
@@ -211,6 +230,7 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
    */
   const lookFor = text => {
     query.value = text
+    choosing = true
     const match = on && found[on.page]?.[on.index]
     start = on && match ? { page: on.page, from: match.from } : { page: pageShowing(), from: 0 }
     search()
@@ -227,12 +247,21 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
   }
 
   /**
-   * Go to the next match, or the one before, round the file's ends.
+   * Go to the next match, or the one before, round the file's ends; with none
+   * chosen, to the first from the page showing, or the last on the pages
+   * before it.
    *
    * @param {1|-1} by
    */
   const step = by => {
-    if (!on) return
+    if (!on) {
+      choosing = true
+      start = { page: pageShowing(), from: 0, back: by < 0 }
+      pick()
+      tally()
+      repaint()
+      return
+    }
     const total = found.length
     let { page, index } = on
     index += by
@@ -370,21 +399,41 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
 
   /**
    * Open the find, or go back to it, looking for what is selected if that is a
-   * few words on one line, and otherwise for what was looked for last.
+   * few words on one line, and otherwise for what was looked for last, in this
+   * file or another document. What is selected is gone to; what was looked
+   * for last is only marked, and the reader stays where they are until Enter
+   * or typing takes them to a match. Asked for again while it is open, it
+   * goes back to the bar as it is.
    *
    * @returns {boolean} False before the file is open
    */
   const openFind = () => {
     if (!opened.value) return false
     const selected = selectedWords()
-    if (selected) query.value = selected
+    const had = on
     // A match the reader has scrolled away from is theirs no longer.
     const box = scroller.value?.getBoundingClientRect()
     const sheet = on && pages.value[on.page]?.el?.getBoundingClientRect()
     if (!box || !sheet || sheet.bottom < box.top || sheet.top > box.bottom) on = null
+    // Asked for again while open: back to the bar as it is, but with nothing
+    // chosen where the reader has read on past the match.
+    if (finding.value && !selected) {
+      if (had && !on) {
+        choosing = false
+        tally()
+        repaint()
+      }
+      nextTick(() => findBar.value?.focus())
+      return true
+    }
     finding.value = true
     readTexts(pageShowing())
-    lookFor(query.value)
+    if (selected) lookFor(selected)
+    else {
+      choosing = false
+      start = { page: pageShowing(), from: 0 }
+      search()
+    }
     nextTick(() => findBar.value?.focus())
     return true
   }
@@ -424,6 +473,7 @@ export function usePdfFind({ opened, pages, scroller, showPage, signal }) {
     matchCase.value = !!options.matchCase
     wholeWord.value = !!options.wholeWord
     finding.value = true
+    choosing = true
     start = { page: Math.min(Math.max(page, 0), total - 1), nth }
     readTexts(start.page)
     search()

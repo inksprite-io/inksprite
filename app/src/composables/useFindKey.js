@@ -15,21 +15,26 @@
  * (`writerIsIn`, `useZoomKeys`).
  */
 
-/* global Node */
 import { onBeforeUnmount, onMounted } from 'vue'
 
 const isMac = /Mac|iP(hone|ad|od)/.test(
   (typeof navigator !== 'undefined' && (navigator.platform || navigator.userAgent)) || ''
 )
 
-/** What was last clicked or touched, for when nothing has the focus. */
-/** @type {EventTarget|null} */
-let pressed = null
+/**
+ * What was last clicked or touched, and everything it was in, for when
+ * nothing has the focus: the whole path, since what was clicked may be gone
+ * from the page by the time a key is pressed, as a line of code is when its
+ * view scrolls far from it.
+ *
+ * @type {EventTarget[]}
+ */
+let pressed = []
 let listening = false
 
 /** @param {PointerEvent} event */
 const remember = event => {
-  pressed = event.target
+  pressed = event.composedPath()
 }
 
 /** Note what is clicked or touched from now on, for `writerIsIn`. */
@@ -52,7 +57,7 @@ export function writerIsIn(panel) {
   const focused = document.activeElement
   return focused && focused !== document.body && !focused.contains(panel)
     ? panel.contains(focused)
-    : pressed instanceof Node && panel.contains(pressed)
+    : pressed.includes(panel)
 }
 
 /**

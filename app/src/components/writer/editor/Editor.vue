@@ -195,7 +195,15 @@ import { useSpelling } from '@/composables/useSpelling.js'
 import { useEditor } from '@/composables/useEditor.js'
 import { useFindKey } from '@/composables/useFindKey.js'
 import { useLastFind } from '@/composables/useLastFind.js'
-import { find, findAt, findNext, replaceAll, replaceCurrent, searchOf } from '@/editor/search.js'
+import {
+  find,
+  findAt,
+  findNext,
+  mark,
+  replaceAll,
+  replaceCurrent,
+  searchOf,
+} from '@/editor/search.js'
 import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
 import { isEmptyDocument } from '@/editor/state.js'
 import { isShortcutsKey } from '@/editor/shortcuts.js'
@@ -1024,7 +1032,10 @@ const step = direction => run(findNext(direction))
 
 /**
  * Open the find, or go back to it, looking for what is selected if that is a
- * few words on one line, and otherwise for what was looked for last.
+ * few words on one line, and otherwise for what was looked for last, in this
+ * document or another. What is selected is gone to; what was looked for last
+ * is only marked, and the writer stays where they are until Enter or typing
+ * takes them to a match.
  *
  * @returns {boolean}
  */
@@ -1032,9 +1043,10 @@ const openFind = () => {
   if (!view) return false
   const { from, to } = view.state.selection
   const selected = view.state.doc.textBetween(from, to, '\n')
-  if (selected && !selected.includes('\n') && selected.length <= 200) query.value = selected
+  const picked = selected && !selected.includes('\n') && selected.length <= 200
   finding.value = true
-  lookFor(query.value)
+  if (picked) lookFor(selected)
+  else run(mark(query.value, { matchCase: matchCase.value, wholeWord: wholeWord.value }))
   nextTick(() => findBar.value?.focus())
   return true
 }

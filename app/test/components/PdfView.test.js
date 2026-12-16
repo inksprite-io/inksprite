@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import PdfView from '@/components/writer/editor/PdfView.vue'
+import { useLastFind } from '@/composables/useLastFind.js'
 
 /**
  * What pdf.js is asked for, so a test can see the pages were drawn, and
@@ -189,6 +190,16 @@ const settle = async () => {
   await flushPromises()
 }
 
+/**
+ * Settle, and let a page of another size than the first be drawn too, which
+ * waits for the pages to be laid out at their own sizes.
+ */
+const settleDrawn = async () => {
+  await settle()
+  await new Promise(resolve => setTimeout(resolve, 160))
+  await flushPromises()
+}
+
 describe('PdfView', () => {
   beforeEach(() => {
     calls.rendered = []
@@ -259,6 +270,30 @@ describe('PdfView', () => {
       expect(calls.rendered).toHaveLength(40)
       for (const options of calls.rendered) expect(options.transform[0]).toBeCloseTo(sharp, 6)
       many.unmount()
+    } finally {
+      window.devicePixelRatio = ratio
+    }
+  })
+
+  it('draws a page of another size than the first once the pages are laid out at their own sizes, so a strip first page can’t pass the budget', async () => {
+    const ratio = window.devicePixelRatio
+    window.devicePixelRatio = 2
+    try {
+      // A strip, then forty pages of 600 by 800: laid out as strips at first,
+      // every one near the screen and sharing little.
+      pages = [fakePage(600, 1), ...Array.from({ length: 40 }, () => fakePage(600, 800))]
+      const wrapper = mountView()
+      await settle()
+      expect(calls.rendered).toHaveLength(1)
+
+      await settleDrawn()
+      expect(calls.rendered).toHaveLength(41)
+      const together = 600 * 1 + 40 * 600 * 800
+      const sharp = Math.sqrt(2 ** 26 / together)
+      for (const options of calls.rendered.slice(1)) {
+        expect(options.transform[0]).toBeCloseTo(sharp, 6)
+      }
+      wrapper.unmount()
     } finally {
       window.devicePixelRatio = ratio
     }
@@ -982,9 +1017,125 @@ describe('PdfView, its find', () => {
 
     const second = mountReader()
     await settle()
+    scrollToPage(second, 3)
+    const at = pagesOf(second).scrollTop
     await pressFind(second)
     expect(second.find('[data-find-query]').element.value).toBe('ferry')
     expect(second.find('[data-action="match-case"]').attributes('aria-pressed')).toBe('true')
+    // Marked, and none gone to: the reader stays on the page they were on.
+    await flushPromises()
+    expect(status(second)).toMatch(/^\d+ found$/)
+    expect(onMatch()).toBeNull()
+    expect(marked('pdf-find-match').length).toBeGreaterThan(0)
+    expect(pagesOf(second).scrollTop).toBe(at)
+
+    // Enter goes to the first from the page showing.
+    await second.find('[data-find-query]').trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(status(second)).toMatch(/^\d+ of \d+$/)
+    expect(onMatch().page).toBeGreaterThanOrEqual(3)
+  })
+
+  it('opens marked, not on the match the reader was on, once they have read on and clicked the pages', async () => {
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 3)
+    await pressFind(wrapper)
+    await lookFor(wrapper, 'ferry')
+    expect(status(wrapper)).toBe('3 of 5')
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+
+    // Read on down the page, and click it, which lets the match go.
+    pagesOf(wrapper).scrollTop += 100
+    window.getSelection().removeAllRanges()
+    const at = pagesOf(wrapper).scrollTop
+    await pressFind(wrapper)
+    expect(status(wrapper)).toBe('5 found')
+    expect(onMatch()).toBeNull()
+    expect(pagesOf(wrapper).scrollTop).toBe(at)
+  })
+
+  it('goes back from the page showing on Shift-Enter, with none chosen, to the last match before it', async () => {
+    useLastFind().query.value = 'ferry'
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 3)
+    await pressFind(wrapper)
+    expect(status(wrapper)).toBe('5 found')
+
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Enter', shiftKey: true })
+    await flushPromises()
+    expect(status(wrapper)).toBe('2 of 5')
+    expect(onMatch().page).toBeLessThan(3)
+  })
+
+  it('goes back on Shift-Enter with none chosen while the pages before are still being read, and marks the match it comes to', async () => {
+    useLastFind().query.value = 'ferry'
+    holding = true
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 3)
+    await pressFind(wrapper)
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Enter', shiftKey: true })
+    await flushPromises()
+    while (held.length > 0) await letOne()
+    await flushPromises()
+
+    expect(status(wrapper)).toBe('2 of 5')
+    expect(onMatch().page).toBeLessThan(3)
+  })
+
+  it('goes back to the bar as it is when asked for again while open, and the match the reader is on with it', async () => {
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 3)
+    await pressFind(wrapper)
+    await lookFor(wrapper, 'ferry')
+    expect(status(wrapper)).toBe('3 of 5')
+
+    await pressFind(wrapper)
+    expect(status(wrapper)).toBe('3 of 5')
+    expect(document.activeElement).toBe(wrapper.find('[data-find-query]').element)
+  })
+
+  it('lets go of a match the reader has read on past when asked for again while open, and goes on from where they are', async () => {
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 1)
+    await pressFind(wrapper)
+    await lookFor(wrapper, 'ferry')
+    expect(status(wrapper)).toBe('1 of 5')
+
+    scrollToPage(wrapper, 3)
+    const at = pagesOf(wrapper).scrollTop
+    await pressFind(wrapper)
+    expect(status(wrapper)).toBe('5 found')
+    expect(pagesOf(wrapper).scrollTop).toBe(at)
+
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(status(wrapper)).toBe('3 of 5')
+  })
+
+  it('chooses none as the pages are read after it opens marked, and leaves the reader where they are on Escape', async () => {
+    useLastFind().query.value = 'ferry'
+    holding = true
+    const wrapper = mountReader()
+    await settle()
+    scrollToPage(wrapper, 3)
+    const at = pagesOf(wrapper).scrollTop
+    await pressFind(wrapper)
+    while (held.length > 0) await letOne()
+    expect(status(wrapper)).toBe('5 found')
+    expect(onMatch()).toBeNull()
+    expect(marked('pdf-find-match').length).toBeGreaterThan(0)
+
+    await wrapper.find('[data-find-query]').trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(window.getSelection().toString()).toBe('')
+    expect(pagesOf(wrapper).scrollTop).toBe(at)
+    expect(document.activeElement).toBe(pagesOf(wrapper))
   })
 
   it('opens on a match asked for before the file is open, on its page, and leaves the focus where it is', async () => {

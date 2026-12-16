@@ -72,6 +72,20 @@ const firstFrom = (matches, pos) => {
 }
 
 /**
+ * The match a step from a position goes to, with none chosen: the first at or
+ * after it going on, the last before it going back, round the ends.
+ *
+ * @param {Match[]} matches - At least one
+ * @param {number} pos
+ * @param {1|-1} step
+ */
+const stepFrom = (matches, pos, step) => {
+  if (step > 0) return firstFrom(matches, pos)
+  const after = matches.findIndex(match => match.from >= pos)
+  return (after === -1 ? matches.length : after) - 1
+}
+
+/**
  * @param {Found} found
  * @returns {PlainSearchState}
  */
@@ -149,6 +163,22 @@ export const find =
   }
 
 /**
+ * Look for something without going to it, as `search`'s `mark` does: every
+ * match marked, none chosen, the selection left where it is.
+ *
+ * @param {string} query
+ * @param {SearchOptions} [options]
+ * @returns {(view: EditorView) => boolean}
+ */
+export const mark =
+  (query, options = {}) =>
+  view => {
+    const matches = findMatches(view.state.doc, query, options)
+    go(view, { query, options, matches, current: -1 })
+    return true
+  }
+
+/**
  * Look for something and go to one of its matches, by where it comes among
  * them, as `search`'s `findAt` does. Past the last, the last.
  *
@@ -166,7 +196,8 @@ export const findAt = (query, options, index) => view => {
 
 /**
  * Move to the match after the one the writer is on, or before it, going round
- * at the ends. Nothing to do without a match.
+ * at the ends; with none chosen, to the first after the selection, or the
+ * last before it. Nothing to do without a match.
  *
  * @param {1|-1} [step]
  * @returns {(view: EditorView) => boolean}
@@ -177,7 +208,7 @@ export const findNext =
     const { query, options, matches, current } = searchOf(view.state)
     if (matches.length === 0) return false
     const next =
-      current === -1 ? firstFrom(matches, view.state.selection.main.from) : current + step
+      current === -1 ? stepFrom(matches, view.state.selection.main.from, step) : current + step
     go(view, { query, options, matches, current: (next + matches.length) % matches.length })
     return true
   }
@@ -197,13 +228,15 @@ const written = (state, { from, to }, replacement, options) =>
 
 /**
  * Replace the match the writer is on, and move to the next one after what
- * went in, so that a replacement holding the query is not found again.
+ * went in, so that a replacement holding the query is not found again. With
+ * none chosen, go to the next one first, for the writer to see what goes.
  *
  * @param {string} replacement
  * @returns {(view: EditorView) => boolean}
  */
 export const replaceCurrent = replacement => view => {
   const { query, options, matches, current } = searchOf(view.state)
+  if (current === -1) return findNext(1)(view)
   const match = matches[current]
   if (!match) return false
   const insert = written(view.state, match, replacement, options)
