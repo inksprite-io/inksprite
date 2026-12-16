@@ -1,4 +1,4 @@
-/* global Blob, CSS, HTMLCanvasElement, HTMLElement, KeyboardEvent, Range */
+/* global Blob, CSS, HTMLCanvasElement, HTMLElement, KeyboardEvent, Range, Touch, TouchEvent, WheelEvent, performance */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
@@ -8,12 +8,26 @@ import PdfView from '@/components/writer/editor/PdfView.vue'
  * What pdf.js is asked for, so a test can see the pages were drawn, and
  * which pages' text was read for the find, by their numbers.
  */
-const calls = { rendered: [], textLayers: [], cleaned: 0, closed: 0, cancelled: 0, read: [] }
+const calls = {
+  rendered: [],
+  /** @type {FakeRenderTask[]} */
+  tasks: [],
+  textLayers: [],
+  /** What each text layer was measured again at, as a page was drawn at another size. */
+  textUpdates: [],
+  cleaned: 0,
+  closed: 0,
+  cancelled: 0,
+  read: [],
+}
 
 /** Whether the pages' text is held back as the find reads it, for a test to let go a page at a time. */
 let holding = false
 /** The reads held back, in the order they were asked for. @type {Array<() => void>} */
 let held = []
+
+/** Whether drawings are held until a test finishes them (`finish`). */
+let holdingDraws = false
 
 /**
  * A render task with a private field, as pdf.js's has: a reactive proxy over
@@ -21,11 +35,32 @@ let held = []
  */
 class FakeRenderTask {
   #done = false
-  promise = slow ? new Promise(() => {}) : Promise.resolve()
+  cancelled = false
+  /** Finishes a drawing held back. */
+  finish = () => {}
+  /** @type {(failure: Error) => void} */
+  #fail = () => {}
+  constructor(options) {
+    this.options = options
+    this.promise = slow
+      ? new Promise(() => {})
+      : holdingDraws
+        ? new Promise((resolve, reject) => {
+            this.finish = resolve
+            this.#fail = reject
+          })
+        : Promise.resolve()
+    calls.tasks.push(this)
+  }
   cancel() {
     if (this.#done) return
     this.#done = true
+    this.cancelled = true
     calls.cancelled++
+    // As pdf.js's does, a drawing cancelled before it is done fails.
+    this.#fail(
+      Object.assign(new Error('Rendering cancelled'), { name: 'RenderingCancelledException' })
+    )
   }
 }
 
@@ -46,7 +81,7 @@ const fakePage = (width, height, items = []) => {
     }),
     render: options => {
       calls.rendered.push(options)
-      return new FakeRenderTask()
+      return new FakeRenderTask(options)
     },
     streamTextContent: () => ({ items }),
     getTextContent: async () => {
@@ -122,6 +157,9 @@ vi.mock('@/files/pdf.js', () => ({
               this.textDivs.push(span)
             }
             return Promise.resolve()
+          }
+          update(options) {
+            calls.textUpdates.push(options)
           }
           cancel() {
             if (this.#cancelled) return
@@ -1106,5 +1144,943 @@ describe('PdfView, where it starts', () => {
     const { page, down } = wrapper.vm.scroll()
     expect(page).toBe(1)
     expect(down).toBeGreaterThan(1)
+  })
+})
+
+/** Where the panel is in the window in the zoom's tests: its left edge, its width and its height. */
+const panelAt = { left: 0, width: 632, height: 600 }
+
+/** The clock a drag is timed by, in ms. */
+let clock = 0
+
+/** A ResizeObserver the view is told of the panel's changes through, once a test has made them. */
+class PanelSizes {
+  /** @type {PanelSizes|null} */
+  static last = null
+  constructor(callback) {
+    this.callback = callback
+    PanelSizes.last = this
+  }
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+/** The stack of pages in a panel, once there are pages. */
+const stackOf = panel => panel.querySelector('[data-pdf-page]')?.parentElement ?? null
+
+/** Whether the stack is in the middle of the panel, rather than held to one side. */
+const centred = stack => stack.classList.contains('items-center')
+
+/**
+ * How wide the stack is, as a browser lays it out: the panel's width, or the
+ * pages and the room either side of them where that is wider.
+ */
+const stackWidth = panel => {
+  const stack = stackOf(panel)
+  if (!stack) return panelAt.width
+  const page = parseFloat(stack.firstElementChild.style.width)
+  const either = centred(stack)
+    ? 2 * GAP
+    : parseFloat(stack.style.paddingLeft) + parseFloat(stack.style.paddingRight)
+  return Math.max(panelAt.width, page + either)
+}
+
+/** How tall the stack is: the pages, a gap over each, and one under the last. */
+const stackHeight = panel =>
+  [...(stackOf(panel)?.children ?? [])].reduce(
+    (sum, sheet) => sum + parseFloat(sheet.style.height) + GAP,
+    GAP
+  )
+
+/** A box in the window, as `getBoundingClientRect` gives one. */
+const boxAt = (left, top, width, height) => ({
+  left,
+  top,
+  width,
+  height,
+  right: left + width,
+  bottom: top + height,
+  x: left,
+  y: top,
+})
+
+/**
+ * Where an element of the view is in the window, laid out as a browser lays
+ * it out across as well as down: the panel where the test has put it, the
+ * pages in its middle or held to one side, and moved as it scrolls.
+ *
+ * @this {HTMLElement}
+ */
+function laidOutAcross() {
+  if (this.matches('[data-pdf-view]')) {
+    return boxAt(panelAt.left, 0, panelAt.width, panelAt.height)
+  }
+  const sheet = this.closest('[data-pdf-page]')
+  const panel = this.closest('[data-pdf-view]')
+  if (!sheet || !panel) return boxAt(0, 0, 0, 0)
+  const stack = sheet.parentElement
+  const width = parseFloat(sheet.style.width)
+  const lead = centred(stack)
+    ? (stackWidth(panel) - width) / 2
+    : parseFloat(stack.style.paddingLeft)
+  let top = GAP - panel.scrollTop
+  for (const other of stack.children) {
+    if (other === sheet) break
+    top += parseFloat(other.style.height) + GAP
+  }
+  return boxAt(panelAt.left + lead - panel.scrollLeft, top, width, parseFloat(sheet.style.height))
+}
+
+/**
+ * Have the panel scroll as a browser's does: no further either way than
+ * there is to scroll, however far it was before the pages changed size.
+ */
+const scrollsLikeABrowser = panel => {
+  const furthest = {
+    scrollLeft: () => stackWidth(panel) - panelAt.width,
+    scrollTop: () => stackHeight(panel) - panelAt.height,
+  }
+  for (const [name, most] of Object.entries(furthest)) {
+    let at = 0
+    const within = value => Math.max(0, Math.min(value, most()))
+    Object.defineProperty(panel, name, {
+      configurable: true,
+      get: () => (at = within(at)),
+      set: value => {
+        at = within(value)
+      },
+    })
+  }
+}
+
+/** Everything a view needs to zoom, laid out as a browser would lay it out. */
+const zoomingView = () => {
+  calls.rendered = []
+  calls.tasks = []
+  calls.textLayers = []
+  calls.textUpdates = []
+  calls.cancelled = 0
+  openFails = false
+  slow = false
+  holdingDraws = false
+  outline = []
+  reading = Promise.resolve()
+  // A page 600 points wide is 800 pixels at actual size: 0.75 in 600 pixels of room.
+  pages = [fakePage(600, 800), fakePage(600, 800), fakePage(600, 800)]
+  Object.assign(panelAt, { left: 0, width: 632, height: 600 })
+  clock = 0
+  vi.spyOn(performance, 'now').mockImplementation(() => clock)
+  HTMLCanvasElement.prototype.getContext = vi.fn(() => context)
+  window.IntersectionObserver = undefined
+  window.ResizeObserver = PanelSizes
+  PanelSizes.last = null
+  window.requestAnimationFrame = callback => setTimeout(callback, 0)
+  window.cancelAnimationFrame = id => clearTimeout(id)
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+    configurable: true,
+    get: () => panelAt.width,
+  })
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', {
+    configurable: true,
+    get: () => panelAt.height,
+  })
+  HTMLElement.prototype.getBoundingClientRect = laidOutAcross
+  document.activeElement?.blur?.()
+}
+
+const putZoomBack = () => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  delete HTMLElement.prototype.getBoundingClientRect
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', clientHeightWas)
+  window.ResizeObserver = undefined
+  for (const edge of document.querySelectorAll('[data-p-resizing]')) edge.remove()
+}
+
+/** @param {Record<string, any>} [props] */
+const mountZoomed = props => {
+  const wrapper = mountReader(props)
+  scrollsLikeABrowser(pagesOf(wrapper))
+  return wrapper
+}
+
+/** How wide the pages are laid out, in CSS pixels. */
+const widthOf = wrapper => parseFloat(sheetOf(wrapper, 1).style.width)
+/** Where the first page's left edge is in the window. */
+const leftOf = wrapper => sheetOf(wrapper, 1).getBoundingClientRect().left
+/** The zoom, as the view says it with its place. */
+const zoomOf = wrapper => wrapper.vm.scroll().zoom
+
+/** The page under a point in the window, and how far across and down it the point is. */
+const placeUnder = (wrapper, x, y) => {
+  for (const sheet of wrapper.findAll('[data-pdf-page]')) {
+    const { left, top, width, height } = sheet.element.getBoundingClientRect()
+    if (y >= top && y < top + height) {
+      return {
+        number: Number(sheet.attributes('data-pdf-page')),
+        across: (x - left) / width,
+        down: (y - top) / height,
+      }
+    }
+  }
+  return null
+}
+
+/** Where a place on a page is in the window now. */
+const pointOf = (wrapper, { number, across, down }) => {
+  const { left, top, width, height } = sheetOf(wrapper, number).getBoundingClientRect()
+  return { x: left + across * width, y: top + down * height }
+}
+
+/** Expect a place on a page to be at a point in the window. */
+const expectAt = (wrapper, place, x, y) =>
+  expect(pointOf(wrapper, place)).toEqual({ x: expect.closeTo(x, 6), y: expect.closeTo(y, 6) })
+
+const zoomIn = async wrapper => {
+  await wrapper.find('[data-pdf-zoom-in]').trigger('click')
+  await flushPromises()
+}
+const zoomOut = async wrapper => {
+  await wrapper.find('[data-pdf-zoom-out]').trigger('click')
+  await flushPromises()
+}
+const fit = async wrapper => {
+  await wrapper.find('[data-pdf-fit]').trigger('click')
+  await flushPromises()
+}
+
+/** An event with what happy-dom's own leaves off it. */
+const withFields = (event, fields) => {
+  for (const [name, value] of Object.entries(fields)) {
+    Object.defineProperty(event, name, { configurable: true, value })
+  }
+  return event
+}
+
+/** The wheel turned over the pages, with Control down or not. */
+const wheel = (wrapper, { deltaY, deltaMode = 0, ctrlKey = true, x = 316, y = 300 }) => {
+  const event = withFields(
+    new WheelEvent('wheel', { deltaY, deltaMode, bubbles: true, cancelable: true }),
+    { ctrlKey, clientX: x, clientY: y }
+  )
+  pagesOf(wrapper).dispatchEvent(event)
+  return event
+}
+
+/** One of Safari's gesture events over the pages. */
+const gesture = (wrapper, type, { scale = 1, x = 316, y = 300 } = {}) => {
+  const event = withFields(new window.Event(type, { bubbles: true, cancelable: true }), {
+    scale,
+    clientX: x,
+    clientY: y,
+  })
+  pagesOf(wrapper).dispatchEvent(event)
+  return event
+}
+
+/** Fingers on the pages, each at a point in the window. */
+const fingers = (wrapper, type, points, { cancelable = true } = {}) => {
+  const panel = pagesOf(wrapper)
+  const touches = points.map(
+    ([clientX, clientY], identifier) => new Touch({ identifier, target: panel, clientX, clientY })
+  )
+  const event = new TouchEvent(type, { touches, bubbles: true, cancelable })
+  panel.dispatchEvent(event)
+  return event
+}
+
+/** Control and a key, or Command on a Mac, pressed where the focus is. */
+const zoomKey = async key => {
+  const event = new KeyboardEvent('keydown', {
+    key,
+    ctrlKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  ;(document.activeElement ?? document.body).dispatchEvent(event)
+  await flushPromises()
+  return event
+}
+
+/**
+ * The panel moved or resized, and the view told of it, as a browser tells it
+ * once the panel is laid out.
+ *
+ * @param {Partial<typeof panelAt>} change
+ */
+const panelBecomes = async change => {
+  Object.assign(panelAt, change)
+  PanelSizes.last.callback([])
+  await flushPromises()
+}
+
+/** A panel's edge taken hold of: PrimeVue's splitter marks it while it is dragged. */
+const takeEdge = () => {
+  const edge = document.createElement('div')
+  edge.setAttribute('data-p-resizing', 'true')
+  document.body.append(edge)
+  return edge
+}
+
+/** The edge let go of: the release heard by the window first, then the splitter's mark gone. */
+const letGo = edge => {
+  document.body.dispatchEvent(new window.Event('pointerup', { bubbles: true }))
+  edge.remove()
+}
+
+describe('PdfView, its zoom', () => {
+  beforeEach(zoomingView)
+  afterEach(putZoomBack)
+
+  it('opens at the panel’s width, and no larger than the page’s own size', async () => {
+    const narrow = mountZoomed()
+    await settle()
+    expect(widthOf(narrow)).toBe(600)
+    expect(zoomOf(narrow)).toBe(0.75)
+    narrow.unmount()
+
+    // 1,200 pixels of room, for a page 800 at actual size.
+    panelAt.width = 1232
+    const wide = mountZoomed()
+    await settle()
+    expect(widthOf(wide)).toBe(800)
+    expect(zoomOf(wide)).toBe(1)
+  })
+
+  it('opens at the zoom it was left at, where it was left, and says both', async () => {
+    const wrapper = mountZoomed({ startAt: { page: 2, down: 0.25, zoom: 2 } })
+    await settle()
+
+    expect(widthOf(wrapper)).toBe(1600)
+    expect(wrapper.vm.scroll()).toEqual({ page: 2, down: expect.closeTo(0.25), zoom: 2 })
+  })
+
+  it('fits a panel that had no width when it opened, once it has one, and keeps that size after', async () => {
+    panelAt.width = 0
+    const wrapper = mountZoomed()
+    await settle()
+
+    await panelBecomes({ width: 632 })
+    expect(widthOf(wrapper)).toBe(600)
+    // From then on the panel is resized around the pages.
+    await panelBecomes({ width: 1032 })
+    expect(widthOf(wrapper)).toBe(600)
+    await panelBecomes({ width: 432 })
+    expect(widthOf(wrapper)).toBe(600)
+    wrapper.unmount()
+
+    // One that opens at a zoom of its own keeps it.
+    panelAt.width = 0
+    const kept = mountZoomed({ startAt: { page: 1, down: 0, zoom: 2 } })
+    await settle()
+    await panelBecomes({ width: 632 })
+    expect(widthOf(kept)).toBe(1600)
+  })
+
+  it('steps through a browser’s zooms with the minus and the plus', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+
+    const zooms = []
+    for (let step = 0; step < 3; step++) {
+      await zoomIn(wrapper)
+      zooms.push(zoomOf(wrapper))
+    }
+    for (let step = 0; step < 4; step++) {
+      await zoomOut(wrapper)
+      zooms.push(zoomOf(wrapper))
+    }
+    expect(zooms).toEqual([0.8, 0.9, 1, 0.9, 0.8, 0.75, 0.67])
+    expect(widthOf(wrapper)).toBe(536)
+  })
+
+  it('steps from a zoom between two steps to the next one either way', async () => {
+    // 700 pixels of room for a page 800 wide: 0.875, between 0.8 and 0.9.
+    panelAt.width = 732
+    const up = mountZoomed()
+    await settle()
+    expect(zoomOf(up)).toBe(0.875)
+    await zoomIn(up)
+    expect(zoomOf(up)).toBe(0.9)
+    up.unmount()
+
+    const down = mountZoomed()
+    await settle()
+    await zoomOut(down)
+    expect(zoomOf(down)).toBe(0.8)
+  })
+
+  it('goes no smaller than 25% and no larger than 400%', async () => {
+    const small = mountZoomed({ startAt: { page: 1, down: 0, zoom: 0.33 } })
+    await settle()
+    await zoomOut(small)
+    expect(zoomOf(small)).toBe(0.25)
+    expect(small.find('[data-pdf-zoom-out]').attributes('disabled')).toBeDefined()
+    expect(small.find('[data-pdf-zoom-in]').attributes('disabled')).toBeUndefined()
+    pagesOf(small).focus()
+    await zoomKey('-')
+    wheel(small, { deltaY: 30 })
+    await flushPromises()
+    expect(zoomOf(small)).toBe(0.25)
+    small.unmount()
+
+    // A zoom kept from past the most is held at it.
+    const large = mountZoomed({ startAt: { page: 1, down: 0, zoom: 10 } })
+    await settle()
+    expect(zoomOf(large)).toBe(4)
+    expect(widthOf(large)).toBe(3200)
+    expect(large.find('[data-pdf-zoom-in]').attributes('disabled')).toBeDefined()
+    expect(large.find('[data-pdf-zoom-out]').attributes('disabled')).toBeUndefined()
+  })
+
+  it('keeps what is in the middle of the panel where it is as the minus and the plus zoom', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    pagesOf(wrapper).scrollTop = 1000
+    const middle = placeUnder(wrapper, 316, 300)
+    expect(middle.number).toBe(2)
+
+    await zoomIn(wrapper)
+    expectAt(wrapper, middle, 316, 300)
+    await zoomIn(wrapper)
+    expectAt(wrapper, middle, 316, 300)
+    await zoomOut(wrapper)
+    await zoomOut(wrapper)
+    await zoomOut(wrapper)
+    expect(zoomOf(wrapper)).toBe(0.67)
+    expectAt(wrapper, middle, 316, 300)
+  })
+
+  it('zooms on Control and plus, minus and 0 while the writer is in the pages, and takes the keys from the browser', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    pagesOf(wrapper).focus()
+
+    expect((await zoomKey('=')).defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBe(0.8)
+    expect((await zoomKey('+')).defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBe(0.9)
+    expect((await zoomKey('-')).defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBe(0.8)
+    // Actual size: as large as the paper.
+    expect((await zoomKey('0')).defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBe(1)
+    expect(widthOf(wrapper)).toBe(800)
+  })
+
+  it('leaves the zoom keys to the browser while the writer is elsewhere', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    const field = document.createElement('input')
+    document.body.append(field)
+    field.focus()
+
+    expect((await zoomKey('=')).defaultPrevented).toBe(false)
+    expect(zoomOf(wrapper)).toBe(0.75)
+    field.remove()
+  })
+
+  it('draws a page that would take more than 2^24 pixels coarser, and stretches it to its size', async () => {
+    const ratio = window.devicePixelRatio
+    window.devicePixelRatio = 2
+    try {
+      // One page, so the cap on the pages near the screen together, four
+      // times this, is not what holds it back.
+      pages = [fakePage(600, 800)]
+      const wrapper = mountZoomed({ startAt: { page: 1, down: 0, zoom: 4 } })
+      await settle()
+
+      // 3,200 by 4,267 CSS pixels, which at 2 to each would be 55 million.
+      const [options] = calls.rendered
+      const area = options.viewport.width * options.viewport.height
+      expect(options.transform[0]).toBeCloseTo(Math.sqrt(2 ** 24 / area), 6)
+      const canvas = sheetOf(wrapper, 1).querySelector('canvas')
+      expect(canvas.width * canvas.height).toBeLessThanOrEqual(2 ** 24)
+      expect(canvas.width * canvas.height).toBeGreaterThan(0.99 * 2 ** 24)
+      expect(sheetOf(wrapper, 1).style.width).toBe('3200px')
+    } finally {
+      window.devicePixelRatio = ratio
+    }
+  })
+})
+
+describe('PdfView, its pinches', () => {
+  beforeEach(zoomingView)
+  afterEach(putZoomBack)
+
+  it('zooms by as little as a trackpad pinches, on Control and the wheel, about the pointer', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    const under = placeUnder(wrapper, 100, 450)
+
+    const event = wheel(wrapper, { deltaY: -10, x: 100, y: 450 })
+    await flushPromises()
+    // The browser's own zoom kept off.
+    expect(event.defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBeCloseTo(0.75 * Math.exp(0.1), 6)
+    expectAt(wrapper, under, 100, 450)
+
+    wheel(wrapper, { deltaY: 4, x: 100, y: 450 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(0.75 * Math.exp(0.06), 6)
+    expectAt(wrapper, under, 100, 450)
+  })
+
+  it('steps a zoom at a time for a wheel’s notch', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+
+    wheel(wrapper, { deltaY: -100 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBe(0.8)
+    // In lines, as a mouse's wheel may count.
+    wheel(wrapper, { deltaY: -3, deltaMode: 1 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBe(0.9)
+    wheel(wrapper, { deltaY: 100 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBe(0.8)
+  })
+
+  it('leaves the wheel without Control to scroll the pages', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+
+    const event = wheel(wrapper, { deltaY: 100, ctrlKey: false })
+    await flushPromises()
+    expect(event.defaultPrevented).toBe(false)
+    expect(zoomOf(wrapper)).toBe(0.75)
+  })
+
+  it('zooms with Safari’s pinch, from the zoom it started at, about the point pinched', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    const under = placeUnder(wrapper, 100, 450)
+    const at = { x: 100, y: 450 }
+
+    expect(gesture(wrapper, 'gesturestart', at).defaultPrevented).toBe(true)
+    expect(gesture(wrapper, 'gesturechange', { ...at, scale: 1.5 }).defaultPrevented).toBe(true)
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(1.125, 6)
+    expectAt(wrapper, under, 100, 450)
+    gesture(wrapper, 'gesturechange', { ...at, scale: 2 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+    expectAt(wrapper, under, 100, 450)
+
+    // Control and the wheel heard meanwhile are kept from the browser, and
+    // zoom no further.
+    expect(wheel(wrapper, { deltaY: -10, ...at }).defaultPrevented).toBe(true)
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+
+    expect(gesture(wrapper, 'gestureend', at).defaultPrevented).toBe(true)
+    gesture(wrapper, 'gesturechange', { ...at, scale: 3 })
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+  })
+
+  it('zooms with two fingers about their middle, and the pages follow it as it moves', async () => {
+    const wrapper = mountZoomed()
+    await settle()
+    // The browser pans the pages under one finger, and leaves pinching to the view.
+    expect(pagesOf(wrapper).classList).toContain('touch-pan-x')
+    expect(pagesOf(wrapper).classList).toContain('touch-pan-y')
+    const under = placeUnder(wrapper, 250, 300)
+
+    fingers(wrapper, 'touchstart', [
+      [200, 300],
+      [300, 300],
+    ])
+    // Twice as far apart.
+    const apart = fingers(wrapper, 'touchmove', [
+      [150, 300],
+      [350, 300],
+    ])
+    await flushPromises()
+    expect(apart.defaultPrevented).toBe(true)
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+    expectAt(wrapper, under, 250, 300)
+
+    // Their middle moves, and the pages with it.
+    fingers(wrapper, 'touchmove', [
+      [200, 350],
+      [400, 350],
+    ])
+    await flushPromises()
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+    expectAt(wrapper, under, 300, 350)
+
+    // A finger lifted ends the pinch.
+    fingers(wrapper, 'touchend', [[200, 350]])
+    const after = fingers(wrapper, 'touchmove', [
+      [100, 350],
+      [500, 350],
+    ])
+    await flushPromises()
+    expect(after.defaultPrevented).toBe(false)
+    expect(zoomOf(wrapper)).toBeCloseTo(1.5, 6)
+
+    // One finger scrolls as it always does.
+    fingers(wrapper, 'touchstart', [[200, 300]])
+    expect(fingers(wrapper, 'touchmove', [[200, 200]]).defaultPrevented).toBe(false)
+  })
+})
+
+describe('PdfView, drawing a zoom', () => {
+  /** What was copied onto which canvas, and from which. */
+  let copies = []
+
+  beforeEach(() => {
+    zoomingView()
+    copies = []
+    // A context of its own for each canvas, to tell which one is drawn on.
+    HTMLCanvasElement.prototype.getContext = function () {
+      const canvas = this
+      canvas.context ??= { canvas, drawImage: from => copies.push({ onto: canvas, from }) }
+      return canvas.context
+    }
+  })
+  afterEach(putZoomBack)
+
+  /** The widths the pages were asked to be drawn at, since the test last looked. */
+  const drawnAt = () => calls.tasks.map(task => task.options.viewport.width)
+
+  /** The view drawn at its size, and the clock in the test's hands from then. */
+  const drawnView = async (fileOf = () => pages) => {
+    pages = fileOf()
+    const wrapper = mountZoomed()
+    await settle()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    calls.tasks = []
+    copies = []
+    return wrapper
+  }
+
+  it('keeps a page’s drawing, stretched to its new size, until the drawing at that size is in', async () => {
+    const wrapper = await drawnView()
+    const canvas = sheetOf(wrapper, 1).querySelector('canvas')
+    expect([canvas.width, canvas.height]).toEqual([600, 800])
+    holdingDraws = true
+
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    // The page is its new size at once, and what was drawn on it stays.
+    expect(sheetOf(wrapper, 1).style.width).toBe('640px')
+    expect(drawnAt()).toEqual([640, 640, 640])
+    expect([canvas.width, canvas.height]).toEqual([600, 800])
+    // Drawn on a canvas apart.
+    const apart = calls.tasks.map(task => task.options.canvasContext.canvas)
+    expect(apart).not.toContain(canvas)
+    expect(copies).toEqual([])
+
+    for (const task of calls.tasks) task.finish()
+    await flushPromises()
+    expect([canvas.width, canvas.height]).toEqual([640, 853])
+    // And copied onto the page once done.
+    const onto = copies.filter(copy => copy.onto === canvas)
+    expect(onto).toHaveLength(1)
+    expect(apart).toContain(onto[0].from)
+  })
+
+  it('draws the pages again only once the zoom has stopped changing for 150 ms', async () => {
+    const wrapper = await drawnView()
+
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(drawnAt()).toEqual([])
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(149)
+    await flushPromises()
+    expect(drawnAt()).toEqual([])
+
+    await vi.advanceTimersByTimeAsync(1)
+    await flushPromises()
+    // At the size it stopped at, and none in between.
+    expect(drawnAt()).toEqual([720, 720, 720])
+  })
+
+  it('lets a drawing at another size go when the zoom changes again before it is in', async () => {
+    const wrapper = await drawnView()
+    const canvas = sheetOf(wrapper, 1).querySelector('canvas')
+    holdingDraws = true
+
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    const first = [...calls.tasks]
+    expect(first.map(task => task.options.viewport.width)).toEqual([640, 640, 640])
+
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    const second = calls.tasks.slice(first.length)
+    expect(second.map(task => task.options.viewport.width)).toEqual([720, 720, 720])
+    expect(first.every(task => task.cancelled)).toBe(true)
+    expect(second.some(task => task.cancelled)).toBe(false)
+
+    for (const task of second) task.finish()
+    await flushPromises()
+    expect(canvas.width).toBe(720)
+  })
+
+  it('lets a drawing at another size go when the zoom comes back to the size the page is drawn at', async () => {
+    const wrapper = await drawnView()
+    const canvas = sheetOf(wrapper, 1).querySelector('canvas')
+    holdingDraws = true
+
+    await zoomOut(wrapper)
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    const away = [...calls.tasks]
+    expect(away.map(task => task.options.viewport.width)).toEqual([536, 536, 536])
+
+    // Back before they are in: what is drawn is the page's size again.
+    await zoomIn(wrapper)
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    expect(away.every(task => task.cancelled)).toBe(true)
+    expect(calls.tasks).toHaveLength(away.length)
+
+    for (const task of away) task.finish()
+    await flushPromises()
+    expect([canvas.width, canvas.height]).toEqual([600, 800])
+  })
+
+  it('keeps the text laid over a page as it is, and fits it to the new size at once', async () => {
+    const wrapper = await drawnView(() => [
+      pageOf('The ferry leaves at six.'),
+      pageOf('Nothing but gulls here.'),
+    ])
+    const layer = sheetOf(wrapper, 1).querySelector('.textLayer')
+    const line = layer.querySelector('span')
+    expect(line.textContent).toBe('The ferry leaves at six.')
+    expect(layer.style.getPropertyValue('--scale-factor')).toBe('1')
+
+    await zoomIn(wrapper)
+    // Before the page is drawn again.
+    expect(drawnAt()).toEqual([])
+    expect(layer.style.getPropertyValue('--scale-factor')).toBe(String(640 / 600))
+
+    await vi.advanceTimersByTimeAsync(150)
+    await flushPromises()
+    expect(drawnAt()).toEqual([640, 640])
+    // The same text, measured again at the size drawn, not laid out anew.
+    expect(calls.textLayers).toHaveLength(2)
+    expect(layer.querySelector('span')).toBe(line)
+    expect(calls.textUpdates.map(({ viewport }) => viewport.width)).toEqual([640, 640])
+    expect(layer.style.getPropertyValue('--scale-factor')).toBe(String(640 / 600))
+  })
+})
+
+describe('PdfView, Fit', () => {
+  beforeEach(zoomingView)
+  afterEach(putZoomBack)
+
+  it('makes the pages the panel’s width, however wide, past actual size too', async () => {
+    panelAt.width = 1232
+    const wrapper = mountZoomed()
+    await settle()
+    expect(widthOf(wrapper)).toBe(800)
+
+    await fit(wrapper)
+    expect(widthOf(wrapper)).toBe(1200)
+    expect(zoomOf(wrapper)).toBe(1.5)
+    expect(leftOf(wrapper)).toBe(16)
+
+    await panelBecomes({ width: 432 })
+    await fit(wrapper)
+    expect(widthOf(wrapper)).toBe(400)
+    expect(leftOf(wrapper)).toBe(16)
+  })
+
+  it('puts the pages back in the middle of the panel, across from where they were scrolled to', async () => {
+    const wrapper = mountZoomed({ startAt: { page: 1, down: 0, zoom: 2 } })
+    await settle()
+    pagesOf(wrapper).scrollLeft = 700
+
+    await fit(wrapper)
+    expect(widthOf(wrapper)).toBe(600)
+    expect(pagesOf(wrapper).scrollLeft).toBe(0)
+    expect(leftOf(wrapper)).toBe(16)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(true)
+  })
+
+  it('puts the pages back in the middle when they are the panel’s width already, but held off it', async () => {
+    panelAt.left = 200
+    const wrapper = mountZoomed()
+    await settle()
+    expect(leftOf(wrapper)).toBe(216)
+
+    // The outline's edge dragged away from the pages, then the chat's over
+    // them: the panel as wide as it was, the pages held where they were.
+    const edge = takeEdge()
+    await panelBecomes({ left: 100, width: 732 })
+    await panelBecomes({ width: 632 })
+    letGo(edge)
+    expect(leftOf(wrapper)).toBe(216)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(false)
+
+    await fit(wrapper)
+    expect(widthOf(wrapper)).toBe(600)
+    expect(leftOf(wrapper)).toBe(116)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(true)
+    expect(pagesOf(wrapper).scrollLeft).toBe(0)
+  })
+})
+
+describe('PdfView, the pages held as the panel moves', () => {
+  beforeEach(zoomingView)
+  afterEach(putZoomBack)
+
+  it('leaves the pages where they were as the outline’s edge is dragged over them, scrolled across under it, and back', async () => {
+    // 1,000 pixels of room: the page at actual size, 800 wide, in the middle.
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    expect(leftOf(wrapper)).toBe(116)
+
+    const edge = takeEdge()
+    // The panel's right side stays where it is, and its left edge goes 34
+    // pixels over the page, then 184, then back.
+    const scrolled = []
+    for (const left of [150, 300, 150, 0]) {
+      await panelBecomes({ left, width: 1032 - left })
+      expect(leftOf(wrapper)).toBe(116)
+      scrolled.push(pagesOf(wrapper).scrollLeft)
+    }
+    expect(scrolled).toEqual([50, 200, 50, 0])
+    letGo(edge)
+    expect(widthOf(wrapper)).toBe(800)
+  })
+
+  it('slides the chat’s edge over the pages rather than pushing them across', async () => {
+    // 1,000 pixels of room: the page at actual size, 800 wide, in the middle.
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    expect(leftOf(wrapper)).toBe(116)
+
+    const edge = takeEdge()
+    await panelBecomes({ width: 832 })
+    expect(leftOf(wrapper)).toBe(116)
+    expect(pagesOf(wrapper).scrollLeft).toBe(0)
+    // What went under the edge is there to scroll to, gutter and all.
+    pagesOf(wrapper).scrollLeft = 1000
+    expect(leftOf(wrapper) + 800).toBe(832 - 16)
+    pagesOf(wrapper).scrollLeft = 0
+
+    await panelBecomes({ width: 1032 })
+    expect(leftOf(wrapper)).toBe(116)
+    letGo(edge)
+  })
+
+  it('keeps the pages where the writer scrolls them across to', async () => {
+    panelAt.left = 200
+    const wrapper = mountZoomed()
+    await settle()
+    const edge = takeEdge()
+    await panelBecomes({ left: 300, width: 532 })
+    expect(leftOf(wrapper)).toBe(216)
+
+    const panel = pagesOf(wrapper)
+    panel.scrollLeft = 40
+    panel.dispatchEvent(new window.Event('scroll'))
+    expect(leftOf(wrapper)).toBe(276)
+
+    await panelBecomes({ left: 200, width: 632 })
+    expect(leftOf(wrapper)).toBe(276)
+    letGo(edge)
+  })
+
+  it('has the pages in the middle again once a panel that showed nothing in between shows them', async () => {
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    const edge = takeEdge()
+    await panelBecomes({ left: 200, width: 832 })
+    letGo(edge)
+    expect(leftOf(wrapper)).toBe(116)
+
+    await panelBecomes({ width: 0 })
+    await panelBecomes({ width: 1032 })
+    expect(leftOf(wrapper)).toBe(200 + 116)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(true)
+  })
+
+  it('brings a page that fits the panel whole into view when the panel changes without a drag', async () => {
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    expect(leftOf(wrapper)).toBe(116)
+
+    // The window made narrower: the page moved as little as shows it whole.
+    await panelBecomes({ width: 832 })
+    expect(leftOf(wrapper)).toBe(16)
+    expect(pagesOf(wrapper).scrollLeft).toBe(0)
+
+    // With less room than the page and both its gutters, the gutters narrowed.
+    await panelBecomes({ width: 812 })
+    expect(leftOf(wrapper)).toBe(6)
+    expect(stackWidth(pagesOf(wrapper))).toBe(812)
+
+    // A page wider than the panel is left where it is.
+    await panelBecomes({ width: 700 })
+    expect(leftOf(wrapper)).toBe(6)
+  })
+
+  it('puts the pages back in the middle as they zoom', async () => {
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    const edge = takeEdge()
+    await panelBecomes({ width: 832 })
+    letGo(edge)
+    expect(leftOf(wrapper)).toBe(116)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(false)
+
+    await zoomOut(wrapper)
+    expect(widthOf(wrapper)).toBe(720)
+    expect(centred(stackOf(pagesOf(wrapper)))).toBe(true)
+    expect(leftOf(wrapper)).toBe((832 - 720) / 2)
+  })
+
+  it('takes a resize within 250 ms of an edge let go as the drag’s, and one after it as not', async () => {
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    const edge = takeEdge()
+    await panelBecomes({ width: 852 })
+    expect(leftOf(wrapper)).toBe(116)
+
+    clock = 1000
+    letGo(edge)
+    // A last small move, seen after the splitter has said the drag is over.
+    clock = 1200
+    await panelBecomes({ width: 842 })
+    expect(leftOf(wrapper)).toBe(116)
+
+    clock = 1500
+    await panelBecomes({ width: 832 })
+    expect(leftOf(wrapper)).toBe(16)
+  })
+
+  it('moves nothing when only the panel’s height changes', async () => {
+    panelAt.width = 1032
+    const wrapper = mountZoomed()
+    await settle()
+    const edge = takeEdge()
+    await panelBecomes({ left: 200, width: 832 })
+    letGo(edge)
+    expect(leftOf(wrapper)).toBe(116)
+    expect(pagesOf(wrapper).scrollLeft).toBe(100)
+
+    // Long after the drag: the find opened, say.
+    clock = 1000
+    await panelBecomes({ height: 500 })
+    expect(leftOf(wrapper)).toBe(116)
+    expect(pagesOf(wrapper).scrollLeft).toBe(100)
   })
 })

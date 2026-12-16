@@ -639,6 +639,19 @@ describe('FileView', () => {
       expect(startedAt(again)).toEqual({ page: 5, down: 0.3 })
     })
 
+    it('keeps the zoom the pages were left at with their place, and starts the next view at it', async () => {
+      const first = mountPdf()
+      await flushPromises()
+
+      at = { page: 3, down: 0.5, zoom: 1.5 }
+      first.unmount()
+      expect(placeLeft('pdf')).toEqual({ page: 3, down: 0.5, zoom: 1.5 })
+
+      const again = mountPdf()
+      await flushPromises()
+      expect(startedAt(again)).toEqual({ page: 3, down: 0.5, zoom: 1.5 })
+    })
+
     it('keeps each file’s place under its own file as the tab moves from one to another', async () => {
       const wrapper = mountPdf()
       await flushPromises()

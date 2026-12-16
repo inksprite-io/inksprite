@@ -400,16 +400,19 @@ const sharpness = (page, area) => {
  * Draw a page at its size, and lay its text over it the first time. It is
  * drawn apart and put on the page once done, so that until then the page
  * keeps what it had, stretched to its new size. A drawing at another size
- * still going is let go.
+ * still going is let go, as it is when the page is back at the size it is
+ * drawn at.
  *
  * @param {Sheet} page
  */
 const draw = async page => {
   const pdf = opened.value
   const width = page.width
-  if (!pdf || !page.el || !width || page.drawnAt === width || page.drawingAt === width) return
+  if (!pdf || !page.el || !width || page.drawingAt === width) return
   page.drawing?.cancel()
   page.drawing = null
+  page.drawingAt = 0
+  if (page.drawnAt === width) return
   page.drawingAt = width
 
   const source = await pdf.document.getPage(page.number)

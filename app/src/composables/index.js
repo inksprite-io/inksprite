@@ -82,6 +82,12 @@
  * - **useTreeSelection** - The rows selected in a project's outline, to delete, drag, share and hide together:
  *   the document open until others are picked, with Command- or Shift-click and the arrows
  * - **useFindKey** - Command-F (Control-F off a Mac) opens the find of the panel the writer is in
+ * - **useLastFind** - What was last looked for, one search for every document's find, so a find
+ *   opened with nothing selected starts on it
+ * - **useZoomKeys** - Command-plus, minus and 0 zoom a PDF's pages while the writer is in them, and
+ *   the window anywhere else
+ * - **useFileView** - A file shown as the file or as its text, and where each file's view was left:
+ *   a PDF's page and zoom, a reader's block of text, a file of text's line
  * - **useCodeBlocks** - A code block's Wrap lines and Copy answered wherever a block is drawn, and every block wrapping its lines or not as the app's state says
  * - **useMenuCommands** - What the desktop app's menu asks of the writer, done: a new document or chat, the
  *   tab the writer is in closed, reopened or stepped from, the projects and the settings; the terminal's
