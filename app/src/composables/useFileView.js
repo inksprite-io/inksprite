@@ -11,7 +11,9 @@
  *
  * Where a file's view was left is kept here too, while the app is open: a
  * view is made each time its tab comes forward, and starts where the last
- * one over the file was. A PDF's says, so far, and at what size.
+ * one over the file was. A PDF's says at what size too; an epub's, a Word
+ * file's and a web page's reader by the block of its text it was at, and a
+ * file of text as the code view keeps its own place.
  */
 
 import { reactive } from 'vue'
@@ -37,14 +39,41 @@ const keyFor = (/** @type {string} */ documentId) => `file-view:${documentId}:te
  * @property {number} [zoom] - A part of the size the file gives its pages
  */
 
-/** Where each file's view was left, by its document. @type {Map<string, PagePlace>} */
+/**
+ * Where a reader (an epub's chapters, a Word file, a web page's article) is
+ * scrolled to: the block of its text at the top of its panel, a paragraph or
+ * a heading counted from the first, and how far down that block the panel's
+ * top is, as a part of its height. Its words reflow as the panel is resized,
+ * and they stay at the top.
+ *
+ * @typedef {Object} ReadingPlace
+ * @property {number} block - Counted from zero
+ * @property {number} down
+ */
+
+/**
+ * Where a file of text is scrolled to: its offset, and CodeMirror's own
+ * anchor, which says it by the line at the top (`scrollSnapshot`).
+ *
+ * @typedef {Object} TextPlace
+ * @property {number} top
+ * @property {unknown} anchor
+ */
+
+/**
+ * Where a file's view was left, by the view it was in.
+ *
+ * @typedef {PagePlace|ReadingPlace|TextPlace} FilePlace
+ */
+
+/** Where each file's view was left, by its document. @type {Map<string, FilePlace>} */
 const left = new Map()
 
 /**
  * Keep where a file's view was left, for the next view over it to start at.
  *
  * @param {string} documentId
- * @param {PagePlace} place
+ * @param {FilePlace} place
  */
 export const rememberPlace = (documentId, place) => {
   left.set(documentId, place)
@@ -54,7 +83,7 @@ export const rememberPlace = (documentId, place) => {
  * Where a file's view was left, if one has been.
  *
  * @param {string} documentId
- * @returns {PagePlace|null}
+ * @returns {FilePlace|null}
  */
 export const placeLeft = documentId => left.get(documentId) ?? null
 

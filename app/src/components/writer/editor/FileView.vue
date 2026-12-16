@@ -35,7 +35,12 @@
 
     <!-- A book, chapter after chapter, a Word file, or a web page's article,
          read out of the file. -->
-    <div v-else-if="kind === 'reader'" class="flex-1 min-h-0 overflow-auto" data-file-reader>
+    <div
+      v-else-if="kind === 'reader'"
+      ref="readerPanel"
+      class="flex-1 min-h-0 overflow-auto"
+      data-file-reader
+    >
       <article
         class="prose dark:prose-invert max-w-prose mx-auto px-6 py-8"
         v-html="reading"
@@ -48,6 +53,7 @@
       ref="codeView"
       :content="document?.content || ''"
       :filename="document?.title || ''"
+      :start-at="placeLeft(documentId)"
       class="flex-1 min-h-0"
     />
 
@@ -135,6 +141,7 @@ import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
 import { entryAsked, keepBookmarks, keepPlace, takeEntry } from '@/composables/useContents.js'
 import { pagedMatch } from '@/files/pdfFind.js'
 import { placeLeft, rememberPlace } from '@/composables/useFileView.js'
+import { placeAmong } from '@/utils/contents.js'
 
 /**
  * A file document, shown as the file: the picture, the PDF's pages
@@ -146,8 +153,9 @@ import { placeLeft, rememberPlace } from '@/composables/useFileView.js'
  *
  * The bytes are read from the files table when the view is made and let go
  * when it is unmounted, along with the object URL that pointed the browser at
- * a picture. Where a PDF was scrolled to is kept then, and the next view
- * over the file starts there: a tab comes back where it was left.
+ * a picture. Where a PDF, a reader or a file of text was scrolled to is kept
+ * then, and the next view over the file starts there: a tab comes back where
+ * it was left.
  *
  * @typedef {Object} Props
  * @property {string} storyId
@@ -297,6 +305,7 @@ const readPage = async file => {
  * @type {import('vue').Ref<{
  *   openFind: () => boolean,
  *   showMatch: (text: string, options: import('@/editor/search.js').SearchOptions, index: number) => void,
+ *   scroll: () => import('@/composables/useFileView.js').TextPlace|null,
  * }|null>}
  */
 const codeView = ref(null)
@@ -311,13 +320,73 @@ const codeView = ref(null)
  */
 const pdfView = ref(null)
 
+/** The reader's panel, which scrolls its text. @type {import('vue').Ref<HTMLElement|null>} */
+const readerPanel = ref(null)
+
+/**
+ * The blocks of a reader's text, in order: its paragraphs, headings, lists.
+ *
+ * @param {HTMLElement} panel
+ * @returns {HTMLCollection|null}
+ */
+const blocksOf = panel => panel.firstElementChild?.children ?? null
+
+/**
+ * Where the reader is scrolled to: the block at the top of its panel, and
+ * how far down it the panel's top is.
+ *
+ * @returns {import('@/composables/useFileView.js').ReadingPlace|null} Null
+ *   while there is no reader, or it is hidden
+ */
+const readingPlace = () => {
+  const panel = readerPanel.value
+  const blocks = panel && blocksOf(panel)
+  if (!panel || !blocks?.length || panel.clientHeight === 0) return null
+  const line = panel.getBoundingClientRect().top
+  const topOf = (/** @type {number} */ index) => blocks[index].getBoundingClientRect().top
+  const block = Math.max(0, placeAmong(blocks.length, topOf, line))
+  const box = blocks[block].getBoundingClientRect()
+  return { block, down: box.height > 0 ? (line - box.top) / box.height : 0 }
+}
+
+/**
+ * Scroll the reader to a place, or as near it as the text has.
+ *
+ * @param {import('@/composables/useFileView.js').ReadingPlace|null} place
+ */
+const goToReading = place => {
+  const panel = readerPanel.value
+  const blocks = panel && blocksOf(panel)
+  if (!panel || !blocks?.length || !place) return
+  if (!Number.isInteger(place.block) || !Number.isFinite(place.down)) return
+  const box = blocks[Math.min(Math.max(place.block, 0), blocks.length - 1)].getBoundingClientRect()
+  panel.scrollTop += box.top + place.down * box.height - panel.getBoundingClientRect().top
+}
+
+/**
+ * Where the reader is to be once its text is drawn: where the last view over
+ * the file was left, and then, as the text is drawn again (math typeset once
+ * it can be), where the reader was before.
+ */
+let readingAt = /** @type {import('@/composables/useFileView.js').ReadingPlace|null} */ (
+  placeLeft(props.documentId)
+)
+watch(reading, () => (readingAt = readingPlace() ?? readingAt), { flush: 'pre' })
+watch(
+  [kind, reading, readerPanel],
+  () => {
+    if (kind.value === 'reader') goToReading(readingAt)
+  },
+  { flush: 'post' }
+)
+
 /**
  * Keep where a file's view is scrolled to, as the view goes.
  *
  * @param {string} documentId - The file the view is over
  */
 const leave = documentId => {
-  const at = pdfView.value?.scroll()
+  const at = pdfView.value?.scroll() ?? codeView.value?.scroll() ?? readingPlace()
   if (at) rememberPlace(documentId, at)
 }
 

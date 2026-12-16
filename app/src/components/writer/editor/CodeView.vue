@@ -60,13 +60,21 @@ import { find, findAt, findNext, plainSearch, reveal, searchOf } from '@/editor/
  * Loaded on its own, the first time a file of text is opened, so the editor
  * and its languages are not in the app until then.
  *
+ * A view is made each time its tab comes forward, so it starts where the
+ * last one over the file was left (`startAt`), and says where it is as it
+ * goes (`scroll`).
+ *
+ * @typedef {import('@/composables/useFileView.js').TextPlace} TextPlace
+ *
  * @typedef {Object} Props
  * @property {string} content - The text
  * @property {string} filename - Its name, which decides the highlighting
+ * @property {TextPlace|null} [startAt] - Where to start, as `scroll()` left it
  */
 const props = defineProps({
   content: { type: String, default: '' },
   filename: { type: String, default: '' },
+  startAt: { type: Object, default: null },
 })
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
@@ -180,7 +188,15 @@ const showMatch = (text, options, index) => {
 }
 
 useFindKey(() => root.value, openFind)
-defineExpose({ openFind, showMatch })
+
+/**
+ * Where the view is scrolled to, for the next view over the file to start at.
+ *
+ * @returns {TextPlace|null}
+ */
+const scroll = () => view && { top: view.scrollDOM.scrollTop, anchor: view.scrollSnapshot() }
+
+defineExpose({ openFind, showMatch, scroll })
 
 onMounted(() => {
   if (!host.value) return
@@ -203,6 +219,12 @@ onMounted(() => {
       ],
     }),
   })
+  // Back where the view was left, by CodeMirror's own anchor where it left one.
+  const anchor = /** @type {import('@codemirror/state').StateEffect<unknown>|null} */ (
+    props.startAt?.anchor
+  )
+  if (anchor) view.dispatch({ effects: anchor })
+  else if (Number.isFinite(props.startAt?.top)) view.scrollDOM.scrollTop = props.startAt.top
   highlight()
 })
 

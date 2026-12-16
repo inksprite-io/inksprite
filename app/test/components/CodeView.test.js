@@ -1,5 +1,5 @@
 /* global KeyboardEvent, PointerEvent */
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { EditorView } from '@codemirror/view'
 import CodeView from '@/components/writer/editor/CodeView.vue'
@@ -46,6 +46,30 @@ describe('CodeView', () => {
 
     expect(wrapper.find('.cm-content').text()).toBe('plain words')
     wrapper.unmount()
+  })
+
+  it('says where it is scrolled to, and a view made after it starts there', async () => {
+    const content = Array.from({ length: 500 }, (_, at) => `line ${at}`).join('\n')
+    const first = mountView({ content, filename: 'a.txt' })
+    await flushPromises()
+    viewIn(first).scrollDOM.scrollTop = 300
+    const place = first.vm.scroll()
+    expect(place.top).toBe(300)
+    expect(place.anchor).toBeTruthy()
+    first.unmount()
+
+    const dispatch = vi.spyOn(EditorView.prototype, 'dispatch')
+    const second = mountView({ content, filename: 'a.txt', startAt: place })
+    await flushPromises()
+    expect(dispatch).toHaveBeenCalledWith({ effects: place.anchor })
+    dispatch.mockRestore()
+    second.unmount()
+
+    // A place with no anchor of CodeMirror's is gone to by its offset.
+    const third = mountView({ content, filename: 'a.txt', startAt: { top: 120, anchor: null } })
+    await flushPromises()
+    expect(viewIn(third).scrollDOM.scrollTop).toBe(120)
+    third.unmount()
   })
 
   describe('find', () => {

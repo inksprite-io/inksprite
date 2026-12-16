@@ -1,5 +1,5 @@
-/* global Blob */
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+/* global Blob, Element, HTMLElement */
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import FileView from '@/components/writer/editor/FileView.vue'
@@ -34,10 +34,18 @@ vi.mock('@/files/download.js', () => ({
 vi.mock('@/components/writer/editor/CodeView.vue', () => ({
   __esModule: true,
   default: {
-    props: ['content', 'filename'],
+    name: 'CodeView',
+    props: ['content', 'filename', 'startAt'],
+    setup(_, { expose }) {
+      expose({ scroll: () => codeAt })
+      return {}
+    },
     template: '<pre data-code-stub :data-filename="filename">{{ content }}</pre>',
   },
 }))
+
+/** Where the code view says it is scrolled to. */
+let codeAt = null
 
 // The pages are pdf.js's business, tested on their own.
 const PdfView = {
@@ -435,6 +443,102 @@ describe('FileView', () => {
 
       expect(showBookmark).toHaveBeenCalledTimes(1)
       expect(showBookmark).toHaveBeenCalledWith(2)
+    })
+  })
+
+  describe('where a reader or a file of text was left', () => {
+    const PANEL_TOP = 100
+    const BLOCK = 200
+    const BLOCK_HEIGHT = 180
+
+    /**
+     * Lay the reader out as a browser would: its panel at the top of the
+     * window, and each block of its text under the last, scrolled with it.
+     */
+    const layOut = () => {
+      const panelOf = element => element.closest?.('[data-file-reader]')
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+        const panel = panelOf(this)
+        const box = (top, height) => ({
+          top,
+          height,
+          bottom: top + height,
+          left: 0,
+          right: 0,
+          width: 0,
+        })
+        if (this.matches('[data-file-reader]')) return box(PANEL_TOP, 500)
+        if (panel && this.parentElement?.tagName === 'ARTICLE') {
+          const index = [...this.parentElement.children].indexOf(this)
+          return box(PANEL_TOP + 32 + index * BLOCK - panel.scrollTop, BLOCK_HEIGHT)
+        }
+        return box(0, 0)
+      })
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function () {
+        return this.matches('[data-file-reader]') ? 500 : 0
+      })
+    }
+
+    const mountBook = async () => {
+      const chapters = Array.from({ length: 8 }, (_, at) => `<p>Paragraph ${at + 1}.</p>`)
+      getFile.mockResolvedValue(
+        new Blob([minimalEpub([chapters.join('')])], { type: 'application/epub+zip' })
+      )
+      const wrapper = mountView('epub')
+      await flushPromises()
+      return wrapper
+    }
+
+    const readerOf = wrapper => wrapper.find('[data-file-reader]').element
+
+    beforeEach(() => {
+      clearFileViews()
+      codeAt = null
+      layOut()
+    })
+
+    afterEach(() => vi.restoreAllMocks())
+
+    it('keeps the block of a reader’s text at the top of its panel, and starts the next view there', async () => {
+      const first = await mountBook()
+      // The third block's top 50 px above the panel's.
+      readerOf(first).scrollTop = 2 * BLOCK + 32 + 50
+      first.unmount()
+      expect(placeLeft('epub')).toEqual({ block: 2, down: 50 / BLOCK_HEIGHT })
+
+      const second = await mountBook()
+      expect(readerOf(second).scrollTop).toBe(2 * BLOCK + 32 + 50)
+    })
+
+    it('keeps nothing of a reader that never showed', async () => {
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(0)
+      const wrapper = await mountBook()
+      wrapper.unmount()
+      expect(placeLeft('epub')).toBeNull()
+    })
+
+    it('starts a reader at its top where a place left for it says nothing it can use', async () => {
+      rememberPlace('epub', { page: 3, down: 0.5 })
+      const wrapper = await mountBook()
+      expect(readerOf(wrapper).scrollTop).toBe(0)
+    })
+
+    it('hands a file of text where its last view was left', async () => {
+      documents.set('code', { id: 'code', type: 'file', title: 'main.py', mime: 'text/x-python' })
+      getFile.mockResolvedValue(new Blob(['print(1)'], { type: 'text/x-python' }))
+      const first = mountView('code')
+      await flushPromises()
+      expect(first.findComponent({ name: 'CodeView' }).props('startAt')).toBeNull()
+      codeAt = { top: 240, anchor: 'the line at the top' }
+      first.unmount()
+      expect(placeLeft('code')).toEqual({ top: 240, anchor: 'the line at the top' })
+
+      const second = mountView('code')
+      await flushPromises()
+      expect(second.findComponent({ name: 'CodeView' }).props('startAt')).toEqual({
+        top: 240,
+        anchor: 'the line at the top',
+      })
     })
   })
 
