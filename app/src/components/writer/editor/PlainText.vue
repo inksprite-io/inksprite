@@ -48,6 +48,7 @@ import { languageFor } from '@/editor/codeLanguage.js'
 import '@/editor/codeTokens.css'
 import FindBar from '@/components/common/FindBar.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
+import { useLastFind } from '@/composables/useLastFind.js'
 import {
   find,
   findAt,
@@ -170,9 +171,7 @@ const layout = EditorView.theme({
 })
 
 const finding = ref(false)
-const query = ref('')
-const matchCase = ref(false)
-const wholeWord = ref(false)
+const { query, matchCase, wholeWord } = useLastFind()
 const replacement = ref('')
 /** The search the view holds, for the bar to count. */
 const search = shallowRef(

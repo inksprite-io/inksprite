@@ -125,6 +125,7 @@ import Button from 'primevue/button'
 import FindBar from '@/components/common/FindBar.vue'
 import FitWidthIcon from '@/components/icons/FitWidthIcon.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
+import { useLastFind } from '@/composables/useLastFind.js'
 import { useZoomKeys } from '@/composables/useZoomKeys.js'
 import { bookmarksOf, openPdf } from '@/files/pdf.js'
 import { matchesIn, pageTextOf, patternOf, placeOf } from '@/files/pdfFind.js'
@@ -1032,9 +1033,7 @@ const readOutline = async () => {
 
 /** The find's bar is showing. */
 const finding = ref(false)
-const query = ref('')
-const matchCase = ref(false)
-const wholeWord = ref(false)
+const { query, matchCase, wholeWord } = useLastFind()
 /** How many matches there are, in the pages read so far. */
 const count = ref(0)
 /** Which of them the reader is on, counted through the file, or -1 for none. */

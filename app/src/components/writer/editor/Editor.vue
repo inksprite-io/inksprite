@@ -194,6 +194,7 @@ import { useScreenSize } from '@/composables/useScreenSize.js'
 import { useSpelling } from '@/composables/useSpelling.js'
 import { useEditor } from '@/composables/useEditor.js'
 import { useFindKey } from '@/composables/useFindKey.js'
+import { useLastFind } from '@/composables/useLastFind.js'
 import { find, findAt, findNext, replaceAll, replaceCurrent, searchOf } from '@/editor/search.js'
 import { goneTo, takeUpMatch } from '@/composables/useProjectSearch.js'
 import { isEmptyDocument } from '@/editor/state.js'
@@ -956,10 +957,7 @@ watch(inBar, holds => {
 /** @type {import('vue').Ref<{ focus: () => void }|null>} */
 const findBar = ref(null)
 const finding = ref(false)
-const query = ref('')
-const matchCase = ref(false)
-const wholeWord = ref(false)
-const replacement = ref('')
+const { query, matchCase, wholeWord, replacement } = useLastFind()
 
 /** The search the document holds, while the find is open. */
 const search = computed(() => {

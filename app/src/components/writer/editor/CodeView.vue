@@ -40,6 +40,7 @@ import { languageFor } from '@/editor/codeLanguage.js'
 import '@/editor/codeTokens.css'
 import FindBar from '@/components/common/FindBar.vue'
 import { useFindKey } from '@/composables/useFindKey.js'
+import { useLastFind } from '@/composables/useLastFind.js'
 import { find, findAt, findNext, plainSearch, reveal, searchOf } from '@/editor/plainSearch.js'
 
 /**
@@ -96,9 +97,7 @@ async function highlight() {
 }
 
 const finding = ref(false)
-const query = ref('')
-const matchCase = ref(false)
-const wholeWord = ref(false)
+const { query, matchCase, wholeWord } = useLastFind()
 /** The search the view holds, for the bar to count. */
 const search = shallowRef(
   /** @type {import('@/editor/plainSearch.js').Found} */ ({

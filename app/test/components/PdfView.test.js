@@ -910,6 +910,21 @@ describe('PdfView, its find', () => {
     expect(status(wrapper)).toBe('1 of 1')
   })
 
+  it('opens on what was last looked for, in a view made after the one it was looked for in', async () => {
+    const first = mountReader()
+    await settle()
+    await pressFind(first)
+    await lookFor(first, 'ferry')
+    await first.find('[data-action="match-case"]').trigger('click')
+    first.unmount()
+
+    const second = mountReader()
+    await settle()
+    await pressFind(second)
+    expect(second.find('[data-find-query]').element.value).toBe('ferry')
+    expect(second.find('[data-action="match-case"]').attributes('aria-pressed')).toBe('true')
+  })
+
   it('opens on a match asked for before the file is open, on its page, and leaves the focus where it is', async () => {
     const wrapper = mountReader()
     // The second "ferry" on the fourth page, in the case it was typed in.
